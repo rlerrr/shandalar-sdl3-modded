@@ -1829,18 +1829,21 @@ int RunTownServicesMenu(int town_index)
       }
     }
 
-    if (g_pending_quest_type != 1)
+    if (g_pending_quest_destination != -1)
     {
-      scan_color = GetWorldTileMagicMask(GetWorldTileType(g_town_slots[g_pending_quest_destination].world_x, g_town_slots[g_pending_quest_destination].world_y));
-      do
+      if (g_pending_quest_type != 1)
       {
-        g_pending_quest_color = internal_rand(5) + 1;
-      } while ((scan_color & (1U << (unsigned char)g_pending_quest_color)) == 0);
-    }
+        scan_color = GetWorldTileMagicMask(GetWorldTileType(g_town_slots[g_pending_quest_destination].world_x, g_town_slots[g_pending_quest_destination].world_y));
+        do
+        {
+          g_pending_quest_color = internal_rand(5) + 1;
+        } while ((scan_color & (1U << (unsigned char)g_pending_quest_color)) == 0);
+      }
 
-    if ((g_pending_quest_type == 0) && (g_amulet_inventory[g_pending_quest_color - 1] == 0))
-    {
-      g_pending_quest_type = 2;
+      if ((g_pending_quest_type == 0) && (g_amulet_inventory[g_pending_quest_color - 1] == 0))
+      {
+        g_pending_quest_type = 2;
+      }
     }
 
     if ((g_town_slots[town_index].status_and_ruling_wizard & 8))
