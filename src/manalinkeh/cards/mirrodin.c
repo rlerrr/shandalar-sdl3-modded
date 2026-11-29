@@ -1475,7 +1475,7 @@ int card_dreams_grip(int player, int card, event_t event){
 				spell_fizzled = 1;
 				return 0;
 			}
-			if( instance->info_slot & CHOICE_ENTWINE ){
+			if( instance->info_slot == CHOICE_ENTWINE ){
 				charge_mana(player, COLOR_COLORLESS, 1);
 				if( spell_fizzled == 1 ){
 					return 0;

@@ -682,13 +682,16 @@ int card_expose_evil(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		int i;
+		int i, valid_targets = 0;
 		for(i=0; i<instance->number_of_targets; i++){
 			if( validate_target(player, card, &td, i) ){
+				++valid_targets;
 				tap_card(instance->targets[i].player, instance->targets[i].card);
 			}
 		}
-		investigate(player, card, player);
+		if( instance->number_of_targets == 0 || valid_targets > 0 ){
+			investigate(player, card, player);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 

@@ -124,7 +124,9 @@ static int hou_finality_effect(int player, int card, event_t event)
       instance->untap_status = instance->untap_status & 0xfffffffc;
     }
   }
-  if ((trigger_condition == TRIGGER_UPKEEP) && (current_turn == player))
+  // Consume the restriction only after an actual untap step, even if upkeep
+  // is skipped. A skipped untap step does not send this event.
+  if (event == EVENT_END_OF_UNTAP_STEP && affected_card_controller == player)
   {
     instance = get_card_instance(player, card);
     result = instance->targets[1].card + -1;
@@ -937,10 +939,10 @@ int card_kefnets_last_word(int player, int card, event_t event)
       result = instance->targets[0].card;
       instance = get_card_instance(player, card);
       gain_control_permanently(player, instance->targets[0].player, result);
+      result = create_legacy_effect(player, card, hou_finality_effect);
+      instance = get_card_instance(player, result);
+      instance->targets[1].card = 1;
     }
-    result = create_legacy_effect(player, card, hou_finality_effect);
-    instance = get_card_instance(player, result);
-    instance->targets[1].card = 1;
     kill_card(player, card, KILL_DESTROY);
   }
   return generic_spell(player, card, event, 0x81, &td,

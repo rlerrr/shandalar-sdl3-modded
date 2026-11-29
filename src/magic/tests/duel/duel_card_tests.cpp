@@ -5161,3 +5161,60 @@ TEST(DISABLED_ConditionalXReject, SecondCastBeforeFinish) {
   duel_test_x_if_offered(0,s,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_test_cast(s);duel_test_cast(s);
 }
 TEST(DISABLED_PendingSpellTargetsReject, HandCardIsNotAPendingSpell) {auto s=conditional_x_reject_fixture();duel_test_spell_target_count(s);}
+
+TEST(NextUntapRestriction, SharedFinalityExpiresAfterOneActualUntapAcrossUpkeepHistories) {
+  for(int owner:{0,1})for(int csvid:{17190,17094,17209,17149,17164})for(bool skip_upkeep:{false,true}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" csvid="<<csvid<<" skip_upkeep="<<skip_upkeep);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    for(int p:{0,1})for(int i=0;i<8;++i)duel_test_add(p,DUEL_ZONE_LIBRARY,91,0);
+    auto land0=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,DUEL_STATE_TAPPED);
+    auto land1=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,126,DUEL_STATE_TAPPED);
+    auto ring=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,230,DUEL_STATE_TAPPED);
+    auto other_land=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,91,DUEL_STATE_TAPPED);
+    auto other_ring=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,230,0);
+    if(skip_upkeep)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,7048,0); // Eon Hub: engine skips upkeep.
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0);
+    duel_test_prepare_fixture();
+    if(csvid==17164)duel_test_decision(DUEL_CHOICE_TARGET,owner,other_ring.player,other_ring.card);
+    if(csvid==17149)duel_test_decision(DUEL_CHOICE_ZONE,0,-1,-1); // Exile-list notice.
+    ASSERT_TRUE(duel_test_cast(source));duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(1-owner));ASSERT_TRUE(duel_test_upkeep_step(1-owner));
+    EXPECT_FALSE(duel_test_inspect(other_land).tapped);EXPECT_TRUE(duel_test_inspect(land0).tapped);
+    duel_test_advance_turn();
+    auto ready=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto two_untaps=[&](){
+      ASSERT_TRUE(duel_test_untap_step(owner));
+      EXPECT_TRUE(duel_test_inspect(land0).tapped);EXPECT_TRUE(duel_test_inspect(land1).tapped);
+      EXPECT_FALSE(duel_test_inspect(ring).tapped);ASSERT_TRUE(duel_test_upkeep_step(owner));
+      duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(1-owner));ASSERT_TRUE(duel_test_upkeep_step(1-owner));
+      duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(owner));
+      EXPECT_FALSE(duel_test_inspect(land0).tapped);EXPECT_FALSE(duel_test_inspect(land1).tapped);
+      ASSERT_TRUE(duel_test_upkeep_step(owner));EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    two_untaps();auto completed=observable_state();
+    duel_test_restore(ready.get());duel_test_ai_roundtrip();two_untaps();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(NextUntapRestriction, SkippingTheWholeStepDoesNotConsumeTheRestriction) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto land=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,DUEL_STATE_TAPPED);
+    auto stasis=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,233,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,17209,0); // Rhonas's Last Stand.
+    auto bounce=duel_test_add(owner,DUEL_ZONE_HAND,585,0);
+    duel_test_prepare_fixture();ASSERT_TRUE(duel_test_cast(source));duel_test_resolve();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(1-owner));
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(owner));EXPECT_TRUE(duel_test_inspect(land).tapped);
+    duel_test_set_mana(owner,2,2);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,stasis.player,stasis.card);
+    ASSERT_TRUE(duel_test_cast(bounce));duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(1-owner));
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(owner));EXPECT_TRUE(duel_test_inspect(land).tapped);
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(1-owner));
+    duel_test_advance_turn();ASSERT_TRUE(duel_test_untap_step(owner));EXPECT_FALSE(duel_test_inspect(land).tapped);
+    duel_test_check_invariants();
+  }
+}

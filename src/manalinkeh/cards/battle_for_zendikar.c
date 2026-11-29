@@ -1482,12 +1482,16 @@ int card_adverse_conditions(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_SPELL)
 	{
 	  card_instance_t* inst = get_card_instance(player, card);
-	  int i;
+	  int i, valid_targets = 0;
 	  for (i = 0; i < inst->number_of_targets; ++i)
 		if (validate_target(player, card, &td, i))
-		  effect_frost_titan(player, card, inst->targets[i].player, inst->targets[i].card);
+		  {
+			++valid_targets;
+			effect_frost_titan(player, card, inst->targets[i].player, inst->targets[i].card);
+		  }
 
-	  generate_token_by_id(player, card, CARD_ID_ELDRAZI_SCION);
+	  if (inst->number_of_targets == 0 || valid_targets > 0)
+		generate_token_by_id(player, card, CARD_ID_ELDRAZI_SCION);
 
 	  kill_card(player, card, KILL_DESTROY);
 	}

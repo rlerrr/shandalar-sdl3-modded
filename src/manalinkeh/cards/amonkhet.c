@@ -5383,15 +5383,17 @@ int card_synchronized_strike(int player, int card, event_t event)
       {
         check_special_flags2(player, card, 0x8000);
       }
-      if (new_pick_target(&td, "TARGET_CREATURE", 0, 0) != 0)
+      int first_selected = new_pick_target(&td, "TARGET_CREATURE", 0, 0);
+      if (first_selected)
       {
         state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
       }
       if (can_target(&td) != 0)
       {
-        new_pick_target(&td, "TARGET_CREATURE", 1, 0);
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
+        new_pick_target(&td, "TARGET_CREATURE", instance->number_of_targets, 0);
       }
+      if (first_selected)
+        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
     }
   }
   else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))

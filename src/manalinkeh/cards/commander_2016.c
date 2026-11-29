@@ -696,6 +696,7 @@ Draw a card.
 		default_test_definition(&test, TYPE_CREATURE);
 		new_manipulate_all(player, card, ANYBODY, &test, ACT_UNTAP);
 		create_legacy_effect(player, card, &benefactors_draught_legacy);
+		draw_a_card(player);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
