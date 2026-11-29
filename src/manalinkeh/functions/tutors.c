@@ -301,6 +301,19 @@ void descending_qsort_on_player(int number, target_t *array)
   return;
 }
 
+// Preserve selection order/counts, but remember physical cards across responses.
+// Pair these targets with validate_target_from_grave_source(), not the IID validator.
+int select_multiple_cards_from_graveyard_source(int player, int targ_player, int must_select_all,
+                                               int ai_selection_mode, test_definition_t* test,
+                                               int max_targets, target_t* ret_location)
+{
+  int chosen = select_multiple_cards_from_graveyard(player, targ_player, must_select_all,
+                                                   ai_selection_mode, test, max_targets, ret_location);
+  for (int i = 0; i < chosen; ++i)
+    ret_location[i].card = graveyard_source[targ_player][ret_location[i].player];
+  return chosen;
+}
+
 int spell_return_up_to_n_target_cards_from_your_graveyard_to_your_hand(int player, int card, event_t event, int max_cards, test_definition_t* test, int dont_kill_self)
 {
   if (event == EVENT_CAN_CAST)
@@ -309,7 +322,7 @@ int spell_return_up_to_n_target_cards_from_your_graveyard_to_your_hand(int playe
   if (event == EVENT_CAST_SPELL && affect_me(player, card))
 	{
 	  card_instance_t* instance = get_card_instance(player, card);
-	  int num_chosen = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, test, max_cards, &instance->targets[0]);
+	  int num_chosen = select_multiple_cards_from_graveyard_source(player, player, 0, AI_MAX_VALUE, test, max_cards, &instance->targets[0]);
 	  if (num_chosen < max_cards)
 		ai_modifier += (player == AI ? -24 : 24) * (max_cards - num_chosen);
 	}
@@ -322,7 +335,7 @@ int spell_return_up_to_n_target_cards_from_your_graveyard_to_your_hand(int playe
 		if (instance->targets[i].card != -1)
 		  {
 			++num_targeted;
-			if ((selected = validate_target_from_grave(player, card, player, i)) != -1)
+			if ((selected = validate_target_from_grave_source(player, card, player, i)) != -1)
 			  {
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 				++num_validated;

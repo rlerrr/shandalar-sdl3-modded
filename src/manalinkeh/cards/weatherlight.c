@@ -3399,7 +3399,7 @@ Return X target creature cards from your graveyard to your hand. You lose X life
 		}
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_CREATURE, buf);
-		instance->info_slot = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &this_test, max_cards, &instance->targets[0]);
+		instance->info_slot = select_multiple_cards_from_graveyard_source(player, player, 0, AI_MAX_VALUE, &this_test, max_cards, &instance->targets[0]);
 		int amount = MAX(0, (instance->info_slot + true_get_updated_casting_cost(player, card, -1, event, -1)));
 		if (instance->info_slot > 0){
 			charge_mana(player, COLOR_COLORLESS, amount);
@@ -3408,7 +3408,7 @@ Return X target creature cards from your graveyard to your hand. You lose X life
 	if (event == EVENT_RESOLVE_SPELL){
 		int i, num_validated = 0;
 		for (i = 0; i < instance->info_slot; ++i){
-			int selected = validate_target_from_grave(player, card, player, i);
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if (selected != -1){
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 				++num_validated;

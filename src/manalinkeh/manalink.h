@@ -1008,6 +1008,7 @@ int maze_of_ith_effect(int player, int card, int, int);
 int new_get_test_score(test_definition_t *this_test);
 void activate_oran_rief_pump(int player, int card, int color);
 int select_multiple_cards_from_graveyard(int player, int targ_player, int must_select_all /*if < 0, not enforced; but failing to select all is considered cancelling */, int ai_selection_mode, test_definition_t* this_test /*optional*/, int max_targets, target_t* ret_location);
+int select_multiple_cards_from_graveyard_source(int player, int targ_player, int must_select_all, int ai_selection_mode, test_definition_t* test, int max_targets, target_t* ret_location);
 void descending_insertion_sort_on_player(int number, target_t* array);	// Simple n^2 insertion sort on array[number].player, descending.  Poorly suited if number is greater than about 30.
 int suspend_a_card(int player, int card, int, int, int);
 int skip_next_turn(int player, int card, int);

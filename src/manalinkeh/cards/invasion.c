@@ -3415,13 +3415,13 @@ int card_restock(int player, int card, event_t event){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		card_instance_t* instance = get_card_instance(player, card);
-		select_multiple_cards_from_graveyard(player, player, -1, AI_MAX_VALUE, NULL, 2, &instance->targets[0]);
+		select_multiple_cards_from_graveyard_source(player, player, -1, AI_MAX_VALUE, NULL, 2, &instance->targets[0]);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL){
 		int i, num_validated = 0;
 		for (i = 0; i < 2; ++i){
-			int selected = validate_target_from_grave(player, card, player, i);
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if (selected != -1){
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 				++num_validated;

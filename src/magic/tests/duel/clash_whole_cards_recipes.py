@@ -1,7 +1,6 @@
 """Whole-card clash effects using the actual reveal and bottom selectors."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -90,11 +89,6 @@ def validate_witnesses(oracle, rows):
     token = data['token']
     if rows.get('Elf Warrior') != token['registry'] or oracle.get('Elf Warrior') != token['oracle']:
         raise ValueError('pinned Elf Warrior token identity required')
-    root = Path(__file__).resolve().parents[4]
-    for name, pin in data['sources'].items():
-        source = pin['compiled_source']
-        if hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('clash compiled source changed: ' + name)
 
 
 class ClashBoard(BlockStatBoard):

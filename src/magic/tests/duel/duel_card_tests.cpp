@@ -4116,6 +4116,65 @@ TEST(ScavengeTiming, ConsecutiveActivationsKeepIndependentRecipientsAndAmounts) 
   }
 }
 
+TEST(GraveyardTargets, SelectedCopiesKeepTheirIdentityAcrossResponsesAndSnapshots) {
+  for (int owner : {0, 1}) for (int response = 0; response < 3; ++response) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " response=" << response);
+    duel_test_reset(9019);
+    if (response == 1) duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 91, 0);
+    auto selected = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    auto unselected = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 11485, 0);
+    auto reclaim = duel_test_add(owner, DUEL_ZONE_HAND, 3544, 0);
+    DuelTestRef scour{owner, -1};
+    if (response == 2) {
+      scour = duel_test_add(owner, DUEL_ZONE_HAND, 12276, 0);
+      duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+      duel_test_add(owner, DUEL_ZONE_LIBRARY, 126, 0);
+    }
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_host_present_ai_dialogs(1);
+    for (int color = 0; color < 6; ++color) duel_test_set_mana(owner, color, 10);
+    int selected_identity = graveyard_source[owner][selected.card];
+    int unselected_identity = graveyard_source[owner][unselected.card];
+    ASSERT_NE(selected_identity, unselected_identity);
+    duel_test_decision(DUEL_CHOICE_ZONE, owner, -3, 106);
+    duel_test_decision(DUEL_CHOICE_ZONE, owner, -1, -1); // Select only the first copy.
+    ASSERT_TRUE(duel_test_cast(source));
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    ASSERT_EQ(duel_test_finish_choice_plan(), 0);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      if (response == 2) {
+        // Reclaim resolves first, then Scour mills that selected card back into
+        // the graveyard before the original recovery spell resolves.
+        duel_test_decision(DUEL_CHOICE_TARGET, owner, owner, -1);
+        ASSERT_TRUE(duel_test_cast_response(scour));
+      }
+      duel_test_decision(DUEL_CHOICE_ZONE, owner, -3, response == 1 ? 91 : 106);
+      ASSERT_TRUE(duel_test_cast_response(reclaim));
+      duel_test_resolve_response();
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), response == 0 ? 0 : 1);
+      if (response == 1) {
+        EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_HAND, 0), 106);
+        EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, 0), 91);
+      } else if (response == 2) {
+        EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_HAND, 0), 126);
+        EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 2), 106);
+        EXPECT_NE(graveyard_source[owner][2], selected_identity);
+      } else {
+        EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, 0), 106);
+      }
+      EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 106);
+      EXPECT_EQ(graveyard_source[owner][0], unselected_identity);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.
