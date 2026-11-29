@@ -2057,7 +2057,7 @@ Shuffle a card from your hand into your library. If you do, draw two cards at th
 	if( event == EVENT_RESOLVE_SPELL){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ANY, "Select a card to shuffle into deck.");
-		int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MIN_VALUE, -1, &this_test);
+		int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &this_test);
 		if( selected > -1 ){
 			shuffle_into_library(player, selected);
 			cantrip(player, card, 2);

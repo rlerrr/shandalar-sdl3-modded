@@ -1323,7 +1323,9 @@ int legacy_effect_activated(int player, int card, event_t event){
 #ifdef MANALINKEH_STATIC
 	// Wasm function pointers are table indices, including values below 4096.
 	// Keep the original Nafs Asp record distinct from callback-based effects.
-	if (instance->internal_card_id == LEGACY_EFFECT_ACTIVATED){
+	if (instance->internal_card_id == LEGACY_EFFECT_ACTIVATED
+		|| (instance->internal_card_id == activation_card
+			&& instance->original_internal_card_id == LEGACY_EFFECT_ACTIVATED)){
 		return legacy_effect_custom(player, card, event);
 #else
 	if (instance->info_slot > 4096){
@@ -15175,6 +15177,7 @@ int granted_generic_activated_ability(int granting_player, int granting_card, in
       mode = mode | 4;
       td->flags = td->flags | 5;
       cless = get_updated_equip_cost(granted_to_player, granted_to_card, cless);
+      mode |= GAA_DO_NOT_RECALCULATE_ACTIVATION_COST;
     }
     if (mode & 4U)
     {
@@ -15419,6 +15422,7 @@ int granted_generic_activated_ability(int granting_player, int granting_card, in
   {
     mode = mode | 4;
     cless = get_updated_equip_cost(granted_to_player, granted_to_card, cless);
+    mode |= GAA_DO_NOT_RECALCULATE_ACTIVATION_COST;
   }
   if ((mode & 0x800U) == 0)
   {

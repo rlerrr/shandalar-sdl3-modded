@@ -1839,7 +1839,7 @@ Each player puts a creature card from his or her graveyard onto the battlefield.
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
 		APNAP(p, {
 			if (count_graveyard_by_type(p, TYPE_CREATURE)){
-				if (select_target_from_grave_source(p, card, p, SFG_NOTARGET, AI_MAX_CMC, &test, p) < 0){ spell_fizzled = 1; }
+				if (select_target_from_grave_source(p, card, p, SFG_NOTARGET | SFG_CANNOT_CANCEL, AI_MAX_CMC, &test, p) < 0){ spell_fizzled = 1; }
 			}
 		});
 		APNAP(p, {

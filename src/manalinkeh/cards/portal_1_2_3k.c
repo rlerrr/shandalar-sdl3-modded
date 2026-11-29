@@ -220,7 +220,7 @@ int card_cruel_tutor(int player, int card, event_t event){
 	if(event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ANY, "Select a card to put on top of deck.");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_DECK, 0, AI_MAX_VALUE, &this_test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_DECK, 1, AI_MAX_VALUE, &this_test);
 		lose_life(player, 2);
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -2853,7 +2853,7 @@ Search your library for a card and put that card into your hand, then shuffle yo
 	if(event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ANY, "Select a card.");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
 		lose_life(player, 3);
 		kill_card(player, card, KILL_DESTROY);
 	}

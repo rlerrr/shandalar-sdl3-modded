@@ -1577,7 +1577,7 @@ int card_evershrike(int player, int card, event_t event){
 			this_test.cmc_flag = 3;
 			this_test.zone = TARGET_ZONE_HAND;
 			if( check_battlefield_for_special_card(player, card, player, 0, &this_test) ){
-				int result = new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_VALUE, &this_test);
+				int result = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &this_test);
 				if( result >= 0 ){
 					put_into_play_aura_attached_to_target(player, result, player, card);
 					exile_me = 0;

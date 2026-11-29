@@ -955,7 +955,7 @@ At the beginning of your upkeep, you may pay 2 life. If you do, search your libr
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ANY, "Select a card to put on top of your deck.");
 
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_DECK, 0, AI_MAX_VALUE, &test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_DECK, 1, AI_MAX_VALUE, &test);
 	}
 
 	return bringers(player, card, event);

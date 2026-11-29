@@ -1805,7 +1805,7 @@ int card_johnny_combo_player(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_ACTIVATION)
   {
     new_default_test_definition(&test, 0xff, "Select a card.");
-    new_global_tutor(player, player, 1, 1, 0, 1, &test);
+    new_global_tutor(player, player, 1, 1, 1, 1, &test);
   }
   result = generic_activated_ability(player, card, event, 0, 4, 0, 0, 0, 0, 0, 0, NULL, NULL);
   return result;

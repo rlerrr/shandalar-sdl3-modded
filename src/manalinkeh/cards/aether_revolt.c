@@ -6,7 +6,7 @@ static void av_free_spell(int player, int card, int max_cmc);
 
 // Functions
 
-static char *non_mana_source(int who_chooses, int player, int card);
+static const char *non_mana_source(int who_chooses, int player, int card, int source_player, int source_card);
 static int aer_implement(int player, int card, event_t event);
 #ifndef SHANDALAR
 static void av_free_spell(int player, int card, int max_cmc);
@@ -47,7 +47,7 @@ static void av_free_spell(int player, int card, int max_cmc)
 #endif
 
 /* ManalinkEh 2022: 0x20ba7d0; original cards/aether_revolt.c:120. */
-static char *non_mana_source(int who_chooses, int player, int card)
+static const char *non_mana_source(int who_chooses, int player, int card, int source_player, int source_card)
 {
   card_instance_t *instance;
   char *error;
@@ -74,7 +74,7 @@ static void modify_cost_for_improvise(int player, int card, event_t event)
   if (player == 1)
   {
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)non_mana_source;
+    td.extra = target_predicate_extra(non_mana_source);
   }
   td.allowed_controller = player;
   cost_or_id = get_id(player, card);
@@ -3220,7 +3220,7 @@ int card_indomitable_creativity(int player, int card, event_t event)
   {
     td.preferred_controller = 1;
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)not_indestructible;
+    td.extra = target_predicate_extra(not_indestructible);
   }
   if (event == EVENT_CAN_CAST)
     return generic_spell(player, card, EVENT_CAN_CAST, 5, &td, NULL, 1, NULL);
@@ -4223,7 +4223,7 @@ int card_monstrous_onslaught(int player, int card, event_t event)
     td.preferred_controller = 1 - player;
     td.illegal_abilities = get_protections_from(player, card);
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)not_indestructible;
+    td.extra = target_predicate_extra(not_indestructible);
   }
   card_instance_t *instance = get_card_instance(player, card);
   if (event == EVENT_CAN_CAST)
@@ -5104,7 +5104,7 @@ int card_release_the_gremlins(int player, int card, event_t event)
     td.allow_cancel = 3;
     td.illegal_abilities = get_protections_from(1, card);
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)not_indestructible;
+    td.extra = target_predicate_extra(not_indestructible);
   }
   card_instance_t *instance = get_card_instance(player, card);
   if (event == EVENT_CAN_CAST)

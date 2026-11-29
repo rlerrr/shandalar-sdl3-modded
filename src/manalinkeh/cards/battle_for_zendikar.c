@@ -3809,7 +3809,7 @@ int card_greenwarden_of_murasa(int player, int card, event_t event)
 	{
 	  test_definition_t test;
 	  default_test_definition(&test, TYPE_ANY);
-	  new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+	  new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, event == EVENT_ETB_ABILITY ? 0 : 1, AI_MAX_VALUE, &test);
 	}
 
   return 0;

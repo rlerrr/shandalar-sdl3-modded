@@ -138,7 +138,7 @@ int check_for_equipment_targets_custom(int player, int card, target_definition_t
 
 int get_updated_equip_cost(int player, int card, int equip_cost)
 {
-  int new_cost = get_cost_mod_for_activated_abilities(player, card, equip_cost, 0, 0, 0, 0, 0);
+  int reduction = 0;
   int art_count = 0;
   int puresteel = 0;
   for (int count = 0; count < active_cards_count[player]; ++count)
@@ -150,19 +150,16 @@ int get_updated_equip_cost(int player, int card, int equip_cost)
           if ((get_id(player, count) == CARD_ID_AURIOK_STEELSHAPER
                || (get_id(player, count) == CARD_ID_NAHIRI_STORM_OF_STONE && current_turn == player))
               && !is_humiliated(player, count, AL_STATIC))
-            --new_cost;
+            ++reduction;
           if (get_id(player, count) == CARD_ID_PURESTEEL_PALADIN && !is_humiliated(player, count, AL_STATIC))
             puresteel = 1;
         }
-      if (new_cost < 1)
-        break;
-      if (puresteel && art_count > 2)
-        {
-          new_cost = 0;
-          break;
-        }
     }
-  return new_cost;
+  if (puresteel && art_count > 2)
+    equip_cost = 0;
+  int new_cost = get_cost_mod_for_activated_abilities(player, card, equip_cost, 0, 0, 0, 0, 0)
+                 - reduction;
+  return new_cost < 0 ? 0 : new_cost;
 }
 
 int can_activate_basic_equipment(int player, int card, event_t event, int equip_cost)
@@ -177,7 +174,7 @@ int can_activate_basic_equipment(int player, int card, event_t event, int equip_
       && can_use_activated_abilities(player, card))
     {
       int new_cost = get_updated_equip_cost(player, card, equip_cost & 0xff);
-      if (has_mana_for_activated_ability(player, card, new_cost, cl[1], cl[2], cl[3], cl[4], cl[5]))
+      if (has_mana_multi(player, new_cost, cl[1], cl[2], cl[3], cl[4], cl[5]))
         {
           td.flags |= 5;
           return can_target(&td);
@@ -393,7 +390,7 @@ static int can_activate_basic_equipment_impl(int player, int card, event_t event
       can_use_activated_abilities(player, card))
   {
     int cost = get_updated_equip_cost(player, card, equip_cost & 0xff);
-    if (has_mana_for_activated_ability(player, card, cost, cl[1], cl[2], cl[3], cl[4], cl[5]))
+    if (has_mana_multi(player, cost, cl[1], cl[2], cl[3], cl[4], cl[5]))
       return check_for_equipment_targets_impl(player, card, td);
   }
   return 0;

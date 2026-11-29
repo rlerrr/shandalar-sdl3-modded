@@ -1,6 +1,6 @@
 #include "manalink.h"
 
-static char *not_already_dying(int who_chooses, int player, int card);
+static const char *not_already_dying(int who_chooses, int player, int card, int source_player, int source_card);
 int card_treetop_rangers(int,int,event_t);
 
 /* Canonical recovered helper declarations. */
@@ -2868,7 +2868,7 @@ int seize_the_soul_legacy(int player, int card, event_t event){
 }
 
 /* ManalinkEh 2022: 0x252a420; original cards/guildpact.c:2767. */
-static char *not_already_dying(int who_chooses, int player, int card)
+static const char *not_already_dying(int who_chooses, int player, int card, int source_player, int source_card)
 {
   card_instance_t *instance;
   char *rejection_reason;
@@ -2924,7 +2924,7 @@ int card_seize_the_soul(int player, int card, event_t event){
 			default_target_definition(player, card, &td1, TYPE_CREATURE );
 			td1.allow_cancel = 0;
 			td1.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-			td1.extra = (intptr_t)not_already_dying;
+			td1.extra = target_predicate_extra(not_already_dying);
 			if( can_target(&td1) && pick_target(&td1, "TARGET_CREATURE") ){
 				create_targetted_legacy_effect(player, card, &seize_the_soul_legacy, instance->targets[0].player, instance->targets[0].card);
 				kill_card(player, card, KILL_EXILE);

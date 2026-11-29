@@ -1971,7 +1971,7 @@ int* UnorderedMapIntInt_set(UnorderedMapIntInt* m, int key);	// Returns a pointe
 void UnorderedMapIntInt_delete(UnorderedMapIntInt* m);	// Destroys the map described by m.
 
 /* Interfaces recovered from October 2022 DWARF. */
-char *not_indestructible(int who_chooses, int player, int card);
+const char *not_indestructible(int who_chooses, int player, int card, int source_player, int source_card);
 color_test_t basic_subtype_to_color_test(subtype_t subtype);
 int blossoming_calm_effect(int player, int card, event_t event);
 int bonus_round_legacy(int player, int card, event_t event);

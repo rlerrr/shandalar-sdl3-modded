@@ -282,7 +282,8 @@ When ~ enters the battlefield, return target instant or sorcery card from your g
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_SPELL, "Select target Instant or Sorcery card.");
 		if( new_special_count_grave(player, &this_test) && ! graveyard_has_shroud(player) ){
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND,
+				get_id(player, card) != CARD_ID_MNEMONIC_WALL, AI_MAX_VALUE, &this_test);
 		}
 	}
 

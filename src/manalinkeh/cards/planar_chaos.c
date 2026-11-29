@@ -1737,7 +1737,7 @@ int card_fungal_behemoth(int player, int card, event_t event)
   return result;
 }
 
-static const char* is_permanent_or_suspend_legacy(int who_chooses, int player, int card){
+static const char* is_permanent_or_suspend_legacy(int who_chooses, int player, int card, int source_player, int source_card){
 	if( is_what(player, card, TYPE_PERMANENT) ){
 		return NULL;
 	}
@@ -1786,7 +1786,7 @@ int card_fury_charm(int player, int card, event_t event)
     default_target_definition(player, card, &td2, 199);
     td2.preferred_controller = 2;
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)is_permanent_or_suspend_legacy;
+    td.extra = target_predicate_extra(is_permanent_or_suspend_legacy);
     get_card_instance(player, card);
     if (basic_spell(player, card, EVENT_CAN_CAST) != 0)
     {
@@ -1815,7 +1815,7 @@ int card_fury_charm(int player, int card, event_t event)
       default_target_definition(player, card, &td2, 199);
       td2.preferred_controller = 2;
       td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-      td.extra = (intptr_t)is_permanent_or_suspend_legacy;
+      td.extra = target_predicate_extra(is_permanent_or_suspend_legacy);
       instance = get_card_instance(player, card);
       if ((card == affected_card) && (player == affected_card_controller))
       {
@@ -1888,7 +1888,7 @@ int card_fury_charm(int player, int card, event_t event)
     default_target_definition(player, card, &td2, 199);
     td2.preferred_controller = 2;
     td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.extra = (intptr_t)is_permanent_or_suspend_legacy;
+    td.extra = target_predicate_extra(is_permanent_or_suspend_legacy);
     instance = get_card_instance(player, card);
     if (event == EVENT_RESOLVE_SPELL)
     {

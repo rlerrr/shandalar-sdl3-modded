@@ -5552,7 +5552,7 @@ Search your library for a Trap card, reveal it, and put it into your hand. Then 
 		test_definition_t test;
 		new_default_test_definition(&test, 0, "Select a Trap card.");
 		test.subtype = SUBTYPE_TRAP;
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return basic_spell(player, card, event);

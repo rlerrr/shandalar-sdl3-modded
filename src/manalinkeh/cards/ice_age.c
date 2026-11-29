@@ -3550,7 +3550,7 @@ int card_fiery_justice(int player, int card, event_t event){
  * |T: Add |G to your mana pool. */
 
 /* ManalinkEh 2022: 0x23ed060; original cards/ice_age.c:3254. */
-char *not_indestructible(int who_chooses, int player, int card)
+const char *not_indestructible(int who_chooses, int player, int card, int source_player, int source_card)
 {
   int result;
   char *error;
@@ -5751,7 +5751,8 @@ int card_jesters_cap(int player, int card, event_t event){
 				test_definition_t this_test;
 				new_default_test_definition(&this_test, TYPE_ANY, msg);
 				this_test.qty = amount;
-				new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_RFG, 0, AI_MAX_VALUE, &this_test);
+				this_test.no_shuffle = 1;
+				new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_RFG, 1, AI_MAX_VALUE, &this_test);
 			}
 			shuffle(instance->targets[0].player);
 		}

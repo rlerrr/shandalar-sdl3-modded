@@ -1685,7 +1685,7 @@ Search your library for a card and put that card into your hand. Then shuffle yo
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ANY, "Select a card.");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
 		kill_card(player, card, KILL_DESTROY);
 	}
 

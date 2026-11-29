@@ -23,7 +23,12 @@ static int generic_splicer(int player, int card, event_t event, int pow, int tou
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
-		generate_tokens_by_id(player, card, CARD_ID_GOLEM, golems);
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_GOLEM, &token);
+		token.qty = golems;
+		token.action = TOKEN_ACTION_ADD_SUBTYPE;
+		token.action_argument = SUBTYPE_PHYREXIAN;
+		generate_token(&token);
 	}
 
 	return boost_creature_type(player, card, event, SUBTYPE_GOLEM, pow, tou, keyword, BCT_CONTROLLER_ONLY | BCT_INCLUDE_SELF);

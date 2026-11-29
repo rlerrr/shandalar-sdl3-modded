@@ -1236,7 +1236,17 @@ static int activate_cards_in_hand(int player, int card, event_t event)
       {
         instance->targets[2].player = mode;
         instance->targets[2].card = graveyard[selected];
-        if (paid == GAPAID_REMOVE)
+        if (paid == GAPAID_REMOVE
+            && (mode & (GA_RETURN_TO_HAND | GA_RETURN_TO_PLAY | GA_UNEARTH | GA_PUT_ON_TOP_OF_DECK)))
+        {
+          // Returning the source is the effect, not a cost.  Preserve its
+          // identity so a response that moves it prevents the return.
+          instance->targets[3].player = selected;
+          instance->targets[3].card = source;
+          instance->targets[4].player = GAPAID_REMOVE;
+          instance->targets[4].card = get_card_instance(player, fake)->info_slot;
+        }
+        else if (paid == GAPAID_REMOVE)
           remove_card_from_grave(player, selected);
         else if (paid == GAPAID_EXILE)
           rfg_card_from_grave(player, selected);
@@ -1286,7 +1296,17 @@ static int activate_cards_in_hand(int player, int card, event_t event)
         hand->info_slot = 1;
       return 0;
     }
+    if (instance->targets[4].player == GAPAID_REMOVE)
+    {
+      int selected = find_in_graveyard_by_source(player, instance->targets[3].card,
+                                                instance->targets[3].player);
+      if (selected < 0)
+        return 0;
+      remove_card_from_grave(player, selected);
+    }
     int added = add_card_to_hand(player, iid);
+    if (instance->targets[4].player == GAPAID_REMOVE)
+      get_card_instance(player, added)->info_slot = instance->targets[4].card;
     add_state(player, added, STATE_INVISIBLE);
     --hand_count[player];
     if (mode & GA_BASIC)

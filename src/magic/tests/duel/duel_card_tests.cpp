@@ -1471,7 +1471,7 @@ TEST(DISABLED_LinkedExileInputReject, SecondNotice) {
   duel_host_choose(DUEL_CHOICE_DIALOG,0,"No Card cards have been exiled by Test Source.",0,nullptr,nullptr);
   duel_host_choose(DUEL_CHOICE_DIALOG,0,"No Card cards have been exiled by Test Source.",0,nullptr,nullptr);
 }
-TEST(SearchObservation, ImpossibleRequiredSelectionPreservesTheIncorrectPolicyAndPredicate) {
+TEST(SearchObservation, QualitySearchAllowsFailingToFindWithoutChangingPredicate) {
   Refs refs; load_fixture(refs,"stocked_zones",123);
   auto source=duel_test_add(0,DUEL_ZONE_HAND,10692,0); // Trapmaker's Snare.
   duel_test_prepare_fixture(); duel_host_observe_zone_legality(1);
@@ -1479,8 +1479,8 @@ TEST(SearchObservation, ImpossibleRequiredSelectionPreservesTheIncorrectPolicyAn
   duel_test_decision(DUEL_CHOICE_ZONE,0,-5,106); // No Trap in this library.
   duel_test_resolve();
   EXPECT_EQ(duel_test_finish_choice_plan(),0);
-  EXPECT_EQ(duel_test_offered_selection_required(),1);
-  EXPECT_EQ(duel_test_forced_zone_choices(),1);
+  EXPECT_EQ(duel_test_offered_selection_required(),0);
+  EXPECT_EQ(duel_test_forced_zone_choices(),0);
   EXPECT_EQ(duel_test_offered_count(),7);
   for(int c=0;c<duel_test_offered_count();++c) EXPECT_EQ(duel_test_offered_legal(c),0);
   EXPECT_EQ(duel_test_zone_count(0,DUEL_ZONE_LIBRARY),7);
@@ -3489,7 +3489,7 @@ TEST(LinkedSliverLegacy, PaidEntryBothControllersQueryPurityAndReplay) {
     duel_test_refresh();
     ASSERT_EQ(duel_test_stack_size(), 0);
     EXPECT_EQ(duel_test_inspect(slivers[actor]).power, 1);
-    // Raw card cases retain the Oracle pump-result assertion; this test certifies transport.
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 2);
     EXPECT_EQ(duel_test_inspect(slivers[1-actor]).toughness, 1);
     EXPECT_EQ(duel_test_inspect(armor).toughness, 2);
     const std::string resolved = observable_state();
@@ -3541,7 +3541,7 @@ TEST(LinkedSliverLegacy, ProviderRemovalPreservesPaidActivationAndReplay) {
     ASSERT_EQ(duel_test_stack_size(), 0);
     EXPECT_TRUE(duel_test_inspect(slivers[actor]).in_play);
     EXPECT_EQ(duel_test_inspect(slivers[actor]).power, 1);
-    // Raw card cases retain the Oracle pump-result assertion; this test certifies transport.
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 2);
     EXPECT_EQ(duel_test_inspect(slivers[owner]).toughness, 1);
     EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
     const std::string resolved = observable_state();
@@ -3729,6 +3729,64 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
       if (replay) EXPECT_EQ(observable_state(),completed);
       else completed=observable_state();
     }
+  }
+}
+
+TEST(EquipmentCosts, ZeroEquipAndMetalcraftApplyTaxAndReductionOnce) {
+  for (int owner : {0, 1}) for (int metalcraft : {0, 1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    auto equipment = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, metalcraft ? 11195 : 7557, 0);
+    auto bear = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 6616, 0); // Auriok Steelshaper.
+    duel_test_add(1-owner, DUEL_ZONE_BATTLEFIELD, 7975, 0); // Suppression Field.
+    if (metalcraft) {
+      duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11667, 0); // Puresteel Paladin.
+      duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11586, 0);
+      duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11586, 0);
+    }
+    duel_test_prepare_fixture();
+    EXPECT_FALSE(duel_test_can_activate(equipment));
+    duel_test_set_mana(owner, 0, 1);
+    ASSERT_TRUE(duel_test_can_activate(equipment));
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, bear.player, bear.card);
+    ASSERT_TRUE(duel_test_activate(equipment));
+    EXPECT_EQ(duel_test_mana(owner, 0), 0);
+    duel_test_resolve();
+    duel_test_refresh();
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_inspect(bear).power, metalcraft ? 2 : 3);
+    EXPECT_EQ(duel_test_inspect(bear).toughness, metalcraft ? 5 : 2);
+  }
+}
+
+TEST(GraveyardReturnBridge, ExiledSourceDoesNotReturnAnotherCopy) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 11165, 0);
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 11165, 0);
+    auto purify = duel_test_add(owner, DUEL_ZONE_HAND, 12046, 0);
+    duel_test_prepare_fixture();
+    duel_test_prepare_graveyard_abilities();
+    duel_test_set_mana(owner, 0, 1);
+    duel_test_set_mana(owner, 1, 1);
+    duel_test_set_mana(owner, 5, 1);
+    duel_host_present_ai_dialogs(1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+    ASSERT_EQ(duel_test_activate_graveyard(source), 1);
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 2);
+    duel_test_decision(DUEL_CHOICE_ZONE, owner, 0, -1);
+    ASSERT_TRUE(duel_test_cast(purify));
+    ASSERT_EQ(duel_test_stack_size(), 2);
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), 11165);
+    EXPECT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 11165);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 1);
   }
 }
 

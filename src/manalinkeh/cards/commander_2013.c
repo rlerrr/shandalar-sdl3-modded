@@ -84,7 +84,7 @@ int card_tempt_with_immortality(int player, int card, event_t event){
 		int returned[2] = {-1};
 		APNAP(p,{
 					if( count_graveyard_by_type(p, TYPE_CREATURE) ){
-						returned[p] = new_global_tutor(p, p, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_CMC, &this_test);
+						returned[p] = new_global_tutor(p, p, TUTOR_FROM_GRAVE, TUTOR_PLAY, p == player, AI_MAX_CMC, &this_test);
 					}
 				};
 		);

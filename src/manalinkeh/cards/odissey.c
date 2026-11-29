@@ -541,7 +541,7 @@ When ~ enters the battlefield, you may return target enchantment card from your 
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select target enchantment card.");
 		if( count_graveyard_by_type(player, TYPE_ENCHANTMENT) && ! graveyard_has_shroud(player) ){
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 		}
 	}
 
@@ -2622,7 +2622,7 @@ Search your library for a card and put that card into your graveyard. Then shuff
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ANY, "Select a card to put into your graveyard.");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_GRAVE, 0, AI_GOOD_TO_PUT_IN_GRAVE, &this_test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_GRAVE, 1, AI_GOOD_TO_PUT_IN_GRAVE, &this_test);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2734,7 +2734,7 @@ Search target player's library for a card and exile it. Then that player shuffle
 		if( valid_target(&td) ){
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_ANY, "Select a card to exile.");
-			new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_RFG, 0, AI_MAX_VALUE, &this_test);
+			new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_RFG, 1, AI_MAX_VALUE, &this_test);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

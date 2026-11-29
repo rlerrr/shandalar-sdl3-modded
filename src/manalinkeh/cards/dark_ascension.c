@@ -1857,7 +1857,7 @@ Flashback |7|B (You may cast this card from your graveyard for its flashback cos
 			this_test.qty = 2;
 			kill_card(player, card, KILL_EXILE);
 		}
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
 		kill_card(player, card, KILL_DESTROY);
 	}
 

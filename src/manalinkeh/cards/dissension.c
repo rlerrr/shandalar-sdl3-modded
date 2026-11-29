@@ -4488,7 +4488,7 @@ int card_simic_basilisk(int player, int card, event_t event){
 									&td, "Select target creature with a +1/+1 counter.");
 }
 
-static const char* can_move_aura_same_controller(int who_chooses, int player, int card){
+static const char* can_move_aura_same_controller(int who_chooses, int player, int card, int source_player, int source_card){
 	int rvalue = 0;
 	set_special_flags(player, card, SF_MOVE_AURA_SAME_CONTROLLER);
 	rvalue = call_card_function(player, card, EVENT_CAN_MOVE_AURA);
@@ -4529,7 +4529,7 @@ int card_simic_guildmage(int player, int card, event_t event)
     td1.required_subtype = 0x4002;
     td1.preferred_controller = player;
     td1.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td1.extra = (intptr_t)can_move_aura_same_controller;
+    td1.extra = target_predicate_extra(can_move_aura_same_controller);
     instance = get_card_instance(player, card);
     if (event == EVENT_CAN_ACTIVATE)
     {
@@ -4659,7 +4659,7 @@ int card_simic_guildmage(int player, int card, event_t event)
     td1.required_subtype = 0x4002;
     td1.preferred_controller = player;
     td1.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td1.extra = (intptr_t)can_move_aura_same_controller;
+    td1.extra = target_predicate_extra(can_move_aura_same_controller);
     instance = get_card_instance(player, card);
   }
   counter_source_target = &td;
