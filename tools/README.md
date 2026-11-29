@@ -59,6 +59,13 @@ before the sixteen dynamic slots. It writes the C table and generated header;
 it never patches the input executable. The older CSV importer remains available
 for reproducing the 2020 table and is not the current regeneration path.
 
+Both importers correct the activation flags for Chromatic Sphere and the five
+Odyssey Eggs. Their activated effects draw cards, so the August 2026 change to
+[rule 605.1a](https://magic.wizards.com/en/news/announcements/the-hobbit-update-bulletin)
+makes them nonmana abilities. They use the stack and are unavailable during mana
+payment. Chromatic Star and Terrarion retain their mana-source flags because
+their card draws are separate triggered abilities.
+
 `carddata_2022_corrections.json` pins the reviewed Skyclave Basilica repair:
 CSVID 21990, original IID 21922, `0x42012f4a` becomes `0x02012f4a`
 (`mdfc_back_etb_tapped_land`). The handler was recovered; the source table had an

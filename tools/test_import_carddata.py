@@ -3,10 +3,17 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from import_carddata import load_handler_overrides, override_handler
+from import_carddata import load_handler_overrides, override_handler, current_activated_ability_flags
 
 
 class HandlerOverrideTest(unittest.TestCase):
+    def test_library_moving_activations_are_not_mana_payment_sources(self):
+        for csvid in (4962, 5529, 5622, 5692, 5700, 5721):
+            self.assertEqual(current_activated_ability_flags(csvid, 0x11000), 1)
+            self.assertEqual(current_activated_ability_flags(csvid, 0x11001 | 0x400), 1 | 0x400)
+        for csvid in (8501, 7984, 230, 126, -1):  # Star, Terrarion, Ring, Island, dynamic slot.
+            self.assertEqual(current_activated_ability_flags(csvid, 0x11000), 0x11000)
+
     def setUp(self):
         self.record = {"name": "Aegis Automaton", "source_address": "0x00401000",
                        "handler": "manalinkeh_card_aegis_automaton", "reason": "Existing compiled implementation"}

@@ -71,6 +71,14 @@ def override_handler(overrides, csvid, name, address, handler):
     return record["handler"]
 
 
+def current_activated_ability_flags(csvid, extra):
+    # CR 605.1a: these abilities draw as part of their effect, so they use
+    # the stack and cannot be offered as sources during mana payment.
+    if csvid in (4962, 5529, 5622, 5692, 5700, 5721):
+        return (extra & ~0x11000) | 0x1  # Remove mana flags; EA_ACT_ABILITY.
+    return extra
+
+
 def generate(source_dir):
     ct_path, ml_path = source_dir / "ct_all.csv", source_dir / "Manalink.csv"
     all_ct = [row for row in read_csv(ct_path)[1:] if row[0].isdigit()]
@@ -107,7 +115,7 @@ def generate(source_dir):
         if card is None:
             effect_ids[row[1]] = iid
         campaign_fields = campaign.get(csvid) if card is not None else None
-        extra_abilities = bits(row, 67, 32)
+        extra_abilities = current_activated_ability_flags(csvid, bits(row, 67, 32))
         expansion = number(row[108]) & 255
         if campaign_fields is not None:
             if iid > 0x3fff:

@@ -4175,6 +4175,57 @@ TEST(GraveyardTargets, SelectedCopiesKeepTheirIdentityAcrossResponsesAndSnapshot
   }
 }
 
+extern "C" int can_activate_mana_source(int, int, int);
+
+TEST(EggResponseWindows, CounteringKeepsPaidCostsAndPreventsBothManaAndDraw) {
+  for (int owner : {0, 1}) for (int id : {4962, 5529, 5622, 5692, 5700, 5721}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " id=" << id);
+    duel_test_reset(9020);
+    auto source = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, id, DUEL_STATE_UNTAPPED);
+    auto stifle = duel_test_add(1-owner, DUEL_ZONE_HAND, 6585, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_host_present_ai_dialogs(1);
+    duel_test_set_mana(owner, 0, id == 4962 ? 1 : 2);
+    duel_test_set_mana(1-owner, 2, 1);
+    EXPECT_FALSE(can_activate_mana_source(owner, source.card, 0));
+    ASSERT_TRUE(duel_test_activate(source));
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), id);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 1);
+    for (int color = 0; color < 6; ++color) EXPECT_EQ(duel_test_mana(owner, color), 0);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      ASSERT_TRUE(duel_test_cast(stifle));
+      ASSERT_EQ(duel_test_stack_size(), 2);
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 1);
+      for (int color = 0; color < 6; ++color) EXPECT_EQ(duel_test_mana(owner, color), 0);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(EggResponseWindows, SeparateDeathDrawTriggersRemainManaPaymentSources) {
+  for (int owner : {0, 1}) for (int id : {8501, 7984, 230}) {
+    duel_test_reset(9021);
+    auto source = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, id, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_test_set_mana(owner, 0, 2);
+    EXPECT_TRUE(can_activate_mana_source(owner, source.card, 0));
+    EXPECT_TRUE(duel_test_can_activate(source));
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.

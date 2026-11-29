@@ -150,28 +150,14 @@ static int od_land(int player, int card, event_t event, int color1, int color2)
 }
 
 static int od_egg(int player, int card, event_t event, int color1, int color2){
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(4), 0, NULL, NULL);
-	}
-
-	if(event == EVENT_ACTIVATE ){
-		ai_modifier += 48;
-		add_state(player, card, STATE_TAPPED);
-		generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL);
-		if( spell_fizzled == 1 ){
-			remove_state(player, card, STATE_TAPPED);
-			return 0;
-		}
-		produce_mana_tapped2(player, card, color1, 1, color2, 1);
-		kill_card(player, card, KILL_SACRIFICE);
-	}
-
+	// Drawing makes this a nonmana ability (CR 605.1a).  Only its costs
+	// happen during activation; both mana and the draw wait for resolution.
 	if( event == EVENT_RESOLVE_ACTIVATION ){
+		produce_mana(player, color1, 1);
+		produce_mana(player, color2, 1);
 		draw_cards(player, 1);
 	}
-
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL);
 }
 
 static void od_shrine(int player, int card, event_t event)

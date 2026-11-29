@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import struct
 
-from import_carddata import ROOT, VENEER_RE, c_string, load_handler_overrides
+from import_carddata import ROOT, VENEER_RE, c_string, load_handler_overrides, current_activated_ability_flags
 
 
 def extract(exe):
@@ -123,6 +123,7 @@ def generate(exe, cards_dat, output, veneer_path=None):
         if handler.startswith('manalinkeh_'):
             handlers.add(handler)
         expansion, extra = raw[66], struct.unpack_from('<I', raw, 60)[0]
+        extra = current_activated_ability_flags(csvid, extra)
         if not is_effect and str(csvid) in campaign:
             if iid > 0x3fff:
                 raise ValueError(f'Campaign card {full_name} exceeds the adventure ID field')

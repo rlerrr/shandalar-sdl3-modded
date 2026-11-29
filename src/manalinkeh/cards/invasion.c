@@ -1472,34 +1472,14 @@ int card_chromatic_sphere(int player, int card, event_t event)
    * Artifact
    * |1, |T, Sacrifice this artifact: Add one mana of any color. Draw a card. (Activate only as an instant.) */
 
-	if (event == EVENT_COUNT_MANA && affect_me(player, card)
-	    && !is_tapped(player, card) && !is_animated_and_sick(player, card)
-	    && can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card)
-	    && has_mana_for_activated_ability(player, card, MANACOST_X(1))){
-	    declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 1);
-	    declare_mana_available(player, COLOR_COLORLESS, -1);
-	}
-	if (event == EVENT_CAN_ACTIVATE){
-	    return !is_tapped(player, card) && !is_animated_and_sick(player, card)
-	        && can_produce_mana(player, card)
-	        && has_mana_for_activated_ability(player, card, MANACOST_X(1))
-	        && get_card_instance(player, card)->targets[1].player != 1
-	        && can_sacrifice_this_as_cost(player, card);
-	}
-	if (event == EVENT_ACTIVATE){
-	    card_instance_t* instance = get_card_instance(player, card);
+	// The draw makes this a nonmana ability; choose its color on resolution.
+	if (event == EVENT_RESOLVE_ACTIVATION){
 	    color_t color = choose_mana_all_one_color(player, COLOR_TEST_ANY_COLORED, 1, "What kind of mana?", COLOR_TEST_COLORLESS);
-	    if (color == -1){ spell_fizzled = 1; return 0; }
-	    instance->targets[1].player = 1;
-	    charge_mana_for_activated_ability(player, card, MANACOST_X(1));
-	    instance->targets[1].player = 0;
-	    if (spell_fizzled != 1){
-	        kill_card(player, card, KILL_SACRIFICE);
-	        produce_mana_tapped(player, card, color, 1);
-	        draw_a_card(player);
-	    }
+	    if (color == -1){ cancel = 0; color = COLOR_GREEN; }
+	    produce_mana(player, color, 1);
+	    draw_a_card(player);
 	}
-	return 0;
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL);
 }
 
 int card_cinder_shade(int player, int card, event_t event){
