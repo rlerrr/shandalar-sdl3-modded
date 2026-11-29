@@ -1472,7 +1472,7 @@ int card_vampire_warlord(int player, int card, event_t event){
 		return regeneration(player, card, event, MANACOST0);
 	}
 
-	return generic_activated_ability(player, card, event, GAA_REGENERATION|GAA_SACRIFICE_CREATURE|GAA_NOT_ME_AS_TARGET, MANACOST0, 0,
+	return generic_activated_ability(player, card, event, regeneration_mode()|GAA_SACRIFICE_CREATURE|GAA_NOT_ME_AS_TARGET, MANACOST0, 0,
 									NULL, NULL);
 }
 

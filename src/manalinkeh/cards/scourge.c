@@ -1792,21 +1792,16 @@ int card_krosan_warchief(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_PERMANENT);
+	regeneration_target_definition(player, card, &td, TYPE_PERMANENT);
 	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
+
 	td.required_subtype = SUBTYPE_BEAST;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
-				return 0x63;
-			}
+		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XG(1, 1), 0, &td, NULL) ){
+			return 0x63;
 		}
 	}
 
@@ -1815,8 +1810,8 @@ int card_krosan_warchief(int player, int card, event_t event){
 										&td, "Select target Beast to regenerate.");
 	}
 
-	if( event == EVENT_RESOLVE_ACTIVATION && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-		regenerate_target(instance->targets[0].player, instance->targets[0].card);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 	}
 
 	return 0;

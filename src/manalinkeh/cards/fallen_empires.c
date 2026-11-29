@@ -2212,12 +2212,9 @@ int card_goblin_chirurgeon(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
 	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
+
 	td.allow_cancel = 0;
 
 	test_definition_t test;
@@ -2228,12 +2225,12 @@ int card_goblin_chirurgeon(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			if( can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-				regenerate_target( instance->targets[0].player, instance->targets[0].card );
+			if( in_play(instance->targets[0].player, instance->targets[0].card) ){
+				regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card );
 			}
 		}
 	}
-	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET | GAA_REGENERATION,
+	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET | regeneration_mode(),
 															MANACOST0, 0, &td, "TARGET_CREATURE", 0, &test, 0);
 }
 
@@ -2773,12 +2770,12 @@ int card_feral_thallid(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
-		if( can_regenerate(instance->parent_controller, instance->parent_card) ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( in_play(instance->parent_controller, instance->parent_card) ){
+			regenerate_or_shield(player, card, instance->parent_controller, instance->parent_card);
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_REGENERATION, MANACOST0, GVC_COUNTERS(COUNTER_SPORE, 3), NULL, NULL);
+	return generic_activated_ability(player, card, event, regeneration_mode(), MANACOST0, GVC_COUNTERS(COUNTER_SPORE, 3), NULL, NULL);
 }
 
 int card_fungal_bloom(int player, int card, event_t event)
@@ -3571,74 +3568,55 @@ static int effect_delifs_cube(int player, int card, event_t event)
 }
 
 int card_delifs_cube(int player, int card, event_t event){
-	/* Delif's Cube	|1
-	 * Artifact
-	 * |2, |T: This turn, when target creature you control attacks and isn't blocked, it assigns no combat damage this turn and you put a cube counter on ~.
-	 * |2, Remove a cube counter from ~: Regenerate target creature. */
-
-	if( ! IS_GAA_EVENT(event) ){
-		return 0;
-	}
-
-	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = player;
-	td.preferred_controller = player;
-
-	target_definition_t td1;
-	default_target_definition(player, card, &td1, TYPE_CREATURE);
-	td1.preferred_controller = player;
-	td1.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
-
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_UNTAPPED | GAA_NONSICK, MANACOST_X(2), 0, &td, NULL) ){
-			return 1;
-		}
-		if( generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL) ){
-		      if( (land_can_be_played & LCBP_REGENERATION) && can_target(&td1) && count_counters(player, card, COUNTER_CUBE) > 0 ){
-				       return 99;
-		      }
-		}
-	}
-	if( event == EVENT_ACTIVATE ){
-	  instance->number_of_targets = 0;
-		if( charge_mana_for_activated_ability(player, card, MANACOST_X(2)) ){
-			if( (land_can_be_played & LCBP_REGENERATION) && can_target(&td1) && count_counters(player, card, COUNTER_CUBE) > 0 ){
-				if( pick_target(&td1, "TARGET_CREATURE") ){
-					remove_counters(player, card, player, card, COUNTER_CUBE, 1);
-					instance->info_slot = 66;
-				}
-			}
-			else{
-				if (current_phase > PHASE_BEFORE_BLOCKING){
-					ai_modifier -= 96;
-				} else if( count_counters(player, card, COUNTER_CUBE) < 1 ){
-					ai_modifier += 50;
-				}
-				if( pick_target(&td, "ASHNODS_BATTLEGEAR") ){	// Select target creature you control.
-					add_state(player, card, STATE_TAPPED);
-					tapped_for_mana_color = -1;
-					instance->info_slot = 67;
-				}
-			}
-		}
-	}
-
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == 66 && valid_target(&td1) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
-		}
-		if( instance->info_slot == 67 && valid_target(&td) ){
-			create_targetted_legacy_effect(player, card, effect_delifs_cube, instance->targets[0].player, instance->targets[0].card);
-		}
-	}
-
-	return 0;
+  /* {2}, {T}: This turn, when target creature you control attacks and isn't blocked,
+   * it assigns no combat damage this turn and you put a cube counter on this artifact.
+   * {2}, Remove a cube counter from this artifact: Regenerate target creature. */
+  if (!IS_GAA_EVENT(event))
+    return 0;
+  target_definition_t attack_td, regen_td;
+  default_target_definition(player, card, &attack_td, TYPE_CREATURE);
+  attack_td.allowed_controller = attack_td.preferred_controller = player;
+  regeneration_target_definition(player, card, &regen_td, TYPE_CREATURE);
+  card_instance_t* instance = get_card_instance(player, card);
+  int attack_flags = GAA_CAN_TARGET | GAA_UNTAPPED | GAA_NONSICK;
+  int regen_flags = GAA_CAN_TARGET | regeneration_mode();
+  if (event == EVENT_CAN_ACTIVATE){
+    if (!regeneration_mode() && generic_activated_ability(player, card, event, attack_flags,
+        MANACOST_X(2), 0, &attack_td, NULL))
+      return 1;
+    return generic_activated_ability(player, card, event, regen_flags,
+        MANACOST_X(2), GVC_COUNTERS(COUNTER_CUBE, 1), &regen_td, NULL);
+  }
+  if (event == EVENT_ACTIVATE){
+    int attack = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, attack_flags,
+        MANACOST_X(2), 0, &attack_td, NULL);
+    int regen = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, regen_flags,
+        MANACOST_X(2), GVC_COUNTERS(COUNTER_CUBE, 1), &regen_td, NULL);
+    int choice = regen && regeneration_mode() ? 2 : !attack ? 2 : !regen ? 1 :
+        DIALOG(player, card, event, "Prevent combat damage", attack, 5, "Regenerate", regen, 1);
+    if (!choice){
+      spell_fizzled = 1;
+      return 0;
+    }
+    instance->number_of_targets = 0;
+    if (choice == 2){
+      generic_activated_ability(player, card, event, regen_flags, MANACOST_X(2),
+          GVC_COUNTERS(COUNTER_CUBE, 1), &regen_td, "TARGET_CREATURE");
+      instance->info_slot = 66;
+    } else {
+      generic_activated_ability(player, card, event, attack_flags | GAA_LITERAL_PROMPT,
+          MANACOST_X(2), 0, &attack_td, "Select target creature you control.");
+      instance->info_slot = 67;
+    }
+  }
+  if (event == EVENT_RESOLVE_ACTIVATION){
+    if (instance->info_slot == 66 && valid_target(&regen_td))
+      regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
+    if (instance->info_slot == 67 && valid_target(&attack_td))
+      create_targetted_legacy_effect(player, card, effect_delifs_cube,
+          instance->targets[0].player, instance->targets[0].card);
+  }
+  return 0;
 }
 
 int card_draconian_cylix(int player, int card, event_t event){
@@ -3653,25 +3631,22 @@ Artifact
 
 	card_instance_t *instance = get_card_instance(player, card);
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE );
+
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_REGENERATION | GAA_DISCARD | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED | regeneration_mode() | GAA_DISCARD | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL);
 	}
 	if( event == EVENT_ACTIVATE ){
-		generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_REGENERATION | GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
+		generic_activated_ability(player, card, event, GAA_UNTAPPED | regeneration_mode() | GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0,
 									&td, "Target creature to regenerate.");
 		if( spell_fizzled != 1 ){
 			discard(player, DISC_RANDOM, player);
 		}
 	}
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card );
 		}
 	}
 	return 0;

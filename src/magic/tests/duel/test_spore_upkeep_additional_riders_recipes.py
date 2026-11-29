@@ -52,7 +52,9 @@ class PinnedRecipeTests(unittest.TestCase):
             priority=steps.index(dict(op='choose_regeneration',ref='source'))
             destroy=steps.index(dict(op='destroy',ref='victim'))
             refs=['victim','saproling_0'] if owner==0 else ['victim']
-            self.assertEqual([s['ref'] for s in steps[priority+1:destroy]],refs)
+            queued=steps[priority+1:destroy]
+            self.assertEqual(queued[0],dict(op='choose_dialog',player=owner,value=1))
+            self.assertEqual([s['ref'] for s in queued if s['op']=='choose_target'],refs)
             self.assertEqual(steps[destroy+1],dict(op='assert_unused_choices',value=0))
             self.assertIn(dict(op='assert_card',ref='victim',property='in_play',value=1),steps[destroy+1:])
             self.assertIn(dict(op='assert_card',ref='victim',property='tapped',value=1),steps[destroy+1:])

@@ -418,6 +418,20 @@ int regenerate_target(int player, int card)
   return 0;
 }
 
+int regeneration_mode(void){
+	return land_can_be_played & LCBP_REGENERATION ? GAA_REGENERATION : GAA_NONE;
+}
+
+void regeneration_target_definition(int player, int card, target_definition_t* td, int type){
+	default_target_definition(player, card, td, type);
+	td->preferred_controller = player;
+	if( regeneration_mode() ){
+		td->required_state = TARGET_STATE_DESTROYED;
+		if( player == AI )
+			td->special |= TARGET_SPECIAL_REGENERATION;
+	}
+}
+
 int regeneration(int player, int card, event_t event, int cless, int black, int blue, int green, int red, int white){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -428,8 +442,27 @@ int regeneration(int player, int card, event_t event, int cless, int black, int 
 	}
 	// The extra legacy destruction window offers effective rescues (99).
 	// Outside that window, regeneration is an ordinary proactive shield ability.
-	int mode = land_can_be_played & LCBP_REGENERATION ? GAA_REGENERATION : GAA_NONE;
-	return generic_activated_ability(player, card, event, mode, cless, black, blue, green, red, white, 0, NULL, NULL);
+	return generic_activated_ability(player, card, event, regeneration_mode(), cless, black, blue, green, red, white, 0, NULL, NULL);
+}
+
+int regeneration_with_sacrifice(int player, int card, event_t event, int colorless, int black,
+                               int blue, int green, int red, int white, test_definition_t* test){
+	if( event == EVENT_RESOLVE_ACTIVATION )
+		return regeneration(player, card, event, colorless, black, blue, green, red, white);
+	if( event != EVENT_CAN_ACTIVATE && event != EVENT_ACTIVATE )
+		return 0;
+	test_definition_t cost = *test;
+	// A rescue in the extra destruction window must preserve its own source.
+	// Ordinary activations may still sacrifice that source when Oracle permits it.
+	if( regeneration_mode() )
+		cost.not_me = 1;
+	if( event == EVENT_ACTIVATE && IS_AI(player) && !cost.not_me ){
+		cost.not_me = 1;
+		if( !new_can_sacrifice_as_cost(player, card, &cost) )
+			cost.not_me = 0;
+	}
+	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, regeneration_mode(),
+		colorless, black, blue, green, red, white, 0, NULL, NULL, TYPE_NONE, &cost, SARV_0);
 }
 
 int regeneration_shield_legacy(int player, int card, event_t event){
@@ -448,8 +481,13 @@ int regeneration_shield_legacy(int player, int card, event_t event){
 		static int regeneration_from_shield_in_progress = 0;	// May not be necessary
 		if (can_be_regenerated(instance->targets[0].player, instance->targets[0].card)
 			&& !regeneration_from_shield_in_progress){
+			int target_player = instance->targets[0].player;
+			int target_card = instance->targets[0].card;
+			// Consume before regeneration dispatches tap and attachment events.
+			instance->targets[0].player = instance->targets[0].card = -1;
+			instance->damage_target_player = instance->damage_target_card = -1;
 			++regeneration_from_shield_in_progress;
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+			regenerate_target(target_player, target_card);
 			kill_card(player, card, KILL_EXILE);
 			--regeneration_from_shield_in_progress;
 		}

@@ -833,6 +833,9 @@ int select_one_and_mill_the_rest(int player, int, int, int);
 int select_one_and_put_the_rest_on_bottom(int player, int, int);
 int remove_until_eot(int player, int card, int t_player, int t_card);
 int regeneration(int player, int card, event_t event, int, int, int, int, int, int);
+int regeneration_mode(void);
+void regeneration_target_definition(int player, int card, target_definition_t* td, int type);
+int regeneration_with_sacrifice(int player, int card, event_t event, int, int, int, int, int, int, test_definition_t* test);
 int equipments_attached_to_me(int player, int card, int mode);	// mode is an equipments_attached_to_me_mode_t
 int reshuffle_hand_into_deck(int player, int);
 int reshuffle_grave_into_deck(int player, int);

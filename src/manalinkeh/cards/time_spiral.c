@@ -5748,13 +5748,10 @@ int card_savage_thallid(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_PERMANENT);
+	regeneration_target_definition(player, card, &td, TYPE_PERMANENT);
 	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
+
 	td.required_subtype = SUBTYPE_FUNGUS;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -5768,10 +5765,8 @@ int card_savage_thallid(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, NULL, 0, &test, 0) ){
-				return 0x63;
-			}
+		if( generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, NULL, 0, &test, 0) ){
+			return 0x63;
 		}
 		return can_make_saproling_from_fungus(player, card);
 	}
@@ -5779,11 +5774,8 @@ int card_savage_thallid(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		instance->number_of_targets = 0;
 		int abils[3] = {0, can_make_saproling_from_fungus(player, card), 0};
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, NULL, 0, &test, 0) ){
-				abils[2] = 1;
-			}
-		}
+		abils[2] = generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE,
+			GAA_CAN_TARGET, MANACOST0, 0, &td, NULL, 0, &test, 0);
 		int choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Create a Saproling", abils[1], 1,
 							"Regenerate target Fungus", abils[2], 10);
@@ -5805,9 +5797,9 @@ int card_savage_thallid(int player, int card, event_t event){
 			generate_token_by_id(player, card, CARD_ID_SAPROLING);
 		}
 		if( instance->info_slot == CHOICE_REGENERATE && valid_target(&td) &&
-			can_be_regenerated(instance->targets[0].player, instance->targets[0].card) )
+			in_play(instance->targets[0].player, instance->targets[0].card) )
 		{
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 	}
 

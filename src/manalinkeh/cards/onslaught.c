@@ -1443,17 +1443,14 @@ Morph |2|B (You may cast this card face down as a 2/2 creature for |3. Turn it f
 
 	if( IS_GAA_EVENT(event) ){
 		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_PERMANENT);
+		regeneration_target_definition(player, card, &td, TYPE_PERMANENT);
 		td.preferred_controller = player;
 		td.required_subtype = SUBTYPE_ZOMBIE;
-		td.required_state = TARGET_STATE_DESTROYED;
-		if( player == AI ){
-			td.special = TARGET_SPECIAL_REGENERATION;
-		}
+
 
 		card_instance_t *instance = get_card_instance(player, card);
 
-		if( event == EVENT_CAN_ACTIVATE && ( land_can_be_played & LCBP_REGENERATION) ){
+		if( event == EVENT_CAN_ACTIVATE ){
 			if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XB(1, 1), 0, &td, NULL) ){
 				return 0x63;
 			}
@@ -1465,8 +1462,8 @@ Morph |2|B (You may cast this card face down as a 2/2 creature for |3. Turn it f
 		}
 
 		if( event == EVENT_RESOLVE_ACTIVATION ){
-			if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-				regenerate_target(instance->targets[0].player, instance->targets[0].card);
+			if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+				regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 			}
 		}
 	}

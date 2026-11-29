@@ -298,8 +298,8 @@ class AdditionalWorld(SporeWorld):
         eligible=self.mode!='nonfungus'
         self.emit('choose_regeneration',ref='source')
         if eligible:
-            # Native destruction priority calls the sacrifice handler before
-            # its display. This attempt requests the real target and one cost.
+            # Select regeneration before announcing its target and one cost.
+            self.emit('choose_dialog',player=self.owner,value=1)
             self.emit('choose_target',player=self.owner,ref=target)
             if self.owner==0:
                 self.emit('choose_target',player=0,ref='saproling_0')

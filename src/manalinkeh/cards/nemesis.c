@@ -619,17 +619,14 @@ Sacrifice a creature: Regenerate target creature. */
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE );
 	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
+
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		int result = generic_activated_ability(player, card, event, GAA_REGENERATION | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
+		int result = generic_activated_ability(player, card, event, regeneration_mode() | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
 		if( result && can_sacrifice_type_as_cost(player, 1, TYPE_CREATURE) && count_subtype(player, TYPE_CREATURE, -1) > 1){
 			return result;
 		}
@@ -652,8 +649,8 @@ Sacrifice a creature: Regenerate target creature. */
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card );
 		}
 	}
 

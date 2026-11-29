@@ -1574,23 +1574,20 @@ Regenerate target creature. */
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.required_state = TARGET_STATE_DESTROYED;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
+
 	td.preferred_controller = player;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return generic_spell(player, card, event, GS_CAN_TARGET | GS_REGENERATION, &td, "TARGET_CREATURE", 1, NULL);
+	return generic_spell(player, card, event, GS_CAN_TARGET | (regeneration_mode() ? GS_REGENERATION : 0), &td, "TARGET_CREATURE", 1, NULL);
 }
 
 int card_deathgrip(int player, int card, event_t event ){

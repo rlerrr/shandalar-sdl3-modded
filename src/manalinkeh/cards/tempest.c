@@ -4038,12 +4038,12 @@ int card_patchwork_gnomes(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
-		if( can_regenerate(player, instance->parent_card) ){
-			regenerate_target(player, instance->parent_card);
+		if( in_play(player, instance->parent_card) ){
+			regenerate_or_shield(player, card, player, instance->parent_card);
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_DISCARD | GAA_REGENERATION, MANACOST0, 0, NULL, NULL);
+	return generic_activated_ability(player, card, event, GAA_DISCARD | regeneration_mode(), MANACOST0, 0, NULL, NULL);
 }
 
 int card_pearl_medallion(int player, int card, event_t event){

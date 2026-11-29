@@ -3363,28 +3363,12 @@ int card_rusted_slasher(int player, int card, event_t event)
    * Artifact Creature - Horror 4/1
    * Sacrifice an artifact: Regenerate ~. */
 
-  if (!(land_can_be_played & LCBP_REGENERATION))
-	return 0;
-
   if (!IS_ACTIVATING(event))
 	return 0;
 
-  card_instance_t* instance = get_card_instance(player, card);
-
   test_definition_t test;
   new_default_test_definition(&test, TYPE_ARTIFACT, "");
-  test.not_me = 1;
-
-  if (event == EVENT_CAN_ACTIVATE && CAN_ACTIVATE0(player, card) && new_can_sacrifice_as_cost(player, card, &test))
-	return can_regenerate(player, card);
-
-  if (event == EVENT_ACTIVATE && charge_mana_for_activated_ability(player, card, MANACOST0))
-	new_sacrifice(player, card, player, SAC_AS_COST, &test);
-
-  if (event == EVENT_RESOLVE_ACTIVATION && can_regenerate(instance->parent_controller, instance->parent_card))
-	regenerate_target(instance->parent_controller, instance->parent_card);
-
-  return 0;
+  return regeneration_with_sacrifice(player, card, event, MANACOST0, &test);
 }
 
 int card_serum_raker(int player, int card, event_t event){

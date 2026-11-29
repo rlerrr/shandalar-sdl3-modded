@@ -3705,19 +3705,16 @@ Sacrifice |Ha Swamp: Regenerate target |Sblack creature.
 	this_test.subtype = get_hacked_subtype(player, card, SUBTYPE_SWAMP);
 
 	target_definition_t td1;
-	default_target_definition(player, card, &td1, TYPE_CREATURE);
+	regeneration_target_definition(player, card, &td1, TYPE_CREATURE);
 	td1.preferred_controller = player;
 	td1.required_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
-	td1.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td1.special = TARGET_SPECIAL_REGENERATION;
-	}
+
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( new_can_sacrifice_as_cost(player, card, &this_test) ){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_REGENERATION, MANACOST0, 0, &td1, "TARGET_CREATURE");
+			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | regeneration_mode(), MANACOST0, 0, &td1, "TARGET_CREATURE");
 		}
 	}
 
@@ -3739,8 +3736,8 @@ Sacrifice |Ha Swamp: Regenerate target |Sblack creature.
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td1) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		if( valid_target(&td1) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 	}
 
@@ -6346,22 +6343,19 @@ Legendary Creature - Human Cleric 2/2
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.required_state = TARGET_STATE_DESTROYED;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
+
 	td.preferred_controller = player;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
+		if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_REGENERATION, MANACOST_GWU(1, 1, 1), 0,
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | regeneration_mode(), MANACOST_GWU(1, 1, 1), 0,
 									&td, "TARGET_CREATURE");
 }
 

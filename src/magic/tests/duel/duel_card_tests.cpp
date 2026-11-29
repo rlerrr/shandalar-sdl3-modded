@@ -3837,6 +3837,86 @@ TEST(RegenerationModes, IndependentPumpAndGrandeurRemainSelectable) {
   }
 }
 
+TEST(RegenerationTargets, SacrificedSourceShieldsAnArtifactAcrossControllers) {
+  for (int owner : {0, 1}) for (int target_owner : {0, 1}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " target_owner=" << target_owner);
+    duel_test_reset(9009);
+    duel_test_set_turn(owner, 0);
+    auto jar = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 6836, DUEL_STATE_UNTAPPED);
+    auto ring = duel_test_add(target_owner, DUEL_ZONE_BATTLEFIELD, 230, DUEL_STATE_UNTAPPED); // Sol Ring.
+    duel_test_prepare_fixture();
+    ASSERT_TRUE(duel_test_can_activate(jar));
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, ring.player, ring.card);
+    ASSERT_TRUE(duel_test_activate(jar));
+    EXPECT_FALSE(duel_test_inspect(jar).in_play);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 6836);
+    duel_test_resolve();
+    EXPECT_FALSE(duel_test_inspect(ring).tapped);
+    for (int attempt = 0; attempt < 2; ++attempt) {
+      auto disenchant = duel_test_add(1-owner, DUEL_ZONE_HAND, 64, 0);
+      duel_test_set_mana(1-owner, 0, 1);
+      duel_test_set_mana(1-owner, 5, 1);
+      duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, ring.player, ring.card);
+      ASSERT_TRUE(duel_test_cast(disenchant));
+      duel_test_resolve();
+      EXPECT_EQ(!!duel_test_inspect(ring).in_play, attempt == 0);
+      if (!attempt) EXPECT_TRUE(duel_test_inspect(ring).tapped);
+    }
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
+TEST(RegenerationCosts, ProactiveDiscardPaysOnceAndCreatesAConsumableShield) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9010);
+    duel_test_set_turn(owner, 0);
+    auto gnomes = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 3224, DUEL_STATE_UNTAPPED);
+    duel_test_add(owner, DUEL_ZONE_HAND, 91, 0); // Forest pays the discard cost.
+    duel_test_prepare_fixture();
+    duel_test_set_discard_policy(1);
+    ASSERT_TRUE(duel_test_activate(gnomes));
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 0);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 91);
+    duel_test_resolve();
+    EXPECT_FALSE(duel_test_inspect(gnomes).tapped);
+    for (int attempt = 0; attempt < 2; ++attempt) {
+      auto murder = duel_test_add(1-owner, DUEL_ZONE_HAND, 12594, 0);
+      duel_test_set_mana(1-owner, 0, 1);
+      duel_test_set_mana(1-owner, 1, 2);
+      duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, gnomes.player, gnomes.card);
+      ASSERT_TRUE(duel_test_cast(murder));
+      duel_test_resolve();
+      EXPECT_EQ(!!duel_test_inspect(gnomes).in_play, attempt == 0);
+    }
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 2);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
+TEST(RegenerationCosts, SelfSacrificeRemainsLegalDuringOrdinaryPriority) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9011);
+    duel_test_set_turn(owner, 0);
+    auto slasher = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11517, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    ASSERT_TRUE(duel_test_can_activate(slasher));
+    if (!owner) duel_test_decision(DUEL_CHOICE_TARGET, owner, slasher.player, slasher.card);
+    ASSERT_TRUE(duel_test_activate(slasher));
+    EXPECT_FALSE(duel_test_inspect(slasher).in_play);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 11517);
+    EXPECT_EQ(duel_test_stack_size(), 1);
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
 TEST(CascadeZones, ScansPastRemovedPrefixAndPreservesExistingExile) {
   for (int owner : {0, 1}) {
     duel_test_reset(9005);

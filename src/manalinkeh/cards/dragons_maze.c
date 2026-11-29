@@ -2886,11 +2886,8 @@ int card_varolz_the_scar_striped(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		int result = generic_activated_ability(player, card, event, GAA_REGENERATION | GAA_SACRIFICE_CREATURE, MANACOST0, 0, NULL, NULL);
-		if( player == AI ){
-			result = generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION, MANACOST0, 0, NULL, NULL,
-																		0, &test, 0);
-		}
+		int result = generic_activated_ability_with_sacrifice_as_cost(player, card, event, regeneration_mode(),
+			MANACOST0, 0, NULL, NULL, 0, &test, 0);
 		if( result ){
 			return result;
 		}
@@ -2899,20 +2896,19 @@ int card_varolz_the_scar_striped(int player, int card, event_t event){
 
 	if( event == EVENT_ACTIVATE ){
 		instance->number_of_targets = 0;
-		int result = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_REGENERATION | GAA_SACRIFICE_CREATURE, MANACOST0, 0,
-												NULL, NULL);
-		if( player == AI ){
-			result = generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE, GAA_REGENERATION, MANACOST0, 0,
-																		NULL, NULL, 0, &test, 0);
+		int result = generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE,
+			regeneration_mode(), MANACOST0, 0, NULL, NULL, 0, &test, 0);
+		int scavenge = can_sorcery_be_played(player, event) &&
+			can_cast_creature_from_grave(player, 1, event);
+		int choice = result && regeneration_mode() ? CHOICE_REGENERATE :
+			DIALOG(player, card, event, "Regenerate", result, 1, "Scavenge", scavenge, 5);
+		if( !choice ){
+			spell_fizzled = 1;
+			return 0;
 		}
-		if( result ){
-			if( player == AI ){
-				return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION, MANACOST0, 0, NULL, NULL,
-																		0, &test, 0);
-			}
-			else{
-				generic_activated_ability(player, card, event, GAA_REGENERATION | GAA_SACRIFICE_CREATURE, MANACOST0, 0, NULL, NULL);
-			}
+		if( choice == CHOICE_REGENERATE ){
+			generic_activated_ability_with_sacrifice_as_cost(player, card, event, regeneration_mode(),
+				MANACOST0, 0, NULL, NULL, 0, &test, 0);
 			if( spell_fizzled != 1 ){
 				instance->info_slot = CHOICE_REGENERATE;
 			}
@@ -2955,8 +2951,8 @@ int card_varolz_the_scar_striped(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION){
-		if( instance->info_slot == CHOICE_REGENERATE && can_regenerate(player, instance->parent_card) ){
-			regenerate_target(player, instance->parent_card);
+		if( instance->info_slot == CHOICE_REGENERATE ){
+			regeneration(player, card, event, MANACOST0);
 		}
 		if( instance->info_slot == CHOICE_SCAVENGE && valid_target(&td) ){
 			add_counters(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_P1_P1, instance->targets[1].player);

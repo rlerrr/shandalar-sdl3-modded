@@ -396,7 +396,7 @@ Sacrifice ~: Target player discards two cards. Activate this ability only during
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_REGENERATION, MANACOST_XB(1, 1), 0, NULL, NULL) == 99){
+		if( regeneration(player, card, event, MANACOST_XB(1, 1)) ){
 			return 99;
 		}
 		return generic_activated_ability(player, card, event, GAA_ONLY_ON_UPKEEP | GAA_IN_YOUR_TURN | GAA_SACRIFICE_ME | GAA_CAN_TARGET,
@@ -404,8 +404,17 @@ Sacrifice ~: Target player discards two cards. Activate this ability only during
 	}
 
 	if(event == EVENT_ACTIVATE ){
-		if( regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_XB(1, 1)) ){
-			generic_activated_ability(player, card, event, GAA_REGENERATION, MANACOST_XB(1, 1), 0, NULL, NULL);
+		int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_XB(1, 1));
+		int discard_mode = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE,
+			GAA_ONLY_ON_UPKEEP | GAA_IN_YOUR_TURN | GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
+		int choice = regen == 99 || !discard_mode ? 1 : !regen ? 2 :
+			DIALOG(player, card, event, "Regenerate", regen, 1, "Make a player discard", discard_mode, 10);
+		if( !choice ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		if( choice == 1 ){
+			regeneration(player, card, event, MANACOST_XB(1, 1));
 			if( spell_fizzled != 1 ){
 				instance->info_slot = 66;
 			}
@@ -421,8 +430,8 @@ Sacrifice ~: Target player discards two cards. Activate this ability only during
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == 66 && can_regenerate(instance->parent_controller, instance->parent_card) ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( instance->info_slot == 66 ){
+			regeneration(player, card, event, MANACOST_XB(1, 1));
 		}
 		if( instance->info_slot == 67 && valid_target(&td) ){
 			new_multidiscard(instance->targets[0].player, 2, 0, player);

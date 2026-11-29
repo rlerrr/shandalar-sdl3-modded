@@ -2662,13 +2662,10 @@ int card_full_moons_rise(int player, int card, event_t event ){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.required_state = TARGET_STATE_DESTROYED;
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_subtype = SUBTYPE_WEREWOLF;
 	td.allowed_controller = player;
 	td.preferred_controller = player;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
 	td.illegal_abilities = 0;
 
 	if( event == EVENT_CAN_ACTIVATE ){
@@ -2689,10 +2686,8 @@ int card_full_moons_rise(int player, int card, event_t event ){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int c;
 		for(c = active_cards_count[player]-1; c > -1; c--){
-			if( in_play(player, c) && has_subtype(player, c, SUBTYPE_WEREWOLF) ){
-				if( can_be_regenerated(player, c) ){
-					regenerate_target( player, c );
-				}
+			if( in_play(player, c) && is_what(player, c, TYPE_CREATURE) && has_subtype(player, c, SUBTYPE_WEREWOLF) ){
+				regenerate_or_shield(player, card, player, c);
 			}
 		}
 	}

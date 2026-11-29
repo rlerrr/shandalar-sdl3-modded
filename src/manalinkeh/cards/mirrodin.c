@@ -3735,41 +3735,14 @@ Artifact Creature - Zombie 3/1
 }
 
 int card_nim_shambler(int player, int card, event_t event){
-/* CARD_ID_NIM_SHAMBLER	6747
-Nim Shambler	|2|B|B
-Creature - Zombie 2/1
-~ gets +1/+0 for each artifact you control.
-Sacrifice a creature: Regenerate ~. */
-
-	if( IS_GAA_EVENT(event) ){
-		test_definition_t test;
-		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
-
-		if( event == EVENT_CAN_ACTIVATE ){
-			if(generic_activated_ability_with_sacrifice_as_cost(player, card, event, 0, MANACOST0, 0,
-															         NULL, 0, 0, &test, 0)){
-				if( IS_AI(player) ){
-					test.not_me = 1;
-				}
-			    return can_regenerate(player, card);
-		    }
-		}
-		if( event == EVENT_ACTIVATE ){
-			if( charge_mana_for_activated_ability(player, card, MANACOST0) ){
-				state_untargettable(player, card, 1);
-				if( ! new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
-					spell_fizzled = 1;
-				}
-				state_untargettable(player, card, 0);
-			}
-		}
-
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			return regeneration(player, card, event, MANACOST0);
-		}
-	}
-
-	return nims(player, card, event);
+  /* This creature gets +1/+0 for each artifact you control.
+   * Sacrifice a creature: Regenerate this creature. */
+  if (IS_GAA_EVENT(event)){
+    test_definition_t test;
+    new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
+    return regeneration_with_sacrifice(player, card, event, MANACOST0, &test);
+  }
+  return nims(player, card, event);
 }
 
 int card_nuisance_engine(int player, int card, event_t event){
@@ -6394,22 +6367,19 @@ Sacrifice ~: Regenerate target artifact. */
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE );
+	regeneration_target_definition(player, card, &td, TYPE_CREATURE );
 	td.required_type = TYPE_ARTIFACT;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
+
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		if( valid_target(&td) && in_play(instance->targets[0].player, instance->targets[0].card) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card );
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET | GAA_REGENERATION | GAA_LITERAL_PROMPT,
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET | regeneration_mode() | GAA_LITERAL_PROMPT,
 										MANACOST0, 0, &td, "Select target artifact to regenerate.");
 }
 

@@ -437,6 +437,7 @@ class FollowOn(Board):
         self.prop('source', 'sick', int(self.mode == 'counter_sick'))
         self.cast_pending('disenchant', 'protected')
         self.fund(self.actor, WHITE if self.mode == 'counter_short' else WHITE_WHITE)
+        self.emit('choose_dialog', player=self.actor, value=1)
         if self.mode == 'counter':
             self.emit('activate_response', 'source', value=1)
             self.emit('assert_stack', value=2)
@@ -444,7 +445,9 @@ class FollowOn(Board):
             self.wallet[self.actor] = ZERO
             self.move('source', 'graveyard')
         else:
-            self.emit('can_activate', 'source', value=0)
+            # Regeneration remains legal; the selected counterspell mode is not.
+            self.emit('can_activate', 'source', value=1)
+            self.emit('activate_response', 'source', value=0)
             self.move('protected', 'graveyard')
         self.resolve('disenchant')
         if self.mode == 'counter':

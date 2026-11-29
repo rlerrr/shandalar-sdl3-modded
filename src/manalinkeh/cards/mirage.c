@@ -5664,14 +5664,7 @@ int card_uktabi_wildcats(int player, int card, event_t event)
     msg = get_hacked_land_text(player, card, "Select a %s to sacrifice", 0x5001);
     new_default_test_definition(&test, 0x47, msg);
     test.subtype = get_hacked_subtype(player, card, 0x5001);
-    if (event == EVENT_RESOLVE_ACTIVATION)
-    {
-      result = regeneration(player, card, EVENT_RESOLVE_ACTIVATION, 0, 0, 0, 1, 0, 0);
-      return result;
-    }
-    result = generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION,
-                                                              0, 0, 0, 1, 0, 0, 0, NULL, NULL,
-                                                              TYPE_NONE, &test, SARV_0);
+    result = regeneration_with_sacrifice(player, card, event, MANACOST_G(1), &test);
     return result;
   }
   return 0;
@@ -5848,70 +5841,46 @@ static const char* targets_an_enchantment_in_play(int who_chooses, int player, i
 }
 
 int card_vigilant_martyr(int player, int card, event_t event){
-/* CARD_ID_VIGILANT_MARTYR	2651
-Vigilant Martyr	|W
-Creature - Human Cleric 1/1
-Sacrifice ~: Regenerate target creature.
-|W|W, |T, Sacrifice ~: Counter target spell that targets an enchantment. */
-
-	if( ! IS_GAA_EVENT(event) ){
-		return 0;
-	}
-
-	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
-	}
-
-	target_definition_t td2;
-	counterspell_target_definition(player, card, &td2, TYPE_ANY);
-	td2.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-	td2.extra = target_predicate_extra(targets_an_enchantment_in_play);
-
-	card_instance_t *instance = get_card_instance(player, card);
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_SPELL_ON_STACK | GAA_UNTAPPED, MANACOST_W(2), 0, &td2, NULL) ){
-			return 99;
-		}
-		if( generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL) ){
-			return 99;
-		}
-	}
-
-	if(event == EVENT_ACTIVATE ){
-		instance->number_of_targets = 0;
-		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_SACRIFICE_ME | GAA_SPELL_ON_STACK | GAA_UNTAPPED, MANACOST_W(2), 0, &td2, NULL) ){
-			if( charge_mana_for_activated_ability(player, card, MANACOST_W(2)) ){
-				instance->targets[0].player = card_on_stack_controller;
-				instance->targets[0].card = card_on_stack;
-				instance->number_of_targets = 1;
-				tap_card(player, card);
-				instance->info_slot = 67;
-				kill_card(player, card, KILL_SACRIFICE);
-			}
-		}
-		else{
-			if( new_pick_target(&td, "Select target creature to regenerate.", 0, 1 | GS_LITERAL_PROMPT) ){
-				instance->info_slot = 66;
-				kill_card(player, card, KILL_SACRIFICE);
-			}
-		}
-	}
-
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == 66 && valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target(instance->targets[0].player, instance->targets[0].card);
-		}
-		if( instance->info_slot == 67 && counterspell_validate(player, card, &td2, 0) ){
-			real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
-		}
-	}
-
-	return 0;
+  /* Sacrifice this creature: Regenerate target creature.
+   * {W}{W}, {T}, Sacrifice this creature: Counter target spell that targets an enchantment. */
+  if (!IS_GAA_EVENT(event))
+    return 0;
+  target_definition_t regen_td, counter_td;
+  regeneration_target_definition(player, card, &regen_td, TYPE_CREATURE);
+  counterspell_target_definition(player, card, &counter_td, TYPE_ANY);
+  counter_td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+  counter_td.extra = target_predicate_extra(targets_an_enchantment_in_play);
+  card_instance_t* instance = get_card_instance(player, card);
+  int regen_flags = GAA_SACRIFICE_ME | GAA_CAN_TARGET | regeneration_mode();
+  int counter_flags = GAA_SACRIFICE_ME | GAA_SPELL_ON_STACK | GAA_UNTAPPED;
+  if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE){
+    int regen = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, regen_flags,
+        MANACOST0, 0, &regen_td, NULL);
+    int counter = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, counter_flags,
+        MANACOST_W(2), 0, &counter_td, NULL);
+    if (event == EVENT_CAN_ACTIVATE)
+      return regen || counter ? 99 : 0;
+    int choice = regen && regeneration_mode() ? 1 :
+        DIALOG(player, card, event, "Regenerate", regen, 1, "Counter a spell", counter, 10);
+    if (!choice){
+      spell_fizzled = 1;
+      return 0;
+    }
+    instance->number_of_targets = 0;
+    instance->info_slot = choice == 1 ? 66 : 67;
+    if (choice == 1)
+      return generic_activated_ability(player, card, event, regen_flags | GAA_LITERAL_PROMPT,
+          MANACOST0, 0, &regen_td, "Select target creature to regenerate.");
+    return generic_activated_ability(player, card, event, counter_flags,
+        MANACOST_W(2), 0, &counter_td, NULL);
+  }
+  if (event == EVENT_RESOLVE_ACTIVATION){
+    if (instance->info_slot == 66 && valid_target(&regen_td))
+      regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
+    if (instance->info_slot == 67 && counterspell_validate(player, card, &counter_td, 0))
+      real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
+  }
+  return 0;
 }
 
 int card_village_elder(int player, int card, event_t event){

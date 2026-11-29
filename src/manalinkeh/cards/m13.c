@@ -74,10 +74,7 @@ static int m13_ring(int player, int card, event_t event, int clr, int key, int s
         }
         if (get_id(player, card) == CARD_ID_RING_OF_XATHRID)
         {
-          if (land_can_be_played & LCBP_REGENERATION)
-          {
-            return can_be_regenerated(instance->damage_target_player, instance->damage_target_card);
-          }
+          return regeneration_mode() ? can_be_regenerated(instance->damage_target_player, instance->damage_target_card) : 1;
         }
       }
       return basic_equipment(player, card, event, 1);
@@ -101,8 +98,7 @@ static int m13_ring(int player, int card, event_t event, int clr, int key, int s
       if (generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_X(2), 0, NULL,
                                     NULL))
       {
-        if ((land_can_be_played & LCBP_REGENERATION) &&
-            can_be_regenerated(instance->damage_target_player, instance->damage_target_card))
+        if (!regeneration_mode() || can_be_regenerated(instance->damage_target_player, instance->damage_target_card))
         {
           abils[CHOICE_RING_XATHRID] = 1;
         }
@@ -150,9 +146,9 @@ static int m13_ring(int player, int card, event_t event, int clr, int key, int s
     }
     if (choice == CHOICE_RING_XATHRID)
     {
-      if (can_be_regenerated(parent->damage_target_player, parent->damage_target_card))
+      if (in_play(parent->damage_target_player, parent->damage_target_card))
       {
-        regenerate_target(parent->damage_target_player, parent->damage_target_card);
+        regenerate_or_shield(player, card, parent->damage_target_player, parent->damage_target_card);
       }
     }
   }

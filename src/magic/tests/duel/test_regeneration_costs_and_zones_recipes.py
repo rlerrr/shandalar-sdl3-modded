@@ -78,5 +78,7 @@ class RegenerationCostsTests(unittest.TestCase):
                 self.assertLess(used, exiled)
             for mode in ('scavenge_other_grave', 'scavenge_offturn', 'scavenge_wrong_color'):
                 scene = self.play(model.VAROLZ, mode, owner)
-                self.assertIn(dict(op='can_activate', ref='source', value=0), scene.steps)
+                self.assertIn(dict(op='can_activate', ref='source', value=1), scene.steps)
+                self.assertIn(dict(op='choose_dialog', player=owner, value=1), scene.steps)
+                self.assertIn(dict(op='activate', ref='source', value=0), scene.steps)
                 self.assertEqual(scene.zones[owner]['exile'], [])

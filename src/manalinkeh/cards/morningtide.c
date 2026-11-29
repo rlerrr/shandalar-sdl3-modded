@@ -2526,50 +2526,18 @@ A player wins if his or her card had a higher converted mana cost.) */
 }
 
 int card_rhys_the_exiled(int player, int card, event_t event){
-  /* Rhys the Exiled |2|G
-   * Legendary Creature — Elf Warrior 3/2
-   * Whenever Rhys the Exiled attacks, you gain 1 life for each Elf you control.
+  /* Whenever Rhys the Exiled attacks, you gain 1 life for each Elf you control.
    * {B}, Sacrifice an Elf: Regenerate Rhys the Exiled. */
-
-	check_legend_rule(player, card, event);
-
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
-		gain_life(player, count_subtype(player, TYPE_PERMANENT, SUBTYPE_ELF));
-	}
-
-	if( ! IS_GAA_EVENT(event) ){
-		return 0;
-	}
-
-	test_definition_t test;
-	new_default_test_definition(&test, TYPE_PERMANENT, "Select an Elf to sacrifice.");
-	test.subtype = SUBTYPE_ELF;
-	if( IS_AI(player) ){
-		test.not_me = 1;
-	}
-
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_REGENERATION, MANACOST_B(1), 0, NULL, NULL) ){
-			if( new_can_sacrifice_as_cost(player, card, &test) ){
-				return 99;
-			}
-		}
-	}
-
-	if( event == EVENT_ACTIVATE ){
-		if( charge_mana_for_activated_ability(player, card, MANACOST_B(1)) ){
-			if( ! new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
-				spell_fizzled = 1;
-			}
-		}
-	}
-
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		return regeneration(player, card, event, MANACOST_B(1));
-	}
-
-	return 0;
+  check_legend_rule(player, card, event);
+  dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+  if (event == EVENT_DAT_ABILITY)
+    gain_life(player, count_subtype(player, TYPE_PERMANENT, SUBTYPE_ELF));
+  if (!IS_GAA_EVENT(event))
+    return 0;
+  test_definition_t test;
+  new_default_test_definition(&test, TYPE_PERMANENT, "Select an Elf to sacrifice.");
+  test.subtype = SUBTYPE_ELF;
+  return regeneration_with_sacrifice(player, card, event, MANACOST_B(1), &test);
 }
 
 int card_rustic_clachan(int player, int card, event_t event){

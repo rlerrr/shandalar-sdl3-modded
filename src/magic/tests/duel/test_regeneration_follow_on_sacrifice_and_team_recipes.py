@@ -57,7 +57,8 @@ class RegenerationGuards(unittest.TestCase):
             success = mode == 'counter'
             self.assertEqual(board.cards['protected']['zone'], 'battlefield' if success else 'graveyard')
             self.assertEqual(board.cards['source']['zone'], 'graveyard' if success else 'battlefield')
-            self.assertEqual(any(s['op'] == 'activate_response' for s in board.steps), success)
+            self.assertEqual([(s['player'], s['value']) for s in board.steps if s['op']=='choose_dialog'], [(1, 1)])
+            self.assertEqual([(s['ref'], s['value']) for s in board.steps if s['op']=='activate_response'], [('source', int(success))])
 
 
 if __name__ == '__main__':

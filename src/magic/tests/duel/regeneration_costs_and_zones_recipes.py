@@ -233,6 +233,8 @@ class Scene:
         # Keep the paid activation and following no-response destruction distinct.
         self.emit('refresh')
         self.emit('can_activate', 'source', value=1)
+        if self.id == VAROLZ:
+            self.emit('choose_dialog', player=self.owner, value=0)
         self.queue_cost()
         self.emit('activate', 'source', value=1)
         self.emit('assert_unused_choices', value=0)
@@ -288,7 +290,10 @@ class Scene:
         self.mana(self.owner, budget)
         self.emit('refresh')
         permitted = self.mode in ('scavenge_paid', 'scavenge_zero', 'scavenge_other_target')
-        self.emit('can_activate', 'source', value=int(permitted))
+        # The separate regeneration ability remains legal in these fixtures.
+        # Attempt scavenge through its actual menu, including disabled cases.
+        self.emit('can_activate', 'source', value=1)
+        self.emit('choose_dialog', player=self.owner, value=1)
         if permitted:
             if self.owner == 0:
                 self.emit('choose_zone_card', player=self.owner, value=self.rows[self.scavenged]['csvid'])

@@ -1249,18 +1249,16 @@ int card_clockwork_gnomes(int player, int card, event_t event)
 	return 0;
 
   target_definition_t td;
-  default_target_definition(player, card, &td, TYPE_CREATURE);
+  regeneration_target_definition(player, card, &td, TYPE_CREATURE);
   td.preferred_controller = player;
-  td.required_state = TARGET_STATE_DESTROYED;
-  td.special = TARGET_SPECIAL_ARTIFACT_CREATURE;
-  if (player == AI)
-	td.special |= TARGET_SPECIAL_REGENERATION;
+
+  td.special |= TARGET_SPECIAL_ARTIFACT_CREATURE;
 
   if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td))
 	{
 	  card_instance_t* inst = get_card_instance(player, card);
-	  if (can_be_regenerated(inst->targets[0].player, inst->targets[0].card))
-		regenerate_target(inst->targets[0].player, inst->targets[0].card);
+	  if (in_play(inst->targets[0].player, inst->targets[0].card))
+		regenerate_or_shield(player, card, inst->targets[0].player, inst->targets[0].card);
 	}
 
   return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST_X(3), 0, &td, "TARGET_ARTIFACTCREATURE") ? 99 : 0;

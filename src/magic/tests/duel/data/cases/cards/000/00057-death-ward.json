@@ -4,14 +4,14 @@
   "csvid": 57,
   "cases": [
     {
-      "name": "DeathWard_HealthyCreatureCannotBeShielded",
+      "name": "DeathWard_HealthyCreatureAllowsCasting",
       "fixture": "empty_main",
       "setup": [
         {"name": "Death Ward", "ref": "source", "player": 0, "zone": "hand"},
         {"name": "Grizzly Bears", "ref": "target", "player": 0, "zone": "battlefield"}
       ],
       "steps": [
-        {"op": "can_cast", "ref": "source", "value": 0},
+        {"op": "can_cast", "ref": "source", "value": 1},
         {"op": "assert_stack", "value": 0}
       ],
       "seed": 123
