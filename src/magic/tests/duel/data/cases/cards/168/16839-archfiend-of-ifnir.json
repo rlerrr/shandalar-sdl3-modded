@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Archfiend of Ifnir",
+  "csvid": 16839,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16839,
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Flying\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "variants": [
+        "discard_all_0",
+        "discard_all_1",
+        "cycle_all_0",
+        "cycle_all_1",
+        "two_events_0",
+        "two_events_1",
+        "counter_cleanup_0",
+        "counter_cleanup_1",
+        "opponent_discard_0",
+        "opponent_discard_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "cycle_source_0",
+        "cycle_source_1",
+        "cycle_source_short_0",
+        "cycle_source_short_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Grixis Charm",
+  "csvid": 9981,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9981,
+        "source_cost": "{U}{B}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Return target permanent to its owner's hand.",
+          "• Target creature gets -4/-4 until end of turn.",
+          "• Creatures you control get +2/+0 until end of turn."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Return target permanent to its owner's hand.\n• Target creature gets -4/-4 until end of turn.\n• Creatures you control get +2/+0 until end of turn.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "shrink_0",
+        "shrink_1",
+        "shrink_lethal_0",
+        "shrink_lethal_1",
+        "team_0",
+        "team_1",
+        "expiry_0",
+        "expiry_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

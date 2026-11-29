@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Galvanoth",
+  "csvid": 11447,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 11447,
+        "printed_mana": "{3}{R}{R}",
+        "rules": "At the beginning of your upkeep, you may look at the top card of your library. You may cast it without paying its mana cost if it's an instant or sorcery spell."
+      },
+      "oracle_text": "At the beginning of your upkeep, you may look at the top card of your library. You may cast it without paying its mana cost if it's an instant or sorcery spell.",
+      "variants": [
+        "cast_spell_0",
+        "cast_spell_1",
+        "reject_creature_0",
+        "reject_creature_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

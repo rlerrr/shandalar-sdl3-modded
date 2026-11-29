@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Pendelhaven Elder",
+  "csvid": 8627,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8627,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "{T}: Each 1/1 creature you control gets +1/+2 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "changed_target_0",
+        "changed_target_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

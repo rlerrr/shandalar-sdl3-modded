@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 3893,
+  "card": "Serra's Liturgy",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3893,
+        "printed_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{W}, Sacrifice this enchantment: Destroy up to X target artifacts and/or enchantments, where X is the number of verse counters on this enchantment.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_split_0",
+        "one_of_two_0",
+        "no_mana_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_split_1",
+        "one_of_two_1",
+        "no_mana_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "sources": {
+    "Blessed Breath": {
+      "oracle": {
+        "oracle_id": "e83e1f99-1f9b-49fc-bdc7-5f6335e401e4",
+        "name": "Blessed Breath",
+        "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\nSplice onto Arcane {W} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{W}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/1/blessed-breath?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7164,
+        "iid": 1062,
+        "name": "Blessed Breath",
+        "handler": "manalinkeh_card_blessed_breath",
+        "kind": "card"
+      }
+    },
+    "Consuming Vortex": {
+      "oracle": {
+        "oracle_id": "863bb8d8-4571-4775-87e3-d6f3ec88c835",
+        "name": "Consuming Vortex",
+        "oracle_text": "Return target creature to its owner's hand.\nSplice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/54/consuming-vortex?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7184,
+        "iid": 1926,
+        "name": "Consuming Vortex",
+        "handler": "manalinkeh_card_consuming_vortex",
+        "kind": "card"
+      }
+    },
+    "Evermind": {
+      "oracle": {
+        "oracle_id": "14e23074-95b8-4477-b981-6231c19bacdc",
+        "name": "Evermind",
+        "oracle_text": "(Nonexistent mana costs can't be paid.)\nDraw a card.\nSplice onto Arcane {1}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/37/evermind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7637,
+        "iid": 3164,
+        "name": "Evermind",
+        "handler": "manalinkeh_card_evermind",
+        "kind": "card"
+      }
+    },
+    "Glacial Ray": {
+      "oracle": {
+        "oracle_id": "e65a8ab8-84a7-4fe2-b009-ceb87bec6b4e",
+        "name": "Glacial Ray",
+        "oracle_text": "Glacial Ray deals 2 damage to any target.\nSplice onto Arcane {1}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/115/glacial-ray?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7217,
+        "iid": 3910,
+        "name": "Glacial Ray",
+        "handler": "manalinkeh_card_glacial_ray",
+        "kind": "card"
+      }
+    },
+    "Goryo's Vengeance": {
+      "oracle": {
+        "oracle_id": "3ea3c681-f0ad-45a2-bc25-2813efd8d560",
+        "name": "Goryo's Vengeance",
+        "oracle_text": "Return target legendary creature card from your graveyard to the battlefield. That creature gains haste. Exile it at the beginning of the next end step.\nSplice onto Arcane {2}{B} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/99/goryos-vengeance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7479,
+        "iid": 4127,
+        "name": "Goryo's Vengeance",
+        "handler": "manalinkeh_card_goryos_vengeance",
+        "kind": "card"
+      }
+    },
+    "Horobi's Whisper": {
+      "oracle": {
+        "oracle_id": "2447f1f4-3569-4afb-a119-2ad9778eaf39",
+        "name": "Horobi's Whisper",
+        "oracle_text": "If you control a Swamp, destroy target nonblack creature.\nSplice onto Arcane—Exile four cards from your graveyard. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/88/horobis-whisper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7489,
+        "iid": 4662,
+        "name": "Horobi's Whisper",
+        "handler": "manalinkeh_card_horobis_whisper",
+        "kind": "card"
+      }
+    },
+    "Through the Breach": {
+      "oracle": {
+        "oracle_id": "c207aaee-0b67-4520-ad02-2c289228be2a",
+        "name": "Through the Breach",
+        "oracle_text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step.\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{4}{R}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/175/through-the-breach?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7409,
+        "iid": 9964,
+        "name": "Through the Breach",
+        "handler": "manalinkeh_card_through_the_breach",
+        "kind": "card"
+      }
+    },
+    "Torrent of Stone": {
+      "oracle": {
+        "oracle_id": "bc6ee33a-4245-4edb-a6b3-0bdcc2883fbc",
+        "name": "Torrent of Stone",
+        "oracle_text": "Torrent of Stone deals 4 damage to target creature.\nSplice onto Arcane—Sacrifice two Mountains. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{3}{R}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/137/torrent-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7583,
+        "iid": 10099,
+        "name": "Torrent of Stone",
+        "handler": "manalinkeh_card_torrent_of_stone",
+        "kind": "card"
+      }
+    },
+    "Kodama's Might": {
+      "oracle": {
+        "oracle_id": "c027a8ef-6cdd-4c14-9d4f-b21c63312874",
+        "name": "Kodama's Might",
+        "oracle_text": "Target creature gets +2/+2 until end of turn.\nSplice onto Arcane {G} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{G}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/224/kodamas-might?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7286,
+        "iid": 5344,
+        "name": "Kodama's Might",
+        "handler": "manalinkeh_card_kodamas_might",
+        "kind": "card"
+      }
+    },
+    "Strange Inversion": {
+      "oracle": {
+        "oracle_id": "540f8779-cf29-4582-8b7f-95ebcae92925",
+        "name": "Strange Inversion",
+        "oracle_text": "Switch target creature's power and toughness until end of turn.\nSplice onto Arcane {1}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant — Arcane",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/192/strange-inversion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7394,
+        "iid": 9429,
+        "name": "Strange Inversion",
+        "handler": "manalinkeh_card_strange_inversion",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Ancestral Recall": {
+      "oracle": {
+        "oracle_id": "550c74d4-1fcb-406a-b02a-639a760a4380",
+        "name": "Ancestral Recall",
+        "oracle_text": "Target player draws three cards.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/1/ancestral-recall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1,
+        "iid": 419,
+        "name": "Ancestral Recall",
+        "handler": "manalinkeh_card_ancestral_recall",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Beast Whisperer": {
+      "oracle": {
+        "oracle_id": "5da7eea8-bb9e-47ce-a554-8a1ee058bd7a",
+        "name": "Beast Whisperer",
+        "oracle_text": "Whenever you cast a creature spell, draw a card.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/158/beast-whisperer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19293,
+        "iid": 19226,
+        "name": "Beast Whisperer",
+        "handler": "manalinkeh_card_beast_whisperer",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Drudge Skeletons": {
+      "oracle": {
+        "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+        "name": "Drudge Skeletons",
+        "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Skeleton",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Heal",
+          "Regenerate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/36/drudge-skeletons?utm_source=api"
+      },
+      "registry": {
+        "csvid": 70,
+        "iid": 2782,
+        "name": "Drudge Skeletons",
+        "handler": "manalinkeh_card_drudge_skeletons",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Silver Knight": {
+      "oracle": {
+        "oracle_id": "aa7cd6e6-35a6-4c18-9d66-dc2a95206401",
+        "name": "Silver Knight",
+        "oracle_text": "First strike, protection from red",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "First strike",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddg/8/silver-knight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1238,
+        "iid": 8745,
+        "name": "Silver Knight",
+        "handler": "manalinkeh_card_galinas_knight",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Volcanic Fallout": {
+      "oracle": {
+        "oracle_id": "bd6ce147-c991-40ac-b276-65b630fad8b6",
+        "name": "Volcanic Fallout",
+        "oracle_text": "This spell can't be countered.\nVolcanic Fallout deals 2 damage to each creature and each player.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/418/volcanic-fallout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10228,
+        "iid": 10683,
+        "name": "Volcanic Fallout",
+        "handler": "manalinkeh_card_volcanic_fallout",
+        "kind": "card"
+      }
+    },
+    "Volcanic Island": {
+      "oracle": {
+        "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "name": "Volcanic Island",
+        "oracle_text": "({T}: Add {U} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land — Island Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/324/volcanic-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 266,
+        "iid": 14,
+        "name": "Volcanic Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "runtime_tokens": {
+    "Elemental": {
+      "registry": {
+        "csvid": 18726,
+        "iid": 2926,
+        "name": "Elemental",
+        "handler": "manalinkeh_card_elemental_token",
+        "kind": "card"
+      },
+      "scope": "Zero-only compatibility enumeration inherited from immutable receipts; no tokens created."
+    }
+  }
+}

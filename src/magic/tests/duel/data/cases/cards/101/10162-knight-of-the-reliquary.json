@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 10162,
+  "card": "Knight of the Reliquary",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 10162,
+        "printed_cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "oracle_text": "This creature gets +1/+1 for each land card in your graveyard.\n{T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "This creature gets +1/+1 for each land card in your graveyard.\n{T}, Sacrifice a Forest or Plains: Search your library for a land card, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "forest_0",
+        "forest_1",
+        "plains_0",
+        "plains_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "grave_stats_0",
+        "grave_stats_1",
+        "wrong_land_0",
+        "wrong_land_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

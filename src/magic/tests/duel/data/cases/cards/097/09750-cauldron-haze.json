@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Cauldron Haze",
+  "csvid": 9750,
+  "recipes": [
+    {
+      "family": "persist_undying_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9750,
+        "mana_cost": "{1}{W/B}",
+        "printed_type": "Instant",
+        "mechanism": "hybrid_any_number_persist"
+      },
+      "oracle_text": "Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "variants": [
+        "hybrid_white_return_0",
+        "hybrid_white_return_1",
+        "second_death_0",
+        "second_death_1",
+        "counter_present_0",
+        "counter_present_1",
+        "counter_cleared_0",
+        "counter_cleared_1",
+        "bounce_no_death_0",
+        "bounce_no_death_1",
+        "exile_no_death_0",
+        "exile_no_death_1",
+        "next_turn_death_0",
+        "next_turn_death_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_source_fee_0",
+        "short_source_fee_1",
+        "countered_source_0",
+        "countered_source_1",
+        "owner_return_0",
+        "owner_return_1",
+        "hybrid_black_0",
+        "hybrid_black_1",
+        "multi_target_0",
+        "multi_target_1",
+        "early_done_0",
+        "early_done_1",
+        "zero_targets_0",
+        "zero_targets_1",
+        "target_left_response_0",
+        "target_left_response_1",
+        "one_target_removed_0",
+        "one_target_removed_1",
+        "target_other_controller_0",
+        "target_other_controller_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Memorial to Unity",
+  "csvid": 18462,
+  "recipes": [
+    {
+      "family": "activated_library_hand_selection",
+      "version": 2,
+      "params": {
+        "csvid": 18462,
+        "mana_cost": ""
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "paid_mana_dig_0",
+        "paid_mana_dig_1",
+        "exact_budget_0",
+        "exact_budget_1",
+        "short_generic_0",
+        "short_generic_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_creature_0",
+        "one_creature_1",
+        "one_foil_0",
+        "one_foil_1",
+        "decline_0",
+        "decline_1",
+        "creature_second_0",
+        "creature_second_1",
+        "artifact_foil_0",
+        "artifact_foil_1",
+        "creature_beyond_0",
+        "creature_beyond_1",
+        "current_library_0",
+        "current_library_1",
+        "off_turn_0",
+        "off_turn_1",
+        "enters_tapped_0",
+        "enters_tapped_1",
+        "mana_repeat_0",
+        "mana_repeat_1",
+        "source_returned_0",
+        "source_returned_1",
+        "return_replay_0",
+        "return_replay_1"
+      ]
+    }
+  ]
+}

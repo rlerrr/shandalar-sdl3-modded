@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Beacon Hawk",
+  "csvid": 8175,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 8175,
+        "pump": {
+          "delta": [
+            0,
+            1
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "printed_cost": "{W}"
+        }
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may untap target creature.\n{W}: This creature gets +0/+1 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "untap_self_0",
+        "untap_self_1",
+        "decline_untap_0",
+        "decline_untap_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Glissa, the Traitor",
+  "csvid": 11449,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11449,
+        "source_cost": "{B}{G}{G}",
+        "whole_clauses": [
+          "First strike, deathtouch",
+          "Whenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand."
+        ],
+        "model": "whole_pinned_control_death_zone_lifecycle"
+      },
+      "oracle_text": "First strike, deathtouch\nWhenever a creature an opponent controls dies, you may return target artifact card from your graveyard to your hand.",
+      "variants": [
+        "return_artifact_0",
+        "return_artifact_1",
+        "foreign_scope_0",
+        "foreign_scope_1",
+        "own_death_0",
+        "own_death_1",
+        "first_strike_deathtouch_0",
+        "first_strike_deathtouch_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

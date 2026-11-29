@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Sultai Charm",
+  "csvid": 14390,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14390,
+        "source_cost": "{B}{G}{U}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target monocolored creature.",
+          "• Destroy target artifact or enchantment.",
+          "• Draw two cards, then discard a card."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target monocolored creature.\n• Destroy target artifact or enchantment.\n• Draw two cards, then discard a card.",
+      "variants": [
+        "monocolor_0",
+        "monocolor_1",
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "loot_0",
+        "loot_1",
+        "ineligible_0",
+        "ineligible_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

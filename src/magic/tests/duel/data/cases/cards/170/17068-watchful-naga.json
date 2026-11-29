@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Watchful Naga",
+  "csvid": 17068,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 17068,
+        "mana_cost": "{2}{G}",
+        "mechanism": "exert_draw_one"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, draw a card. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "repeat_0",
+        "repeat_1",
+        "source_departure_0",
+        "source_departure_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

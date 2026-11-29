@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 5750,
+  "card": "Volley of Boulders",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5750,
+        "printed_cost": "{8}{R}",
+        "payment": [
+          8,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Volley of Boulders deals 6 damage divided as you choose among any number of targets.\nFlashback {R}{R}{R}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Volley of Boulders deals 6 damage divided as you choose among any number of targets.\nFlashback {R}{R}{R}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "split_0",
+        "split_1",
+        "walker_0",
+        "walker_1",
+        "partial_invalid_0",
+        "partial_invalid_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ticking Gnomes",
+  "csvid": 4072,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 4072,
+        "printed_mana": "{3}",
+        "rules": "Echo {3} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice this creature: It deals 1 damage to any target."
+      },
+      "oracle_text": "Echo {3} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\nSacrifice this creature: It deals 1 damage to any target.",
+      "variants": [
+        "fresh_damage_0",
+        "fresh_damage_1",
+        "echo_unfunded_0",
+        "echo_unfunded_1",
+        "echo_paid_0",
+        "echo_paid_1",
+        "echo_decline_0",
+        "echo_decline_1"
+      ]
+    }
+  ]
+}

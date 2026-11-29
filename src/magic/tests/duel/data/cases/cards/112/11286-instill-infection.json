@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Instill Infection",
+  "csvid": 11286,
+  "recipes": [
+    {
+      "family": "targeted_creature_cantrip_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11286,
+        "kind": "counter",
+        "printed_cost": "{3}{B}",
+        "target": "one_required_creature",
+        "target_controller": "either",
+        "draw": 1,
+        "clauses": [
+          "Put a -1/-1 counter on target creature.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Put a -1/-1 counter on target creature.\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "hexproof_0",
+        "foreign_1",
+        "cleanup_0",
+        "replay_0",
+        "one_card_0",
+        "opponent_target_0",
+        "zero_toughness_0",
+        "indestructible_0",
+        "counter_persists_0",
+        "plusminus_cancel_0",
+        "recast_0",
+        "repeat_0"
+      ]
+    }
+  ]
+}

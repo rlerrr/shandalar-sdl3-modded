@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 19474,
+  "card": "Risk Factor",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 19474,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ]
+      },
+      "oracle_text": "Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "draw_three_0",
+        "draw_three_1",
+        "prevented_0",
+        "prevented_1",
+        "nonland_cost_0",
+        "nonland_cost_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

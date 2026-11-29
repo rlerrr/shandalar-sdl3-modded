@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Zur's Weirding",
+  "csvid": 2166,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2166,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Players play with their hands revealed.\nIf a player would draw a card, they reveal it instead. Then any other player may pay 2 life. If a player does, put that card into its owner's graveyard. Otherwise, that player draws a card.",
+      "variants": [
+        "deny_other_draw_0",
+        "deny_other_draw_1",
+        "allow_other_draw_0",
+        "allow_other_draw_1",
+        "deny_own_draw_0",
+        "deny_own_draw_1",
+        "allow_own_draw_0",
+        "allow_own_draw_1",
+        "multiple_denials_0",
+        "multiple_denials_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

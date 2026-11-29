@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Granite Shard",
+  "csvid": 6680,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6680,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{3}, {T} or {R}, {T}: This artifact deals 1 damage to any target.",
+      "variants": [
+        "generic_0",
+        "generic_1",
+        "red_0",
+        "red_1",
+        "own_0",
+        "own_1",
+        "player_0",
+        "player_1",
+        "tapped_0",
+        "tapped_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

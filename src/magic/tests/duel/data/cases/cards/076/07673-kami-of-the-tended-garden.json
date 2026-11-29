@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kami of the Tended Garden",
+  "csvid": 7673,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 7673,
+        "printed_mana": "{3}{G}",
+        "rules": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}.\nSoulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)"
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you pay {G}.\nSoulshift 3 (When this creature dies, you may return target Spirit card with mana value 3 or less from your graveyard to your hand.)",
+      "variants": [
+        "pay_and_soulshift_0",
+        "pay_and_soulshift_1",
+        "unfunded_soulshift_0",
+        "unfunded_soulshift_1",
+        "ineligible_soulshift_0",
+        "ineligible_soulshift_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Haakon, Stromgald Scourge",
+  "csvid": 8381,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 8381,
+        "source_cost": "{1}{B}{B}",
+        "whole_clauses": [
+          "You may cast this card from your graveyard, but not from anywhere else.",
+          "As long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.",
+          "When Haakon dies, you lose 2 life."
+        ],
+        "model": "native_paid_grave_cast_and_knight_permission_plus_death_loss"
+      },
+      "oracle_text": "You may cast this card from your graveyard, but not from anywhere else.\nAs long as Haakon is on the battlefield, you may cast Knight spells from your graveyard.\nWhen Haakon dies, you lose 2 life.",
+      "variants": [
+        "grave_cast_0",
+        "grave_cast_1",
+        "hand_denied_0",
+        "hand_denied_1",
+        "knight_creature_0",
+        "knight_creature_1",
+        "knight_instant_0",
+        "knight_instant_1",
+        "nonknight_0",
+        "nonknight_1",
+        "death_0",
+        "death_1",
+        "short_cost_0",
+        "short_cost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

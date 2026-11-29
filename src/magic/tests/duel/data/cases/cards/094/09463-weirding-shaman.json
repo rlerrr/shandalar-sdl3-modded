@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Weirding Shaman",
+  "csvid": 9463,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 9463,
+        "mana_cost": "{1}{B}",
+        "token": {
+          "name": "Goblin Rogue",
+          "power": 1,
+          "toughness": 1,
+          "color": 2,
+          "artifact": false,
+          "subtype": "Goblin Rogue",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{3}{B}, Sacrifice a Goblin: Create two 1/1 black Goblin Rogue creature tokens.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "sacrifice_self_0",
+        "sacrifice_self_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

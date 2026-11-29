@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Demonmail Hauberk",
+  "csvid": 11927,
+  "recipes": [
+    {
+      "family": "equipment_alternative_attachment_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11927,
+        "printed_cost": "{4}",
+        "model": "sacrifice_creature_equip_plus4_plus2"
+      },
+      "variants": [
+        "sacrifice_equip_0",
+        "countered_0",
+        "unfunded_0",
+        "remove_0",
+        "move_0",
+        "target_lost_0",
+        "source_lost_0",
+        "replay_0",
+        "offturn_equip_0",
+        "stack_equip_0",
+        "combat_0",
+        "no_sacrifice_0",
+        "wrong_sacrifice_type_0",
+        "foreign_cost_0",
+        "sacrifice_equip_1",
+        "countered_1",
+        "unfunded_1",
+        "remove_1",
+        "target_lost_1",
+        "source_lost_1",
+        "replay_1",
+        "offturn_equip_1",
+        "stack_equip_1",
+        "no_sacrifice_1",
+        "wrong_sacrifice_type_1",
+        "foreign_cost_1"
+      ],
+      "oracle_text": "Equipped creature gets +4/+2.\nEquip—Sacrifice a creature."
+    }
+  ]
+}

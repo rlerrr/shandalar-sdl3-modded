@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Darting Merfolk",
+  "csvid": 4446,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 4446,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{U}: Return this creature to its owner's hand.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "short_fee_0",
+        "short_fee_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "recast_0",
+        "recast_1",
+        "response_0",
+        "response_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

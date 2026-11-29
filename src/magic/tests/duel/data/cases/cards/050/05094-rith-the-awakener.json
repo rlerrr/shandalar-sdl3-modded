@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Rith, the Awakener",
+  "csvid": 5094,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5094,
+        "cost": [
+          3,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Rith deals combat damage to a player, you may pay {2}{G}. If you do, choose a color, then create a 1/1 green Saproling creature token for each permanent of that color.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "declined_0",
+        "declined_1",
+        "unaffordable_0",
+        "unaffordable_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

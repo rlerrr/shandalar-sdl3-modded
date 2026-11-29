@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 6199,
+  "card": "Lightning Rift",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 6199,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "cycling_cost": null,
+        "cycling_payment": null,
+        "life_fee": 0,
+        "oracle_text": "Whenever a player cycles a card, you may pay {1}. If you do, this enchantment deals 2 damage to any target.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Whenever a player cycles a card, you may pay {1}. If you do, this enchantment deals 2 damage to any target.",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "foreign_cycle_0",
+        "decline_0",
+        "plain_discard_0",
+        "provider_removed_0",
+        "repeat_0",
+        "own_player_0",
+        "creature_0",
+        "multiple_0",
+        "no_fee_0"
+      ]
+    }
+  ]
+}

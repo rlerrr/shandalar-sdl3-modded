@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Zenith Seeker",
+  "csvid": 17073,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17073,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Flying\nWhenever you cycle or discard a card, target creature gains flying until end of turn.",
+      "variants": [
+        "cycle_flying_0",
+        "cycle_flying_1",
+        "discard_flying_0",
+        "discard_flying_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "cleanup_flying_0",
+        "cleanup_flying_1",
+        "source_flying_0",
+        "source_flying_1",
+        "opponent_discard_0",
+        "opponent_discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

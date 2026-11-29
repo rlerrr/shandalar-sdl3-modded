@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Distorting Wake",
+  "csvid": 4981,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 4981,
+        "source_cost": "{X}{U}{U}{U}",
+        "whole_clauses": [
+          "Return X target nonland permanents to their owners' hands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return X target nonland permanents to their owners' hands.",
+      "variants": [
+        "x2_0",
+        "x2_1",
+        "x1_0",
+        "x1_1",
+        "x0_0",
+        "x0_1",
+        "lost_one_0",
+        "lost_one_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

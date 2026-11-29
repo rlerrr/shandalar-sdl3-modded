@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Howl of the Horde",
+  "csvid": 14290,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14290,
+        "mana_cost": "{2}{R}",
+        "mechanism": "raid",
+        "printed_type": "Sorcery"
+      },
+      "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\nRaid — If you attacked this turn, when you next cast an instant or sorcery spell this turn, copy that spell an additional time. You may choose new targets for the copy.",
+      "variants": [
+        "raid_0",
+        "raid_1",
+        "ferocious_only_0",
+        "ferocious_only_1",
+        "no_raid_0",
+        "no_raid_1",
+        "creature_first_0",
+        "creature_first_1",
+        "retarget_0",
+        "retarget_1",
+        "expired_0",
+        "expired_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

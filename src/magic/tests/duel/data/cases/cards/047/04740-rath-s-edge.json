@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Rath's Edge",
+  "csvid": 4740,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 4740
+      },
+      "oracle_text": "{T}: Add {C}.\n{4}, {T}, Sacrifice a land: Rath's Edge deals 1 damage to any target.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "csvid": 8080,
+  "card": "Leap of Flame",
+  "recipes": [
+    {
+      "family": "replicate_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8080,
+        "printed_cost": "{U}{R}",
+        "payment": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "replicate_cost": "{U}{R}",
+        "replicate_payment": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Replicate {U}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nTarget creature gets +1/+0 and gains flying and first strike until end of turn.",
+        "keywords": [
+          "Replicate"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ]
+      },
+      "oracle_text": "Replicate {U}{R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nTarget creature gets +1/+0 and gains flying and first strike until end of turn.",
+      "variants": [
+        "one_0",
+        "normal_0",
+        "normal_1",
+        "one_1",
+        "two_0",
+        "stop_0",
+        "wrong_fee_0",
+        "counter_0",
+        "cast_event_0",
+        "flight_0",
+        "first_strike_0",
+        "expiry_0",
+        "new_target_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Kolaghan, the Storm's Fury",
+  "csvid": 14577,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14577,
+        "mana_cost": "{3}{B}{R}",
+        "mechanism": "flying_dragon_count_pump_dash"
+      },
+      "oracle_text": "Flying\nWhenever a Dragon you control attacks, creatures you control get +1/+0 until end of turn.\nDash {3}{B}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "one_dragon_0",
+        "one_dragon_1",
+        "two_dragons_0",
+        "two_dragons_1",
+        "nondragon_0",
+        "nondragon_1",
+        "dash_0",
+        "dash_1",
+        "normal_fresh_0",
+        "normal_fresh_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

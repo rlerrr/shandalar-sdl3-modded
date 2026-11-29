@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "High Priest of Penance",
+  "csvid": 12974,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12974,
+        "mana_cost": "{W}{B}",
+        "printed_type": "Creature — Human Cleric",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Whenever this creature is dealt damage, you may destroy target nonland permanent.",
+      "variants": [
+        "destroy_creature_0",
+        "destroy_creature_1",
+        "destroy_artifact_0",
+        "destroy_artifact_1",
+        "destroy_enchantment_0",
+        "destroy_enchantment_1",
+        "own_target_0",
+        "own_target_1",
+        "self_target_0",
+        "self_target_1",
+        "indestructible_0",
+        "indestructible_1",
+        "decline_0",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 1907,
+  "card": "Earthlink",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 1907,
+        "printed_cost": "{3}{B}{R}{G}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay {2}.\nWhenever a creature dies, that creature's controller sacrifices a land of their choice.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "decline_0",
+        "decline_1",
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1"
+      ]
+    }
+  ]
+}

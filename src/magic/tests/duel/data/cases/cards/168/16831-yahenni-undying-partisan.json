@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Yahenni, Undying Partisan",
+  "csvid": 16831,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16831,
+        "source_cost": "{2}{B}",
+        "whole_clauses": [
+          "Haste",
+          "Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.",
+          "Sacrifice another creature: Yahenni gains indestructible until end of turn."
+        ],
+        "model": "whole_death_reward_16831"
+      },
+      "oracle_text": "Haste\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.\nSacrifice another creature: Yahenni gains indestructible until end of turn.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "indestructible_0",
+        "indestructible_1",
+        "haste_0",
+        "haste_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

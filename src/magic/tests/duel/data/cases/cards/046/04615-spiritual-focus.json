@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Spiritual Focus",
+  "csvid": 4615,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4615,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Whenever a spell or ability an opponent controls causes you to discard a card, you gain 2 life and you may draw a card.",
+      "variants": [
+        "imposed_draw_0",
+        "imposed_draw_1",
+        "imposed_decline_0",
+        "imposed_decline_1",
+        "opponent_etb_0",
+        "opponent_etb_1",
+        "opponent_discard_foil_0",
+        "opponent_discard_foil_1",
+        "empty_target_0",
+        "empty_target_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

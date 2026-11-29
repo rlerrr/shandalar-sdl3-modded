@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Wave of Vitriol",
+  "csvid": 14499,
+  "recipes": [
+    {
+      "family": "mass_removal_search_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14499,
+        "printed_cost": "{5}{G}{G}",
+        "whole_clauses": [
+          "Each player sacrifices all artifacts, enchantments, and nonbasic lands they control. For each land sacrificed this way, its controller may search their library for a basic land card and put it onto the battlefield tapped. Then each player who searched their library this way shuffles."
+        ],
+        "control_model": "paid_bulk_removal_and_typed_search"
+      },
+      "oracle_text": "Each player sacrifices all artifacts, enchantments, and nonbasic lands they control. For each land sacrificed this way, its controller may search their library for a basic land card and put it onto the battlefield tapped. Then each player who searched their library this way shuffles.",
+      "variants": [
+        "all_categories_1",
+        "two_lands_0",
+        "only_basics_0",
+        "artifact_only_0",
+        "artifact_land_0",
+        "decline_0",
+        "fewer_basics_0",
+        "countered_0",
+        "short_color_0",
+        "short_generic_0",
+        "replay_0",
+        "two_lands_1",
+        "only_basics_1",
+        "artifact_only_1",
+        "artifact_land_1",
+        "decline_1",
+        "fewer_basics_1",
+        "countered_1",
+        "short_color_1",
+        "short_generic_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

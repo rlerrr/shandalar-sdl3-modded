@@ -1,0 +1,939 @@
+{
+  "sources": {
+    "Armor Sliver": {
+      "oracle": {
+        "oracle_id": "c284b1fd-f238-478a-bcf1-c4b8f32f11f3",
+        "name": "Armor Sliver",
+        "oracle_text": "All Sliver creatures have \"{2}: This creature gets +0/+1 until end of turn.\"",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/4/armor-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3083,
+        "iid": 607,
+        "name": "Armor Sliver",
+        "handler": "manalinkeh_card_armord_sliver",
+        "kind": "card"
+      }
+    },
+    "Barbed Sliver": {
+      "oracle": {
+        "oracle_id": "8fbca9ba-8b83-40ca-9f7e-5c483ba76675",
+        "name": "Barbed Sliver",
+        "oracle_text": "All Sliver creatures have \"{2}: This creature gets +1/+0 until end of turn.\"",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/126/barbed-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3086,
+        "iid": 864,
+        "name": "Barbed Sliver",
+        "handler": "manalinkeh_card_barbed_sliver",
+        "kind": "card"
+      }
+    },
+    "Betrothed of Fire": {
+      "oracle": {
+        "oracle_id": "77849657-c872-4d54-9149-a08bbe90f787",
+        "name": "Betrothed of Fire",
+        "oracle_text": "Enchant creature\nSacrifice an untapped creature: Enchanted creature gets +2/+0 until end of turn.\nSacrifice enchanted creature: Creatures you control get +2/+0 until end of turn.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wth/89/betrothed-of-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2942,
+        "iid": 992,
+        "name": "Betrothed of Fire",
+        "handler": "manalinkeh_card_bethrothed_of_fire",
+        "kind": "card"
+      }
+    },
+    "Brood Keeper": {
+      "oracle": {
+        "oracle_id": "c123f45d-a8db-405f-93ef-7227e826790c",
+        "name": "Brood Keeper",
+        "oracle_text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Human Shaman",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/132/brood-keeper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14079,
+        "iid": 1363,
+        "name": "Brood Keeper",
+        "handler": "manalinkeh_card_brood_keeper",
+        "kind": "card"
+      }
+    },
+    "Demonspine Whip": {
+      "oracle": {
+        "oracle_id": "a588f047-02b4-4c6b-bce2-6e4d564296ec",
+        "name": "Demonspine Whip",
+        "oracle_text": "{X}: Equipped creature gets +X/+0 until end of turn.\nEquip {1}",
+        "mana_cost": "{B}{R}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/arb/39/demonspine-whip?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10259,
+        "iid": 2438,
+        "name": "Demonspine Whip",
+        "handler": "manalinkeh_card_demonspine_whip",
+        "kind": "card"
+      }
+    },
+    "Firewake Sliver": {
+      "oracle": {
+        "oracle_id": "b5a3c09d-e822-4e26-b569-7f5830a39e6a",
+        "name": "Firewake Sliver",
+        "oracle_text": "All Sliver creatures have haste.\nAll Slivers have \"{1}, Sacrifice this permanent: Target Sliver creature gets +2/+2 until end of turn.\"",
+        "mana_cost": "{1}{R}{G}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/923/firewake-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8544,
+        "iid": 3442,
+        "name": "Firewake Sliver",
+        "handler": "manalinkeh_card_firewake_sliver",
+        "kind": "card"
+      }
+    },
+    "Flaring Flame-Kin": {
+      "oracle": {
+        "oracle_id": "40832734-fa83-4c02-9fbf-4614ce2919b7",
+        "name": "Flaring Flame-Kin",
+        "oracle_text": "As long as this creature is enchanted, it gets +2/+2, has trample, and has \"{R}: This creature gets +1/+0 until end of turn.\"",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Elemental Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/142/flaring-flame-kin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8209,
+        "iid": 3484,
+        "name": "Flaring Flame-Kin",
+        "handler": "manalinkeh_card_flaring_flame_kin",
+        "kind": "card"
+      }
+    },
+    "Flowstone Blade": {
+      "oracle": {
+        "oracle_id": "77a77622-dc5b-4ff2-a98b-732d44c8856e",
+        "name": "Flowstone Blade",
+        "oracle_text": "Enchant creature\n{R}: Enchanted creature gets +1/-1 until end of turn.",
+        "mana_cost": "{R}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/132/flowstone-blade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3369,
+        "iid": 3542,
+        "name": "Flowstone Blade",
+        "handler": "manalinkeh_card_flowstone_blade",
+        "kind": "card"
+      }
+    },
+    "Lavaclaw Reaches": {
+      "oracle": {
+        "oracle_id": "340de307-982a-4b26-9dc0-99113dc766cd",
+        "name": "Lavaclaw Reaches",
+        "oracle_text": "This land enters tapped.\n{T}: Add {B} or {R}.\n{1}{B}{R}: Until end of turn, this land becomes a 2/2 black and red Elemental creature with \"{X}: This creature gets +X/+0 until end of turn.\" It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/245/lavaclaw-reaches?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10791,
+        "iid": 5495,
+        "name": "Lavaclaw Reaches",
+        "handler": "manalinkeh_card_lavaclaw_reaches",
+        "kind": "card"
+      }
+    },
+    "Scourge of the Nobilis": {
+      "oracle": {
+        "oracle_id": "4a1126a3-f8ce-4790-aa51-1e3f4b63eb18",
+        "name": "Scourge of the Nobilis",
+        "oracle_text": "Enchant creature\nAs long as enchanted creature is red, it gets +1/+1 and has \"{R/W}: This creature gets +1/+0 until end of turn.\"\nAs long as enchanted creature is white, it gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)",
+        "mana_cost": "{2}{R/W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/146/scourge-of-the-nobilis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9865,
+        "iid": 8344,
+        "name": "Scourge of the Nobilis",
+        "handler": "manalinkeh_card_scourge_of_the_nobilis",
+        "kind": "card"
+      }
+    },
+    "Spectral Sliver": {
+      "oracle": {
+        "oracle_id": "b08d4381-1a75-4c59-9551-b3133f7495a3",
+        "name": "Spectral Sliver",
+        "oracle_text": "All Sliver creatures have \"{2}: This creature gets +1/+1 until end of turn.\"",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Sliver Spirit",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lgn/83/spectral-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6443,
+        "iid": 9113,
+        "name": "Spectral Sliver",
+        "handler": "manalinkeh_card_spectral_sliver",
+        "kind": "card"
+      }
+    },
+    "Stonewright": {
+      "oracle": {
+        "oracle_id": "2fe2e0c4-6e02-4f5a-b2b2-920bf912a2bd",
+        "name": "Stonewright",
+        "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Stonewright is paired with another creature, each of those creatures has \"{R}: This creature gets +1/+0 until end of turn.\"",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Human Shaman",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Soulbond"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/157/stonewright?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12478,
+        "iid": 9398,
+        "name": "Stonewright",
+        "handler": "manalinkeh_card_stonewright",
+        "kind": "card"
+      }
+    },
+    "Umbral Mantle": {
+      "oracle": {
+        "oracle_id": "44f3241f-af82-4f2e-b15d-7f279bf6e816",
+        "name": "Umbral Mantle",
+        "oracle_text": "Equipped creature has \"{3}, {Q}: This creature gets +2/+2 until end of turn.\" ({Q} is the untap symbol.)\nEquip {0}",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/267/umbral-mantle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9709,
+        "iid": 10325,
+        "name": "Umbral Mantle",
+        "handler": "manalinkeh_card_umbral_mantle",
+        "kind": "card"
+      }
+    },
+    "Dragonrage": {
+      "oracle": {
+        "oracle_id": "fb16c4b0-9ac4-4664-9b57-97bfc22e5de9",
+        "name": "Dragonrage",
+        "oracle_text": "Add {R} for each attacking creature you control. Until end of turn, attacking creatures you control gain \"{R}: This creature gets +1/+0 until end of turn.\"",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frf/97/dragonrage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14540,
+        "iid": 11276,
+        "name": "Dragonrage",
+        "handler": "manalinkeh_card_dragonrage",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sliver Construct": {
+      "oracle": {
+        "oracle_id": "7d592d5b-95cf-4416-9ade-1c23a8ba01d1",
+        "name": "Sliver Construct",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Sliver Construct",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/218/sliver-construct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13337,
+        "iid": 8922,
+        "name": "Sliver Construct",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Silvercoat Lion": {
+      "oracle": {
+        "oracle_id": "e3c0b11e-7340-4e0a-98b7-91b38439d4f9",
+        "name": "Silvercoat Lion",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Cat",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/35/silvercoat-lion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10469,
+        "iid": 8753,
+        "name": "Silvercoat Lion",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Dragon": {
+      "oracle": {
+        "oracle_id": "ec6df381-5ea7-4c68-8416-093b107f0784",
+        "name": "Dragon",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "",
+        "type_line": "Token Creature — Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/totc/11/dragon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18719,
+        "iid": 2669,
+        "name": "Dragon",
+        "handler": "manalinkeh_card_dragon_token",
+        "kind": "card"
+      }
+    },
+    "Unholy Strength": {
+      "oracle": {
+        "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+        "name": "Unholy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/47/unholy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 259,
+        "iid": 10368,
+        "name": "Unholy Strength",
+        "handler": "manalinkeh_card_unholy_strenght",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Control Magic": {
+      "oracle": {
+        "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+        "name": "Control Magic",
+        "oracle_text": "Enchant creature\nYou control enchanted creature.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/34/control-magic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 44,
+        "iid": 1938,
+        "name": "Control Magic",
+        "handler": "manalinkeh_card_control_magic",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Stone-Seeder Hierophant": {
+      "oracle": {
+        "oracle_id": "ccaea194-4b21-4485-ba08-d8d030c9418d",
+        "name": "Stone-Seeder Hierophant",
+        "oracle_text": "Landfall — Whenever a land you control enters, untap this creature.\n{T}: Untap target land.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Human Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Landfall"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/184/stone-seeder-hierophant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7968,
+        "iid": 9382,
+        "name": "Stone-Seeder Hierophant",
+        "handler": "manalinkeh_card_stoneseeder_hierophant",
+        "kind": "card"
+      }
+    },
+    "Earth Elemental": {
+      "oracle": {
+        "oracle_id": "3c97c311-7ad5-47ec-b421-f6c3bfbda9fb",
+        "name": "Earth Elemental",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/174/earth-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 73,
+        "iid": 2859,
+        "name": "Earth Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Coat of Arms": {
+      "oracle": {
+        "oracle_id": "5f7f133e-58ea-41ab-b1be-be4b400fac4c",
+        "name": "Coat of Arms",
+        "oracle_text": "Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it. (For example, if two Goblin Warriors and a Goblin Shaman are on the battlefield, each gets +2/+2.)",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/58/coat-of-arms?utm_source=api"
+      },
+      "registry": {
+        "csvid": 996,
+        "iid": 1844,
+        "name": "Coat of Arms",
+        "handler": "manalinkeh_card_coat_of_arms",
+        "kind": "card"
+      }
+    },
+    "Boros Recruit": {
+      "oracle": {
+        "oracle_id": "00abb43b-550f-42d2-9049-61ac56ff5d8d",
+        "name": "Boros Recruit",
+        "oracle_text": "({R/W} can be paid with either {R} or {W}.)\nFirst strike",
+        "mana_cost": "{R/W}",
+        "type_line": "Creature — Goblin Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "First strike"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/243/boros-recruit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7780,
+        "iid": 1258,
+        "name": "Boros Recruit",
+        "handler": "manalinkeh_card_boros_recruit",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Raging Goblin": {
+      "oracle": {
+        "oracle_id": "30997b43-fc13-41d3-8064-1ccc2cb6fd2b",
+        "name": "Raging Goblin",
+        "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Berserker",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/oana/43/raging-goblin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1122,
+        "iid": 7591,
+        "name": "Raging Goblin",
+        "handler": "manalinkeh_card_ambush_party",
+        "kind": "card"
+      }
+    }
+  }
+}

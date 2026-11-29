@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Unbridled Growth",
+  "csvid": 16817,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 16817,
+        "printed_mana": "{G}",
+        "rules": "Enchant land\nEnchanted land has \"{T}: Add one mana of any color.\"\nSacrifice this Aura: Draw a card."
+      },
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}: Add one mana of any color.\"\nSacrifice this Aura: Draw a card.",
+      "variants": [
+        "land_blue_0",
+        "land_blue_1",
+        "land_red_0",
+        "land_red_1",
+        "sacrifice_draw_0",
+        "sacrifice_draw_1",
+        "enemy_land_0",
+        "enemy_land_1",
+        "tapped_land_draw_0",
+        "tapped_land_draw_1"
+      ]
+    }
+  ]
+}

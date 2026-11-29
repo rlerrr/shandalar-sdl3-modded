@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Magmaquake",
+  "csvid": 12589,
+  "recipes": [
+    {
+      "family": "global_x_damage_scope",
+      "version": 2,
+      "params": {
+        "csvid": 12589,
+        "scope": "without_flying_and_planeswalkers",
+        "printed_cost": "{X}{R}{R}",
+        "whole_clauses": [
+          "Magmaquake deals X damage to each creature without flying and each planeswalker."
+        ]
+      },
+      "oracle_text": "Magmaquake deals X damage to each creature without flying and each planeswalker.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "zero_0",
+        "zero_1",
+        "countered_0",
+        "countered_1",
+        "short_color_0",
+        "short_color_1",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

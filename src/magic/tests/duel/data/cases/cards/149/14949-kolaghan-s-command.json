@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Kolaghan's Command",
+  "csvid": 14949,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14949,
+        "source_cost": "{1}{B}{R}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Return target creature card from your graveyard to your hand.",
+          "• Target player discards a card.",
+          "• Destroy target artifact.",
+          "• Kolaghan's Command deals 2 damage to any target."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose two —\n• Return target creature card from your graveyard to your hand.\n• Target player discards a card.\n• Destroy target artifact.\n• Kolaghan's Command deals 2 damage to any target.",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair02_1",
+        "pair03_0",
+        "pair03_1",
+        "pair12_0",
+        "pair12_1",
+        "pair13_0",
+        "pair13_1",
+        "pair23_0",
+        "pair23_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "damage_planeswalker_0",
+        "damage_planeswalker_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

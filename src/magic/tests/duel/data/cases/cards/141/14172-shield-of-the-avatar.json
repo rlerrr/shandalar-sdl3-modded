@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Shield of the Avatar",
+  "csvid": 14172,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14172,
+        "printed_cost": "{1}",
+        "model": "creature_count_prevention"
+      },
+      "variants": [
+        "creature_count_prevention_0",
+        "creature_count_prevention_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "count_one_0",
+        "count_one_1",
+        "count_three_0",
+        "count_three_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "noncreature_count_0",
+        "noncreature_count_1",
+        "repeat_packets_0",
+        "repeat_packets_1",
+        "combat_packet_0",
+        "combat_packet_1",
+        "move_equipment_0",
+        "move_equipment_1"
+      ],
+      "oracle_text": "If a source would deal damage to equipped creature, prevent X of that damage, where X is the number of creatures you control.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

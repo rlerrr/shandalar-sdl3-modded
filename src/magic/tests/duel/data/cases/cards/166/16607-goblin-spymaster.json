@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 16607,
+  "card": "Goblin Spymaster",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 16607,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "First strike\nAt the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with \"Creatures you control attack each combat if able.\"",
+        "keywords": [
+          "First strike"
+        ]
+      },
+      "oracle_text": "First strike\nAt the beginning of each opponent's end step, that player creates a 1/1 red Goblin creature token with \"Creatures you control attack each combat if able.\"",
+      "variants": [
+        "opponent_token_0",
+        "opponent_token_1",
+        "first_strike_0",
+        "first_strike_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

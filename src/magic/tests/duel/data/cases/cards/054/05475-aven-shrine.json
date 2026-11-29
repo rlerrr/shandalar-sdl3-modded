@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Aven Shrine",
+  "csvid": 5475,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 5475,
+        "role": "gain_shrine",
+        "printed_mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "Whenever a player casts a spell, that player gains X life, where X is the number of cards in all graveyards with the same name as that spell.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "own_one_0",
+        "own_one_1",
+        "opponent_two_0",
+        "opponent_two_1",
+        "unrelated_0",
+        "unrelated_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Simic Basilisk",
+  "csvid": 8281,
+  "recipes": [
+    {
+      "family": "graft_counter_transfer_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8281,
+        "printed_cost": "{4}{G}{G}",
+        "whole_clauses": [
+          "Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)",
+          "{1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains \"Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.\""
+        ],
+        "graft": 3,
+        "control_model": "paid_entry_and_real_graft_transfer"
+      },
+      "oracle_text": "Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains \"Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.\"",
+      "variants": [
+        "paid_entry_transfer_0",
+        "combat_destruction_0",
+        "decline_0",
+        "noncreature_0",
+        "exhaustion_0",
+        "source_bounced_before_entry_0",
+        "replay_transfer_0",
+        "cleanup_keeps_counters_0",
+        "unfunded_0",
+        "short_color_0",
+        "countered_source_0",
+        "short_generic_0",
+        "target_contract_0",
+        "ability_short_0",
+        "noncombat_0",
+        "grant_expiry_0",
+        "source_left_grant_stays_0"
+      ]
+    }
+  ]
+}

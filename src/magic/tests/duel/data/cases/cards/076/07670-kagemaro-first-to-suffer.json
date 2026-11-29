@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Kagemaro, First to Suffer",
+  "csvid": 7670,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7670,
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Kagemaro's power and toughness are each equal to the number of cards in your hand.\n{B}, Sacrifice Kagemaro: All creatures get -X/-X until end of turn, where X is the number of cards in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "zero_death_0",
+        "zero_death_1",
+        "paid_shrink_0",
+        "paid_shrink_1",
+        "shrink_three_0",
+        "shrink_three_1",
+        "cleanup_0",
+        "cleanup_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

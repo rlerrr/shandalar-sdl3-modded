@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Dross Scorpion",
+  "csvid": 6654,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6654,
+        "source_cost": "{4}",
+        "whole_clauses": [
+          "Whenever this creature or another artifact creature dies, you may untap target artifact."
+        ],
+        "model": "whole_death_reward_6654"
+      },
+      "oracle_text": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "source_death_0",
+        "source_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

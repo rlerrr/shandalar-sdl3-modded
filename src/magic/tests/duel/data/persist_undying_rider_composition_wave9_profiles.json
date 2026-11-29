@@ -1,0 +1,1529 @@
+{
+  "sources": {
+    "Antler Skulkin": {
+      "oracle": {
+        "oracle_id": "30572dd1-c982-4872-9f35-a91ed8b238f7",
+        "name": "Antler Skulkin",
+        "oracle_text": "{2}: Target white creature gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        "mana_cost": "{5}",
+        "type_line": "Artifact Creature — Scarecrow",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/167/antler-skulkin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9733,
+        "iid": 490,
+        "name": "Antler Skulkin",
+        "handler": "manalinkeh_card_antler_skulkin",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 9733,
+        "name": "Antler Skulkin",
+        "oracle": {
+          "oracle_id": "30572dd1-c982-4872-9f35-a91ed8b238f7",
+          "name": "Antler Skulkin",
+          "oracle_text": "{2}: Target white creature gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+          "mana_cost": "{5}",
+          "type_line": "Artifact Creature — Scarecrow",
+          "power": "3",
+          "toughness": "3",
+          "keywords": [],
+          "colors": [],
+          "color_identity": [],
+          "cmc": 5.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/eve/167/antler-skulkin?utm_source=api"
+        },
+        "registry": {
+          "csvid": 9733,
+          "iid": 490,
+          "name": "Antler Skulkin",
+          "handler": "manalinkeh_card_antler_skulkin",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "a86bfd9f40c09e0e686bf781ba5180d7f2e1f9d4d433ffceba2ed577a06326eb",
+        "whole_clauses": [
+          "{2}: Target white creature gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_antler_skulkin",
+          "path": "src/manalinkeh/cards/eventide.c",
+          "line": 296,
+          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
+          "callback_sha256": "e9885a9294150f49f1a9611054b88e4db7d214a4128c1d649aa5e789ad52926b",
+          "body": "int card_antler_skulkin(int player, int card, event_t event){\n/* CARD_ID_ANTLER_SKULKIN\t9733\nAntler Skulkin\t|5\nArtifact Creature - Scarecrow 3/3\n|2: Target |Swhite creature gains persist until end of turn.\n(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE );\n\ttd.required_color = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tif( valid_target(&td) ){\n\t\t\tcreate_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &persist_granted,\n\t\t\t\t\t\t\t\t\t\t\tinstance->targets[0].player, instance->targets[0].card);\n\t\t}\n\t}\n\n\treturn generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0, &td, \"Select target white creature.\");\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 9733,
+            "iid": 490,
+            "name": "Antler Skulkin",
+            "handler": "manalinkeh_card_antler_skulkin",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/eventide.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15438,
+          "row": "  { 0, \"Antler Skulkin\", 9733, 66, -1, 1, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_antler_skulkin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 490: Antler Skulkin */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "2_any_white_creature_persist_grant",
+          "control": "Actual5 artifact-creature cast and actual1W Glory Seeker cast; pay2 targeting the sole white creature. Actual paid Murder destroys that target; settle real death/return and bind the original-owner new permanent,1/1 with one minus counter. Second actual death stays in grave; source remains3/3 artifact.",
+          "clauses": [
+            "Artifact3/3 for5.",
+            "2 targets any white creature, not just an owned one; grants Persist until end of turn.",
+            "Actual death with no minus counter returns under ORIGINAL OWNER with minus counter, not controller; no return with a preexisting minus counter."
+          ],
+          "matrix": [
+            "Both seats; own/foe white, green/no-white and noncreature eligibility; true exact2/short mana, no tap fee so fresh/tapped provider can activate.",
+            "Source removal after resolution retains granted Persist; cleanup before death expires grant. Actual Unsummon/exile are not death.",
+            "Actual Control Magic transfer before death then return to original owner; source/target reentry and counter removal by paid Hexmage before another death."
+          ]
+        }
+      }
+    },
+    "Cauldron Haze": {
+      "oracle": {
+        "oracle_id": "56309bbe-86aa-4003-a531-0ef1e318ba15",
+        "name": "Cauldron Haze",
+        "oracle_text": "Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        "mana_cost": "{1}{W/B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/84/cauldron-haze?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9750,
+        "iid": 1557,
+        "name": "Cauldron Haze",
+        "handler": "manalinkeh_card_cauldron_haze",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 9750,
+        "name": "Cauldron Haze",
+        "oracle": {
+          "oracle_id": "56309bbe-86aa-4003-a531-0ef1e318ba15",
+          "name": "Cauldron Haze",
+          "oracle_text": "Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+          "mana_cost": "{1}{W/B}",
+          "type_line": "Instant",
+          "keywords": [],
+          "colors": [
+            "B",
+            "W"
+          ],
+          "color_identity": [
+            "B",
+            "W"
+          ],
+          "cmc": 2.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/eve/84/cauldron-haze?utm_source=api"
+        },
+        "registry": {
+          "csvid": 9750,
+          "iid": 1557,
+          "name": "Cauldron Haze",
+          "handler": "manalinkeh_card_cauldron_haze",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "4a8f2a0f946e656b243f33f5567c1217341c87c99da27276a59eb725fa26fa3c",
+        "whole_clauses": [
+          "Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_cauldron_haze",
+          "path": "src/manalinkeh/cards/eventide.c",
+          "line": 790,
+          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
+          "callback_sha256": "99500345f6d96d322c1c70e3a933d5be9c466281e93da7a5c3cf6915f7f7e443",
+          "body": "int card_cauldron_haze(int player, int card, event_t event){\n  /* Cauldron Haze |1|{W/B}\n   * Instant\n   * Choose any number of target creatures. Each of those creatures gains persist until end of turn.\n   * \t(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tmodify_cost_for_hybrid_spells(player, card, event, 0);\n\n\tif( ! IS_GS_EVENT(player, card, event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_CAN_CAST ){\n\t\treturn generic_spell(player, card, event, GS_CAN_TARGET, &td, \"TARGET_CREATURE\", 1, NULL);\n\t}\n\n\tif( event == EVENT_CAST_SPELL && affect_me(player, card) ){\n\t\tint total = instance->number_of_targets = 0;\n\t\tif( hybrid_casting(player, card, 0) ){\n\t\t\twhile( can_target(&td) ){\n\t\t\t\t\tif( select_target(player, card, &td, \"Select target creature.\", &(instance->targets[total])) ){\n\t\t\t\t\t\tstate_untargettable(instance->targets[total].player, instance->targets[total].card, 1);\n\t\t\t\t\t\ttotal++;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t}\n\t\t\tint i;\n\t\t\tfor(i=0; i<instance->number_of_targets; i++){\n\t\t\t\tstate_untargettable(instance->targets[i].player, instance->targets[i].card, 0);\n\t\t\t}\n\t\t\tif( instance->number_of_targets < 1 ){\n\t\t\t\tspell_fizzled = 1;\n\t\t\t}\n\t\t}\n\t\telse{\n\t\t\tspell_fizzled = 1;\n\t\t}\n\t}\n\n\tif( event == EVENT_RESOLVE_SPELL ){\n\t\tint i;\n\t\tfor(i=0; i<instance->number_of_targets; i++){\n\t\t\tif( validate_target(player, card, &td, i) ){\n\t\t\t\tcreate_targetted_legacy_effect(player, card, &persist_granted, instance->targets[i].player, instance->targets[i].card);\n\t\t\t}\n\t\t}\n\t\tkill_card(player, card, KILL_DESTROY);\n\t}\n\n\treturn 0;\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 9750,
+            "iid": 1557,
+            "name": "Cauldron Haze",
+            "handler": "manalinkeh_card_cauldron_haze",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/eventide.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 16505,
+          "row": "  { 0, \"Cauldron Haze\", 9750, 16, -1, 34, { 1, 1, 1 }, 0, 0, 1, 0, manalinkeh_card_cauldron_haze, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 1557: Cauldron Haze */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "hybrid_any_number_creature_persist_spell",
+          "control": "Actual1+W or1+B cast, sole eligible Glory Seeker selected through the real target request; no surplus Done after the loop naturally exhausts eligibility. Real Murder death/owner-return/minus counter; Instant ends in grave. The other hybrid payment and multiple/zero targets have distinct variants.",
+          "clauses": [
+            "Instant1{W/B}: both actual hybrid colors.",
+            "Choose ANY NUMBER of target creatures, including zero; owned/opposing scope unrestricted.",
+            "Each legal target gains Persist until EOT; independent owner/minus-counter/death semantics."
+          ],
+          "matrix": [
+            "Separate W/B payment, actual mana leftovers if intentionally enabling both choices; exact native hybrid dialog only if two payments are actually offered.",
+            "Two actual targets plus a remaining eligible unchosen creature to qualify early Done/Cancel; do not queue an unoffered selector after exhausting all eligible creatures.",
+            "Legal zero targets with an empty creature board is an actual funded cast/action contract, not merely raw can_cast; if refused, capture only a clean executed admission prefix and preserve success tail as original intent.",
+            "One selected target leaves before resolution while another remains; actual payment, legal remaining effects, cleanup/replay and original-owner return."
+          ]
+        }
+      }
+    },
+    "Cauldron of Souls": {
+      "oracle": {
+        "oracle_id": "5811d905-cae5-4f92-a78e-abb43f8864a7",
+        "name": "Cauldron of Souls",
+        "oracle_text": "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/180/cauldron-of-souls?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9492,
+        "iid": 1558,
+        "name": "Cauldron of Souls",
+        "handler": "manalinkeh_card_cauldron_of_souls",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 9492,
+        "name": "Cauldron of Souls",
+        "oracle": {
+          "oracle_id": "5811d905-cae5-4f92-a78e-abb43f8864a7",
+          "name": "Cauldron of Souls",
+          "oracle_text": "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+          "mana_cost": "{5}",
+          "type_line": "Artifact",
+          "keywords": [],
+          "colors": [],
+          "color_identity": [],
+          "cmc": 5.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/cm2/180/cauldron-of-souls?utm_source=api"
+        },
+        "registry": {
+          "csvid": 9492,
+          "iid": 1558,
+          "name": "Cauldron of Souls",
+          "handler": "manalinkeh_card_cauldron_of_souls",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "b5e6b66138e2a4e233f5cb9348d973d8bc9e6793e8a537ed3a22d3daaac3cbc2",
+        "whole_clauses": [
+          "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn. (When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_cauldron_of_souls",
+          "path": "src/manalinkeh/cards/shadowmoor.c",
+          "line": 1001,
+          "source_sha256": "6b55c26d224d24a132ca3f36c7ab987df4cc212ccc0dd2d4132e905207b4628d",
+          "callback_sha256": "6b6a7dde1ea0a2bad8a8eeac6531f443c7c634eb72e180e317dee18041ab1b85",
+          "body": "int card_cauldron_of_souls(int player, int card, event_t event){\n/* CARD_ID_CAULDRON_OF_SOULS\t9492\nCauldron of Souls\t|5\nArtifact\n|T: Choose any number of target creatures. Each of those creatures gains persist until end of turn.\n(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_CAN_ACTIVATE ){\n\t\treturn generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);\n\t}\n\n\tif(event == EVENT_ACTIVATE ){\n\t\tif( charge_mana_for_activated_ability(player, card, MANACOST0) ){\n\t\t\tint total = 0;\n\t\t\twhile( can_target(&td) ){\n\t\t\t\t\tif( select_target(player, card, &td, \"Select target Creature.\", &(instance->targets[total])) ){\n\t\t\t\t\t\tstate_untargettable(instance->targets[total].player, instance->targets[total].card, 1);\n\t\t\t\t\t\ttotal++;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t}\n\t\t\tint i;\n\t\t\tfor(i=0; i<total; i++){\n\t\t\t\tstate_untargettable(instance->targets[i].player, instance->targets[i].card, 0);\n\t\t\t}\n\t\t\tif( total > 0 ){\n\t\t\t\ttap_card(player, card);\n\t\t\t\tinstance->info_slot = total;\n\t\t\t}\n\t\t\telse{\n\t\t\t\tspell_fizzled = 1;\n\t\t\t}\n\t\t}\n\t}\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tint i;\n\t\tfor(i=0; i<instance->info_slot; i++){\n\t\t\tif( validate_target(player, card, &td, i) ){\n\t\t\t\tcreate_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &persist_granted,\n\t\t\t\t\t\t\t\t\t\t\t\tinstance->targets[i].player, instance->targets[i].card);\n\t\t\t}\n\t\t}\n\t}\n\n\treturn 0;\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 9492,
+            "iid": 1558,
+            "name": "Cauldron of Souls",
+            "handler": "manalinkeh_card_cauldron_of_souls",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/shadowmoor.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 16506,
+          "row": "  { 0, \"Cauldron of Souls\", 9492, 64, -1, 1, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_cauldron_of_souls, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 1558: Cauldron of Souls */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "tap_any_number_creature_persist_artifact",
+          "control": "Actual5 artifact cast; source is noncreature and untapped so no summoning-sickness restriction. ActualT selects the only eligible white creature, no extra Done after all candidates are exhausted. Paid Murder then real owner-return with minus counter; artifact remains tapped.",
+          "clauses": [
+            "Artifact5.",
+            "T chooses ANY NUMBER of target creatures, including zero, independent of controller/color.",
+            "Each target gains Persist until EOT."
+          ],
+          "matrix": [
+            "Fresh artifact tap allowed, already-tapped source denied, real Twiddle untap then another paid action; zero selected creatures remains a lawful printed activation.",
+            "Whole-board empty/one/two/early-stop actual target loops, typed noncreature contrast and both owner seats.",
+            "Source exits after settled grants, one target leaves, cleanup before death, independent target minus counters and original-owner returns."
+          ]
+        }
+      }
+    },
+    "Glen Elendra Archmage": {
+      "oracle": {
+        "oracle_id": "5f3f68b5-8c6a-4181-bb8a-9c73967d198a",
+        "name": "Glen Elendra Archmage",
+        "oracle_text": "Flying\n{U}, Sacrifice this creature: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Faerie Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Persist"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/58/glen-elendra-archmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9793,
+        "iid": 3922,
+        "name": "Glen Elendra Archmage",
+        "handler": "manalinkeh_card_glen_elendra_archmage",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 9793,
+        "name": "Glen Elendra Archmage",
+        "oracle": {
+          "oracle_id": "5f3f68b5-8c6a-4181-bb8a-9c73967d198a",
+          "name": "Glen Elendra Archmage",
+          "oracle_text": "Flying\n{U}, Sacrifice this creature: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+          "mana_cost": "{3}{U}",
+          "type_line": "Creature — Faerie Wizard",
+          "power": "2",
+          "toughness": "2",
+          "keywords": [
+            "Flying",
+            "Persist"
+          ],
+          "colors": [
+            "U"
+          ],
+          "color_identity": [
+            "U"
+          ],
+          "cmc": 4.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/uma/58/glen-elendra-archmage?utm_source=api"
+        },
+        "registry": {
+          "csvid": 9793,
+          "iid": 3922,
+          "name": "Glen Elendra Archmage",
+          "handler": "manalinkeh_card_glen_elendra_archmage",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "4c08bb4a2c20b49bf061cb4e895ea09108d1cc03f3ea4a3f9972bd692448dc04",
+        "whole_clauses": [
+          "Flying",
+          "{U}, Sacrifice this creature: Counter target noncreature spell.",
+          "Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_glen_elendra_archmage",
+          "path": "src/manalinkeh/cards/eventide.c",
+          "line": 2073,
+          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
+          "callback_sha256": "ec8ac6e1edbd7056ec738833e5485497e27c3b0862475546d981630efc508424",
+          "body": "int card_glen_elendra_archmage(int player, int card, event_t event){\n/* CARD_ID_GLEN_ELENDRA_ARCHMAGE\t9793\nGlen Elendra Archmage\t|3|U\nCreature - Faerie Wizard 2/2\nFlying\n|U, Sacrifice ~: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tpersist(player, card, event);\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tcounterspell_target_definition(player, card, &td, TYPE_ANY);\n\ttd.illegal_type = TYPE_CREATURE;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tif( counterspell_validate(player, card, NULL, 0) ){\n\t\t\treal_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);\n\t\t}\n\t}\n\n\treturn generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_SPELL_ON_STACK, MANACOST_U(1), 0, &td, NULL);\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 9793,
+            "iid": 3922,
+            "name": "Glen Elendra Archmage",
+            "handler": "manalinkeh_card_glen_elendra_archmage",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/eventide.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 18870,
+          "row": "  { 0, \"Glen Elendra Archmage\", 9793, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_glen_elendra_archmage, 0x00000020u, 0x00004002u, 0, 248, 0, 0, 0 }, /* 3922: Glen Elendra Archmage */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "flying_sacrifice_noncreature_spell_counter_and_persist",
+          "control": "Actual3U2/2 Flying source. Actual own Shock aimed at opposing PLAYER is paid and announced; payU and sacrifice Archmage through activate_response using the real pending spell context, no redundant battlefield target. Independently retain player life20, Shock grave and a returned1/1 Flying source with minus counter. Sacrifice/return does not invalidate the Shock player target, so countering is independently meaningful.",
+          "clauses": [
+            "3U2/2 Flying.",
+            "U, sacrifice this creature: counter target NONCREATURE spell, either player.",
+            "Persist with no minus counter; original-owner return with one minus counter."
+          ],
+          "matrix": [
+            "Own and opposing noncreature parents; actual Divination on its legal caster main with stocked libraries is an independent prevented-draw witness.",
+            "A real pending creature spell is ineligible; exactU/shortU, sacrifice source movement and actual counters, not internal activation-parent bookkeeping.",
+            "Flying ground versus Reach/flyer, first and second deaths, actual Hexmage counter clear enables another return, bounce/exile do not trigger, original owner after control change."
+          ]
+        }
+      }
+    },
+    "River Kelpie": {
+      "oracle": {
+        "oracle_id": "ef5c93ae-91e0-4edb-b8a3-1171a3694bb8",
+        "name": "River Kelpie",
+        "oracle_text": "Whenever this creature or another permanent enters from a graveyard, draw a card.\nWhenever a player casts a spell from a graveyard, draw a card.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Beast",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Persist"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/166/river-kelpie?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9652,
+        "iid": 8015,
+        "name": "River Kelpie",
+        "handler": "manalinkeh_card_river_kelpie",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 9652,
+        "name": "River Kelpie",
+        "oracle": {
+          "oracle_id": "ef5c93ae-91e0-4edb-b8a3-1171a3694bb8",
+          "name": "River Kelpie",
+          "oracle_text": "Whenever this creature or another permanent enters from a graveyard, draw a card.\nWhenever a player casts a spell from a graveyard, draw a card.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+          "mana_cost": "{3}{U}{U}",
+          "type_line": "Creature — Beast",
+          "power": "3",
+          "toughness": "3",
+          "keywords": [
+            "Persist"
+          ],
+          "colors": [
+            "U"
+          ],
+          "color_identity": [
+            "U"
+          ],
+          "cmc": 5.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/tdc/166/river-kelpie?utm_source=api"
+        },
+        "registry": {
+          "csvid": 9652,
+          "iid": 8015,
+          "name": "River Kelpie",
+          "handler": "manalinkeh_card_river_kelpie",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "527bed9cb03881c7444fc26ff686564461d00b23c131a9e909e30d7cc96c97c3",
+        "whole_clauses": [
+          "Whenever this creature or another permanent enters from a graveyard, draw a card.",
+          "Whenever a player casts a spell from a graveyard, draw a card.",
+          "Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_river_kelpie",
+          "path": "src/manalinkeh/cards/shadowmoor.c",
+          "line": 5376,
+          "source_sha256": "6b55c26d224d24a132ca3f36c7ab987df4cc212ccc0dd2d4132e905207b4628d",
+          "callback_sha256": "91622b8c8569ca8de0f7ac9e9728a34df6f163c833eb0df68ed72724bb7fa24e",
+          "body": "int card_river_kelpie(int player, int card, event_t event){\n  /* River Kelpie |3|U|U\n   * \t  Creature - Beast 3/3\n   * \t  Whenever River Kelpie or another permanent enters the battlefield from a graveyard, draw a card.\n   * \t  Whenever a player casts a spell from a graveyard, draw a card.\n   * \t  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tpersist(player, card, event);\n\n\tif( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){\n\t\tif( check_special_flags3(trigger_cause_controller, trigger_cause, SF3_REANIMATED) ){\n\t\t\ttest_definition_t test;\n\t\t\tdefault_test_definition(&test, TYPE_PERMANENT);\n\t\t\tetb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);\n\t\t}\n\t}\n\n\tif( event == EVENT_ETB_ABILITY ){\n\t\tdraw_a_card(player);\n\t}\n\n\tif( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){\n\t\tif( check_special_flags(trigger_cause_controller, trigger_cause, SF_PLAYED_FROM_GRAVE) ){\n\t\t\tsp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);\n\t\t}\n\t}\n\n\tif (event == EVENT_SPA){ draw_a_card(player); }\n\treturn 0;\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 9652,
+            "iid": 8015,
+            "name": "River Kelpie",
+            "handler": "manalinkeh_card_river_kelpie",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/shadowmoor.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 22963,
+          "row": "  { 0, \"River Kelpie\", 9652, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_river_kelpie, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 2 }, /* 8015: River Kelpie */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "persist_any_grave_permanent_entry_and_any_grave_cast_draw",
+          "control": "Actual3UU3/3 source and stocked exact own library. Paid Murder on source; real Persist returns2/2 with minus counter and own grave-entry rider draws one exact top card. Rebind after return/draw before any ref-specific receipts; physical source absent from grave.",
+          "clauses": [
+            "3UU3/3 Persist.",
+            "Whenever SELF OR ANOTHER PERMANENT enters from A graveyard, draw1; any player/any permanent.",
+            "Whenever ANY PLAYER casts A SPELL from a graveyard, draw1."
+          ],
+          "matrix": [
+            "Actual Zombify3B of an owned creature from grave versus ordinary paid hand entry; Argivian Restoration2UU of noncreature Darksteel Relic proves permanent scope exceeds creatures.",
+            "Opponent grave-entry witness on the actual opponent main, unique grave identities and exact draw hand/library; hand/exile entry does not qualify.",
+            "Actual Think Twice1U from hand draws its own one only; actual Flashback2U through cast_graveyard real menu draws its own one plus Kelpie rider. Both casting seats with enough exact library cards and real grave-to-exile destination.",
+            "Source removal before unrelated entry/cast suppresses its trigger, second Persist death with minus counter stays dead; source/other reentry, cleanup, replay."
+          ]
+        }
+      }
+    },
+    "Flayer of the Hatebound": {
+      "oracle": {
+        "oracle_id": "ba9f3c5d-556f-48d1-8d87-723f7893cfcd",
+        "name": "Flayer of the Hatebound",
+        "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\nWhenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
+        "mana_cost": "{5}{R}",
+        "type_line": "Creature — Devil",
+        "power": "4",
+        "toughness": "2",
+        "keywords": [
+          "Undying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/144/flayer-of-the-hatebound?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12183,
+        "iid": 3494,
+        "name": "Flayer of the Hatebound",
+        "handler": "manalinkeh_card_flayer_of_the_hatebound",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 12183,
+        "name": "Flayer of the Hatebound",
+        "oracle": {
+          "oracle_id": "ba9f3c5d-556f-48d1-8d87-723f7893cfcd",
+          "name": "Flayer of the Hatebound",
+          "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\nWhenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
+          "mana_cost": "{5}{R}",
+          "type_line": "Creature — Devil",
+          "power": "4",
+          "toughness": "2",
+          "keywords": [
+            "Undying"
+          ],
+          "colors": [
+            "R"
+          ],
+          "color_identity": [
+            "R"
+          ],
+          "cmc": 6.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/c19/144/flayer-of-the-hatebound?utm_source=api"
+        },
+        "registry": {
+          "csvid": 12183,
+          "iid": 3494,
+          "name": "Flayer of the Hatebound",
+          "handler": "manalinkeh_card_flayer_of_the_hatebound",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "23457ab9db14d52236e6324d0857238effafa03f6e5c4ced72874417b2dfa992",
+        "whole_clauses": [
+          "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+          "Whenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target."
+        ],
+        "primary": {
+          "callback": "card_flayer_of_the_hatebound",
+          "path": "src/manalinkeh/cards/dark_ascension.c",
+          "line": 2631,
+          "source_sha256": "1b8d1b8f814d74d36ed900f77d19ab9048a234c1e31cb26b74dd69c5170e4242",
+          "callback_sha256": "92452f0340a44fa9205148f06df8c27244113c02fe0b100bb8b9e753f7349439",
+          "body": "int card_flayer_of_the_hatebound(int player, int card, event_t event){\n\t/* Flayer of the Hatebound\t|5|R\t0x200d5cc\n\t * Creature - Devil 4/2\n\t * Undying\n\t * Whenever ~ or another creature enters the battlefield from your graveyard, that creature deals damage equal to its power to any target. */\n\tif( trigger_condition == TRIGGER_COMES_INTO_PLAY && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){\n\t\tif( check_special_flags3(trigger_cause_controller, trigger_cause, SF3_REANIMATED) &&\n\t\t\tget_owner(trigger_cause_controller, trigger_cause) == player )\n\t\t{\n\t\t\tetb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, NULL, player, card);\n\t\t}\n\t}\n\n\tif( event == EVENT_ETB_ABILITY ){\n\t\tget_card_instance(trigger_cause_controller, trigger_cause)->regen_status |= KEYWORD_RECALC_POWER|KEYWORD_RECALC_TOUGHNESS;\n\t\tpandemonium_effect(trigger_cause_controller, trigger_cause);\n\t}\n\n\treturn undying(player, card, event);\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 12183,
+            "iid": 3494,
+            "name": "Flayer of the Hatebound",
+            "handler": "manalinkeh_card_flayer_of_the_hatebound",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/dark_ascension.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 18442,
+          "row": "  { 0, \"Flayer of the Hatebound\", 12183, 2, -1, 16, { 1, 5, 0 }, 4, 2, 0, 0, manalinkeh_card_flayer_of_the_hatebound, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 2 }, /* 3494: Flayer of the Hatebound */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "undying_own_grave_creature_entry_power_damage",
+          "control": "Actual5R4/2; paid Murder on source, real Undying returns5/3 with plus counter. Actual mandatory target chooses opposing player for five damage credited to the returned creature. If native packet settlement needs a carrier, lawful paid Shock at returned5/3 (survives2) independently closes damage without changing the printed five; never certify an unsettled life window.",
+          "clauses": [
+            "5R4/2 Undying, original-owner return with plus counter iff no plus counter at death.",
+            "Whenever SELF OR ANOTHER CREATURE enters from YOUR graveyard, THAT CREATURE deals its actual power to ANY TARGET."
+          ],
+          "matrix": [
+            "Actual owned Bears2/2 or larger creature grave-return versus ordinary hand entry, opponent-owned grave and noncreature Relic return; exact damage origin/amount, targets are real player/creature/paid Jace Beleren with actual3 loyalty.",
+            "Own counter-qualified first/second death, actual Hexmage clear, control/owner distinctions, cleanup/source exit/reentry and replay; no synthetic SF_REANIMATED or Undying flag.",
+            "Normal same-controller returned creature target chooser is source-backed. A foreign-controller returned creature must use its ACTUAL chooser if offered; original contrary-chooser intention stays held until observed, no wrong-actor protocol baseline."
+          ]
+        }
+      }
+    },
+    "Mikaeus, the Unhallowed": {
+      "oracle": {
+        "oracle_id": "5d27c63e-d1ef-48af-b51d-01ebc6daeac9",
+        "name": "Mikaeus, the Unhallowed",
+        "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever a Human deals damage to you, destroy it.\nOther non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+        "mana_cost": "{3}{B}{B}{B}",
+        "type_line": "Legendary Creature — Zombie Cleric",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Intimidate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/173/mikaeus-the-unhallowed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12232,
+        "iid": 6110,
+        "name": "Mikaeus, the Unhallowed",
+        "handler": "manalinkeh_card_mikaeus_the_unhallowed",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 12232,
+        "name": "Mikaeus, the Unhallowed",
+        "oracle": {
+          "oracle_id": "5d27c63e-d1ef-48af-b51d-01ebc6daeac9",
+          "name": "Mikaeus, the Unhallowed",
+          "oracle_text": "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nWhenever a Human deals damage to you, destroy it.\nOther non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)",
+          "mana_cost": "{3}{B}{B}{B}",
+          "type_line": "Legendary Creature — Zombie Cleric",
+          "power": "5",
+          "toughness": "5",
+          "keywords": [
+            "Intimidate"
+          ],
+          "colors": [
+            "B"
+          ],
+          "color_identity": [
+            "B"
+          ],
+          "cmc": 6.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/cmm/173/mikaeus-the-unhallowed?utm_source=api"
+        },
+        "registry": {
+          "csvid": 12232,
+          "iid": 6110,
+          "name": "Mikaeus, the Unhallowed",
+          "handler": "manalinkeh_card_mikaeus_the_unhallowed",
+          "kind": "card"
+        },
+        "whole_oracle_sha256": "eff42803054d9c8c0075a4c90b8827dd7f8e77909862764c3d640d7a905d38e3",
+        "whole_clauses": [
+          "Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+          "Whenever a Human deals damage to you, destroy it.",
+          "Other non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)"
+        ],
+        "primary": {
+          "callback": "card_mikaeus_the_unhallowed",
+          "path": "src/manalinkeh/cards/dark_ascension.c",
+          "line": 1979,
+          "source_sha256": "1b8d1b8f814d74d36ed900f77d19ab9048a234c1e31cb26b74dd69c5170e4242",
+          "callback_sha256": "7d3112d7a7700a62ed4aad6d123eca2e021661b5066bced08bb8d9b8789dd7ca",
+          "body": "int card_mikaeus_the_unhallowed(int player, int card, event_t event)\n{\n  /* Mikaeus, the Unhallowed\t|3|B|B|B\n   * Legendary Creature - Zombie Cleric 5/5\n   * Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\n   * Whenever a Human deals damage to you, destroy it.\n   * Other non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.) */\n\n  card_instance_t *instance;\n  int card_00;\n  card_instance_t *damage_or_candidate;\n  int legacy_or_target_index;\n  int target_player_or_result;\n  card_instance_t *source_or_legacy;\n  check_legend_rule(player, card, event);\n  intimidate(player, card, event);\n  if (((event == EVENT_STATIC_EFFECTS) && (card == affected_card)) &&\n      (player == affected_card_controller))\n  {\n    bool legacy_found = false;\n    if (0 < active_cards_count[player])\n    {\n      legacy_or_target_index = 0;\n      do\n      {\n        damage_or_candidate = in_play(player, legacy_or_target_index);\n        if ((((damage_or_candidate != NULL) &&\n              (target_player_or_result = is_what(player, legacy_or_target_index, 0x80),\n               target_player_or_result != 0)) &&\n             (damage_or_candidate = get_card_instance(player, legacy_or_target_index),\n              damage_or_candidate->info_slot_fn == mikaeus_the_unhallowed_effect)) &&\n            (((damage_or_candidate->damage_target_player == player &&\n               (damage_or_candidate->damage_target_card == card)) ||\n              ((damage_or_candidate->targets[0].player == player &&\n                (damage_or_candidate->targets[0].card == card))))))\n        {\n          legacy_found = true;\n          break;\n        }\n        legacy_or_target_index = legacy_or_target_index + 1;\n      } while (legacy_or_target_index < active_cards_count[player]);\n    }\n    if (!legacy_found)\n    {\n      legacy_or_target_index =\n          create_targetted_legacy_effect(player, card, mikaeus_the_unhallowed_effect, player, card);\n      instance = get_card_instance(player, legacy_or_target_index);\n      instance->targets[0].player = player;\n      instance->targets[0].card = card;\n      instance->number_of_targets = '\\x01';\n      add_status(player, legacy_or_target_index, 0x10000);\n    }\n  }\n  damage_or_candidate = in_play(player, card);\n  if ((damage_or_candidate != NULL) &&\n      (legacy_or_target_index = is_humiliated(player, card, AL_TRIG), legacy_or_target_index == 0))\n  {\n\n    if (((event == EVENT_DEAL_DAMAGE) &&\n         ((((damage_or_candidate = get_card_instance(affected_card_controller, affected_card),\n             damage_or_candidate->internal_card_id == damage_card &&\n                 (damage_or_candidate->damage_target_card == -1)) &&\n            (damage_or_candidate->damage_target_player == player)) &&\n           ((legacy_or_target_index = damage_is_to_planeswalker(damage_or_candidate),\n             legacy_or_target_index == 0 &&\n                 (legacy_or_target_index =\n                      has_subtype((int)damage_or_candidate->damage_source_player,\n                                  damage_or_candidate->damage_source_card, SUBTYPE_HUMAN),\n                  legacy_or_target_index != 0)))))) &&\n        ((0 < damage_or_candidate->info_slot ||\n          (source_or_legacy = get_card_instance((int)damage_or_candidate->damage_source_player,\n                                                damage_or_candidate->damage_source_card),\n           source_or_legacy->targets[0x10].player == 1))))\n    {\n      source_or_legacy = get_card_instance(player, card);\n      if (source_or_legacy->info_slot < 0)\n      {\n        source_or_legacy->info_slot = 0;\n      }\n      legacy_or_target_index = source_or_legacy->info_slot;\n      source_or_legacy->targets[legacy_or_target_index].player =\n          (int)damage_or_candidate->damage_source_player;\n      source_or_legacy->targets[legacy_or_target_index].card =\n          damage_or_candidate->damage_source_card;\n      source_or_legacy->info_slot = legacy_or_target_index + 1;\n    }\n    instance = get_card_instance(player, card);\n    if (((0 < instance->info_slot) && (trigger_condition == TRIGGER_DEAL_DAMAGE)) &&\n        ((card == affected_card &&\n          ((player == affected_card_controller && (reason_for_trigger_controller == player))))))\n    {\n      if (event == EVENT_TRIGGER)\n      {\n        event_result = event_result | 2;\n      }\n      else if (event == EVENT_RESOLVE_TRIGGER)\n      {\n        instance = get_card_instance(player, card);\n        if (0 < instance->info_slot)\n        {\n          legacy_or_target_index = 0;\n          do\n          {\n            target_player_or_result = instance->targets[legacy_or_target_index].player;\n            if (((target_player_or_result != -1) &&\n                 (card_00 = instance->targets[legacy_or_target_index].card, card_00 != -1)) &&\n                (source_or_legacy = in_play(target_player_or_result, card_00),\n                 source_or_legacy != NULL))\n            {\n              kill_card(instance->targets[legacy_or_target_index].player,\n                        instance->targets[legacy_or_target_index].card, KILL_DESTROY);\n            }\n            legacy_or_target_index = legacy_or_target_index + 1;\n          } while (legacy_or_target_index < instance->info_slot);\n        }\n        instance->info_slot = 0;\n      }\n    }\n  }\n  instance = in_play(player, card);\n  if (((instance != NULL) && (legacy_or_target_index = is_humiliated(player, card, AL_STATIC),\n                              legacy_or_target_index == 0)) &&\n      (((((uint32_t)(event - EVENT_POWER) < 2 &&\n          ((affected_card_controller == player && (card != affected_card)))) &&\n         (legacy_or_target_index = is_what(player, affected_card, 2),\n          legacy_or_target_index != 0)) &&\n        (legacy_or_target_index =\n             has_subtype(affected_card_controller, affected_card, SUBTYPE_HUMAN),\n         legacy_or_target_index == 0))))\n  {\n    event_result = event_result + 1;\n  }\n  return 0;\n}",
+          "actual_primary_stub": false,
+          "registered_row": {
+            "csvid": 12232,
+            "iid": 6110,
+            "name": "Mikaeus, the Unhallowed",
+            "handler": "manalinkeh_card_mikaeus_the_unhallowed",
+            "kind": "card"
+          },
+          "active_CMake_source": {
+            "path": "src/manalinkeh/cards/dark_ascension.c",
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 21058,
+          "row": "  { 0, \"Mikaeus, the Unhallowed\", 12232, 2, 14, 2, { 3, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_mikaeus_the_unhallowed, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 3 }, /* 6110: Mikaeus, the Unhallowed */",
+          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+        },
+        "plan": {
+          "mechanism": "intimidate_human_damage_destroy_nonhuman_static_undying_grant",
+          "control": "Actual3BBB5/5 source and actual1G Bears: other owned non-Human is3/3; actual1W Glory Seeker Human stays2/2. Paid Murder kills Bears; actual return is4/4 (printed2/2,+1 counter,+1/+1 grant). Original owner and actual plus counter are physical receipts; Mikaeus stays5/5 and does not grant itself Undying.",
+          "clauses": [
+            "Legendary5/5 for3BBB with Intimidate.",
+            "Whenever a HUMAN deals damage to YOU, destroy it; includes combat and noncombat.",
+            "OTHER NON-HUMAN creatures YOU CONTROL get+1/+1 and Undying."
+          ],
+          "matrix": [
+            "Own non-Human versus own Human/opposing non-Human/source exclusion and actual control/source-removal changes. A returned counter1 recipient dies permanently on next death; clear counter with paid Hexmage then return again.",
+            "Real Human Prodigal Pyromancer2R, scheduled maturity and actualT1 damage to Mikaeus controller versus other player/creature; actual Human source destruction after settled damage, non-Human damage and prevented damage contrasts.",
+            "Intimidate actual colored nonblack block denied, black or artifact block allowed; no arbitrary AI multiblock assignment. Source own death does not return; real removal/grant disappearance, owner-return/control and replay."
+          ]
+        }
+      }
+    }
+  },
+  "witnesses": {
+    "Glory Seeker": {
+      "oracle": {
+        "oracle_id": "55c60b29-52c5-428c-9229-11ed0e26bd71",
+        "name": "Glory Seeker",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/w17/2/glory-seeker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1045,
+        "iid": 3952,
+        "name": "Glory Seeker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Argivian Restoration": {
+      "oracle": {
+        "oracle_id": "d887919a-68d5-455d-977c-4f1f0b4b3141",
+        "name": "Argivian Restoration",
+        "oracle_text": "Return target artifact card from your graveyard to the battlefield.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/42/argivian-restoration?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2934,
+        "iid": 587,
+        "name": "Argivian Restoration",
+        "handler": "manalinkeh_card_argivian_restoration",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Burst of Strength": {
+      "oracle": {
+        "oracle_id": "1ab592fa-adfb-4879-af6c-0204eab323fb",
+        "name": "Burst of Strength",
+        "oracle_text": "Put a +1/+1 counter on target creature and untap it.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/115/burst-of-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12904,
+        "iid": 1417,
+        "name": "Burst of Strength",
+        "handler": "manalinkeh_card_burst_of_strength",
+        "kind": "card"
+      }
+    },
+    "Control Magic": {
+      "oracle": {
+        "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+        "name": "Control Magic",
+        "oracle_text": "Enchant creature\nYou control enchanted creature.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/34/control-magic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 44,
+        "iid": 1938,
+        "name": "Control Magic",
+        "handler": "manalinkeh_card_control_magic",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Fume Spitter": {
+      "oracle": {
+        "oracle_id": "6556a15b-be4b-45ea-867d-3a8e26202b42",
+        "name": "Fume Spitter",
+        "oracle_text": "Sacrifice this creature: Put a -1/-1 counter on target creature.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Phyrexian Horror",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/95/fume-spitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11257,
+        "iid": 3674,
+        "name": "Fume Spitter",
+        "handler": "manalinkeh_card_fume_spitter",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Goblin Fireslinger": {
+      "oracle": {
+        "oracle_id": "396564be-3747-49dd-98dc-afb81a375f18",
+        "name": "Goblin Fireslinger",
+        "oracle_text": "{T}: This creature deals 1 damage to target player or planeswalker.",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/114/goblin-fireslinger?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11812,
+        "iid": 4002,
+        "name": "Goblin Fireslinger",
+        "handler": "manalinkeh_card_goblin_fireslinger",
+        "kind": "card"
+      }
+    },
+    "Holy Day": {
+      "oracle": {
+        "oracle_id": "98423a34-f044-4811-b288-56981d604b6e",
+        "name": "Holy Day",
+        "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/21/holy-day?utm_source=api"
+      },
+      "registry": {
+        "csvid": 672,
+        "iid": 4606,
+        "name": "Holy Day",
+        "handler": "manalinkeh_card_fog",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Prodigal Pyromancer": {
+      "oracle": {
+        "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd",
+        "name": "Prodigal Pyromancer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/180/prodigal-pyromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1361,
+        "iid": 7402,
+        "name": "Prodigal Pyromancer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Scryb Sprites": {
+      "oracle": {
+        "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e",
+        "name": "Scryb Sprites",
+        "oracle_text": "Flying",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Faerie",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/132/scryb-sprites?utm_source=api"
+      },
+      "registry": {
+        "csvid": 217,
+        "iid": 8372,
+        "name": "Scryb Sprites",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swords to Plowshares": {
+      "oracle": {
+        "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+        "name": "Swords to Plowshares",
+        "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api"
+      },
+      "registry": {
+        "csvid": 240,
+        "iid": 9616,
+        "name": "Swords to Plowshares",
+        "handler": "manalinkeh_card_swords_to_plowshares",
+        "kind": "card"
+      }
+    },
+    "Think Twice": {
+      "oracle": {
+        "oracle_id": "fa85c5a2-8e83-4624-a35a-a0bbf17ecbb4",
+        "name": "Think Twice",
+        "oracle_text": "Draw a card.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/787/think-twice?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8702,
+        "iid": 9890,
+        "name": "Think Twice",
+        "handler": "manalinkeh_card_think_twice",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Vampire Hexmage": {
+      "oracle": {
+        "oracle_id": "fcb2a95b-cef0-4b29-8b2b-538f380aff2b",
+        "name": "Vampire Hexmage",
+        "oracle_text": "First strike\nSacrifice this creature: Remove all counters from target permanent.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Vampire Shaman",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "First strike"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/112/vampire-hexmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10701,
+        "iid": 10453,
+        "name": "Vampire Hexmage",
+        "handler": "manalinkeh_card_vampire_hexmage",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Zombify": {
+      "oracle": {
+        "oracle_id": "bb95db4d-5017-4121-bf79-d68476602d8c",
+        "name": "Zombify",
+        "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/187/zombify?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1258,
+        "iid": 11230,
+        "name": "Zombify",
+        "handler": "manalinkeh_card_breath_of_life",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    }
+  }
+}

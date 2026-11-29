@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 2156,
+  "card": "Wiitigo",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 2156,
+        "printed_cost": "{3}{G}{G}{G}"
+      },
+      "oracle_text": "This creature enters with six +1/+1 counters on it.\nAt the beginning of your upkeep, put a +1/+1 counter on this creature if it has blocked or been blocked since your last upkeep. Otherwise, remove a +1/+1 counter from it.",
+      "variants": [
+        "unblocked_0",
+        "combat_0",
+        "countered_0",
+        "unblocked_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

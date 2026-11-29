@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 3072,
+  "card": "Abandon Hope",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3072,
+        "printed_cost": "{X}{1}{B}",
+        "payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nLook at target opponent's hand and choose X cards from it. That player discards those cards.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nLook at target opponent's hand and choose X cards from it. That player discards those cards.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "foe_short_0",
+        "foe_short_1",
+        "countered_0",
+        "countered_1",
+        "nonland_discard_0",
+        "nonland_discard_1"
+      ]
+    }
+  ]
+}

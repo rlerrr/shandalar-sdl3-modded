@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Progenitus",
+  "csvid": 10187,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10187,
+        "printed_cost": "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}",
+        "whole_clauses": [
+          "Protection from everything",
+          "If Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "Protection from everything\nIf Progenitus would be put into a graveyard from anywhere, reveal Progenitus and shuffle it into its owner's library instead.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "exiled_hand_0",
+        "protection_red_0",
+        "protection_colorless_0",
+        "protection_targets_0",
+        "protection_equipment_0",
+        "unblockable_0",
+        "fogged_0",
+        "borrowed_sacrifice_0",
+        "replacement_not_death_0"
+      ]
+    }
+  ]
+}

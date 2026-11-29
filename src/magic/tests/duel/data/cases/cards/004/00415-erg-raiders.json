@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 415,
+  "card": "Erg Raiders",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 415,
+        "printed_cost": "{1}{B}",
+        "payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of your end step, if this creature didn't attack this turn, it deals 2 damage to you unless it came under your control this turn.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, if this creature didn't attack this turn, it deals 2 damage to you unless it came under your control this turn.",
+      "variants": [
+        "fresh_0",
+        "fresh_1",
+        "idle_0",
+        "idle_1",
+        "attack_0",
+        "attack_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

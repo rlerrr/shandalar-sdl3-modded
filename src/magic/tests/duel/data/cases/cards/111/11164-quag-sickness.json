@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Quag Sickness",
+  "csvid": 11164,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 11164,
+        "printed_cost": "{2}{B}",
+        "model": "own_Swamps_negative"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "no_swamps_0",
+        "two_swamps_0",
+        "foreign_swamps_0",
+        "nonbasic_swamp_0",
+        "wrong_basic_0",
+        "add_swamp_0",
+        "remove_swamp_0",
+        "lethal_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "no_swamps_1",
+        "two_swamps_1",
+        "foreign_swamps_1",
+        "nonbasic_swamp_1",
+        "wrong_basic_1",
+        "add_swamp_1",
+        "remove_swamp_1",
+        "lethal_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets -1/-1 for each Swamp you control."
+    }
+  ]
+}

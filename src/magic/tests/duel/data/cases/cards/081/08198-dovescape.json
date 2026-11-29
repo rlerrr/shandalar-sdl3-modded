@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Dovescape",
+  "csvid": 8198,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 8198,
+        "role": "dove",
+        "printed_mana_cost": "{3}{W/U}{W/U}{W/U}"
+      },
+      "oracle_text": "({W/U} can be paid with either {W} or {U}.)\nWhenever a player casts a noncreature spell, counter that spell. That player creates X 1/1 white and blue Bird creature tokens with flying, where X is the spell's mana value.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "creature_0",
+        "creature_1",
+        "zero_0",
+        "zero_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

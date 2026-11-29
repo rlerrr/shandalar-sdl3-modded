@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Stensia Bloodhall",
+  "csvid": 12087,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 12087
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}{B}{R}, {T}: This land deals 2 damage to target player or planeswalker.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "player_0",
+        "player_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

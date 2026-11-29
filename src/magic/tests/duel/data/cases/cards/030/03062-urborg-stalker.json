@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Urborg Stalker",
+  "csvid": 3062,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 3062
+      },
+      "oracle_text": "At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.",
+      "variants": [
+        "nonblack_0",
+        "nonblack_1",
+        "black_and_land_0",
+        "black_and_land_1",
+        "foreign_only_0",
+        "foreign_only_1"
+      ]
+    }
+  ]
+}

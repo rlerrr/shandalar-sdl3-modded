@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Incendiary Command",
+  "csvid": 9180,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 9180,
+        "source_cost": "{3}{R}{R}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Incendiary Command deals 4 damage to target player or planeswalker.",
+          "• Incendiary Command deals 2 damage to each creature.",
+          "• Destroy target nonbasic land.",
+          "• Each player discards all the cards in their hand, then draws that many cards."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Choose two —\n• Incendiary Command deals 4 damage to target player or planeswalker.\n• Incendiary Command deals 2 damage to each creature.\n• Destroy target nonbasic land.\n• Each player discards all the cards in their hand, then draws that many cards.",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair02_1",
+        "pair03_0",
+        "pair03_1",
+        "pair12_0",
+        "pair12_1",
+        "pair13_0",
+        "pair13_1",
+        "pair23_0",
+        "pair23_1",
+        "lost_land_0",
+        "lost_land_1",
+        "shield_0",
+        "shield_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

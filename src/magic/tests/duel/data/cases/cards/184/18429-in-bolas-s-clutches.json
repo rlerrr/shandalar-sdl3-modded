@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "In Bolas's Clutches",
+  "csvid": 18429,
+  "recipes": [
+    {
+      "family": "aura_controller_role_rules",
+      "version": 2,
+      "params": {
+        "csvid": 18429,
+        "printed_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Enchant permanent",
+          "You control enchanted permanent.",
+          "Enchanted permanent is legendary."
+        ],
+        "control_model": "paid_aura_controller_roles"
+      },
+      "oracle_text": "Enchant permanent\nYou control enchanted permanent.\nEnchanted permanent is legendary.",
+      "variants": [
+        "paid_role_0",
+        "legendary_cast_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "shroud_rejected_0",
+        "hexproof_rejected_0",
+        "host_bounced_0",
+        "host_killed_0",
+        "cleanup_0",
+        "aura_control_change_0",
+        "own_host_0",
+        "aura_lifecycle_0",
+        "countered_0",
+        "lost_target_0",
+        "entry_replay_0",
+        "artifact_host_0",
+        "land_host_0",
+        "enchantment_host_0"
+      ]
+    }
+  ]
+}

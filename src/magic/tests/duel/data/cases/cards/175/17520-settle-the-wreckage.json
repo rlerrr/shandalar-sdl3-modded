@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Settle the Wreckage",
+  "csvid": 17520,
+  "recipes": [
+    {
+      "family": "mass_removal_search_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17520,
+        "printed_cost": "{2}{W}{W}",
+        "whole_clauses": [
+          "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle."
+        ],
+        "control_model": "paid_bulk_removal_and_typed_search"
+      },
+      "oracle_text": "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards, put those cards onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "attacking_only_1",
+        "two_attackers_0",
+        "vigilant_0",
+        "indestructible_0",
+        "fewer_basics_0",
+        "search_none_0",
+        "no_attackers_0",
+        "countered_0",
+        "short_color_0",
+        "short_generic_0",
+        "late_shroud_0",
+        "replay_0",
+        "two_attackers_1",
+        "vigilant_1",
+        "indestructible_1",
+        "fewer_basics_1",
+        "search_none_1",
+        "no_attackers_1",
+        "countered_1",
+        "short_color_1",
+        "short_generic_1",
+        "late_shroud_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

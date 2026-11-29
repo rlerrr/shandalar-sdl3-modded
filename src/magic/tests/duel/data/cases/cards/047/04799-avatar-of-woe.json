@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "csvid": 4799,
+  "card": "Avatar of Woe",
+  "recipes": [
+    {
+      "family": "public_state_creature_cost_reductions",
+      "version": 2,
+      "params": {
+        "csvid": 4799,
+        "model": "both_graves_ten_creatures",
+        "printed_cost": "{6}{B}{B}",
+        "base": [
+          6,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_discount": 6,
+        "reduced_control_fee": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "6",
+        "toughness": "5",
+        "keywords": [
+          "Fear"
+        ],
+        "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated."
+      },
+      "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+      "variants": [
+        "reduced_0",
+        "normal_0",
+        "normal_1",
+        "boundary_0",
+        "boundary_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "counter_0",
+        "counter_1",
+        "replay_0",
+        "replay_1",
+        "fear_green_0",
+        "fear_green_1",
+        "fear_black_0",
+        "fear_black_1",
+        "fear_artifact_0",
+        "fear_artifact_1",
+        "destroy_0",
+        "destroy_1",
+        "own_destroy_0",
+        "own_destroy_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "target_left_0",
+        "target_left_1",
+        "no_regeneration_1"
+      ]
+    }
+  ]
+}

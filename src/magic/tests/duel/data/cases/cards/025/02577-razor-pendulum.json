@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 2577,
+  "card": "Razor Pendulum",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 2577,
+        "printed_cost": "{4}",
+        "payment": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, if that player has 5 or less life, this artifact deals 2 damage to that player.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, if that player has 5 or less life, this artifact deals 2 damage to that player.",
+      "variants": [
+        "five_0",
+        "five_1",
+        "six_0",
+        "six_1",
+        "three_0",
+        "three_1",
+        "opponent_five_0",
+        "opponent_five_1",
+        "inactive_five_0",
+        "inactive_five_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

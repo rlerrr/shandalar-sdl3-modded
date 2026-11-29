@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 16873,
+  "card": "Compulsory Rest",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16873,
+        "printed_cost": "{1}{W}",
+        "kind": "life_rider_16873"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.\nEnchanted creature has \"{2}, Sacrifice this creature: You gain 2 life.\"",
+      "variants": [
+        "own_grant_0",
+        "attack_block_0",
+        "source_removed_0",
+        "foreign_query_0",
+        "own_grant_1",
+        "attack_block_1",
+        "source_removed_1",
+        "foreign_query_1"
+      ]
+    }
+  ]
+}

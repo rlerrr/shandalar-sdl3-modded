@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 15065,
+  "card": "Warbringer",
+  "recipes": [
+    {
+      "family": "dash_creature_payment_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15065,
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dash_cost": "{2}{R}",
+        "dash_payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Dash"
+        ],
+        "oracle_text": "Dash costs you pay cost {2} less (as long as this creature is on the battlefield).\nDash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+      },
+      "oracle_text": "Dash costs you pay cost {2} less (as long as this creature is on the battlefield).\nDash {2}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "dash_0",
+        "dash_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "bounce_0",
+        "destroy_0",
+        "owner_return_0",
+        "recast_0",
+        "snapshot_0",
+        "discount_0",
+        "two_discounts_0",
+        "foe_discount_0",
+        "discount_removed_0",
+        "normal_not_discounted_0"
+      ]
+    }
+  ]
+}

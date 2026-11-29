@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Contaminated Ground",
+  "csvid": 10893,
+  "recipes": [
+    {
+      "family": "aura_upkeep_and_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 10893,
+        "printed_cost": "{1}{B}",
+        "model": "Swamp_intrinsic_mana_and_tap_life_loss"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "tap_0",
+        "foreign_tap_0",
+        "already_tapped_0",
+        "untap_only_0",
+        "other_tap_0",
+        "second_tap_0",
+        "mana_black_0",
+        "foreign_mana_black_0",
+        "black_spend_0",
+        "wrong_red_spend_0",
+        "removed_restore_red_0",
+        "prevented_life_loss_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "tap_1",
+        "foreign_tap_1",
+        "already_tapped_1",
+        "untap_only_1",
+        "other_tap_1",
+        "second_tap_1",
+        "mana_black_1",
+        "foreign_mana_black_1",
+        "black_spend_1",
+        "wrong_red_spend_1",
+        "removed_restore_red_1",
+        "prevented_life_loss_1"
+      ],
+      "oracle_text": "Enchant land\nEnchanted land is a Swamp.\nWhenever enchanted land becomes tapped, its controller loses 2 life."
+    }
+  ]
+}

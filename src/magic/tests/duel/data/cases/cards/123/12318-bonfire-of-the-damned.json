@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 12318,
+  "card": "Bonfire of the Damned",
+  "recipes": [
+    {
+      "family": "miracle_first_draw_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12318,
+        "normal_printed_cost": "{X}{X}{R}",
+        "miracle_printed_cost": "{X}{R}",
+        "normal_X1": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "miracle_X1": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Bonfire of the Damned deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.\nMiracle {X}{R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "keywords": [
+          "Miracle"
+        ]
+      },
+      "oracle_text": "Bonfire of the Damned deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.\nMiracle {X}{R} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "normal_short_0",
+        "normal_short_1",
+        "miracle_1",
+        "pass_0",
+        "miracle_short_0",
+        "miracle_wrong_color_0",
+        "second_draw_0",
+        "opponent_turn_0",
+        "normal_counter_0",
+        "pass_then_normal_0",
+        "normal_x0_0",
+        "normal_x2_0",
+        "miracle_x0_0",
+        "miracle_x2_0",
+        "normal_walker_0",
+        "miracle_walker_0",
+        "miracle_own_target_0",
+        "normal_foreign_owner_0",
+        "normal_target_left_0"
+      ]
+    }
+  ]
+}

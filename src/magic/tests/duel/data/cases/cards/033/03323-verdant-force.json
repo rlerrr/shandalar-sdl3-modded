@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Verdant Force",
+  "csvid": 3323,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 3323,
+        "mana_cost": "{5}{G}{G}{G}"
+      },
+      "oracle_text": "At the beginning of each upkeep, create a 1/1 green Saproling creature token.",
+      "variants": [
+        "both_upkeeps_0",
+        "both_upkeeps_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

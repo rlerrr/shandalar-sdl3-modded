@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 5809,
+  "card": "Flaming Gambit",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5809,
+        "printed_cost": "{X}{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead.\nFlashback {X}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead.\nFlashback {X}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "redirect_0",
+        "redirect_1",
+        "decline_0",
+        "decline_1",
+        "walker_0",
+        "walker_1",
+        "self_target_0",
+        "self_target_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

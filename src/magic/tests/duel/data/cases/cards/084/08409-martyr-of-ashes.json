@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Martyr of Ashes",
+  "csvid": 8409,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 8409,
+        "printed_mana": "{R}",
+        "rules": "{2}, Reveal X red cards from your hand, Sacrifice this creature: This creature deals X damage to each creature without flying."
+      },
+      "oracle_text": "{2}, Reveal X red cards from your hand, Sacrifice this creature: This creature deals X damage to each creature without flying.",
+      "variants": [
+        "zero_reveal_0",
+        "zero_reveal_1",
+        "two_red_0",
+        "two_red_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

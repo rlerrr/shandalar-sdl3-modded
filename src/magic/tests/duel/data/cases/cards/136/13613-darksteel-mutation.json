@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Darksteel Mutation",
+  "csvid": 13613,
+  "recipes": [
+    {
+      "family": "aura_base_stats_and_animation",
+      "version": 2,
+      "params": {
+        "csvid": 13613,
+        "printed_cost": "{1}{W}",
+        "model": "creature_base0_1_Insect_artifact_indestructible_lose_others",
+        "base": [
+          0,
+          1
+        ]
+      },
+      "variants": [
+        "base_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "growth_0",
+        "minus_counter_0",
+        "target_scope_0",
+        "indestructible_0",
+        "lost_ability_0",
+        "removed_ability_0",
+        "loses_enchantment_0",
+        "artifact_target_0",
+        "foreign_recipient_0",
+        "base_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "growth_1",
+        "minus_counter_1",
+        "target_scope_1",
+        "indestructible_1",
+        "lost_ability_1",
+        "removed_ability_1",
+        "loses_enchantment_1",
+        "artifact_target_1",
+        "foreign_recipient_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature is an Insect artifact creature with base power and toughness 0/1 and has indestructible, and it loses all other abilities, card types, and creature types."
+    }
+  ]
+}

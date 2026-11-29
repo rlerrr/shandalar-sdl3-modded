@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Betrayal of Flesh",
+  "csvid": 6622,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6622,
+        "source_cost": "{5}{B}",
+        "entwine_cost": {
+          "kind": "sacrifice",
+          "card_type": "Land",
+          "count": 3
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target creature.",
+          "• Return target creature card from your graveyard to the battlefield.",
+          "Entwine—Sacrifice three lands. (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Destroy target creature.\n• Return target creature card from your graveyard to the battlefield.\nEntwine—Sacrifice three lands. (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "kill_0",
+        "kill_1",
+        "return_0",
+        "return_1",
+        "both_0",
+        "both_1",
+        "lost_kill_0",
+        "lost_kill_1",
+        "foreign_grave_0",
+        "foreign_grave_1",
+        "lands_short_0",
+        "lands_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

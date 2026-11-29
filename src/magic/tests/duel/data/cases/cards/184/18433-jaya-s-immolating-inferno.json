@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Jaya's Immolating Inferno",
+  "csvid": 18433,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 18433,
+        "printed_cost": "{X}{R}{R}",
+        "whole_clauses": [
+          "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)",
+          "Jaya's Immolating Inferno deals X damage to each of up to three targets."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nJaya's Immolating Inferno deals X damage to each of up to three targets.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "no_legend_zero_0",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "scope_edge_0",
+        "scope_edge_1"
+      ]
+    }
+  ]
+}

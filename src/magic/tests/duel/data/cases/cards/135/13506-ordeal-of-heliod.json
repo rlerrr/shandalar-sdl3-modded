@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Ordeal of Heliod",
+  "csvid": 13506,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13506,
+        "mana_cost": "{1}{W}",
+        "mechanism": "attack_counter_sacrifice_life"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, you gain 10 life.",
+      "variants": [
+        "one_attack_0",
+        "one_attack_1",
+        "threshold_0",
+        "threshold_1",
+        "sacrifice_early_0",
+        "sacrifice_early_1",
+        "destroyed_0",
+        "destroyed_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

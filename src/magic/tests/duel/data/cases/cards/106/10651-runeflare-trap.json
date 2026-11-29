@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 10651,
+  "card": "Runeflare Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10651,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "If an opponent drew three or more cards this turn, you may pay {R} rather than pay this spell's mana cost.\nRuneflare Trap deals damage to target player equal to the number of cards in that player's hand.",
+        "keywords": []
+      },
+      "oracle_text": "If an opponent drew three or more cards this turn, you may pay {R} rather than pay this spell's mana cost.\nRuneflare Trap deals damage to target player equal to the number of cards in that player's hand.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "two_draws_0",
+        "two_draws_1",
+        "own_draws_0",
+        "own_draws_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "self_target_0",
+        "self_target_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 3510,
+  "card": "Manabond",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 3510,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "At the beginning of your end step, you may reveal your hand and put all land cards from it onto the battlefield. If you do, discard your hand.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, you may reveal your hand and put all land cards from it onto the battlefield. If you do, discard your hand.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "lands_only_0",
+        "lands_only_1",
+        "no_lands_0",
+        "no_lands_1",
+        "empty_0",
+        "empty_1",
+        "decline_0",
+        "opponent_end_0",
+        "opponent_end_1",
+        "put_not_play_0",
+        "put_not_play_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

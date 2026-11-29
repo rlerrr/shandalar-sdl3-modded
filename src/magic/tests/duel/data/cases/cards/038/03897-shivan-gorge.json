@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Shivan Gorge",
+  "csvid": 3897,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 3897
+      },
+      "oracle_text": "{T}: Add {C}.\n{2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "opponent_0",
+        "opponent_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Vaporous Djinn",
+  "csvid": 2648,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 2648,
+        "printed_mana": "{2}{U}{U}",
+        "rules": "Flying\nAt the beginning of your upkeep, this creature phases out unless you pay {U}{U}. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)"
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, this creature phases out unless you pay {U}{U}. (While it's phased out, it's treated as though it doesn't exist. It phases in before you untap during your next untap step.)",
+      "variants": [
+        "pay_flying_0",
+        "pay_flying_1",
+        "short_blue_0",
+        "short_blue_1",
+        "decline_0",
+        "decline_1"
+      ]
+    }
+  ]
+}

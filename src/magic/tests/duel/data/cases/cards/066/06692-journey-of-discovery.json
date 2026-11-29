@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Journey of Discovery",
+  "csvid": 6692,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6692,
+        "source_cost": "{2}{G}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{2}{G}",
+          "vector": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.",
+          "• You may play up to two additional lands this turn.",
+          "Entwine {2}{G} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n• You may play up to two additional lands this turn.\nEntwine {2}{G} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "search_0",
+        "additional_0",
+        "additional_1",
+        "both_0",
+        "additional_expiry_0",
+        "additional_expiry_1",
+        "offturn_land_0",
+        "offturn_land_1",
+        "empty_search_0",
+        "empty_search_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0"
+      ]
+    }
+  ]
+}

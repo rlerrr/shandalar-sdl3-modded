@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Trade Routes",
+  "csvid": 1175,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 1175,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{1}: Return target land you control to its owner's hand.\n{1}, Discard a land card: Draw a card.",
+      "variants": [
+        "own_land_0",
+        "own_land_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "draw_0",
+        "draw_1",
+        "short_fee_0",
+        "short_fee_1",
+        "no_land_0",
+        "no_land_1"
+      ]
+    }
+  ]
+}

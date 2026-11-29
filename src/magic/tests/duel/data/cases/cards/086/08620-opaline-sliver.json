@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Opaline Sliver",
+  "csvid": 8620,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8620,
+        "mana_cost": "{1}{W}{U}",
+        "printed_type": "Creature — Sliver",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "All Slivers have \"Whenever this permanent becomes the target of a spell an opponent controls, you may draw a card.\"",
+      "variants": [
+        "self_target_0",
+        "self_target_1",
+        "own_target_0",
+        "own_target_1",
+        "own_spell_0",
+        "own_spell_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "ability_0",
+        "ability_1",
+        "decline_0",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

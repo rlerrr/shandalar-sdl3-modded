@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Fungus Sliver",
+  "csvid": 8556,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8556,
+        "mana_cost": "{3}{G}",
+        "printed_type": "Creature — Fungus Sliver",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "All Sliver creatures have \"Whenever this creature is dealt damage, put a +1/+1 counter on it.\" (It must survive the damage to get the counter.)",
+      "variants": [
+        "self_0",
+        "self_1",
+        "own_sliver_0",
+        "own_sliver_1",
+        "enemy_sliver_0",
+        "enemy_sliver_1",
+        "changeling_0",
+        "changeling_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "provider_absent_0",
+        "provider_absent_1",
+        "source_removed_0",
+        "source_removed_1",
+        "two_providers_0",
+        "two_providers_1",
+        "one_removed_0",
+        "one_removed_1",
+        "repeat_0",
+        "repeat_1",
+        "prevented_0",
+        "prevented_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

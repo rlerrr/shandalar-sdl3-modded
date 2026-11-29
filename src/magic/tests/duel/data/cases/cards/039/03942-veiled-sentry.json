@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Veiled Sentry",
+  "csvid": 3942,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3942,
+        "predicate": "spell",
+        "power": null,
+        "toughness": null,
+        "subtype": "Illusion",
+        "printed_mana_cost": "{U}"
+      },
+      "oracle_text": "When an opponent casts a spell, if this permanent is an enchantment, it becomes an Illusion creature with power and toughness each equal to that spell's mana value.",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "mv4_0",
+        "mv4_1",
+        "zero_0",
+        "zero_1",
+        "later_mv_0",
+        "later_mv_1",
+        "in_turn_animation_0",
+        "in_turn_animation_1"
+      ]
+    }
+  ]
+}

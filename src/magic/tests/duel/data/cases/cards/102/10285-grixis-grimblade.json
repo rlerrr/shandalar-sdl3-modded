@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Grixis Grimblade",
+  "csvid": 10285,
+  "recipes": [
+    {
+      "family": "multicolor_blade_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 10285,
+        "printed_cost": "{U/R}{B}",
+        "whole_clauses": [
+          "As long as you control another multicolored permanent, this creature gets +1/+1 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy that creature.)"
+        ],
+        "effect": "other_multicolor_deathtouch",
+        "printed_keywords": []
+      },
+      "oracle_text": "As long as you control another multicolored permanent, this creature gets +1/+1 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy that creature.)",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "absent_0",
+        "absent_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_kind_0",
+        "wrong_kind_1",
+        "many_0",
+        "many_1",
+        "enabler_hand_0",
+        "enabler_hand_1",
+        "enabler_grave_0",
+        "enabler_grave_1",
+        "enabler_tapped_0",
+        "enabler_tapped_1",
+        "enabler_cast_0",
+        "enabler_cast_1",
+        "enabler_bounce_replay_0",
+        "enabler_bounce_replay_1",
+        "source_bounce_replay_0",
+        "source_bounce_replay_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "enabler_control_return_0",
+        "enabler_control_return_1",
+        "alternate_hybrid_0",
+        "alternate_hybrid_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "deathtouch_absent_0",
+        "deathtouch_absent_1",
+        "deathtouch_removed_0",
+        "deathtouch_removed_1",
+        "deathtouch_restored_0",
+        "deathtouch_restored_1"
+      ]
+    }
+  ]
+}

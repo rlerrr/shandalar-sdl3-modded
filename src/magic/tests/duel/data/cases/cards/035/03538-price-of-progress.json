@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Price of Progress",
+  "csvid": 3538,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3538,
+        "kind": "nonbasic",
+        "mana": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls."
+        ]
+      },
+      "oracle_text": "Price of Progress deals damage to each player equal to twice the number of nonbasic lands that player controls.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "basics_only_0",
+        "basics_only_1",
+        "opponent_nonbasic_0",
+        "opponent_nonbasic_1",
+        "land_bounced_0",
+        "land_bounced_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

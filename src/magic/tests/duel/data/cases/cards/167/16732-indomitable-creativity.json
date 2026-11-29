@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Indomitable Creativity",
+  "csvid": 16732,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 16732,
+        "source_cost": "{X}{R}{R}{R}",
+        "whole_clauses": [
+          "Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards onto the battlefield, then shuffle."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards onto the battlefield, then shuffle.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "cross_controller_0",
+        "cross_controller_1",
+        "indestructible_0",
+        "lost_all_0",
+        "lost_all_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

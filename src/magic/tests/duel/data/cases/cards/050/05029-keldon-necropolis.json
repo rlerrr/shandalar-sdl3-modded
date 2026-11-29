@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Keldon Necropolis",
+  "csvid": 5029,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 5029
+      },
+      "oracle_text": "{T}: Add {C}.\n{4}{R}, {T}, Sacrifice a creature: Keldon Necropolis deals 2 damage to any target.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "no_creature_0",
+        "no_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Shield of Kaldra",
+  "csvid": 6954,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6954,
+        "printed_cost": "{4}",
+        "equip_generic": 4
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "named_own_0",
+        "named_foreign_0",
+        "unnamed_0",
+        "named_after_removal_0",
+        "self_indestructible_0",
+        "recipient_destroy_0",
+        "other_destroy_0",
+        "recipient_lethal_0",
+        "removed_recipient_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "named_own_1",
+        "named_foreign_1",
+        "unnamed_1",
+        "named_after_removal_1",
+        "self_indestructible_1",
+        "recipient_destroy_1",
+        "other_destroy_1",
+        "recipient_lethal_1",
+        "removed_recipient_1"
+      ],
+      "oracle_text": "Equipment named Sword of Kaldra, Shield of Kaldra, and Helm of Kaldra have indestructible.\nEquipped creature has indestructible. (Damage and effects that say \"destroy\" don't destroy it.)\nEquip {4}"
+    }
+  ]
+}

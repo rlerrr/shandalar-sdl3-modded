@@ -1,0 +1,634 @@
+{
+  "sources": {
+    "Aegis of Honor": {
+      "oracle": {
+        "oracle_id": "ea93acc8-0c1f-42a2-bed3-f385d210d58f",
+        "name": "Aegis of Honor",
+        "oracle_text": "{1}: The next time an instant or sorcery spell would deal damage to you this turn, that spell deals that damage to its controller instead.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/1/aegis-of-honor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5464,
+        "iid": 244,
+        "name": "Aegis of Honor",
+        "handler": "manalinkeh_card_aegis_of_honor",
+        "kind": "card"
+      }
+    },
+    "Beacon of Destiny": {
+      "oracle": {
+        "oracle_id": "a1ed2274-7774-4c65-a95b-28ae5e225994",
+        "name": "Beacon of Destiny",
+        "oracle_text": "{T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to this creature instead.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lgn/5/beacon-of-destiny?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6339,
+        "iid": 934,
+        "name": "Beacon of Destiny",
+        "handler": "manalinkeh_card_beacon_of_destiny",
+        "kind": "card"
+      }
+    },
+    "Cho-Arrim Alchemist": {
+      "oracle": {
+        "oracle_id": "1e1d4d81-4a45-41b5-a781-ae2227b4f4c0",
+        "name": "Cho-Arrim Alchemist",
+        "oracle_text": "{1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/8/cho-arrim-alchemist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4425,
+        "iid": 1708,
+        "name": "Cho-Arrim Alchemist",
+        "handler": "manalinkeh_card_cho_arrim_alchemist",
+        "kind": "card"
+      }
+    },
+    "Circle of Despair": {
+      "oracle": {
+        "oracle_id": "4ad57fbf-69f3-4367-b061-ed8e0b83b9af",
+        "name": "Circle of Despair",
+        "oracle_text": "{1}, Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+        "mana_cost": "{1}{W}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/259/circle-of-despair?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2433,
+        "iid": 1750,
+        "name": "Circle of Despair",
+        "handler": "manalinkeh_card_circle_of_despair",
+        "kind": "card"
+      }
+    },
+    "General's Regalia": {
+      "oracle": {
+        "oracle_id": "cceba6f3-b1c0-45ee-826c-b871d24c7208",
+        "name": "General's Regalia",
+        "oracle_text": "{3}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature you control instead.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/295/generals-regalia?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4477,
+        "iid": 3792,
+        "name": "General's Regalia",
+        "handler": "manalinkeh_card_generals_regalia",
+        "kind": "card"
+      }
+    },
+    "Jade Monolith": {
+      "oracle": {
+        "oracle_id": "1e105ab7-fb10-4cfd-ac2f-5e11488cf1b0",
+        "name": "Jade Monolith",
+        "oracle_text": "{1}: The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/208/jade-monolith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 129,
+        "iid": 5014,
+        "name": "Jade Monolith",
+        "handler": "manalinkeh_card_jade_monolith",
+        "kind": "card"
+      }
+    },
+    "Martyr's Cause": {
+      "oracle": {
+        "oracle_id": "72d1c789-e79f-4f15-80d0-981d4120b085",
+        "name": "Martyr's Cause",
+        "oracle_text": "Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ulg/13/martyrs-cause?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4018,
+        "iid": 5938,
+        "name": "Martyr's Cause",
+        "handler": "manalinkeh_card_martyrs_cause",
+        "kind": "card"
+      }
+    },
+    "Nova Pentacle": {
+      "oracle": {
+        "oracle_id": "db121503-8a34-498a-829c-72c33798369b",
+        "name": "Nova Pentacle",
+        "oracle_text": "{3}, {T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature of an opponent's choice instead.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/200/nova-pentacle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 735,
+        "iid": 6698,
+        "name": "Nova Pentacle",
+        "handler": "manalinkeh_card_nova_pentacle",
+        "kind": "card"
+      }
+    },
+    "Rhystic Circle": {
+      "oracle": {
+        "oracle_id": "bffb7d30-b9a4-4529-a3fc-c82d6cd4b599",
+        "name": "Rhystic Circle",
+        "oracle_text": "{1}: Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/19/rhystic-circle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4872,
+        "iid": 7922,
+        "name": "Rhystic Circle",
+        "handler": "manalinkeh_card_rhystic_circle",
+        "kind": "card"
+      }
+    },
+    "Shaman en-Kor": {
+      "oracle": {
+        "oracle_id": "4d9d5dbb-25ab-41a5-a277-3ee5f9ef579b",
+        "name": "Shaman en-Kor",
+        "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Kor Cleric Shaman",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/27/shaman-en-kor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3417,
+        "iid": 8571,
+        "name": "Shaman en-Kor",
+        "handler": "manalinkeh_card_shaman_en_kor",
+        "kind": "card"
+      }
+    },
+    "Shield Dancer": {
+      "oracle": {
+        "oracle_id": "0ca9c400-c62a-49d8-8dce-5caca7f92ed9",
+        "name": "Shield Dancer",
+        "oracle_text": "{2}{W}: The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Rebel",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/23/shield-dancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4887,
+        "iid": 8620,
+        "name": "Shield Dancer",
+        "handler": "manalinkeh_card_shield_dancer",
+        "kind": "card"
+      }
+    },
+    "Story Circle": {
+      "oracle": {
+        "oracle_id": "7071aee8-b5ca-4be5-9ba0-2df7e3af303b",
+        "name": "Story Circle",
+        "oracle_text": "As this enchantment enters, choose a color.\n{W}: The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/49/story-circle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1163,
+        "iid": 9424,
+        "name": "Story Circle",
+        "handler": "manalinkeh_card_story_circle",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Lava Spike": {
+      "oracle": {
+        "oracle_id": "2837888c-bfa8-4955-9334-0605ad409f7e",
+        "name": "Lava Spike",
+        "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker.",
+        "mana_cost": "{R}",
+        "type_line": "Sorcery — Arcane",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/136/lava-spike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1290,
+        "iid": 5491,
+        "name": "Lava Spike",
+        "handler": "manalinkeh_card_lava_spike",
+        "kind": "card"
+      }
+    },
+    "Prodigal Pyromancer": {
+      "oracle": {
+        "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd",
+        "name": "Prodigal Pyromancer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/180/prodigal-pyromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1361,
+        "iid": 7402,
+        "name": "Prodigal Pyromancer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Soul's Fire": {
+      "oracle": {
+        "oracle_id": "62d7ed6e-c386-477e-b155-982c3790f842",
+        "name": "Soul's Fire",
+        "oracle_text": "Target creature you control deals damage equal to its power to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/200/souls-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10071,
+        "iid": 9051,
+        "name": "Soul's Fire",
+        "handler": "manalinkeh_card_souls_fire",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Wastes": {
+      "oracle": {
+        "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+        "name": "Wastes",
+        "oracle_text": "{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Basic Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/191/wastes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15719,
+        "iid": 15794,
+        "name": "Wastes",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    }
+  }
+}

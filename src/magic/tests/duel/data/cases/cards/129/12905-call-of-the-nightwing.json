@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 12905,
+  "card": "Call of the Nightwing",
+  "recipes": [
+    {
+      "family": "encoded_cipher_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 12905,
+        "printed_cost": "{2}{U}{B}",
+        "payment": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Create a 1/1 blue and black Horror creature token with flying.\nCipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+        "keywords": [
+          "Cipher"
+        ],
+        "colors": [
+          "B",
+          "U"
+        ]
+      },
+      "oracle_text": "Create a 1/1 blue and black Horror creature token with flying.\nCipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+      "variants": [
+        "encode_0",
+        "decline_0",
+        "decline_1",
+        "counter_0",
+        "counter_1",
+        "decline_copy_0",
+        "blocked_0",
+        "flight_0"
+      ]
+    }
+  ]
+}

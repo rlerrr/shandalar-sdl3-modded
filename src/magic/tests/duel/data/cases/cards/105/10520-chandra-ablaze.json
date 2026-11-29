@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 10520,
+  "card": "Chandra Ablaze",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 10520,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 5,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target.",
+          "−2: Each player discards their hand, then draws three cards.",
+          "−7: Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs."
+        ]
+      },
+      "oracle_text": "+1: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target.\n−2: Each player discards their hand, then draws three cards.\n−7: Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs.",
+      "variants": [
+        "red_player_0",
+        "red_player_1",
+        "red_creature_0",
+        "red_creature_1",
+        "nonred_0",
+        "empty_0",
+        "empty_1",
+        "wheel_0",
+        "wheel_1",
+        "ultimate_0",
+        "ultimate_1",
+        "ultimate_decline_0",
+        "ultimate_decline_1"
+      ]
+    }
+  ]
+}

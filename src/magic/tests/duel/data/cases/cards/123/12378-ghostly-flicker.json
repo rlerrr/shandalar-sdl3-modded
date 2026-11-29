@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Ghostly Flicker",
+  "csvid": 12378,
+  "recipes": [
+    {
+      "family": "immediate_targeted_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12378,
+        "kind": "two_controller",
+        "printed_cost": "{2}{U}",
+        "instant": true,
+        "maximum": 2,
+        "minimum": 2,
+        "return_control": "caster",
+        "draw": 0,
+        "clauses": [
+          "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control."
+        ]
+      },
+      "oracle_text": "Exile two target artifacts, creatures, and/or lands you control, then return those cards to the battlefield under your control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "borrowed_0",
+        "borrowed_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "reset_0",
+        "fresh_0",
+        "replay_0",
+        "cleanup_1",
+        "borrowed_death_1",
+        "mixed_0",
+        "mixed_1",
+        "artifact_pair_0",
+        "partial_0",
+        "all_illegal_0",
+        "simultaneous_0",
+        "simultaneous_1",
+        "reverse_0",
+        "tokens_1",
+        "foe_only_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

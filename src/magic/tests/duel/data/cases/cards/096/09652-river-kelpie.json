@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "River Kelpie",
+  "csvid": 9652,
+  "recipes": [
+    {
+      "family": "persist_undying_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9652,
+        "mana_cost": "{3}{U}{U}",
+        "printed_type": "Creature — Beast",
+        "mechanism": "persist_any_grave_entry_cast_draw"
+      },
+      "oracle_text": "Whenever this creature or another permanent enters from a graveyard, draw a card.\nWhenever a player casts a spell from a graveyard, draw a card.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.)",
+      "variants": [
+        "self_return_draw_0",
+        "self_return_draw_1",
+        "second_death_0",
+        "second_death_1",
+        "counter_present_0",
+        "counter_present_1",
+        "counter_cleared_0",
+        "counter_cleared_1",
+        "bounce_no_death_0",
+        "bounce_no_death_1",
+        "exile_no_death_0",
+        "exile_no_death_1",
+        "next_turn_death_0",
+        "next_turn_death_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_source_fee_0",
+        "short_source_fee_1",
+        "countered_source_0",
+        "countered_source_1",
+        "owner_return_0",
+        "owner_return_1",
+        "other_creature_0",
+        "other_creature_1",
+        "other_noncreature_0",
+        "other_noncreature_1",
+        "grave_cast_0",
+        "grave_cast_1",
+        "grave_cast_foe_0",
+        "grave_cast_foe_1",
+        "hand_cast_0",
+        "hand_cast_1",
+        "ordinary_entry_0",
+        "ordinary_entry_1"
+      ]
+    }
+  ]
+}

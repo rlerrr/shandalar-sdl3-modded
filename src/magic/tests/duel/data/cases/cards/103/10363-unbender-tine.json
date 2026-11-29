@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Unbender Tine",
+  "csvid": 10363,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 10363,
+        "oracle_cost": "{2}{W}{U}",
+        "clauses": [
+          "{T}: Untap another target permanent."
+        ],
+        "model": "tap_other_permanent"
+      },
+      "oracle_text": "{T}: Untap another target permanent.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "self_denied_0",
+        "self_denied_1",
+        "tapped_source_0",
+        "tapped_source_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

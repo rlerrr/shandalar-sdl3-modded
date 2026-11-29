@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Staff of the Ages",
+  "csvid": 2117,
+  "recipes": [
+    {
+      "family": "landwalk_suppression_combat_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2117,
+        "mana_cost": "{3}",
+        "printed_type": "Artifact",
+        "walk_types": [
+          "all_landwalk"
+        ],
+        "first_strike": false
+      },
+      "oracle_text": "Creatures with landwalk abilities can be blocked as though they didn't have those abilities.",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "baseline_no_source_0",
+        "baseline_no_source_1",
+        "source_opposes_0",
+        "source_opposes_1",
+        "attacker_land_0",
+        "attacker_land_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "flying_0",
+        "flying_1",
+        "source_removed_0",
+        "source_removed_1",
+        "removed_after_block_0",
+        "removed_after_block_1",
+        "source_blank_0",
+        "source_blank_1",
+        "next_turn_0",
+        "next_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "multiple_walks_0",
+        "multiple_walks_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "staff_mountainwalk_0",
+        "staff_mountainwalk_1",
+        "staff_forestwalk_0",
+        "staff_forestwalk_1",
+        "staff_islandwalk_0",
+        "staff_islandwalk_1",
+        "staff_plainswalk_0",
+        "staff_plainswalk_1",
+        "staff_swampwalk_0",
+        "staff_swampwalk_1",
+        "legendary_walk_0",
+        "legendary_walk_1"
+      ]
+    }
+  ]
+}

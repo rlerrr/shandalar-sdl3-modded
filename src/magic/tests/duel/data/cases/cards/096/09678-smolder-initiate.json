@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Smolder Initiate",
+  "csvid": 9678,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "smolder",
+        "csvid": 9678,
+        "printed": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever a player casts a black spell, you may pay {1}. If you do, target player loses 1 life.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "unfunded_0",
+        "unfunded_1",
+        "self_0",
+        "self_1"
+      ]
+    }
+  ]
+}

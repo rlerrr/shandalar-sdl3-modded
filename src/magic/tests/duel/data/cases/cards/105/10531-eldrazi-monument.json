@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 10531,
+  "card": "Eldrazi Monument",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 10531,
+        "printed_cost": "{5}",
+        "keywords": []
+      },
+      "oracle_text": "Creatures you control get +1/+1 and have flying and indestructible.\nAt the beginning of your upkeep, sacrifice a creature. If you can't, sacrifice this artifact.",
+      "variants": [
+        "empty_0",
+        "empty_1",
+        "pay_0",
+        "pay_1",
+        "flying_0",
+        "flying_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

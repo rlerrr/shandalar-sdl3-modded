@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Keiga, the Tide Star",
+  "csvid": 7275,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7275,
+        "source_cost": "{5}{U}",
+        "whole_clauses": [
+          "Flying",
+          "When Keiga dies, gain control of target creature."
+        ],
+        "model": "whole_pinned_control_death_zone_lifecycle"
+      },
+      "oracle_text": "Flying\nWhen Keiga dies, gain control of target creature.",
+      "variants": [
+        "own_target_0",
+        "own_target_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

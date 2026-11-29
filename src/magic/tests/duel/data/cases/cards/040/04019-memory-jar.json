@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Memory Jar",
+  "csvid": 4019,
+  "recipes": [
+    {
+      "family": "hand_exile_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4019,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way.",
+      "variants": [
+        "swap_restore_0",
+        "swap_restore_1",
+        "empty_0",
+        "empty_1",
+        "one_0",
+        "one_1",
+        "asymmetric_0",
+        "asymmetric_1",
+        "late_draw_0",
+        "late_draw_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

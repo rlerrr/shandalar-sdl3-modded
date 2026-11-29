@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 5876,
+  "card": "Sickening Dreams",
+  "recipes": [
+    {
+      "family": "discard_x_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5876,
+        "printed_cost": "{1}{B}",
+        "payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nSickening Dreams deals X damage to each creature and each player.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nSickening Dreams deals X damage to each creature and each player.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "prevented_0",
+        "prevented_1",
+        "indestructible_0",
+        "indestructible_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Drooling Groodion",
+  "csvid": 7830,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7830,
+        "printed_mana": "{3}{B}{B}{G}",
+        "rules": "{2}{B}{G}, Sacrifice a creature: Target creature gets +2/+2 until end of turn. Another target creature gets -2/-2 until end of turn."
+      },
+      "oracle_text": "{2}{B}{G}, Sacrifice a creature: Target creature gets +2/+2 until end of turn. Another target creature gets -2/-2 until end of turn.",
+      "variants": [
+        "paid_self_0",
+        "paid_self_1",
+        "unfunded_0",
+        "unfunded_1",
+        "single_target_0",
+        "single_target_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Kher Keep",
+  "csvid": 8590,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8590,
+        "mana_cost": "",
+        "token": {
+          "name": "Kobolds of Kher Keep",
+          "power": 0,
+          "toughness": 1,
+          "color": 16,
+          "artifact": false,
+          "subtype": "Kobold",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}{R}, {T}: Create a 0/1 red Kobold creature token named Kobolds of Kher Keep.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "mana_0",
+        "mana_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

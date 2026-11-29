@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Sin Prodder",
+  "csvid": 15954,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 15954
+      },
+      "oracle_text": "Menace\nAt the beginning of your upkeep, reveal the top card of your library. Any opponent may have you put that card into your graveyard. If a player does, this creature deals damage to that player equal to that card's mana value. Otherwise, put that card into your hand.",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "land_0",
+        "land_1",
+        "menace_0",
+        "menace_1",
+        "menace_pair_0",
+        "menace_pair_1"
+      ]
+    }
+  ]
+}

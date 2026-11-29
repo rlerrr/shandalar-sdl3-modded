@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Goblin Skycutter",
+  "csvid": 8564,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 8564,
+        "printed_mana": "{1}{R}",
+        "rules": "Sacrifice this creature: It deals 2 damage to target creature with flying. That creature loses flying until end of turn."
+      },
+      "oracle_text": "Sacrifice this creature: It deals 2 damage to target creature with flying. That creature loses flying until end of turn.",
+      "variants": [
+        "ground_block_0",
+        "ground_block_1",
+        "expiry_0",
+        "expiry_1",
+        "ground_guard_0",
+        "ground_guard_1"
+      ]
+    }
+  ]
+}

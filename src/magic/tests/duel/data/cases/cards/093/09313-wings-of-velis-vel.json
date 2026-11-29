@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Wings of Velis Vel",
+  "csvid": 9313,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9313,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Until end of turn, target creature has base power and toughness 4/4, gains all creature types, and gains flying."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nUntil end of turn, target creature has base power and toughness 4/4, gains all creature types, and gains flying.",
+      "variants": [
+        "counter_layer_0",
+        "base_enemy_0",
+        "pump_layer_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "expiry_flight_0",
+        "counter_layer_1",
+        "base_enemy_1",
+        "pump_layer_1",
+        "lost_target_1",
+        "countered_1",
+        "short_1",
+        "replay_1",
+        "expiry_flight_1"
+      ]
+    }
+  ]
+}

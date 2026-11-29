@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Labyrinth Minotaur",
+  "csvid": 2220,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 2220,
+        "mana_cost": "{3}{U}",
+        "mechanism": "audited_combat_2220"
+      },
+      "oracle_text": "Whenever this creature blocks a creature, that creature doesn't untap during its controller's next untap step.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "other_block_0",
+        "other_block_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_attack_0",
+        "source_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

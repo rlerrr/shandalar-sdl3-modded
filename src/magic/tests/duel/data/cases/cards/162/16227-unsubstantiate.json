@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Unsubstantiate",
+  "csvid": 16227,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16227,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Return target spell or creature to its owner's hand."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target spell or creature to its owner's hand.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "own_creature_0",
+        "own_creature_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "spell_0",
+        "spell_1",
+        "own_spell_0",
+        "own_spell_1",
+        "instant_spell_0",
+        "instant_spell_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Era of Innovation",
+  "csvid": 16366,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 16366,
+        "printed_mana": "{1}{U}",
+        "rules": "Whenever an artifact or Artificer you control enters, you may pay {1}. If you do, you get {E}{E} (two energy counters).\nPay six {E}, Sacrifice this enchantment: Draw three cards."
+      },
+      "oracle_text": "Whenever an artifact or Artificer you control enters, you may pay {1}. If you do, you get {E}{E} (two energy counters).\nPay six {E}, Sacrifice this enchantment: Draw three cards.",
+      "variants": [
+        "six_energy_0",
+        "six_energy_1",
+        "four_energy_0",
+        "four_energy_1",
+        "decline_payment_0",
+        "enemy_artifact_0",
+        "enemy_artifact_1",
+        "ordinary_creature_0",
+        "ordinary_creature_1",
+        "artificer_0",
+        "artificer_1"
+      ]
+    }
+  ]
+}

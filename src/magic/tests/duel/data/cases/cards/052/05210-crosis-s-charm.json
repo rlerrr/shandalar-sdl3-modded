@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Crosis's Charm",
+  "csvid": 5210,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 5210,
+        "source_cost": "{U}{B}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Return target permanent to its owner's hand.",
+          "• Destroy target nonblack creature. It can't be regenerated.",
+          "• Destroy target artifact."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Return target permanent to its owner's hand.\n• Destroy target nonblack creature. It can't be regenerated.\n• Destroy target artifact.",
+      "variants": [
+        "bounce_foe_0",
+        "bounce_foe_1",
+        "bounce_own_0",
+        "bounce_own_1",
+        "kill_0",
+        "kill_1",
+        "artifact_0",
+        "artifact_1",
+        "black_only_0",
+        "black_only_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

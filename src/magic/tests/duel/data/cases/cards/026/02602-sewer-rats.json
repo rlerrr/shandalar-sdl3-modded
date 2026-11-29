@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Sewer Rats",
+  "csvid": 2602,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 2602,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "printed_cost": "{B}, Pay 1 life"
+        }
+      },
+      "oracle_text": "{B}, Pay 1 life: This creature gets +1/+0 until end of turn. Activate no more than three times each turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "limit_0",
+        "limit_1"
+      ]
+    }
+  ]
+}

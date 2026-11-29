@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Beastmaster Ascension",
+  "csvid": 10504,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 10504,
+        "mana_cost": "{2}{G}",
+        "mechanism": "audited_combat_10504"
+      },
+      "oracle_text": "Whenever a creature you control attacks, you may put a quest counter on this enchantment.\nAs long as this enchantment has seven or more quest counters on it, creatures you control get +5/+5.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "seven_0",
+        "seven_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

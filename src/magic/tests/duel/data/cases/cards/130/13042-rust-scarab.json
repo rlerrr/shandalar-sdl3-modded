@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Rust Scarab",
+  "csvid": 13042,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13042,
+        "mana_cost": "{4}{G}",
+        "mechanism": "blocked_optional_defender_artifact_enchantment_destroy"
+      },
+      "oracle_text": "Whenever this creature becomes blocked, you may destroy target artifact or enchantment defending player controls.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "decline_0",
+        "decline_1",
+        "no_target_0",
+        "no_target_1",
+        "unblocked_0",
+        "unblocked_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

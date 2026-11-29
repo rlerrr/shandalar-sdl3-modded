@@ -1,0 +1,937 @@
+{
+  "sources": {
+    "Change of Heart": {
+      "oracle": {
+        "oracle_id": "a8c0b41b-916c-4da9-9c39-a058c91a78f4",
+        "name": "Change of Heart",
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget creature can't attack this turn.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sth/3/change-of-heart?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3348,
+        "iid": 1654,
+        "name": "Change of Heart",
+        "handler": "manalinkeh_card_change_of_heart",
+        "kind": "card"
+      }
+    },
+    "Clockspinning": {
+      "oracle": {
+        "oracle_id": "3e1b32a9-27a4-4550-a644-ebe254e1f512",
+        "name": "Clockspinning",
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nChoose a counter on target permanent or suspended card. Remove that counter from that permanent or card or put another of those counters on it.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/53/clockspinning?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8504,
+        "iid": 1802,
+        "name": "Clockspinning",
+        "handler": "manalinkeh_card_clockspinning",
+        "kind": "card"
+      }
+    },
+    "Fanning the Flames": {
+      "oracle": {
+        "oracle_id": "1d5f0a1c-88e0-4603-97af-8ed47766812e",
+        "name": "Fanning the Flames",
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nFanning the Flames deals X damage to any target.",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/130/fanning-the-flames?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1430,
+        "iid": 3284,
+        "name": "Fanning the Flames",
+        "handler": "manalinkeh_card_fanning_the_flames",
+        "kind": "card"
+      }
+    },
+    "Flowstone Flood": {
+      "oracle": {
+        "oracle_id": "7f77de5d-1088-42d0-8f68-5633aeab0d74",
+        "name": "Flowstone Flood",
+        "oracle_text": "Buyback—Pay 3 life, Discard a card at random. (You may pay 3 life and discard a card at random in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target land.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/exo/83/flowstone-flood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3493,
+        "iid": 3545,
+        "name": "Flowstone Flood",
+        "handler": "manalinkeh_card_flowstone_flood",
+        "kind": "card"
+      }
+    },
+    "Slaughter": {
+      "oracle": {
+        "oracle_id": "37de575d-15d4-42a2-a3d2-3855fb6ab110",
+        "name": "Slaughter",
+        "oracle_text": "Buyback—Pay 4 life. (You may pay 4 life in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target nonblack creature. It can't be regenerated.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/exo/74/slaughter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3561,
+        "iid": 8894,
+        "name": "Slaughter",
+        "handler": "manalinkeh_card_slaughter2",
+        "kind": "card"
+      }
+    },
+    "Evangelize": {
+      "oracle": {
+        "oracle_id": "23a60803-6b0f-48ee-aa3b-12a3c5fc62cf",
+        "name": "Evangelize",
+        "oracle_text": "Buyback {2}{W}{W} (You may pay an additional {2}{W}{W} as you cast this spell. If you do, put this card into your hand as it resolves.)\nGain control of target creature of an opponent's choice they control.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/16/evangelize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8537,
+        "iid": 3157,
+        "name": "Evangelize",
+        "handler": "manalinkeh_card_evangelize",
+        "kind": "card"
+      }
+    },
+    "Haze of Rage": {
+      "oracle": {
+        "oracle_id": "f17d0fb8-c157-43b8-be26-f5ba4c6aed14",
+        "name": "Haze of Rage",
+        "oracle_text": "Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreatures you control get +1/+0 until end of turn.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Storm",
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/169/haze-of-rage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8941,
+        "iid": 4420,
+        "name": "Haze of Rage",
+        "handler": "manalinkeh_card_haze_of_rage",
+        "kind": "card"
+      }
+    },
+    "Walk the Aeons": {
+      "oracle": {
+        "oracle_id": "0ec36301-6282-49d4-85ea-6a46708e2f60",
+        "name": "Walk the Aeons",
+        "oracle_text": "Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget player takes an extra turn after this one.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/98/walk-the-aeons?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8727,
+        "iid": 10744,
+        "name": "Walk the Aeons",
+        "handler": "manalinkeh_card_walk_the_aeons",
+        "kind": "card"
+      }
+    },
+    "Corpse Dance": {
+      "oracle": {
+        "oracle_id": "59b02ca7-e7bd-4820-ac32-87ea1a8c64c0",
+        "name": "Corpse Dance",
+        "oracle_text": "Buyback {2} (You may pay an additional {2} as you cast this spell. If you do, put this card into your hand as it resolves.)\nReturn the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/89/corpse-dance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3110,
+        "iid": 1970,
+        "name": "Corpse Dance",
+        "handler": "manalinkeh_card_corpse_dance",
+        "kind": "card"
+      }
+    },
+    "Reiterate": {
+      "oracle": {
+        "oracle_id": "38394ee3-6726-4f91-bc25-36bce0c6aab9",
+        "name": "Reiterate",
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/182/reiterate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1431,
+        "iid": 7800,
+        "name": "Reiterate",
+        "handler": "manalinkeh_card_reiterate",
+        "kind": "card"
+      }
+    },
+    "Wurmcalling": {
+      "oracle": {
+        "oracle_id": "8dd0f86d-6f9e-47e3-97dd-3a3fc075ea93",
+        "name": "Wurmcalling",
+        "oracle_text": "Buyback {2}{G} (You may pay an additional {2}{G} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate an X/X green Wurm creature token.",
+        "mana_cost": "{X}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/234/wurmcalling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8734,
+        "iid": 11137,
+        "name": "Wurmcalling",
+        "handler": "manalinkeh_card_wurmcalling",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Drudge Skeletons": {
+      "oracle": {
+        "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+        "name": "Drudge Skeletons",
+        "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Skeleton",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Heal",
+          "Regenerate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/36/drudge-skeletons?utm_source=api"
+      },
+      "registry": {
+        "csvid": 70,
+        "iid": 2782,
+        "name": "Drudge Skeletons",
+        "handler": "manalinkeh_card_drudge_skeletons",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Guttersnipe": {
+      "oracle": {
+        "oracle_id": "c6bdaf76-6a03-4695-9c4b-f040e73435af",
+        "name": "Guttersnipe",
+        "oracle_text": "Whenever you cast an instant or sorcery spell, this creature deals 2 damage to each opponent.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Goblin Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/196/guttersnipe?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12743,
+        "iid": 4322,
+        "name": "Guttersnipe",
+        "handler": "manalinkeh_card_guttersnipe",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Rift Bolt": {
+      "oracle": {
+        "oracle_id": "2b8afa9f-4236-4c02-a8d5-3c145caecfd6",
+        "name": "Rift Bolt",
+        "oracle_text": "Rift Bolt deals 3 damage to any target.\nSuspend 1—{R} (Rather than cast this card from your hand, you may pay {R} and exile it with a time counter on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Suspend"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/122/rift-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8648,
+        "iid": 7935,
+        "name": "Rift Bolt",
+        "handler": "manalinkeh_card_rift_bolt",
+        "kind": "card"
+      }
+    },
+    "River Boa": {
+      "oracle": {
+        "oracle_id": "86187aed-77ce-4b2d-aab0-0a8f807a9451",
+        "name": "River Boa",
+        "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{G}: Regenerate this creature.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Snake",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Landwalk",
+          "Regenerate",
+          "Islandwalk"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddm/49/river-boa?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1256,
+        "iid": 8014,
+        "name": "River Boa",
+        "handler": "manalinkeh_card_wall_of_brambles",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Surge Node": {
+      "oracle": {
+        "oracle_id": "3b30f043-aa79-4262-b13f-6cd794b1920b",
+        "name": "Surge Node",
+        "oracle_text": "This artifact enters with six charge counters on it.\n{1}, {T}, Remove a charge counter from this artifact: Put a charge counter on target artifact.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/294/surge-node?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11692,
+        "iid": 9562,
+        "name": "Surge Node",
+        "handler": "manalinkeh_card_surge_node",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Volcanic Island": {
+      "oracle": {
+        "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "name": "Volcanic Island",
+        "oracle_text": "({T}: Add {U} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land — Island Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/324/volcanic-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 266,
+        "iid": 14,
+        "name": "Volcanic Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wurm": {
+      "oracle": {
+        "oracle_id": "5e3f41f7-9b42-437a-a9f9-f09250b083db",
+        "name": "Wurm",
+        "oracle_text": "Deathtouch",
+        "mana_cost": "",
+        "type_line": "Token Artifact Creature — Wurm",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Deathtouch"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/t2xm/29/wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18859,
+        "iid": 11135,
+        "name": "Wurm",
+        "handler": "manalinkeh_card_wurm_token",
+        "kind": "card"
+      }
+    }
+  },
+  "runtime_effects": {
+    "Suspend custom legacy": {
+      "registry": {
+        "csvid": 903,
+        "iid": 24904,
+        "name": "static host effect",
+        "handler": "manalinkeh_legacy_effect_custom",
+        "kind": "card"
+      }
+    }
+  }
+}

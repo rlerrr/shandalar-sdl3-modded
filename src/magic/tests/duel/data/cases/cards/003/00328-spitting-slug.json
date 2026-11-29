@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Spitting Slug",
+  "csvid": 328,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 328,
+        "mana_cost": "{1}{G}{G}",
+        "mechanism": "paid_or_opposing_first_strike"
+      },
+      "oracle_text": "Whenever this creature blocks or becomes blocked, you may pay {1}{G}. If you do, this creature gains first strike until end of turn. Otherwise, each creature blocking or blocked by this creature gains first strike until end of turn.",
+      "variants": [
+        "paid_attack_0",
+        "paid_attack_1",
+        "unfunded_attack_0",
+        "unfunded_attack_1",
+        "paid_block_0",
+        "paid_block_1",
+        "unfunded_block_0",
+        "unfunded_block_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 13272,
+  "card": "Chandra, Pyromaster",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 13272,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 4,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.",
+          "0: Exile the top card of your library. You may play it this turn.",
+          "−7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs."
+        ]
+      },
+      "oracle_text": "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.\n0: Exile the top card of your library. You may play it this turn.\n−7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.",
+      "variants": [
+        "ping_player_0",
+        "ping_player_1",
+        "ping_creature_0",
+        "ping_creature_1",
+        "exile_play_0",
+        "exile_play_1",
+        "exile_expiry_0",
+        "exile_expiry_1",
+        "ultimate_0",
+        "ultimate_1"
+      ]
+    }
+  ]
+}

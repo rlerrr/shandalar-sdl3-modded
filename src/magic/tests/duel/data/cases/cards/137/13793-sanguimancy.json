@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Sanguimancy",
+  "csvid": 13793,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 13793,
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "You draw X cards and you lose X life, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "single_0",
+        "single_1",
+        "hybrid_three_0",
+        "hybrid_three_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "foils_0",
+        "foils_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

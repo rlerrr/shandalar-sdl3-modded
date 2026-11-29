@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Garza Zol, Plague Queen",
+  "csvid": 8371,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8371,
+        "source_cost": "{4}{U}{B}{R}",
+        "whole_clauses": [
+          "Flying, haste",
+          "Whenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.",
+          "Whenever Garza Zol deals combat damage to a player, you may draw a card."
+        ],
+        "model": "whole_death_reward_8371"
+      },
+      "oracle_text": "Flying, haste\nWhenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.\nWhenever Garza Zol deals combat damage to a player, you may draw a card.",
+      "variants": [
+        "marked_0",
+        "marked_1",
+        "unmarked_0",
+        "unmarked_1",
+        "flying_haste_0",
+        "flying_haste_1",
+        "draw_hit_0",
+        "draw_hit_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

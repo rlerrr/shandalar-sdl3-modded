@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Endbringer",
+  "csvid": 15595,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 15595,
+        "mana_cost": "{5}{C}"
+      },
+      "oracle_text": "Untap this creature during each other player's untap step.\n{T}: This creature deals 1 damage to any target.\n{C}, {T}: Target creature can't attack or block this turn.\n{C}{C}, {T}: Draw a card.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "draw_0",
+        "draw_1",
+        "lock_attack_0",
+        "lock_attack_1",
+        "lock_block_0",
+        "lock_block_1",
+        "other_untap_0",
+        "other_untap_1",
+        "own_untap_0",
+        "own_untap_1",
+        "fresh_0",
+        "fresh_1",
+        "source_removed_0",
+        "source_removed_1"
+      ]
+    }
+  ]
+}

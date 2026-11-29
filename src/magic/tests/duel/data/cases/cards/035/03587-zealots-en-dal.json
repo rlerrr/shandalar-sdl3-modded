@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Zealots en-Dal",
+  "csvid": 3587,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 3587
+      },
+      "oracle_text": "At the beginning of your upkeep, if all nonland permanents you control are white, you gain 1 life.",
+      "variants": [
+        "all_white_0",
+        "all_white_1",
+        "colorless_0",
+        "colorless_1",
+        "multicolor_white_0",
+        "multicolor_white_1"
+      ]
+    }
+  ]
+}

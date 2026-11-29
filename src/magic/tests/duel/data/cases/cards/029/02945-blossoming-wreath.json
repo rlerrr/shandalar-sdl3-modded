@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Blossoming Wreath",
+  "csvid": 2945,
+  "recipes": [
+    {
+      "family": "public_count_life_receipt_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2945,
+        "kind": "own_grave_creature",
+        "printed_cost": "{G}",
+        "mana": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "target_scope": "none",
+        "clauses": [
+          "You gain life equal to the number of creature cards in your graveyard."
+        ]
+      },
+      "oracle_text": "You gain life equal to the number of creature cards in your graveyard.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "opponent_only_0",
+        "artifact_creature_only_0",
+        "count_up_0",
+        "count_down_0",
+        "gain_event_0"
+      ]
+    }
+  ]
+}

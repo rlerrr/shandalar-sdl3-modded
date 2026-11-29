@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Necromancer's Stockpile",
+  "csvid": 14139,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14139,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "{1}{B}, Discard a creature card: Draw a card. If the discarded card was a Zombie card, create a tapped 2/2 black Zombie creature token.",
+      "variants": [
+        "zombie_0",
+        "zombie_1",
+        "nonzombie_0",
+        "nonzombie_1",
+        "noncreature_0",
+        "noncreature_1",
+        "repeat_0",
+        "repeat_1",
+        "source_lost_0",
+        "source_lost_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

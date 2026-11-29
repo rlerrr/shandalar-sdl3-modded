@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Doomfall",
+  "csvid": 17122,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 17122,
+        "source_cost": "{2}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target opponent exiles a creature they control.",
+          "• Target opponent reveals their hand. You choose a nonland card from it. Exile that card."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Target opponent exiles a creature they control.\n• Target opponent reveals their hand. You choose a nonland card from it. Exile that card.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "creature_none_0",
+        "creature_none_1",
+        "hand_0",
+        "hand_1",
+        "hand_lands_0",
+        "hand_lands_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

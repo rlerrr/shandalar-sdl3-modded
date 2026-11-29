@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Catacomb Dragon",
+  "csvid": 2425,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2425,
+        "mana_cost": "{4}{B}{B}",
+        "keywords": [
+          "Flying"
+        ],
+        "mechanism": "audited_2425"
+      },
+      "oracle_text": "Flying\nWhenever this creature becomes blocked by a nonartifact, non-Dragon creature, that creature gets -X/-0 until end of turn, where X is half the creature's power, rounded down.",
+      "variants": [
+        "even_0",
+        "even_1",
+        "odd_0",
+        "odd_1",
+        "artifact_0",
+        "artifact_1",
+        "dragon_0",
+        "dragon_1",
+        "zero_0",
+        "zero_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

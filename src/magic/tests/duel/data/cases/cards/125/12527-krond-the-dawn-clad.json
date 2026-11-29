@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Krond the Dawn-Clad",
+  "csvid": 12527,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12527,
+        "mana_cost": "{G}{G}{G}{W}{W}{W}",
+        "mechanism": "flying_vigilance_enchanted_attack_exile"
+      },
+      "oracle_text": "Flying, vigilance\nWhenever Krond attacks, if it's enchanted, exile target permanent.",
+      "variants": [
+        "enchanted_creature_0",
+        "enchanted_creature_1",
+        "enchanted_artifact_0",
+        "enchanted_artifact_1",
+        "not_enchanted_0",
+        "not_enchanted_1",
+        "other_attack_0",
+        "other_attack_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

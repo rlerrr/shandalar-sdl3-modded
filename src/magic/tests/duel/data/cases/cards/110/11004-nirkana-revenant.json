@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Nirkana Revenant",
+  "csvid": 11004,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 11004,
+        "pump": {
+          "delta": [
+            1,
+            1
+          ],
+          "mana": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "printed_cost": "{B}"
+        }
+      },
+      "oracle_text": "Whenever you tap a Swamp for mana, add an additional {B}.\n{B}: This creature gets +1/+1 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "swamp_0",
+        "swamp_1",
+        "foreign_swamp_0",
+        "foreign_swamp_1",
+        "forest_0",
+        "forest_1"
+      ]
+    }
+  ]
+}

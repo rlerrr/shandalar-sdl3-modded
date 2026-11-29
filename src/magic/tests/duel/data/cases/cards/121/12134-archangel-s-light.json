@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Archangel's Light",
+  "csvid": 12134,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12134,
+        "kind": "life",
+        "printed_cost": "{7}{W}",
+        "normal_mana": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "instant": false,
+        "clauses": [
+          "You gain 2 life for each card in your graveyard, then shuffle your graveyard into your library."
+        ]
+      },
+      "oracle_text": "You gain 2 life for each card in your graveyard, then shuffle your graveyard into your library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "empty_0",
+        "many_0",
+        "duplicates_1"
+      ]
+    }
+  ]
+}

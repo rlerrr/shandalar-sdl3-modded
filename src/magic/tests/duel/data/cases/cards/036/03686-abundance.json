@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Abundance",
+  "csvid": 3686,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3686,
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "If you would draw a card, you may instead choose land or nonland and reveal cards from the top of your library until you reveal a card of the chosen kind. Put that card into your hand and put all other cards revealed this way on the bottom of your library in any order.",
+      "variants": [
+        "land_0",
+        "land_1",
+        "nonland_0",
+        "nonland_1",
+        "decline_0",
+        "decline_1",
+        "first_land_0",
+        "first_land_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "csvid": 15606,
+  "card": "Goblin Freerunner",
+  "recipes": [
+    {
+      "family": "surge_spell_history_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15606,
+        "model": "actual_cast_history_creature_Menace",
+        "printed_cost": "{3}{R}",
+        "base": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "surge_cost": "{1}{R}",
+        "surge_base": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "normal_x_count": 0,
+        "surge_x_count": 0,
+        "oracle_text": "Surge {1}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nMenace (This creature can't be blocked except by two or more creatures.)",
+        "keywords": [
+          "Menace",
+          "Surge"
+        ],
+        "power": "3",
+        "toughness": "2"
+      },
+      "oracle_text": "Surge {1}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nMenace (This creature can't be blocked except by two or more creatures.)",
+      "variants": [
+        "surge_0",
+        "surge_1",
+        "normal_0",
+        "normal_1",
+        "choose_surge_0",
+        "choose_normal_0",
+        "wrong_color_0",
+        "wrong_color_1",
+        "foe_history_0",
+        "foe_history_1",
+        "expired_0",
+        "expired_1",
+        "countered_history_0",
+        "counter_source_0",
+        "replay_0",
+        "creature_history_0",
+        "no_history_0",
+        "no_history_1"
+      ]
+    }
+  ]
+}

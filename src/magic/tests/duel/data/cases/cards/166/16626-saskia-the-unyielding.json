@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Saskia the Unyielding",
+  "csvid": 16626,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16626,
+        "cost": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "oracle_text": "Vigilance, haste\nAs Saskia enters, choose a player.\nWhenever a creature you control deals combat damage to a player, it deals that much damage to the chosen player.",
+      "variants": [
+        "chosen_opponent_0",
+        "chosen_opponent_1",
+        "chosen_self_0",
+        "chosen_self_1",
+        "other_creature_0",
+        "other_creature_1",
+        "opposing_creature_0",
+        "opposing_creature_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Prophetic Flamespeaker",
+  "csvid": 13953,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13953,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Double strike, trample\nWhenever this creature deals combat damage to a player, exile the top card of your library. You may play it this turn.",
+      "variants": [
+        "paid_play_0",
+        "paid_play_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_hit_0",
+        "trample_hit_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

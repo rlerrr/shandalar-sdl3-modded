@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Righteous Confluence",
+  "csvid": 15535,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 15535,
+        "source_cost": "{3}{W}{W}",
+        "whole_clauses": [
+          "Choose three. You may choose the same mode more than once.",
+          "• Create a 2/2 white Knight creature token with vigilance.",
+          "• Exile target enchantment.",
+          "• You gain 5 life."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose three. You may choose the same mode more than once.\n• Create a 2/2 white Knight creature token with vigilance.\n• Exile target enchantment.\n• You gain 5 life.",
+      "variants": [
+        "knights3_0",
+        "knights3_1",
+        "exile3_0",
+        "exile3_1",
+        "life3_0",
+        "life3_1",
+        "mixed_0",
+        "mixed_1",
+        "vigilance_0",
+        "vigilance_1",
+        "lost_enchantment_0",
+        "lost_enchantment_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

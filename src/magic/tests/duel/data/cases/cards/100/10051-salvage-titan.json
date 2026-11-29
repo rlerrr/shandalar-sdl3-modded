@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10051,
+  "card": "Salvage Titan",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 10051,
+        "printed_cost": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "You may sacrifice three artifacts rather than pay this spell's mana cost.\nExile three artifact cards from your graveyard: Return this card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "You may sacrifice three artifacts rather than pay this spell's mana cost.\nExile three artifact cards from your graveyard: Return this card from your graveyard to your hand.",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "alternate_0",
+        "alternate_1",
+        "alternate_short_0",
+        "alternate_short_1",
+        "return_0",
+        "return_1",
+        "grave_short_0",
+        "grave_short_1"
+      ]
+    }
+  ]
+}

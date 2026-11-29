@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "card": "Blinkmoth Well",
+  "csvid": 6625,
+  "recipes": [
+    {
+      "family": "targeted_tap_activation_timing",
+      "version": 2,
+      "params": {
+        "csvid": 6625,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{2}, {T}: Tap target noncreature artifact."
+        ],
+        "activation_cost": "{2}",
+        "target_witness": "Sol Ring",
+        "mode_label": "Tap noncreature artifact"
+      },
+      "oracle_text": "{T}: Add {C}.\n{2}, {T}: Tap target noncreature artifact.",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "entry_0",
+        "entry_1",
+        "friendly_0",
+        "friendly_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "already_tapped_target_0",
+        "already_tapped_target_1",
+        "repeat_0",
+        "repeat_1",
+        "tax_0",
+        "tax_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "target_bounced_pending_0",
+        "target_bounced_pending_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "probe_wrong_type_0",
+        "probe_wrong_type_1",
+        "probe_shroud_0",
+        "probe_shroud_1",
+        "mana_0",
+        "mana_1",
+        "mana_tax_0",
+        "mana_tax_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "probe_self_0",
+        "probe_self_1",
+        "probe_artifact_creature_0",
+        "probe_artifact_creature_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "csvid": 16029,
+  "card": "Abundant Maw",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16029,
+        "model": "emerge",
+        "printed_cost": "{8}",
+        "base": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": "{6}{B}",
+        "emerge_payment": [
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offering_subtype": null,
+        "oracle_text": "Emerge {6}{B} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, target opponent loses 3 life and you gain 3 life.",
+        "power": 6,
+        "toughness": 4,
+        "keywords": [
+          "Emerge"
+        ]
+      },
+      "oracle_text": "Emerge {6}{B} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, target opponent loses 3 life and you gain 3 life.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "decline_0",
+        "short_0",
+        "wrong_color_0",
+        "floor_0",
+        "zero_payer_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "counter_0",
+        "put_not_cast_0",
+        "base_1",
+        "protected_opponent_0"
+      ]
+    }
+  ]
+}

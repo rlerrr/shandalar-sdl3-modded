@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Path to Exile",
+  "csvid": 1559,
+  "recipes": [
+    {
+      "family": "targeted_creature_exile_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1559,
+        "kind": "controller_basic",
+        "printed_cost": "{W}",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "clauses": [
+          "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+        ]
+      },
+      "oracle_text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "decline_1",
+        "fail_find_1",
+        "no_basic_1",
+        "empty_library_1"
+      ]
+    }
+  ]
+}

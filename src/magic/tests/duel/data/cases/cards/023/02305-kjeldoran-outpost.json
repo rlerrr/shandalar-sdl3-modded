@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Kjeldoran Outpost",
+  "csvid": 2305,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 2305,
+        "mana_cost": "",
+        "token": {
+          "name": "Soldier",
+          "power": 1,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Soldier",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "If this land would enter, sacrifice a Plains instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {W}.\n{1}{W}, {T}: Create a 1/1 white Soldier creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "mana_0",
+        "mana_1",
+        "no_plains_0",
+        "no_plains_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

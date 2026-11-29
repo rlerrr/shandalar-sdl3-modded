@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "card": "Tumble Magnet",
+  "csvid": 11392,
+  "recipes": [
+    {
+      "family": "finite_counter_resource_activations",
+      "version": 2,
+      "params": {
+        "csvid": 11392,
+        "printed_cost": "{3}",
+        "whole_clauses": [
+          "This artifact enters with three charge counters on it.",
+          "{T}, Remove a charge counter from this artifact: Tap target artifact or creature."
+        ],
+        "effect": "charge_tap",
+        "printed_keywords": []
+      },
+      "oracle_text": "This artifact enters with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Tap target artifact or creature.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "deplete_0",
+        "deplete_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "artifact_target_0",
+        "artifact_target_1",
+        "own_target_0",
+        "own_target_1",
+        "self_target_0",
+        "self_target_1",
+        "already_tapped_0",
+        "already_tapped_1",
+        "probe_shroud_0",
+        "probe_shroud_1",
+        "probe_land_0",
+        "probe_land_1",
+        "probe_enchantment_0",
+        "probe_enchantment_1",
+        "target_lost_0",
+        "target_lost_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "ability_countered_0",
+        "ability_countered_1"
+      ]
+    }
+  ]
+}

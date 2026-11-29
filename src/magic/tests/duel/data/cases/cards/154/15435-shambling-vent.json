@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Shambling Vent",
+  "csvid": 15435,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 15435,
+        "fee": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "mana_colors": [
+          1,
+          5
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 2,
+        "toughness": 3,
+        "color": 34,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {W} or {B}.\n{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "mana_other_0",
+        "mana_other_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "lifelink_0",
+        "lifelink_1",
+        "block_lifelink_0",
+        "block_lifelink_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

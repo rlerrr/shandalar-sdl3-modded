@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Bloodlord of Vaasgoth",
+  "csvid": 11784,
+  "recipes": [
+    {
+      "family": "combat_damage_counter_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11784,
+        "mana_cost": "{3}{B}{B}",
+        "printed_type": "Creature — Vampire Warrior",
+        "mechanism": "actual_damage_history_and_first_combat_hit_counters"
+      },
+      "oracle_text": "Bloodthirst 3 (If an opponent was dealt damage this turn, this creature enters with three +1/+1 counters on it.)\nFlying\nWhenever you cast a Vampire creature spell, it gains bloodthirst 3.",
+      "variants": [
+        "vampire_grant_0",
+        "vampire_grant_1",
+        "no_damage_0",
+        "no_damage_1",
+        "own_damage_0",
+        "own_damage_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "nonvampire_0",
+        "nonvampire_1",
+        "enemy_vampire_0",
+        "enemy_vampire_1",
+        "source_leaves_0",
+        "source_leaves_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

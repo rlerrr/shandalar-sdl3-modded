@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 16316,
+  "card": "Chandra, Torch of Defiance",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 16316,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 4,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.",
+          "+1: Add {R}{R}.",
+          "−3: Chandra deals 4 damage to target creature.",
+          "−7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\""
+        ]
+      },
+      "oracle_text": "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.\n+1: Add {R}{R}.\n−3: Chandra deals 4 damage to target creature.\n−7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+      "variants": [
+        "exile_land_0",
+        "exile_land_1",
+        "exile_decline_0",
+        "exile_cast_0",
+        "mana_0",
+        "mana_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "emblem_spell_0",
+        "emblem_spell_1",
+        "emblem_creature_0",
+        "emblem_creature_1",
+        "emblem_opponent_0",
+        "emblem_opponent_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Elder Spawn",
+  "csvid": 621,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 621,
+        "printed_mana": "{4}{U}{U}{U}",
+        "rules": "At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you.\nThis creature can't be blocked by red creatures."
+      },
+      "oracle_text": "At the beginning of your upkeep, unless you sacrifice an Island, sacrifice this creature and it deals 6 damage to you.\nThis creature can't be blocked by red creatures.",
+      "variants": [
+        "island_and_blocks_0",
+        "island_and_blocks_1",
+        "wrong_controller_0",
+        "wrong_controller_1",
+        "decline_0",
+        "decline_1"
+      ]
+    }
+  ]
+}

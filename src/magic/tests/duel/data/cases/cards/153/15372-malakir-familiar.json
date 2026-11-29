@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Malakir Familiar",
+  "csvid": 15372,
+  "recipes": [
+    {
+      "family": "life_gain_event_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 15372,
+        "printed_cost": "{2}{B}",
+        "whole_clauses": [
+          "Flying, deathtouch",
+          "Whenever you gain life, this creature gets +1/+1 until end of turn."
+        ],
+        "effect": "pump",
+        "printed_keywords": [
+          "Deathtouch",
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying, deathtouch\nWhenever you gain life, this creature gets +1/+1 until end of turn.",
+      "variants": [
+        "gain_four_0",
+        "gain_four_1",
+        "opponent_gain_0",
+        "opponent_gain_1",
+        "two_events_0",
+        "two_events_1",
+        "no_gain_0",
+        "no_gain_1",
+        "gain_prevented_0",
+        "gain_prevented_1",
+        "source_removed_0",
+        "source_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "printed_flying_0",
+        "printed_flying_1",
+        "printed_deathtouch_0",
+        "printed_deathtouch_1"
+      ]
+    }
+  ]
+}

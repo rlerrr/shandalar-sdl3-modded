@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Muscle Burst",
+  "csvid": 5625,
+  "recipes": [
+    {
+      "family": "graveyard_count_creature_stat_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5625,
+        "printed_cost": "{1}{G}",
+        "whole_clauses": [
+          "Target creature gets +X/+X until end of turn, where X is 3 plus the number of cards named Muscle Burst in all graveyards."
+        ],
+        "control_model": "paid_graveyard_census_and_creature_stats"
+      },
+      "oracle_text": "Target creature gets +X/+X until end of turn, where X is 3 plus the number of cards named Muscle Burst in all graveyards.",
+      "variants": [
+        "both_graves_snapshot_0",
+        "zero_count_0",
+        "own_only_0",
+        "foe_only_0",
+        "wrong_zones_0",
+        "buffer_0",
+        "short_color_0",
+        "countered_0",
+        "replay_0",
+        "count_before_0",
+        "count_after_0",
+        "farmhand_alias_0",
+        "foe_target_0",
+        "target_bounced_0",
+        "short_generic_0",
+        "zero_count_1"
+      ]
+    }
+  ]
+}

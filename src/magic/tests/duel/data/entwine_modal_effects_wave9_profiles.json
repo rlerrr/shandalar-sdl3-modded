@@ -1,0 +1,1285 @@
+{
+  "sources": {
+    "Tooth and Nail": {
+      "oracle": {
+        "oracle_id": "382b7873-e78d-473b-8346-d92d16e8f634",
+        "name": "Tooth and Nail",
+        "oracle_text": "Choose one —\n• Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.\n• Put up to two creature cards from your hand onto the battlefield.\nEntwine {2} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/327/tooth-and-nail?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1548,
+        "iid": 10078,
+        "name": "Tooth and Nail",
+        "handler": "manalinkeh_card_tooth_and_nail",
+        "kind": "card"
+      }
+    },
+    "Betrayal of Flesh": {
+      "oracle": {
+        "oracle_id": "43cee9b6-9853-4337-869a-45540c9db10f",
+        "name": "Betrayal of Flesh",
+        "oracle_text": "Choose one —\n• Destroy target creature.\n• Return target creature card from your graveyard to the battlefield.\nEntwine—Sacrifice three lands. (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/58/betrayal-of-flesh?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6622,
+        "iid": 991,
+        "name": "Betrayal of Flesh",
+        "handler": "manalinkeh_card_betrayal_of_flesh",
+        "kind": "card"
+      }
+    },
+    "Grab the Reins": {
+      "oracle": {
+        "oracle_id": "3ceda405-8175-416a-beda-9a95f5acc60c",
+        "name": "Grab the Reins",
+        "oracle_text": "Choose one —\n• Until end of turn, you gain control of target creature and it gains haste.\n• Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{3}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/126/grab-the-reins?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6679,
+        "iid": 4131,
+        "name": "Grab the Reins",
+        "handler": "manalinkeh_card_grab_the_reins",
+        "kind": "card"
+      }
+    },
+    "One Dozen Eyes": {
+      "oracle": {
+        "oracle_id": "b1fbf818-6699-4f05-9a91-19aa296526bf",
+        "name": "One Dozen Eyes",
+        "oracle_text": "Choose one —\n• Create a 5/5 green Beast creature token.\n• Create five 1/1 green Insect creature tokens.\nEntwine {G}{G}{G} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/159/one-dozen-eyes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6752,
+        "iid": 6814,
+        "name": "One Dozen Eyes",
+        "handler": "manalinkeh_card_one_dozen_eyes",
+        "kind": "card"
+      }
+    },
+    "Promise of Power": {
+      "oracle": {
+        "oracle_id": "fde459b2-f45f-40d2-b328-58f65440f494",
+        "name": "Promise of Power",
+        "oracle_text": "Choose one —\n• You draw five cards and you lose 5 life.\n• Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.\nEntwine {4} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{2}{B}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/54/promise-of-power?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6760,
+        "iid": 7413,
+        "name": "Promise of Power",
+        "handler": "manalinkeh_card_promise_of_power",
+        "kind": "card"
+      }
+    },
+    "Savage Beating": {
+      "oracle": {
+        "oracle_id": "89d1cd45-8148-4396-a9b8-e0f495e94b5b",
+        "name": "Savage Beating",
+        "oracle_text": "Cast this spell only during combat on your turn.\nChoose one —\n• Creatures you control gain double strike until end of turn.\n• Untap all creatures you control. After this phase, there is an additional combat phase.\nEntwine {1}{R} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/252/savage-beating?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6948,
+        "iid": 8261,
+        "name": "Savage Beating",
+        "handler": "manalinkeh_card_savage_beating",
+        "kind": "card"
+      }
+    },
+    "Stir the Pride": {
+      "oracle": {
+        "oracle_id": "7e46d2c7-59ae-4b0e-a2ec-d0ac1b68d594",
+        "name": "Stir the Pride",
+        "oracle_text": "Choose one —\n• Creatures you control get +2/+2 until end of turn.\n• Until end of turn, creatures you control gain \"Whenever this creature deals damage, you gain that much life.\"\nEntwine {1}{W} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{4}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/30/stir-the-pride?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6967,
+        "iid": 9363,
+        "name": "Stir the Pride",
+        "handler": "manalinkeh_card_stir_the_pride",
+        "kind": "card"
+      }
+    },
+    "Plunge into Darkness": {
+      "oracle": {
+        "oracle_id": "07a39452-f9d5-41ba-acbc-fc5e7f698f64",
+        "name": "Plunge into Darkness",
+        "oracle_text": "Choose one —\n• Sacrifice any number of creatures. You gain 3 life for each creature sacrificed this way.\n• Pay any amount of life, then look at that many cards from the top of your library. Put one of those cards into your hand and exile the rest.\nEntwine {B} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/57/plunge-into-darkness?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7101,
+        "iid": 7278,
+        "name": "Plunge into Darkness",
+        "handler": "manalinkeh_card_plunge_into_darkness",
+        "kind": "card"
+      }
+    },
+    "Journey of Discovery": {
+      "oracle": {
+        "oracle_id": "1c586d8a-9d1a-48a7-bb3e-9b2c0c329f8d",
+        "name": "Journey of Discovery",
+        "oracle_text": "Choose one —\n• Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n• You may play up to two additional lands this turn.\nEntwine {2}{G} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{2}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/123/journey-of-discovery?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6692,
+        "iid": 5085,
+        "name": "Journey of Discovery",
+        "handler": "manalinkeh_card_journey_of_discovery",
+        "kind": "card"
+      }
+    },
+    "Solar Tide": {
+      "oracle": {
+        "oracle_id": "0f7a7348-3081-4fbb-9386-719a4ae7fa57",
+        "name": "Solar Tide",
+        "oracle_text": "Choose one —\n• Destroy all creatures with power 2 or less.\n• Destroy all creatures with power 3 or greater.\nEntwine—Sacrifice two lands. (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/24/solar-tide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6786,
+        "iid": 8971,
+        "name": "Solar Tide",
+        "handler": "manalinkeh_card_solar_tide",
+        "kind": "card"
+      }
+    },
+    "Temporal Cascade": {
+      "oracle": {
+        "oracle_id": "c65dc9cb-3aad-4d15-a8c0-c0c142058d45",
+        "name": "Temporal Cascade",
+        "oracle_text": "Choose one —\n• Each player shuffles their hand and graveyard into their library.\n• Each player draws seven cards.\nEntwine {2} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/52/temporal-cascade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6810,
+        "iid": 9782,
+        "name": "Temporal Cascade",
+        "handler": "manalinkeh_card_temporal_cascade",
+        "kind": "card"
+      }
+    },
+    "Reap and Sow": {
+      "oracle": {
+        "oracle_id": "efce3575-66ee-412f-af5b-961fd242bbde",
+        "name": "Reap and Sow",
+        "oracle_text": "Choose one —\n• Destroy target land.\n• Search your library for a land card, put that card onto the battlefield, then shuffle.\nEntwine {1}{G} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/81/reap-and-sow?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6942,
+        "iid": 7731,
+        "name": "Reap and Sow",
+        "handler": "manalinkeh_card_reap_and_sow",
+        "kind": "card"
+      }
+    },
+    "Second Sight": {
+      "oracle": {
+        "oracle_id": "1a4e948a-5a5e-4811-a6af-7ea93a051746",
+        "name": "Second Sight",
+        "oracle_text": "Choose one —\n• Look at the top five cards of target opponent's library, then put them back in any order.\n• Look at the top five cards of your library, then put them back in any order.\nEntwine {U} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/33/second-sight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6952,
+        "iid": 8424,
+        "name": "Second Sight",
+        "handler": "manalinkeh_card_second_sight",
+        "kind": "card"
+      }
+    },
+    "Shriveling Rot": {
+      "oracle": {
+        "oracle_id": "9ce8691a-d9e2-45b2-bda0-2c3891b55307",
+        "name": "Shriveling Rot",
+        "oracle_text": "Choose one —\n• Until end of turn, whenever a creature is dealt damage, destroy it.\n• Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.\nEntwine {2}{B} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/54/shriveling-rot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6955,
+        "iid": 8689,
+        "name": "Shriveling Rot",
+        "handler": "manalinkeh_card_shriveling_rot",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    },
+    "Boggart Brute": {
+      "oracle": {
+        "oracle_id": "880793a2-84b0-4ae1-9bb8-6e942e3dc723",
+        "name": "Boggart Brute",
+        "oracle_text": "Menace (This creature can't be blocked except by two or more creatures.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Menace"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/299/boggart-brute?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15089,
+        "iid": 11779,
+        "name": "Boggart Brute",
+        "handler": "manalinkeh_card_ripscale_predators",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Izzet Guildgate": {
+      "oracle": {
+        "oracle_id": "bf75a3d1-f184-4b48-a913-21caee1db084",
+        "name": "Izzet Guildgate",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.",
+        "mana_cost": "",
+        "type_line": "Land — Gate",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/691/izzet-guildgate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12754,
+        "iid": 4990,
+        "name": "Izzet Guildgate",
+        "handler": "manalinkeh_plain_mana_producer_tapped",
+        "kind": "card"
+      }
+    },
+    "Loxodon Smiter": {
+      "oracle": {
+        "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688",
+        "name": "Loxodon Smiter",
+        "oracle_text": "This spell can't be countered.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature — Elephant Soldier",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/178/loxodon-smiter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12768,
+        "iid": 5718,
+        "name": "Loxodon Smiter",
+        "handler": "manalinkeh_card_loxodon_smither",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    }
+  },
+  "tokens": {
+    "Beast": {
+      "registry": {
+        "csvid": 18695,
+        "iid": 944,
+        "name": "Beast",
+        "handler": "manalinkeh_card_beast_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "b1fbf818-6699-4f05-9a91-19aa296526bf",
+        "name": "One Dozen Eyes",
+        "oracle_text": "Choose one —\n• Create a 5/5 green Beast creature token.\n• Create five 1/1 green Insect creature tokens.\nEntwine {G}{G}{G} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/159/one-dozen-eyes?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "One Dozen Eyes",
+        "power": 5,
+        "toughness": 5,
+        "color": 8,
+        "subtypes": [
+          "Beast"
+        ],
+        "count": 1,
+        "keywords": []
+      },
+      "generic_token_name_Oracle_used": false
+    },
+    "Demon": {
+      "registry": {
+        "csvid": 18714,
+        "iid": 2422,
+        "name": "Demon",
+        "handler": "manalinkeh_card_demon_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "fde459b2-f45f-40d2-b328-58f65440f494",
+        "name": "Promise of Power",
+        "oracle_text": "Choose one —\n• You draw five cards and you lose 5 life.\n• Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.\nEntwine {4} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{2}{B}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/54/promise-of-power?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Promise of Power",
+        "power": "Actual hand count at creation after prior selected draw mode",
+        "toughness": "Same creation-time hand count",
+        "color": 2,
+        "subtypes": [
+          "Demon"
+        ],
+        "count": 1,
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "generic_token_name_Oracle_used": false
+    },
+    "Insect": {
+      "registry": {
+        "csvid": 18770,
+        "iid": 4896,
+        "name": "Insect",
+        "handler": "manalinkeh_card_insect",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "b1fbf818-6699-4f05-9a91-19aa296526bf",
+        "name": "One Dozen Eyes",
+        "oracle_text": "Choose one —\n• Create a 5/5 green Beast creature token.\n• Create five 1/1 green Insect creature tokens.\nEntwine {G}{G}{G} (Choose both if you pay the entwine cost.)",
+        "mana_cost": "{5}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Entwine"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/159/one-dozen-eyes?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "One Dozen Eyes",
+        "power": 1,
+        "toughness": 1,
+        "color": 8,
+        "subtypes": [
+          "Insect"
+        ],
+        "count": 5,
+        "keywords": []
+      },
+      "generic_token_name_Oracle_used": false
+    }
+  },
+  "input_annotations": {
+    "6622": {
+      "displayed_labels": [
+        "Kill a creature",
+        "Reanimate a creature",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Kill/Reanimate/Entwine; mark_sacrifice3 before target creature then select_target_from_grave_source; actual sacrifice committed after target selection.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Actual exactly-three owned lands pay the optional sacrifice cost, including tapped lands. Negative two-land and foreign-grave cases attempt the displayed disabled Entwine/reanimate mode; no global prohibition is inferred while another mode is legal."
+      ]
+    },
+    "6679": {
+      "displayed_labels": [
+        "Act of Treason",
+        "Sac & damage",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Act of Treason/Sac&damage/Entwine; then control target before damage target. Actual new_sacrifice is resolution effect, not an extra casting cost.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "The native single-damage mode validates unused target slot1 before its sacrifice chooser. Actor1 has one compulsory eligible victim and needs no queued sacrifice choice, retaining the correct printed sacrifice/damage regression. Human single-damage mode is held because that broken branch cannot reach its required offered choice; human Entwine exercises the same real effect with deferred native identity selection after control changes.",
+        "Printed temporary control grants Haste but not untap. The existing helper unconditionally untaps; the tapped fixture retains the printed tapped expectation until actual capture."
+      ]
+    },
+    "6752": {
+      "displayed_labels": [
+        "One 5/5 Beast",
+        "5 1/1 Insects",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG One5/5 Beast/Five1/1 Insects/Entwine, extra green3 charged during cast, no creature target menu.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved."
+      ]
+    },
+    "7101": {
+      "displayed_labels": [
+        "Sacrifice and gain life",
+        "Look at X and choose one",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Sac&gain/Look X/Entwine with DLG_MANA(B); human choose_number at resolution, real named mini-deck choice and sacrifice Done. AI automatically uses its own amount policy.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Positive life-payment/optional-sacrifice outcomes are selected by actual human0 inputs. Actor1 native amount and stopping policies are uncontrolled legal strategies, so those positive variants are held. Both actors exercise real base/Entwine payment and countered/empty-sacrifice boundaries."
+      ]
+    },
+    "6760": {
+      "displayed_labels": [
+        "Draw 5 & lose 5 life",
+        "Create an X/X Demon",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Draw5&lose5/Create Demon/Entwine, generic4 charge during cast; no X-setting prompt in Oracle.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Direct Demon subtype observation is unavailable in the current string aliases. Real native Demon identity, creator-derived black X/X and actual Flying behavior are observed; generic Demon-name Oracle stats are not expectations. X0 observes state-based final absence; positive modes separately prove actual token generation."
+      ]
+    },
+    "6948": {
+      "displayed_labels": [
+        "Double Strike to all",
+        "Untap all and another combat",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Double strike/Untap+extra combat/Entwine; use existing end_combat_step value1 real phase-redirection receipt, then attack/finish_attackers directly in the returned DECLARE_ATTACKERS phase. Do not call begin_attackers, which requires MAIN1.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Extra combat uses the existing real end_combat_step phase edge and its explicit redirection receipt. The second attack occurs directly in returned attacker declaration; no turn/main-phase rewrite fabricates an extra combat."
+      ]
+    },
+    "1548": {
+      "displayed_labels": [
+        "Search for 2 creatures",
+        "Put 2 Creatures into play",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Search2/Put2/Entwine; extra generic payment at cast; new_global_tutor then tutor_multiple_card_from_hand at resolution.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Human affirmative hidden-library and optional-hand selections use real offered named inputs. Positive actor1 optional search/entry outcomes are held because its strategy need not choose the maximum. Both actors test empty eligible zones, exact costs and countered no-entry. Source enters no creature until actual resolution."
+      ]
+    },
+    "6967": {
+      "displayed_labels": [
+        "+2/+2",
+        "Spirit Link",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last. Never activation-mode intent.",
+      "cost_and_effect_order": "DIALOG +2/+2/Spirit Link/Entwine; extra1W during cast, stored choice reused during resolution.",
+      "actor_policy": "Uncalibrated source-backed prediction; actual root Native capture must establish offered inputs. Actor1 sacrifice targets are not queued where native code selects automatically.",
+      "holds": [
+        "Whole printed Oracle and independently typed base/Entwine costs are preserved. Source-specific native input annotations require actual capture; they are not Oracle legality rules. Arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "The printed whenever-damage ability is a triggered life gain, not Lifelink. Life is checked after real damage and trigger resolution; repeated grants are independent printed abilities."
+      ]
+    },
+    "6692": {
+      "displayed_labels": [
+        "Tutor lands",
+        "Play additional lands",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Tutor lands/Play additional lands/Entwine; named tutor selections at resolution, then actual play_land actions.",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Human affirmative optional hidden searches use actual named offered inputs. Actor1 positive optional search outcomes are held; its other mode, empty eligible search, paid/countered and denial controls remain. Hidden-search visibility is not inferred from movement.",
+        "Additional land plays use actual play_land and live history, including offturn denial and next-turn normal limit. No play-history or permission setter is used."
+      ]
+    },
+    "6942": {
+      "displayed_labels": [
+        "Kill a land",
+        "Tutor a land",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Kill/Tutor/Entwine; extra1G then land target at cast; actual hidden library selection at resolution.",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Human affirmative optional hidden searches use actual named offered inputs. Actor1 positive optional search outcomes are held; its other mode, empty eligible search, paid/countered and denial controls remain. Hidden-search visibility is not inferred from movement.",
+        "Entwine has a sole land target. When that target is bounced before resolution, Oracle counters the entire spell and no tutor/shuffle is due. An unexpected native optional search can be declined by the documented optional-zone selector without forcing a success; shuffle0 remains the independent mandatory no-effect receipt."
+      ]
+    },
+    "6952": {
+      "displayed_labels": [
+        "Rearrange opponent's deck",
+        "Rearrange your deck",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Opponent/Own/Entwine; native opponent set without extra player menu; rearrange_top_x human select_card_from_zone repeatedly then Done(-1).",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Human top-card reordering is a real named selection followed by Done; native AI ordering remains free, with identical-card worlds making every legal ordering observationally equivalent. One-card display acknowledgement and empty-library no-offer are separately modeled. No fixed native AI priority order is an Oracle expectation."
+      ]
+    },
+    "6955": {
+      "displayed_labels": [
+        "All damage is deadly",
+        "Dead will drain life",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG All damage deadly/Death drains/Entwine; real legacy observes damage and GFP, no direct event dispatch.",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Damage/death observations follow an actual paid Shock to the creature plus a separately declared paid Shock to the opponent as a real carrier before cleanup. Its2 player damage is explicitly included in every outcome; no silent damage flush or synthetic event is used."
+      ]
+    },
+    "6786": {
+      "displayed_labels": [
+        "Wipe power <= 2",
+        "Wipe power >= 3",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG low/high/Entwine; two new_sacrifice marks as casting cost, then actual sacrifices.",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved."
+      ]
+    },
+    "6810": {
+      "displayed_labels": [
+        "Timetwister without drawing",
+        "Both draws 7 cards",
+        "Entwine"
+      ],
+      "indices": "Actual zero-based mode0/mode1/Entwine2, Cancel last; no activation-mode intent.",
+      "cost_and_effect_order": "DIALOG Timetwister without draw/Both draw7/Entwine; generic2 at cast, APNAP real shuffle/real draw at resolution.",
+      "actor_policy": "Source-backed input prediction; actual root capture required. Human optional hidden-search positives only; AI arbitrary reorder uses identical cards.",
+      "holds": [
+        "Whole printed Oracle and typed base/Entwine costs remain independent of native implementation. Source-specific mode/zone inputs are prospective until actual capture; arbitrary multiplayer and unrestricted priority sequences are unobserved.",
+        "Identical Forest libraries make shuffle permutations immaterial while owner hand/grave/library multisets and one real shuffle each remain exact. Draw7 is after the combined shuffle; the spell on stack is not included in its own shuffle."
+      ]
+    }
+  },
+  "actor_variant_holds": [
+    {
+      "csvid": 6679,
+      "mode": "damage",
+      "policy": "AI-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "gain_one",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "gain_zero",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "look_three",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "pay_zero",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "both",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 7101,
+      "mode": "replay",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 1548,
+      "mode": "search_two",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 1548,
+      "mode": "enter_two",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 1548,
+      "mode": "both",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 1548,
+      "mode": "fresh_sickness",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    },
+    {
+      "csvid": 1548,
+      "mode": "replay",
+      "policy": "human-only",
+      "reason": "Actual optional or unreachable human input path cannot be forced; the complementary actor/mode or countered/empty boundaries stay explicit."
+    }
+  ],
+  "raw_observer_semantics": {
+    "pending_Zone0": "duel_test_zone_count/zone_csvid enumerate visible active non-battlefield instances; the pending source is included even though it is not in the Oracle hand.",
+    "Oracle_hand": "require_card in_hand0 uses actual manalinkeh_in_hand, retained unchanged with stack1 and exact source cost. The logical model continues to place source in stack.",
+    "correction": "Only SourceCSVID/owner/Zone0 observations while the logical source is pending add one physical source instance. All other zone/cost/effect/target/hand expectations stay unchanged."
+  },
+  "follower_actor_variant_holds": [
+    {
+      "csvid": 6692,
+      "mode": "search",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    },
+    {
+      "csvid": 6692,
+      "mode": "both",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    },
+    {
+      "csvid": 6692,
+      "mode": "replay",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    },
+    {
+      "csvid": 6942,
+      "mode": "tutor",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    },
+    {
+      "csvid": 6942,
+      "mode": "both",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    },
+    {
+      "csvid": 6942,
+      "mode": "replay",
+      "policy": "human-only",
+      "reason": "Do not mandate uncontrolled optional AI search success; actual human named selection and both-actor independent mode/empty/counter/denial controls stay enrolled."
+    }
+  ]
+}

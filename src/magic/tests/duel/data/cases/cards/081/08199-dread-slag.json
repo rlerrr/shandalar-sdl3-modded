@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Dread Slag",
+  "csvid": 8199,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 8199,
+        "mana_cost": "{3}{B}{R}"
+      },
+      "oracle_text": "Trample\nThis creature gets -4/-4 for each card in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "zero_hand_0",
+        "zero_hand_1",
+        "two_hand_0",
+        "two_hand_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

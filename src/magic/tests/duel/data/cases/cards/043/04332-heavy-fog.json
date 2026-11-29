@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Heavy Fog",
+  "csvid": 4332,
+  "recipes": [
+    {
+      "family": "receiver_damage_prevention_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4332,
+        "printed_cost": "{1}{G}",
+        "whole_clauses": [
+          "Cast this spell only during the declare attackers step and only if you've been attacked this step.",
+          "Prevent all damage that would be dealt to you this turn by attacking creatures."
+        ],
+        "model": "paid_receiver_prevention_riders"
+      },
+      "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nPrevent all damage that would be dealt to you this turn by attacking creatures.",
+      "variants": [
+        "attacked_player_0",
+        "route_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "nonattacker_0",
+        "nonattacker_1",
+        "attacking_ping_0",
+        "attacking_ping_1",
+        "spell_damage_0",
+        "spell_damage_1",
+        "blocker_damage_0",
+        "blocker_damage_1",
+        "own_turn_0",
+        "own_turn_1",
+        "no_attack_0",
+        "no_attack_1",
+        "after_blockers_0",
+        "after_blockers_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Molder Beast",
+  "csvid": 11306,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11306,
+        "source_cost": "{4}{G}",
+        "whole_clauses": [
+          "Trample",
+          "Whenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn."
+        ],
+        "model": "whole_death_reward_11306"
+      },
+      "oracle_text": "Trample\nWhenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

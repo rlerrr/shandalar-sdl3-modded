@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 2368,
+  "card": "Thawing Glaciers",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 2368,
+        "printed_cost": null,
+        "oracle_text": "This land enters tapped.\n{1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step.",
+        "keywords": []
+      },
+      "oracle_text": "This land enters tapped.\n{1}, {T}: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. Return this land to its owner's hand at the beginning of the next cleanup step.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "short_0",
+        "short_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Strands of Night",
+  "csvid": 3044,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 3044,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{B}{B}, Pay 2 life, Sacrifice a Swamp: Return target creature card from your graveyard to the battlefield.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "no_swamp_0",
+        "no_swamp_1",
+        "short_fee_0",
+        "short_fee_1",
+        "enemy_swamp_0",
+        "enemy_swamp_1"
+      ]
+    }
+  ]
+}

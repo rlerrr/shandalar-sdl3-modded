@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Nephalia Academy",
+  "csvid": 16162,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16162,
+        "printed_cost": "",
+        "whole_clauses": [
+          "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.",
+          "{T}: Add {C}."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "If a spell or ability an opponent controls causes you to discard a card, you may reveal that card and put it on top of your library instead of putting it anywhere else.\n{T}: Add {C}.",
+      "variants": [
+        "paid_replacement_0",
+        "second_land_0",
+        "replay_0",
+        "decline_effect_0",
+        "own_effect_0",
+        "discard_cost_0",
+        "source_lost_0",
+        "tapped_mana_0"
+      ]
+    }
+  ]
+}

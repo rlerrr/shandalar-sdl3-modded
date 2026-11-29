@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Questing Phelddagrif",
+  "csvid": 5284,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 5284,
+        "pump": {
+          "delta": [
+            1,
+            1
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "printed_cost": "{G}"
+        }
+      },
+      "oracle_text": "{G}: This creature gets +1/+1 until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: This creature gains protection from black and from red until end of turn. Target opponent gains 2 life.\n{U}: This creature gains flying until end of turn. Target opponent may draw a card.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "repeat_0",
+        "repeat_1",
+        "protection_0",
+        "protection_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

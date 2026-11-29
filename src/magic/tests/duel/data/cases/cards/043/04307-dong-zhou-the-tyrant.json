@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Dong Zhou, the Tyrant",
+  "csvid": 4307,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 4307,
+        "printed_cost": "{4}{R}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "own_lifelink_target_0",
+        "prevented_0",
+        "power_changed_0",
+        "no_targets_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "own_lifelink_target_1",
+        "prevented_1",
+        "power_changed_1",
+        "no_targets_1"
+      ],
+      "oracle_text": "When Dong Zhou enters, target creature an opponent controls deals damage equal to its power to that player."
+    }
+  ]
+}

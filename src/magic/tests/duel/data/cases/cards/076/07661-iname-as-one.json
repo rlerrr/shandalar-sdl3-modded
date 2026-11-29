@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Iname as One",
+  "csvid": 7661,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7661,
+        "source_cost": "{8}{B}{B}{G}{G}",
+        "whole_clauses": [
+          "When Iname as One enters, if you cast it from your hand, you may search your library for a Spirit permanent card, put it onto the battlefield, then shuffle.",
+          "When Iname as One dies, you may exile it. If you do, return target Spirit permanent card from your graveyard to the battlefield."
+        ],
+        "model": "whole_pinned_spirit_death_zone_lifecycle"
+      },
+      "oracle_text": "When Iname as One enters, if you cast it from your hand, you may search your library for a Spirit permanent card, put it onto the battlefield, then shuffle.\nWhen Iname as One dies, you may exile it. If you do, return target Spirit permanent card from your graveyard to the battlefield.",
+      "variants": [
+        "cast_search_0",
+        "cast_search_1",
+        "decline_search_0",
+        "decline_search_1",
+        "death_return_0",
+        "returned_not_cast_0",
+        "returned_not_cast_1",
+        "replay_0"
+      ]
+    }
+  ],
+  "capability_holds": [
+    {
+      "variants": [
+        "death_return_1",
+        "replay_1"
+      ],
+      "reason": "Actual AI legally declines the optional death ability and offers neither affirmative priority nor Spirit selection. Original affirmative expectations remain privately held; distinctly named death_decline_1/replay_decline_1 test this legal choice without claiming an Oracle denial. Human affirmative death return and real AI paid entry remain covered."
+    },
+    {
+      "variants": [
+        "death_decline_1",
+        "replay_decline_1"
+      ],
+      "reason": "Withdrawn private measured outcomes: native AI legally declined, but no consumed decline/offer receipt proves a driver-selected optional choice. Default priority passing is conditional on an actual request and cannot be promoted into a mandatory Source-grave/Spirit-grave Oracle outcome. Human affirmative return and independently observed AI entry remain enrolled; no rules failure is claimed."
+    }
+  ]
+}

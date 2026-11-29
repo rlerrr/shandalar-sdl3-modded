@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 7553,
+  "card": "Shining Shoal",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7553,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "You may exile a white card with mana value X from your hand rather than pay this spell's mana cost.\nThe next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.",
+        "keywords": []
+      },
+      "oracle_text": "You may exile a white card with mana value X from your hand rather than pay this spell's mana cost.\nThe next X damage that a source of your choice would deal to you and/or creatures you control this turn is dealt to any target instead.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_one_0",
+        "paid_one_1",
+        "creature_0",
+        "creature_1",
+        "multi_packet_0",
+        "multi_packet_1",
+        "preemptive_0",
+        "preemptive_1"
+      ]
+    }
+  ]
+}

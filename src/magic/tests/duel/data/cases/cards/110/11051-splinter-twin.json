@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Splinter Twin",
+  "csvid": 11051,
+  "recipes": [
+    {
+      "family": "aura_token_and_delayed_lifecycle_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11051,
+        "printed_cost": "{2}{R}{R}",
+        "model": "real_copy_after_original_bounce"
+      },
+      "variants": [
+        "real_copy_after_original_bounce_0",
+        "printed_pinger_copy_0",
+        "growth_not_copied_0",
+        "counter_not_copied_0",
+        "source_removed_after_creation_0",
+        "offturn_copy_0",
+        "replay_copy_0",
+        "tapped_denial_0",
+        "foreign_admission_0",
+        "countered_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: Create a token that's a copy of this creature, except it has haste. Exile that token at the beginning of the next end step.\""
+    }
+  ]
+}

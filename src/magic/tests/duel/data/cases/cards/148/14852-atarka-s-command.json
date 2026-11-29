@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Atarka's Command",
+  "csvid": 14852,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 14852,
+        "source_cost": "{R}{G}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Your opponents can't gain life this turn.",
+          "• Atarka's Command deals 3 damage to each opponent.",
+          "• You may put a land card from your hand onto the battlefield.",
+          "• Creatures you control get +1/+1 and gain reach until end of turn."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Choose two —\n• Your opponents can't gain life this turn.\n• Atarka's Command deals 3 damage to each opponent.\n• You may put a land card from your hand onto the battlefield.\n• Creatures you control get +1/+1 and gain reach until end of turn.",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair03_0",
+        "pair03_1",
+        "pair12_0",
+        "pair13_0",
+        "pair13_1",
+        "pair23_0",
+        "gain_blocked_0",
+        "gain_blocked_1",
+        "expiry_0",
+        "expiry_1",
+        "reach_0",
+        "reach_1",
+        "reach_expiry_0",
+        "reach_expiry_1",
+        "land_empty_0",
+        "land_empty_1",
+        "land_vs_play_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

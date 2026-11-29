@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 3561,
+  "card": "Slaughter",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 3561,
+        "printed_cost": "{2}{B}{B}",
+        "payment": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "buyback_cost": "Pay 4 life.",
+        "buyback_payment": null,
+        "oracle_text": "Buyback—Pay 4 life. (You may pay 4 life in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target nonblack creature. It can't be regenerated.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "B"
+        ]
+      },
+      "oracle_text": "Buyback—Pay 4 life. (You may pay 4 life in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target nonblack creature. It can't be regenerated.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "counter_0",
+        "recast_0",
+        "regeneration_0",
+        "black_only_0"
+      ]
+    }
+  ]
+}

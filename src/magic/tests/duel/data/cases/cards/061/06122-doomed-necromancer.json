@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Doomed Necromancer",
+  "csvid": 6122,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 6122,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "sick_0",
+        "sick_1",
+        "short_fee_0",
+        "short_fee_1",
+        "enemy_only_0",
+        "enemy_only_1"
+      ]
+    }
+  ]
+}

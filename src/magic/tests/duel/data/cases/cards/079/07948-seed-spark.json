@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Seed Spark",
+  "csvid": 7948,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7948,
+        "kind": "green_spent",
+        "printed_cost": "{3}{W}",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_types": [
+          "Artifact",
+          "Enchantment"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target artifact or enchantment. If {G} was spent to cast this spell, create two 1/1 green Saproling creature tokens."
+        ]
+      },
+      "oracle_text": "Destroy target artifact or enchantment. If {G} was spent to cast this spell, create two 1/1 green Saproling creature tokens.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "no_green_0",
+        "no_green_1",
+        "green_generic_0",
+        "red_generic_0"
+      ]
+    }
+  ]
+}

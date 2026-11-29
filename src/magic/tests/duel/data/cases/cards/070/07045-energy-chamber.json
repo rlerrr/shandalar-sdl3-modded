@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Energy Chamber",
+  "csvid": 7045,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7045,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep, choose one —\n• Put a +1/+1 counter on target artifact creature.\n• Put a charge counter on target noncreature artifact.",
+      "variants": [
+        "own_creature_0",
+        "own_creature_1",
+        "foreign_creature_0",
+        "foreign_creature_1",
+        "own_artifact_0",
+        "own_artifact_1",
+        "foreign_artifact_0",
+        "foreign_artifact_1",
+        "self_0",
+        "self_1"
+      ]
+    }
+  ]
+}

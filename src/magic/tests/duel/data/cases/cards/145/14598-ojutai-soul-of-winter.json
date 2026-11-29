@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ojutai, Soul of Winter",
+  "csvid": 14598,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 14598,
+        "mana_cost": "{5}{W}{U}",
+        "mechanism": "audited_combat_14598"
+      },
+      "oracle_text": "Flying, vigilance\nWhenever a Dragon you control attacks, tap target nonland permanent an opponent controls. That permanent doesn't untap during its controller's next untap step.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "two_dragons_0",
+        "two_dragons_1",
+        "ordinary_0",
+        "ordinary_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

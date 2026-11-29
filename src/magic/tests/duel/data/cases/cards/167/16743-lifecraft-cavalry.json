@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Lifecraft Cavalry",
+  "csvid": 16743,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16743,
+        "mana_cost": "{4}{G}",
+        "gate": "revolt",
+        "printed_type": "Creature — Elf Warrior"
+      },
+      "oracle_text": "Trample\nRevolt — This creature enters with two +1/+1 counters on it if a permanent left the battlefield under your control this turn.",
+      "variants": [
+        "own_bounce_0",
+        "own_bounce_1",
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_exile_0",
+        "own_exile_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

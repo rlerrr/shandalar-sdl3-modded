@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Mutilate",
+  "csvid": 5842,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5842,
+        "kind": "swamp_global",
+        "printed_cost": "{2}{B}{B}",
+        "instant": false,
+        "clauses": [
+          "All creatures get -1/-1 until end of turn for each Swamp you control."
+        ]
+      },
+      "oracle_text": "All creatures get -1/-1 until end of turn for each Swamp you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "swamp0_0",
+        "swamp1_1",
+        "swamp4_0",
+        "dual_0",
+        "duplicate_1",
+        "land_response_0",
+        "indestructible_0",
+        "opponent_only_0"
+      ]
+    }
+  ]
+}

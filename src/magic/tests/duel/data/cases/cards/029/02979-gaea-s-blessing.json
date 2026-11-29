@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Gaea's Blessing",
+  "csvid": 2979,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2979,
+        "kind": "blessing",
+        "printed_cost": "{1}{G}",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library."
+        ]
+      },
+      "oracle_text": "Target player shuffles up to three target cards from their graveyard into their library.\nDraw a card.\nWhen this card is put into your graveyard from your library, shuffle your graveyard into your library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "empty_0",
+        "zero_0",
+        "self_0",
+        "mill_0",
+        "mill_1",
+        "discard_0",
+        "discard_1",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

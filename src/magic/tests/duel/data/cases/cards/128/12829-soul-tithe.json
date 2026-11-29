@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Soul Tithe",
+  "csvid": 12829,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12829,
+        "printed_cost": "{1}{W}",
+        "model": "mana_value_payment"
+      },
+      "variants": [
+        "mana_value_payment_0",
+        "mana_value_payment_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "one_short_0",
+        "one_short_1",
+        "artifact_one_0",
+        "artifact_one_1",
+        "zero_value_0",
+        "zero_value_1",
+        "indestructible_short_0",
+        "indestructible_short_1",
+        "planeswalker_short_0",
+        "planeswalker_short_1",
+        "decline_0",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_0",
+        "short_1",
+        "host_removed_0",
+        "host_removed_1",
+        "target_lost_0",
+        "target_lost_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ],
+      "oracle_text": "Enchant nonland permanent\nAt the beginning of the upkeep of enchanted permanent's controller, that player sacrifices it unless they pay {X}, where X is its mana value."
+    }
+  ]
+}

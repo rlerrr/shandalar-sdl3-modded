@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Bifurcate",
+  "csvid": 4394,
+  "recipes": [
+    {
+      "family": "battlefield_name_library_entry_spells",
+      "version": 2,
+      "params": {
+        "csvid": 4394,
+        "printed_cost": "{3}{G}",
+        "whole_clauses": [
+          "Search your library for a permanent card with the same name as target nontoken creature, put that card onto the battlefield, then shuffle."
+        ],
+        "control_model": "paid_name_search_and_physical_entry"
+      },
+      "oracle_text": "Search your library for a permanent card with the same name as target nontoken creature, put that card onto the battlefield, then shuffle.",
+      "variants": [
+        "foreign_name_0",
+        "own_target_0",
+        "original_tapped_0",
+        "one_card_0",
+        "duplicate_library_0",
+        "no_match_0",
+        "empty_library_0",
+        "countered_0",
+        "bounced_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "replay_0"
+      ]
+    }
+  ]
+}

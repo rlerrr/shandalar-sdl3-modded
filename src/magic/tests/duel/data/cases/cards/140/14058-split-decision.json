@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Split Decision",
+  "csvid": 14058,
+  "recipes": [
+    {
+      "family": "instant_sorcery_copy_effects",
+      "version": 2,
+      "params": {
+        "csvid": 14058,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Will of the council \u2014 Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy."
+        ],
+        "model": "real_paid_parent_copy_roles_and_effects"
+      },
+      "oracle_text": "Will of the council \u2014 Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy.",
+      "variants": [
+        "denial_0",
+        "duplication_0",
+        "tie_caster_dup_0",
+        "tie_opponent_dup_0",
+        "untargeted_draw_0",
+        "victim_bounced_0",
+        "countered_0",
+        "short_color_0",
+        "no_parent_0",
+        "creature_parent_0",
+        "artifact_parent_0",
+        "replay_0",
+        "tie_copy_1",
+        "denial_1",
+        "duplication_1",
+        "tie_caster_dup_1",
+        "tie_opponent_dup_1",
+        "untargeted_draw_1",
+        "victim_bounced_1",
+        "countered_1",
+        "short_color_1",
+        "no_parent_1",
+        "creature_parent_1",
+        "artifact_parent_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

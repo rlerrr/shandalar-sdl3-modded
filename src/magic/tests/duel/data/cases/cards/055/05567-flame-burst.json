@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Flame Burst",
+  "csvid": 5567,
+  "recipes": [
+    {
+      "family": "public_count_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5567,
+        "kind": "both_named",
+        "printed_cost": "{1}{R}",
+        "mana": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_scope": "any",
+        "clauses": [
+          "Flame Burst deals X damage to any target, where X is 2 plus the number of cards named Flame Burst in all graveyards."
+        ]
+      },
+      "oracle_text": "Flame Burst deals X damage to any target, where X is 2 plus the number of cards named Flame Burst in all graveyards.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "count_down_0",
+        "prevention_0",
+        "own_target_0",
+        "opponent_only_0",
+        "repeat_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "lethal_0",
+        "player_0",
+        "walker_0"
+      ]
+    }
+  ]
+}

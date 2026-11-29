@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Wild Defiance",
+  "csvid": 12508,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12508,
+        "mana_cost": "{2}{G}",
+        "printed_type": "Enchantment",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Whenever a creature you control becomes the target of an instant or sorcery spell, that creature gets +3/+3 until end of turn.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "foe_spell_0",
+        "foe_spell_1",
+        "enemy_creature_0",
+        "enemy_creature_1",
+        "ability_0",
+        "ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "aura_0",
+        "aura_1",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

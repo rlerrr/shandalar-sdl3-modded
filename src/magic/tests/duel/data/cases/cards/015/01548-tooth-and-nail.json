@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Tooth and Nail",
+  "csvid": 1548,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 1548,
+        "source_cost": "{5}{G}{G}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{2}",
+          "vector": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.",
+          "• Put up to two creature cards from your hand onto the battlefield.",
+          "Entwine {2} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Search your library for up to two creature cards, reveal them, put them into your hand, then shuffle.\n• Put up to two creature cards from your hand onto the battlefield.\nEntwine {2} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "search_two_0",
+        "enter_two_0",
+        "both_0",
+        "search_none_0",
+        "search_none_1",
+        "enter_none_0",
+        "enter_none_1",
+        "fresh_sickness_0",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0"
+      ]
+    }
+  ]
+}

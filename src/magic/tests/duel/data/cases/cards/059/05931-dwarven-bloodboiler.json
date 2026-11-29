@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Dwarven Bloodboiler",
+  "csvid": 5931,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5931,
+        "printed_mana": "{R}{R}{R}",
+        "rules": "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn."
+      },
+      "oracle_text": "Tap an untapped Dwarf you control: Target creature gets +2/+0 until end of turn.",
+      "variants": [
+        "self_tap_0",
+        "self_tap_1",
+        "other_tap_0",
+        "other_tap_1",
+        "tapped_only_0",
+        "tapped_only_1"
+      ]
+    }
+  ]
+}

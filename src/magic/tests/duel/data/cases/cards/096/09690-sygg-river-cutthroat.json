@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 9690,
+  "card": "Sygg, River Cutthroat",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9690,
+        "printed_cost": "{U/B}{U/B}",
+        "payment": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+      "variants": [
+        "damage3_0",
+        "damage3_1",
+        "damage2_0",
+        "damage2_1",
+        "nondamage3_0",
+        "nondamage3_1",
+        "aggregate_0",
+        "aggregate_1",
+        "own_loss_0",
+        "own_loss_1",
+        "healed_0",
+        "healed_1",
+        "decline_0",
+        "opponent_end_0",
+        "opponent_end_1",
+        "next_turn_reset_0",
+        "next_turn_reset_1",
+        "source_removed_0",
+        "source_removed_1",
+        "hybrid_black_0",
+        "hybrid_black_1",
+        "hybrid_mixed_0",
+        "hybrid_mixed_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

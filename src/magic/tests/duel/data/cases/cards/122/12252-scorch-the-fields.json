@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Scorch the Fields",
+  "csvid": 12252,
+  "recipes": [
+    {
+      "family": "targeted_removal_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12252,
+        "kind": "land_and_Humans",
+        "printed_cost": "{4}{R}",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "clauses": [
+          "Destroy target land. Scorch the Fields deals 1 damage to each Human creature."
+        ]
+      },
+      "oracle_text": "Destroy target land. Scorch the Fields deals 1 damage to each Human creature.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "prevention_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "cleanup_0",
+        "no_Humans_0",
+        "changeling_0"
+      ]
+    }
+  ]
+}

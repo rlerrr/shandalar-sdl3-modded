@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Ember Swallower",
+  "csvid": 13428,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13428,
+        "mana_cost": "{2}{R}{R}",
+        "printed_type": "Creature — Elemental",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "{5}{R}{R}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, each player sacrifices three lands of their choice.",
+      "variants": [
+        "three_lands_0",
+        "three_lands_1",
+        "zero_lands_0",
+        "zero_lands_1",
+        "one_land_0",
+        "one_land_1",
+        "two_lands_0",
+        "two_lands_1",
+        "four_lands_0",
+        "four_lands_1",
+        "cleanup_0",
+        "cleanup_1",
+        "reentry_0",
+        "reentry_1",
+        "repeat_action_0",
+        "repeat_action_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

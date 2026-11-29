@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Slith Strider",
+  "csvid": 6785,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6785,
+        "cost": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever this creature becomes blocked, draw a card.\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+      "variants": [
+        "unblocked_0",
+        "unblocked_1",
+        "blocked_draw_0",
+        "blocked_draw_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

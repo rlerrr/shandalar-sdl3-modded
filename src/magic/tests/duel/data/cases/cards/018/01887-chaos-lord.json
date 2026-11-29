@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Chaos Lord",
+  "csvid": 1887,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 1887,
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "oracle_text": "First strike\nAt the beginning of your upkeep, target opponent gains control of this creature if the number of permanents is even.\nThis creature can attack as though it had haste unless it entered this turn.",
+      "variants": [
+        "even_0",
+        "even_1",
+        "odd_0",
+        "odd_1",
+        "fresh_0",
+        "fresh_1",
+        "old_haste_0",
+        "old_haste_1",
+        "first_strike_0",
+        "first_strike_1",
+        "shroud_0",
+        "shroud_1"
+      ]
+    }
+  ]
+}

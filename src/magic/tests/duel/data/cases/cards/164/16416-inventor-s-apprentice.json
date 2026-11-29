@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "card": "Inventor's Apprentice",
+  "csvid": 16416,
+  "recipes": [
+    {
+      "family": "permanent_condition_stat_rules",
+      "version": 2,
+      "params": {
+        "csvid": 16416,
+        "printed_cost": "{R}",
+        "whole_clauses": [
+          "This creature gets +1/+1 as long as you control an artifact."
+        ],
+        "effect": "artifact_size",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control an artifact.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "absent_0",
+        "absent_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_kind_0",
+        "wrong_kind_1",
+        "enabler_hand_0",
+        "enabler_hand_1",
+        "enabler_grave_0",
+        "enabler_grave_1",
+        "enabler_tapped_0",
+        "enabler_tapped_1",
+        "many_0",
+        "many_1",
+        "enabler_added_0",
+        "enabler_added_1",
+        "enabler_bounced_0",
+        "enabler_bounced_1",
+        "enabler_replayed_0",
+        "enabler_replayed_1",
+        "enabler_destroyed_0",
+        "enabler_destroyed_1",
+        "enabler_control_return_0",
+        "enabler_control_return_1",
+        "source_bounce_replay_0",
+        "source_bounce_replay_1",
+        "source_control_return_0",
+        "source_control_return_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "pending_remove_0",
+        "pending_remove_1",
+        "artifact_creature_0",
+        "artifact_creature_1",
+        "self_artifact_expiry_0",
+        "self_artifact_expiry_1",
+        "pending_add_0",
+        "pending_add_1"
+      ]
+    }
+  ]
+}

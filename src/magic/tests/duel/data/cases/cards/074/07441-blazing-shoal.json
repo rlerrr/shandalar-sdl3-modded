@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 7441,
+  "card": "Blazing Shoal",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7441,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "You may exile a red card with mana value X from your hand rather than pay this spell's mana cost.\nTarget creature gets +X/+0 until end of turn.",
+        "keywords": []
+      },
+      "oracle_text": "You may exile a red card with mana value X from your hand rather than pay this spell's mana cost.\nTarget creature gets +X/+0 until end of turn.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_three_0",
+        "paid_three_1",
+        "paid_zero_0",
+        "paid_zero_1",
+        "own_target_0",
+        "own_target_1",
+        "wrong_pitch_0",
+        "wrong_pitch_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

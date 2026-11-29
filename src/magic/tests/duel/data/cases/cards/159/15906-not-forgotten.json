@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Not Forgotten",
+  "csvid": 15906,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 15906,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Put target card from a graveyard on your choice of the top or bottom of its owner's library. Create a 1/1 white Spirit creature token with flying.",
+      "variants": [
+        "owner_top_bottom_spirits_0",
+        "mirror_1",
+        "land_top_0",
+        "artifact_creature_bottom_0",
+        "empty_owner_library_0",
+        "target_lost_0",
+        "countered_0",
+        "token_dies_0",
+        "short_cast_0"
+      ]
+    }
+  ]
+}

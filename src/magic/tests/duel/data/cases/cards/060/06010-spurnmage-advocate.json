@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 6010,
+  "card": "Spurnmage Advocate",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 6010,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "ability": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target attacking creature.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target attacking creature.",
+      "variants": [
+        "foe_attacker_0",
+        "foe_attacker_1",
+        "own_attacker_0",
+        "own_attacker_1",
+        "not_attacking_0",
+        "not_attacking_1",
+        "one_grave_0",
+        "one_grave_1"
+      ]
+    }
+  ]
+}

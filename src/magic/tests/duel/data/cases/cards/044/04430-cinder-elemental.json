@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cinder Elemental",
+  "csvid": 4430,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 4430,
+        "printed_mana": "{3}{R}",
+        "rules": "{X}{R}, {T}, Sacrifice this creature: It deals X damage to any target."
+      },
+      "oracle_text": "{X}{R}, {T}, Sacrifice this creature: It deals X damage to any target.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "four_0",
+        "four_1",
+        "player_0",
+        "player_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

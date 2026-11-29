@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Channel Harm",
+  "csvid": 14527,
+  "recipes": [
+    {
+      "family": "channel_harm_targeting",
+      "version": 2,
+      "params": {
+        "csvid": 14527,
+        "printed_cost": "{5}{W}",
+        "whole_clauses": [
+          "Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control. If damage is prevented this way, you may have Channel Harm deal that much damage to target creature."
+        ],
+        "mandatory_cast_target": "creature"
+      },
+      "oracle_text": "Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control. If damage is prevented this way, you may have Channel Harm deal that much damage to target creature.",
+      "variants": [
+        "cast_target_0",
+        "cast_target_1",
+        "own_target_0",
+        "own_target_1",
+        "no_creature_0",
+        "no_creature_1",
+        "shroud_only_0",
+        "shroud_only_1",
+        "target_lost_before_0",
+        "target_lost_before_1",
+        "target_lost_after_0",
+        "target_lost_after_1",
+        "permanent_scope_0",
+        "permanent_scope_1",
+        "reflect_live_0",
+        "reflect_live_1",
+        "decline_reflect_0",
+        "decline_reflect_1"
+      ]
+    }
+  ]
+}

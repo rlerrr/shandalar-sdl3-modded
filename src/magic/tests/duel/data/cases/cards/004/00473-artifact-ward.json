@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Artifact Ward",
+  "csvid": 473,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 473,
+        "printed_cost": "{W}",
+        "model": "artifact_block_prevention_ability_restrictions"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "artifact_blocker_0",
+        "nonartifact_blocker_0",
+        "artifact_incoming_0",
+        "nonartifact_damage_0",
+        "artifact_ability_probe_0",
+        "opponent_artifact_probe_0",
+        "nonartifact_ability_0",
+        "existing_equipment_0",
+        "caltrops_0",
+        "caltrops_bare_0",
+        "pending_spell_probe_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "artifact_blocker_1",
+        "nonartifact_blocker_1",
+        "artifact_incoming_1",
+        "nonartifact_damage_1",
+        "artifact_ability_probe_1",
+        "opponent_artifact_probe_1",
+        "nonartifact_ability_1",
+        "existing_equipment_1",
+        "caltrops_1",
+        "caltrops_bare_1",
+        "pending_spell_probe_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature can't be blocked by artifact creatures.\nPrevent all damage that would be dealt to enchanted creature by artifact sources.\nEnchanted creature can't be the target of abilities from artifact sources."
+    }
+  ]
+}

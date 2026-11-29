@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Nyxathid",
+  "csvid": 10182,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10182,
+        "mana_cost": "{1}{B}{B}"
+      },
+      "oracle_text": "As this creature enters, choose an opponent.\nThis creature gets -1/-1 for each card in the chosen player's hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "opponent_zero_0",
+        "opponent_zero_1",
+        "opponent_six_0",
+        "opponent_six_1",
+        "opponent_seven_0",
+        "opponent_seven_1"
+      ]
+    }
+  ]
+}

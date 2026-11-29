@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 10257,
+  "card": "Defiler of Souls",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 10257,
+        "printed_cost": "{3}{B}{B}{R}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of each player's upkeep, that player sacrifices a monocolored creature of their choice.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "no_mono_0",
+        "no_mono_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

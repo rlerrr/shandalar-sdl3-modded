@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Threads of Disloyalty",
+  "csvid": 7578,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7578,
+        "printed_cost": "{1}{U}{U}",
+        "model": "MV2_or_less_continuous_control"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "too_large_0",
+        "mana_value_boundary_0",
+        "new_control_sick_0",
+        "aged_attack_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "too_large_1",
+        "mana_value_boundary_1",
+        "new_control_sick_1",
+        "aged_attack_1"
+      ],
+      "oracle_text": "Enchant creature with mana value 2 or less\nYou control enchanted creature."
+    }
+  ]
+}

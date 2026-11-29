@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Sublime Exhalation",
+  "csvid": 16632,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16632,
+        "kind": "undaunted",
+        "mana": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "instant": false,
+        "clauses": [
+          "Undaunted (This spell costs {1} less to cast for each opponent.)\nDestroy all creatures."
+        ]
+      },
+      "oracle_text": "Undaunted (This spell costs {1} less to cast for each opponent.)\nDestroy all creatures.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "short_discount_0",
+        "short_discount_1",
+        "regenerate_0",
+        "regenerate_1"
+      ]
+    }
+  ]
+}

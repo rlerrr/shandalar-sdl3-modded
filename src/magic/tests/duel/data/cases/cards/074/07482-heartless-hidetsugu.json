@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Heartless Hidetsugu",
+  "csvid": 7482,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 7482,
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{T}: Heartless Hidetsugu deals damage to each player equal to half that player's life total, rounded down.",
+      "variants": [
+        "even_0",
+        "even_1",
+        "odd_0",
+        "odd_1",
+        "asymmetric_0",
+        "asymmetric_1",
+        "fresh_0",
+        "fresh_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 16588,
+  "card": "Atraxa, Praetors' Voice",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 16588,
+        "printed_cost": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "oracle_text": "Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "keywords": [
+          "Deathtouch",
+          "Flying",
+          "Lifelink",
+          "Vigilance",
+          "Proliferate"
+        ]
+      },
+      "oracle_text": "Flying, vigilance, deathtouch, lifelink\nAt the beginning of your end step, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "variants": [
+        "mixed_counter_0",
+        "decline_0",
+        "flying_vigilance_0",
+        "flying_vigilance_1",
+        "deathtouch_lifelink_0",
+        "deathtouch_lifelink_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

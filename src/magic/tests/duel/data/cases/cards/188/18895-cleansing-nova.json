@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Cleansing Nova",
+  "csvid": 18895,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 18895,
+        "source_cost": "{3}{W}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy all creatures.",
+          "• Destroy all artifacts and enchantments."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy all creatures.\n• Destroy all artifacts and enchantments.",
+      "variants": [
+        "creatures_0",
+        "creatures_1",
+        "artifacts_enchantments_0",
+        "artifacts_enchantments_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

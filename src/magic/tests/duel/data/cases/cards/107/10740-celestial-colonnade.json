@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "card": "Celestial Colonnade",
+  "csvid": 10740,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 10740,
+        "fee": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mana_colors": [
+          2,
+          5
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 4,
+        "toughness": 4,
+        "color": 36,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": true,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "mana_other_0",
+        "mana_other_1",
+        "animate_tapped_0",
+        "animate_tapped_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "vigilance_0",
+        "vigilance_1",
+        "flying_0",
+        "flying_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

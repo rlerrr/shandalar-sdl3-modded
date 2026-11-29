@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 2811,
+  "card": "Waterspout Djinn",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 2811,
+        "printed_cost": "{2}{U}{U}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you return an untapped Island you control to its owner's hand.",
+      "variants": [
+        "island_0",
+        "island_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "tapped_0",
+        "tapped_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

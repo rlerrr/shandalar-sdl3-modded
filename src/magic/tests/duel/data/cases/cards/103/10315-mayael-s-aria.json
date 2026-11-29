@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 10315,
+  "card": "Mayael's Aria",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 10315,
+        "printed_cost": "{R}{G}{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a +1/+1 counter on each creature you control if you control a creature with power 5 or greater. Then you gain 10 life if you control a creature with power 10 or greater. Then you win the game if you control a creature with power 20 or greater.",
+      "variants": [
+        "below_0",
+        "gain_0",
+        "win_0",
+        "below_1",
+        "gain_1",
+        "win_1"
+      ]
+    }
+  ]
+}

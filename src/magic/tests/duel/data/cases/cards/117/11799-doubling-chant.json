@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Doubling Chant",
+  "csvid": 11799,
+  "recipes": [
+    {
+      "family": "battlefield_name_library_entry_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11799,
+        "printed_cost": "{5}{G}",
+        "whole_clauses": [
+          "For each creature you control, you may search your library for a creature card with the same name as that creature. Put those cards onto the battlefield, then shuffle."
+        ],
+        "control_model": "paid_name_search_and_physical_entry"
+      },
+      "oracle_text": "For each creature you control, you may search your library for a creature card with the same name as that creature. Put those cards onto the battlefield, then shuffle.",
+      "variants": [
+        "two_creatures_0",
+        "one_creature_0",
+        "zero_creatures_0",
+        "foe_exclusion_0",
+        "duplicates_0",
+        "decline_0",
+        "short_library_0",
+        "late_flash_0",
+        "removed_before_0",
+        "countered_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "replay_0"
+      ]
+    }
+  ]
+}

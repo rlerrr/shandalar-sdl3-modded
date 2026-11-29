@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "csvid": 12482,
+  "card": "Temporal Mastery",
+  "recipes": [
+    {
+      "family": "miracle_first_draw_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12482,
+        "normal_printed_cost": "{5}{U}{U}",
+        "miracle_printed_cost": "{1}{U}",
+        "normal_X1": [
+          5,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "miracle_X1": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Take an extra turn after this one. Exile Temporal Mastery.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "keywords": [
+          "Miracle"
+        ]
+      },
+      "oracle_text": "Take an extra turn after this one. Exile Temporal Mastery.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "normal_short_0",
+        "normal_short_1",
+        "miracle_1",
+        "pass_0",
+        "miracle_short_0",
+        "miracle_wrong_color_0",
+        "second_draw_0",
+        "opponent_turn_0",
+        "normal_counter_0",
+        "pass_then_normal_0"
+      ]
+    }
+  ]
+}

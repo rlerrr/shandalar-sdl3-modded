@@ -1,0 +1,761 @@
+{
+  "sources": {
+    "Inexorable Tide": {
+      "oracle": {
+        "oracle_id": "40ec0a47-badf-4074-b0a8-749bb7c17b95",
+        "name": "Inexorable Tide",
+        "oracle_text": "Whenever you cast a spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/49/inexorable-tide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11284,
+        "iid": 4852,
+        "name": "Inexorable Tide",
+        "handler": "manalinkeh_card_inexorable_tide",
+        "kind": "card"
+      }
+    },
+    "Steady Progress": {
+      "oracle": {
+        "oracle_id": "d2145ad3-fe7e-459b-b155-1b3ed089e936",
+        "name": "Steady Progress",
+        "oracle_text": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nDraw a card.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/58/steady-progress?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11368,
+        "iid": 9330,
+        "name": "Steady Progress",
+        "handler": "manalinkeh_card_steady_progress",
+        "kind": "card"
+      }
+    },
+    "Throne of Geth": {
+      "oracle": {
+        "oracle_id": "5a5f39ab-21b4-415f-aa1f-d8fad420d372",
+        "name": "Throne of Geth",
+        "oracle_text": "{T}, Sacrifice an artifact: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/301/throne-of-geth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11383,
+        "iid": 9962,
+        "name": "Throne of Geth",
+        "handler": "manalinkeh_card_throne_of_geth",
+        "kind": "card"
+      }
+    },
+    "Plaguemaw Beast": {
+      "oracle": {
+        "oracle_id": "22252186-15d0-468f-8cab-c74db9b71439",
+        "name": "Plaguemaw Beast",
+        "oracle_text": "{T}, Sacrifice a creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature \u2014 Phyrexian Beast",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/62/plaguemaw-beast?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11507,
+        "iid": 7247,
+        "name": "Plaguemaw Beast",
+        "handler": "manalinkeh_card_plaguemaw_beast",
+        "kind": "card"
+      }
+    },
+    "Grim Affliction": {
+      "oracle": {
+        "oracle_id": "411ba1a2-30bb-4618-b874-6be0d996f07d",
+        "name": "Grim Affliction",
+        "oracle_text": "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/84/grim-affliction?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11612,
+        "iid": 4223,
+        "name": "Grim Affliction",
+        "handler": "manalinkeh_card_grim_affliction",
+        "kind": "card"
+      }
+    },
+    "Tezzeret's Gambit": {
+      "oracle": {
+        "oracle_id": "b33d2b77-f068-4fdc-a1a8-0353a35e3973",
+        "name": "Tezzeret's Gambit",
+        "oracle_text": "({U/P} can be paid with either {U} or 2 life.)\nDraw two cards, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{3}{U/P}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/47/tezzerets-gambit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11696,
+        "iid": 9836,
+        "name": "Tezzeret's Gambit",
+        "handler": "manalinkeh_card_tezzerets_gambit",
+        "kind": "card"
+      }
+    },
+    "Viral Drake": {
+      "oracle": {
+        "oracle_id": "3b1647d1-9aec-454f-a215-e28633cb7a2d",
+        "name": "Viral Drake",
+        "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature \u2014 Phyrexian Drake",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Proliferate",
+          "Infect"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/49/viral-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11708,
+        "iid": 10613,
+        "name": "Viral Drake",
+        "handler": "manalinkeh_card_viral_drake",
+        "kind": "card"
+      }
+    },
+    "Spread the Sickness": {
+      "oracle": {
+        "oracle_id": "142af8f1-6d6b-4043-8cc4-6632481972c1",
+        "name": "Spread the Sickness",
+        "oracle_text": "Destroy target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{4}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/98/spread-the-sickness?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11533,
+        "iid": 9251,
+        "name": "Spread the Sickness",
+        "handler": "manalinkeh_card_spread_the_sickness",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Aether Hub": {
+      "oracle": {
+        "oracle_id": "61c89b11-65c9-4fda-bbcd-d84de25df801",
+        "name": "Aether Hub",
+        "oracle_text": "When this land enters, you get {E} (an energy counter).\n{T}: Add {C}.\n{T}, Pay {E}: Add one mana of any color.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/242/aether-hub?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16270,
+        "iid": 16359,
+        "name": "Aether Hub",
+        "handler": "manalinkeh_card_aether_hub",
+        "kind": "card"
+      }
+    },
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Blastoderm": {
+      "oracle": {
+        "oracle_id": "d6ee8bd6-0207-46ee-9892-c1d1b23b934e",
+        "name": "Blastoderm",
+        "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nFading 3 (This creature enters with three fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature \u2014 Beast",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Shroud",
+          "Fading"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/7/blastoderm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4673,
+        "iid": 1052,
+        "name": "Blastoderm",
+        "handler": "manalinkeh_card_blastoderm",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Coretapper": {
+      "oracle": {
+        "oracle_id": "66e37011-f3d2-41ed-8e09-7bba9464e8c3",
+        "name": "Coretapper",
+        "oracle_text": "{T}: Put a charge counter on target artifact.\nSacrifice this creature: Put two charge counters on target artifact.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/132/coretapper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6867,
+        "iid": 1966,
+        "name": "Coretapper",
+        "handler": "manalinkeh_card_coretapper",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n\u22121: Target player draws a card.\n\u221210: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker \u2014 Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "11368": {
+      "cost": "{2}{U}",
+      "protocol": "Actual2U cast. At resolution human0 chooses the source Manual option, then real counter-bearing object/player selections, native counter-kind acknowledgement when offered, and Done only while eligible unselected choices remain. Real draw1 follows. Actor1 Automatic branch has no Manual offer.",
+      "receipts": "Selected own/opponent loyalty/plus/minus/charge/fade or actual poison/energy receives one additional counter of every existing kind; unselected and zero-counter objects unchanged; exact following draw/card zones and countered/short/replay.",
+      "risks_and_holds": "Do not assert an arbitrary native automatic selection. Actor1 zero-counter positive, actual cost/draw, negative and countered controls are supported; nontrivial optional AI outcome drafts are held unless their Oracle observations are choice-invariant."
+    },
+    "11612": {
+      "cost": "{2}{B}",
+      "protocol": "Actual2B creature target. First put the printed minus1 counter, apply real state-based fate, then source calls shared proliferate. Human0 can choose that now-countered survivor and/or other real counter fixtures; source manual selector is an input mechanism, not a targeting effect of proliferate.",
+      "receipts": "Independent mandatory minus1, optional selected target minus2, surviving printed P/T, target dies before Proliferate versus survives/changes eligibility, selected other kinds unchanged by initial minus, actual all-target-illegal no effect and payment/replay.",
+      "risks_and_holds": "Avoid constructing coexisting plus1/minus1 counters as a fake persistent state: they annihilate naturally. Do not accidentally kill a0/0 modular witness before the intended eligibility receipt. Actor1 automatic optional additions are not mandated Oracle outcomes."
+    },
+    "11696": {
+      "cost": "{3}{U/P}",
+      "protocol": "Actual3U or3 generic plus2 life through existing phyrexian_casting_costs, with uniquely payable wallets and real offered choices only. Draw2 occurs before the shared proliferation selector; those drawn cards are not existing battlefield counter candidates.",
+      "receipts": "Correct printed colored versus life payments/residual, actual2-card draw order, selected current counters of every kind, zero eligible/decline versus explicit selected effects, source grave and replay/countered scenes.",
+      "risks_and_holds": "Unqualified ambiguous payment menu paths remain held until actual capture; never replace2life with generic mana or infer AI preference. Adequate library avoids terminal draw observer limitations. Draw-before-counter action is independent of native code indexing."
+    },
+    "11383": {
+      "cost": "{2}",
+      "protocol": "Actual paid artifact2 entry, no unsupported raw artifact CAN_CAST preflight. Real tap plus typed artifact sacrifice cost, using source-sacrifice when that is the sole eligible native legal choice for AI; activation remains on stack after Source leaves and later calls shared proliferate.",
+      "receipts": "Exact own artifact eligibility, tap/cost/source grave at activation, other artifact versus Source where the actual human menu allows, no opponent/nonartifact as cost, untapped/short/absent-resource denial, selected counter changes after source departure and replay.",
+      "risks_and_holds": "No forced unavailable AI victim. Cost choice is not the non-targeting proliferation selection. Preserve actual source-only legal sacrifice when strategy is uncontrolled; no fake legacy creation or source resurrection."
+    },
+    "11507": {
+      "cost": "{3}{G}{G}",
+      "protocol": "Actual3GG creature4/3 entry; real initial sickness and later own untap for tap cost, typed own-creature sacrifice, then shared proliferation. Source itself is a legal creature to sacrifice; no extra other-creature Oracle restriction.",
+      "receipts": "Independent4/3 P/T, fresh tap denial, mature paid activation, actual sacrificed own creature/source zones, nontapped donor/cost conservation and selected counter receipt, source-departure/replay.",
+      "risks_and_holds": "Human0 controls actual eligible sacrifice. Actor1 scenes restrict to a single eligible creature or hold ambiguous victim outcomes; do not turn current AI preference into a rules prohibition. Real counter witnesses can be noncreature Jace to avoid incidental extra creature choices."
+    },
+    "11708": {
+      "cost": "{3}{U}",
+      "protocol": "Actual3U creature1/4, real Flying and Infect native keyword metadata plus paid3U no-tap activation. Use completed real combat for poison on player and minus counters on a blocked flyer before proliferation, not seeded poison or counters.",
+      "receipts": "Ground blocker cannot block the actual Flyer; real unblocked damage gives poison rather than life loss; a real flying blocker receives minus counters rather than ordinary damage. Actual poison-bearing player and surviving countered creature can then be manually chosen; repeated3U activations, short mana, both costs and source removal/replay.",
+      "risks_and_holds": "Do not infer settled Infect from a pending Damage packet. Run genuine complete combat and observe poison/minus/life first. Actor1 combat positives remain real; optional Automatic proliferate strategy receives no mandated selection outcome."
+    },
+    "11284": {
+      "cost": "{3}{U}{U}",
+      "protocol": "Actual3UU enchantment entry. Reuse CastTriggerBoard real paid witness cast/announce; before that actual cast announcement queue Source Manual/counter inputs for human0. Own cast triggers even if that witness is later countered; opposing cast does not. The Source itself must not gain a cast trigger before it enters.",
+      "receipts": "Actual on-cast versus on-resolution timing, own/opposing spell scope and multiple real casts, correct mandatory trigger with user-chosen proliferation set, no counter additions from the Source pre-entry, paid source/witness/counterspell and replay.",
+      "risks_and_holds": "No synthetic EVENT_SPA/trigger dispatch or direct callback. Exact announcement/trigger ACK order must be calibrated early. Actor1 Automatic branch does not imply a chosen optional set."
+    },
+    "11533": {
+      "cost": "{4}{B}",
+      "protocol": "Actual4B creature target is destroyed first; shared proliferation then chooses current counter-bearing survivors/players. Reuses Grim typed target/late legality and Steady shared selector, with existing paid destruction/source zones.",
+      "receipts": "Victim really dies and is no longer a proliferation candidate, selected remaining kinds change correctly, indestructible valid target survives destruction but proliferate still occurs, all-target-illegal suppresses the whole spell, exact cost/replay.",
+      "risks_and_holds": "Do not equate indestructible with target illegality or suppress proliferation when destruction fails. No inferential sibling knowns; actual follower captures required."
+    }
+  },
+  "actor_variant_holds": [
+    "Actor1 nonempty Automatic optional set/counter-kind strategy: no forced Manual and no mandated native AI preference."
+  ],
+  "capability_holds": {
+    "player_counters": "Poison and energy are created by actual Infect combat/Aether Hub entry; Experience and other unaliased kinds are held.",
+    "manual": "Existing intentional card-minus1000 selector uses ret_location rather than native target slots. Actual offered counter-kind menus do not replace modern each-existing-kind effects.",
+    "phyrexian": "Existing numeric intent0 spends3U;1 spends3C and2life for both seats. No guessed dialog.",
+    "counter_creation": "Paid Jace entry, Modular Worker entry plus paid Coretapper tap activation, paid Blastoderm fade entry, actual Infect and actual Hub energy. No counter setters.",
+    "AI": "Actor1 sterile mandatory receipts and real printed combat only. No optional selected set/kind or multi-donor sacrifice preference is asserted.",
+    "timing": "No state-based death is assumed inside Grim Affliction between mandatory minus and proliferation; surviving2/5 witness. This corrects the proposal phrase, not pinned Oracle.",
+    "settlement": "Actual completed combat resolution/end_combat, no speculative Shock carrier, no unobserved terminal result assertions."
+  },
+  "follower_capability_holds": {
+    "AI": "Actor1 optional Automatic choices remain held. Sterile death and independent paid/countered/lost-target/indestructible outcomes have no remaining counter choices.",
+    "destruction": "Actual valid creature destroy precedes proliferation. Valid indestructible target does not fizzle Source. If sole target leaves via real paid Boomerang, Source has no effects.",
+    "unobserved": "Regeneration-shield response, arbitrary multiplayer and unaliased counter kinds remain unobserved; no Source predicate/cost/choice heuristic is converted into a rule."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Loyal Retainers",
+  "csvid": 4223,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 4223,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Sacrifice this creature: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "wrong_legend_0",
+        "wrong_legend_1",
+        "foe_turn_0",
+        "foe_turn_1",
+        "after_attackers_0",
+        "after_attackers_1"
+      ]
+    }
+  ]
+}

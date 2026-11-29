@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Nature's Resurgence",
+  "csvid": 3015,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 3015,
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Each player draws a card for each creature card in their graveyard.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "asymmetric_0",
+        "asymmetric_1",
+        "own_only_0",
+        "own_only_1",
+        "foe_only_0",
+        "foe_only_1",
+        "typed_foils_0",
+        "typed_foils_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

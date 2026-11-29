@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 15183,
+  "card": "Molten Vortex",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 15183,
+        "printed_cost": "{R}"
+      },
+      "oracle_text": "{R}, Discard a land card: This enchantment deals 2 damage to any target.",
+      "variants": [
+        "land_0",
+        "creature_target_0",
+        "spell_only_0",
+        "no_hand_0",
+        "wrong_color_0",
+        "countered_0",
+        "land_1",
+        "creature_target_1",
+        "spell_only_1",
+        "no_hand_1",
+        "wrong_color_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

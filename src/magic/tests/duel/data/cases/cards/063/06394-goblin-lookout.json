@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Goblin Lookout",
+  "csvid": 6394,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6394,
+        "printed_mana": "{1}{R}",
+        "rules": "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn."
+      },
+      "oracle_text": "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn.",
+      "variants": [
+        "self_global_0",
+        "self_global_1",
+        "other_global_0",
+        "fresh_denied_0",
+        "fresh_denied_1"
+      ]
+    }
+  ]
+}

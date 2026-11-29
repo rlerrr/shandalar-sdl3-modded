@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Arashi, the Sky Asunder",
+  "csvid": 7602,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7602,
+        "mana_cost": "{3}{G}{G}"
+      },
+      "oracle_text": "{X}{G}, {T}: Arashi deals X damage to target creature with flying.\nChannel — {X}{G}{G}, Discard this card: It deals X damage to each creature with flying.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_three_0",
+        "x_three_1",
+        "own_flyer_0",
+        "own_flyer_1",
+        "not_flying_0",
+        "not_flying_1",
+        "channel_three_0",
+        "channel_three_1",
+        "channel_zero_0",
+        "channel_zero_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Enduring Renewal",
+  "csvid": 1913,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1913,
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "Play with your hand revealed.\nIf you would draw a card, reveal the top card of your library instead. If it's a creature card, put it into your graveyard. Otherwise, draw a card.\nWhenever a creature is put into your graveyard from the battlefield, return it to your hand.",
+      "variants": [
+        "creature_draw_0",
+        "creature_draw_1",
+        "noncreature_draw_0",
+        "noncreature_draw_1",
+        "death_return_0",
+        "death_return_1",
+        "foreign_owned_death_0",
+        "foreign_owned_death_1",
+        "noncreature_foil_0",
+        "noncreature_foil_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

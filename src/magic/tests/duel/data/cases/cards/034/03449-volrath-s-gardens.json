@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 3449,
+  "card": "Volrath's Gardens",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 3449,
+        "printed_cost": "{1}{G}",
+        "kind": "life_rider_3449"
+      },
+      "oracle_text": "{2}, Tap an untapped creature you control: You gain 2 life. Activate only as a sorcery.",
+      "variants": [
+        "paid_0",
+        "sick_cost_0",
+        "foreign_only_0",
+        "foe_turn_0",
+        "paid_1",
+        "sick_cost_1",
+        "foreign_only_1",
+        "foe_turn_1"
+      ]
+    }
+  ]
+}

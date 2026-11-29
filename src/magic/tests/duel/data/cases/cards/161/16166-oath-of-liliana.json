@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 16166,
+  "card": "Oath of Liliana",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 16166,
+        "printed_cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "When Oath of Liliana enters, each opponent sacrifices a creature of their choice.\nAt the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, create a 2/2 black Zombie creature token.",
+        "keywords": []
+      },
+      "oracle_text": "When Oath of Liliana enters, each opponent sacrifices a creature of their choice.\nAt the beginning of each end step, if a planeswalker entered the battlefield under your control this turn, create a 2/2 black Zombie creature token.",
+      "variants": [
+        "own_walker_0",
+        "own_walker_1",
+        "foe_walker_0",
+        "foe_walker_1",
+        "reset_0",
+        "reset_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 10668,
+  "card": "Sorin Markov",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 10668,
+        "printed_cost": [
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "starting_loyalty": 4,
+        "keywords": [],
+        "activated_lines": [
+          "+2: Sorin Markov deals 2 damage to any target and you gain 2 life.",
+          "−3: Target opponent's life total becomes 10.",
+          "−7: You control target player during that player's next turn."
+        ]
+      },
+      "oracle_text": "+2: Sorin Markov deals 2 damage to any target and you gain 2 life.\n−3: Target opponent's life total becomes 10.\n−7: You control target player during that player's next turn.",
+      "variants": [
+        "damage_player_0",
+        "damage_player_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "life_ten_0",
+        "life_ten_1",
+        "ultimate_0",
+        "ultimate_1"
+      ]
+    }
+  ]
+}

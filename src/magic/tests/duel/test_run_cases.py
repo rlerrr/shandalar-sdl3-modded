@@ -10,6 +10,42 @@ import re
 
 
 class RunnerExpectationsTest(unittest.TestCase):
+    def test_production_card_capacity_abort_is_a_known_engine_crash(self):
+        marker = 'DUEL_HARNESS_ERROR: AddCard error: No more room in cd to add a card'
+        record = dict(kind='crash', assertion_count=0, reason='Qualified production allocator abort',
+                      patterns=[re.escape(marker)], pattern_counts=[1])
+        with tempfile.TemporaryDirectory() as temporary:
+            xml = Path(temporary)/'missing.xml'
+            for suffix in ('', '\nRuntimeError: Aborted(native code called abort())'):
+                with self.subTest(suffix=suffix):
+                    text = marker + suffix
+                    kind, count = process_outcome(1, xml, text)
+                    self.assertEqual((kind, count), ('crash', 0))
+                    self.assertEqual(classify_outcome('case', kind, count, text, {'case':record}), 'known_failure')
+
+    def test_card_capacity_abort_cannot_hide_prior_rules_assertions(self):
+        marker = 'DUEL_HARNESS_ERROR: AddCard error: No more room in cd to add a card'
+        with tempfile.TemporaryDirectory() as temporary:
+            xml = Path(temporary)/'result.xml'
+            for prefix in ('C:/src/duel_card_tests.cpp(113): error: Expected equality of these values:',
+                           'C:/src/duel_card_tests.cpp:113: Failure'):
+                self.assertEqual(process_outcome(1, xml, prefix+'\n'+marker), ('assertion', 2))
+            root = ET.Element('testsuites', tests='1')
+            ET.SubElement(ET.SubElement(root, 'testcase'), 'failure', message='Rules assertion')
+            ET.ElementTree(root).write(xml)
+            self.assertEqual(process_outcome(1, xml, marker), ('assertion', 2))
+
+    def test_capacity_category_does_not_admit_other_or_mixed_input_errors(self):
+        marker = 'DUEL_HARNESS_ERROR: AddCard error: No more room in cd to add a card'
+        with tempfile.TemporaryDirectory() as temporary:
+            xml = Path(temporary)/'missing.xml'
+            for text in (marker.replace('No more room in cd', 'other error'), marker+'\n'+marker,
+                         marker+'\nDUEL_HARNESS_ERROR: unscripted choice',
+                         'DUEL_HARNESS_ERROR: illegal scripted target\n'+marker):
+                with self.subTest(text=text):
+                    self.assertEqual(process_outcome(1, xml, text), ('harness', 0))
+            self.assertEqual(process_outcome(0, xml, marker), ('harness', 0))
+
     def test_platform_signatures_preserve_exact_counts_patterns_and_original(self):
         record = dict(kind='assertion', assertion_count=2, reason='Native untap defect',
                       patterns=['native untap'], pattern_counts=[1],

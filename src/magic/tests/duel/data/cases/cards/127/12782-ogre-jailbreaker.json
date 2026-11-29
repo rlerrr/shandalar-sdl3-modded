@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Ogre Jailbreaker",
+  "csvid": 12782,
+  "recipes": [
+    {
+      "family": "conditional_defender_attack_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12782,
+        "mana_cost": "{3}{B}",
+        "printed_type": "Creature — Ogre Rogue",
+        "power": 4,
+        "toughness": 4,
+        "condition": "owned_gate"
+      },
+      "oracle_text": "Defender\nThis creature can attack as though it didn't have defender as long as you control a Gate.",
+      "variants": [
+        "gate_0",
+        "gate_1",
+        "baseline_0",
+        "baseline_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "source_block_0",
+        "source_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "foe_gate_0",
+        "foe_gate_1",
+        "ordinary_land_0",
+        "ordinary_land_1",
+        "gate_removed_0",
+        "gate_removed_1",
+        "gate_reentry_0",
+        "gate_reentry_1",
+        "removed_after_attack_0",
+        "removed_after_attack_1"
+      ]
+    }
+  ]
+}

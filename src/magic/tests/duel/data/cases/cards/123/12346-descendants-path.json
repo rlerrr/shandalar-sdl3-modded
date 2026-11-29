@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Descendants' Path",
+  "csvid": 12346,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 12346,
+        "printed_mana": "{2}{G}",
+        "rules": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library."
+      },
+      "oracle_text": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library.",
+      "variants": [
+        "cast_match_0",
+        "cast_match_1",
+        "decline_match_0",
+        "decline_match_1",
+        "opposing_match_0",
+        "opposing_match_1",
+        "noncreature_0",
+        "noncreature_1"
+      ]
+    }
+  ]
+}

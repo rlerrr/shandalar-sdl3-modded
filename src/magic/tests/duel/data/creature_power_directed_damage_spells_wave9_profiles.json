@@ -1,0 +1,977 @@
+{
+  "sources": {
+    "Soul's Fire": {
+      "oracle": {
+        "oracle_id": "62d7ed6e-c386-477e-b155-982c3790f842",
+        "name": "Soul's Fire",
+        "oracle_text": "Target creature you control deals damage equal to its power to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/200/souls-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10071,
+        "iid": 9051,
+        "name": "Soul's Fire",
+        "handler": "manalinkeh_card_souls_fire",
+        "kind": "card"
+      }
+    },
+    "Fall of the Hammer": {
+      "oracle": {
+        "oracle_id": "7e3fe8e4-e56a-4109-a314-96c44bbe7d22",
+        "name": "Fall of the Hammer",
+        "oracle_text": "Target creature you control deals damage equal to its power to another target creature.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/97/fall-of-the-hammer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13702,
+        "iid": 3261,
+        "name": "Fall of the Hammer",
+        "handler": "manalinkeh_card_fall_of_the_hammer",
+        "kind": "card"
+      }
+    },
+    "Wing Puncture": {
+      "oracle": {
+        "oracle_id": "5de32ec7-3085-4b6b-a52e-5a1b3fdf07d3",
+        "name": "Wing Puncture",
+        "oracle_text": "Target creature you control deals damage equal to its power to target creature with flying.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/133/wing-puncture?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11411,
+        "iid": 11008,
+        "name": "Wing Puncture",
+        "handler": "manalinkeh_card_wing_puncture",
+        "kind": "card"
+      }
+    },
+    "Tail Slash": {
+      "oracle": {
+        "oracle_id": "69c51904-f758-4853-a86c-317c04462ea2",
+        "name": "Tail Slash",
+        "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/161/tail-slash?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15049,
+        "iid": 14989,
+        "name": "Tail Slash",
+        "handler": "manalinkeh_card_tail_slash",
+        "kind": "card"
+      }
+    },
+    "Nature's Way": {
+      "oracle": {
+        "oracle_id": "8c04663a-1023-49a5-a0b9-78f24a72fb1e",
+        "name": "Nature's Way",
+        "oracle_text": "Target creature you control gains vigilance and trample until end of turn. It deals damage equal to its power to target creature you don't control.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/412/natures-way?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16457,
+        "iid": 16544,
+        "name": "Nature's Way",
+        "handler": "manalinkeh_card_natures_way",
+        "kind": "card"
+      }
+    },
+    "Chandra's Ignition": {
+      "oracle": {
+        "oracle_id": "f61680da-606e-4d16-b0a0-361aa5210901",
+        "name": "Chandra's Ignition",
+        "oracle_text": "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/220/chandras-ignition?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15095,
+        "iid": 11948,
+        "name": "Chandra's Ignition",
+        "handler": "manalinkeh_card_chandras_ignition",
+        "kind": "card"
+      }
+    },
+    "Aggressive Instinct": {
+      "oracle": {
+        "oracle_id": "d1c8f14b-7977-488a-8bd9-cefd6687f017",
+        "name": "Aggressive Instinct",
+        "oracle_text": "Target creature you control deals damage equal to its power to target creature you don't control.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gs1/34/aggressive-instinct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18657,
+        "iid": 18767,
+        "name": "Aggressive Instinct",
+        "handler": "manalinkeh_card_tail_slash",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature \u2014 Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Siege Mastodon": {
+      "oracle": {
+        "oracle_id": "b4c404d8-9f2d-4429-ac36-449ae319abb7",
+        "name": "Siege Mastodon",
+        "oracle_text": "",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature \u2014 Elephant",
+        "power": "3",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/312/siege-mastodon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10467,
+        "iid": 8708,
+        "name": "Siege Mastodon",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Child of Night": {
+      "oracle": {
+        "oracle_id": "c650a7bc-e350-44a0-a698-d4a233d66156",
+        "name": "Child of Night",
+        "oracle_text": "Lifelink",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature \u2014 Vampire",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Lifelink"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/218/child-of-night?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10398,
+        "iid": 1694,
+        "name": "Child of Night",
+        "handler": "manalinkeh_card_child_of_night",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Gladecover Scout": {
+      "oracle": {
+        "oracle_id": "385c1208-bfea-44e2-b236-4f38bc90db9f",
+        "name": "Gladecover Scout",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Scout",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Hexproof"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/176/gladecover-scout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11810,
+        "iid": 3912,
+        "name": "Gladecover Scout",
+        "handler": "manalinkeh_card_aven_fleetwing",
+        "kind": "card"
+      }
+    },
+    "Humble": {
+      "oracle": {
+        "oracle_id": "d2d41f12-18d8-473b-9308-3f02d7d791f0",
+        "name": "Humble",
+        "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/14/humble?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3808,
+        "iid": 4694,
+        "name": "Humble",
+        "handler": "manalinkeh_card_humble",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n\u22121: Target player draws a card.\n\u221210: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker \u2014 Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature \u2014 Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ranger's Guile": {
+      "oracle": {
+        "oracle_id": "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f",
+        "name": "Ranger's Guile",
+        "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/199/rangers-guile?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12050,
+        "iid": 7665,
+        "name": "Ranger's Guile",
+        "handler": "manalinkeh_card_rangers_guile",
+        "kind": "card"
+      }
+    },
+    "Silver Knight": {
+      "oracle": {
+        "oracle_id": "aa7cd6e6-35a6-4c18-9d66-dc2a95206401",
+        "name": "Silver Knight",
+        "oracle_text": "First strike, protection from red",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature \u2014 Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "First strike",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddg/8/silver-knight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1238,
+        "iid": 8745,
+        "name": "Silver Knight",
+        "handler": "manalinkeh_card_galinas_knight",
+        "kind": "card"
+      }
+    },
+    "Spectral Lynx": {
+      "oracle": {
+        "oracle_id": "b5187725-9a39-433c-ae09-eccd6111574c",
+        "name": "Spectral Lynx",
+        "oracle_text": "Protection from green\n{B}: Regenerate this creature.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature \u2014 Cat Spirit",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Regenerate",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/28/spectral-lynx?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1310,
+        "iid": 9108,
+        "name": "Spectral Lynx",
+        "handler": "manalinkeh_card_drudge_skeletons",
+        "kind": "card"
+      }
+    },
+    "Typhoid Rats": {
+      "oracle": {
+        "oracle_id": "d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc",
+        "name": "Typhoid Rats",
+        "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+        "mana_cost": "{B}",
+        "type_line": "Creature \u2014 Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Deathtouch"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frf/89/typhoid-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12106,
+        "iid": 10299,
+        "name": "Typhoid Rats",
+        "handler": "manalinkeh_card_deadly_recluse",
+        "kind": "card"
+      }
+    },
+    "Voice of Law": {
+      "oracle": {
+        "oracle_id": "535007c5-03a8-495f-a132-37960f179f96",
+        "name": "Voice of Law",
+        "oracle_text": "Flying, protection from red",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Angel",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/55/voice-of-law?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1659,
+        "iid": 10660,
+        "name": "Voice of Law",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "10071": {
+      "branch": "owned_creature_to_any_target",
+      "clauses": [
+        "First target must be a creature controlled by caster. Second is any legal creature, player or planeswalker; self-recipient is legal where both target definitions allow it.",
+        "Damage is dealt by the selected creature, equal to its actual power at resolution, not by the red Instant. Both target legalities are independently rechecked."
+      ],
+      "controls": [
+        "Real paid2R, own2/2 source to opposing2/5 survivor: exact victim damage2 and no return damage to the source.",
+        "Actual player and planeswalker recipients, with independent life/loyalty damage receipts; actual source lifelink/deathtouch/protection attribution contrasts."
+      ],
+      "limits": [
+        "Use actual target chooser order source then recipient. No generic any-target API is accepted as proof of the first source-controller restriction."
+      ]
+    },
+    "13702": {
+      "branch": "owned_creature_to_distinct_creature",
+      "clauses": [
+        "Source is a creature controlled by caster; destination is another distinct creature, including an own creature.",
+        "Only the source creature deals actual current-power damage; this is not fight and the recipient does not reciprocate."
+      ],
+      "controls": [
+        "Paid1R source own2/2, destination opposing2/5 with exact2 damage and source damage0.",
+        "Human own second-creature destination is legal; source self-selection is held rather than forced. Real source/destination removal and power response independently recheck legality/power."
+      ],
+      "limits": [
+        "Source deliberately restricts the AI CAN_CAST second-target gate to opposing creatures. Human own-destination positive qualifies Oracle; AI raw rejection alone is strategy, never a known."
+      ]
+    },
+    "11411": {
+      "branch": "owned_creature_to_flying_creature",
+      "clauses": [
+        "Own creature source and a creature with actual Flying as recipient; there is no opponent-only or another restriction.",
+        "Damage amount/source are the chosen creature current power/identity at resolution."
+      ],
+      "controls": [
+        "PaidG with own2/2 and opposing Flying2/5 or5/5 survivor; actual damage2/no reciprocal damage.",
+        "Actual response removes Flying from recipient before resolution, so no damage. Human own Flying target or Flying source-as-recipient where legal is distinct from Tail Slash/Fall restrictions."
+      ],
+      "limits": [
+        "CAN_CAST only queries the first source target in this implementation, so preliminary success is not proof a legal Flying recipient exists. Use actual legal cast/control board; do not force a ground-target illegal selection or baseline generic admission."
+      ]
+    },
+    "15049": {
+      "branch": "owned_creature_to_opposing_creature_instant",
+      "clauses": [
+        "Both actual targets are creatures: source controlled by caster, recipient not controlled by caster.",
+        "If either becomes illegal, source deals no damage; otherwise it deals its actual current power, not printed base power or spell damage."
+      ],
+      "controls": [
+        "Paid2R at a legal Instant boundary and correct own/opposing target order with survivor/lethal receipts.",
+        "Actual Giant Growth response changes damage; Boomerang/source control/hexproof changes are revalidated, preserving paid spell and final zones."
+      ],
+      "limits": [
+        "Observe only completed resolve_response drain; that API resolves response and parent together. Never assert an imaginary intermediate parent remains pending."
+      ]
+    },
+    "16457": {
+      "branch": "owned_creature_keywords_then_opposing_damage_sorcery",
+      "clauses": [
+        "Actual source creature is controlled by caster and gets Vigilance plus Trample until end of turn.",
+        "It then deals current-power damage to target creature not controlled by caster. If only that recipient becomes illegal, source still receives the printed keyword grant.",
+        "The granted Vigilance and Trample affect subsequent real combat and expire at real cleanup; noncombat damage itself does not trample."
+      ],
+      "controls": [
+        "Proper own-main paid1G, real own3/3 to enemy2/5, then actual attack remains untapped and legal blocker assignment proves Trample separately.",
+        "Receiver removed by actual response leaves source with both keywords but no directed damage. Real scheduled cleanup removes both grants."
+      ],
+      "limits": [
+        "Source is a Sorcery; hold generic offturn-negative direct-mode casts. Use actual legal main and spell-specific valid target receipts; raw get-card keyword storage alone is not complete keyword behavior."
+      ]
+    },
+    "15095": {
+      "branch": "owned_creature_to_all_other_creatures_and_opponents",
+      "clauses": [
+        "One target: a creature controlled by caster. The recipient group is untargeted all other creatures, including own creatures, and each opponent; selected source is excluded.",
+        "Damage remains attributed to the chosen creature with its actual resolution power and applicable lifelink/deathtouch/protection effects.",
+        "Correct paid3RR Sorcery, simultaneous lethal aftermath and no fabricated target slots for the group."
+      ],
+      "controls": [
+        "Own2/5 source, one friendly survivor and enemy survivor plus opponent20: exact2 damage to other creatures and opponent, source/own life unaffected absent lifelink.",
+        "Actual Child of Night or Typhoid Rats source proves attributed lifelink or deathtouch across the group. Source removal/fizzle and power response preserve correct untargeted recipient distinctions."
+      ],
+      "limits": [
+        "No illegal immunity forced targeting: hexproof/shroud group recipients remain hit because they are not targeted. Avoid lethal player totals and terminal result sentinels in first pilot."
+      ]
+    },
+    "18657": {
+      "branch": "owned_creature_to_opposing_creature_sorcery_alias",
+      "clauses": [
+        "Same complete directed damage text/actual handler as Tail Slash, with printed1G cost and Sorcery timing.",
+        "Retain actual own-source/opposing-recipient scope and real resolution power/source attribution; no extra hidden printed rider."
+      ],
+      "controls": [
+        "New proper own-main1G paid positive plus exact source/recipient aftermath; do not reuse Instant offturn variants."
+      ],
+      "limits": [
+        "Exact additive follower only after six pilots calibrate; preserve full independent Oracle identity, Green payment and legal Sorcery main timing."
+      ]
+    }
+  },
+  "actor_variant_holds": [
+    "Six human0 actual paid controls only; no broader matrix or alias follower before root calibration."
+  ],
+  "capability_holds": {
+    "scope": "Six minimal real positive controls, diagnostic-only. Full whole-Oracle matrix and one exact Sorcery alias remain held until root receipt.",
+    "damage": "Printed current creature power is the one-way noncombat amount/source; physical source damage0 and survivor marked damage2 are immediate correct receipts. No preemptive carrier or inferred pending901 bug.",
+    "roles": "Actual owned creature first, actual eligible recipient second; Wing uses printed Flying4/4. Ignition selects only controlled source and observes untargeted own/enemy survivors/opponent damage plus source/caster/noncreature exclusion.",
+    "rider": "Nature real mature unblocked Vigilance attack is observed; Trample through blocking and expiry remain explicit whole-Oracle full-matrix obligations, not inferred from stored bits or unblocked combat.",
+    "targets": "No generic can_target proof, unoffered illegal picker, artificial damage/history or AI strategic outcome. Source removal, response power changes, attribution keywords and own-recipient boundary await actual larger calibration.",
+    "pins": "Frozen lane proposal/plan/contract and actual source files only. Mutable old proposal scheduling hashes are historical notes, not current source-input dependencies."
+  },
+  "pilot_matrix_notes": {
+    "scope": "Complete six-pilot matrix175; six actual NativePASS controls retained BODY/FULL and original profile fields. Original early-stage gap arrays remain historical; these notes describe the larger matrix.",
+    "riders": "Actual mature Nature creature makes blocked Trample combat against a separate real indestructible blocker; printed lethal1/excess1 and total damage conserved. Real cleanup removes Vigilance/Trample before later blocked combat with ordinary tapping/no player spill. Partial recipient loss retains source grants.",
+    "attribution": "Lifelink/Deathtouch and legal printed protection contrasts are actual creature-source damage consequences, not assumed from spell color. Green-spell/red-creature versus proRed Flying target, or red-spell/green-creature versus proGreen target, keep both actual target legality and prevented damage distinct.",
+    "targets": "Source and recipient choose order, distinct/own/opposing/Flying/any player/actual paid planeswalker. Actual Giant Growth/Humble/RangerGuile/Boomerang responses fully drain both parent and response; no imaginary intermediate parent-stack assertion.",
+    "AI": "Hammer own-only board is human0 because native AI prequery intentionally needs opposing creature; human own-recipient plus explicit foe guard is allowed for both. No arbitrary optional AI outcome or unoffered illegal target. Wing noFlying recipient admission is held rather than forced through unavailable picker.",
+    "costs": "All main-only Sorceries and actual paid Jace entry follow real active own turns. Instant offturn uses an actual paid pending Artifact parent. All usable mana accounted; no phase/history setter or preemptive damage carrier.",
+    "holds": "Source control-change/individual forbidden target selection and arbitrary multiplayer/protection families remain capabilities, not generic can_target probes. Exact Sorcery alias follower remains held until complete pilot calibration."
+  },
+  "follower_capability_holds": {
+    "scope": "Only one minimal human paid Aggressive Instinct control; no complete follower matrix before root capture. All175 certified pilot BODY/FULL and old six homes/profile/review fields exact.",
+    "identity": "Actual1G Sorcery has same Tail Slash callback but independent Oracle/registry/cost/main-turn contract. No alias cost/timing normalization.",
+    "protocol": "Fixed1G payment and owned-source then opposing-creature chooser sequence have no actor-specific mode/menu branch. Both actors complete matrix only after this control actual calibration.",
+    "protection": "Unlike red Tail Slash, green Aggressive Instinct cannot target a proGreen recipient. Its complete protection-attribution contrast must use a real red dealer and proRed opposing creature, which is legally targeted by green spell."
+  },
+  "follower_matrix_notes": {
+    "scope": "Full7/203: all175 certified pilot and one actual Aggressive control BODY/FULL exact;28 total follower cases,27 new missing complementary cases.",
+    "timing": "Printed1G Sorcery uses actual own main for both seats, never red2R/Instant alias timing. Generic offturn-Sorcery direct-mode negative is held, because direct API mode0 can bypass general timing; no weaker callback substitute.",
+    "protection": "Green Aggressive Instinct targets a proRed Voice of Law legally; red Hill Giant creature is the real damage source and its damage is prevented. No illegal proGreen recipient plan is copied from red Tail Slash.",
+    "boundaries": "Both paid source/recipient bounce responses, actual independent zero-damage receipts, hexproof caster/recipient direction, live Giant Growth power, lifelink/deathtouch, no-owned/no-enemy admission, counter and true fixed-pip shortage, capture/restore. No arbitrary AI choice, generic target probe or speculative known.",
+    "preservation": "Exact two actual Nature reviews remain untouched. Original early gap arrays/annotations are historical and preserved; this field documents expanded scope."
+  }
+}

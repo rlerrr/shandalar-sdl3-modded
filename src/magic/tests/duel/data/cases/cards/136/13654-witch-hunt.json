@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Witch Hunt",
+  "csvid": 13654,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 13654
+      },
+      "oracle_text": "Players can't gain life.\nAt the beginning of your upkeep, this enchantment deals 4 damage to you.\nAt the beginning of your end step, target opponent chosen at random gains control of this enchantment.",
+      "variants": [
+        "transfer_0",
+        "transfer_1",
+        "no_gain_0",
+        "no_gain_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

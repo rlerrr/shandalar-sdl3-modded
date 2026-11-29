@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 10356,
+  "card": "Tainted Sigil",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 10356,
+        "printed_cost": "{1}{W}{B}",
+        "kind": "life_rider_10356"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: You gain life equal to the total life lost by all players this turn. (Damage causes loss of life.)",
+      "variants": [
+        "both_0",
+        "own_0",
+        "foreign_0",
+        "replay_0",
+        "both_1",
+        "own_1",
+        "foreign_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

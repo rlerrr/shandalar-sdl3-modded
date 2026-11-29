@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Venom",
+  "csvid": 383,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 383,
+        "mana_cost": "{1}{G}{G}",
+        "mechanism": "audited_combat_383"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "wall_0",
+        "wall_1",
+        "indestructible_0",
+        "indestructible_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

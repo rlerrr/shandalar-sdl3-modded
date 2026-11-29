@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 9896,
+  "card": "Umbra Stalker",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 9896,
+        "model": "own_GY_B_symbols_characteristic_PT",
+        "printed_cost": "{4}{B}{B}{B}",
+        "base": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Chroma — Umbra Stalker's power and toughness are each equal to the number of black mana symbols in the mana costs of cards in your graveyard.",
+        "keywords": [
+          "Chroma"
+        ],
+        "power": "*",
+        "toughness": "*"
+      },
+      "oracle_text": "Chroma — Umbra Stalker's power and toughness are each equal to the number of black mana symbols in the mana costs of cards in your graveyard.",
+      "variants": [
+        "grave_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "empty_0",
+        "foe_only_0",
+        "noncreature_0",
+        "generic_0",
+        "duplicate_0",
+        "added_pips_0",
+        "removed_pips_0",
+        "dies_after_remove_0"
+      ]
+    }
+  ]
+}

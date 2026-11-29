@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Oddly Uneven",
+  "csvid": 18050,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 18050,
+        "source_cost": "{3}{W}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy each creature with an odd number of words in its name. (Hyphenated words are one word.)",
+          "• Destroy each creature with an even number of words in its name."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Destroy each creature with an odd number of words in its name. (Hyphenated words are one word.)\n• Destroy each creature with an even number of words in its name.",
+      "variants": [
+        "odd_0",
+        "odd_1",
+        "even_0",
+        "even_1",
+        "tokens_0",
+        "tokens_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

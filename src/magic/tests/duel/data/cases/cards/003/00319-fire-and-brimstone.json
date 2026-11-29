@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "Fire and Brimstone",
+  "csvid": 319,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 319,
+        "kind": "attacked_player_self_damage",
+        "printed_cost": "{3}{W}{W}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 5.0,
+        "amount": 4,
+        "control_damage": 4,
+        "target_type": "attacked_player",
+        "resolution_self_damage": 4,
+        "clauses": [
+          "Fire and Brimstone deals 4 damage to target player who attacked this turn and 4 damage to you."
+        ]
+      },
+      "oracle_text": "Fire and Brimstone deals 4 damage to target player who attacked this turn and 4 damage to you.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "paid_1",
+        "self_target_0",
+        "no_attack_guard_0",
+        "last_turn_guard_0",
+        "prevention_self_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 12043,
+  "card": "Past in Flames",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12043,
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "instant_0",
+        "instant_1",
+        "expired_0",
+        "expired_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "permission_wrong_color_0",
+        "permission_wrong_color_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

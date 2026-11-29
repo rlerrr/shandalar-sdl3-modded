@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Extinction",
+  "csvid": 3141,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3141,
+        "kind": "tribal",
+        "mana": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all creatures of the creature type of your choice."
+        ]
+      },
+      "oracle_text": "Destroy all creatures of the creature type of your choice.",
+      "variants": [
+        "effect_0",
+        "empty_0",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "foreign_owner_0",
+        "replay_0",
+        "type_giant_0",
+        "changeling_0",
+        "other_zones_0"
+      ]
+    }
+  ]
+}

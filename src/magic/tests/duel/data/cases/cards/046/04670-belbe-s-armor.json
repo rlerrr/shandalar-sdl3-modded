@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Belbe's Armor",
+  "csvid": 4670,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4670,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{X}, {T}: Target creature gets -X/+X until end of turn.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_three_0",
+        "x_three_1",
+        "enemy_x_two_0",
+        "enemy_x_two_1",
+        "tapped_0",
+        "tapped_1",
+        "target_removed_0",
+        "target_removed_1",
+        "cleanup_replay_0",
+        "cleanup_replay_1"
+      ]
+    }
+  ]
+}

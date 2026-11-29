@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Hideous Visage",
+  "csvid": 11818,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11818,
+        "kind": "intimidate_team",
+        "printed_cost": "{2}{B}",
+        "instant": false,
+        "clauses": [
+          "Creatures you control gain intimidate until end of turn. (Each of those creatures can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+        ]
+      },
+      "oracle_text": "Creatures you control gain intimidate until end of turn. (Each of those creatures can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "different_block_0",
+        "different_block_1",
+        "same_block_0",
+        "same_block_1",
+        "artifact_block_0",
+        "artifact_block_1",
+        "colorless_block_0",
+        "multicolor_same_1",
+        "cleanup_block_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 4764,
+  "card": "Sivvi's Valor",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4764,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead.",
+        "keywords": []
+      },
+      "oracle_text": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nAll damage that would be dealt to target creature this turn is dealt to you instead.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "dual_plains_0",
+        "dual_plains_1",
+        "no_plains_0",
+        "no_plains_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "An-Havva Inn",
+  "csvid": 2173,
+  "recipes": [
+    {
+      "family": "public_count_life_receipt_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2173,
+        "kind": "global_green_plus1",
+        "printed_cost": "{1}{G}{G}",
+        "mana": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "target_scope": "none",
+        "clauses": [
+          "You gain X plus 1 life, where X is the number of green creatures on the battlefield."
+        ]
+      },
+      "oracle_text": "You gain X plus 1 life, where X is the number of green creatures on the battlefield.",
+      "variants": [
+        "effect_1",
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "opponent_only_0",
+        "multicolor_0",
+        "count_down_0",
+        "count_up_0",
+        "gain_event_0"
+      ]
+    }
+  ]
+}

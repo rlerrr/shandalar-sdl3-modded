@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Humble the Brute",
+  "csvid": 15859,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15859,
+        "printed_mana": "{4}{W}",
+        "rules": "Destroy target creature with power 4 or greater.\nInvestigate.(Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Destroy target creature with power 4 or greater.\nInvestigate.(Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "large_creature_0",
+        "large_creature_1",
+        "three_guard_0",
+        "three_guard_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Barbed Foliage",
+  "csvid": 2402,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 2402,
+        "mana_cost": "{2}{G}{G}",
+        "mechanism": "opposing_attack_flying_flanking"
+      },
+      "oracle_text": "Whenever a creature attacks you, it loses flanking until end of turn.\nWhenever a creature without flying attacks you, this enchantment deals 1 damage to it.",
+      "variants": [
+        "ground_0",
+        "ground_1",
+        "flying_0",
+        "flying_1",
+        "flanking_0",
+        "flanking_1",
+        "own_attack_0",
+        "own_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

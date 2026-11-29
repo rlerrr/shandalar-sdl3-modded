@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 18987,
+  "card": "Resplendent Angel",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 18987,
+        "printed_cost": "{1}{W}{W}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ability": "Flying\nAt the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.\n{3}{W}{W}{W}: Until end of turn, this creature gets +2/+2 and gains lifelink.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.\n{3}{W}{W}{W}: Until end of turn, this creature gets +2/+2 and gains lifelink.",
+      "variants": [
+        "gain5_0",
+        "gain5_1",
+        "gain4_0",
+        "gain4_1",
+        "foe_gain_0",
+        "foe_gain_1",
+        "activate_0",
+        "activate_1",
+        "activate_combat_0",
+        "activate_combat_1",
+        "token_combat_0",
+        "token_combat_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

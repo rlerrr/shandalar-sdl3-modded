@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Mardu Charm",
+  "csvid": 14317,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14317,
+        "source_cost": "{R}{W}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Mardu Charm deals 4 damage to target creature.",
+          "• Create two 1/1 white Warrior creature tokens. They gain first strike until end of turn.",
+          "• Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Mardu Charm deals 4 damage to target creature.\n• Create two 1/1 white Warrior creature tokens. They gain first strike until end of turn.\n• Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "damage_survives_0",
+        "damage_survives_1",
+        "tokens_0",
+        "tokens_1",
+        "first_strike_0",
+        "first_strike_1",
+        "expiry_0",
+        "expiry_1",
+        "duress_0",
+        "duress_1",
+        "duress_empty_0",
+        "duress_empty_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

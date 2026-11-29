@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Goblin Burrows",
+  "csvid": 6154,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6154,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}{R}, {T}: Target Goblin creature gets +2/+0 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_subtype_0",
+        "wrong_subtype_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

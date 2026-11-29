@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Chance Encounter",
+  "csvid": 5515,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 5515,
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Whenever you win a coin flip, put a luck counter on this enchantment.\nAt the beginning of your upkeep, if this enchantment has ten or more luck counters on it, you win the game.",
+      "variants": [
+        "none_0",
+        "none_1",
+        "nine_0",
+        "nine_1",
+        "ten_0",
+        "ten_1"
+      ]
+    }
+  ]
+}

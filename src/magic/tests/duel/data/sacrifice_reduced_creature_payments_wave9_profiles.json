@@ -1,0 +1,1151 @@
+{
+  "sources": {
+    "Abundant Maw": {
+      "oracle": {
+        "oracle_id": "3676b745-001d-46e6-880f-2fe26476a38d",
+        "name": "Abundant Maw",
+        "oracle_text": "Emerge {6}{B} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, target opponent loses 3 life and you gain 3 life.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi Leech",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/1/abundant-maw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16029,
+        "iid": 16117,
+        "name": "Abundant Maw",
+        "handler": "manalinkeh_card_abundant_maw",
+        "kind": "card"
+      }
+    },
+    "Decimator of the Provinces": {
+      "oracle": {
+        "oracle_id": "7f522ded-09fd-457e-9efe-0a6324925e4c",
+        "name": "Decimator of the Provinces",
+        "oracle_text": "Emerge {6}{G}{G}{G} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, creatures you control get +2/+2 and gain trample until end of turn.\nTrample, haste",
+        "mana_cost": "{10}",
+        "type_line": "Creature — Eldrazi Boar",
+        "power": "7",
+        "toughness": "7",
+        "keywords": [
+          "Emerge",
+          "Haste",
+          "Trample"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 10.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/2/decimator-of-the-provinces?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16072,
+        "iid": 16160,
+        "name": "Decimator of the Provinces",
+        "handler": "manalinkeh_card_decimator_of_the_provinces",
+        "kind": "card"
+      }
+    },
+    "Distended Mindbender": {
+      "oracle": {
+        "oracle_id": "36d32194-d547-4e2d-894f-f4bf13cf7da6",
+        "name": "Distended Mindbender",
+        "oracle_text": "Emerge {5}{B}{B} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, target opponent reveals their hand. You choose from it a nonland card with mana value 3 or less and a card with mana value 4 or greater. That player discards those cards.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi Insect",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/3/distended-mindbender?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16078,
+        "iid": 16166,
+        "name": "Distended Mindbender",
+        "handler": "manalinkeh_card_distended_mindbender",
+        "kind": "card"
+      }
+    },
+    "Lashweed Lurker": {
+      "oracle": {
+        "oracle_id": "a7dd75bf-ecda-406c-baa2-8c051f138809",
+        "name": "Lashweed Lurker",
+        "oracle_text": "Emerge {5}{G}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may put target nonland permanent on top of its owner's library.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi Horror",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/9/lashweed-lurker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16141,
+        "iid": 16232,
+        "name": "Lashweed Lurker",
+        "handler": "manalinkeh_card_lashweed_lurker",
+        "kind": "card"
+      }
+    },
+    "Patron of the Akki": {
+      "oracle": {
+        "oracle_id": "38dd86a2-652c-42b7-9b21-2fad059cc706",
+        "name": "Patron of the Akki",
+        "oracle_text": "Goblin offering (You may cast this spell any time you could cast an instant by sacrificing a Goblin and paying the difference in mana costs between this and the sacrificed Goblin. Mana cost includes color.)\nWhenever Patron of the Akki attacks, creatures you control get +2/+0 until end of turn.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Offering"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/115/patron-of-the-akki?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7534,
+        "iid": 7037,
+        "name": "Patron of the Akki",
+        "handler": "manalinkeh_card_patron_of_the_akki",
+        "kind": "card"
+      }
+    },
+    "Patron of the Moon": {
+      "oracle": {
+        "oracle_id": "e514546a-ca03-48ba-90e1-7a0e145137f2",
+        "name": "Patron of the Moon",
+        "oracle_text": "Moonfolk offering (You may cast this spell any time you could cast an instant by sacrificing a Moonfolk and paying the difference in mana costs between this and the sacrificed Moonfolk. Mana cost includes color.)\nFlying\n{1}: Put up to two land cards from your hand onto the battlefield tapped.",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Offering"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/45/patron-of-the-moon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7536,
+        "iid": 7039,
+        "name": "Patron of the Moon",
+        "handler": "manalinkeh_card_patron_of_the_moon",
+        "kind": "card"
+      }
+    },
+    "Patron of the Nezumi": {
+      "oracle": {
+        "oracle_id": "038a8b6b-4529-4e06-bdff-9ee7ba291776",
+        "name": "Patron of the Nezumi",
+        "oracle_text": "Rat offering (You may cast this spell any time you could cast an instant by sacrificing a Rat and paying the difference in mana costs between this and the sacrificed Rat. Mana cost includes color.)\nWhenever a permanent is put into an opponent's graveyard, that player loses 1 life.",
+        "mana_cost": "{5}{B}{B}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Offering"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/72/patron-of-the-nezumi?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7537,
+        "iid": 7040,
+        "name": "Patron of the Nezumi",
+        "handler": "manalinkeh_card_patron_of_the_nezumi",
+        "kind": "card"
+      }
+    },
+    "Patron of the Kitsune": {
+      "oracle": {
+        "oracle_id": "e75356a8-6268-4355-a0bd-114a5243d527",
+        "name": "Patron of the Kitsune",
+        "oracle_text": "Fox offering (You may cast this spell any time you could cast an instant by sacrificing a Fox and paying the difference in mana costs between this and the sacrificed Fox. Mana cost includes color.)\nWhenever a creature attacks, you may gain 1 life.",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "5",
+        "toughness": "6",
+        "keywords": [
+          "Offering"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/19/patron-of-the-kitsune?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7535,
+        "iid": 7038,
+        "name": "Patron of the Kitsune",
+        "handler": "manalinkeh_card_patron_of_the_kitsune",
+        "kind": "card"
+      }
+    },
+    "It of the Horrid Swarm": {
+      "oracle": {
+        "oracle_id": "f4ad190a-6c82-4923-af54-b4cce8d6465f",
+        "name": "It of the Horrid Swarm",
+        "oracle_text": "Emerge {6}{G} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, create two 1/1 green Insect creature tokens.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi Insect",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/6/it-of-the-horrid-swarm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16137,
+        "iid": 16229,
+        "name": "It of the Horrid Swarm",
+        "handler": "manalinkeh_card_it_of_the_horrid_swarm",
+        "kind": "card"
+      }
+    },
+    "Vexing Scuttler": {
+      "oracle": {
+        "oracle_id": "2a5605a8-606e-4866-9473-7a2240ac6b8c",
+        "name": "Vexing Scuttler",
+        "oracle_text": "Emerge {6}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may return target instant or sorcery card from your graveyard to your hand.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi Crab",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/11/vexing-scuttler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16229,
+        "iid": 16315,
+        "name": "Vexing Scuttler",
+        "handler": "manalinkeh_card_vexing_scuttler",
+        "kind": "card"
+      }
+    },
+    "Wretched Gryff": {
+      "oracle": {
+        "oracle_id": "83d0c4bc-aab9-4c14-a7dc-a344fcce4fea",
+        "name": "Wretched Gryff",
+        "oracle_text": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, draw a card.\nFlying",
+        "mana_cost": "{7}",
+        "type_line": "Creature — Eldrazi Hippogriff",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Emerge"
+        ],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/7/wretched-gryff?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16243,
+        "iid": 16328,
+        "name": "Wretched Gryff",
+        "handler": "manalinkeh_card_wretched_gryff",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Goblin Piker": {
+      "oracle": {
+        "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+        "name": "Goblin Piker",
+        "oracle_text": "",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10423,
+        "iid": 4027,
+        "name": "Goblin Piker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Horn of Greed": {
+      "oracle": {
+        "oracle_id": "b8181d53-1954-4f46-8670-8696440208e8",
+        "name": "Horn of Greed",
+        "oracle_text": "Whenever a player plays a land, that player draws a card.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/211/horn-of-greed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3383,
+        "iid": 4648,
+        "name": "Horn of Greed",
+        "handler": "manalinkeh_card_horn_of_greed",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Nezumi Cutthroat": {
+      "oracle": {
+        "oracle_id": "a323a3af-8a74-433c-8994-707a09ef3a0c",
+        "name": "Nezumi Cutthroat",
+        "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nThis creature can't block.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Rat Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Fear"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/99/nezumi-cutthroat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7318,
+        "iid": 6588,
+        "name": "Nezumi Cutthroat",
+        "handler": "manalinkeh_card_nezumi_cutthroat",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Pyroclasm": {
+      "oracle": {
+        "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+        "name": "Pyroclasm",
+        "oracle_text": "Pyroclasm deals 2 damage to each creature.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/149/pyroclasm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1121,
+        "iid": 7515,
+        "name": "Pyroclasm",
+        "handler": "manalinkeh_card_pyroclasm",
+        "kind": "card"
+      }
+    },
+    "Ravenous Rats": {
+      "oracle": {
+        "oracle_id": "2fa1bbfd-92b5-482c-b32d-4cdc286474c4",
+        "name": "Ravenous Rats",
+        "oracle_text": "When this creature enters, target opponent discards a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/37/ravenous-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1125,
+        "iid": 7695,
+        "name": "Ravenous Rats",
+        "handler": "manalinkeh_card_ravenous_rats",
+        "kind": "card"
+      }
+    },
+    "River Boa": {
+      "oracle": {
+        "oracle_id": "86187aed-77ce-4b2d-aab0-0a8f807a9451",
+        "name": "River Boa",
+        "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\n{G}: Regenerate this creature.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Snake",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Landwalk",
+          "Regenerate",
+          "Islandwalk"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddm/49/river-boa?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1256,
+        "iid": 8014,
+        "name": "River Boa",
+        "handler": "manalinkeh_card_wall_of_brambles",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Runeclaw Bear": {
+      "oracle": {
+        "oracle_id": "ec49dfcf-d16d-4621-af4b-4a6f09043221",
+        "name": "Runeclaw Bear",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/197/runeclaw-bear?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10461,
+        "iid": 8117,
+        "name": "Runeclaw Bear",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Scaled Wurm": {
+      "oracle": {
+        "oracle_id": "009a8e38-74d0-4b4a-b8ca-62c9f3183531",
+        "name": "Scaled Wurm",
+        "oracle_text": "",
+        "mana_cost": "{7}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "7",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/178/scaled-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2085,
+        "iid": 8287,
+        "name": "Scaled Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Soratami Cloudskater": {
+      "oracle": {
+        "oracle_id": "ec6a09d2-d90a-4c3b-940b-659e471baf88",
+        "name": "Soratami Cloudskater",
+        "oracle_text": "Flying\n{2}, Return a land you control to its owner's hand: Draw a card, then discard a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Moonfolk Rogue",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/86/soratami-cloudskater?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7383,
+        "iid": 9013,
+        "name": "Soratami Cloudskater",
+        "handler": "manalinkeh_card_soratami_cloudskater",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Stone Rain": {
+      "oracle": {
+        "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+        "name": "Stone Rain",
+        "oracle_text": "Destroy target land.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/221/stone-rain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 236,
+        "iid": 9381,
+        "name": "Stone Rain",
+        "handler": "manalinkeh_card_ice_storm",
+        "kind": "card"
+      }
+    },
+    "Swords to Plowshares": {
+      "oracle": {
+        "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+        "name": "Swords to Plowshares",
+        "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api"
+      },
+      "registry": {
+        "csvid": 240,
+        "iid": 9616,
+        "name": "Swords to Plowshares",
+        "handler": "manalinkeh_card_swords_to_plowshares",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Witchbane Orb": {
+      "oracle": {
+        "oracle_id": "7411a8f4-b736-482f-886e-5fa671e94e0d",
+        "name": "Witchbane Orb",
+        "oracle_text": "When this artifact enters, destroy all Curses attached to you.\nYou have hexproof. (You can't be the target of spells or abilities your opponents control, including Aura spells.)",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/236/witchbane-orb?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12125,
+        "iid": 11040,
+        "name": "Witchbane Orb",
+        "handler": "manalinkeh_card_witchbane_orb",
+        "kind": "card"
+      }
+    },
+    "Zombify": {
+      "oracle": {
+        "oracle_id": "bb95db4d-5017-4121-bf79-d68476602d8c",
+        "name": "Zombify",
+        "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/187/zombify?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1258,
+        "iid": 11230,
+        "name": "Zombify",
+        "handler": "manalinkeh_card_breath_of_life",
+        "kind": "card"
+      }
+    },
+    "Insect": {
+      "oracle": {
+        "oracle_id": "ff591c1f-732b-432d-b458-4f19c8f707c5",
+        "name": "Insect",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Creature — Insect",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfdn/21/insect?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18770,
+        "iid": 4896,
+        "name": "Insect",
+        "handler": "manalinkeh_card_insect",
+        "kind": "card"
+      }
+    },
+    "Silverchase Fox": {
+      "oracle": {
+        "oracle_id": "f277b082-dfc8-45c6-bab5-b63cd218224c",
+        "name": "Silverchase Fox",
+        "oracle_text": "{1}{W}, Sacrifice this creature: Exile target enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Fox",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/106/silverchase-fox?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12071,
+        "iid": 8751,
+        "name": "Silverchase Fox",
+        "handler": "manalinkeh_card_silverchase_fox",
+        "kind": "card"
+      }
+    }
+  }
+}

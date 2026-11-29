@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Shallow Grave",
+  "csvid": 2605,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2605,
+        "kind": "top_exile",
+        "printed_cost": "{1}{B}",
+        "control_payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "effect_1",
+        "empty_0",
+        "top_changed_0",
+        "recast_fresh_0"
+      ]
+    }
+  ]
+}

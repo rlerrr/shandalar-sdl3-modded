@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "csvid": 2247,
+  "card": "Trade Caravan",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 2247,
+        "printed_cost": "{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a currency counter on this creature.\nRemove two currency counters from this creature: Untap target basic land. Activate only during an opponent's upkeep.",
+      "variants": [
+        "untap_0",
+        "countered_0",
+        "untap_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

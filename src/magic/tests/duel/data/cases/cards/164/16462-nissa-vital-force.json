@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 16462,
+  "card": "Nissa, Vital Force",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 16462,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "ability": "+1: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\n−3: Return target permanent card from your graveyard to your hand.\n−6: You get an emblem with \"Whenever a land you control enters, you may draw a card.\"",
+        "keywords": []
+      },
+      "oracle_text": "+1: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\n−3: Return target permanent card from your graveyard to your hand.\n−6: You get an emblem with \"Whenever a land you control enters, you may draw a card.\"",
+      "variants": [
+        "animate_0",
+        "animate_1",
+        "return_land_0",
+        "return_land_1",
+        "return_artifact_0",
+        "return_artifact_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "foe_land_only_0",
+        "foe_land_only_1",
+        "emblem_accept_0",
+        "emblem_accept_1",
+        "emblem_decline_0",
+        "emblem_foe_0",
+        "emblem_foe_1"
+      ]
+    }
+  ]
+}

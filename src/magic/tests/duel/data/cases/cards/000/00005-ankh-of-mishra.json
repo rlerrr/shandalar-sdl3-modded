@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Ankh of Mishra",
+  "csvid": 5,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 5,
+        "printed_cost": "{2}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "prevented_0",
+        "source_gone_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "prevented_1",
+        "source_gone_1"
+      ],
+      "oracle_text": "Whenever a land enters, this artifact deals 2 damage to that land's controller."
+    }
+  ]
+}

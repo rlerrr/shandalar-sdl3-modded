@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Death's Approach",
+  "csvid": 12921,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12921,
+        "printed_cost": "{B}",
+        "model": "recipient_grave"
+      },
+      "variants": [
+        "recipient_grave_0",
+        "recipient_grave_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "zero_grave_0",
+        "zero_grave_1",
+        "own_host_0",
+        "own_host_1",
+        "noncreature_grave_0",
+        "noncreature_grave_1",
+        "extra_creature_0",
+        "extra_creature_1",
+        "other_controller_grave_0",
+        "other_controller_grave_1",
+        "lethal_count_0",
+        "lethal_count_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets -X/-X, where X is the number of creature cards in its controller's graveyard."
+    }
+  ]
+}

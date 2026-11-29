@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "See the Unwritten",
+  "csvid": 14374,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 14374,
+        "source_cost": "{4}{G}{G}",
+        "whole_clauses": [
+          "Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. Put the rest into your graveyard.",
+          "Ferocious \u2014 If you control a creature with power 4 or greater, you may put two creature cards onto the battlefield instead of one."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. Put the rest into your graveyard.\nFerocious \u2014 If you control a creature with power 4 or greater, you may put two creature cards onto the battlefield instead of one.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "power_three_0",
+        "power_three_1",
+        "power_four_0",
+        "power_four_1",
+        "grown_0",
+        "grown_1",
+        "lost_ferocious_0",
+        "lost_ferocious_1",
+        "entry_four_0",
+        "entry_four_1",
+        "decline_0",
+        "decline_1",
+        "ferocious_decline_0",
+        "ferocious_decline_1",
+        "no_creature_0",
+        "no_creature_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

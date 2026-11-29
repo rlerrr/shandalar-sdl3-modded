@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Assault Suit",
+  "csvid": 14442,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 14442,
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.\nAt the beginning of each opponent's upkeep, you may have that player gain control of equipped creature until end of turn. If you do, untap it.\nEquip {3}",
+      "variants": [
+        "haste_0",
+        "haste_1",
+        "loan_0",
+        "loan_1",
+        "expiry_0",
+        "expiry_1",
+        "loaned_walker_0",
+        "loaned_walker_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "decline_0",
+        "unequipped_0",
+        "unequipped_1"
+      ]
+    }
+  ]
+}

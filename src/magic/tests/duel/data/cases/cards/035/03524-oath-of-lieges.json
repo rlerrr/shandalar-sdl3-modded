@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Oath of Lieges",
+  "csvid": 3524,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 3524,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player chooses target player who controls more lands than they do and is their opponent. The first player may search their library for a basic land card, put that card onto the battlefield, then shuffle.",
+      "variants": [
+        "owner_search_0",
+        "owner_search_1",
+        "enemy_search_0",
+        "enemy_search_1",
+        "equal_0",
+        "equal_1",
+        "decline_0",
+        "decline_1",
+        "shroud_0",
+        "shroud_1"
+      ]
+    }
+  ]
+}

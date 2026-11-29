@@ -73,9 +73,9 @@ void duel_host_checkpoint(const char *operation)
     duel_host_fail(operation);
 }
 static int choose_with_policy(DuelChoiceKind kind, int player, const char *prompt,
-                     int count, const int *cards, int *card, int must_select, const int *legal, int allow_cancel)
+                     int count, const int *cards, int *card, int must_select, const int *legal, int allow_cancel, int source_csvid)
 {
-  DuelChoiceRequest request = {kind, player, prompt, count, cards, must_select, legal, allow_cancel};
+  DuelChoiceRequest request = {kind, player, prompt, count, cards, must_select, legal, allow_cancel, source_csvid};
   DuelChoiceAnswer answer = {-1, -1};
   duel_host_checkpoint("execution budget exhausted during input");
   if (!host.choose || !host.choose(host.context, &request, &answer))
@@ -91,16 +91,16 @@ static int choose_with_policy(DuelChoiceKind kind, int player, const char *promp
 int duel_host_choose(DuelChoiceKind kind, int player, const char *prompt,
                      int count, const int *cards, int *card)
 {
-  return choose_with_policy(kind,player,prompt,count,cards,card,-1,NULL,-1);
+  return choose_with_policy(kind,player,prompt,count,cards,card,-1,NULL,-1,-1);
 }
 int duel_host_choose_zone(int player, const char *prompt, int count,
                           const int *cards, int must_select, const int *legal)
 {
-  return choose_with_policy(DUEL_CHOICE_ZONE,player,prompt,count,cards,NULL,!!must_select,legal,-1);
+  return choose_with_policy(DUEL_CHOICE_ZONE,player,prompt,count,cards,NULL,!!must_select,legal,-1,-1);
 }
 int duel_host_choose_target(int player, const char *prompt, int allow_cancel, int *card)
 {
-  return choose_with_policy(DUEL_CHOICE_TARGET,player,prompt,0,NULL,card,-1,NULL,allow_cancel & 3);
+  return choose_with_policy(DUEL_CHOICE_TARGET,player,prompt,0,NULL,card,-1,NULL,allow_cancel & 3,-1);
 }
 int duel_host_random(void)
 {
@@ -116,3 +116,7 @@ int duel_host_random(void)
 uint32_t duel_host_clock(void) { duel_host_checkpoint("execution budget exhausted during clock polling"); return ++state.ticks; }
 DuelHostState duel_host_capture(void) { return state; }
 void duel_host_restore(DuelHostState value) { state = value; }
+
+int duel_host_choose_dialog(int player, const char *prompt, int source_csvid) {
+  return choose_with_policy(DUEL_CHOICE_DIALOG,player,prompt,0,NULL,NULL,-1,NULL,-1,source_csvid);
+}

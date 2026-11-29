@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Counterbalance",
+  "csvid": 8352,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 8352,
+        "role": "balance",
+        "printed_mana_cost": "{U}{U}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, you may reveal the top card of your library. If you do, counter that spell if it has the same mana value as the revealed card.",
+      "variants": [
+        "match_0",
+        "match_1",
+        "mismatch_0",
+        "mismatch_1",
+        "own_spell_0",
+        "own_spell_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "empty_library_0",
+        "empty_library_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

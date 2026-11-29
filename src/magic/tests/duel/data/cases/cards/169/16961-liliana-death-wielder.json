@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Liliana, Death Wielder",
+  "csvid": 16961,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 16961,
+        "cost": [
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "+2: Put a -1/-1 counter on up to one target creature.\n−3: Destroy target creature with a -1/-1 counter on it.\n−10: Return all creature cards from your graveyard to the battlefield.",
+      "variants": [
+        "counter_one_0",
+        "counter_one_1",
+        "counter_zero_0",
+        "counter_zero_1",
+        "destroy_marked_0",
+        "destroy_marked_1",
+        "ultimate_all_0",
+        "ultimate_all_1"
+      ]
+    }
+  ]
+}

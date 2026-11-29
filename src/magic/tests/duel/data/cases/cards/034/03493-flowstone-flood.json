@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 3493,
+  "card": "Flowstone Flood",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 3493,
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "buyback_cost": "Pay 3 life and discard a card at random.",
+        "buyback_payment": null,
+        "oracle_text": "Buyback—Pay 3 life, Discard a card at random. (You may pay 3 life and discard a card at random in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target land.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ]
+      },
+      "oracle_text": "Buyback—Pay 3 life, Discard a card at random. (You may pay 3 life and discard a card at random in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target land.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "counter_0",
+        "recast_0",
+        "normal_1",
+        "no_discard_0",
+        "nonbasic_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Hull Breach",
+  "csvid": 5244,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 5244,
+        "source_cost": "{R}{G}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target artifact.",
+          "• Destroy target enchantment.",
+          "• Destroy target artifact and target enchantment."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Destroy target artifact and target enchantment.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "both_0",
+        "both_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "lost_enchantment_0",
+        "lost_enchantment_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

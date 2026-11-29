@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Ironclaw Curse",
+  "csvid": 2214,
+  "recipes": [
+    {
+      "family": "attachment_attack_and_block_requirements",
+      "version": 2,
+      "params": {
+        "csvid": 2214,
+        "printed_cost": "{R}",
+        "model": "below_equal_block_boundary"
+      },
+      "variants": [
+        "below_equal_block_boundary_0",
+        "below_equal_block_boundary_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "above_boundary_0",
+        "above_boundary_1",
+        "grow_host_0",
+        "grow_host_1",
+        "grow_attacker_0",
+        "grow_attacker_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets -0/-1.\nEnchanted creature can't block creatures with power equal to or greater than the enchanted creature's toughness."
+    }
+  ]
+}

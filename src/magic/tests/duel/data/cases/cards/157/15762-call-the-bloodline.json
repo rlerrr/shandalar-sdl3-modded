@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Call the Bloodline",
+  "csvid": 15762,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 15762,
+        "mana_cost": "{1}{B}",
+        "token": {
+          "name": "Vampire Knight",
+          "power": 1,
+          "toughness": 1,
+          "color": 2,
+          "artifact": false,
+          "subtype": "Vampire Knight",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{1}, Discard a card: Create a 1/1 black Vampire Knight creature token with lifelink. Activate only once each turn.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "once_0",
+        "once_1",
+        "lifelink_0",
+        "lifelink_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

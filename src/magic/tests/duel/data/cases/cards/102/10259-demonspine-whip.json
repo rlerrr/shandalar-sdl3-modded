@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Demonspine Whip",
+  "csvid": 10259,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 10259,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "{X}: Equipped creature gets +X/+0 until end of turn.\nEquip {1}",
+      "variants": [
+        "x_three_0",
+        "x_three_1",
+        "x_zero_0",
+        "x_zero_1",
+        "repeat_0",
+        "repeat_1",
+        "retarget_0",
+        "retarget_1",
+        "unequipped_0",
+        "unequipped_1",
+        "opposing_host_0",
+        "opposing_host_1"
+      ]
+    }
+  ]
+}

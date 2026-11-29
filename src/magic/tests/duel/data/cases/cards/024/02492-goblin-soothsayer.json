@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Goblin Soothsayer",
+  "csvid": 2492,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2492,
+        "printed_mana": "{R}",
+        "rules": "{R}, {T}, Sacrifice a Goblin: Red creatures get +1/+1 until end of turn."
+      },
+      "oracle_text": "{R}, {T}, Sacrifice a Goblin: Red creatures get +1/+1 until end of turn.",
+      "variants": [
+        "self_global_0",
+        "self_global_1",
+        "other_global_0",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

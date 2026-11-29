@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Transluminant",
+  "csvid": 7990,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 7990,
+        "mana_cost": "{1}{G}",
+        "token": {
+          "name": "Spirit",
+          "power": 1,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Spirit",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{W}, Sacrifice this creature: Create a 1/1 white Spirit creature token with flying at the beginning of the next end step.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "delayed_0",
+        "delayed_1",
+        "offturn_0",
+        "offturn_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

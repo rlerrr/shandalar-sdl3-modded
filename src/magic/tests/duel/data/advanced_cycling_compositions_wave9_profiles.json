@@ -1,0 +1,970 @@
+{
+  "sources": {
+    "Astral Slide": {
+      "oracle": {
+        "oracle_id": "70f14b10-8129-4249-a267-8b4be5d9befa",
+        "name": "Astral Slide",
+        "oracle_text": "Whenever a player cycles a card, you may exile target creature. If you do, return that card to the battlefield under its owner's control at the beginning of the next end step.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/13/astral-slide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6053,
+        "iid": 685,
+        "name": "Astral Slide",
+        "handler": "manalinkeh_card_astral_slide",
+        "kind": "card"
+      }
+    },
+    "Dirge of Dread": {
+      "oracle": {
+        "oracle_id": "be7b16ef-32aa-40d5-b287-c5e79d52d6b9",
+        "name": "Dirge of Dread",
+        "oracle_text": "All creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)\nCycling {1}{B} ({1}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, you may have target creature gain fear until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/86/dirge-of-dread?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6115,
+        "iid": 2558,
+        "name": "Dirge of Dread",
+        "handler": "manalinkeh_card_dirge_of_the_dread",
+        "kind": "card"
+      }
+    },
+    "Invigorating Boon": {
+      "oracle": {
+        "oracle_id": "d00329c2-e65c-4774-83cd-d68e1d1a6e31",
+        "name": "Invigorating Boon",
+        "oracle_text": "Whenever a player cycles a card, you may put a +1/+1 counter on target creature.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/164/invigorating-boon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6186,
+        "iid": 4931,
+        "name": "Invigorating Boon",
+        "handler": "manalinkeh_card_invigorating_boon",
+        "kind": "card"
+      }
+    },
+    "Krosan Tusker": {
+      "oracle": {
+        "oracle_id": "82406175-63b3-4972-be8b-db0e70c908cb",
+        "name": "Krosan Tusker",
+        "oracle_text": "Cycling {2}{G} ({2}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card, reveal that card, put it into your hand, then shuffle. (Do this before you draw.)",
+        "mana_cost": "{5}{G}{G}",
+        "type_line": "Creature — Boar Beast",
+        "power": "6",
+        "toughness": "5",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/302/krosan-tusker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6196,
+        "iid": 5405,
+        "name": "Krosan Tusker",
+        "handler": "manalinkeh_card_krosan_tusker",
+        "kind": "card"
+      }
+    },
+    "Lightning Rift": {
+      "oracle": {
+        "oracle_id": "ac3fb7ef-709c-40be-a75b-1b438708388d",
+        "name": "Lightning Rift",
+        "oracle_text": "Whenever a player cycles a card, you may pay {1}. If you do, this enchantment deals 2 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/129/lightning-rift?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6199,
+        "iid": 5608,
+        "name": "Lightning Rift",
+        "handler": "manalinkeh_card_invigorating_boon",
+        "kind": "card"
+      }
+    },
+    "Homing Sliver": {
+      "oracle": {
+        "oracle_id": "34b4d137-780b-446c-8cdd-fd1673180971",
+        "name": "Homing Sliver",
+        "oracle_text": "Each Sliver card in each player's hand has slivercycling {3}.\nSlivercycling {3} ({3}, Discard this card: Search your library for a Sliver card, reveal it, put it into your hand, then shuffle.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Typecycling",
+          "Cycling",
+          "Slivercycling"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/171/homing-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8944,
+        "iid": 4619,
+        "name": "Homing Sliver",
+        "handler": "manalinkeh_card_homing_sliver",
+        "kind": "card"
+      }
+    },
+    "Street Wraith": {
+      "oracle": {
+        "oracle_id": "bd7867f4-4f58-49c2-9c24-a124dfdb506d",
+        "name": "Street Wraith",
+        "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nCycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Wraith",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Landwalk",
+          "Swampwalk",
+          "Cycling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/102/street-wraith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9033,
+        "iid": 9440,
+        "name": "Street Wraith",
+        "handler": "manalinkeh_card_street_wraith",
+        "kind": "card"
+      }
+    },
+    "Resounding Silence": {
+      "oracle": {
+        "oracle_id": "6eefa487-1542-4d24-80bd-4893d9d908c8",
+        "name": "Resounding Silence",
+        "oracle_text": "Exile target attacking creature.\nCycling {5}{G}{W}{U} ({5}{G}{W}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, exile up to two target attacking creatures.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/22/resounding-silence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10044,
+        "iid": 7859,
+        "name": "Resounding Silence",
+        "handler": "manalinkeh_card_resounding_silence",
+        "kind": "card"
+      }
+    },
+    "Shefet Monitor": {
+      "oracle": {
+        "oracle_id": "14f081bb-dd7a-4419-af9b-f75d91e1a6d0",
+        "name": "Shefet Monitor",
+        "oracle_text": "Cycling {3}{G} ({3}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card or a Desert card, put it onto the battlefield, then shuffle. (Do this before you draw.)",
+        "mana_cost": "{5}{G}",
+        "type_line": "Creature — Lizard",
+        "power": "6",
+        "toughness": "5",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/186/shefet-monitor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17023,
+        "iid": 17117,
+        "name": "Shefet Monitor",
+        "handler": "manalinkeh_card_shefet_monitor",
+        "kind": "card"
+      }
+    },
+    "Abandoned Sarcophagus": {
+      "oracle": {
+        "oracle_id": "a051dee0-60c8-4f58-84cb-55460c097115",
+        "name": "Abandoned Sarcophagus",
+        "oracle_text": "You may cast spells that have a cycling ability from your graveyard.\nIf a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/236/abandoned-sarcophagus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17074,
+        "iid": 17168,
+        "name": "Abandoned Sarcophagus",
+        "handler": "manalinkeh_card_abandoned_sarcophagus",
+        "kind": "card"
+      }
+    },
+    "Hollow One": {
+      "oracle": {
+        "oracle_id": "b9e4d34a-ba91-4ad6-b886-daeeda6c9498",
+        "name": "Hollow One",
+        "oracle_text": "This spell costs {2} less to cast for each card you've cycled or discarded this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "mana_cost": "{5}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hou/163/hollow-one?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17150,
+        "iid": 17244,
+        "name": "Hollow One",
+        "handler": "manalinkeh_card_hollow_one",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Badlands": {
+      "oracle": {
+        "oracle_id": "13ff3222-91cb-4796-a34e-899ed817694c",
+        "name": "Badlands",
+        "oracle_text": "({T}: Add {B} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land — Swamp Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/291/badlands?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9,
+        "iid": 5,
+        "name": "Badlands",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Desert": {
+      "oracle": {
+        "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+        "name": "Desert",
+        "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+        "mana_cost": "",
+        "type_line": "Land — Desert",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/233/desert?utm_source=api"
+      },
+      "registry": {
+        "csvid": 407,
+        "iid": 2462,
+        "name": "Desert",
+        "handler": "manalinkeh_card_desert2",
+        "kind": "card"
+      }
+    },
+    "Desert Cerodon": {
+      "oracle": {
+        "oracle_id": "6ad18589-ece4-4809-80f6-6764d2822372",
+        "name": "Desert Cerodon",
+        "oracle_text": "Cycling {R} ({R}, Discard this card: Draw a card.)",
+        "mana_cost": "{5}{R}",
+        "type_line": "Creature — Beast",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/128/desert-cerodon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16886,
+        "iid": 16980,
+        "name": "Desert Cerodon",
+        "handler": "manalinkeh_card_desert_cerodon",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Expunge": {
+      "oracle": {
+        "oracle_id": "4b1fee86-360d-41d8-9238-eff216376732",
+        "name": "Expunge",
+        "oracle_text": "Destroy target nonartifact, nonblack creature. It can't be regenerated.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/118/expunge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3764,
+        "iid": 3202,
+        "name": "Expunge",
+        "handler": "manalinkeh_card_expunge",
+        "kind": "card"
+      }
+    },
+    "Fluctuator": {
+      "oracle": {
+        "oracle_id": "5ed0c7cc-9969-4387-90f8-3084dd18026b",
+        "name": "Fluctuator",
+        "oracle_text": "Cycling abilities you activate cost {2} less to activate.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/241/fluctuator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3771,
+        "iid": 3552,
+        "name": "Fluctuator",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lava Dart": {
+      "oracle": {
+        "oracle_id": "e48891e3-30a2-4fc8-a858-cec33c6e4ab5",
+        "name": "Lava Dart",
+        "oracle_text": "Lava Dart deals 1 damage to any target.\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh1/134/lava-dart?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5967,
+        "iid": 5489,
+        "name": "Lava Dart",
+        "handler": "manalinkeh_card_lava_dart",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plated Sliver": {
+      "oracle": {
+        "oracle_id": "89d9641c-84a4-41df-af1f-5b552305e895",
+        "name": "Plated Sliver",
+        "oracle_text": "All Sliver creatures get +0/+1.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lgn/19/plated-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1385,
+        "iid": 7264,
+        "name": "Plated Sliver",
+        "handler": "manalinkeh_card_plated_sliver",
+        "kind": "card"
+      }
+    },
+    "Scathe Zombies": {
+      "oracle": {
+        "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+        "name": "Scathe Zombies",
+        "oracle_text": "",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/175/scathe-zombies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 214,
+        "iid": 8302,
+        "name": "Scathe Zombies",
+        "handler": "card_scathe_zombies",
+        "kind": "card"
+      }
+    },
+    "Suppression Field": {
+      "oracle": {
+        "oracle_id": "63439f19-01e5-4ae1-9841-90493d62d0c8",
+        "name": "Suppression Field",
+        "oracle_text": "Activated abilities cost {2} more to activate unless they're mana abilities.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/31/suppression-field?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7975,
+        "iid": 9555,
+        "name": "Suppression Field",
+        "handler": "manalinkeh_card_suppression_field",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Taiga": {
+      "oracle": {
+        "oracle_id": "22e3cf1d-3559-4ce1-954c-8dc815342979",
+        "name": "Taiga",
+        "oracle_text": "({T}: Add {R} or {G}.)",
+        "mana_cost": "",
+        "type_line": "Land — Mountain Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/317/taiga?utm_source=api"
+      },
+      "registry": {
+        "csvid": 241,
+        "iid": 10,
+        "name": "Taiga",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Thought Scour": {
+      "oracle": {
+        "oracle_id": "83101ba8-a569-4827-8c53-9ca0dfcd59a7",
+        "name": "Thought Scour",
+        "oracle_text": "Target player mills two cards.\nDraw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/65/thought-scour?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12276,
+        "iid": 9920,
+        "name": "Thought Scour",
+        "handler": "manalinkeh_card_thought_scour",
+        "kind": "card"
+      }
+    },
+    "Tireless Tribe": {
+      "oracle": {
+        "oracle_id": "5dfbcdb4-d2ad-477d-b37d-db4725410b27",
+        "name": "Tireless Tribe",
+        "oracle_text": "Discard a card: This creature gets +0/+4 until end of turn.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Nomad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/56/tireless-tribe?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5737,
+        "iid": 10046,
+        "name": "Tireless Tribe",
+        "handler": "manalinkeh_card_tireless_tribe",
+        "kind": "card"
+      }
+    },
+    "Winged Sliver": {
+      "oracle": {
+        "oracle_id": "24e96682-14ca-4a62-a920-2d686c8a5dbf",
+        "name": "Winged Sliver",
+        "oracle_text": "All Sliver creatures have flying.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/860/winged-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1392,
+        "iid": 11014,
+        "name": "Winged Sliver",
+        "handler": "manalinkeh_card_winged_sliver",
+        "kind": "card"
+      }
+    }
+  }
+}

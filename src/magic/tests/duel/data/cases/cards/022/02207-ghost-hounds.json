@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Ghost Hounds",
+  "csvid": 2207,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2207,
+        "mana_cost": "{1}{B}",
+        "keywords": [
+          "Vigilance"
+        ],
+        "mechanism": "audited_2207"
+      },
+      "oracle_text": "Vigilance\nWhenever this creature blocks or becomes blocked by a white creature, this creature gains first strike until end of turn.",
+      "variants": [
+        "white_attack_0",
+        "white_attack_1",
+        "nonwhite_attack_0",
+        "nonwhite_attack_1",
+        "white_block_0",
+        "white_block_1",
+        "nonwhite_block_0",
+        "nonwhite_block_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

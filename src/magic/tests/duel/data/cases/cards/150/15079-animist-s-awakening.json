@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Animist's Awakening",
+  "csvid": 15079,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 15079,
+        "source_cost": "{X}{G}",
+        "whole_clauses": [
+          "Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order.",
+          "Spell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, untap those lands."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order.\nSpell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, untap those lands.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "mastery_0",
+        "mastery_1",
+        "one_spell_0",
+        "one_spell_1",
+        "foreign_mastery_0",
+        "foreign_mastery_1",
+        "zero_0",
+        "zero_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

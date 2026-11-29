@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "March from the Tomb",
+  "csvid": 15373,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15373,
+        "kind": "ally_budget",
+        "printed_cost": "{3}{W}{B}",
+        "control_payment": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "control_X": null,
+        "clauses": [
+          "Return any number of target Ally creature cards with total mana value 8 or less from your graveyard to the battlefield."
+        ]
+      },
+      "oracle_text": "Return any number of target Ally creature cards with total mana value 8 or less from your graveyard to the battlefield.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "zero_0",
+        "one_0",
+        "grave_removed_0",
+        "filter_0"
+      ]
+    }
+  ]
+}

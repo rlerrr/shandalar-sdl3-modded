@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Hua Tuo, Honored Physician",
+  "csvid": 4333,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4333,
+        "mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "{T}: Put target creature card from your graveyard on top of your library. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "before_attackers_top_legend_0",
+        "mirror_1",
+        "typed_filters_0",
+        "empty_library_0",
+        "sick_0",
+        "opponent_turn_0",
+        "after_attackers_0",
+        "tapped_again_0",
+        "countered_0",
+        "target_lost_0",
+        "grave_shift_0",
+        "source_lost_0"
+      ]
+    }
+  ]
+}

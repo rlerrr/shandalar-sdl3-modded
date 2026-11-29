@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Vow of Malice",
+  "csvid": 11737,
+  "recipes": [
+    {
+      "family": "aura_controller_role_rules",
+      "version": 2,
+      "params": {
+        "csvid": 11737,
+        "printed_cost": "{2}{B}",
+        "whole_clauses": [
+          "Enchant creature",
+          "Enchanted creature gets +2/+2, has intimidate, and can't attack you or planeswalkers you control. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+        ],
+        "control_model": "paid_aura_controller_roles"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2, has intimidate, and can't attack you or planeswalkers you control. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "variants": [
+        "paid_role_0",
+        "intimidate_blue_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "shroud_rejected_0",
+        "hexproof_rejected_0",
+        "host_bounced_0",
+        "host_killed_0",
+        "cleanup_0",
+        "aura_control_change_0",
+        "own_host_0",
+        "aura_lifecycle_0",
+        "countered_0",
+        "lost_target_0",
+        "entry_replay_0",
+        "intimidate_red_0",
+        "intimidate_artifact_0",
+        "intimidate_black_0",
+        "intimidate_green_0",
+        "intimidate_white_0",
+        "removed_intimidate_0"
+      ]
+    }
+  ]
+}

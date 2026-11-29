@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Militia's Pride",
+  "csvid": 9211,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 9211,
+        "mana_cost": "{1}{W}",
+        "mechanism": "audited_combat_9211"
+      },
+      "oracle_text": "Whenever a nontoken creature you control attacks, you may pay {W}. If you do, create a 1/1 white Kithkin Soldier creature token that's tapped and attacking.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "no_mana_0",
+        "no_mana_1",
+        "token_attack_0",
+        "token_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

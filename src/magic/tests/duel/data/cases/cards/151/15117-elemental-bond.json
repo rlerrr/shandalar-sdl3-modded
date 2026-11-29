@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Elemental Bond",
+  "csvid": 15117,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 15117,
+        "printed_cost": "{2}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "below_threshold_0",
+        "threshold_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "below_threshold_1",
+        "threshold_1"
+      ],
+      "oracle_text": "Whenever a creature you control with power 3 or greater enters, draw a card."
+    }
+  ]
+}

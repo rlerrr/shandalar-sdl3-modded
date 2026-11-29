@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Mage-Ring Network",
+  "csvid": 15176,
+  "recipes": [
+    {
+      "family": "finite_land_resource_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 15176,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{1}, {T}: Put a storage counter on this land.",
+          "{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way."
+        ],
+        "effect": "storage",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}, {T}: Put a storage counter on this land.\n{T}, Remove any number of storage counters from this land: Add {C} for each storage counter removed this way.",
+      "variants": [
+        "play_mana_0",
+        "play_mana_1",
+        "store_exact_one_0",
+        "store_exact_one_1",
+        "store_with_reserve_0",
+        "store_with_reserve_1",
+        "entry_0",
+        "entry_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "no_use_untap_0",
+        "no_use_untap_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "accumulate_three_0",
+        "accumulate_three_1",
+        "remove_partial_0",
+        "remove_partial_1",
+        "remove_zero_0",
+        "remove_zero_1",
+        "colorless_preserves_storage_0",
+        "colorless_preserves_storage_1",
+        "zero_no_counter_0",
+        "zero_no_counter_1"
+      ]
+    }
+  ]
+}

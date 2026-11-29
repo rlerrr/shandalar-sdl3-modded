@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Squeaking Pie Sneak",
+  "csvid": 9271,
+  "recipes": [
+    {
+      "family": "typed_hand_reveal_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9271,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, reveal a Goblin card from your hand or pay {3}.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "no_buddy_pay_0",
+        "no_buddy_pay_1",
+        "choose_pay_0",
+        "choose_pay_1",
+        "choose_reveal_0",
+        "choose_reveal_1",
+        "no_buddy_short_0",
+        "no_buddy_short_1",
+        "colored_short_0",
+        "colored_short_1",
+        "countered_0",
+        "countered_1",
+        "duplicate_reveal_0",
+        "duplicate_reveal_1",
+        "fear_ground_0",
+        "fear_ground_1",
+        "fear_artifact_0",
+        "fear_artifact_1",
+        "fear_black_0",
+        "fear_black_1"
+      ]
+    }
+  ]
+}

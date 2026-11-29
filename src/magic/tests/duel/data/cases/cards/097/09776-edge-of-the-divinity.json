@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "card": "Edge of the Divinity",
+  "csvid": 9776,
+  "recipes": [
+    {
+      "family": "aura_recipient_color_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9776,
+        "printed_cost": "{W/B}",
+        "model": "white_plus1plus2_black_plus2plus1",
+        "mana_options": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "pay_alternate_0",
+        "white_only_0",
+        "black_only_0",
+        "both_colors_0",
+        "neither_color_0",
+        "colorless_0",
+        "color_change_0",
+        "color_restore_0",
+        "combat_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "pay_alternate_1",
+        "white_only_1",
+        "black_only_1",
+        "both_colors_1",
+        "neither_color_1",
+        "colorless_1",
+        "color_change_1",
+        "color_restore_1",
+        "combat_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is white, it gets +1/+2.\nAs long as enchanted creature is black, it gets +2/+1."
+    }
+  ]
+}

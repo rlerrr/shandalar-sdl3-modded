@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Galvanic Alchemist",
+  "csvid": 12373,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 12373,
+        "oracle_cost": "{2}{U}",
+        "clauses": [
+          "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)",
+          "As long as this creature is paired with another creature, each of those creatures has \"{2}{U}: Untap this creature.\""
+        ],
+        "model": "real_soulbond_both_untap"
+      },
+      "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as this creature is paired with another creature, each of those creatures has \"{2}{U}: Untap this creature.\"",
+      "variants": [
+        "self_0",
+        "self_1",
+        "partner_0",
+        "partner_1",
+        "unpaired_0",
+        "unpaired_1",
+        "short_0",
+        "short_1",
+        "partner_lost_0",
+        "partner_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

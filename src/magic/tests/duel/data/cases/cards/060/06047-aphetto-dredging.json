@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Aphetto Dredging",
+  "csvid": 6047,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 6047,
+        "kind": "subtype",
+        "printed_cost": "{3}{B}",
+        "normal_mana": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Return up to three target creature cards of the creature type of your choice from your graveyard to your hand."
+        ]
+      },
+      "oracle_text": "Return up to three target creature cards of the creature type of your choice from your graveyard to your hand.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "one_0",
+        "zero_0",
+        "kindred_0",
+        "three_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Karplusan Wolverine",
+  "csvid": 8395,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8395,
+        "mana_cost": "{R}",
+        "mechanism": "blocked_optional_any_target_damage"
+      },
+      "oracle_text": "Whenever this creature becomes blocked, you may have it deal 1 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "decline_0",
+        "decline_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

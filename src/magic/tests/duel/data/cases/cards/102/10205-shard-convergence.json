@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Shard Convergence",
+  "csvid": 10205,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 10205,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Search your library for a Plains card, an Island card, a Swamp card, and a Mountain card. Reveal those cards, put them into your hand, then shuffle.",
+      "variants": [
+        "four_types_0",
+        "four_types_1",
+        "nonbasic_types_0",
+        "nonbasic_types_1",
+        "missing_types_0",
+        "missing_types_1",
+        "decline_all_0",
+        "decline_all_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Glyph of Destruction",
+  "csvid": 652,
+  "recipes": [
+    {
+      "family": "receiver_damage_prevention_riders",
+      "version": 2,
+      "params": {
+        "csvid": 652,
+        "printed_cost": "{R}",
+        "whole_clauses": [
+          "Target blocking Wall you control gets +10/+0 until end of combat. Prevent all damage that would be dealt to it this turn. Destroy it at the beginning of the next end step."
+        ],
+        "model": "paid_receiver_prevention_riders"
+      },
+      "oracle_text": "Target blocking Wall you control gets +10/+0 until end of combat. Prevent all damage that would be dealt to it this turn. Destroy it at the beginning of the next end step.",
+      "variants": [
+        "blocking_wall_0",
+        "route_0",
+        "route_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "not_blocking_0",
+        "not_blocking_1",
+        "foreign_wall_0",
+        "foreign_wall_1",
+        "non_wall_0",
+        "non_wall_1",
+        "postcombat_shield_0",
+        "postcombat_shield_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

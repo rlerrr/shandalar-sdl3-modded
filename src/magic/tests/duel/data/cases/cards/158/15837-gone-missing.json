@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gone Missing",
+  "csvid": 15837,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15837,
+        "printed_mana": "{4}{U}",
+        "rules": "Put target permanent on top of its owner's library.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Put target permanent on top of its owner's library.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "enemy_permanent_0",
+        "enemy_permanent_1",
+        "foreign_top_0",
+        "foreign_top_1",
+        "land_target_0",
+        "land_target_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

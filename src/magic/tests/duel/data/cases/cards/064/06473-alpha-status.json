@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Alpha Status",
+  "csvid": 6473,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 6473,
+        "printed_cost": "{2}{G}",
+        "model": "other_shared_type_global"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "own_shared_0",
+        "foreign_shared_0",
+        "shared_both_sides_0",
+        "multiple_types_once_0",
+        "noncreature_kindred_0",
+        "enter_shared_0",
+        "remove_shared_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "own_shared_1",
+        "foreign_shared_1",
+        "shared_both_sides_1",
+        "multiple_types_once_1",
+        "noncreature_kindred_1",
+        "enter_shared_1",
+        "remove_shared_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 for each other creature on the battlefield that shares a creature type with it."
+    }
+  ]
+}

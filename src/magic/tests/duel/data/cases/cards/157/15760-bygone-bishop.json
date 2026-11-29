@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Bygone Bishop",
+  "csvid": 15760,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15760,
+        "printed_mana": "{2}{W}",
+        "rules": "Flying\nWhenever you cast a creature spell with mana value 3 or less, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Flying\nWhenever you cast a creature spell with mana value 3 or less, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "small_creature_0",
+        "small_creature_1",
+        "three_creature_0",
+        "three_creature_1",
+        "large_creature_0",
+        "large_creature_1",
+        "opposing_creature_0",
+        "opposing_creature_1",
+        "noncreature_0",
+        "noncreature_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

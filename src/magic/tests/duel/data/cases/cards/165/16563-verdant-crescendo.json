@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Verdant Crescendo",
+  "csvid": 16563,
+  "recipes": [
+    {
+      "family": "named_planeswalker_companion_search_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16563,
+        "printed_cost": "{3}{G}",
+        "whole_clauses": [
+          "Search your library for a basic land card and put it onto the battlefield tapped. Search your library and graveyard for a card named Nissa, Nature's Artisan, reveal it, put it into your hand, then shuffle."
+        ],
+        "companion": "Nissa, Nature's Artisan",
+        "control_model": "paid_primary_and_named_library_hand_search"
+      },
+      "oracle_text": "Search your library for a basic land card and put it onto the battlefield tapped. Search your library and graveyard for a card named Nissa, Nature's Artisan, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "tapped_basic_named_0",
+        "named_filter_0",
+        "named_absent_0",
+        "search_none_0",
+        "buffer_0",
+        "replay_0",
+        "missing_basic_0",
+        "last_basic_0",
+        "short_color_0",
+        "short_generic_0",
+        "countered_0",
+        "short_color_1",
+        "short_generic_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

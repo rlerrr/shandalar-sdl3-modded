@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Shadow Rift",
+  "csvid": 3274,
+  "recipes": [
+    {
+      "family": "targeted_creature_cantrip_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3274,
+        "kind": "shadow",
+        "printed_cost": "{U}",
+        "target": "one_required_creature",
+        "target_controller": "either",
+        "draw": 1,
+        "clauses": [
+          "Target creature gains shadow until end of turn. (It can block or be blocked by only creatures with shadow.)\nDraw a card."
+        ]
+      },
+      "oracle_text": "Target creature gains shadow until end of turn. (It can block or be blocked by only creatures with shadow.)\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "hexproof_0",
+        "foreign_1",
+        "cleanup_0",
+        "replay_0",
+        "one_card_0",
+        "opponent_target_0",
+        "ground_attack_0",
+        "ground_attack_1",
+        "shadow_block_0",
+        "normal_defend_0",
+        "shadow_defend_1",
+        "expiry_0",
+        "late_entry_0"
+      ]
+    }
+  ]
+}

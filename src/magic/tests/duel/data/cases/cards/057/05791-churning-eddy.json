@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Churning Eddy",
+  "csvid": 5791,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5791,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Return target creature and target land to their owners' hands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target creature and target land to their owners' hands.",
+      "variants": [
+        "two_types_0",
+        "two_types_1",
+        "own_land_0",
+        "own_land_1",
+        "same_object_0",
+        "same_object_1",
+        "lost_first_0",
+        "lost_first_1",
+        "lost_second_0",
+        "lost_second_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

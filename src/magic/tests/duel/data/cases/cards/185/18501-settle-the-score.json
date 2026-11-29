@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Settle the Score",
+  "csvid": 18501,
+  "recipes": [
+    {
+      "family": "targeted_creature_exile_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 18501,
+        "kind": "loyalty",
+        "printed_cost": "{2}{B}{B}",
+        "normal_mana": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Exile target creature. Put two loyalty counters on a planeswalker you control."
+        ]
+      },
+      "oracle_text": "Exile target creature. Put two loyalty counters on a planeswalker you control.",
+      "variants": [
+        "loyalty_0",
+        "loyalty_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "no_walker_0",
+        "foe_walker_0",
+        "two_walkers_0"
+      ]
+    }
+  ]
+}

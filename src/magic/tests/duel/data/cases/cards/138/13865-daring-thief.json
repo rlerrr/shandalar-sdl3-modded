@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Daring Thief",
+  "csvid": 13865,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13865,
+        "mana_cost": "{2}{U}",
+        "printed_type": "Creature — Human Rogue",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, you may exchange control of target nonland permanent you control and target permanent an opponent controls that shares a card type with it.",
+      "variants": [
+        "exchange_0",
+        "exchange_1",
+        "artifact_exchange_0",
+        "artifact_exchange_1",
+        "artifact_land_0",
+        "artifact_land_1",
+        "decline_0",
+        "decline_1",
+        "mismatch_0",
+        "mismatch_1",
+        "persistence_0",
+        "persistence_1",
+        "owner_return_0",
+        "owner_return_1",
+        "next_untap_0",
+        "next_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

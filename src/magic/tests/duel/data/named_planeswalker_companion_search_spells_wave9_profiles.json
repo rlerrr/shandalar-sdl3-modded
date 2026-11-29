@@ -1,0 +1,631 @@
+{
+  "sources": {
+    "Liberating Combustion": {
+      "oracle": {
+        "oracle_id": "e3b40e34-edad-4838-a4d5-c167037d9ff7",
+        "name": "Liberating Combustion",
+        "oracle_text": "Liberating Combustion deals 6 damage to target creature. You may search your library and/or graveyard for a card named Chandra, Pyrogenius, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/267/liberating-combustion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16433,
+        "iid": 16520,
+        "name": "Liberating Combustion",
+        "handler": "manalinkeh_card_liberating_combustion",
+        "kind": "card"
+      }
+    },
+    "Verdant Crescendo": {
+      "oracle": {
+        "oracle_id": "b184d12d-41d8-4a74-99b1-8c7fced212f8",
+        "name": "Verdant Crescendo",
+        "oracle_text": "Search your library for a basic land card and put it onto the battlefield tapped. Search your library and graveyard for a card named Nissa, Nature's Artisan, reveal it, put it into your hand, then shuffle.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/273/verdant-crescendo?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16563,
+        "iid": 16649,
+        "name": "Verdant Crescendo",
+        "handler": "manalinkeh_card_verdant_crescendo",
+        "kind": "card"
+      }
+    },
+    "Tezzeret's Betrayal": {
+      "oracle": {
+        "oracle_id": "a660e7a0-0750-475d-a4bd-de5b37d53e97",
+        "name": "Tezzeret's Betrayal",
+        "oracle_text": "Destroy target creature. You may search your library and/or graveyard for a card named Tezzeret, Master of Metal, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+        "mana_cost": "{3}{U}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/191/tezzerets-betrayal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16810,
+        "iid": 16904,
+        "name": "Tezzeret's Betrayal",
+        "handler": "manalinkeh_card_tezzerets_betrayal",
+        "kind": "card"
+      }
+    },
+    "Liliana's Influence": {
+      "oracle": {
+        "oracle_id": "7fe67cef-38c8-4071-86df-71053818d908",
+        "name": "Liliana's Influence",
+        "oracle_text": "Put a -1/-1 counter on each creature you don't control. You may search your library and/or graveyard for a card named Liliana, Death Wielder, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/277/lilianas-influence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16959,
+        "iid": 17053,
+        "name": "Liliana's Influence",
+        "handler": "manalinkeh_card_lilianas_influence",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Chandra, Pyrogenius": {
+      "oracle": {
+        "oracle_id": "ae2c89c2-66d6-484a-a176-9ea19e00f445",
+        "name": "Chandra, Pyrogenius",
+        "oracle_text": "+2: Chandra deals 2 damage to each opponent.\n\u22123: Chandra deals 4 damage to target creature.\n\u221210: Chandra deals 6 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Legendary Planeswalker \u2014 Chandra",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/265/chandra-pyrogenius?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16315,
+        "iid": 16404,
+        "name": "Chandra, Pyrogenius",
+        "handler": "manalinkeh_card_chandra_pyrogenius",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Liliana, Death Wielder": {
+      "oracle": {
+        "oracle_id": "e1b6cc44-41b6-43d0-9fe9-722cebb1c47b",
+        "name": "Liliana, Death Wielder",
+        "oracle_text": "+2: Put a -1/-1 counter on up to one target creature.\n\u22123: Destroy target creature with a -1/-1 counter on it.\n\u221210: Return all creature cards from your graveyard to the battlefield.",
+        "mana_cost": "{5}{B}{B}",
+        "type_line": "Legendary Planeswalker \u2014 Liliana",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/78/liliana-death-wielder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16961,
+        "iid": 17055,
+        "name": "Liliana, Death Wielder",
+        "handler": "manalinkeh_card_liliana_death_wielder",
+        "kind": "card"
+      }
+    },
+    "Looming Altisaur": {
+      "oracle": {
+        "oracle_id": "af5302d3-782b-4d92-bc97-dccbfc76ac95",
+        "name": "Looming Altisaur",
+        "oracle_text": "",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Dinosaur",
+        "power": "1",
+        "toughness": "7",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/xln/23/looming-altisaur?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17460,
+        "iid": 17555,
+        "name": "Looming Altisaur",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Nissa, Nature's Artisan": {
+      "oracle": {
+        "oracle_id": "5e2aff26-c9f0-4e4b-bc5e-b2cb46e04293",
+        "name": "Nissa, Nature's Artisan",
+        "oracle_text": "+3: You gain 3 life.\n\u22124: Reveal the top two cards of your library. Put all land cards from among them onto the battlefield and the rest into your hand.\n\u221212: Creatures you control get +5/+5 and gain trample until end of turn.",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Legendary Planeswalker \u2014 Nissa",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/270/nissa-natures-artisan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16461,
+        "iid": 16548,
+        "name": "Nissa, Nature's Artisan",
+        "handler": "manalinkeh_card_nissa_natures_artisan",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Tezzeret, Master of Metal": {
+      "oracle": {
+        "oracle_id": "3fba19a9-44c6-4771-9587-9d2c4009e996",
+        "name": "Tezzeret, Master of Metal",
+        "oracle_text": "+1: Reveal cards from the top of your library until you reveal an artifact card. Put that card into your hand and the rest on the bottom of your library in a random order.\n\u22123: Target opponent loses life equal to the number of artifacts you control.\n\u22128: Gain control of all artifacts and creatures target opponent controls.",
+        "mana_cost": "{4}{U}{B}",
+        "type_line": "Legendary Planeswalker \u2014 Tezzeret",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/190/tezzeret-master-of-metal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16813,
+        "iid": 16907,
+        "name": "Tezzeret, Master of Metal",
+        "handler": "manalinkeh_card_tezzeret_master_of_metal",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Deadly Insect": {
+      "oracle": {
+        "oracle_id": "98273b0d-2b41-486b-9498-30a692c03982",
+        "name": "Deadly Insect",
+        "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature \u2014 Insect",
+        "power": "6",
+        "toughness": "1",
+        "keywords": [
+          "Shroud"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/238/deadly-insect?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1684,
+        "iid": 2311,
+        "name": "Deadly Insect",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mishra's Factory": {
+      "oracle": {
+        "oracle_id": "5963e0ef-e0bc-4611-ad4f-813a4c0eacfb",
+        "name": "Mishra's Factory",
+        "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land.\n{T}: Target Assembly-Worker creature gets +1/+1 until end of turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/251/mishras-factory?utm_source=api"
+      },
+      "registry": {
+        "csvid": 508,
+        "iid": 6211,
+        "name": "Mishra's Factory",
+        "handler": "manalinkeh_card_mishras_factory",
+        "kind": "card"
+      }
+    }
+  },
+  "capability_holds": [
+    "Actual Human0 selector controls first. Native AI optional may-search/decline, zone/card preference or reveal-menu policy is never a mandated Oracle outcome; actor1 branches require offered input qualification or choice-invariant expectations.",
+    "Do not select an Oracle-illegal target or wrong-name card merely because a buggy source offers it. Existing read-only offered-legality observer can test actual named filters; target admission/protection gaps need a clean qualified typed gate rather than a forced-choice harness result.",
+    "Library-first callbacks do not expose an independent graveyard-only intention before library search. Preserve such original intentions explicitly; never turn an actually entered library search into expected0shuffle or treat missing retrieval as mandatory when no intended card selection was consumed.",
+    "Verdant has a substantive missing named filter/zone path. Retain whole named library-and-graveyard Oracle; graveyard-only intentions without an offered selector remain held, not an invented mandatory missing-hand Known.",
+    "Public reveal/audience visibility is retained in complete Oracle but current named-hand receipts alone cannot establish who saw the card. Acknowledge only actual displayed reveal notices; do not force ACKs or claim unobserved publicity.",
+    "Damage6 must reach a real settled damage boundary before life/death/marked-damage certification. Start with ordinary resolve/physical receipts, add no arbitrary silent carrier and make any later necessary real action explicit and fully accounted.",
+    "Zero-toughness deaths must be settled physically; after a creature leaves battlefield observe owner GY/BF counts, not a stale counter/ref sentinel. Real counter setup only, no counter/history setters.",
+    "All positive Sorceries use actual legal own-main turns and exact printed mana, clearing both seeded pools. Generic offturn Sorcery denial, multiplayer or unsupported conditional hidden-zone menu intents remain explicit holds."
+  ],
+  "scope": "Four actual paid controls only; whole Oracle and source-specific input order; matrix waits calibration.",
+  "matrix_notes": {
+    "scope": "69 supported cases,4 exact calibrated and65new; actual captures alone classify failures.",
+    "additional_holds": [
+      "Uncontrolled AI optional search/zone policies remain held; actor1 only real countered or deficient-payment prefixes.",
+      "No unoffered independent grave-only/whole-decline or reveal ACK. Actual library cancellation followed by grave search retains one library shuffle.",
+      "Read-only actual named-filter observations select only Oracle-valid companion cards; no forced wrong-name or protected target choices."
+    ]
+  }
+}

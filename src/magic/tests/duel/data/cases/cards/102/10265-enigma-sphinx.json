@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Enigma Sphinx",
+  "csvid": 10265,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10265,
+        "mana_cost": "{4}{W}{U}{B}"
+      },
+      "oracle_text": "Flying\nWhen this creature is put into your graveyard from the battlefield, put it into your library third from the top.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+      "variants": [
+        "cascade_death_third_0",
+        "mirror_1",
+        "decline_death_0",
+        "decline_death_1",
+        "short_library_one_0",
+        "short_library_one_1",
+        "short_library_empty_0",
+        "short_library_empty_1",
+        "empty_cascade_library_0",
+        "empty_cascade_library_1",
+        "flying_attack_0",
+        "flying_attack_1",
+        "bounce_no_death_0",
+        "bounce_no_death_1",
+        "exile_no_death_0",
+        "exile_no_death_1",
+        "milled_not_dies_0",
+        "milled_not_dies_1",
+        "countered_parent_0",
+        "countered_parent_1",
+        "short_cast_0",
+        "short_cast_1"
+      ]
+    }
+  ]
+}

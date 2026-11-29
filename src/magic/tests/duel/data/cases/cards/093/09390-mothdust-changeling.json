@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Mothdust Changeling",
+  "csvid": 9390,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9390,
+        "source_cost": "{U}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Tap an untapped creature you control: This creature gains flying until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nTap an untapped creature you control: This creature gains flying until end of turn.",
+      "variants": [
+        "fresh_cost_0",
+        "self_cost_0",
+        "sole_tapped_0",
+        "enemy_only_0",
+        "noncreature_only_0",
+        "offturn_0",
+        "expiry_0",
+        "replay_0",
+        "fresh_cost_1",
+        "self_cost_1",
+        "sole_tapped_1",
+        "enemy_only_1",
+        "noncreature_only_1",
+        "offturn_1",
+        "expiry_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

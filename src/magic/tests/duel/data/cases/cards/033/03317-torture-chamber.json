@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 3317,
+  "card": "Torture Chamber",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3317,
+        "printed_cost": "{3}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a pain counter on this artifact.\nAt the beginning of your end step, this artifact deals damage to you equal to the number of pain counters on it.\n{1}, {T}, Remove all pain counters from this artifact: It deals damage to target creature equal to the number of pain counters removed this way.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "endstep_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "endstep_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

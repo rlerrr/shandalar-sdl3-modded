@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pain Kami",
+  "csvid": 7341,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 7341,
+        "printed_mana": "{2}{R}",
+        "rules": "{X}{R}, Sacrifice this creature: It deals X damage to target creature."
+      },
+      "oracle_text": "{X}{R}, Sacrifice this creature: It deals X damage to target creature.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "four_0",
+        "four_1",
+        "offturn_0",
+        "offturn_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

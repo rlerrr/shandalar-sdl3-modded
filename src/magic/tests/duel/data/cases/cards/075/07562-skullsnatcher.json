@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Skullsnatcher",
+  "csvid": 7562,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7562,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Ninjutsu {B} ({B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, exile up to two target cards from that player's graveyard.",
+      "variants": [
+        "grave_two_0",
+        "grave_two_1",
+        "ninjutsu_0",
+        "ninjutsu_1",
+        "noncreature_grave_0",
+        "noncreature_grave_1",
+        "empty_grave_0",
+        "empty_grave_1",
+        "short_fee_0",
+        "short_fee_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

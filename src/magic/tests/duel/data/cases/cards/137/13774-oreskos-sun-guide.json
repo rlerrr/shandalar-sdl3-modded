@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Oreskos Sun Guide",
+  "csvid": 13774,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13774,
+        "mana_cost": "{1}{W}",
+        "printed_type": "Creature — Cat Monk",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, you gain 2 life.",
+      "variants": [
+        "untap_0",
+        "untap_1",
+        "repeat_0",
+        "repeat_1",
+        "cleanup_0",
+        "cleanup_1",
+        "ready_untap_0",
+        "ready_untap_1",
+        "other_untap_0",
+        "other_untap_1",
+        "next_untap_0",
+        "next_untap_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

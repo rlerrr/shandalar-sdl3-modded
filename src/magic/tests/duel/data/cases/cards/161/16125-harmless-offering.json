@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Harmless Offering",
+  "csvid": 16125,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16125,
+        "source_cost": "{2}{R}",
+        "whole_clauses": [
+          "Target opponent gains control of target permanent you control."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Target opponent gains control of target permanent you control.",
+      "variants": [
+        "donate_0",
+        "land_0",
+        "artifact_0",
+        "foreign_owned_0",
+        "target_bounced_0",
+        "players_shroud_0",
+        "own_player_shroud_0",
+        "own_hexproof_0",
+        "no_owned_permanent_0",
+        "red_protection_0",
+        "blue_protection_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "donate_1",
+        "land_1",
+        "artifact_1",
+        "foreign_owned_1",
+        "target_bounced_1",
+        "players_shroud_1",
+        "own_player_shroud_1",
+        "own_hexproof_1",
+        "no_owned_permanent_1",
+        "red_protection_1",
+        "blue_protection_1",
+        "cleanup_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

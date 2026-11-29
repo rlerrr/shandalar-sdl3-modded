@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Relic Bind",
+  "csvid": 768,
+  "recipes": [
+    {
+      "family": "aura_host_event_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 768,
+        "printed_cost": "{2}{U}",
+        "model": "artifact_tap_damage_then_gain"
+      },
+      "variants": [
+        "artifact_tap_damage_then_gain_0",
+        "countered_0",
+        "source_removed_0",
+        "target_left_0",
+        "short_payment_0",
+        "damage_self_0",
+        "gain_foe_0",
+        "planeswalker_0",
+        "other_artifact_0",
+        "mana_tap_0",
+        "already_tapped_0",
+        "host_becomes_owned_0"
+      ],
+      "oracle_text": "Enchant artifact an opponent controls\nWhenever enchanted artifact becomes tapped, choose one —\n• This Aura deals 1 damage to target player or planeswalker.\n• Target player gains 1 life."
+    }
+  ]
+}

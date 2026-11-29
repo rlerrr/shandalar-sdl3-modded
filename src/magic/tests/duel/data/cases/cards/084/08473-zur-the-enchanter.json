@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Zur the Enchanter",
+  "csvid": 8473,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8473,
+        "mana_cost": "{1}{W}{U}{B}",
+        "mechanism": "flying_optional_enchantment_search"
+      },
+      "oracle_text": "Flying\nWhenever Zur attacks, you may search your library for an enchantment card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

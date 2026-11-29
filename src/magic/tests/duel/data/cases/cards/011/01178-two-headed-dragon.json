@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Two-Headed Dragon",
+  "csvid": 1178,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 1178,
+        "pump": {
+          "delta": [
+            2,
+            0
+          ],
+          "mana": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{1}{R}"
+        }
+      },
+      "oracle_text": "Flying\nMenace (This creature can't be blocked except by two or more creatures.)\nThis creature can block an additional creature each combat.\n{1}{R}: This creature gets +2/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "single_blocker_0",
+        "single_blocker_1",
+        "two_blockers_0",
+        "two_blockers_1",
+        "block_two_0",
+        "block_two_1"
+      ]
+    }
+  ]
+}

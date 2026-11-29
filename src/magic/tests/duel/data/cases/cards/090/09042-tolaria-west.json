@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Tolaria West",
+  "csvid": 9042,
+  "recipes": [
+    {
+      "family": "transmute_library_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9042,
+        "mana_cost": ""
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {U}.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with mana value 0, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+      "variants": [
+        "transmute_0",
+        "transmute_1",
+        "transmute_alt_0",
+        "transmute_alt_1",
+        "transmute_decline_0",
+        "transmute_decline_1",
+        "transmute_none_0",
+        "transmute_none_1",
+        "transmute_short_generic_0",
+        "transmute_short_generic_1",
+        "transmute_short_color_0",
+        "transmute_short_color_1",
+        "transmute_offturn_0",
+        "transmute_offturn_1",
+        "transmute_stack_0",
+        "transmute_stack_1",
+        "transmute_grave_exiled_0",
+        "transmute_grave_exiled_1",
+        "land_mana_0",
+        "land_mana_1",
+        "land_reenter_0",
+        "land_reenter_1",
+        "land_offturn_0",
+        "land_offturn_1"
+      ]
+    }
+  ]
+}

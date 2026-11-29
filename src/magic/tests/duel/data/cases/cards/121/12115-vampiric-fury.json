@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Vampiric Fury",
+  "csvid": 12115,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12115,
+        "kind": "vampire_team",
+        "printed_cost": "{1}{R}",
+        "instant": true,
+        "clauses": [
+          "Vampire creatures you control get +2/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)"
+        ]
+      },
+      "oracle_text": "Vampire creatures you control get +2/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "first_strike_0",
+        "first_strike_1",
+        "changeling_0",
+        "foreign_1",
+        "late_entry_0"
+      ]
+    }
+  ]
+}

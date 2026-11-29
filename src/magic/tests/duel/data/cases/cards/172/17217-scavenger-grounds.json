@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Scavenger Grounds",
+  "csvid": 17217,
+  "recipes": [
+    {
+      "family": "sacrifice_exile_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 17217,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{2}, {T}, Sacrifice a Desert: Exile all graveyards."
+        ],
+        "effect": "desert_grave_exile",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice a Desert: Exile all graveyards.",
+      "variants": [
+        "paid_cost_0",
+        "paid_cost_1",
+        "entry_0",
+        "entry_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "ordinary_mana_0",
+        "ordinary_mana_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "grave_added_pending_0",
+        "grave_added_pending_1",
+        "grave_removed_pending_0",
+        "grave_removed_pending_1",
+        "empty_graves_0",
+        "empty_graves_1",
+        "other_desert_0",
+        "foreign_desert_0",
+        "foreign_desert_1",
+        "one_mana_fallback_0",
+        "one_mana_fallback_1",
+        "source_bounced_other_desert_0"
+      ]
+    }
+  ]
+}

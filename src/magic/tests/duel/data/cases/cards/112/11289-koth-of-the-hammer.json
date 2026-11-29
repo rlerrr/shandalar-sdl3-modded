@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 11289,
+  "card": "Koth of the Hammer",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 11289,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 3,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.",
+          "−2: Add {R} for each Mountain you control.",
+          "−5: You get an emblem with \"Mountains you control have '{T}: This land deals 1 damage to any target.'\""
+        ]
+      },
+      "oracle_text": "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.\n−2: Add {R} for each Mountain you control.\n−5: You get an emblem with \"Mountains you control have '{T}: This land deals 1 damage to any target.'\"",
+      "variants": [
+        "animate_own_0",
+        "animate_own_1",
+        "animate_foe_0",
+        "animate_foe_1",
+        "mana_0",
+        "mana_1",
+        "emblem_player_0",
+        "emblem_player_1",
+        "emblem_creature_0",
+        "emblem_creature_1"
+      ]
+    }
+  ]
+}

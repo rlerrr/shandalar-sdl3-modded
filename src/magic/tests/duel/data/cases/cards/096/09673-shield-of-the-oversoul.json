@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Shield of the Oversoul",
+  "csvid": 9673,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 9673,
+        "printed_cost": "{2}{G/W}",
+        "model": "green_indestructible_white_flying"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "pay_other_0",
+        "white_0",
+        "both_0",
+        "neither_0",
+        "green_destroy_0",
+        "white_destroy_0",
+        "both_destroy_0",
+        "green_combat_0",
+        "zero_toughness_0",
+        "removed_indestructible_0",
+        "green_color_lost_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "pay_other_1",
+        "white_1",
+        "both_1",
+        "neither_1",
+        "green_destroy_1",
+        "white_destroy_1",
+        "both_destroy_1",
+        "green_combat_1",
+        "zero_toughness_1",
+        "removed_indestructible_1",
+        "green_color_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is green, it gets +1/+1 and has indestructible. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)\nAs long as enchanted creature is white, it gets +1/+1 and has flying."
+    }
+  ]
+}

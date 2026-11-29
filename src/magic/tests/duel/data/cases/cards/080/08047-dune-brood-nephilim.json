@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Dune-Brood Nephilim",
+  "csvid": 8047,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8047,
+        "cost": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a player, create a 1/1 colorless Sand creature token for each land you control.",
+      "variants": [
+        "two_lands_0",
+        "two_lands_1",
+        "foe_only_0",
+        "foe_only_1",
+        "land_creature_0",
+        "land_creature_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

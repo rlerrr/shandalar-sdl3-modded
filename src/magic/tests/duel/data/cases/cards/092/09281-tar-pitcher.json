@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 9281,
+  "card": "Tar Pitcher",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9281,
+        "printed_cost": "{3}{R}"
+      },
+      "oracle_text": "{T}, Sacrifice a Goblin: This creature deals 2 damage to any target.",
+      "variants": [
+        "self_0",
+        "own_player_0",
+        "sick_0",
+        "target_gone_0",
+        "countered_0",
+        "self_1",
+        "own_player_1",
+        "sick_1",
+        "target_gone_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

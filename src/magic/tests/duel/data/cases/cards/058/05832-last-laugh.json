@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Last Laugh",
+  "csvid": 5832,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5832,
+        "source_cost": "{2}{B}{B}",
+        "whole_clauses": [
+          "Whenever a permanent other than this enchantment is put into a graveyard from the battlefield, this enchantment deals 1 damage to each creature and each player.",
+          "When no creatures are on the battlefield, sacrifice this enchantment."
+        ],
+        "model": "whole_death_reward_5832"
+      },
+      "oracle_text": "Whenever a permanent other than this enchantment is put into a graveyard from the battlefield, this enchantment deals 1 damage to each creature and each player.\nWhen no creatures are on the battlefield, sacrifice this enchantment.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "artifact_death_0",
+        "artifact_death_1",
+        "source_removed_0",
+        "source_removed_1",
+        "last_creature_0",
+        "last_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Muzzio, Visionary Architect",
+  "csvid": 14047,
+  "recipes": [
+    {
+      "family": "activated_library_battlefield_entry_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14047,
+        "mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "{3}{U}, {T}: Look at the top X cards of your library, where X is the greatest mana value among artifacts you control. You may put an artifact card from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "artifact_max_four_0",
+        "artifact_max_four_1",
+        "artifact_creature_0",
+        "artifact_creature_1",
+        "max_one_0",
+        "max_one_1",
+        "no_artifacts_0",
+        "no_artifacts_1",
+        "foe_only_0",
+        "foe_only_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "source_lost_0",
+        "max_departed_0",
+        "current_library_0",
+        "repeat_0",
+        "repeat_1",
+        "off_turn_0",
+        "off_turn_1",
+        "persistent_0",
+        "persistent_1"
+      ]
+    }
+  ]
+}

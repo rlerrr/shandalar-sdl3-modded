@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Samurai of the Pale Curtain",
+  "csvid": 7366,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7366,
+        "mana_cost": "{W}{W}",
+        "mechanism": "bushido_battlefield_permanent_exile_replacement"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nIf a permanent would be put into a graveyard, exile it instead.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "blocks_0",
+        "blocks_1",
+        "own_destroy_0",
+        "own_destroy_1",
+        "foe_destroy_0",
+        "foe_destroy_1",
+        "source_destroy_0",
+        "source_destroy_1",
+        "artifact_destroy_0",
+        "artifact_destroy_1",
+        "mill_permanent_0",
+        "mill_permanent_1",
+        "mill_spell_0",
+        "mill_spell_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

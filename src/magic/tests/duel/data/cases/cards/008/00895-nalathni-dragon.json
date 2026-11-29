@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Nalathni Dragon",
+  "csvid": 895,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 895,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "Flying; banding (Any creatures with banding, and up to one without, can attack in a band. Bands are blocked as a group. If any creatures with banding you control are blocking or being blocked by a creature, you divide that creature's combat damage, not its controller, among any of the creatures it's being blocked by or is blocking.)\n{R}: This creature gets +1/+0 until end of turn. If this ability has been activated four or more times this turn, sacrifice this creature at the beginning of the next end step.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

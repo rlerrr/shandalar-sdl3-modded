@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Pariah's Shield",
+  "csvid": 7919,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7919,
+        "printed_cost": "{5}",
+        "equip_generic": 3
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "owner_spell_0",
+        "foreign_player_0",
+        "recipient_spell_0",
+        "incoming_combat_0",
+        "second_packet_0",
+        "removed_redirect_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "owner_spell_1",
+        "foreign_player_1",
+        "recipient_spell_1",
+        "incoming_combat_1",
+        "second_packet_1",
+        "removed_redirect_1"
+      ],
+      "oracle_text": "All damage that would be dealt to you is dealt to equipped creature instead.\nEquip {3}"
+    }
+  ]
+}

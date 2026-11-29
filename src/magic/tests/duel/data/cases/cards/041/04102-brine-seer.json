@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Brine Seer",
+  "csvid": 4102,
+  "recipes": [
+    {
+      "family": "hand_reveal_counted_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4102,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "{2}{U}, {T}: Reveal any number of blue cards in your hand. Counter target spell unless its controller pays {1} for each card revealed this way.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "three_0",
+        "three_1",
+        "mixed_0",
+        "mixed_1",
+        "manual_subset_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "tax_paid_0",
+        "tax_paid_1",
+        "tax_decline_0",
+        "tax_decline_1",
+        "short_fee_0",
+        "short_fee_1",
+        "no_stack_0",
+        "no_stack_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

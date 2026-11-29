@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Devoted Druid",
+  "csvid": 9513,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9513,
+        "oracle_cost": "{1}{G}",
+        "clauses": [
+          "{T}: Add {G}.",
+          "Put a -1/-1 counter on this creature: Untap this creature."
+        ],
+        "model": "minus1_self_cost_and_green_mana"
+      },
+      "oracle_text": "{T}: Add {G}.\nPut a -1/-1 counter on this creature: Untap this creature.",
+      "variants": [
+        "fresh_cost_0",
+        "fresh_cost_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "second_counter_death_0",
+        "second_counter_death_1",
+        "mana_payment_0",
+        "mana_payment_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

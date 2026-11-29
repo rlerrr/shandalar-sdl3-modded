@@ -5025,7 +5025,7 @@ you may cast that card without paying its mana cost. Otherwise, put that card on
 			int count = active_cards_count[player]-1;
 			while( count > -1  ){
 					if( in_play(player, count) && is_what(player, count, TYPE_CREATURE) &&
-						shares_creature_subtype(-1, deck[0], player, count)
+						shares_creature_subtype_by_iid(player, count, player, deck[0])
 					  ){
 						card_ptr_t* c_me = cards_ptr[ id ];
 						char buffer[600];

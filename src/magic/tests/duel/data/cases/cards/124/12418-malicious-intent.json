@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Malicious Intent",
+  "csvid": 12418,
+  "recipes": [
+    {
+      "family": "aura_granted_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12418,
+        "printed_cost": "{1}{R}",
+        "model": "creature_tap_target_cannot_block_until_eot"
+      },
+      "variants": [
+        "paid_0",
+        "foreign_attachment_0",
+        "remove_aura_0",
+        "host_leaves_0",
+        "countered_0",
+        "source_short_0",
+        "replay_0",
+        "already_tapped_0",
+        "untap_repeat_0",
+        "expiry_0",
+        "other_blocker_0",
+        "remove_after_resolution_0",
+        "target_leaves_0",
+        "fresh_sick_0",
+        "paid_1",
+        "foreign_attachment_1",
+        "remove_aura_1",
+        "host_leaves_1",
+        "countered_1",
+        "source_short_1",
+        "replay_1",
+        "already_tapped_1",
+        "untap_repeat_1",
+        "expiry_1",
+        "other_blocker_1",
+        "remove_after_resolution_1",
+        "target_leaves_1",
+        "fresh_sick_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: Target creature can't block this turn.\""
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Amulet of Vigor",
+  "csvid": 10720,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 10720,
+        "printed_cost": "{1}"
+      },
+      "variants": [
+        "entry_0",
+        "tapped_creature_0",
+        "opposing_entry_0",
+        "untapped_entry_0",
+        "nonland_0",
+        "mana_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "entry_1",
+        "tapped_creature_1",
+        "opposing_entry_1",
+        "untapped_entry_1",
+        "nonland_1",
+        "mana_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Whenever a permanent you control enters tapped, untap it."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Thousand-Year Elixir",
+  "csvid": 9288,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9288,
+        "oracle_cost": "{3}",
+        "clauses": [
+          "You may activate abilities of creatures you control as though those creatures had haste.",
+          "{1}, {T}: Untap target creature."
+        ],
+        "model": "ability_haste_and_one_tap_target_creature"
+      },
+      "oracle_text": "You may activate abilities of creatures you control as though those creatures had haste.\n{1}, {T}: Untap target creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "short_0",
+        "short_1",
+        "fresh_mana_0",
+        "fresh_mana_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "removed_haste_0",
+        "removed_haste_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

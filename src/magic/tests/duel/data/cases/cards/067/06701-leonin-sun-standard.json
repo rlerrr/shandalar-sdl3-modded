@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 6701,
+  "card": "Leonin Sun Standard",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 6701,
+        "printed_cost": "{2}",
+        "keywords": [],
+        "activated_lines": [
+          "{1}{W}: Creatures you control get +1/+1 until end of turn."
+        ]
+      },
+      "oracle_text": "{1}{W}: Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "repeat_0",
+        "repeat_1",
+        "cleanup_0",
+        "cleanup_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

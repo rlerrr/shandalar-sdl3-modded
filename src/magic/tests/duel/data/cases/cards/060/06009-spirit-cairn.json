@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Spirit Cairn",
+  "csvid": 6009,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6009,
+        "mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever a player discards a card, you may pay {W}. If you do, create a 1/1 white Spirit creature token with flying.",
+      "variants": [
+        "own_pay_0",
+        "own_pay_1",
+        "opponent_pay_0",
+        "opponent_pay_1",
+        "one_budget_two_1",
+        "air_block_0",
+        "air_block_1",
+        "no_budget_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

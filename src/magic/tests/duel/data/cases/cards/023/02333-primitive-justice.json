@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Primitive Justice",
+  "csvid": 2333,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2333,
+        "printed_cost": "{1}{R}",
+        "whole_clauses": [
+          "As an additional cost to cast this spell, you may pay {1}{R} and/or {1}{G} any number of times.",
+          "Destroy target artifact. For each additional {1}{R} you paid, destroy another target artifact. For each additional {1}{G} you paid, destroy another target artifact, and you gain 1 life."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "As an additional cost to cast this spell, you may pay {1}{R} and/or {1}{G} any number of times.\nDestroy target artifact. For each additional {1}{R} you paid, destroy another target artifact. For each additional {1}{G} you paid, destroy another target artifact, and you gain 1 life.",
+      "variants": [
+        "extra_green_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "short_base_0",
+        "base_0",
+        "red_extra_0",
+        "two_green_0",
+        "mixed_0",
+        "lost_green_0",
+        "indestructible_green_0",
+        "protected_0",
+        "countered_0",
+        "extra_green_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "short_base_1",
+        "base_1",
+        "red_extra_1",
+        "two_green_1",
+        "mixed_1",
+        "lost_green_1",
+        "indestructible_green_1",
+        "protected_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

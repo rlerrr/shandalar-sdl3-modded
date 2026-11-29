@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Straw Golem",
+  "csvid": 3045,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 3045,
+        "role": "straw",
+        "printed_mana_cost": "{1}"
+      },
+      "oracle_text": "When an opponent casts a creature spell, sacrifice this creature.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "own_spell_0",
+        "own_spell_1",
+        "noncreature_0",
+        "noncreature_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Pulse of the Forge",
+  "csvid": 6936,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 6936,
+        "kind": "postdamage_return",
+        "printed_cost": "{1}{R}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              1,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 3.0,
+        "amount": 4,
+        "control_damage": 4,
+        "target_type": "player_or_planeswalker",
+        "resolution_self_damage": 0,
+        "clauses": [
+          "Pulse of the Forge deals 4 damage to target player or planeswalker. Then if that player or that planeswalker's controller has more life than you, return Pulse of the Forge to its owner's hand."
+        ]
+      },
+      "oracle_text": "Pulse of the Forge deals 4 damage to target player or planeswalker. Then if that player or that planeswalker's controller has more life than you, return Pulse of the Forge to its owner's hand.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "paid_1",
+        "own_player_0",
+        "equal_0",
+        "walker_0",
+        "nonreturn_0",
+        "cleanup_0"
+      ]
+    }
+  ]
+}

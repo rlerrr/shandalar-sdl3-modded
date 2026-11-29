@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 2040,
+  "card": "Monsoon",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 2040,
+        "printed_cost": "{2}{R}{G}",
+        "payment": [
+          2,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, tap all untapped Islands that player controls and this enchantment deals X damage to the player, where X is the number of Islands tapped this way.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, tap all untapped Islands that player controls and this enchantment deals X damage to the player, where X is the number of Islands tapped this way.",
+      "variants": [
+        "island_0",
+        "island_1",
+        "nonbasic_island_0",
+        "nonbasic_island_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "tapped_0",
+        "tapped_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

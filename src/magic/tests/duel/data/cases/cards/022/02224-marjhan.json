@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Marjhan",
+  "csvid": 2224,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 2224
+      },
+      "oracle_text": "This creature doesn't untap during your untap step.\n{U}{U}, Sacrifice a creature: Untap this creature. Activate only during your upkeep.\nThis creature can't attack unless defending player controls an Island.\n{U}{U}: This creature gets -1/-0 until end of turn and deals 1 damage to target attacking creature without flying.\nWhen you control no Islands, sacrifice this creature.",
+      "variants": [
+        "no_island_0",
+        "no_island_1",
+        "upkeep_untap_0",
+        "upkeep_untap_1",
+        "wrong_turn_0",
+        "wrong_turn_1",
+        "attack_no_island_0",
+        "attack_no_island_1",
+        "attacker_0",
+        "attacker_1"
+      ]
+    }
+  ]
+}

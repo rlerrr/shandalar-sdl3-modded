@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstring>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <map>
 #include <sstream>
@@ -37,7 +38,7 @@ extern "C" int graveyard_source[2][500];
 extern "C" int manalinkeh_find_in_owners_graveyard(int, int, int*, int*);
 extern "C" int manalinkeh_turn_card_in_grave_face_down(int, int);
 extern "C" void manalinkeh_turn_card_in_grave_face_up(int, int, int);
-using Refs = std::map<std::string,DuelTestRef>;
+using Refs = std::map<std::string,DuelTestRef>; static bool conditional_step(const Step&,DuelTestRef); static void exercise_selected_neutral_dispatch();
 static std::vector<int> library_state(int player) {
   std::vector<int> result;
   for(int i=0;i<duel_test_zone_count(player,DUEL_ZONE_LIBRARY);++i)
@@ -108,7 +109,8 @@ class BehaviorTest:public testing::Test {
     SCOPED_TRACE(std::string("step ")+std::to_string(i)+" "+s.op+" "+s.ref);
     auto ref = refs.count(s.ref) ? refs.at(s.ref) : DuelTestRef{-1,-1};
     const std::string op=s.op;
-    if(op=="choose_target")duel_test_decision(DUEL_CHOICE_TARGET,s.player,ref.player,ref.card);
+    if(conditional_step(s,ref)){} else if(op=="choose_target")duel_test_decision(DUEL_CHOICE_TARGET,s.player,ref.player,ref.card);
+    else if(op=="choose_target_card")duel_test_target_csvid_decision(s.player,s.index,s.value);
     else if(op=="record_library")recorded_libraries[s.player]=library_state(s.player);
     else if(op=="assert_scry_result") {
       ASSERT_TRUE(recorded_libraries.count(s.player));
@@ -139,6 +141,7 @@ class BehaviorTest:public testing::Test {
     else if(op=="choose_player")duel_test_decision(DUEL_CHOICE_TARGET,s.player,s.value,-1);
     else if(op=="choose_zone")duel_test_decision(DUEL_CHOICE_ZONE,s.player,s.value,-1);
     else if(op=="choose_zone_card")duel_test_decision(DUEL_CHOICE_ZONE,s.player,-3,s.value);
+    else if(op=="choose_exiled_card_or_notice")duel_test_exiled_card_or_notice_decision(s.player,s.value,s.property,s.other);
     else if(op=="choose_dialog")duel_test_decision(DUEL_CHOICE_DIALOG,s.player,s.value,-1);
     else if(op=="choose_payment")duel_test_decision(DUEL_CHOICE_DIALOG,s.player,-4,s.value);
     else if(op=="choose_number")duel_test_decision(DUEL_CHOICE_NUMBER,s.player,s.value,-1);
@@ -170,7 +173,7 @@ class BehaviorTest:public testing::Test {
     else if(op=="activate_hand")ASSERT_EQ(!!duel_test_activate_hand(ref),s.value);
     else if(op=="can_activate_graveyard")EXPECT_EQ(!!duel_test_can_activate_graveyard(ref),s.value);
     else if(op=="require_can_activate_graveyard")ASSERT_EQ(!!duel_test_can_activate_graveyard(ref),s.value);
-    else if(op=="activate_graveyard")EXPECT_EQ(!!duel_test_activate_graveyard(ref),s.value);
+    else if(op=="activate_graveyard")ASSERT_EQ(duel_test_activate_graveyard(ref),s.value);
     else if(op=="prepare_graveyard_abilities")duel_test_prepare_graveyard_abilities();
     else if(op=="can_cast_graveyard")EXPECT_EQ(!!duel_test_can_cast_graveyard(ref),s.value);
     else if(op=="require_can_cast_graveyard")ASSERT_EQ(!!duel_test_can_cast_graveyard(ref),s.value);
@@ -200,6 +203,8 @@ class BehaviorTest:public testing::Test {
       if(result!=-1) break;
     }
     else if(op=="resolve_response")duel_test_resolve_response();
+    else if(op=="assert_spell_target_count")EXPECT_EQ(duel_test_spell_target_count(ref),s.value);
+    else if(op=="require_spell_target_count")ASSERT_EQ(duel_test_spell_target_count(ref),s.value);
     else if(op=="cleanup")duel_test_cleanup();
     else if(op=="remove_from_combat")duel_test_remove_from_combat(ref);
     else if(op=="destroy")duel_test_destroy(ref);
@@ -294,6 +299,7 @@ class BehaviorTest:public testing::Test {
       if(matches!=1) { duel_test_dump(); break; }
       refs[s.ref]=r;
     }
+    else if(op=="bind_internal_effect") { auto effect=duel_test_internal_effect(s.player,s.value); ASSERT_GE(effect.card,0)<<"Missing native internal effect "<<s.value; refs[s.ref]=effect; }
     else if(op=="assert_hand_graveyard_total") {
       int count=0;
       for(int zone:{DUEL_ZONE_HAND,DUEL_ZONE_GRAVEYARD})
@@ -326,6 +332,8 @@ class BehaviorTest:public testing::Test {
     else if(op=="activate_granted_mana")EXPECT_EQ(!!duel_test_activate_granted_mana(ref,refs.at(s.other)),s.value);
     else if(op=="can_activate_granted_legacy")EXPECT_EQ(!!duel_test_can_activate_granted_legacy(ref,s.index),s.value);
     else if(op=="activate_granted_legacy")EXPECT_EQ(!!duel_test_activate_granted_legacy(ref,s.index),s.value);
+    else if(op=="can_activate_linked_legacy")EXPECT_EQ(!!duel_test_can_activate_linked_legacy(ref,s.player,s.index),s.value);
+    else if(op=="activate_linked_legacy")EXPECT_EQ(!!duel_test_activate_linked_legacy(ref,s.player,s.index),s.value);
     else FAIL()<<"Unimplemented action "<<op;
     duel_test_check_invariants();
     if(HasFailure())duel_test_dump();
@@ -1395,6 +1403,73 @@ TEST(SearchObservation, RejectedNamedChoiceDeclinesWithoutChangingThePredicate) 
     found=true; EXPECT_EQ(duel_test_offered_legal(c),0);
   }
   EXPECT_TRUE(found);
+}
+TEST(LinkedExileInput, SelectsTheSingleRealCardAndRestoresItsExactPrompts) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,106,0);duel_test_prepare_fixture();
+    duel_test_exiled_card_or_notice_decision(owner,106,"Pick a card",
+        "No Card cards have been exiled by Test Source.");
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(saved.get());
+      ASSERT_GE(manalinkeh_select_one_and_put_the_rest_on_bottom(owner,owner,1),0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);
+      EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_HAND,0),106);
+    }
+  }
+}
+TEST(LinkedExileInput, AcknowledgesOnlyTheExplicitInformationNoticeWithoutChangingGameState) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);
+    const auto initial=observable_state();
+    duel_test_exiled_card_or_notice_decision(owner,106,"Card cards exiled by Test Source",
+        "No Card cards have been exiled by Test Source.");
+    EXPECT_EQ(duel_host_choose(DUEL_CHOICE_DIALOG,owner,
+        "No Card cards have been exiled by Test Source.",0,nullptr,nullptr),0);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    EXPECT_EQ(observable_state(),initial);
+    EXPECT_FALSE(duel_host_choice_ready(DUEL_CHOICE_DIALOG,owner));
+  }
+}
+TEST(LinkedExileInput, AbsenceDoesNotRetireAnAdjacentOrdinaryChoice) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_exiled_card_or_notice_decision(0,106,"Card cards exiled by Test Source",
+      "No Card cards have been exiled by Test Source.");
+  EXPECT_FALSE(duel_host_choice_ready(DUEL_CHOICE_TARGET,0));
+  EXPECT_FALSE(duel_host_choice_ready(DUEL_CHOICE_ZONE,1));
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);
+  EXPECT_EQ(duel_test_finish_choice_plan(),1);
+}
+// Opt-in subprocess controls: these deliberately retain the strict input error.
+TEST(DISABLED_LinkedExileInputReject, WrongNotice) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_exiled_card_or_notice_decision(0,106,"Pick a card","No Card cards have been exiled by Test Source.");
+  duel_host_choose(DUEL_CHOICE_DIALOG,0,"A different notice.",0,nullptr,nullptr);
+}
+TEST(DISABLED_LinkedExileInputReject, WrongActor) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_exiled_card_or_notice_decision(0,106,"Pick a card","No Card cards have been exiled by Test Source.");
+  duel_host_choose(DUEL_CHOICE_DIALOG,1,"No Card cards have been exiled by Test Source.",0,nullptr,nullptr);
+}
+TEST(DISABLED_LinkedExileInputReject, WrongKind) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_exiled_card_or_notice_decision(0,106,"Pick a card","No Card cards have been exiled by Test Source.");
+  duel_host_choose(DUEL_CHOICE_NUMBER,0,"A number",1,nullptr,nullptr);
+}
+TEST(DISABLED_LinkedExileInputReject, WrongCard) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_add(0,DUEL_ZONE_LIBRARY,91,0);duel_test_prepare_fixture();
+  duel_test_exiled_card_or_notice_decision(0,106,"Pick a card","No Card cards have been exiled by Test Source.");
+  manalinkeh_select_one_and_put_the_rest_on_bottom(0,0,1);
+}
+TEST(DISABLED_LinkedExileInputReject, SecondNotice) {
+  Refs refs;load_fixture(refs,"empty_main",123);
+  duel_test_exiled_card_or_notice_decision(0,106,"Pick a card","No Card cards have been exiled by Test Source.");
+  duel_host_choose(DUEL_CHOICE_DIALOG,0,"No Card cards have been exiled by Test Source.",0,nullptr,nullptr);
+  duel_host_choose(DUEL_CHOICE_DIALOG,0,"No Card cards have been exiled by Test Source.",0,nullptr,nullptr);
 }
 TEST(SearchObservation, ImpossibleRequiredSelectionPreservesTheIncorrectPolicyAndPredicate) {
   Refs refs; load_fixture(refs,"stocked_zones",123);
@@ -3237,3 +3312,909 @@ int main(int argc,char**argv) {
  for(int i=1;i<argc;++i)if(!std::strcmp(argv[i],"--duel-presentation-probe"))duel_test_probe_presentation();
  return RUN_ALL_TESTS();
 }
+
+extern "C" int network_random(int player, int maximum);
+extern "C" int g_active_player;
+extern "C" int* shandalar_network_result(void);
+
+TEST(NetworkRandomSnapshot, ResetRestoresRemotePacketAcrossCases) {
+  Refs refs;
+  load_fixture(refs, "empty_main", 123);
+  const int expected_remote = *shandalar_network_result();
+  // An empty fixture has no prior remote result, independently of card effects.
+  ASSERT_EQ(expected_remote, 0);
+  int changed_remote = expected_remote;
+  for (int attempt = 0; attempt < 64 && changed_remote == expected_remote; ++attempt) {
+    network_random(g_active_player, 97);
+    changed_remote = *shandalar_network_result();
+  }
+  ASSERT_NE(changed_remote, expected_remote);
+
+  load_fixture(refs, "empty_main", 999);
+  EXPECT_EQ(*shandalar_network_result(), expected_remote);
+}
+
+TEST(NetworkRandomSnapshot, RoundTripRestoresRemotePacket) {
+  Refs refs;
+  load_fixture(refs, "empty_main", 123);
+  network_random(g_active_player, 97);
+  const int expected_remote = *shandalar_network_result();
+  std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> saved(
+      duel_test_capture(), duel_test_free_snapshot);
+  ASSERT_NE(saved.get(), nullptr);
+  int changed_remote = expected_remote;
+  for (int attempt = 0; attempt < 64 && changed_remote == expected_remote; ++attempt) {
+    network_random(g_active_player, 97);
+    changed_remote = *shandalar_network_result();
+  }
+  ASSERT_NE(changed_remote, expected_remote);
+
+  duel_test_restore(saved.get());
+  EXPECT_EQ(*shandalar_network_result(), expected_remote);
+}
+
+TEST(NetworkRandomSnapshot, EitherHeadlessSeatConsumesTheSeededStream) {
+  for (int player = 0; player < 2; ++player) {
+    SCOPED_TRACE(player);
+    Refs refs;
+    load_fixture(refs, "empty_main", 123);
+    uint32_t expected_state = 123;
+    for (int draw = 0; draw < 3; ++draw) {
+      SCOPED_TRACE(draw);
+      expected_state ^= expected_state << 13;
+      expected_state ^= expected_state >> 17;
+      expected_state ^= expected_state << 5;
+      const int expected = static_cast<int>(expected_state & 0x7fffffffu) % 97;
+      EXPECT_EQ(network_random(player, 97), expected);
+      EXPECT_EQ(*shandalar_network_result(), expected);
+    }
+  }
+}
+
+extern "C" int cant_be_responded_to;
+
+TEST(ResponseWindowSnapshot, UnrespondableEntryDoesNotLeakAcrossResetOrReplay) {
+  Refs refs;
+  load_fixture(refs, "empty_main", 123);
+  const int expected_response_flag = cant_be_responded_to;
+  ASSERT_EQ(expected_response_flag, 0);
+  std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> saved(
+      duel_test_capture(), duel_test_free_snapshot);
+  ASSERT_NE(saved.get(), nullptr);
+
+  // Actual Captive Audience entry transfers control and marks its ETB unrespondable.
+  duel_test_add(1, DUEL_ZONE_BATTLEFIELD, 19566, DUEL_STATE_UNTAPPED);
+  ASSERT_EQ(cant_be_responded_to, 1);
+  load_fixture(refs, "empty_main", 999);
+  EXPECT_EQ(cant_be_responded_to, expected_response_flag);
+
+  duel_test_add(1, DUEL_ZONE_BATTLEFIELD, 19566, DUEL_STATE_UNTAPPED);
+  ASSERT_EQ(cant_be_responded_to, 1);
+  duel_test_restore(saved.get());
+  EXPECT_EQ(cant_be_responded_to, expected_response_flag);
+}
+
+// Private append-only regression snippet for duel_card_tests.cpp; not executed here.
+// Requires the root-owned linked-legacy API declarations in duel_test_api.h.
+// Armor Sliver3083: {2}{W}, 2/2; all Slivers have {2}: self +0/+1 until EOT.
+// Virulent Sliver9050: implemented normal 1/1; poisonous is dormant without combat.
+// tempest.c sliver_with_shared_shade_ability creates one real legacy per seat,
+// each linked to the provider in targets[1], despite number_of_targets == 1.
+// The selected Sliver is a cost/ability recipient, not an Oracle target.
+extern "C" int network_random(int player, int maximum);
+
+static void prepare_paid_linked_armor(Refs& refs, int owner, DuelTestRef& armor,
+                                     DuelTestRef (&slivers)[2], DuelTestRef& wrong) {
+  load_fixture(refs, "empty_main", 123);
+  armor = duel_test_add(owner, DUEL_ZONE_HAND, 3083, 0);
+  for (int actor = 0; actor < 2; ++actor)
+    slivers[actor] = duel_test_add(actor, DUEL_ZONE_BATTLEFIELD, 9050, DUEL_STATE_UNTAPPED);
+  wrong = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11238, DUEL_STATE_UNTAPPED);
+  duel_test_prepare_fixture();
+  duel_test_set_turn(owner, 0);
+  for (int actor = 0; actor < 2; ++actor)
+    for (int color = 0; color < 6; ++color)
+      duel_test_set_mana(actor, color, 0);
+  // A provider still in hand has not created a native linked effect.
+  EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, 0, 1));
+  EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, 1, 1));
+  duel_test_set_mana(owner, 0, 2);
+  duel_test_set_mana(owner, 5, 1);
+  ASSERT_TRUE(duel_test_cast(armor));
+  ASSERT_EQ(duel_test_stack_size(), 1);
+  for (int actor = 0; actor < 2; ++actor)
+    for (int color = 0; color < 6; ++color)
+      EXPECT_EQ(duel_test_mana(actor, color), 0);
+  duel_test_resolve();
+  duel_test_refresh();
+  ASSERT_EQ(duel_test_finish_choice_plan(), 0);
+  ASSERT_EQ(duel_test_stack_size(), 0);
+  ASSERT_TRUE(duel_test_inspect(armor).in_play);
+  EXPECT_EQ(duel_test_inspect(armor).power, 2);
+  EXPECT_EQ(duel_test_inspect(armor).toughness, 2);
+  for (int actor = 0; actor < 2; ++actor) {
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).power, 1);
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 1);
+  }
+}
+
+TEST(LinkedSliverLegacy, PaidEntryBothControllersQueryPurityAndReplay) {
+  for (int owner : {0, 1}) for (int actor : {0, 1}) {
+    SCOPED_TRACE(owner);
+    SCOPED_TRACE(actor);
+    Refs refs;
+    DuelTestRef armor, slivers[2], wrong;
+    prepare_paid_linked_armor(refs, owner, armor, slivers, wrong);
+    ASSERT_FALSE(HasFatalFailure());
+
+    duel_test_set_mana(actor, 0, 1);
+    EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, actor, 1));
+    duel_test_set_mana(actor, 0, 2);
+    const std::string untouched = observable_state();
+    const DuelTestRef absent = {-1, -1};
+    for (DuelTestRef invalid : {absent, wrong}) {
+      EXPECT_FALSE(duel_test_can_activate_linked_legacy(invalid, actor, 1));
+      EXPECT_FALSE(duel_test_activate_linked_legacy(invalid, actor, 1));
+    }
+    for (int invalid_actor : {-1, 2}) {
+      EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, invalid_actor, 1));
+      EXPECT_FALSE(duel_test_activate_linked_legacy(armor, invalid_actor, 1));
+    }
+    for (int wrong_slot : {-1, 0, 20}) {
+      EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, actor, wrong_slot));
+      EXPECT_FALSE(duel_test_activate_linked_legacy(armor, actor, wrong_slot));
+    }
+    EXPECT_EQ(observable_state(), untouched);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+
+    // The real legacy selector must consume this exact own-Sliver choice.
+    duel_test_decision(DUEL_CHOICE_TARGET, actor, slivers[actor].player, slivers[actor].card);
+    std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> ready(
+        duel_test_capture(), duel_test_free_snapshot);
+    ASSERT_NE(ready.get(), nullptr);
+    EXPECT_TRUE(duel_test_can_activate_linked_legacy(armor, actor, 1));
+    EXPECT_TRUE(duel_test_can_activate_linked_legacy(armor, actor, 1));
+    EXPECT_EQ(observable_state(), untouched);
+    const int after_queries = network_random(actor, 997);
+    duel_test_restore(ready.get());
+    EXPECT_EQ(network_random(actor, 997), after_queries);
+    duel_test_restore(ready.get());
+
+    ASSERT_TRUE(duel_test_activate_linked_legacy(armor, actor, 1));
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_mana(actor, 0), 0);
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 1);
+    duel_test_resolve();
+    duel_test_refresh();
+    ASSERT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).power, 1);
+    // Raw card cases retain the Oracle pump-result assertion; this test certifies transport.
+    EXPECT_EQ(duel_test_inspect(slivers[1-actor]).toughness, 1);
+    EXPECT_EQ(duel_test_inspect(armor).toughness, 2);
+    const std::string resolved = observable_state();
+
+    duel_test_restore(ready.get());
+    ASSERT_TRUE(duel_test_activate_linked_legacy(armor, actor, 1));
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_resolve();
+    duel_test_refresh();
+    EXPECT_EQ(observable_state(), resolved);
+    duel_test_advance_turn();
+    duel_test_refresh();
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 1);
+    EXPECT_EQ(duel_test_inspect(slivers[1-actor]).toughness, 1);
+    EXPECT_EQ(duel_test_inspect(armor).toughness, 2);
+  }
+}
+
+TEST(LinkedSliverLegacy, ProviderRemovalPreservesPaidActivationAndReplay) {
+  for (int owner : {0, 1}) {
+    SCOPED_TRACE(owner);
+    const int actor = 1-owner;
+    Refs refs;
+    DuelTestRef armor, slivers[2], wrong;
+    prepare_paid_linked_armor(refs, owner, armor, slivers, wrong);
+    ASSERT_FALSE(HasFatalFailure());
+    // Four real initial generic mana leaves two after the printed cost of two.
+    // This keeps the later removed-provider query independently affordable.
+    duel_test_set_mana(actor, 0, 4);
+    duel_test_decision(DUEL_CHOICE_TARGET, actor, slivers[actor].player, slivers[actor].card);
+    ASSERT_TRUE(duel_test_activate_linked_legacy(armor, actor, 1));
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_mana(actor, 0), 2);
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).toughness, 1);
+    std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)> pending(
+        duel_test_capture(), duel_test_free_snapshot);
+    ASSERT_NE(pending.get(), nullptr);
+
+    duel_test_destroy(armor);
+    duel_test_refresh();
+    ASSERT_FALSE(duel_test_inspect(armor).in_play);
+    EXPECT_FALSE(duel_test_can_activate_linked_legacy(armor, actor, 1));
+    EXPECT_FALSE(duel_test_activate_linked_legacy(armor, actor, 1));
+    EXPECT_EQ(duel_test_mana(actor, 0), 2);
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    duel_test_resolve();
+    duel_test_refresh();
+    ASSERT_EQ(duel_test_stack_size(), 0);
+    EXPECT_TRUE(duel_test_inspect(slivers[actor]).in_play);
+    EXPECT_EQ(duel_test_inspect(slivers[actor]).power, 1);
+    // Raw card cases retain the Oracle pump-result assertion; this test certifies transport.
+    EXPECT_EQ(duel_test_inspect(slivers[owner]).toughness, 1);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    const std::string resolved = observable_state();
+
+    duel_test_restore(pending.get());
+    ASSERT_TRUE(duel_test_inspect(armor).in_play);
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    duel_test_destroy(armor);
+    duel_test_resolve();
+    duel_test_refresh();
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(observable_state(), resolved);
+  }
+}
+
+extern "C" void manalinkeh_add_counters_as_cost(int, int, int, int);
+TEST(NamedCounterObservation, NativeTypesAndReplay) {
+  // Native counter IDs from defs.h. This is an observer fixture, not a card
+  // recipe: use distinct actual native stores so swapped aliases cannot pass.
+  const int native_types[] = {62, 18, 81, 90};
+  const char *names[] = {"javelin", "blaze", "pain", "pressure"};
+  const int amounts[] = {3, 2, 5, 4};
+  const int count = sizeof(native_types) / sizeof(native_types[0]);
+  for (int owner : {0, 1}) {
+    duel_test_reset(9004);
+    DuelTestRef cards[4];
+    for (int n = 0; n < count; ++n) cards[n] = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, 0);
+    auto other = duel_test_add(1-owner, DUEL_ZONE_BATTLEFIELD, 106, 0);
+    duel_test_prepare_fixture();
+    for (int n = 0; n < count; ++n)
+      manalinkeh_add_counters_as_cost(cards[n].player, cards[n].card, native_types[n], amounts[n]);
+    for (int n = 0; n < count; ++n) {
+      EXPECT_EQ(duel_test_counter(cards[n], names[n]), amounts[n]);
+      EXPECT_EQ(duel_test_counter(other, names[n]), 0);
+      for (int k = 0; k < count; ++k) if (k != n) EXPECT_EQ(duel_test_counter(cards[n], names[k]), 0);
+    }
+    EXPECT_EQ(duel_test_counter(cards[0], "unknown_counter"), -1);
+    std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)> saved(duel_test_capture(),duel_test_free_snapshot);
+    ASSERT_TRUE(saved);
+    for (int n = 0; n < count; ++n) {
+      manalinkeh_add_counters_as_cost(cards[n].player, cards[n].card, native_types[n], -amounts[n]);
+      EXPECT_EQ(duel_test_counter(cards[n], names[n]), 0);
+    }
+    duel_test_restore(saved.get());
+    for (int n = 0; n < count; ++n) EXPECT_EQ(duel_test_counter(cards[n], names[n]), amounts[n]);
+    duel_test_reset(9004);
+    auto clean = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, 0);
+    duel_test_prepare_fixture();
+    for (const char *name : names) EXPECT_EQ(duel_test_counter(clean, name), 0);
+  }
+}
+
+TEST(GraveyardReturnBridge, PaidModifiedReturnAndReplay) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 11165, 0);
+    auto ordinary = duel_test_add(1-owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    duel_test_prepare_fixture();
+    duel_test_prepare_graveyard_abilities();
+    EXPECT_FALSE(duel_test_can_activate_graveyard({owner, -1}));
+    EXPECT_FALSE(duel_test_can_activate_graveyard(ordinary));
+    EXPECT_FALSE(duel_test_can_activate_graveyard(source));
+    duel_test_set_mana(owner, 0, 1);
+    EXPECT_FALSE(duel_test_can_activate_graveyard(source));
+    duel_test_set_mana(owner, 1, 1);
+    duel_host_present_ai_dialogs(1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, 0);
+    auto before = observable_state();
+    ASSERT_TRUE(duel_test_can_activate_graveyard(source));
+    ASSERT_TRUE(duel_test_can_activate_graveyard(source));
+    EXPECT_EQ(observable_state(), before);
+    std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)> ready(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(ready.get());
+      ASSERT_EQ(duel_test_activate_graveyard(source), 1);
+      EXPECT_EQ(duel_test_stack_size(), 1);
+      EXPECT_EQ(duel_test_mana(owner, 0), 0);
+      EXPECT_EQ(duel_test_mana(owner, 1), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+      duel_test_resolve();
+      duel_test_refresh();
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 1);
+      auto returned = duel_test_permanent_at(owner, 0);
+      EXPECT_EQ(duel_test_inspect(returned).csvid, 11165);
+      EXPECT_TRUE(duel_test_inspect(returned).tapped);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 0);
+      if (replay) EXPECT_EQ(observable_state(), completed);
+      else completed = observable_state();
+      duel_test_ai_roundtrip();
+      EXPECT_EQ(observable_state(), completed);
+    }
+  }
+}
+
+TEST(InternalEffectLookup, PaidUltimateLookupAndReplay) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9004);
+    duel_test_set_turn(owner, 0);
+    auto mountain = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 164, 0);
+    auto koth = duel_test_add(owner, DUEL_ZONE_HAND, 11289, 0);
+    duel_test_prepare_fixture();
+    EXPECT_LT(duel_test_internal_effect(owner, 11290).card, 0);
+    EXPECT_LT(duel_test_internal_effect(-1, 11290).card, 0);
+    EXPECT_LT(duel_test_internal_effect(2, 11290).card, 0);
+    EXPECT_LT(duel_test_internal_effect(owner, -1).card, 0);
+    EXPECT_LT(duel_test_internal_effect(owner, 65536).card, 0);
+    EXPECT_LT(duel_test_internal_effect(owner, 164).card, 0);
+    duel_test_set_mana(owner, 0, 2);
+    duel_test_set_mana(owner, 4, 2);
+    duel_host_present_ai_dialogs(1);
+    ASSERT_TRUE(duel_test_cast(koth));
+    while (duel_test_stack_size() > 0) duel_test_resolve();
+    ASSERT_EQ(duel_test_counter(koth, "loyalty"), 3);
+    for (int n = 0; n < 3; ++n) {
+      if (n) { duel_test_advance_turn(); duel_test_advance_turn(); }
+      duel_test_activation_mode_decision(owner, koth, "Animate a land", 0, 0);
+      duel_test_decision(DUEL_CHOICE_TARGET, owner, mountain.player, mountain.card);
+      ASSERT_TRUE(duel_test_activate(koth));
+      ASSERT_EQ(duel_test_finish_activation_mode(), 1);
+      while (duel_test_stack_size() > 0) duel_test_resolve();
+      ASSERT_EQ(duel_test_finish_choice_plan(), 0);
+      ASSERT_EQ(duel_test_counter(koth, "loyalty"), 4+n);
+      EXPECT_LT(duel_test_internal_effect(owner, 11290).card, 0);
+    }
+    duel_test_advance_turn(); duel_test_advance_turn();
+    duel_test_activation_mode_decision(owner, koth, "Emblem", 0, 0);
+    ASSERT_TRUE(duel_test_activate(koth));
+    ASSERT_EQ(duel_test_finish_activation_mode(), 1);
+    while (duel_test_stack_size() > 0) duel_test_resolve();
+    ASSERT_EQ(duel_test_finish_choice_plan(), 0);
+    auto effect = duel_test_internal_effect(owner, 11290);
+    ASSERT_GE(effect.card, 0);
+    EXPECT_EQ(effect.player, owner);
+    EXPECT_EQ(duel_test_inspect(effect).csvid, 11290);
+    EXPECT_TRUE(duel_test_inspect(effect).in_play);
+    EXPECT_LT(duel_test_internal_effect(1-owner, 11290).card, 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 2);
+    const std::string state = observable_state();
+    std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)> saved(duel_test_capture(),duel_test_free_snapshot);
+    ASSERT_TRUE(saved);
+    duel_test_reset(9004);
+    EXPECT_LT(duel_test_internal_effect(owner, 11290).card, 0);
+    duel_test_restore(saved.get());
+    auto restored = duel_test_internal_effect(owner, 11290);
+    EXPECT_EQ(restored.player, effect.player);
+    EXPECT_EQ(restored.card, effect.card);
+    EXPECT_EQ(observable_state(), state);
+  }
+}
+
+TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
+  for (int owner : {0,1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_HAND,106,0);
+    auto bolt=duel_test_add(owner,DUEL_ZONE_HAND,145,0);
+    auto other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner,0,1);
+    duel_test_set_mana(owner,3,1);
+    duel_test_set_mana(owner,4,1);
+    // No matching own permanent exists when this intent is queued.
+    duel_test_target_csvid_decision(owner,owner,106);
+    std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)> ready(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for (int replay=0;replay<2;++replay) {
+      if (replay) duel_test_restore(ready.get());
+      ASSERT_TRUE(duel_test_cast(bear));
+      duel_test_resolve();
+      ASSERT_TRUE(duel_test_inspect(bear).in_play);
+      ASSERT_TRUE(duel_test_cast(bolt));
+      duel_test_resolve();
+      duel_test_refresh();
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),2);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),0);
+      EXPECT_TRUE(duel_test_inspect(other).in_play);
+      EXPECT_EQ(duel_test_inspect(other).damage,0);
+      for (int color=0;color<6;++color) EXPECT_EQ(duel_test_mana(owner,color),0);
+      if (replay) EXPECT_EQ(observable_state(),completed);
+      else completed=observable_state();
+    }
+  }
+}
+
+TEST(GraveyardReturnBridge, PaidTopLibraryModeAndReplay) {
+  for (int owner : {0,1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_GRAVEYARD,13675,0);
+    duel_test_prepare_fixture();
+    duel_test_prepare_graveyard_abilities();
+    duel_test_set_mana(owner,0,5);
+    duel_test_set_mana(owner,1,2);
+    ASSERT_TRUE(duel_test_can_activate_graveyard(source));
+    duel_host_present_ai_dialogs(1);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);
+    std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)> ready(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for (int replay=0;replay<2;++replay) {
+      if (replay) duel_test_restore(ready.get());
+      ASSERT_EQ(duel_test_activate_graveyard(source),1);
+      EXPECT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_mana(owner,0),0);
+      EXPECT_EQ(duel_test_mana(owner,1),0);
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),1);
+      EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_LIBRARY,0),13675);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),0);
+      if (replay) EXPECT_EQ(observable_state(),completed);
+      else completed=observable_state();
+    }
+  }
+}
+
+TEST(RuntimeAssets, CanonicalRarityFileIsReadable) {
+  std::ifstream file("rarity.dat",std::ios::binary);
+  ASSERT_TRUE(file.good());
+  unsigned char header[8]{};
+  file.read(reinterpret_cast<char*>(header),8);
+  ASSERT_EQ(file.gcount(),8);
+  auto little32=[&](int offset) {
+    return static_cast<unsigned>(header[offset]) | static_cast<unsigned>(header[offset+1])<<8 |
+           static_cast<unsigned>(header[offset+2])<<16 | static_cast<unsigned>(header[offset+3])<<24;
+  };
+  EXPECT_EQ(little32(0),24941u);
+  EXPECT_EQ(little32(4),219u);
+  file.seekg(0,std::ios::end);
+  EXPECT_EQ(static_cast<std::streamoff>(file.tellg()),8+24941*((219*3+7)/8));
+  std::ifstream menus("menus.txt",std::ios::binary);
+  ASSERT_TRUE(menus.good());
+  std::string menu_text((std::istreambuf_iterator<char>(menus)),std::istreambuf_iterator<char>());
+  EXPECT_NE(menu_text.find("@EXPANSIONCATEGORIES"),std::string::npos);
+  std::ifstream watermarks("watermarks.csv",std::ios::binary);
+  ASSERT_TRUE(watermarks.good());
+  std::string first_line;
+  std::getline(watermarks,first_line);
+  EXPECT_EQ(first_line.find("id;watermark;"),0u);
+  // INI misses silently default, so verify the real parsed metadata as well.
+  EXPECT_EQ(duel_test_watermark_matches(17902,"leagueofdastardlydoom"),1);
+  EXPECT_EQ(duel_test_watermark_matches(17902,"agentsofsneak"),0);
+  EXPECT_EQ(duel_test_watermark_matches(91,"green"),0); // decorative, saturation0
+}
+
+static bool conditional_step(const Step& s,DuelTestRef ref) {
+  const std::string op=s.op;
+  if(op=="choose_dialog_if_offered")duel_test_dialog_if_offered(s.player,s.value,s.property,s.other,s.index);
+  else if(op=="choose_zone_if_offered")duel_test_zone_if_offered(s.player,s.value,s.property);
+  else if(op=="choose_target_if_offered")duel_test_target_if_offered(s.player,ref,s.value,s.property);
+  else if(op=="choose_x_if_offered")duel_test_x_if_offered(s.player,ref,s.index,s.value,s.property);
+  else if(op=="seal_conditional_choice")duel_test_seal_conditional_choice();
+  else if(op=="finish_conditional_choice") { const int selected=duel_test_finish_conditional_choice(); if(s.value < -1 || s.value > 1)duel_host_fail("conditional finish receipt must be -1, 0 or 1"); if(s.value!=-1) { EXPECT_EQ(selected,s.value); } }
+  else return false;
+  return true;
+}
+
+// Conditional input boundary controls. Raw UI calls below qualify the input
+// adapter itself; real paid card controls separately prove legal engine flow.
+extern "C" int do_dialog(int,int,int,int,int,const char*,int);
+static void conditional_wallet(int player,int generic,int black,int blue,int green) {
+  for(int c=0;c<6;++c)duel_test_set_mana(player,c,c==0?generic:c==1?black:c==2?blue:c==3?green:0);
+}
+TEST(ConditionalChoice, MandatoryBriefingSelectsRealCardAndReplaysForEitherSeat) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);
+    duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,19434,0);
+    duel_test_add(owner,DUEL_ZONE_GRAVEYARD,1147,0);
+    duel_test_prepare_fixture();conditional_wallet(owner,0,0,2,0);
+    ASSERT_TRUE(duel_test_cast(source));
+    duel_test_zone_if_offered(owner,1147,"Select target instant or sorcery card.");
+    duel_test_seal_conditional_choice();
+    auto snapshot=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(snapshot.get());
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+      EXPECT_EQ(duel_test_offered_selection_required(),1);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),2);
+      auto permission=duel_test_internal_effect(owner,902);
+      EXPECT_GE(permission.card,0);EXPECT_TRUE(duel_test_inspect(permission).in_play);
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    }
+  }
+}
+TEST(ConditionalChoice, PaidTargetStillUsesNativeLegalityAndPhysicalPump) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto growth=duel_test_add(owner,DUEL_ZONE_HAND,97,0);
+    duel_test_prepare_fixture();conditional_wallet(owner,0,0,0,1);
+    duel_test_target_if_offered(owner,bear,106,"Select target creature.");
+    duel_test_seal_conditional_choice();
+    ASSERT_TRUE(duel_test_cast(growth));EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+    EXPECT_EQ(duel_test_stack_size(),1);duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(bear).power,5);EXPECT_EQ(duel_test_inspect(bear).toughness,5);
+    EXPECT_EQ(duel_test_mana(owner,3),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalChoice, AutomaticUniqueLegalSearchCanFinishWithoutHostRequest) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);duel_test_set_turn(owner,0);
+    auto tutor=duel_test_add(owner,DUEL_ZONE_HAND,1017,0);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,106,0);duel_test_prepare_fixture();
+    conditional_wallet(owner,2,2,0,0);ASSERT_TRUE(duel_test_cast(tutor));
+    duel_test_zone_if_offered(owner,106,"Select a card.");duel_test_seal_conditional_choice();
+    // Existing native automatic-choice path; only one actual legal library card.
+    duel_host_set_ai_choices(1);duel_test_resolve();duel_host_set_ai_choices(0);
+    EXPECT_EQ(duel_test_finish_conditional_choice(),0);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),0);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);
+    EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_HAND,0),106);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalChoice, DisplayedCardDialogIdentityAndRequiredFollowupReplay) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,97,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    duel_test_prepare_fixture();conditional_wallet(owner,0,0,0,1);
+    duel_test_dialog_if_offered(owner,97," Cast\n Pass","Cast",0);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,bear.player,bear.card);
+    duel_test_seal_conditional_choice();
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(saved.get());
+      EXPECT_EQ(do_dialog(owner,source.player,source.card,-1,-1," Cast\n Pass",1),0);
+      ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+      duel_test_resolve();EXPECT_EQ(duel_test_inspect(bear).power,5);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    }
+  }
+}
+TEST(ConditionalChoice, PaidFirstDrawMiracleUsesActualFullcardTemporaryDisplayIdentity) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);duel_test_set_turn(owner,0);
+    auto cantrip=duel_test_add(owner,DUEL_ZONE_HAND,7353,0);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,12482,0);duel_test_prepare_fixture();
+    // Actual U cantrip leaves the printed1U Miracle payment in the pool.
+    conditional_wallet(owner,1,0,2,0);ASSERT_TRUE(duel_test_cast(cantrip));
+    duel_test_dialog_if_offered(owner,12482," Cast\n Pass","Cast",0);
+    duel_test_seal_conditional_choice();duel_test_resolve();
+    EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_EXILE),1);
+    EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_EXILE,0),12482);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),1);
+    EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,0),7353);
+    for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),0);
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    EXPECT_EQ(duel_test_advance_scheduled_turn(),owner);
+  }
+}
+TEST(ConditionalChoice, NativeDialogHeaderSeparatorsAndDisabledIndexesSelectCorrectEnabledAnswer) {
+  struct Example {const char *prompt,*answer;int index;};
+  const Example examples[]={
+    {"Heading\n Cast\n Pass","Cast",0},
+    {"Cast\n Cast\n Pass","Cast",0}, // Header equal to answer is not an option.
+    {"Heading\n\n Cast\n\nPass","Pass",1},
+    {"Heading\n\n Cast\n\n Pass"," Pass",1}, // Exact native post-separator whitespace.
+    {"Heading\n >Cast\n Pass","Cast",0},
+    {" _Locked\n Cast\n Pass","Cast",1} // Disabled option still occupies index0.
+  };
+  for(int owner:{0,1})for(const auto &example:examples) {
+    Refs refs;load_fixture(refs,"empty_main",813);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,97,0);duel_test_prepare_fixture();
+    auto before=observable_state();
+    duel_test_dialog_if_offered(owner,97,example.prompt,example.answer,example.index);
+    duel_test_seal_conditional_choice();
+    EXPECT_EQ(do_dialog(owner,source.player,source.card,-1,-1,example.prompt,0),example.index);
+    EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+    EXPECT_EQ(observable_state(),before);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalChoice, DeclaredSamePromptDialogFromDifferentDisplayedCardAndReplay) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);
+    auto root=duel_test_add(owner,DUEL_ZONE_HAND,97,0);
+    auto child=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0);duel_test_prepare_fixture();
+    const auto before=observable_state();
+    duel_test_dialog_if_offered(owner,97," Cast\n Pass","Cast",0);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);duel_test_seal_conditional_choice();
+    EXPECT_EQ(do_dialog(owner,root.player,root.card,-1,-1," Cast\n Pass",0),0);
+    auto selected=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(selected.get());
+      EXPECT_EQ(do_dialog(owner,child.player,child.card,-1,-1," Cast\n Pass",0),1);
+      EXPECT_EQ(duel_test_finish_conditional_choice(),1);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      EXPECT_EQ(observable_state(),before);
+    }
+  }
+}
+TEST(ConditionalChoice, PaidCommonBondDeclaredTwoTargetsSharePromptAndRetainNativeValidation) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",813);duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto giant=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,110,0);
+    auto spell=duel_test_add(owner,DUEL_ZONE_HAND,12687,0);duel_test_prepare_fixture();
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,color==0 || color==3 || color==5 ? 1:0);
+    duel_test_target_if_offered(owner,bear,106,"Select target creature.");
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,giant.player,giant.card);duel_test_seal_conditional_choice();
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(saved.get());
+      ASSERT_TRUE(duel_test_cast(spell));EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+      EXPECT_EQ(duel_test_stack_size(),1);duel_test_resolve();
+      EXPECT_EQ(duel_test_inspect(bear).plus1_counters,1);EXPECT_EQ(duel_test_inspect(giant).plus1_counters,1);
+      EXPECT_EQ(duel_test_inspect(bear).power,3);EXPECT_EQ(duel_test_inspect(giant).power,4);
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    }
+  }
+}
+TEST(ConditionalChoice, AbsentBranchDoesNotConsumeEarlierOrLaterOrdinaryInputsAndResetClearsIt) {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);
+  duel_test_zone_if_offered(0,106,"Select a card.");
+  duel_test_decision(DUEL_CHOICE_TARGET,0,0,0);duel_test_seal_conditional_choice();
+  EXPECT_EQ(duel_host_choose(DUEL_CHOICE_DIALOG,0,"Earlier ordinary input",0,nullptr,nullptr),0);
+  const Step neutral={"finish_conditional_choice","","","",0,-1,0,0,0}; EXPECT_TRUE(conditional_step(neutral,{-1,-1}));
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);
+  EXPECT_EQ(duel_test_finish_choice_plan(),1); // Ordinary input was not retired.
+  duel_test_zone_if_offered(0,106,"Select a card.");duel_test_seal_conditional_choice();
+  duel_test_reset(813);EXPECT_EQ(duel_test_finish_choice_plan(),0); exercise_selected_neutral_dispatch();
+}
+static DuelTestRef conditional_reject_fixture() {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  auto bear=duel_test_add(0,DUEL_ZONE_BATTLEFIELD,106,0);duel_test_prepare_fixture();return bear;
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongKind) {
+  auto b=conditional_reject_fixture();duel_test_target_if_offered(0,b,106,"Select target creature.");
+  duel_test_seal_conditional_choice();duel_host_choose(DUEL_CHOICE_NUMBER,0,"Select target creature.",2,nullptr,nullptr);
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongActor) {
+  auto b=conditional_reject_fixture();duel_test_target_if_offered(0,b,106,"Select target creature.");
+  duel_test_seal_conditional_choice();int c;duel_host_choose_target(1,"Select target creature.",0,&c);
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongPrompt) {
+  auto b=conditional_reject_fixture();duel_test_target_if_offered(0,b,106,"Select target creature.");
+  duel_test_seal_conditional_choice();int c;duel_host_choose_target(0,"Select target creature. ",0,&c);
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongDialogCard) {
+  auto b=conditional_reject_fixture();duel_test_dialog_if_offered(0,97," Cast\n Pass","Cast",0);
+  duel_test_seal_conditional_choice();do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongAnswer) {
+  auto b=conditional_reject_fixture();duel_test_dialog_if_offered(0,106," Cast\n Pass","Cast",1);
+  duel_test_seal_conditional_choice();do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);
+}
+TEST(DISABLED_ConditionalChoiceReject, WrongMandatoryCardNeverCancels) {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,19434,0);duel_test_add(0,DUEL_ZONE_GRAVEYARD,1147,0);
+  duel_test_prepare_fixture();conditional_wallet(0,0,0,2,0);ASSERT_TRUE(duel_test_cast(source));
+  duel_test_zone_if_offered(0,91,"Select target instant or sorcery card.");duel_test_seal_conditional_choice();duel_test_resolve();
+}
+TEST(DISABLED_ConditionalChoiceReject, StaleTarget) {
+  auto b=conditional_reject_fixture();duel_test_target_if_offered(0,b,106,"Select target creature.");
+  duel_test_seal_conditional_choice();duel_test_destroy(b);int c;duel_host_choose_target(0,"Select target creature.",0,&c);
+}
+TEST(DISABLED_ConditionalChoiceReject, OfferedIllegalCardStillRejectedByNativeValidator) {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,19434,0);
+  duel_test_add(0,DUEL_ZONE_GRAVEYARD,1147,0);duel_test_add(0,DUEL_ZONE_GRAVEYARD,91,0);
+  duel_test_prepare_fixture();conditional_wallet(0,0,0,2,0);ASSERT_TRUE(duel_test_cast(source));
+  duel_test_zone_if_offered(0,91,"Select target instant or sorcery card.");
+  duel_test_seal_conditional_choice();duel_test_resolve();
+}
+TEST(DISABLED_ConditionalChoiceReject, IllegalProtectedTargetStillRejectedByNativeValidator) {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  auto protected_creature=duel_test_add(1,DUEL_ZONE_BATTLEFIELD,1310,0);
+  duel_test_add(0,DUEL_ZONE_BATTLEFIELD,106,0); // Independent legal target keeps admission valid.
+  auto growth=duel_test_add(0,DUEL_ZONE_HAND,97,0);duel_test_prepare_fixture();
+  conditional_wallet(0,0,0,0,1);
+  duel_test_target_if_offered(0,protected_creature,1310,"Select target creature.");
+  duel_test_seal_conditional_choice();duel_test_cast(growth);
+}
+TEST(DISABLED_ConditionalChoiceReject, RequiredFollowupMissing) {
+  auto b=conditional_reject_fixture();duel_test_dialog_if_offered(0,106," Cast\n Pass","Cast",0);
+  duel_test_decision(DUEL_CHOICE_TARGET,0,b.player,b.card);duel_test_seal_conditional_choice();
+  do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);duel_test_finish_conditional_choice();
+}
+TEST(DISABLED_ConditionalChoiceReject, SecondRequest) {
+  auto b=conditional_reject_fixture();duel_test_dialog_if_offered(0,106," Cast\n Pass","Cast",0);
+  duel_test_seal_conditional_choice();do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);
+  do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);
+}
+TEST(DISABLED_ConditionalChoiceReject, OrdinaryUnusedStillFails) {
+  conditional_reject_fixture();duel_test_zone_if_offered(0,106,"Select a card.");
+  duel_test_seal_conditional_choice();duel_test_finish_conditional_choice();
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);duel_test_finish_decisions();
+}
+TEST(DISABLED_ConditionalChoiceReject, ActiveFrameCannotBeFinishedByOrdinaryPlan) {
+  conditional_reject_fixture();duel_test_zone_if_offered(0,106,"Select a card.");
+  duel_test_seal_conditional_choice();duel_test_finish_choice_plan();
+}
+TEST(DISABLED_ConditionalChoiceReject, UnsealedFrameCannotAnswer) {
+  auto b=conditional_reject_fixture();duel_test_dialog_if_offered(0,106," Cast\n Pass","Cast",0);
+  do_dialog(0,b.player,b.card,-1,-1," Cast\n Pass",1);
+}
+TEST(DISABLED_ConditionalChoiceReject, HeaderPhysicalLineIndexIsNotNativeOptionIndex) {
+  conditional_reject_fixture();
+  duel_test_dialog_if_offered(0,97,"Heading\n Cast\n Pass","Cast",1);
+}
+TEST(DISABLED_ConditionalChoiceReject, BlankSeparatorDoesNotShiftNativeOptionIndex) {
+  conditional_reject_fixture();
+  duel_test_dialog_if_offered(0,97,"Heading\n\n Cast\n Pass","Cast",2);
+}
+TEST(DISABLED_ConditionalChoiceReject, DisabledUnderscoreOptionCannotBeSelected) {
+  conditional_reject_fixture();
+  duel_test_dialog_if_offered(0,97," _Cast\n Pass","_Cast",0);
+}
+TEST(DISABLED_ConditionalChoiceReject, HeaderTextIsNeverAnOption) {
+  conditional_reject_fixture();
+  duel_test_dialog_if_offered(0,97,"Heading\n Pass","Heading",0);
+}
+
+// Same existing test group exercises neutral cleanup after both absent and
+// selected roots. Required declared followups must still be consumed first.
+static void exercise_selected_neutral_dispatch() {
+  Refs refs;load_fixture(refs,"empty_main",813);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,97,0);duel_test_prepare_fixture();
+  const auto before=observable_state();
+  duel_test_dialog_if_offered(0,97," Cast\n Pass","Cast",0);
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,1,-1);duel_test_seal_conditional_choice();
+  EXPECT_EQ(do_dialog(0,source.player,source.card,-1,-1," Cast\n Pass",0),0);
+  EXPECT_EQ(do_dialog(0,source.player,source.card,-1,-1," Cast\n Pass",0),1);
+  const Step neutral={"finish_conditional_choice","","","",0,-1,0,0,0};
+  EXPECT_TRUE(conditional_step(neutral,{-1,-1}));
+  EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(observable_state(),before);
+}
+
+static void conditional_x_wallet(int owner,int generic,int red,int green=0,int white=0) {
+  for(int p=0;p<2;++p)for(int c=0;c<6;++c)
+    duel_test_set_mana(p,c,p==owner?(c==0?generic:c==4?red:c==3?green:c==5?white:0):0);
+}
+static void conditional_x_target(int owner,DuelTestRef target) {
+  duel_test_decision(DUEL_CHOICE_TARGET,owner,target.player,target.card);
+}
+TEST(ConditionalX, ActualZeroAndPositivePaidCastsForEitherSeat) {
+  for(int owner:{0,1})for(int x:{0,2}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,110,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,14246,0);duel_test_prepare_fixture();
+    conditional_x_wallet(owner,x,1);
+    duel_test_x_if_offered(owner,source,14246,x,"Choose X");conditional_x_target(owner,target);duel_test_seal_conditional_choice();
+    ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+    EXPECT_EQ(duel_test_spell_target_count(source),1);EXPECT_EQ(duel_test_mana(owner,0),0);EXPECT_EQ(duel_test_mana(owner,4),0);
+    duel_test_resolve();EXPECT_EQ(duel_test_inspect(target).damage,x);EXPECT_EQ(duel_test_life(0),20);EXPECT_EQ(duel_test_life(1),20);
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalX, ActualUnfundedCastDenialRetiresOnlyDeclaredBranch) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,110,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,14246,0);duel_test_prepare_fixture();conditional_x_wallet(owner,0,0);
+    duel_test_x_if_offered(owner,source,14246,0,"Choose X");conditional_x_target(owner,target);duel_test_seal_conditional_choice();
+    const auto before=observable_state();EXPECT_FALSE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),0);
+    EXPECT_EQ(observable_state(),before);EXPECT_TRUE(duel_test_inspect(source).in_hand);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalX, ActualFixedCostCastHasNoXRequest) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,106,0);duel_test_prepare_fixture();conditional_x_wallet(owner,1,0,1);
+    duel_test_x_if_offered(owner,source,106,2,"Choose X");duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);duel_test_seal_conditional_choice();
+    ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),0);EXPECT_EQ(duel_test_spell_target_count(source),0);
+    duel_test_resolve();EXPECT_TRUE(duel_test_inspect(source).in_play);EXPECT_EQ(duel_test_inspect(source).power,2);
+    EXPECT_EQ(duel_test_mana(owner,0),0);EXPECT_EQ(duel_test_mana(owner,3),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(ConditionalX, SourceBoundSealedIntentSurvivesSnapshotAndAIRoundtrip) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,110,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,14246,0);duel_test_prepare_fixture();conditional_x_wallet(owner,2,1);
+    duel_test_x_if_offered(owner,source,14246,2,"Choose X");conditional_x_target(owner,target);duel_test_seal_conditional_choice();
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string expected;
+    for(int replay=0;replay<2;++replay) {
+      if(replay)duel_test_restore(saved.get());
+      ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),1);duel_test_resolve();
+      EXPECT_EQ(duel_test_inspect(target).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      const auto before=observable_state();manalinkeh_backup_data_for_ai();manalinkeh_restore_data_for_ai();EXPECT_EQ(observable_state(),before);
+      if(!replay)expected=before;else EXPECT_EQ(before,expected);
+    }
+  }
+}
+TEST(ConditionalX, EarlierAndLaterOrdinaryInputsRemainIndependentAndResetClearsIntent) {
+  Refs refs;load_fixture(refs,"empty_main",837);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,106,0);duel_test_prepare_fixture();conditional_x_wallet(0,0,0);
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);
+  duel_test_x_if_offered(0,source,106,0,"Choose X");duel_test_decision(DUEL_CHOICE_TARGET,0,1,-1);duel_test_seal_conditional_choice();
+  EXPECT_EQ(duel_host_choose(DUEL_CHOICE_DIALOG,0,"Earlier ordinary input",0,nullptr,nullptr),0);
+  EXPECT_FALSE(duel_test_cast(source));EXPECT_EQ(duel_test_finish_conditional_choice(),0);
+  duel_test_decision(DUEL_CHOICE_DIALOG,0,0,-1);EXPECT_EQ(duel_test_finish_choice_plan(),1);
+  duel_test_x_if_offered(0,source,106,0,"Choose X");duel_test_seal_conditional_choice();duel_test_reset(837);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+}
+TEST(ConditionalX, TypedDispatchUsesRealResponseCastAndKeepsParentTargetObservationReadOnly) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto parent=duel_test_add(1-owner,DUEL_ZONE_HAND,1147,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,19611,0);duel_test_prepare_fixture();conditional_x_wallet(1-owner,0,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,1-owner,owner,-1);ASSERT_TRUE(duel_test_cast(parent));
+    conditional_x_wallet(owner,2,2);
+    const Step root={"choose_x_if_offered","source","","Choose X",owner,2,0,19611,0};EXPECT_TRUE(conditional_step(root,source));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);duel_test_seal_conditional_choice();
+    ASSERT_TRUE(duel_test_cast_response(source));EXPECT_EQ(duel_test_finish_conditional_choice(),1);
+    const auto before=observable_state();EXPECT_EQ(duel_test_spell_target_count(parent),1);EXPECT_EQ(duel_test_spell_target_count(source),1);EXPECT_EQ(observable_state(),before);
+    duel_test_resolve_response();EXPECT_EQ(duel_test_life(0),18);EXPECT_EQ(duel_test_life(1),18);EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(PendingSpellTargets, CountsTwoRealTargetsWithoutMutatingThePendingSpell) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",837);duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0), giant=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,110,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,12687,0);duel_test_prepare_fixture();conditional_x_wallet(owner,1,0,1,1);
+    conditional_x_target(owner,bear);conditional_x_target(owner,giant);ASSERT_TRUE(duel_test_cast(source));
+    const auto before=observable_state();EXPECT_EQ(duel_test_spell_target_count(source),2);EXPECT_EQ(duel_test_spell_target_count(source),2);EXPECT_EQ(observable_state(),before);
+    duel_test_resolve();EXPECT_EQ(duel_test_inspect(bear).plus1_counters,1);EXPECT_EQ(duel_test_inspect(giant).plus1_counters,1);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+  }
+}
+TEST(PendingSpellTargets, CountsZeroOnARealUntargetedSpell) {
+  Refs refs;load_fixture(refs,"empty_main",837);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,106,0);duel_test_prepare_fixture();conditional_x_wallet(0,1,0,1);
+  ASSERT_TRUE(duel_test_cast(source));const auto before=observable_state();EXPECT_EQ(duel_test_spell_target_count(source),0);EXPECT_EQ(observable_state(),before);
+  duel_test_resolve();EXPECT_TRUE(duel_test_inspect(source).in_play);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+}
+static DuelTestRef conditional_x_reject_fixture(int generic=2) {
+  Refs refs;load_fixture(refs,"empty_main",837);
+  auto source=duel_test_add(0,DUEL_ZONE_HAND,14246,0);duel_test_prepare_fixture();conditional_x_wallet(0,generic,1);return source;
+}
+TEST(DISABLED_ConditionalXReject, WrongSource) {
+  auto source=conditional_x_reject_fixture();auto other=duel_test_add(0,DUEL_ZONE_HAND,65,0);
+  duel_test_x_if_offered(0,source,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_test_cast(other);
+}
+TEST(DISABLED_ConditionalXReject, WrongActor) {auto s=conditional_x_reject_fixture();duel_test_x_if_offered(1,s,14246,0,"Choose X");}
+TEST(DISABLED_ConditionalXReject, WrongCard) {auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,65,0,"Choose X");}
+TEST(DISABLED_ConditionalXReject, NotInHand) {
+  conditional_x_reject_fixture();auto s=duel_test_add(0,DUEL_ZONE_BATTLEFIELD,106,0);duel_test_x_if_offered(0,s,106,0,"Choose X");
+}
+TEST(DISABLED_ConditionalXReject, WrongPrompt) {auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,0,"Choose X ");}
+TEST(DISABLED_ConditionalXReject, NegativeValue) {auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,-1,"Choose X");}
+TEST(DISABLED_ConditionalXReject, AboveNativeMaximum) {
+  Refs refs;load_fixture(refs,"empty_main",837);
+  auto s=duel_test_add(0,DUEL_ZONE_HAND,2032,0);duel_test_prepare_fixture();conditional_x_wallet(0,1,1);
+  duel_test_x_if_offered(0,s,2032,3,"Choose X");duel_test_seal_conditional_choice();duel_test_cast(s);
+}
+TEST(DISABLED_ConditionalXReject, WrongKind) {
+  auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_host_choose(DUEL_CHOICE_NUMBER,0,"Choose X",2,nullptr,nullptr);
+}
+TEST(DISABLED_ConditionalXReject, OutsideCast) {
+  auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_host_choose_x(0,2);
+}
+TEST(DISABLED_ConditionalXReject, MissingRequiredTarget) {
+  auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,2,"Choose X");duel_test_seal_conditional_choice();duel_test_cast(s);
+}
+TEST(DISABLED_ConditionalXReject, UnusedRequiredChild) {
+  auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,2,"Choose X");
+  duel_test_decision(DUEL_CHOICE_TARGET,0,1,-1);duel_test_decision(DUEL_CHOICE_TARGET,0,1,-1);duel_test_seal_conditional_choice();duel_test_cast(s);duel_test_finish_conditional_choice();
+}
+TEST(DISABLED_ConditionalXReject, NoCompletedCast) {
+  auto s=conditional_x_reject_fixture();duel_test_x_if_offered(0,s,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_test_finish_conditional_choice();
+}
+TEST(DISABLED_ConditionalXReject, SecondCastBeforeFinish) {
+  auto s=conditional_x_reject_fixture(0);conditional_x_wallet(0,0,0);
+  duel_test_x_if_offered(0,s,14246,0,"Choose X");duel_test_seal_conditional_choice();duel_test_cast(s);duel_test_cast(s);
+}
+TEST(DISABLED_PendingSpellTargetsReject, HandCardIsNotAPendingSpell) {auto s=conditional_x_reject_fixture();duel_test_spell_target_count(s);}

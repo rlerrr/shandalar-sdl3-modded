@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Reign of Chaos",
+  "csvid": 2581,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2581,
+        "source_cost": "{2}{R}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target Plains and target white creature.",
+          "• Destroy target Island and target blue creature."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target Plains and target white creature.\n• Destroy target Island and target blue creature.",
+      "variants": [
+        "white_0",
+        "white_1",
+        "blue_0",
+        "blue_1",
+        "lost_land_0",
+        "lost_land_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

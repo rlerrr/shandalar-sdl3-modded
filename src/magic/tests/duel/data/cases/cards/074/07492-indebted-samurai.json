@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Indebted Samurai",
+  "csvid": 7492,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7492,
+        "source_cost": "{3}{W}",
+        "whole_clauses": [
+          "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+          "Whenever a Samurai you control dies, you may put a +1/+1 counter on this creature."
+        ],
+        "model": "whole_death_reward_7492"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever a Samurai you control dies, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "bushido_0",
+        "bushido_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

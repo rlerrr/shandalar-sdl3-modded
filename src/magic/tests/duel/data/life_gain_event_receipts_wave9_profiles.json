@@ -1,0 +1,493 @@
+{
+  "sources": {
+    "Ageless Entity": {
+      "oracle": {
+        "oracle_id": "2a93236d-f182-4826-8112-4048bb3cbaf9",
+        "name": "Ageless Entity",
+        "oracle_text": "Whenever you gain life, put that many +1/+1 counters on this creature.",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/184/ageless-entity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6842,
+        "iid": 283,
+        "name": "Ageless Entity",
+        "handler": "manalinkeh_card_ageless_entity",
+        "kind": "card"
+      }
+    },
+    "Bloodbond Vampire": {
+      "oracle": {
+        "oracle_id": "a2057118-9fd1-431d-9441-fef198d67ff2",
+        "name": "Bloodbond Vampire",
+        "oracle_text": "Whenever you gain life, put a +1/+1 counter on this creature.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Vampire Shaman Ally",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/209/bloodbond-vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15279,
+        "iid": 11754,
+        "name": "Bloodbond Vampire",
+        "handler": "manalinkeh_card_bloodbond_vampire",
+        "kind": "card"
+      }
+    },
+    "Kalastria Nightwatch": {
+      "oracle": {
+        "oracle_id": "f610748a-8b2c-4c7d-b495-b4677ff4c423",
+        "name": "Kalastria Nightwatch",
+        "oracle_text": "Whenever you gain life, this creature gains flying until end of turn.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Vampire Warrior Ally",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/245/kalastria-nightwatch?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15355,
+        "iid": 13227,
+        "name": "Kalastria Nightwatch",
+        "handler": "manalinkeh_card_kalastria_nightwatch",
+        "kind": "card"
+      }
+    },
+    "Malakir Familiar": {
+      "oracle": {
+        "oracle_id": "12eeabe1-a02c-42a3-aa87-6774c4de7093",
+        "name": "Malakir Familiar",
+        "oracle_text": "Flying, deathtouch\nWhenever you gain life, this creature gets +1/+1 until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Bat",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Deathtouch",
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/253/malakir-familiar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15372,
+        "iid": 13510,
+        "name": "Malakir Familiar",
+        "handler": "manalinkeh_card_malakir_familiar",
+        "kind": "card"
+      }
+    },
+    "Nirkana Assassin": {
+      "oracle": {
+        "oracle_id": "efb64da9-1ca7-4686-a427-e0d67101030c",
+        "name": "Nirkana Assassin",
+        "oracle_text": "Whenever you gain life, this creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire Assassin Ally",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/118/nirkana-assassin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15384,
+        "iid": 13786,
+        "name": "Nirkana Assassin",
+        "handler": "manalinkeh_card_nirkana_assassin",
+        "kind": "card"
+      }
+    },
+    "Cliffhaven Vampire": {
+      "oracle": {
+        "oracle_id": "1915a311-209b-4628-8122-af3055a78fed",
+        "name": "Cliffhaven Vampire",
+        "oracle_text": "Flying\nWhenever you gain life, each opponent loses 1 life.",
+        "mana_cost": "{2}{W}{B}",
+        "type_line": "Creature — Vampire Warrior Ally",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/153/cliffhaven-vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15571,
+        "iid": 15646,
+        "name": "Cliffhaven Vampire",
+        "handler": "manalinkeh_card_cliffhaven_vampire",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Everlasting Torment": {
+      "oracle": {
+        "oracle_id": "de41081e-713c-4005-90f7-65d9426208f1",
+        "name": "Everlasting Torment",
+        "oracle_text": "Players can't gain life.\nDamage can't be prevented.\nAll damage is dealt as though its source had wither. (A source with wither deals damage to creatures in the form of -1/-1 counters.)",
+        "mana_cost": "{2}{B/R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/121/everlasting-torment?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9528,
+        "iid": 3163,
+        "name": "Everlasting Torment",
+        "handler": "manalinkeh_card_everlasting_torment",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sacred Nectar": {
+      "oracle": {
+        "oracle_id": "30870ee5-6ad7-48a9-983e-d3b018f2344f",
+        "name": "Sacred Nectar",
+        "oracle_text": "You gain 4 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/38/sacred-nectar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1137,
+        "iid": 8161,
+        "name": "Sacred Nectar",
+        "handler": "manalinkeh_card_sacred_nectar",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    }
+  }
+}

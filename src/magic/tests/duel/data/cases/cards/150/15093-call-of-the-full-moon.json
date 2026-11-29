@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Call of the Full Moon",
+  "csvid": 15093,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 15093,
+        "printed_mana": "{1}{R}",
+        "rules": "Enchant creature\nEnchanted creature gets +3/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each upkeep, if a player cast two or more spells last turn, sacrifice this Aura."
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each upkeep, if a player cast two or more spells last turn, sacrifice this Aura.",
+      "variants": [
+        "one_spell_combat_0",
+        "one_spell_combat_1",
+        "two_own_0",
+        "two_own_1",
+        "two_opposing_0",
+        "two_opposing_1"
+      ]
+    }
+  ]
+}

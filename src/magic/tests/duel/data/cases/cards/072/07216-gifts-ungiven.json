@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Gifts Ungiven",
+  "csvid": 7216,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 7216,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+      "variants": [
+        "four_found_0",
+        "four_found_1",
+        "three_found_0",
+        "three_found_1",
+        "two_found_0",
+        "two_found_1",
+        "one_found_0",
+        "one_found_1",
+        "zero_found_0",
+        "zero_found_1",
+        "duplicate_name_decline_0",
+        "duplicate_name_decline_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1"
+      ]
+    }
+  ]
+}

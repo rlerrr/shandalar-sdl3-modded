@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 17780,
+  "card": "Hungry Hungry Heifer",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 17780,
+        "printed_cost": "{2}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may remove a counter from a permanent you control. If you don't, sacrifice this creature.",
+      "variants": [
+        "own_counter_0",
+        "foreign_only_0",
+        "countered_0",
+        "own_counter_1",
+        "foreign_only_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

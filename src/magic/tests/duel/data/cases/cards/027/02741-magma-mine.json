@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Magma Mine",
+  "csvid": 2741,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 2741,
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "{4}: Put a pressure counter on this artifact.\n{T}, Sacrifice this artifact: It deals damage equal to the number of pressure counters on it to any target.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "tapped_add_0",
+        "tapped_add_1",
+        "short_charge_0",
+        "short_charge_1",
+        "offturn_charge_0",
+        "offturn_charge_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

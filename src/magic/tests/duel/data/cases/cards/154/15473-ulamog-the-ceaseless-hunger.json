@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Ulamog, the Ceaseless Hunger",
+  "csvid": 15473,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15473,
+        "mana_cost": "{10}",
+        "mechanism": "cast_two_exile_indestructible_attack_twenty"
+      },
+      "oracle_text": "When you cast this spell, exile two target permanents.\nIndestructible\nWhenever Ulamog attacks, defending player exiles the top twenty cards of their library.",
+      "variants": [
+        "twenty_0",
+        "twenty_1",
+        "short_deck_0",
+        "short_deck_1",
+        "empty_deck_0",
+        "empty_deck_1",
+        "other_attack_0",
+        "other_attack_1",
+        "indestructible_0",
+        "indestructible_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

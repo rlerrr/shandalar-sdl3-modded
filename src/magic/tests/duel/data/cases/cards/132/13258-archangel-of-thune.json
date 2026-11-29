@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Archangel of Thune",
+  "csvid": 13258,
+  "recipes": [
+    {
+      "family": "life_gain_amount_and_team_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 13258,
+        "printed_cost": "{3}{W}{W}",
+        "whole_clauses": [
+          "Flying",
+          "Lifelink (Damage dealt by this creature also causes you to gain that much life.)",
+          "Whenever you gain life, put a +1/+1 counter on each creature you control."
+        ],
+        "effect": "team_counter",
+        "printed_keywords": [
+          "Flying",
+          "Lifelink"
+        ]
+      },
+      "oracle_text": "Flying\nLifelink (Damage dealt by this creature also causes you to gain that much life.)\nWhenever you gain life, put a +1/+1 counter on each creature you control.",
+      "variants": [
+        "gain_four_0",
+        "gain_four_1",
+        "opponent_gain_0",
+        "opponent_gain_1",
+        "two_events_0",
+        "two_events_1",
+        "no_gain_0",
+        "no_gain_1",
+        "gain_prevented_0",
+        "gain_prevented_1",
+        "source_removed_0",
+        "source_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "printed_combat_0",
+        "printed_combat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Mischief and Mayhem",
+  "csvid": 13751,
+  "recipes": [
+    {
+      "family": "two_creature_temporary_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "kind": "targeted_pair",
+        "csvid": 13751,
+        "printed_cost": "{4}{G}",
+        "instant": false,
+        "minimum": 0,
+        "maximum": 2,
+        "power": 4,
+        "toughness": 4,
+        "grants": [],
+        "target_controller": "either",
+        "life_gain": 0,
+        "clauses": [
+          "Up to two target creatures each get +4/+4 until end of turn."
+        ]
+      },
+      "oracle_text": "Up to two target creatures each get +4/+4 until end of turn.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "all_removed_0",
+        "cleanup_0",
+        "replay_0",
+        "foreign_1",
+        "late_entry_0",
+        "return_recast_0",
+        "zero_0",
+        "one_0",
+        "no_creatures_0",
+        "hexproof_0"
+      ]
+    }
+  ]
+}

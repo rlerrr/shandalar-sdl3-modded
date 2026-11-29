@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Overwhelming Splendor",
+  "csvid": 17194,
+  "recipes": [
+    {
+      "family": "player_aura_static_rule_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 17194,
+        "printed_cost": "{6}{W}{W}",
+        "model": "enchanted_player_creatures_base1_1_lose_abilities_activation_exceptions"
+      },
+      "variants": [
+        "forbidden_tome_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_aura_0",
+        "replay_0",
+        "self_player_0",
+        "other_player_0",
+        "mana_exception_0",
+        "creature_mana_lost_0",
+        "loyalty_exception_0",
+        "flying_lost_0",
+        "growth_0",
+        "later_creature_0",
+        "forbidden_tome_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "remove_aura_1",
+        "replay_1",
+        "self_player_1",
+        "other_player_1",
+        "mana_exception_1",
+        "creature_mana_lost_1",
+        "loyalty_exception_1",
+        "flying_lost_1",
+        "growth_1",
+        "later_creature_1"
+      ],
+      "oracle_text": "Enchant player\nCreatures enchanted player controls lose all abilities and have base power and toughness 1/1.\nEnchanted player can't activate abilities that aren't mana abilities or loyalty abilities."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Island Fish Jasconius",
+  "csvid": 427,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 427,
+        "printed_mana": "{4}{U}{U}{U}",
+        "rules": "This creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {U}{U}{U}. If you do, untap this creature.\nThis creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature."
+      },
+      "oracle_text": "This creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {U}{U}{U}. If you do, untap this creature.\nThis creature can't attack unless defending player controls an Island.\nWhen you control no Islands, sacrifice this creature.",
+      "variants": [
+        "pay_untap_0",
+        "pay_untap_1",
+        "unfunded_0",
+        "unfunded_1",
+        "island_restriction_0",
+        "island_restriction_1",
+        "lose_island_0",
+        "lose_island_1"
+      ]
+    }
+  ]
+}

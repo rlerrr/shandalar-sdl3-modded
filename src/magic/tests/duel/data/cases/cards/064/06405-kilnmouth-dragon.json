@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Kilnmouth Dragon",
+  "csvid": 6405,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 6405,
+        "mana_cost": "{5}{R}{R}"
+      },
+      "oracle_text": "Amplify 3 (As this creature enters, put three +1/+1 counters on it for each Dragon card you reveal in your hand.)\nFlying\n{T}: This creature deals damage equal to the number of +1/+1 counters on it to any target.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_dragon_0",
+        "one_dragon_1",
+        "two_dragons_0",
+        "two_dragons_1",
+        "wrong_subtype_0",
+        "wrong_subtype_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

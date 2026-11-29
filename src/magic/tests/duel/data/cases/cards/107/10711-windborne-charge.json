@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Windborne Charge",
+  "csvid": 10711,
+  "recipes": [
+    {
+      "family": "two_creature_temporary_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "kind": "targeted_pair",
+        "csvid": 10711,
+        "printed_cost": "{2}{W}{W}",
+        "instant": false,
+        "minimum": 2,
+        "maximum": 2,
+        "power": 2,
+        "toughness": 2,
+        "grants": [
+          "Flying"
+        ],
+        "target_controller": "caster",
+        "life_gain": 0,
+        "clauses": [
+          "Two target creatures you control each get +2/+2 and gain flying until end of turn."
+        ]
+      },
+      "oracle_text": "Two target creatures you control each get +2/+2 and gain flying until end of turn.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "all_removed_0",
+        "cleanup_0",
+        "replay_0",
+        "foreign_1",
+        "late_entry_0",
+        "return_recast_0",
+        "flying_0",
+        "reach_1",
+        "expiry_keyword_0",
+        "shroud_0",
+        "one_available_0",
+        "no_creatures_0",
+        "foe_only_0",
+        "owned_elsewhere_0"
+      ]
+    }
+  ]
+}

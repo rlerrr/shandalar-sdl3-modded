@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Skullscorch",
+  "csvid": 5877,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5877,
+        "mana_cost": "{R}{R}"
+      },
+      "oracle_text": "Target player discards two cards at random unless that player has Skullscorch deal 4 damage to them.",
+      "variants": [
+        "discard_two_0",
+        "discard_two_1",
+        "take_damage_0",
+        "take_damage_1",
+        "own_player_0",
+        "own_player_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "prevention_0",
+        "prevention_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

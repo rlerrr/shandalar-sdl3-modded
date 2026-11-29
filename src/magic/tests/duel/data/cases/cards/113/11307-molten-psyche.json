@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Molten Psyche",
+  "csvid": 11307,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11307,
+        "mana_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "Each player shuffles the cards from their hand into their library, then draws that many cards.\nMetalcraft — If you control three or more artifacts, Molten Psyche deals damage to each opponent equal to the number of cards that player has drawn this turn.",
+      "variants": [
+        "no_artifacts_0",
+        "no_artifacts_1",
+        "artifact_two_0",
+        "artifact_two_1",
+        "artifact_three_0",
+        "artifact_three_1",
+        "unequal_0",
+        "unequal_1",
+        "empty_foe_0",
+        "empty_foe_1",
+        "prior_draw_0",
+        "prior_draw_1",
+        "foe_artifacts_only_0",
+        "foe_artifacts_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

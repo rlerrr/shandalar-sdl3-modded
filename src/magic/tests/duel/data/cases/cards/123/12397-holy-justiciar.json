@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "card": "Holy Justiciar",
+  "csvid": 12397,
+  "recipes": [
+    {
+      "family": "targeted_tap_activation_timing",
+      "version": 2,
+      "params": {
+        "csvid": 12397,
+        "printed_cost": "{3}{W}",
+        "whole_clauses": [
+          "{2}{W}, {T}: Tap target creature. If that creature is a Zombie, exile it."
+        ],
+        "activation_cost": "{2}{W}",
+        "target_witness": "Grizzly Bears",
+        "mode_label": null
+      },
+      "oracle_text": "{2}{W}, {T}: Tap target creature. If that creature is a Zombie, exile it.",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "entry_0",
+        "entry_1",
+        "friendly_0",
+        "friendly_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "already_tapped_target_0",
+        "already_tapped_target_1",
+        "repeat_0",
+        "repeat_1",
+        "tax_0",
+        "tax_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "target_bounced_pending_0",
+        "target_bounced_pending_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "probe_wrong_type_0",
+        "probe_wrong_type_1",
+        "probe_shroud_0",
+        "probe_shroud_1",
+        "zombie_0",
+        "zombie_1",
+        "zombie_friendly_0",
+        "zombie_friendly_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "self_legal_0",
+        "self_legal_1",
+        "zombie_target_lost_0",
+        "zombie_target_lost_1",
+        "zombie_source_lost_0",
+        "zombie_source_lost_1"
+      ]
+    }
+  ]
+}

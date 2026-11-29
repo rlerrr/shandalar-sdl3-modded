@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Witch Hunter",
+  "csvid": 387,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 387,
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "{T}: This creature deals 1 damage to target player or planeswalker.\n{1}{W}{W}, {T}: Return target creature an opponent controls to its owner's hand.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "walker_0",
+        "walker_1",
+        "bounce_foreign_0",
+        "bounce_foreign_1",
+        "own_illegal_0",
+        "own_illegal_1",
+        "fresh_0",
+        "fresh_1",
+        "pending_damage_0",
+        "pending_damage_1"
+      ]
+    }
+  ]
+}

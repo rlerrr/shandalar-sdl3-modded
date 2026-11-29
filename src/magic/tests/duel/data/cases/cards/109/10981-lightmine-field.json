@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Lightmine Field",
+  "csvid": 10981,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 10981,
+        "mana_cost": "{2}{W}{W}",
+        "mechanism": "declared_attacker_count_damage"
+      },
+      "oracle_text": "Whenever one or more creatures attack, this enchantment deals damage to each of those creatures equal to the number of attacking creatures.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "foe_two_0",
+        "foe_two_1",
+        "lethal_0",
+        "lethal_1",
+        "born_attacking_0",
+        "born_attacking_1",
+        "resting_0",
+        "resting_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

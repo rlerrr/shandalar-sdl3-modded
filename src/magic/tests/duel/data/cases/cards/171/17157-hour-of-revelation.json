@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Hour of Revelation",
+  "csvid": 17157,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 17157,
+        "kind": "nonland_threshold",
+        "mana": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "instant": false,
+        "clauses": [
+          "This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.\nDestroy all nonland permanents."
+        ]
+      },
+      "oracle_text": "This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.\nDestroy all nonland permanents.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "threshold9_0",
+        "threshold9_1",
+        "threshold10_0",
+        "threshold10_1",
+        "threshold11_0",
+        "threshold11_1",
+        "count_other_zones_0",
+        "count_other_zones_1"
+      ]
+    }
+  ]
+}

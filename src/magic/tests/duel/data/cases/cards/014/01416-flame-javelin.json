@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "card": "Flame Javelin",
+  "csvid": 1416,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1416,
+        "kind": "twobrid_MV6",
+        "printed_cost": "{2/R}{2/R}{2/R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              2,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 6.0,
+        "amount": 4,
+        "target_type": "any",
+        "clauses": [
+          "({2/R} can be paid with any two mana or with {R}. This card's mana value is 6.)\nFlame Javelin deals 4 damage to any target."
+        ]
+      },
+      "oracle_text": "({2/R} can be paid with any two mana or with {R}. This card's mana value is 6.)\nFlame Javelin deals 4 damage to any target.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "generic_six_0",
+        "mixed_one_0",
+        "mixed_two_0",
+        "player_0",
+        "walker_0",
+        "indestructible_0",
+        "cleanup_0",
+        "own_target_0",
+        "foreign_lethal_0"
+      ]
+    }
+  ]
+}

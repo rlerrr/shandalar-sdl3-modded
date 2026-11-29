@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 8455,
+  "card": "Surging Might",
+  "recipes": [
+    {
+      "family": "ripple_library_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 8455,
+        "model": "Ripple4_Aura_plus2_plus2",
+        "printed_cost": "{2}{G}",
+        "base": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nRipple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)",
+        "keywords": [
+          "Enchant",
+          "Ripple"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nRipple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)",
+      "variants": [
+        "ripple_0",
+        "no_match_0",
+        "no_match_1",
+        "decline_0",
+        "short_0",
+        "empty_library_0",
+        "one_match_0",
+        "small_library_0",
+        "wrong_color_0",
+        "foe_host_0",
+        "distinct_hosts_0",
+        "remove_aura_0",
+        "remove_host_0"
+      ]
+    }
+  ]
+}

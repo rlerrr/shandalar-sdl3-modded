@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Ghost-Lit Raider",
+  "csvid": 7645,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7645,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "{2}{R}, {T}: This creature deals 2 damage to target creature.\nChannel — {3}{R}, Discard this card: It deals 4 damage to target creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1",
+        "channel_own_0",
+        "channel_own_1",
+        "channel_foreign_0",
+        "channel_foreign_1"
+      ]
+    }
+  ]
+}

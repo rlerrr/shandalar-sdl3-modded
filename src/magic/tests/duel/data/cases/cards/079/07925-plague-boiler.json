@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 7925,
+  "card": "Plague Boiler",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 7925,
+        "printed_cost": "{3}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a plague counter on this artifact.\n{1}{B}{G}: Put a plague counter on this artifact or remove a plague counter from it.\nWhen this artifact has three or more plague counters on it, sacrifice it. If you do, destroy all nonland permanents.",
+      "variants": [
+        "upkeep_0",
+        "add_0",
+        "remove_0",
+        "upkeep_1",
+        "add_1",
+        "remove_1"
+      ]
+    }
+  ]
+}

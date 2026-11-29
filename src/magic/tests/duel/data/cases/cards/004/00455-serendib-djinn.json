@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 455,
+  "card": "Serendib Djinn",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 455,
+        "printed_cost": "{2}{U}{U}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice a land. If you sacrifice an Island this way, this creature deals 3 damage to you.\nWhen you control no lands, sacrifice this creature.",
+      "variants": [
+        "island_0",
+        "island_1",
+        "forest_0",
+        "forest_1",
+        "last_land_0",
+        "last_land_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

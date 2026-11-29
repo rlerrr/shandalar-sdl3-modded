@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Stonewright",
+  "csvid": 12478,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12478,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Stonewright is paired with another creature, each of those creatures has \"{R}: This creature gets +1/+0 until end of turn.\"",
+      "variants": [
+        "self_0",
+        "self_1",
+        "paired_0",
+        "paired_1",
+        "repeat_0",
+        "repeat_1",
+        "no_partner_0",
+        "no_partner_1",
+        "partner_removed_0",
+        "partner_removed_1",
+        "partner_enters_0",
+        "partner_enters_1",
+        "decline_0",
+        "decline_1",
+        "control_loss_0",
+        "control_loss_1"
+      ]
+    }
+  ]
+}

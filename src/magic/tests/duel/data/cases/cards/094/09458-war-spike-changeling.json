@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "War-Spike Changeling",
+  "csvid": 9458,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9458,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "{R}: This creature gains first strike until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\n{R}: This creature gains first strike until end of turn.",
+      "variants": [
+        "first_strike_0",
+        "ordinary_combat_0",
+        "blocking_0",
+        "fresh_activation_0",
+        "expiry_0",
+        "short_activation_0",
+        "wrong_color_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "first_strike_1",
+        "ordinary_combat_1",
+        "blocking_1",
+        "fresh_activation_1",
+        "expiry_1",
+        "short_activation_1",
+        "wrong_color_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

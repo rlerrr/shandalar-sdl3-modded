@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Rocket Launcher",
+  "csvid": 523,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 523
+      },
+      "oracle_text": "{2}: This artifact deals 1 damage to any target. Destroy this artifact at the beginning of the next end step. Activate only if you've controlled this artifact continuously since the beginning of your most recent turn.",
+      "variants": [
+        "fresh_0",
+        "fresh_1",
+        "offturn_early_0",
+        "offturn_early_1",
+        "player_0",
+        "player_1",
+        "multiple_pending_0",
+        "multiple_pending_1",
+        "end_destroy_0",
+        "end_destroy_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

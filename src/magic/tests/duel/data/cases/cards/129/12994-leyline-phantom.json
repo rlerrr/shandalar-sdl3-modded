@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Leyline Phantom",
+  "csvid": 12994,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12994,
+        "cost": [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "When this creature deals combat damage, return it to its owner's hand. (Return it only if it survived combat.)",
+      "variants": [
+        "player_bounce_0",
+        "player_bounce_1",
+        "creature_bounce_0",
+        "creature_bounce_1",
+        "lethal_contact_0",
+        "lethal_contact_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

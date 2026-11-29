@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Grimgrin, Corpse-Born",
+  "csvid": 11973,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11973,
+        "oracle_cost": "{3}{U}{B}",
+        "clauses": [
+          "Grimgrin enters tapped and doesn't untap during your untap step.",
+          "Sacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it.",
+          "Whenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin."
+        ],
+        "model": "sacrifice_other_counter_and_attack_destroy_counter"
+      },
+      "oracle_text": "Grimgrin enters tapped and doesn't untap during your untap step.\nSacrifice another creature: Untap Grimgrin and put a +1/+1 counter on it.\nWhenever Grimgrin attacks, destroy target creature defending player controls, then put a +1/+1 counter on Grimgrin.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "only_source_0",
+        "only_source_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "attack_0",
+        "attack_1",
+        "no_enemy_0",
+        "no_enemy_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

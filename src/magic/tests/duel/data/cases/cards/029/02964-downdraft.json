@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Downdraft",
+  "csvid": 2964,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 2964,
+        "printed_mana": "{2}{G}",
+        "rules": "{G}: Target creature loses flying until end of turn.\nSacrifice this enchantment: It deals 2 damage to each creature with flying."
+      },
+      "oracle_text": "{G}: Target creature loses flying until end of turn.\nSacrifice this enchantment: It deals 2 damage to each creature with flying.",
+      "variants": [
+        "sac_flyers_0",
+        "sac_flyers_1",
+        "lose_then_sac_0",
+        "lose_then_sac_1",
+        "expiry_0",
+        "expiry_1",
+        "ground_target_0",
+        "ground_target_1"
+      ]
+    }
+  ]
+}

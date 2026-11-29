@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Tetravus",
+  "csvid": 534,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 534,
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Flying\nThis creature enters with three +1/+1 counters on it.\nAt the beginning of your upkeep, you may remove any number of +1/+1 counters from this creature. If you do, create that many 1/1 colorless Tetravite artifact creature tokens. They each have flying and \"This token can't be enchanted.\"\nAt the beginning of your upkeep, you may exile any number of tokens created with this creature. If you do, put that many +1/+1 counters on this creature.",
+      "variants": [
+        "release_dock_0",
+        "release_dock_1",
+        "manual_partial_0",
+        "manual_partial_1",
+        "source_flying_0",
+        "source_flying_1",
+        "token_flying_0",
+        "token_flying_1",
+        "token_restrict_0",
+        "token_restrict_1"
+      ]
+    }
+  ]
+}

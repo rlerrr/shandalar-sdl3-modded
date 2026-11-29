@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Seeds of Renewal",
+  "csvid": 16627,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16627,
+        "kind": "any_two",
+        "printed_cost": "{6}{G}",
+        "normal_mana": [
+          6,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "clauses": [
+          "Undaunted (This spell costs {1} less to cast for each opponent.)\nReturn up to two target cards from your graveyard to your hand. Exile Seeds of Renewal."
+        ]
+      },
+      "oracle_text": "Undaunted (This spell costs {1} less to cast for each opponent.)\nReturn up to two target cards from your graveyard to your hand. Exile Seeds of Renewal.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "two_0",
+        "zero_0",
+        "full_price_0"
+      ]
+    }
+  ]
+}

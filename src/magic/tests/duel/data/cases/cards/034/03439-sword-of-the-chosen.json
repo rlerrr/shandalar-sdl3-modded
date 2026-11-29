@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Sword of the Chosen",
+  "csvid": 3439,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3439,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{T}: Target legendary creature gets +2/+2 until end of turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "tapped_0",
+        "tapped_1",
+        "nonlegendary_0",
+        "nonlegendary_1",
+        "cleanup_0",
+        "cleanup_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

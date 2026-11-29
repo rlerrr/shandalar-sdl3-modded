@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Rakdos Riteknife",
+  "csvid": 8271,
+  "recipes": [
+    {
+      "family": "equipment_granted_tap_ability_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8271,
+        "printed_cost": "{2}",
+        "model": "recipient_tap_sacrifice_blood_power_BR_selfsacrifice"
+      },
+      "variants": [
+        "sacrifice_blood_0",
+        "sacrifice_blood_1",
+        "normal_equip_0",
+        "normal_equip_1",
+        "unattached_0",
+        "unattached_1",
+        "short_equip_0",
+        "short_equip_1",
+        "tapped_recipient_0",
+        "tapped_recipient_1",
+        "sick_recipient_0",
+        "sick_recipient_1",
+        "remove_equipment_0",
+        "remove_equipment_1",
+        "leave_recipient_0",
+        "leave_recipient_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "BR_zero_0",
+        "BR_zero_1",
+        "BR_one_0",
+        "BR_one_1",
+        "BR_two_0",
+        "BR_two_1",
+        "wrong_color_BR_0",
+        "wrong_color_BR_1",
+        "counter_persists_0",
+        "counter_persists_1"
+      ],
+      "oracle_text": "Equipped creature gets +1/+0 for each blood counter on this Equipment and has \"{T}, Sacrifice a creature: Put a blood counter on Rakdos Riteknife.\"\n{B}{R}, Sacrifice this Equipment: Target player sacrifices a permanent of their choice for each blood counter on this Equipment.\nEquip {2}"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Graceful Reprieve",
+  "csvid": 9363,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9363,
+        "source_cost": "{1}{W}",
+        "whole_clauses": [
+          "When target creature dies this turn, return that card to the battlefield under its owner's control."
+        ],
+        "model": "whole_pinned_return_death_zone_lifecycle"
+      },
+      "oracle_text": "When target creature dies this turn, return that card to the battlefield under its owner's control.",
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "expired_0",
+        "exile_0",
+        "replay_0"
+      ]
+    }
+  ],
+  "capability_holds": [
+    {
+      "variants": [
+        "exile_1",
+        "expired_1",
+        "foreign_1",
+        "own_1",
+        "replay_1"
+      ],
+      "reason": "Native AI only offers Graceful Reprieve in a real destruction/regeneration window. Proactive expiry and exile controls cannot presently demonstrate an actual AI cast through existing input contracts. Both human controls and mirrored real destruction-window casts remain; no AI strategy restriction is an Oracle ban."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Court Homunculus",
+  "csvid": 10129,
+  "recipes": [
+    {
+      "family": "conditional_creature_bonuses",
+      "version": 2,
+      "params": {
+        "csvid": 10129,
+        "printed_cost": "{W}",
+        "whole_clauses": [
+          "This creature gets +1/+1 as long as you control another artifact."
+        ],
+        "effect": "another_artifact",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control another artifact.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "other_artifact_removed_0",
+        "other_artifact_removed_1",
+        "absent_0",
+        "absent_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_kind_0",
+        "wrong_kind_1",
+        "many_0",
+        "many_1",
+        "enabler_hand_0",
+        "enabler_hand_1",
+        "enabler_grave_0",
+        "enabler_grave_1",
+        "enabler_tapped_0",
+        "enabler_tapped_1",
+        "enabler_cast_0",
+        "enabler_cast_1",
+        "enabler_bounce_replay_0",
+        "enabler_bounce_replay_1",
+        "source_bounce_replay_0",
+        "source_bounce_replay_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "enabler_control_return_0",
+        "enabler_control_return_1"
+      ]
+    }
+  ]
+}

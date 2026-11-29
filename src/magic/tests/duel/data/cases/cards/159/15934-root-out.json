@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Root Out",
+  "csvid": 15934,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15934,
+        "printed_mana": "{2}{G}",
+        "rules": "Destroy target artifact or enchantment.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Destroy target artifact or enchantment.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "creature_guard_0",
+        "creature_guard_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

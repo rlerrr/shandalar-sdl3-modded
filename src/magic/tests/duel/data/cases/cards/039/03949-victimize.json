@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Victimize",
+  "csvid": 3949,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3949,
+        "kind": "sacrifice_two",
+        "printed_cost": "{2}{B}",
+        "control_payment": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_X": null,
+        "clauses": [
+          "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped."
+        ]
+      },
+      "oracle_text": "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the battlefield tapped.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "no_fodder_0",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Arashin War Beast",
+  "csvid": 14513,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14513,
+        "cost": [
+          5,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever this creature deals combat damage to one or more blocking creatures, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)",
+      "variants": [
+        "manifest_creature_0",
+        "manifest_creature_1",
+        "manifest_noncreature_0",
+        "manifest_noncreature_1",
+        "empty_library_0",
+        "empty_library_1",
+        "unblocked_0",
+        "unblocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

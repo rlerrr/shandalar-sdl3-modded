@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Master of Predicaments",
+  "csvid": 14132,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14132,
+        "cost": [
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, choose a card in your hand. That player guesses whether the card's mana value is greater than 4. If the player guessed wrong, you may cast the card without paying its mana cost.",
+      "variants": [
+        "empty_hand_0",
+        "empty_hand_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

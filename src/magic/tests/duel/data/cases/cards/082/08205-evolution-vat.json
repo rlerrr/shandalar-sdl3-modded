@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "card": "Evolution Vat",
+  "csvid": 8205,
+  "recipes": [
+    {
+      "family": "tap_activation_composed_effects",
+      "version": 2,
+      "params": {
+        "csvid": 8205,
+        "printed_cost": "{3}",
+        "whole_clauses": [
+          "{3}, {T}: Tap target creature and put a +1/+1 counter on it. Until end of turn, that creature gains \"{2}{G}{U}: Double the number of +1/+1 counters on this creature.\""
+        ],
+        "activation_cost": "{3}",
+        "target_witness": "Grizzly Bears",
+        "mode_label": null
+      },
+      "oracle_text": "{3}, {T}: Tap target creature and put a +1/+1 counter on it. Until end of turn, that creature gains \"{2}{G}{U}: Double the number of +1/+1 counters on this creature.\"",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tax_0",
+        "tax_1",
+        "friendly_0",
+        "friendly_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "target_bounced_pending_0",
+        "target_bounced_pending_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "repeat_0",
+        "repeat_1",
+        "foreign_grant_0",
+        "foreign_grant_1",
+        "double_0",
+        "double_1",
+        "grant_wrong_color_0",
+        "grant_wrong_color_1",
+        "grant_insufficient_0",
+        "grant_insufficient_1",
+        "expiry_0",
+        "expiry_1",
+        "no_double_before_resolve_0",
+        "no_double_before_resolve_1",
+        "source_gone_before_double_0",
+        "source_gone_before_double_1"
+      ]
+    }
+  ]
+}

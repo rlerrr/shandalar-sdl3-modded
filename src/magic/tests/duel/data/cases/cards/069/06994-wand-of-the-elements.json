@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Wand of the Elements",
+  "csvid": 6994,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 6994,
+        "mana_cost": "{4}",
+        "token": {
+          "name": "Elemental",
+          "power": 2,
+          "toughness": 2,
+          "color": 4,
+          "artifact": false,
+          "subtype": "Elemental",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{T}, Sacrifice an Island: Create a 2/2 blue Elemental creature token with flying.\n{T}, Sacrifice a Mountain: Create a 3/3 red Elemental creature token.",
+      "variants": [
+        "blue_0",
+        "blue_1",
+        "red_0",
+        "red_1",
+        "flying_0",
+        "flying_1",
+        "no_land_0",
+        "no_land_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

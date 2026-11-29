@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 8468,
+  "card": "Void Maw",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8468,
+        "printed_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Trample\nIf another creature would die, exile it instead.\nPut a card exiled with this creature into its owner's graveyard: This creature gets +2/+2 until end of turn.",
+      "variants": [
+        "own_card_0",
+        "foreign_card_0",
+        "unlinked_exile_0",
+        "combat_0",
+        "source_dies_0",
+        "countered_0",
+        "own_card_1",
+        "foreign_card_1",
+        "unlinked_exile_1",
+        "combat_1",
+        "source_dies_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "card": "Gut Shot",
+  "csvid": 11613,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11613,
+        "kind": "Phyrexian",
+        "printed_cost": "{R/P}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 2,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "life": 2
+          }
+        ],
+        "printed_mana_value": 1.0,
+        "amount": 1,
+        "target_type": "any",
+        "clauses": [
+          "({R/P} can be paid with either {R} or 2 life.)\nGut Shot deals 1 damage to any target."
+        ]
+      },
+      "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nGut Shot deals 1 damage to any target.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "life_fee_1",
+        "red_fee_0",
+        "red_fee_1",
+        "player_0",
+        "walker_0",
+        "own_target_0",
+        "indestructible_0",
+        "cleanup_0",
+        "foreign_lethal_0"
+      ]
+    }
+  ]
+}

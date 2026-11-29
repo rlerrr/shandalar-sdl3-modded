@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Dread Slaver",
+  "csvid": 12353,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 12353,
+        "source_cost": "{3}{B}{B}",
+        "whole_clauses": [
+          "Whenever a creature dealt damage by this creature this turn dies, return it to the battlefield under your control. That creature is a black Zombie in addition to its other colors and types."
+        ],
+        "model": "marked_death_control_return_black_zombie"
+      },
+      "oracle_text": "Whenever a creature dealt damage by this creature this turn dies, return it to the battlefield under your control. That creature is a black Zombie in addition to its other colors and types.",
+      "variants": [
+        "marked_0",
+        "marked_1",
+        "unmarked_0",
+        "unmarked_1",
+        "mark_expired_0",
+        "mark_expired_1",
+        "owner_grave_0",
+        "owner_grave_1",
+        "black_zombie_0",
+        "black_zombie_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

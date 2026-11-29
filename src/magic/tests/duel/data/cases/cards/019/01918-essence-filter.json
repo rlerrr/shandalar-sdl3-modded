@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Essence Filter",
+  "csvid": 1918,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1918,
+        "kind": "enchantment_modes",
+        "mana": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all enchantments or all nonwhite enchantments."
+        ]
+      },
+      "oracle_text": "Destroy all enchantments or all nonwhite enchantments.",
+      "variants": [
+        "effect_0",
+        "empty_0",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "foreign_owner_0",
+        "replay_0",
+        "nonwhite_0",
+        "all_auras_0",
+        "nonwhite_auras_0",
+        "foreign_enchantment_0"
+      ]
+    }
+  ]
+}

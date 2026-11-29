@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Awakening",
+  "csvid": 3339,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 3339,
+        "cost": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of each upkeep, untap all creatures and lands.",
+      "variants": [
+        "foe_upkeep_0",
+        "foe_upkeep_1",
+        "both_upkeeps_0",
+        "both_upkeeps_1",
+        "land_creature_0",
+        "land_creature_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

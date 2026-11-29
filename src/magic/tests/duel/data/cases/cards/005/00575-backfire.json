@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Backfire",
+  "csvid": 575,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 575,
+        "printed_cost": "{U}",
+        "model": "damage_to_Aura_owner_reflect_to_host_controller"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "to_Aura_owner_0",
+        "to_other_player_0",
+        "blocked_0",
+        "noncombat_owner_0",
+        "noncombat_other_0",
+        "self_player_0",
+        "prevented_player_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "to_Aura_owner_1",
+        "to_other_player_1",
+        "blocked_1",
+        "noncombat_owner_1",
+        "noncombat_other_1",
+        "self_player_1",
+        "prevented_player_1"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage to you, this Aura deals that much damage to that creature's controller."
+    }
+  ]
+}

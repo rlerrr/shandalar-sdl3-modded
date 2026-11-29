@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Okiba-Gang Shinobi",
+  "csvid": 7528,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7528,
+        "cost": [
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, that player discards two cards.",
+      "variants": [
+        "discard_hit_0",
+        "discard_hit_1",
+        "ninjutsu_0",
+        "ninjutsu_1",
+        "short_fee_0",
+        "short_fee_1",
+        "blocked_guard_0",
+        "blocked_guard_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

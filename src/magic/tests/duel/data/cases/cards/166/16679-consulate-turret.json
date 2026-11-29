@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Consulate Turret",
+  "csvid": 16679,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 16679,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{T}: You get {E} (an energy counter).\n{T}, Pay {E}{E}{E}: This artifact deals 2 damage to target player or planeswalker.",
+      "variants": [
+        "earn_0",
+        "earn_1",
+        "damage_0",
+        "damage_1",
+        "walker_0",
+        "walker_1",
+        "opponent_energy_0",
+        "opponent_energy_1",
+        "tapped_0",
+        "tapped_1",
+        "source_removed_0",
+        "source_removed_1"
+      ]
+    }
+  ]
+}

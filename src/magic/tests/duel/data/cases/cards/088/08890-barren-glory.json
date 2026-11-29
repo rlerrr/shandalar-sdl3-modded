@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Barren Glory",
+  "csvid": 8890,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 8890,
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control no permanents other than this enchantment and have no cards in hand, you win the game.",
+      "variants": [
+        "wins_0",
+        "wins_1",
+        "held_card_0",
+        "held_card_1",
+        "other_permanent_0",
+        "other_permanent_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

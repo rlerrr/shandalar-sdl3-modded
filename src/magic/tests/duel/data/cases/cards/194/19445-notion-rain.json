@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Notion Rain",
+  "csvid": 19445,
+  "recipes": [
+    {
+      "family": "surveil_selection_and_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19445,
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "Surveil 2, then draw two cards. Notion Rain deals 2 damage to you. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "surveil_draw_damage_0",
+        "mirror_1",
+        "keep_both_0",
+        "keep_both_1",
+        "keep_one_0",
+        "ordered_first_draw_0",
+        "short_surveil_window_0",
+        "two_cards_keep_0",
+        "two_cards_keep_1",
+        "prevention_0",
+        "prevention_1",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

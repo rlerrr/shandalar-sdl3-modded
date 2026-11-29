@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Honor-Worn Shaku",
+  "csvid": 7243,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7243,
+        "oracle_cost": "{3}",
+        "clauses": [
+          "{T}: Add {C}.",
+          "Tap an untapped legendary permanent you control: Untap this artifact."
+        ],
+        "model": "tap_own_ready_legend"
+      },
+      "oracle_text": "{T}: Add {C}.\nTap an untapped legendary permanent you control: Untap this artifact.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "paid_0",
+        "paid_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "nonlegend_0",
+        "nonlegend_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

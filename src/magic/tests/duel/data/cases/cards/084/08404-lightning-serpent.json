@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 8404,
+  "card": "Lightning Serpent",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 8404,
+        "printed_cost": "{X}{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "Trample, haste\nThis creature enters with X +1/+0 counters on it.\nAt the beginning of the end step, sacrifice this creature.",
+        "keywords": [
+          "Haste",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Trample, haste\nThis creature enters with X +1/+0 counters on it.\nAt the beginning of the end step, sacrifice this creature.",
+      "variants": [
+        "x0_0",
+        "x0_1",
+        "x2_0",
+        "x2_1",
+        "remove_counters_0",
+        "remove_counters_1",
+        "attack_0",
+        "attack_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "trample_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

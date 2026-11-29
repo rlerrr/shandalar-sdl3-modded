@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Repeal",
+  "csvid": 8114,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8114,
+        "source_cost": "{X}{U}",
+        "whole_clauses": [
+          "Return target nonland permanent with mana value X to its owner's hand.",
+          "Draw a card."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target nonland permanent with mana value X to its owner's hand.\nDraw a card.",
+      "variants": [
+        "x2_0",
+        "x2_1",
+        "zero_value_0",
+        "zero_value_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

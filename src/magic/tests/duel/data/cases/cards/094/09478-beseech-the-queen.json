@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Beseech the Queen",
+  "csvid": 9478,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 9478,
+        "mana_cost": "{2/B}{2/B}{2/B}"
+      },
+      "oracle_text": "({2/B} can be paid with any two mana or with {B}. This card's mana value is 6.)\nSearch your library for a card with mana value less than or equal to the number of lands you control, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "black_three_0",
+        "black_three_1",
+        "generic_six_0",
+        "generic_six_1",
+        "mixed_one_0",
+        "mixed_one_1",
+        "mixed_two_0",
+        "mixed_two_1",
+        "value_boundary_0",
+        "value_boundary_1",
+        "foe_lands_0",
+        "foe_lands_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

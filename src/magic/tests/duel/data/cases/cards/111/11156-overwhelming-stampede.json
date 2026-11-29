@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Overwhelming Stampede",
+  "csvid": 11156,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11156,
+        "kind": "max_team",
+        "printed_cost": "{3}{G}{G}",
+        "instant": false,
+        "clauses": [
+          "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control."
+        ]
+      },
+      "oracle_text": "Until end of turn, creatures you control gain trample and get +X/+X, where X is the greatest power among creatures you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "power_up_0",
+        "max_removed_1",
+        "empty_0",
+        "trample_0",
+        "trample_1",
+        "late_entry_0"
+      ]
+    }
+  ]
+}

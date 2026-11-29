@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Metrognome",
+  "csvid": 3826,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 3826,
+        "mana_cost": "{4}",
+        "token": {
+          "name": "Gnome",
+          "power": 1,
+          "toughness": 1,
+          "color": 0,
+          "artifact": true,
+          "subtype": "Gnome",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "When a spell or ability an opponent controls causes you to discard this card, create four 1/1 colorless Gnome artifact creature tokens.\n{4}, {T}: Create a 1/1 colorless Gnome artifact creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "forced_discard_0",
+        "forced_discard_1",
+        "self_discard_0",
+        "self_discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

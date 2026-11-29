@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Gerrard's Verdict",
+  "csvid": 5375,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5375,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Target player discards two cards. You gain 3 life for each land card discarded this way.",
+      "variants": [
+        "two_lands_0",
+        "two_lands_1",
+        "mixed_0",
+        "mixed_1",
+        "nonlands_0",
+        "nonlands_1",
+        "one_card_0",
+        "one_card_1",
+        "own_target_0",
+        "own_target_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

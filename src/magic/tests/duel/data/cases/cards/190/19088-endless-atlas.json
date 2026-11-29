@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Endless Atlas",
+  "csvid": 19088,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19088,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{2}, {T}: Draw a card. Activate only if you control three or more lands with the same name.",
+      "variants": [
+        "three_same_0",
+        "three_same_1",
+        "two_same_0",
+        "two_same_1",
+        "mixed_names_0",
+        "mixed_names_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

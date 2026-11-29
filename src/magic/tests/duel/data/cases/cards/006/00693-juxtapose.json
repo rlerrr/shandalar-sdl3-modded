@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Juxtapose",
+  "csvid": 693,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 693,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "You and target player exchange control of the creature you each control with the greatest mana value. Then exchange control of artifacts the same way. If two or more permanents a player controls are tied for greatest, their controller chooses one of them.",
+      "variants": [
+        "both_categories_0",
+        "creatures_only_0",
+        "artifacts_only_0",
+        "missing_creature_0",
+        "players_shroud_0",
+        "countered_0",
+        "short_0",
+        "tied_creature_0",
+        "cleanup_0",
+        "replay_0",
+        "both_categories_1",
+        "creatures_only_1",
+        "artifacts_only_1",
+        "missing_creature_1",
+        "players_shroud_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

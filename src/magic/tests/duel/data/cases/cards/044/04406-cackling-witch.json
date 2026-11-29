@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 4406,
+  "card": "Cackling Witch",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4406,
+        "printed_cost": "{1}{B}"
+      },
+      "oracle_text": "{X}{B}, {T}, Discard a card: Target creature gets +X/+0 until end of turn.",
+      "variants": [
+        "x_zero_0",
+        "x_three_0",
+        "foreign_target_0",
+        "sick_0",
+        "no_discard_0",
+        "countered_0",
+        "x_zero_1",
+        "x_three_1",
+        "foreign_target_1",
+        "sick_1",
+        "no_discard_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

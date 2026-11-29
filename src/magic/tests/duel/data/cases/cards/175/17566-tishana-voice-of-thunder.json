@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Tishana, Voice of Thunder",
+  "csvid": 17566,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 17566,
+        "printed_cost": "{5}{G}{U}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "more_creatures_0",
+        "hand_changes_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "more_creatures_1",
+        "hand_changes_1",
+        "no_maximum_1"
+      ],
+      "oracle_text": "Tishana's power and toughness are each equal to the number of cards in your hand.\nYou have no maximum hand size.\nWhen Tishana enters, draw a card for each creature you control."
+    }
+  ]
+}

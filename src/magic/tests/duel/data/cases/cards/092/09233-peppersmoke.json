@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Peppersmoke",
+  "csvid": 9233,
+  "recipes": [
+    {
+      "family": "targeted_temporary_negative_stats",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9233,
+        "kind": "Faerie_draw",
+        "printed_cost": "{B}",
+        "control_mana": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 0,
+        "control_X": null,
+        "Phyrexian_options": [],
+        "clauses": [
+          "Target creature gets -1/-1 until end of turn. If you control a Faerie, draw a card."
+        ]
+      },
+      "oracle_text": "Target creature gets -1/-1 until end of turn. If you control a Faerie, draw a card.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_hexproof_0",
+        "foreign_0",
+        "cleanup_0",
+        "replay_0",
+        "combat_0",
+        "effect_1",
+        "wrong_color_1",
+        "target_removed_0",
+        "own_target_0",
+        "no_Faerie_0",
+        "foe_Faerie_0",
+        "noncreature_Faerie_0",
+        "qualifier_removed_0",
+        "lethal_draw_0",
+        "self_qualifier_0"
+      ]
+    }
+  ]
+}

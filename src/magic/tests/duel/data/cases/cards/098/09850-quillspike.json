@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "csvid": 9850,
+  "card": "Quillspike",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9850,
+        "printed_cost": "{2}{B/G}"
+      },
+      "oracle_text": "{B/G}, Remove a -1/-1 counter from a creature you control: This creature gets +3/+3 until end of turn.",
+      "variants": [
+        "black_0",
+        "green_0",
+        "repeat_0",
+        "self_cost_0",
+        "foreign_only_0",
+        "wrong_color_0",
+        "no_mana_0",
+        "countered_0",
+        "black_1",
+        "green_1",
+        "repeat_1",
+        "self_cost_1",
+        "foreign_only_1",
+        "wrong_color_1",
+        "no_mana_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

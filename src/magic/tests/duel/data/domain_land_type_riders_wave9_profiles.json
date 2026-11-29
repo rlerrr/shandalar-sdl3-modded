@@ -1,0 +1,842 @@
+{
+  "sources": {
+    "Tribal Flames": {
+      "oracle": {
+        "oracle_id": "c82eda61-d195-49c9-8ff0-a78dfa650689",
+        "name": "Tribal Flames",
+        "oracle_text": "Domain \u2014 Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/132/tribal-flames?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1590,
+        "iid": 10204,
+        "name": "Tribal Flames",
+        "handler": "manalinkeh_card_tribal_flames",
+        "kind": "card"
+      }
+    },
+    "Matca Rioters": {
+      "oracle": {
+        "oracle_id": "b46294cb-9971-415e-90d1-a02c44cd1391",
+        "name": "Matca Rioters",
+        "oracle_text": "Domain \u2014 Matca Rioters's power and toughness are each equal to the number of basic land types among lands you control.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature \u2014 Human Warrior",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/148/matca-rioters?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1619,
+        "iid": 5977,
+        "name": "Matca Rioters",
+        "handler": "manalinkeh_card_matca_rioters",
+        "kind": "card"
+      }
+    },
+    "Collapsing Borders": {
+      "oracle": {
+        "oracle_id": "9fea3f42-643f-43c8-a9a9-4516dd72af5b",
+        "name": "Collapsing Borders",
+        "oracle_text": "Domain \u2014 At the beginning of each player's upkeep, that player gains 1 life for each basic land type among lands they control. Then this enchantment deals 3 damage to that player.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Enchantment",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/141/collapsing-borders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4965,
+        "iid": 1862,
+        "name": "Collapsing Borders",
+        "handler": "manalinkeh_card_collapsing_borders",
+        "kind": "card"
+      }
+    },
+    "Ordered Migration": {
+      "oracle": {
+        "oracle_id": "ee0a59ba-8d34-43d5-b9a5-42015588e3d5",
+        "name": "Ordered Migration",
+        "oracle_text": "Domain \u2014 Create a 1/1 blue Bird creature token with flying for each basic land type among lands you control.",
+        "mana_cost": "{3}{W}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/258/ordered-migration?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5052,
+        "iid": 6893,
+        "name": "Ordered Migration",
+        "handler": "manalinkeh_card_ordered_migration",
+        "kind": "card"
+      }
+    },
+    "Draco": {
+      "oracle": {
+        "oracle_id": "6157ade6-9037-4339-869b-493fdee71dcf",
+        "name": "Draco",
+        "oracle_text": "Domain \u2014 This spell costs {2} less to cast for each basic land type among lands you control.\nFlying\nDomain \u2014 At the beginning of your upkeep, sacrifice this creature unless you pay {10}. This cost is reduced by {2} for each basic land type among lands you control.",
+        "mana_cost": "{16}",
+        "type_line": "Artifact Creature \u2014 Dragon",
+        "power": "9",
+        "toughness": "9",
+        "keywords": [
+          "Flying",
+          "Domain"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 16.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pls/131/draco?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5222,
+        "iid": 2664,
+        "name": "Draco",
+        "handler": "manalinkeh_card_draco",
+        "kind": "card"
+      }
+    },
+    "Voices from the Void": {
+      "oracle": {
+        "oracle_id": "8c5264d2-8544-4e83-8ebc-7261dde80f01",
+        "name": "Voices from the Void",
+        "oracle_text": "Domain \u2014 Target player discards a card for each basic land type among lands you control.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/55/voices-from-the-void?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10227,
+        "iid": 10667,
+        "name": "Voices from the Void",
+        "handler": "manalinkeh_card_voices_from_the_void",
+        "kind": "card"
+      }
+    },
+    "Prismatic Geoscope": {
+      "oracle": {
+        "oracle_id": "be838f57-4e74-44ad-aee1-506e63b0ff37",
+        "name": "Prismatic Geoscope",
+        "oracle_text": "This artifact enters tapped.\nDomain \u2014 {T}: Add X mana in any combination of colors, where X is the number of basic land types among lands you control.",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/55/prismatic-geoscope?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16622,
+        "iid": 16713,
+        "name": "Prismatic Geoscope",
+        "handler": "manalinkeh_card_prismatic_geoscope",
+        "kind": "card"
+      }
+    },
+    "Stratadon": {
+      "oracle": {
+        "oracle_id": "3b78b672-7773-44c6-9a21-f89c058966ff",
+        "name": "Stratadon",
+        "oracle_text": "Domain \u2014 This spell costs {1} less to cast for each basic land type among lands you control.\nTrample",
+        "mana_cost": "{10}",
+        "type_line": "Artifact Creature \u2014 Beast",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Trample",
+          "Domain"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 10.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pls/135/stratadon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5313,
+        "iid": 9434,
+        "name": "Stratadon",
+        "handler": "manalinkeh_card_stratadon",
+        "kind": "card"
+      }
+    },
+    "Spore Burst": {
+      "oracle": {
+        "oracle_id": "27a9e0af-76f0-4910-9f93-2a3617b4e79a",
+        "name": "Spore Burst",
+        "oracle_text": "Domain \u2014 Create a 1/1 green Saproling creature token for each basic land type among lands you control.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/93/spore-burst?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10211,
+        "iid": 9242,
+        "name": "Spore Burst",
+        "handler": "manalinkeh_card_spore_burst",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Bird": {
+      "oracle": {
+        "oracle_id": "f50b144c-021a-4025-9dc7-1639fdc65505",
+        "name": "Bird",
+        "oracle_text": "Flying\nThis creature can block only creatures with flying.",
+        "mana_cost": "",
+        "type_line": "Token Creature \u2014 Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmid/3/bird?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18696,
+        "iid": 1006,
+        "name": "Bird",
+        "handler": "manalinkeh_card_bird_token",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Volcanic Island": {
+      "oracle": {
+        "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "name": "Volcanic Island",
+        "oracle_text": "({T}: Add {U} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land \u2014 Island Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/324/volcanic-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 266,
+        "iid": 14,
+        "name": "Volcanic Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wastes": {
+      "oracle": {
+        "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+        "name": "Wastes",
+        "oracle_text": "{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Basic Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/191/wastes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15719,
+        "iid": 15794,
+        "name": "Wastes",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "City of Brass": {
+      "oracle": {
+        "oracle_id": "f25351e3-539b-4bbc-b92d-6480acf4d722",
+        "name": "City of Brass",
+        "oracle_text": "Whenever this land becomes tapped, it deals 1 damage to you.\n{T}: Add one mana of any color.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmc/62/city-of-brass?utm_source=api"
+      },
+      "registry": {
+        "csvid": 403,
+        "iid": 1767,
+        "name": "City of Brass",
+        "handler": "manalinkeh_card_city_of_brass",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n\u22121: Target player draws a card.\n\u221210: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker \u2014 Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Snow-Covered Forest": {
+      "oracle": {
+        "oracle_id": "5f0d3be8-e63e-4ade-ae58-6b0c14f2ce6d",
+        "name": "Snow-Covered Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Snow Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/khm/284/snow-covered-forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2100,
+        "iid": 11401,
+        "name": "Snow-Covered Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Saproling": {
+      "oracle": {
+        "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+        "name": "Saproling",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature \u2014 Saproling",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tsoc/18/saproling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18813,
+        "iid": 8235,
+        "name": "Saproling",
+        "handler": "manalinkeh_card_saproling",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "1590": {
+      "primary": "invasion.c",
+      "effect": "Real paid1R any-target damage equals caster controlled basic-land-type union at resolution.",
+      "fixtures": [
+        "Zero/one/five distinct types, duplicate Forest does not add a type, opposing-only types do not count.",
+        "Paid Jace entry gives real loyalty3 for the planeswalker route; creature and player damage use real settlement.",
+        "Real paid pre-resolution land bounce changes the resolution count; target loss suppresses damage; countered/short/replay remain independent."
+      ],
+      "inputs": "Actual choose_target/choose_player before Source cast. No mode or resolution dialog.",
+      "boundary": "Keep source damage receipt after real resolution; if an actual pending damage boundary appears, capture a separately accounted paid carrier only after demonstrated need."
+    },
+    "5052": {
+      "primary": "invasion.c",
+      "effect": "Paid3WU creates exactly domain many blue1/1 Bird tokens with Flying.",
+      "fixtures": [
+        "Actual generated Bird identity, controller/count/blue1/1 and completed combat excluding a real ground blocker.",
+        "Domain0 creates no token; multiple same-type lands do not increase count.",
+        "Existing opposing Birds and own non-token witnesses are separate native identities; do not assert all matching objects are tokens."
+      ],
+      "inputs": "Ordinary paid cast; native mandatory token creation has no optional choice.",
+      "boundary": "Real token binding/physical count and native subtype/flying combat. No fake token spawn."
+    },
+    "10227": {
+      "primary": "conflux.c",
+      "effect": "Paid4B targets an actual player; that player discards domain many, or their entire shorter hand.",
+      "fixtures": [
+        "Own/opposing player, source-side count distinct from target-side lands, zero/one/five and shorter hand.",
+        "Use identical Forest hand cards on automated branches so every legal discard choice gives the same Oracle multiset.",
+        "Human heterogeneous discard is included only with the actual target-seat discard chooser. Player shroud/target loss/real counter preserve exact no-effect receipts."
+      ],
+      "inputs": "Caster chooses target player. Resolution discard choices belong to that target player; do not script caster choices for opponent discards.",
+      "boundary": "No mandated AI discard identity or optional strategy. Source hand departure is excluded from raw Zone0 pending-stack counts."
+    },
+    "1619": {
+      "primary": "conflux.c",
+      "effect": "Actual paid2G creature has live power/toughness equal to its controller land-type union.",
+      "fixtures": [
+        "Zero types means real0/0 death after entry, not a seeded surviving counter substitute.",
+        "Duplicate basic, dual-type nonbasic, opposing-only and no-basic-type color producer distinguish type union from color/supertype/count.",
+        "Actual legal land play and paid land bounce change live P/T; real combat damage uses the changed independent size."
+      ],
+      "inputs": "Ordinary actual creature cast. No raw CAN_CAST prerequisite and no counter setter.",
+      "boundary": "Read Source only while physically live; owner grave/multiset receipts replace stale dead-card inspection. Control changes require existing actual paid control effect and rebind."
+    },
+    "5222": {
+      "primary": "planeshift.c",
+      "effect": "Printed16 cost is reduced by2 per controlled basic land type; real9/9 Flying has own-upkeep10 reduced by2 per type, pay or sacrifice.",
+      "fixtures": [
+        "Actual paid cast costs16,14,...6 at domain0..5; duplicate and opponent-only guards.",
+        "Human paid/decline upkeep through real begin-upkeep; mandatory unfunded sacrifice only where pool plus all usable own lands cannot pay the printed reduced fee.",
+        "Zero-fee human acceptance remains an actual optional payment, not an AI survival obligation. Real Flying excludes ground block and accepts Flying block."
+      ],
+      "inputs": "Existing basic_upkeep uses target-seat Pay upkeep/Decline DIALOG when both legal, then real mana charge. Do not add a dialog when payment unavailable; no forced actor1 optional decision.",
+      "boundary": "Source cost reduction and upkeep reduction are independent. Support lands are tapped for exact spell-shortage probes; real upkeep untaps them, so include their actual usable mana in affordability. No manual EA/turn-history/cost normalization."
+    },
+    "16622": {
+      "primary": "commander_2016.c",
+      "effect": "Paid5 artifact enters tapped; actual later untap allows tap to produce exactly domain mana in any chosen combination of colors, immediately/stack0.",
+      "fixtures": [
+        "Tapped-entry/no early activation, real untap, domain0/1/5, duplicate/opposing/no-basic-type guards.",
+        "Human choose_color per actual produced unit permits a mixed colored vector, with exact resulting pool and tap receipt.",
+        "Replay, tapped denial and source departure use actual production mana finalization; clear pool only after its exact earned receipt."
+      ],
+      "inputs": "Common produce_mana_tapped_any_combination helper loops actual choose_a_color_exe for each produced unit. Current choose_color uses color enum, not color-mask. No choose_color when domain0.",
+      "boundary": "Actor1 a particular color vector is not mandated if native Automatic policy does not offer the chooser. Separate raw zero-output AI availability from Oracle legal tap ability; keep human legal zero-output action. No fake pool production or mode-intent substitute."
+    },
+    "4965": {
+      "primary": "invasion.c",
+      "effect": "At each actual player upkeep, that player gains own domain life, THEN Source deals that player3.",
+      "fixtures": [
+        "Different own/foe type unions, actual both-seat upkeeps, zero types still damage3, duplicate/no-basic-type guards.",
+        "Printed order can be observed with independent gain/damage riders only using real existing paid witnesses.",
+        "Subsequent actual upkeeps repeat; source removal stops later triggers, while a real pending trigger is independent after Source leaves."
+      ],
+      "inputs": "Actual advance/untap/upkeep/resolve. Mandatory trigger has no optional accept/decline. Empty both seeded pools.",
+      "boundary": "Confirm actual damage settlement before loss receipts; no premature Damage901 or stack0 interpretation. No silent cleanup/carrier flush; any necessary later paid spell is explicit/accounted."
+    },
+    "5313": {
+      "primary": "planeshift.c",
+      "effect": "Printed10 cost reduced by1 per basic land type; real5/5 artifact creature has Trample.",
+      "fixtures": [
+        "Actual10..5 cost with exact paid pool, wrong/opponent/duplicate type controls.",
+        "Real single-blocker Trample combat observes blocker damage and actual excess life loss, independent from Flying Draco.",
+        "Countered/short/replay, with support lands tapped before exact deficiency admission."
+      ],
+      "inputs": "Ordinary actual creature cast; no raw source CAN_CAST prerequisite. Existing one-blocker native combat assignment.",
+      "boundary": "No arbitrary multi-blocker damage assignment or AI distribution expectation; no pure transport assertion substituted for printed Trample."
+    },
+    "10211": {
+      "primary": "conflux.c",
+      "effect": "Paid3G creates domain many green1/1 Saproling tokens.",
+      "fixtures": [
+        "Zero/one/five and dual/duplicate/opposing type guards; exact real generated identity/color/P/T/controller.",
+        "Ordinary ground block combat distinguishes this token from Ordered Migration Flying Birds.",
+        "Real land response changes count at resolution; countered/short/replay."
+      ],
+      "inputs": "Ordinary paid cast with mandatory native token creation; no guessed token or dialog selection.",
+      "boundary": "Actual tokens, no fabricated spawn. Existing same-CSVID witnesses must be qualified separately."
+    }
+  },
+  "actor_variant_holds": [
+    "Uncontrolled AI upkeep acceptance/decline, arbitrary heterogeneous discard or unoffered mana-color vector is not an Oracle duty."
+  ],
+  "capability_holds": {
+    "scope": "Early7 diagnostic controls only; full pilot variants remain ungenerated until actual payment/upkeep/color protocol calibration.",
+    "domain": "Distinct basic land TYPES from pinned actual controlled lands, not Basic supertype/mana colors/land count. No injected count/cache/history.",
+    "payment": "Both pools explicitly zeroed. Actual tapped setup lands cannot subsidize spell payment; real upkeep untaps sources and all usable lands are included in affordability.",
+    "damage": "Actual damage resolution/end_combat or real upkeep resolution first. No pending packet or stack0 is alone a certified rule failure. No speculative carrier.",
+    "AI": "Human named choices only where actual production offers them; homogeneous automatic discard. No actor1 exact optional policy assertion.",
+    "tokens": "Real paid spell generates native Bird tokens. Token identity/color/P/T/Flying receipts; no fake spawn."
+  },
+  "pilot_extension": {
+    "scope": "Complete seven-pilot matrix after all seven early controls actually passed; no followers generated.",
+    "calibrated_early_controls": "Exact corrected control-pack-revision001 BODY/FULL retained, including real Wastes upkeep8.",
+    "AI": "Actor1 optional Draco payment/decline and Geoscope exact color vectors remain unenrolled. Homogeneous automated discard is outcome-invariant; real human picker belongs to actual target seat.",
+    "upkeep": "No floating pool enters real upkeep. Human paid upkeep uses eight actual Wastes sources after real untap; printedSource14/upkeep8/domain1 unchanged. Zero-fee human acceptance and forced truly-unfunded sacrifice are separate.",
+    "history": "Ordinary positive Source and planeswalker witness casts have actual active own main turn; no offturn Sorcery negative or injected phase/history.",
+    "settlement": "The seven controls actually passed at genuine spell/combat/upkeep resolution without a carrier. New observations use those same real boundaries; no inferred knowns."
+  },
+  "follower_capability_holds": {
+    "combat": "One-blocker native automatic combat packet path needs no allocation picker. Correct total5 damage is independent; indestructible blocker permits separate lethal1/excess4 receipts and no full-damage-plus-spill normalization. Arbitrary multiblocker/AI assignment choices held.",
+    "tokens": "Actual green1/1 Saprolings from paid Source; real ground blocking/death and ceasing. No manual spawn or settled dead-token grave count.",
+    "AI": "No new optional AI strategy is required. Source casting/payment/domain, real declared one-blocker combat and mandatory token generation are actual chosen game actions.",
+    "scope": "Two exact frozen Domain followers only; no new helpers/API or prospective known entries."
+  }
+}

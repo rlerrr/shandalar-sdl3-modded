@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 9620,
+  "card": "Oracle of Nectars",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9620,
+        "printed_cost": "{2}{G/W}",
+        "kind": "x_life"
+      },
+      "oracle_text": "{X}, {T}: You gain X life.",
+      "variants": [
+        "x_zero_0",
+        "x_three_0",
+        "colored_fee_0",
+        "white_cast_0",
+        "sick_0",
+        "tapped_0",
+        "replay_0",
+        "countered_0",
+        "x_zero_1",
+        "x_three_1",
+        "colored_fee_1",
+        "white_cast_1",
+        "sick_1",
+        "tapped_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

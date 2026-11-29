@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Reveille Squad",
+  "csvid": 4870,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4870,
+        "mana_cost": "{2}{W}{W}",
+        "keywords": [],
+        "mechanism": "audited_4870"
+      },
+      "oracle_text": "Whenever one or more creatures attack you, if this creature is untapped, you may untap all creatures you control.",
+      "variants": [
+        "untap_0",
+        "untap_1",
+        "tapped_source_0",
+        "tapped_source_1",
+        "decline_0",
+        "own_attack_0",
+        "own_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

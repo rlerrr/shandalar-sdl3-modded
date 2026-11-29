@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Thrummingbird",
+  "csvid": 11384,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11384,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "variants": [
+        "manual_two_kinds_0",
+        "manual_foreign_0",
+        "manual_zero_0",
+        "counterless_0",
+        "counterless_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

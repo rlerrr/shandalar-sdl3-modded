@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Hermit Druid",
+  "csvid": 3379,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3379,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "{G}, {T}: Reveal cards from the top of your library until you reveal a basic land card. Put that card into your hand and all other cards revealed this way into your graveyard.",
+      "variants": [
+        "scan_0",
+        "scan_1",
+        "first_match_0",
+        "first_match_1",
+        "nonbasic_foil_0",
+        "nonbasic_foil_1",
+        "empty_library_0",
+        "empty_library_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "Opal Titan",
+  "csvid": 3842,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3842,
+        "predicate": "creature",
+        "power": 4,
+        "toughness": 4,
+        "subtype": "Giant",
+        "printed_mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 4/4 Giant creature with protection from each of that spell's colors.",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "multicolor_0",
+        "multicolor_1",
+        "colorless_0",
+        "colorless_1",
+        "protection_targets_0",
+        "protection_targets_1",
+        "protection_damage_0",
+        "protection_damage_1",
+        "protection_block_0",
+        "protection_block_1",
+        "allowed_block_0",
+        "allowed_block_1",
+        "typed_0",
+        "typed_1",
+        "recast_0",
+        "recast_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Tendershoot Dryad",
+  "csvid": 18312,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 18312,
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of each upkeep, create a 1/1 green Saproling creature token.\nSaprolings you control get +2/+2 as long as you have the city's blessing.",
+      "variants": [
+        "nine_0",
+        "nine_1",
+        "ten_0",
+        "ten_1",
+        "retain_blessing_0",
+        "retain_blessing_1"
+      ]
+    }
+  ]
+}

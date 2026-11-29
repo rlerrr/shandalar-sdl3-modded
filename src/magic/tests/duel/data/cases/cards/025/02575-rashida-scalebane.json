@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 2575,
+  "card": "Rashida Scalebane",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 2575,
+        "printed_cost": "{3}{W}{W}",
+        "kind": "life_rider_2575"
+      },
+      "oracle_text": "{T}: Destroy target attacking or blocking Dragon. It can't be regenerated. You gain life equal to its power.",
+      "variants": [
+        "attacking_0",
+        "blocking_0",
+        "idle_0",
+        "sick_0",
+        "attacking_1",
+        "blocking_1",
+        "idle_1",
+        "sick_1"
+      ]
+    }
+  ]
+}

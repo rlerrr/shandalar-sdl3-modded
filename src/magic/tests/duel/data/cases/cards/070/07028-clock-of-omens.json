@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Clock of Omens",
+  "csvid": 7028,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7028,
+        "oracle_cost": "{4}",
+        "clauses": [
+          "Tap two untapped artifacts you control: Untap target artifact."
+        ],
+        "model": "two_own_untapped_artifact_cost"
+      },
+      "oracle_text": "Tap two untapped artifacts you control: Untap target artifact.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "self_target_0",
+        "self_target_1",
+        "only_one_0",
+        "only_one_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "target_removed_0",
+        "target_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

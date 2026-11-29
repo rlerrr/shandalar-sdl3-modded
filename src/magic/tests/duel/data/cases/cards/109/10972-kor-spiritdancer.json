@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Kor Spiritdancer",
+  "csvid": 10972,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "spiritdancer",
+        "csvid": 10972,
+        "printed": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "This creature gets +2/+2 for each Aura attached to it.\nWhenever you cast an Aura spell, you may draw a card.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "attached_elsewhere_0",
+        "attached_elsewhere_1",
+        "repeated_0",
+        "repeated_1",
+        "remove_aura_0",
+        "remove_aura_1"
+      ]
+    }
+  ]
+}

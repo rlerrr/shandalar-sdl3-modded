@@ -1,0 +1,710 @@
+{
+  "sources": {
+    "Power Artifact": {
+      "oracle": {
+        "oracle_id": "9a8c8d52-1701-4ae0-9d2d-cce4e476673b",
+        "name": "Power Artifact",
+        "oracle_text": "Enchant artifact\nEnchanted artifact's activated abilities cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/57/power-artifact?utm_source=api"
+      },
+      "registry": {
+        "csvid": 517,
+        "iid": 7311,
+        "name": "Power Artifact",
+        "handler": "manalinkeh_card_power_artifact",
+        "kind": "card"
+      }
+    },
+    "Heartstone": {
+      "oracle": {
+        "oracle_id": "8f8ebf49-37c5-4da0-9cee-84ad22ab5d37",
+        "name": "Heartstone",
+        "oracle_text": "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sth/134/heartstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3377,
+        "iid": 4449,
+        "name": "Heartstone",
+        "handler": "manalinkeh_card_heartstone",
+        "kind": "card"
+      }
+    },
+    "Suppression Field": {
+      "oracle": {
+        "oracle_id": "63439f19-01e5-4ae1-9841-90493d62d0c8",
+        "name": "Suppression Field",
+        "oracle_text": "Activated abilities cost {2} more to activate unless they're mana abilities.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/31/suppression-field?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7975,
+        "iid": 9555,
+        "name": "Suppression Field",
+        "handler": "manalinkeh_card_suppression_field",
+        "kind": "card"
+      }
+    },
+    "Training Grounds": {
+      "oracle": {
+        "oracle_id": "8de3eabe-9a8f-4865-beef-a4888c081d39",
+        "name": "Training Grounds",
+        "oracle_text": "Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mat/9/training-grounds?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11065,
+        "iid": 10144,
+        "name": "Training Grounds",
+        "handler": "manalinkeh_card_training_grounds",
+        "kind": "card"
+      }
+    },
+    "Biomancer's Familiar": {
+      "oracle": {
+        "oracle_id": "923d44a9-774d-459c-9cec-1d5b081b51f0",
+        "name": "Biomancer's Familiar",
+        "oracle_text": "Activated abilities of creatures you control cost {2} less to activate. This effect can't reduce the mana in that cost to less than one mana.\n{T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it.",
+        "mana_cost": "{G}{U}",
+        "type_line": "Creature — Mutant",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rna/158/biomancers-familiar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19558,
+        "iid": 19492,
+        "name": "Biomancer's Familiar",
+        "handler": "manalinkeh_card_biomancers_familiar",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Azure Mage": {
+      "oracle": {
+        "oracle_id": "bbf9fd47-10e1-4749-b06f-4fe72200afc7",
+        "name": "Azure Mage",
+        "oracle_text": "{3}{U}: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/31/azure-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11781,
+        "iid": 795,
+        "name": "Azure Mage",
+        "handler": "manalinkeh_card_azure_mage",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Executioner's Capsule": {
+      "oracle": {
+        "oracle_id": "c9cd266c-7ecf-4beb-b9da-69b88f33abd3",
+        "name": "Executioner's Capsule",
+        "oracle_text": "{1}{B}, {T}, Sacrifice this artifact: Destroy target nonblack creature.",
+        "mana_cost": "{B}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/92/executioners-capsule?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9965,
+        "iid": 3184,
+        "name": "Executioner's Capsule",
+        "handler": "manalinkeh_card_executioners_capsule",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Gilded Lotus": {
+      "oracle": {
+        "oracle_id": "9a02a9a7-39d9-4763-85d3-747a0540b60b",
+        "name": "Gilded Lotus",
+        "oracle_text": "{T}: Add three mana of any one color.",
+        "mana_cost": "{5}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/199/gilded-lotus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1336,
+        "iid": 3896,
+        "name": "Gilded Lotus",
+        "handler": "manalinkeh_card_gilded_lotus",
+        "kind": "card"
+      }
+    },
+    "Greed": {
+      "oracle": {
+        "oracle_id": "1ff62220-be95-4901-b8d8-812b9a1a1b0a",
+        "name": "Greed",
+        "oracle_text": "{B}, Pay 2 life: Draw a card.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/274/greed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 661,
+        "iid": 4197,
+        "name": "Greed",
+        "handler": "manalinkeh_card_greed",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    },
+    "Maze of Ith": {
+      "oracle": {
+        "oracle_id": "38a12bd7-4394-44a8-91a0-6a4ff7fa4f71",
+        "name": "Maze of Ith",
+        "oracle_text": "{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/250/maze-of-ith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 377,
+        "iid": 5991,
+        "name": "Maze of Ith",
+        "handler": "manalinkeh_card_maze_of_ith",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Runeclaw Bear": {
+      "oracle": {
+        "oracle_id": "ec49dfcf-d16d-4621-af4b-4a6f09043221",
+        "name": "Runeclaw Bear",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/197/runeclaw-bear?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10461,
+        "iid": 8117,
+        "name": "Runeclaw Bear",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Shivan Dragon": {
+      "oracle": {
+        "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+        "name": "Shivan Dragon",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 224,
+        "iid": 8648,
+        "name": "Shivan Dragon",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Skitter Eel": {
+      "oracle": {
+        "oracle_id": "75132177-0881-4158-9d65-73f5ba9d4402",
+        "name": "Skitter Eel",
+        "oracle_text": "{2}{U}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Fish Crab",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Adapt"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/98/skitter-eel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19744,
+        "iid": 19678,
+        "name": "Skitter Eel",
+        "handler": "manalinkeh_card_skitter_eel",
+        "kind": "card"
+      }
+    },
+    "Travel Preparations": {
+      "oracle": {
+        "oracle_id": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+        "name": "Travel Preparations",
+        "oracle_text": "Put a +1/+1 counter on each of up to two target creatures.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/220/travel-preparations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12101,
+        "iid": 10165,
+        "name": "Travel Preparations",
+        "handler": "manalinkeh_card_travel_preparations",
+        "kind": "card"
+      }
+    },
+    "Voltaic Construct": {
+      "oracle": {
+        "oracle_id": "f5677831-6ca9-4c7b-b02d-f44079c3f663",
+        "name": "Voltaic Construct",
+        "oracle_text": "{2}: Untap target artifact creature.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Golem Construct",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/156/voltaic-construct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6991,
+        "iid": 10698,
+        "name": "Voltaic Construct",
+        "handler": "manalinkeh_card_voltaic_construct",
+        "kind": "card"
+      }
+    },
+    "Zombify": {
+      "oracle": {
+        "oracle_id": "bb95db4d-5017-4121-bf79-d68476602d8c",
+        "name": "Zombify",
+        "oracle_text": "Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/187/zombify?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1258,
+        "iid": 11230,
+        "name": "Zombify",
+        "handler": "manalinkeh_card_breath_of_life",
+        "kind": "card"
+      }
+    }
+  }
+}

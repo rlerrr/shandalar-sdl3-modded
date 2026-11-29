@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 5983,
+  "card": "Nullmage Advocate",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 5983,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "ability": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target artifact or enchantment.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target artifact or enchantment.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "indestructible_0",
+        "indestructible_1",
+        "one_grave_0",
+        "one_grave_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

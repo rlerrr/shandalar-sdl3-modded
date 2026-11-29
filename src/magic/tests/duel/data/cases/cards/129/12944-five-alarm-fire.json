@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "csvid": 12944,
+  "card": "Five-Alarm Fire",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 12944,
+        "printed_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "Whenever a creature you control deals combat damage, put a blaze counter on this enchantment.\nRemove five blaze counters from this enchantment: It deals 5 damage to any target.",
+      "variants": [
+        "five_0",
+        "four_0",
+        "six_0",
+        "blocked_0",
+        "noncombat_0",
+        "opposing_0",
+        "replay_0",
+        "countered_0",
+        "five_1",
+        "four_1",
+        "six_1",
+        "blocked_1",
+        "noncombat_1",
+        "opposing_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

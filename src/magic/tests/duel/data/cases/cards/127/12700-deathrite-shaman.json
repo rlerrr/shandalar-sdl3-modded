@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 12700,
+  "card": "Deathrite Shaman",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12700,
+        "printed_cost": "{B/G}",
+        "kind": "life_rider_12700"
+      },
+      "oracle_text": "{T}: Exile target land card from a graveyard. Add one mana of any color. (Activate only as an instant.)\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.",
+      "variants": [
+        "mana_0",
+        "drain_0",
+        "gain_0",
+        "foreign_gain_0",
+        "sick_0",
+        "mana_1",
+        "drain_1",
+        "gain_1",
+        "foreign_gain_1",
+        "sick_1"
+      ]
+    }
+  ]
+}

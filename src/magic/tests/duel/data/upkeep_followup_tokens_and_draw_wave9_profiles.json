@@ -1,0 +1,1100 @@
+{
+  "sources": {
+    "Parasitic Implant": {
+      "oracle": {
+        "oracle_id": "4fc0f58c-5f7f-4a32-8f14-cae696672beb",
+        "name": "Parasitic Implant",
+        "oracle_text": "Enchant creature\nAt the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/262/parasitic-implant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11651,
+        "iid": 7015,
+        "name": "Parasitic Implant",
+        "handler": "manalinkeh_card_parasitic_implant",
+        "kind": "card"
+      }
+    },
+    "Spirit Mirror": {
+      "oracle": {
+        "oracle_id": "42e041c0-ffbc-4bf8-a5aa-f0d14aad7112",
+        "name": "Spirit Mirror",
+        "oracle_text": "At the beginning of your upkeep, if there are no Reflection tokens on the battlefield, create a 2/2 white Reflection creature token.\n{0}: Destroy target Reflection.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/35/spirit-mirror?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3296,
+        "iid": 9201,
+        "name": "Spirit Mirror",
+        "handler": "manalinkeh_card_spirit_mirror",
+        "kind": "card"
+      }
+    },
+    "Tetravus": {
+      "oracle": {
+        "oracle_id": "85255c26-4e74-4cf0-91a6-78ddba5abdc6",
+        "name": "Tetravus",
+        "oracle_text": "Flying\nThis creature enters with three +1/+1 counters on it.\nAt the beginning of your upkeep, you may remove any number of +1/+1 counters from this creature. If you do, create that many 1/1 colorless Tetravite artifact creature tokens. They each have flying and \"This token can't be enchanted.\"\nAt the beginning of your upkeep, you may exile any number of tokens created with this creature. If you do, put that many +1/+1 counters on this creature.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/233/tetravus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 534,
+        "iid": 9830,
+        "name": "Tetravus",
+        "handler": "manalinkeh_card_tetravus",
+        "kind": "card"
+      }
+    },
+    "Verdant Force": {
+      "oracle": {
+        "oracle_id": "7a21ea22-3cd7-4c11-8895-5943c0d93a0d",
+        "name": "Verdant Force",
+        "oracle_text": "At the beginning of each upkeep, create a 1/1 green Saproling creature token.",
+        "mana_cost": "{5}{G}{G}{G}",
+        "type_line": "Creature — Elemental",
+        "power": "7",
+        "toughness": "7",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/187/verdant-force?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3323,
+        "iid": 10537,
+        "name": "Verdant Force",
+        "handler": "manalinkeh_card_verdant_force",
+        "kind": "card"
+      }
+    },
+    "Rite of the Raging Storm": {
+      "oracle": {
+        "oracle_id": "984f92dd-cb9b-4421-a8e6-75bfe566be10",
+        "name": "Rite of the Raging Storm",
+        "oracle_text": "Creatures named Lightning Rager can't attack you or planeswalkers you control.\nAt the beginning of each player's upkeep, that player creates a 5/1 red Elemental creature token named Lightning Rager. It has trample, haste, and \"At the beginning of the end step, sacrifice this token.\"",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/159/rite-of-the-raging-storm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15536,
+        "iid": 14270,
+        "name": "Rite of the Raging Storm",
+        "handler": "manalinkeh_card_rite_of_the_raging_storm",
+        "kind": "card"
+      }
+    },
+    "Thopter Spy Network": {
+      "oracle": {
+        "oracle_id": "49be65fd-3755-410d-b0dc-2e5861ea2552",
+        "name": "Thopter Spy Network",
+        "oracle_text": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/241/thopter-spy-network?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15234,
+        "iid": 15068,
+        "name": "Thopter Spy Network",
+        "handler": "manalinkeh_card_thopter_spy_network",
+        "kind": "card"
+      }
+    },
+    "Tamiyo's Journal": {
+      "oracle": {
+        "oracle_id": "20591a83-7138-4876-b088-035bd3788be3",
+        "name": "Tamiyo's Journal",
+        "oracle_text": "At the beginning of your upkeep, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\n{T}, Sacrifice three Clues: Search your library for a card, put that card into your hand, then shuffle.",
+        "mana_cost": "{5}",
+        "type_line": "Legendary Artifact — Book",
+        "keywords": [
+          "Investigate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/272/tamiyos-journal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15981,
+        "iid": 16056,
+        "name": "Tamiyo's Journal",
+        "handler": "manalinkeh_card_tamiyos_journal",
+        "kind": "card"
+      }
+    },
+    "Mechanized Production": {
+      "oracle": {
+        "oracle_id": "39d8406a-90c3-460c-b4e8-0f590573db51",
+        "name": "Mechanized Production",
+        "oracle_text": "Enchant artifact you control\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/109/mechanized-production?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16749,
+        "iid": 16842,
+        "name": "Mechanized Production",
+        "handler": "manalinkeh_card_mechanized_production",
+        "kind": "card"
+      }
+    },
+    "Chicken Egg": {
+      "oracle": {
+        "oracle_id": "3593754d-df62-4ee0-80df-0c3fb057816a",
+        "name": "Chicken Egg",
+        "oracle_text": "At the beginning of your upkeep, roll a six-sided die. If you roll a 6, sacrifice this creature and create a 4/4 red Giant Bird creature token.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Egg",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ugl/41/chicken-egg?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17718,
+        "iid": 17818,
+        "name": "Chicken Egg",
+        "handler": "manalinkeh_card_chicken_egg",
+        "kind": "card"
+      }
+    },
+    "Tendershoot Dryad": {
+      "oracle": {
+        "oracle_id": "a336c10a-b5bd-47ff-ba2d-31e27af1e15a",
+        "name": "Tendershoot Dryad",
+        "oracle_text": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of each upkeep, create a 1/1 green Saproling creature token.\nSaprolings you control get +2/+2 as long as you have the city's blessing.",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Dryad",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Ascend"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/125/tendershoot-dryad?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18312,
+        "iid": 18416,
+        "name": "Tendershoot Dryad",
+        "handler": "manalinkeh_card_tendershoot_dryad",
+        "kind": "card"
+      }
+    },
+    "Creeping Dread": {
+      "oracle": {
+        "oracle_id": "3bb16720-18dc-44b7-adb0-c9b7adda9ebe",
+        "name": "Creeping Dread",
+        "oracle_text": "At the beginning of your upkeep, each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 3 life. (Players reveal the discarded cards simultaneously.)",
+        "mana_cost": "{3}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/104/creeping-dread?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15774,
+        "iid": 15848,
+        "name": "Creeping Dread",
+        "handler": "manalinkeh_card_creeping_dread",
+        "kind": "card"
+      }
+    },
+    "Forgotten Creation": {
+      "oracle": {
+        "oracle_id": "c26964c7-4259-4281-b450-f0c2ed34b37c",
+        "name": "Forgotten Creation",
+        "oracle_text": "Skulk (This creature can't be blocked by creatures with greater power.)\nAt the beginning of your upkeep, you may discard all the cards in your hand. If you do, draw that many cards.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Zombie Horror",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Skulk"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/721/forgotten-creation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15818,
+        "iid": 15891,
+        "name": "Forgotten Creation",
+        "handler": "manalinkeh_card_forgotten_creation",
+        "kind": "card"
+      }
+    },
+    "Padeem, Consul of Innovation": {
+      "oracle": {
+        "oracle_id": "0c7ba712-6a99-4d2f-9242-a2163a11f69c",
+        "name": "Padeem, Consul of Innovation",
+        "oracle_text": "Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)\nAt the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Legendary Creature — Vedalken Artificer",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/109/padeem-consul-of-innovation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16471,
+        "iid": 16557,
+        "name": "Padeem, Consul of Innovation",
+        "handler": "manalinkeh_card_padeem_consul_of_innovation",
+        "kind": "card"
+      }
+    },
+    "Colossal Majesty": {
+      "oracle": {
+        "oracle_id": "cac95494-0db0-4bec-8665-998431a6f76b",
+        "name": "Colossal Majesty",
+        "oracle_text": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/160/colossal-majesty?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18896,
+        "iid": 18829,
+        "name": "Colossal Majesty",
+        "handler": "manalinkeh_card_colossal_majesty",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Amoeboid Changeling": {
+      "oracle": {
+        "oracle_id": "68865793-daeb-4c55-80cb-12853f9f96c4",
+        "name": "Amoeboid Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/51/amoeboid-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9059,
+        "iid": 393,
+        "name": "Amoeboid Changeling",
+        "handler": "manalinkeh_card_amoeboid_changeling",
+        "kind": "card"
+      }
+    },
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Clue": {
+      "oracle": {
+        "oracle_id": "496e1083-c792-40a4-adf4-fec1d559cd5e",
+        "name": "Clue",
+        "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+        "mana_cost": "",
+        "type_line": "Token Artifact — Clue",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfdc/13/clue?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18711,
+        "iid": 16105,
+        "name": "Clue",
+        "handler": "manalinkeh_card_clue",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Crib Swap": {
+      "oracle": {
+        "oracle_id": "2987c385-011a-4032-a516-a46d1e9dc9e8",
+        "name": "Crib Swap",
+        "oracle_text": "Changeling (This card is every creature type.)\nExile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Kindred Instant — Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecl/11/crib-swap?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9103,
+        "iid": 2049,
+        "name": "Crib Swap",
+        "handler": "manalinkeh_card_crib_swap",
+        "kind": "card"
+      }
+    },
+    "Darksteel Ingot": {
+      "oracle": {
+        "oracle_id": "a2529491-7389-4cfa-92d2-145eda779603",
+        "name": "Darksteel Ingot",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{T}: Add one mana of any color.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/256/darksteel-ingot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1561,
+        "iid": 2251,
+        "name": "Darksteel Ingot",
+        "handler": "manalinkeh_card_darksteel_ingot",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Flight": {
+      "oracle": {
+        "oracle_id": "6a4068b0-fb4f-429c-a94e-47849f3eb7ef",
+        "name": "Flight",
+        "oracle_text": "Enchant creature\nEnchanted creature has flying.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/53/flight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 87,
+        "iid": 3523,
+        "name": "Flight",
+        "handler": "manalinkeh_card_flight2",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Bird": {
+      "oracle": null,
+      "registry": {
+        "csvid": 17901,
+        "iid": 18001,
+        "name": "Giant Bird",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lightning Rager": {
+      "oracle": {
+        "oracle_id": "5bb0c2ce-429c-4188-8d5a-7183dc104590",
+        "name": "Lightning Rager",
+        "oracle_text": "Trample, haste\nAt the beginning of the end step, sacrifice this creature.",
+        "mana_cost": "",
+        "type_line": "Token Creature — Elemental",
+        "power": "5",
+        "toughness": "1",
+        "keywords": [
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmkc/13/lightning-rager?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18782,
+        "iid": 13413,
+        "name": "Lightning Rager",
+        "handler": "manalinkeh_card_lightning_rager",
+        "kind": "card"
+      }
+    },
+    "Myr": {
+      "oracle": {
+        "oracle_id": "bf690282-125f-431c-a363-39f6772324c8",
+        "name": "Myr",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfrc/15/myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18792,
+        "iid": 6417,
+        "name": "Myr",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Reflection": {
+      "oracle": {
+        "oracle_id": "cbd16f0c-273b-4ba5-be1a-b9744ec4d461",
+        "name": "Reflection",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Reflection",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tthb/5/reflection?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18807,
+        "iid": 7784,
+        "name": "Reflection",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Saproling": {
+      "oracle": {
+        "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+        "name": "Saproling",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Saproling",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tsoc/18/saproling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18813,
+        "iid": 8235,
+        "name": "Saproling",
+        "handler": "manalinkeh_card_saproling",
+        "kind": "card"
+      }
+    },
+    "Serra Angel": {
+      "oracle": {
+        "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+        "name": "Serra Angel",
+        "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 221,
+        "iid": 8519,
+        "name": "Serra Angel",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "Shapeshifter Token": {
+      "oracle": {
+        "oracle_id": "fe8478ec-2af9-472b-b104-a71521a3559f",
+        "name": "Shapeshifter",
+        "oracle_text": "Changeling",
+        "mana_cost": "",
+        "type_line": "Token Creature — Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tecl/1/shapeshifter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18817,
+        "iid": 8585,
+        "name": "Shapeshifter Token",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      }
+    },
+    "Sol Ring": {
+      "oracle": {
+        "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+        "name": "Sol Ring",
+        "oracle_text": "{T}: Add {C}{C}.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api"
+      },
+      "registry": {
+        "csvid": 230,
+        "iid": 8968,
+        "name": "Sol Ring",
+        "handler": "manalinkeh_card_sol_ring",
+        "kind": "card"
+      }
+    },
+    "Tetravite": {
+      "oracle": null,
+      "registry": {
+        "csvid": 891,
+        "iid": 9829,
+        "name": "Tetravite",
+        "handler": "manalinkeh_card_tetravite",
+        "kind": "card"
+      }
+    },
+    "Thopter": {
+      "oracle": {
+        "oracle_id": "e3c8482e-ce21-43f8-ac07-c26c01941a4d",
+        "name": "Thopter",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Artifact Creature — Thopter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmh3/13/thopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18837,
+        "iid": 9894,
+        "name": "Thopter",
+        "handler": "manalinkeh_card_thopter2",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Zulaport Cutthroat": {
+      "oracle": {
+        "oracle_id": "76b003e0-15af-4f22-bdf2-1ade5430964a",
+        "name": "Zulaport Cutthroat",
+        "oracle_text": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Rogue Ally",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/233/zulaport-cutthroat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15492,
+        "iid": 15611,
+        "name": "Zulaport Cutthroat",
+        "handler": "manalinkeh_card_zulaport_cutthroat",
+        "kind": "card"
+      }
+    }
+  }
+}

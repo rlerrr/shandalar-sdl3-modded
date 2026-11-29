@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Infiltration Lens",
+  "csvid": 11285,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11285,
+        "mana_cost": "{1}",
+        "keywords": [
+          "Equip"
+        ],
+        "mechanism": "equipped_blocker_draw"
+      },
+      "oracle_text": "Whenever equipped creature becomes blocked by a creature, you may draw two cards.\nEquip {1}",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "decline_0",
+        "decline_1",
+        "no_block_0",
+        "no_block_1",
+        "unequipped_0",
+        "unequipped_1",
+        "reequip_0",
+        "reequip_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

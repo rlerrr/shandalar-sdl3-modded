@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Life Burst",
+  "csvid": 5600,
+  "recipes": [
+    {
+      "family": "public_count_life_receipt_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5600,
+        "kind": "target_two_gains",
+        "printed_cost": "{1}{W}",
+        "mana": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_scope": "player",
+        "clauses": [
+          "Target player gains 4 life, then gains 4 life for each card named Life Burst in each graveyard."
+        ]
+      },
+      "oracle_text": "Target player gains 4 life, then gains 4 life for each card named Life Burst in each graveyard.",
+      "variants": [
+        "two_gains_0",
+        "two_gains_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "own_only_0",
+        "foe_only_0",
+        "count_down_0",
+        "repeat_0",
+        "foe_target_0"
+      ]
+    }
+  ]
+}

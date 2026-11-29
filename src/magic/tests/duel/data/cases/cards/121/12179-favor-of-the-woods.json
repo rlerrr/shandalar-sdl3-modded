@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Favor of the Woods",
+  "csvid": 12179,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12179,
+        "mana_cost": "{2}{G}",
+        "keywords": [
+          "Enchant"
+        ],
+        "mechanism": "audited_12179"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature blocks, you gain 3 life.",
+      "variants": [
+        "own_block_0",
+        "own_block_1",
+        "foreign_block_0",
+        "foreign_block_1",
+        "host_attacks_0",
+        "host_attacks_1",
+        "other_block_0",
+        "other_block_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

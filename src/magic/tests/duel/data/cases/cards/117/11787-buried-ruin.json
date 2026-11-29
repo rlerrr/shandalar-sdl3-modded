@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 11787,
+  "card": "Buried Ruin",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 11787,
+        "printed_cost": null,
+        "ability": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "return_budget3_0",
+        "return_budget3_1",
+        "wrong_type_mana_0",
+        "wrong_type_mana_1",
+        "return_exact2_0",
+        "short_0",
+        "empty_0"
+      ]
+    }
+  ]
+}

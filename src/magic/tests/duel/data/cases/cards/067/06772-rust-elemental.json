@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 6772,
+  "card": "Rust Elemental",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 6772,
+        "printed_cost": "{4}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice another artifact. If you can't, tap this creature and you lose 4 life.",
+      "variants": [
+        "pay_0",
+        "pay_1",
+        "alone_0",
+        "alone_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

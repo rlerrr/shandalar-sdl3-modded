@@ -19,6 +19,8 @@ int duel_test_token_characteristic(DuelTestRef ref, const char *property);
 /* Actual shuffle entries since reset, restored by test and AI snapshots. */
 int duel_test_shuffle_count(int player);
 int duel_test_initialize(const char *assets);
+/* Read-only canonical metadata query; does not change card characteristics. */
+int duel_test_watermark_matches(int csvid, const char *name);
 int duel_test_handler_matches_override(int csvid);
 int duel_test_energy(int player);
 int duel_test_poison(int player);
@@ -41,6 +43,13 @@ void duel_test_set_mana(int player, int color, int amount);
 void duel_test_set_life(int player, int amount);
 void duel_test_set_turn(int player, int combat);
 void duel_test_decision(DuelChoiceKind kind, int player, int value, int card);
+/* Opt-in single linked-card selector or its exact information-only empty notice.
+   Other requests remain unhandled; an absent frame retires at finish_choice_plan. */
+void duel_test_exiled_card_or_notice_decision(int player, int csvid,
+                                            const char *zone_prompt, const char *empty_notice);
+/* Select one unique actual live permanent when a later native TARGET prompt
+ * arrives. This never predicts a slot or bypasses native legality checks. */
+void duel_test_target_csvid_decision(int chooser, int target_player, int csvid);
 /* Select an engine-created pending damage packet by its actual recipient. */
 void duel_test_damage_decision(int player, DuelTestRef recipient);
 /* Activate only in the legacy destruction window; pass earlier responses. */
@@ -72,6 +81,21 @@ void duel_test_finish_decisions(void);
 int duel_test_finish_target_plan(void);
 /* Count and retire unused choices so a rules failure can retain state assertions. */
 int duel_test_finish_choice_plan(void);
+/* Opt-in action-scoped positive conditional input. Queue root, declared ordinary
+   followups, seal, execute ONE native action, then finish. Absent root retires
+   only its declared branch; selected root requires every followup. No Cancel. */
+void duel_test_dialog_if_offered(int player, int source_csvid, const char *prompt,
+                                const char *answer, int index);
+void duel_test_zone_if_offered(int player, int csvid, const char *prompt);
+void duel_test_target_if_offered(int player, DuelTestRef target, int csvid, const char *prompt);
+/* X is supplied only inside one ordinary cast of this exact live hand card.
+   The native payment path still computes its maximum and charges the cost. */
+void duel_test_x_if_offered(int player, DuelTestRef source, int csvid, int value, const char *prompt);
+void duel_test_seal_conditional_choice(void);
+int duel_test_finish_conditional_choice(void); /* 1 root selected; 0 no request */
+/* Read-only number_of_targets on an actual pending spell, never a hand slot. */
+int duel_test_spell_target_count(DuelTestRef source);
+
 DuelTestRef duel_test_permanent_at(int player, int index);
 DuelTestRef duel_test_hand_at(int player, int index);
 int duel_test_can_activate(DuelTestRef source);
@@ -89,6 +113,13 @@ int duel_test_activate_granted_mana(DuelTestRef host, DuelTestRef provider);
    by native effect creation. */
 int duel_test_can_activate_granted_legacy(DuelTestRef host, int source_csvid);
 int duel_test_activate_granted_legacy(DuelTestRef host, int source_csvid);
+/* Unattached native global grant: provider must retain its creating CSVID,
+   actor owns the actual legacy, and link_slot names its native provider ref.
+   No effect or recipient is synthesized; normal activation owns all choices. */
+int duel_test_can_activate_linked_legacy(DuelTestRef provider, int actor, int link_slot);
+int duel_test_activate_linked_legacy(DuelTestRef provider, int actor, int link_slot);
+/* Unique live TYPE_EFFECT lookup; does not create effects or infer ability attribution. */
+DuelTestRef duel_test_internal_effect(int player, int csvid);
 /* Use the real rules-engine hand-ability menu; scripts choose its option. */
 int duel_test_can_activate_hand(DuelTestRef source);
 int duel_test_activate_hand(DuelTestRef source);
@@ -96,6 +127,7 @@ int duel_test_activate_hand(DuelTestRef source);
    instance. Scripts select the real RulesEngine menu option; other graveyard
    casting/return modes are unsupported. Costs/resolution stay in that engine. */
 int duel_test_can_activate_graveyard(DuelTestRef source);
+/* -1 rejects an inconsistent native post-payment source/mode before resolution. */
 int duel_test_activate_graveyard(DuelTestRef source);
 /* Register seeded grave cards as normal deck/hand startup would have done. */
 void duel_test_prepare_graveyard_abilities(void);

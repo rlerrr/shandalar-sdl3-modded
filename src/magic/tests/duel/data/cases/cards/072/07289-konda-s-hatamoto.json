@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Konda's Hatamoto",
+  "csvid": 7289,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7289,
+        "mana_cost": "{1}{W}",
+        "mechanism": "bushido_legendary_samurai_stats_vigilance"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nAs long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance. (Attacking doesn't cause this creature to tap.)",
+      "variants": [
+        "legendary_samurai_0",
+        "legendary_samurai_1",
+        "nonlegendary_samurai_0",
+        "nonlegendary_samurai_1",
+        "legendary_other_0",
+        "legendary_other_1",
+        "foreign_support_0",
+        "foreign_support_1",
+        "support_removed_0",
+        "support_removed_1",
+        "vigilance_0",
+        "vigilance_1",
+        "bushido_0",
+        "bushido_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

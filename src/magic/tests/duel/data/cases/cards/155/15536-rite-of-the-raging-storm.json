@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Rite of the Raging Storm",
+  "csvid": 15536,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15536,
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Creatures named Lightning Rager can't attack you or planeswalkers you control.\nAt the beginning of each player's upkeep, that player creates a 5/1 red Elemental creature token named Lightning Rager. It has trample, haste, and \"At the beginning of the end step, sacrifice this token.\"",
+      "variants": [
+        "opponent_denied_0",
+        "opponent_denied_1",
+        "own_trample_0",
+        "own_trample_1"
+      ]
+    }
+  ]
+}

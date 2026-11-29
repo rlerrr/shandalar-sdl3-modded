@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Armored Ascension",
+  "csvid": 9469,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 9469,
+        "printed_cost": "{3}{W}",
+        "model": "own_Plains_and_flying"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "no_plains_0",
+        "two_plains_0",
+        "foreign_plains_0",
+        "nonbasic_plains_0",
+        "wrong_basic_0",
+        "add_plains_0",
+        "remove_plains_0",
+        "ground_block_0",
+        "reach_blocker_0",
+        "flying_blocker_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "no_plains_1",
+        "two_plains_1",
+        "foreign_plains_1",
+        "nonbasic_plains_1",
+        "wrong_basic_1",
+        "add_plains_1",
+        "remove_plains_1",
+        "ground_block_1",
+        "reach_blocker_1",
+        "flying_blocker_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each Plains you control and has flying."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Curse of Misfortunes",
+  "csvid": 12159,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 12159,
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "Enchant player\nAt the beginning of your upkeep, you may search your library for a Curse card that doesn't have the same name as a Curse attached to enchanted player, put it onto the battlefield attached to that player, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "decline_0",
+        "no_match_0",
+        "no_match_1"
+      ]
+    }
+  ]
+}

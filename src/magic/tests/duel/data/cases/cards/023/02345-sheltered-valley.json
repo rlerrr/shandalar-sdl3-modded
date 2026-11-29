@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Sheltered Valley",
+  "csvid": 2345,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 2345
+      },
+      "oracle_text": "If this land would enter, instead sacrifice each other permanent named Sheltered Valley you control, then put this land onto the battlefield.\nAt the beginning of your upkeep, if you control three or fewer lands, you gain 1 life.\n{T}: Add {C}.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "replacement_0",
+        "replacement_1"
+      ]
+    }
+  ]
+}

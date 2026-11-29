@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Indestructibility",
+  "csvid": 10434,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 10434,
+        "printed_cost": "{3}{W}",
+        "model": "lethal_marks_and_source_loss"
+      },
+      "variants": [
+        "lethal_marks_and_source_loss_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_0",
+        "host_removed_1",
+        "replay_0",
+        "replay_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "artifact_survives_0",
+        "artifact_survives_1",
+        "land_survives_0",
+        "land_survives_1",
+        "destroy_0",
+        "destroy_1",
+        "lethal_0",
+        "lethal_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "exile_0",
+        "exile_1",
+        "zero_toughness_0",
+        "zero_toughness_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "combat_0",
+        "combat_1"
+      ],
+      "oracle_text": "Enchant permanent\nEnchanted permanent has indestructible. (Effects that say \"destroy\" don't destroy that permanent. A creature with indestructible can't be destroyed by damage.)"
+    }
+  ]
+}

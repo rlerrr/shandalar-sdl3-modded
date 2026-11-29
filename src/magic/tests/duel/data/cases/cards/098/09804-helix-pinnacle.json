@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Helix Pinnacle",
+  "csvid": 9804,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 9804,
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "Shroud (This enchantment can't be the target of spells or abilities.)\n{X}: Put X tower counters on this enchantment.\nAt the beginning of your upkeep, if there are 100 or more tower counters on this enchantment, you win the game.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "ninety_nine_0",
+        "ninety_nine_1",
+        "hundred_0",
+        "hundred_1"
+      ]
+    }
+  ]
+}

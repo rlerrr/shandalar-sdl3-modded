@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "card": "Sarkhan's Rage",
+  "csvid": 15003,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15003,
+        "kind": "no_Dragon_self_damage",
+        "printed_cost": "{4}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 5.0,
+        "amount": 5,
+        "control_damage": 5,
+        "target_type": "any",
+        "resolution_self_damage": 2,
+        "clauses": [
+          "Sarkhan's Rage deals 5 damage to any target. If you control no Dragons, Sarkhan's Rage deals 2 damage to you."
+        ]
+      },
+      "oracle_text": "Sarkhan's Rage deals 5 damage to any target. If you control no Dragons, Sarkhan's Rage deals 2 damage to you.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "own_Dragon_0",
+        "foe_Dragon_0",
+        "Dragon_removed_0",
+        "prevention_self_0",
+        "player_0",
+        "walker_0",
+        "indestructible_0",
+        "cleanup_0",
+        "own_target_0",
+        "foreign_lethal_0",
+        "self_player_0",
+        "last_Dragon_target_0"
+      ]
+    }
+  ]
+}

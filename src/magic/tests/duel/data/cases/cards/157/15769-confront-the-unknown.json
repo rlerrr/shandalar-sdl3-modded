@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Confront the Unknown",
+  "csvid": 15769,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15769,
+        "printed_mana": "{G}",
+        "rules": "Investigate, then target creature gets +1/+1 until end of turn for each Clue you control. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Investigate, then target creature gets +1/+1 until end of turn for each Clue you control. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "one_clue_0",
+        "one_clue_1",
+        "two_clues_0",
+        "two_clues_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

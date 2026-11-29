@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Psychic Allergy",
+  "csvid": 352,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 352
+      },
+      "oracle_text": "As this enchantment enters, choose a color.\nAt the beginning of each opponent's upkeep, this enchantment deals X damage to that player, where X is the number of nontoken permanents of the chosen color they control.\nAt the beginning of your upkeep, destroy this enchantment unless you sacrifice two Islands.",
+      "variants": [
+        "count_and_pay_0",
+        "count_and_pay_1",
+        "decline_0",
+        "decline_1",
+        "no_islands_0",
+        "no_islands_1",
+        "tokens_0",
+        "tokens_1"
+      ]
+    }
+  ]
+}

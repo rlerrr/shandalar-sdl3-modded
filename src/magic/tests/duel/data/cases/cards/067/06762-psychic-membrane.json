@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Psychic Membrane",
+  "csvid": 6762,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6762,
+        "mana_cost": "{2}{U}",
+        "keywords": [
+          "Defender"
+        ],
+        "mechanism": "audited_6762"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature blocks, you may draw a card.",
+      "variants": [
+        "self_block_0",
+        "self_block_1",
+        "other_block_0",
+        "other_block_1",
+        "no_block_0",
+        "no_block_1",
+        "decline_0",
+        "attack_illegal_0",
+        "attack_illegal_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

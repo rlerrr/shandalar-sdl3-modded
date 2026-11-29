@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 713,
+  "card": "Life Chisel",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 713,
+        "printed_cost": "{4}",
+        "kind": "life_rider_713"
+      },
+      "oracle_text": "Sacrifice a creature: You gain life equal to the sacrificed creature's toughness. Activate only during your upkeep.",
+      "variants": [
+        "upkeep_0",
+        "main_denied_0",
+        "foe_upkeep_0",
+        "replay_0",
+        "upkeep_1",
+        "main_denied_1",
+        "foe_upkeep_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

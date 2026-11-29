@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 8500,
+  "card": "Children of Korlis",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8500,
+        "printed_cost": "{W}",
+        "kind": "life_lost_history"
+      },
+      "oracle_text": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+      "variants": [
+        "damage_0",
+        "two_packets_0",
+        "loss_0",
+        "gain_history_0",
+        "opponent_only_0",
+        "previous_turn_0",
+        "replay_0",
+        "countered_0",
+        "damage_1",
+        "two_packets_1",
+        "loss_1",
+        "gain_history_1",
+        "opponent_only_1",
+        "previous_turn_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

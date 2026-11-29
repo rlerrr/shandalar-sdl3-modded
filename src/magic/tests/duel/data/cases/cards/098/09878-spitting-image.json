@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 9878,
+  "card": "Spitting Image",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 9878,
+        "printed_cost": "{4}{G/U}{G/U}",
+        "payment": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "Create a token that's a copy of target creature.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "keywords": [
+          "Retrace"
+        ]
+      },
+      "oracle_text": "Create a token that's a copy of target creature.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_green_0",
+        "hand_green_1",
+        "hand_blue_0",
+        "hand_blue_1",
+        "foe_target_0",
+        "foe_target_1",
+        "artifact_copy_0",
+        "artifact_copy_1",
+        "flying_0",
+        "flying_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

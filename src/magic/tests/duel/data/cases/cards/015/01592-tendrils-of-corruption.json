@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Tendrils of Corruption",
+  "csvid": 1592,
+  "recipes": [
+    {
+      "family": "counted_damage_life_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1592,
+        "kind": "swamps_X",
+        "printed_cost": "{3}{B}",
+        "mana": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gain_basis": "computed_X",
+        "target_scope": "creature",
+        "clauses": [
+          "Tendrils of Corruption deals X damage to target creature and you gain X life, where X is the number of Swamps you control."
+        ]
+      },
+      "oracle_text": "Tendrils of Corruption deals X damage to target creature and you gain X life, where X is the number of Swamps you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "lethal_0",
+        "prevention_0",
+        "count_down_0",
+        "zero_0",
+        "dual_only_0"
+      ]
+    }
+  ]
+}

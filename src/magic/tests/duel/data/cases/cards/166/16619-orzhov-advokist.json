@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Orzhov Advokist",
+  "csvid": 16619,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 16619,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, each player may put two +1/+1 counters on a creature they control. If a player does, creatures that player controls can't attack you or planeswalkers you control until your next turn.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "owner_only_0",
+        "owner_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "decline_0",
+        "decline_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Wren's Run Packmaster",
+  "csvid": 9318,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 9318,
+        "mana_cost": "{3}{G}",
+        "token": {
+          "name": "Wolf",
+          "power": 2,
+          "toughness": 2,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Wolf"
+        }
+      },
+      "oracle_text": "Champion an Elf (When this creature enters, sacrifice it unless you exile another Elf you control. When this creature leaves the battlefield, that card returns to the battlefield.)\n{2}{G}: Create a 2/2 green Wolf creature token.\nWolves you control have deathtouch.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "source_leaves_0",
+        "source_leaves_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "foreign_wolf_0",
+        "foreign_wolf_1",
+        "no_elf_0",
+        "no_elf_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

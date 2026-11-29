@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 9095,
+  "card": "Chandra Nalaar",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 9095,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 6,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Chandra Nalaar deals 1 damage to target player or planeswalker.",
+          "−X: Chandra Nalaar deals X damage to target creature.",
+          "−8: Chandra Nalaar deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls."
+        ]
+      },
+      "oracle_text": "+1: Chandra Nalaar deals 1 damage to target player or planeswalker.\n−X: Chandra Nalaar deals X damage to target creature.\n−8: Chandra Nalaar deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+      "variants": [
+        "ping_player_0",
+        "ping_player_1",
+        "ping_walker_0",
+        "ping_walker_1",
+        "x_lethal_0",
+        "x_lethal_1",
+        "x_nonlethal_0",
+        "x_zero_0",
+        "ultimate_0",
+        "ultimate_1"
+      ]
+    }
+  ]
+}

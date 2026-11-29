@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Opaline Bracers",
+  "csvid": 7096,
+  "recipes": [
+    {
+      "family": "spent_color_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7096,
+        "mana_cost": "{4}",
+        "printed_type": "Artifact — Equipment",
+        "mechanism": "actual_colors_spent_entry_counters"
+      },
+      "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\nEquipped creature gets +X/+X, where X is the number of charge counters on this Equipment.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "equip_four_0",
+        "equip_four_1",
+        "one_color_0",
+        "one_color_1",
+        "two_colors_0",
+        "two_colors_1",
+        "colorless_0",
+        "colorless_1",
+        "reequip_0",
+        "reequip_1",
+        "host_leaves_0",
+        "host_leaves_1",
+        "source_leaves_0",
+        "source_leaves_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

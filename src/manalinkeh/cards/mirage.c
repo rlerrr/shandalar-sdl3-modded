@@ -4266,7 +4266,7 @@ int card_preferred_selection(int player, int card, event_t event){
 
 			int choice = 2;
 			if( has_mana_multi(player, MANACOST_XG(2, 2)) && ! check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
-				choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, SAC_NO_CANCEL,
+				choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
 								"Sac Preferred Selection", 	1, hand_count[player] < 3 ? 10 : 1,
 								"Decline", 					1, 5);
 			}

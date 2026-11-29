@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Sharpened Pitchfork",
+  "csvid": 12068,
+  "recipes": [
+    {
+      "family": "equipment_static_combat_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 12068,
+        "printed_cost": "{2}",
+        "equip_generic": 1
+      },
+      "variants": [
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "fresh_0",
+        "first_strike_0",
+        "nonhuman_0",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "fresh_1",
+        "first_strike_1",
+        "nonhuman_1"
+      ],
+      "oracle_text": "Equipped creature has first strike.\nAs long as equipped creature is a Human, it gets +1/+1.\nEquip {1}"
+    }
+  ]
+}

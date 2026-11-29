@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Stonebrow, Krosan Hero",
+  "csvid": 8679,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8679,
+        "mana_cost": "{3}{R}{G}",
+        "keywords": [
+          "Trample"
+        ],
+        "mechanism": "audited_8679"
+      },
+      "oracle_text": "Trample\nWhenever a creature you control with trample attacks, it gets +2/+2 until end of turn.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "team_0",
+        "team_1",
+        "no_trample_0",
+        "no_trample_1",
+        "foe_trample_0",
+        "foe_trample_1",
+        "blocked_0",
+        "blocked_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

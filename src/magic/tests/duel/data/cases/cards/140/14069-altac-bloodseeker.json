@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Altac Bloodseeker",
+  "csvid": 14069,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14069,
+        "source_cost": "{1}{R}",
+        "whole_clauses": [
+          "Whenever a creature an opponent controls dies, this creature gets +2/+0 and gains first strike and haste until end of turn. (It deals combat damage before creatures without first strike, and it can attack and {T} as soon as it comes under your control.)"
+        ],
+        "model": "opposing_death_temporary_power_first_strike_haste"
+      },
+      "oracle_text": "Whenever a creature an opponent controls dies, this creature gets +2/+0 and gains first strike and haste until end of turn. (It deals combat damage before creatures without first strike, and it can attack and {T} as soon as it comes under your control.)",
+      "variants": [
+        "opponent_death_0",
+        "opponent_death_1",
+        "own_death_0",
+        "own_death_1",
+        "repeat_0",
+        "repeat_1",
+        "haste_attack_0",
+        "haste_attack_1",
+        "first_strike_0",
+        "first_strike_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

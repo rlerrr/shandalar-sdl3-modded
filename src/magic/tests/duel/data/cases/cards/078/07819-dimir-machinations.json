@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Dimir Machinations",
+  "csvid": 7819,
+  "recipes": [
+    {
+      "family": "transmute_library_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7819,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Look at the top three cards of target player's library. Exile any number of those cards, then put the rest back in any order.\nTransmute {1}{B}{B} ({1}{B}{B}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+      "variants": [
+        "transmute_0",
+        "transmute_1",
+        "transmute_alt_0",
+        "transmute_alt_1",
+        "transmute_decline_0",
+        "transmute_decline_1",
+        "transmute_none_0",
+        "transmute_none_1",
+        "transmute_short_generic_0",
+        "transmute_short_generic_1",
+        "transmute_short_color_0",
+        "transmute_short_color_1",
+        "transmute_offturn_0",
+        "transmute_offturn_1",
+        "transmute_stack_0",
+        "transmute_stack_1",
+        "top3_own_0",
+        "top3_own_1",
+        "top3_other_0",
+        "top3_other_1",
+        "top3_zero_0",
+        "top3_zero_1",
+        "top3_all_0",
+        "top3_all_1",
+        "top3_empty_0",
+        "top3_empty_1",
+        "top3_one_0",
+        "top3_one_1",
+        "top3_two_0",
+        "top3_two_1",
+        "normal_countered_0",
+        "normal_countered_1",
+        "normal_short_0",
+        "normal_short_1"
+      ]
+    }
+  ]
+}

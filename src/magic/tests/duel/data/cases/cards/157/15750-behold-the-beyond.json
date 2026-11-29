@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Behold the Beyond",
+  "csvid": 15750,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 15750,
+        "mana_cost": "{5}{B}{B}"
+      },
+      "oracle_text": "Discard your hand. Search your library for three cards, put them into your hand, then shuffle.",
+      "variants": [
+        "discard_hand_0",
+        "discard_hand_1",
+        "no_hand_0",
+        "no_hand_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "typed_any_0",
+        "typed_any_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Hedron Blade",
+  "csvid": 15347,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15347,
+        "mana_cost": "{1}",
+        "mechanism": "equip_colorless_block_deathtouch"
+      },
+      "oracle_text": "Equipped creature gets +1/+1.\nWhenever equipped creature becomes blocked by one or more colorless creatures, it gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy it.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "colorless_artifact_0",
+        "colorless_artifact_1",
+        "colorless_nonartifact_0",
+        "colorless_nonartifact_1",
+        "colored_0",
+        "colored_1",
+        "mixed_0",
+        "mixed_1",
+        "unequipped_0",
+        "unequipped_1",
+        "reequip_0",
+        "reequip_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_equip_0",
+        "short_equip_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

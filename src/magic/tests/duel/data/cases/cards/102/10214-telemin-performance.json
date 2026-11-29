@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Telemin Performance",
+  "csvid": 10214,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 10214,
+        "source_cost": "{3}{U}{U}",
+        "whole_clauses": [
+          "Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control.",
+      "variants": [
+        "deep_0",
+        "deep_1",
+        "first_0",
+        "first_1",
+        "no_creature_0",
+        "no_creature_1",
+        "owner_grave_0",
+        "owner_grave_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

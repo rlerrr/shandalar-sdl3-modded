@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Caustic Tar",
+  "csvid": 5504,
+  "recipes": [
+    {
+      "family": "aura_granted_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 5504,
+        "printed_cost": "{4}{B}{B}",
+        "model": "land_tap_player_lose3"
+      },
+      "variants": [
+        "paid_0",
+        "foreign_attachment_0",
+        "remove_aura_0",
+        "host_leaves_0",
+        "countered_0",
+        "source_short_0",
+        "replay_0",
+        "already_tapped_0",
+        "untap_repeat_0",
+        "self_player_0",
+        "prevented_life_loss_0",
+        "paid_1",
+        "foreign_attachment_1",
+        "remove_aura_1",
+        "host_leaves_1",
+        "countered_1",
+        "source_short_1",
+        "replay_1",
+        "already_tapped_1",
+        "untap_repeat_1",
+        "self_player_1",
+        "prevented_life_loss_1"
+      ],
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}: Target player loses 3 life.\""
+    }
+  ]
+}

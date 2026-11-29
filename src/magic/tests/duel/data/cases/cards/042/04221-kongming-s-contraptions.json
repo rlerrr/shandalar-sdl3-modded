@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Kongming's Contraptions",
+  "csvid": 4221,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4221,
+        "mana_cost": "{3}{W}"
+      },
+      "oracle_text": "{T}: This creature deals 2 damage to target attacking creature. Activate only during the declare attackers step and only if you've been attacked this step.",
+      "variants": [
+        "attacked_0",
+        "attacked_1",
+        "own_turn_0",
+        "own_turn_1",
+        "before_attackers_0",
+        "before_attackers_1",
+        "after_blockers_0",
+        "after_blockers_1",
+        "fresh_0",
+        "fresh_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

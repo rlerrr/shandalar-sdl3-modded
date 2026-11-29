@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Bow of Nylea",
+  "csvid": 13396,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13396,
+        "mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "Attacking creatures you control have deathtouch.\n{1}{G}, {T}: Choose one —\n• Put a +1/+1 counter on target creature.\n• Bow of Nylea deals 2 damage to target creature with flying.\n• You gain 3 life.\n• Put up to four target cards from your graveyard on the bottom of your library in any order.",
+      "variants": [
+        "one_card_bottom_0",
+        "mirror_1",
+        "counter_own_0",
+        "counter_own_1",
+        "counter_other_0",
+        "counter_other_1",
+        "flyer_damage_0",
+        "flyer_damage_1",
+        "life_0",
+        "life_1",
+        "up_to_zero_0",
+        "up_to_zero_1",
+        "four_bottom_0",
+        "legend_0",
+        "legend_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "opponent_attack_0",
+        "opponent_attack_1",
+        "noncombat_fight_0",
+        "noncombat_fight_1",
+        "tapped_unavailable_0",
+        "tapped_unavailable_1"
+      ]
+    }
+  ]
+}

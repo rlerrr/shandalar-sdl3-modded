@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 4668,
+  "card": "Avenger en-Dal",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4668,
+        "printed_cost": "{1}{W}",
+        "kind": "life_rider_4668"
+      },
+      "oracle_text": "{2}{W}, {T}, Discard a card: Exile target attacking creature. Its controller gains life equal to its toughness.",
+      "variants": [
+        "attacking_0",
+        "own_attack_0",
+        "idle_0",
+        "no_hand_0",
+        "attacking_1",
+        "own_attack_1",
+        "idle_1",
+        "no_hand_1"
+      ]
+    }
+  ]
+}

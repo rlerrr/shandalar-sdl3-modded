@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Sanctifier of Souls",
+  "csvid": 16176,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 16176,
+        "mana_cost": "{3}{W}",
+        "token": {
+          "name": "Spirit",
+          "power": 1,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Spirit",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Whenever another creature you control enters, this creature gets +1/+1 until end of turn.\n{2}{W}, Exile a creature card from your graveyard: Create a 1/1 white Spirit creature token with flying.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "own_entry_0",
+        "own_entry_1",
+        "foreign_entry_0",
+        "foreign_entry_1",
+        "noncreature_entry_0",
+        "noncreature_entry_1",
+        "grave_short_0",
+        "grave_short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

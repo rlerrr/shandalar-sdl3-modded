@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Horseshoe Crab",
+  "csvid": 3807,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3807,
+        "oracle_cost": "{2}{U}",
+        "clauses": [
+          "{U}: Untap this creature."
+        ],
+        "model": "blue_self_untap"
+      },
+      "oracle_text": "{U}: Untap this creature.",
+      "variants": [
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "already_untapped_0",
+        "already_untapped_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Forgotten Creation",
+  "csvid": 15818,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15818,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Skulk (This creature can't be blocked by creatures with greater power.)\nAt the beginning of your upkeep, you may discard all the cards in your hand. If you do, draw that many cards.",
+      "variants": [
+        "redraw_0",
+        "redraw_1",
+        "decline_0",
+        "empty_0",
+        "empty_1",
+        "skulk_large_0",
+        "skulk_large_1",
+        "skulk_equal_0",
+        "skulk_equal_1"
+      ]
+    }
+  ]
+}

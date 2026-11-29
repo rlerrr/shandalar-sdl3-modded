@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Planar Despair",
+  "csvid": 5419,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5419,
+        "kind": "domain_global",
+        "printed_cost": "{3}{B}{B}",
+        "instant": false,
+        "clauses": [
+          "Domain — All creatures get -1/-1 until end of turn for each basic land type among lands you control."
+        ]
+      },
+      "oracle_text": "Domain — All creatures get -1/-1 until end of turn for each basic land type among lands you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "domain0_0",
+        "domain1_1",
+        "domain5_0",
+        "dual_0",
+        "duplicate_1",
+        "land_response_0",
+        "indestructible_0"
+      ]
+    }
+  ]
+}

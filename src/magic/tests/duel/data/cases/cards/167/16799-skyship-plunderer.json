@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Skyship Plunderer",
+  "csvid": 16799,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16799,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, for each kind of counter on target permanent or player, give that permanent or player another counter of that kind.",
+      "variants": [
+        "two_kinds_0",
+        "two_kinds_1",
+        "foreign_kinds_0",
+        "foreign_kinds_1",
+        "counterless_0",
+        "counterless_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

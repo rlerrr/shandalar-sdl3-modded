@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Paradigm Shift",
+  "csvid": 3022,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3022,
+        "kind": "exile",
+        "printed_cost": "{1}{U}",
+        "normal_mana": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Exile all cards from your library. Then shuffle your graveyard into your library."
+        ]
+      },
+      "oracle_text": "Exile all cards from your library. Then shuffle your graveyard into your library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "one_0",
+        "duplicates_0",
+        "empty_library_0"
+      ]
+    }
+  ]
+}

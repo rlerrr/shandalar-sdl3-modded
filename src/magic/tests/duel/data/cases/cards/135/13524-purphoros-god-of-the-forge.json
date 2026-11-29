@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "csvid": 13524,
+  "card": "Purphoros, God of the Forge",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 13524,
+        "printed_cost": "{3}{R}",
+        "keywords": [
+          "Indestructible"
+        ],
+        "activated_lines": [
+          "{2}{R}: Creatures you control get +1/+0 until end of turn."
+        ]
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to red is less than five, Purphoros isn't a creature.\nWhenever another creature you control enters, Purphoros deals 2 damage to each opponent.\n{2}{R}: Creatures you control get +1/+0 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "own_entry_0",
+        "own_entry_1",
+        "foe_entry_0",
+        "foe_entry_1",
+        "noncreature_entry_0",
+        "noncreature_entry_1",
+        "devotion_0",
+        "devotion_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

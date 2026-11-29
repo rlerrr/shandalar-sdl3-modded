@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Shrewd Negotiation",
+  "csvid": 16515,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16515,
+        "source_cost": "{4}{U}",
+        "whole_clauses": [
+          "Exchange control of target artifact you control and target artifact or creature you don't control."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Exchange control of target artifact you control and target artifact or creature you don't control.",
+      "variants": [
+        "artifact_creature_0",
+        "enemy_artifact_0",
+        "no_own_artifact_0",
+        "target_bounced_0",
+        "second_bounced_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "artifact_creature_1",
+        "enemy_artifact_1",
+        "no_own_artifact_1",
+        "target_bounced_1",
+        "second_bounced_1",
+        "cleanup_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

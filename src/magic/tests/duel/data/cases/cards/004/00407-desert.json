@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Desert",
+  "csvid": 407,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 407
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "end_lethal_0",
+        "end_lethal_1",
+        "end_nonlethal_0",
+        "end_nonlethal_1",
+        "tapped_0",
+        "tapped_1",
+        "own_attacker_0",
+        "own_attacker_1",
+        "target_removed_0",
+        "target_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

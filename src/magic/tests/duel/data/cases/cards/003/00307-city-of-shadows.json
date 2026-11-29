@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "City of Shadows",
+  "csvid": 307,
+  "recipes": [
+    {
+      "family": "sacrifice_exile_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 307,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}, Exile a creature you control: Put a storage counter on this land.",
+          "{T}: Add {C} for each storage counter on this land."
+        ],
+        "effect": "exile_storage",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}, Exile a creature you control: Put a storage counter on this land.\n{T}: Add {C} for each storage counter on this land.",
+      "variants": [
+        "paid_cost_0",
+        "paid_cost_1",
+        "entry_0",
+        "entry_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "ordinary_mana_0",
+        "ordinary_mana_1",
+        "zero_mana_0",
+        "zero_mana_1",
+        "two_storage_0",
+        "two_storage_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "shroud_cost_0",
+        "shroud_cost_1",
+        "indestructible_cost_0",
+        "indestructible_cost_1",
+        "fresh_cost_0",
+        "fresh_cost_1",
+        "foreign_fodder_0",
+        "foreign_fodder_1",
+        "mana_with_creature_0",
+        "mana_with_creature_1"
+      ]
+    }
+  ]
+}

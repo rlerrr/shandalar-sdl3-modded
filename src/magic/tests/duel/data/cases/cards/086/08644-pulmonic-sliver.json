@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Pulmonic Sliver",
+  "csvid": 8644,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8644,
+        "printed_cost": "{3}{W}{W}",
+        "whole_clauses": [
+          "All Sliver creatures have flying.",
+          "All Slivers have \"If this permanent would be put into a graveyard, you may put it on top of its owner's library instead.\""
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "All Sliver creatures have flying.\nAll Slivers have \"If this permanent would be put into a graveyard, you may put it on top of its owner's library instead.\"",
+      "variants": [
+        "paid_replacement_0",
+        "flying_and_sibling_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "enemy_sliver_flying_0",
+        "enemy_sliver_death_0",
+        "flying_source_lost_0",
+        "exiled_battlefield_0"
+      ]
+    }
+  ]
+}

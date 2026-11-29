@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Detonate",
+  "csvid": 490,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 490,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Destroy target artifact with mana value X. It can't be regenerated. Detonate deals X damage to that artifact's controller."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "Destroy target artifact with mana value X. It can't be regenerated. Detonate deals X damage to that artifact's controller.",
+      "variants": [
+        "artifact_x2_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "zero_0",
+        "mv3_0",
+        "indestructible_0",
+        "protected_0",
+        "no_regen_0",
+        "countered_0",
+        "foreign_owned_0",
+        "artifact_x2_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "zero_1",
+        "mv3_1",
+        "indestructible_1",
+        "protected_1",
+        "no_regen_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

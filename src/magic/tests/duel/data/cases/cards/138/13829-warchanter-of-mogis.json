@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Warchanter of Mogis",
+  "csvid": 13829,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13829,
+        "mana_cost": "{3}{B}{B}",
+        "printed_type": "Creature — Minotaur Shaman",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, target creature you control gains intimidate until end of turn. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)",
+      "variants": [
+        "own_source_0",
+        "own_source_1",
+        "own_ally_0",
+        "own_ally_1",
+        "different_color_0",
+        "different_color_1",
+        "same_color_0",
+        "same_color_1",
+        "artifact_blocker_0",
+        "artifact_blocker_1",
+        "expiry_0",
+        "expiry_1",
+        "repeat_0",
+        "repeat_1",
+        "next_untap_0",
+        "next_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

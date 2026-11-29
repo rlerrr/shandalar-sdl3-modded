@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 12199,
+  "card": "Haunted Fengraf",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 12199,
+        "printed_cost": null,
+        "ability": "{T}: Add {C}.\n{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "one_0",
+        "one_1",
+        "mixed_random_0",
+        "mixed_random_1",
+        "empty_0",
+        "empty_1"
+      ]
+    }
+  ]
+}

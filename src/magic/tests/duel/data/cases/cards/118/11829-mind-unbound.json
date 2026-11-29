@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "csvid": 11829,
+  "card": "Mind Unbound",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 11829,
+        "printed_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a lore counter on this enchantment, then draw a card for each lore counter on this enchantment.",
+      "variants": [
+        "growth_0",
+        "removed_0",
+        "growth_1",
+        "removed_1"
+      ]
+    }
+  ]
+}

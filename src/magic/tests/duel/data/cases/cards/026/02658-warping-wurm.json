@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Warping Wurm",
+  "csvid": 2658,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 2658,
+        "printed_mana": "{2}{G}{U}",
+        "rules": "Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nAt the beginning of your upkeep, this creature phases out unless you pay {2}{G}{U}.\nWhenever this creature phases in, put a +1/+1 counter on it."
+      },
+      "oracle_text": "Phasing (This phases in or out before you untap during each of your untap steps. While it's phased out, it's treated as though it doesn't exist.)\nAt the beginning of your upkeep, this creature phases out unless you pay {2}{G}{U}.\nWhenever this creature phases in, put a +1/+1 counter on it.",
+      "variants": [
+        "phase_in_and_pay_0",
+        "phase_in_and_pay_1",
+        "phase_in_unpaid_0",
+        "phase_in_unpaid_1"
+      ]
+    }
+  ]
+}

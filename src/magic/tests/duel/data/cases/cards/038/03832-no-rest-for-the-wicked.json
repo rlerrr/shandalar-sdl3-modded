@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "No Rest for the Wicked",
+  "csvid": 3832,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 3832,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.",
+      "variants": [
+        "died_this_turn_0",
+        "died_this_turn_1",
+        "old_grave_0",
+        "old_grave_1",
+        "discarded_0",
+        "discarded_1",
+        "expired_0",
+        "expired_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Conjurer's Bauble",
+  "csvid": 7031,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 7031,
+        "printed_mana": "{1}",
+        "rules": "{T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your library. Draw a card."
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Put up to one target card from your graveyard on the bottom of your library. Draw a card.",
+      "variants": [
+        "empty_grave_0",
+        "empty_grave_1",
+        "bottom_card_0",
+        "bottom_card_1",
+        "decline_target_0",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Lorthos, the Tidemaker",
+  "csvid": 10596,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10596,
+        "mana_cost": "{5}{U}{U}{U}",
+        "mechanism": "paid_eight_bounded_target_next_untap"
+      },
+      "oracle_text": "Whenever Lorthos attacks, you may pay {8}. If you do, tap up to eight target permanents. Those permanents don't untap during their controllers' next untap steps.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "mixed_0",
+        "mixed_1",
+        "eight_0",
+        "eight_1",
+        "zero_0",
+        "zero_1",
+        "no_fee_0",
+        "no_fee_1",
+        "other_attack_0",
+        "other_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Gamble",
+  "csvid": 3776,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 3776,
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle.",
+      "variants": [
+        "sole_card_0",
+        "sole_card_1",
+        "other_same_cards_0",
+        "other_same_cards_1",
+        "empty_library_0",
+        "empty_library_1",
+        "empty_both_0",
+        "empty_both_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

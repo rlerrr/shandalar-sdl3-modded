@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 7342,
+  "card": "Painwracker Oni",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7342,
+        "printed_cost": "{3}{B}{B}",
+        "keywords": [
+          "Fear"
+        ]
+      },
+      "oracle_text": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nAt the beginning of your upkeep, sacrifice a creature if you don't control an Ogre.",
+      "variants": [
+        "ogre_0",
+        "ogre_1",
+        "no_ogre_0",
+        "no_ogre_1",
+        "fear_0",
+        "fear_1",
+        "fear_black_0",
+        "fear_black_1",
+        "fear_artifact_0",
+        "fear_artifact_1"
+      ]
+    }
+  ]
+}

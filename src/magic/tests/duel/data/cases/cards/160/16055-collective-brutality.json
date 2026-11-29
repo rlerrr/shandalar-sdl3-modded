@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Collective Brutality",
+  "csvid": 16055,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16055,
+        "source_cost": "{1}{B}",
+        "whole_clauses": [
+          "Escalate—Discard a card. (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or more —",
+          "• Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.",
+          "• Target creature gets -2/-2 until end of turn.",
+          "• Target opponent loses 2 life and you gain 2 life."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate—Discard a card. (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\n• Target creature gets -2/-2 until end of turn.\n• Target opponent loses 2 life and you gain 2 life.",
+      "variants": [
+        "discard_0",
+        "discard_1",
+        "shrink_0",
+        "shrink_1",
+        "drain_0",
+        "drain_1",
+        "all_0",
+        "all_1",
+        "empty_discard_0",
+        "empty_discard_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

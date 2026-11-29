@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "csvid": 8089,
+  "card": "Mimeofacture",
+  "recipes": [
+    {
+      "family": "replicate_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8089,
+        "printed_cost": "{3}{U}",
+        "payment": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replicate_cost": "{3}{U}",
+        "replicate_payment": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Replicate {3}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nChoose target permanent an opponent controls. Search that player's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles.",
+        "keywords": [
+          "Replicate"
+        ],
+        "colors": [
+          "U"
+        ]
+      },
+      "oracle_text": "Replicate {3}{U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nChoose target permanent an opponent controls. Search that player's library for a card with the same name and put it onto the battlefield under your control. Then that player shuffles.",
+      "variants": [
+        "one_0",
+        "normal_0",
+        "normal_1",
+        "one_1",
+        "two_0",
+        "stop_0",
+        "wrong_fee_0",
+        "counter_0",
+        "cast_event_0",
+        "artifact_0",
+        "land_0",
+        "decline_search_0",
+        "own_library_only_0",
+        "put_not_cast_0",
+        "owner_return_0"
+      ]
+    }
+  ]
+}

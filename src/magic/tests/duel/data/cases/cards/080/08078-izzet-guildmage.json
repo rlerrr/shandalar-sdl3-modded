@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Izzet Guildmage",
+  "csvid": 8078,
+  "recipes": [
+    {
+      "family": "activated_spell_copy_providers",
+      "version": 2,
+      "params": {
+        "csvid": 8078,
+        "source_cost": "{U/R}{U/R}",
+        "whole_clauses": [
+          "({U/R} can be paid with either {U} or {R}.)",
+          "{2}{U}: Copy target instant spell you control with mana value 2 or less. You may choose new targets for the copy.",
+          "{2}{R}: Copy target sorcery spell you control with mana value 2 or less. You may choose new targets for the copy."
+        ],
+        "model": "paid_provider_pending_spell_copy_control"
+      },
+      "oracle_text": "({U/R} can be paid with either {U} or {R}.)\n{2}{U}: Copy target instant spell you control with mana value 2 or less. You may choose new targets for the copy.\n{2}{R}: Copy target sorcery spell you control with mana value 2 or less. You may choose new targets for the copy.",
+      "variants": [
+        "instant_0",
+        "sorcery_0",
+        "mv_two_0",
+        "above_mv_0",
+        "foreign_0",
+        "short_color_0",
+        "short_generic_0",
+        "hybrid_blue_0",
+        "hybrid_mixed_0",
+        "source_removed_0",
+        "replay_0",
+        "instant_1",
+        "sorcery_1",
+        "mv_two_1",
+        "above_mv_1",
+        "foreign_1",
+        "short_color_1",
+        "short_generic_1",
+        "hybrid_blue_1",
+        "hybrid_mixed_1",
+        "source_removed_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Murder of Crows",
+  "csvid": 12032,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12032,
+        "source_cost": "{3}{U}{U}",
+        "whole_clauses": [
+          "Flying",
+          "Whenever another creature dies, you may draw a card. If you do, discard a card."
+        ],
+        "model": "whole_death_reward_12032"
+      },
+      "oracle_text": "Flying\nWhenever another creature dies, you may draw a card. If you do, discard a card.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "decline_0",
+        "decline_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

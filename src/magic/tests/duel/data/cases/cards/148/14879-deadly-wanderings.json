@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Deadly Wanderings",
+  "csvid": 14879,
+  "recipes": [
+    {
+      "family": "conditional_team_and_lone_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 14879,
+        "printed_cost": "{3}{B}{B}",
+        "whole_clauses": [
+          "As long as you control exactly one creature, that creature gets +2/+0 and has deathtouch and lifelink."
+        ],
+        "effect": "lone_deathtouch_lifelink",
+        "printed_keywords": []
+      },
+      "oracle_text": "As long as you control exactly one creature, that creature gets +2/+0 and has deathtouch and lifelink.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "combat_0",
+        "combat_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_replayed_0",
+        "source_replayed_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_countered_0",
+        "source_countered_1",
+        "source_control_return_0",
+        "source_control_return_1",
+        "short_color_0",
+        "short_color_1",
+        "short_generic_0",
+        "short_generic_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "zero_0",
+        "zero_1",
+        "two_0",
+        "two_1",
+        "one_to_two_0",
+        "one_to_two_1",
+        "two_to_one_0",
+        "two_to_one_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "noncreature_0",
+        "noncreature_1",
+        "creature_added_0",
+        "creature_added_1",
+        "pending_extra_0",
+        "pending_extra_1",
+        "keyword_disabled_0",
+        "keyword_disabled_1",
+        "multiple_sources_0",
+        "multiple_sources_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Cemetery Puca",
+  "csvid": 9493,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9493,
+        "source_cost": "{1}{U/B}{U/B}",
+        "whole_clauses": [
+          "Whenever a creature dies, you may pay {1}. If you do, this creature becomes a copy of that creature, except it has this ability."
+        ],
+        "model": "paid_hybrid_death_copy_with_retained_copy_ability"
+      },
+      "oracle_text": "Whenever a creature dies, you may pay {1}. If you do, this creature becomes a copy of that creature, except it has this ability.",
+      "variants": [
+        "copy_blue_0",
+        "copy_blue_1",
+        "copy_black_0",
+        "copy_black_1",
+        "decline_0",
+        "decline_1",
+        "unfunded_0",
+        "unfunded_1",
+        "foreign_0",
+        "foreign_1",
+        "retained_0",
+        "retained_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

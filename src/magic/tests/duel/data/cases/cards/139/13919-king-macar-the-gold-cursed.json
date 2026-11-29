@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "King Macar, the Gold-Cursed",
+  "csvid": 13919,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13919,
+        "mana_cost": "{2}{B}{B}",
+        "printed_type": "Legendary Creature — Human Noble",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever King Macar becomes untapped, you may exile target creature. If you do, create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "enemy_0",
+        "enemy_1",
+        "own_0",
+        "own_1",
+        "self_0",
+        "self_1",
+        "decline_0",
+        "decline_1",
+        "gold_blue_0",
+        "gold_blue_1",
+        "gold_black_0",
+        "gold_black_1",
+        "gold_green_0",
+        "gold_green_1",
+        "gold_red_0",
+        "gold_red_1",
+        "gold_white_0",
+        "gold_white_1",
+        "next_untap_0",
+        "next_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

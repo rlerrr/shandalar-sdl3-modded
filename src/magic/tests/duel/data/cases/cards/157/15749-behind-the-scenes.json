@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "csvid": 15749,
+  "card": "Behind the Scenes",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 15749,
+        "printed_cost": "{2}{B}",
+        "keywords": [],
+        "activated_lines": [
+          "{4}{W}: Creatures you control get +1/+1 until end of turn."
+        ]
+      },
+      "oracle_text": "Creatures you control have skulk. (They can't be blocked by creatures with greater power.)\n{4}{W}: Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "greater_blocker_0",
+        "greater_blocker_1",
+        "equal_blocker_0",
+        "equal_blocker_1",
+        "boost_changes_block_0",
+        "boost_changes_block_1",
+        "cleanup_0",
+        "cleanup_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 3820,
+  "card": "Lotus Blossom",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 3820,
+        "printed_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a petal counter on this artifact.\n{T}, Sacrifice this artifact: Add X mana of any one color, where X is the number of petal counters on this artifact.",
+      "variants": [
+        "black_0",
+        "blue_0",
+        "green_0",
+        "red_0",
+        "white_0",
+        "black_1",
+        "blue_1",
+        "green_1",
+        "red_1",
+        "white_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Cone of Flame",
+  "csvid": 2957,
+  "recipes": [
+    {
+      "family": "fixed_multi_recipient_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2957,
+        "kind": "three_any",
+        "printed_cost": "{3}{R}{R}",
+        "printed_type": "Sorcery",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "amounts": [
+          1,
+          2,
+          3
+        ],
+        "recipient_roles": [
+          "any",
+          "any",
+          "any"
+        ],
+        "mandatory_target_count": 3,
+        "distinct_targets": true,
+        "clauses": [
+          "Cone of Flame deals 1 damage to any target, 2 damage to another target, and 3 damage to a third target."
+        ]
+      },
+      "oracle_text": "Cone of Flame deals 1 damage to any target, 2 damage to another target, and 3 damage to a third target.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "creature_removed_0",
+        "creature_hexproof_0",
+        "player_shroud_0",
+        "prevention_0",
+        "own_creature_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "combat_0",
+        "replay_0",
+        "three_creatures_0",
+        "second_removed_0",
+        "third_removed_0",
+        "walker_0",
+        "players_and_walker_0",
+        "all_illegal_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Cuombajj Witches",
+  "csvid": 404,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 404,
+        "mana_cost": "{B}{B}"
+      },
+      "oracle_text": "{T}: This creature deals 1 damage to any target and 1 damage to any target of an opponent's choice.",
+      "variants": [
+        "split_players_0",
+        "split_players_1",
+        "split_creatures_0",
+        "split_creatures_1",
+        "same_target_0",
+        "same_target_1",
+        "first_removed_0",
+        "first_removed_1",
+        "second_removed_0",
+        "second_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "walker_0",
+        "walker_1"
+      ]
+    }
+  ]
+}

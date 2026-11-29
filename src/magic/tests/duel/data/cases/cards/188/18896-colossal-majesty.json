@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Colossal Majesty",
+  "csvid": 18896,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 18896,
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control a creature with power 4 or greater, draw a card.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "opponent_four_0",
+        "opponent_four_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Saffi Eriksdotter",
+  "csvid": 8650,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 8650,
+        "cost": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Sacrifice Saffi Eriksdotter: When target creature is put into your graveyard this turn, return that card to the battlefield.",
+      "variants": [
+        "dies_0",
+        "dies_1",
+        "bounce_0",
+        "bounce_1",
+        "expired_0",
+        "expired_1",
+        "foreign_target_0",
+        "foreign_target_1"
+      ]
+    }
+  ]
+}

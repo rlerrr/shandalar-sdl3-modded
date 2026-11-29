@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Selesnya Charm",
+  "csvid": 12814,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 12814,
+        "source_cost": "{G}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target creature gets +2/+2 and gains trample until end of turn.",
+          "• Exile target creature with power 5 or greater.",
+          "• Create a 2/2 white Knight creature token with vigilance."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Target creature gets +2/+2 and gains trample until end of turn.\n• Exile target creature with power 5 or greater.\n• Create a 2/2 white Knight creature token with vigilance.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "trample_0",
+        "exile_five_0",
+        "exile_five_1",
+        "exile_grown_0",
+        "exile_grown_1",
+        "exile_four_0",
+        "exile_four_1",
+        "knight_0",
+        "knight_1",
+        "vigilance_0",
+        "vigilance_1",
+        "expiry_0",
+        "expiry_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

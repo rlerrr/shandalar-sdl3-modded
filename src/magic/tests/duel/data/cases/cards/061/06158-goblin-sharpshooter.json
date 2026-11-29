@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Goblin Sharpshooter",
+  "csvid": 6158,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6158,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "This creature doesn't untap during your untap step.\nWhenever a creature dies, untap this creature.\n{T}: This creature deals 1 damage to any target.",
+      "variants": [
+        "ping_0",
+        "ping_1",
+        "own_death_0",
+        "own_death_1",
+        "foreign_death_0",
+        "foreign_death_1",
+        "noncreature_death_0",
+        "noncreature_death_1",
+        "bounce_0",
+        "bounce_1",
+        "no_untap_0",
+        "no_untap_1",
+        "fresh_0",
+        "fresh_1",
+        "walker_0",
+        "walker_1"
+      ]
+    }
+  ]
+}

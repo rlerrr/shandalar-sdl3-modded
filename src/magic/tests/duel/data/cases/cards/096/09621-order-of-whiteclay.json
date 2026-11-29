@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Order of Whiteclay",
+  "csvid": 9621,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 9621,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "{1}{W}{W}, {Q}: Return target creature card with mana value 3 or less from your graveyard to the battlefield. ({Q} is the untap symbol.)",
+      "variants": [
+        "return_0",
+        "return_1",
+        "not_tapped_0",
+        "not_tapped_1",
+        "mv4_denied_0",
+        "mv4_denied_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

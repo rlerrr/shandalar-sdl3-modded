@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 4385,
+  "card": "Arms Dealer",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4385,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{1}{R}, Sacrifice a Goblin: This creature deals 4 damage to target creature.",
+      "variants": [
+        "self_0",
+        "other_0",
+        "no_mana_0",
+        "target_gone_0",
+        "replay_0",
+        "countered_0",
+        "self_1",
+        "no_mana_1",
+        "target_gone_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

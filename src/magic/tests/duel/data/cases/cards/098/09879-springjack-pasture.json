@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 9879,
+  "card": "Springjack Pasture",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9879,
+        "printed_cost": "",
+        "kind": "life_rider_9879"
+      },
+      "oracle_text": "{T}: Add {C}.\n{4}, {T}: Create a 0/1 white Goat creature token.\n{T}, Sacrifice X Goats: Add X mana of any one color. You gain X life.",
+      "variants": [
+        "mana_0",
+        "make_goat_0",
+        "sac_goat_0",
+        "sac_zero_0",
+        "mana_1",
+        "make_goat_1",
+        "sac_goat_1",
+        "sac_zero_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Petrified Wood-Kin",
+  "csvid": 8105,
+  "recipes": [
+    {
+      "family": "combat_damage_counter_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8105,
+        "mana_cost": "{6}{G}",
+        "printed_type": "Creature — Elemental Warrior",
+        "mechanism": "actual_damage_history_and_first_combat_hit_counters"
+      },
+      "oracle_text": "This spell can't be countered.\nBloodthirst X (This creature enters with X +1/+1 counters on it, where X is the damage dealt to your opponents this turn.)\nProtection from instants",
+      "variants": [
+        "bloodthirst_x_0",
+        "bloodthirst_x_1",
+        "no_damage_0",
+        "no_damage_1",
+        "six_damage_0",
+        "six_damage_1",
+        "own_damage_0",
+        "own_damage_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "protection_instant_0",
+        "protection_instant_1",
+        "sorcery_damage_0",
+        "sorcery_damage_1",
+        "cleanup_0",
+        "cleanup_1",
+        "recast_0",
+        "recast_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

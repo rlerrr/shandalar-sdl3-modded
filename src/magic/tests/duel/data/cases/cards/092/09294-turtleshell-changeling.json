@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Turtleshell Changeling",
+  "csvid": 9294,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9294,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "{1}{U}: Switch this creature's power and toughness until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\n{1}{U}: Switch this creature's power and toughness until end of turn.",
+      "variants": [
+        "switch_0",
+        "repeat_switch_0",
+        "asymmetric_aura_0",
+        "combat_0",
+        "ordinary_combat_0",
+        "fresh_switch_0",
+        "short_activation_0",
+        "wrong_color_0",
+        "replay_0",
+        "switch_1",
+        "repeat_switch_1",
+        "asymmetric_aura_1",
+        "combat_1",
+        "ordinary_combat_1",
+        "fresh_switch_1",
+        "short_activation_1",
+        "wrong_color_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

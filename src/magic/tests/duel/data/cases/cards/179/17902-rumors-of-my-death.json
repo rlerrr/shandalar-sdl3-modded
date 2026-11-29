@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "\"Rumors of My Death . . .\"",
+  "csvid": 17902,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 17902,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{3}{B}, Exile a permanent you control with a League of Dastardly Doom watermark: Return a permanent card with a League of Dastardly Doom watermark from your graveyard to the battlefield.",
+      "variants": [
+        "return_league_0",
+        "return_league_1",
+        "wrong_watermark_0",
+        "wrong_watermark_1",
+        "short_fee_0",
+        "short_fee_1",
+        "opponent_grave_0",
+        "opponent_grave_1"
+      ]
+    }
+  ]
+}

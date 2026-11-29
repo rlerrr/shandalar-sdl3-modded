@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Hammer Helper",
+  "csvid": 17991,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17991,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Gain control of target creature until end of turn. Untap that creature and roll a six-sided die. Until end of turn, it gains haste and gets +X/+0, where X is the result."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "Gain control of target creature until end of turn. Untap that creature and roll a six-sided die. Until end of turn, it gains haste and gets +X/+0, where X is the result.",
+      "variants": [
+        "die_0",
+        "own_target_0",
+        "hexproof_0",
+        "protected_red_0",
+        "short_generic_0",
+        "short_red_0",
+        "target_bounced_0",
+        "countered_0",
+        "owner_bounce_0",
+        "replay_0",
+        "die_1",
+        "own_target_1",
+        "hexproof_1",
+        "protected_red_1",
+        "short_generic_1",
+        "short_red_1",
+        "target_bounced_1",
+        "countered_1",
+        "owner_bounce_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

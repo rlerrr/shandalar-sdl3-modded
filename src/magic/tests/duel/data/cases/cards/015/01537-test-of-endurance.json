@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Test of Endurance",
+  "csvid": 1537,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 1537
+      },
+      "oracle_text": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
+      "variants": [
+        "forty_nine_0",
+        "forty_nine_1",
+        "fifty_0",
+        "fifty_1",
+        "fifty_one_0",
+        "fifty_one_1",
+        "raised_to_fifty_0",
+        "raised_to_fifty_1"
+      ]
+    }
+  ]
+}

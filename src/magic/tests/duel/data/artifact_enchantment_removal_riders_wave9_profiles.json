@@ -1,0 +1,798 @@
+{
+  "sources": {
+    "Detonate": {
+      "oracle": {
+        "oracle_id": "daa90a75-c600-41bd-9311-ec21cf51480b",
+        "name": "Detonate",
+        "oracle_text": "Destroy target artifact with mana value X. It can't be regenerated. Detonate deals X damage to that artifact's controller.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/111/detonate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 490,
+        "iid": 2485,
+        "name": "Detonate",
+        "handler": "manalinkeh_card_detonate",
+        "kind": "card"
+      }
+    },
+    "Leave No Trace": {
+      "oracle": {
+        "oracle_id": "a9367efe-82f2-43e4-9692-205567be6a0c",
+        "name": "Leave No Trace",
+        "oracle_text": "Radiance \u2014 Destroy target enchantment and each other enchantment that shares a color with it.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Radiance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/23/leave-no-trace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7893,
+        "iid": 5515,
+        "name": "Leave No Trace",
+        "handler": "manalinkeh_card_leave_no_trace",
+        "kind": "card"
+      }
+    },
+    "Molder": {
+      "oracle": {
+        "oracle_id": "86b98c3e-f568-4bfc-977f-d1be270936e5",
+        "name": "Molder",
+        "oracle_text": "Destroy target artifact or enchantment with mana value X. It can't be regenerated. You gain X life.",
+        "mana_cost": "{X}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/206/molder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8609,
+        "iid": 6260,
+        "name": "Molder",
+        "handler": "manalinkeh_card_molder2",
+        "kind": "card"
+      }
+    },
+    "Primitive Justice": {
+      "oracle": {
+        "oracle_id": "cf38ac6e-e370-4ca5-90cd-26a1b812c63a",
+        "name": "Primitive Justice",
+        "oracle_text": "As an additional cost to cast this spell, you may pay {1}{R} and/or {1}{G} any number of times.\nDestroy target artifact. For each additional {1}{R} you paid, destroy another target artifact. For each additional {1}{G} you paid, destroy another target artifact, and you gain 1 life.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/130/primitive-justice?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2333,
+        "iid": 7382,
+        "name": "Primitive Justice",
+        "handler": "manalinkeh_card_primitive_justice",
+        "kind": "card"
+      }
+    },
+    "Return to Dust": {
+      "oracle": {
+        "oracle_id": "3029df1d-d02a-4fed-8ab4-000a2096f823",
+        "name": "Return to Dust",
+        "oracle_text": "Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile up to one other target artifact or enchantment.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/102/return-to-dust?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8647,
+        "iid": 7883,
+        "name": "Return to Dust",
+        "handler": "manalinkeh_card_return_to_dust",
+        "kind": "card"
+      }
+    },
+    "Shattering Blow": {
+      "oracle": {
+        "oracle_id": "dc9374df-134d-4d32-842e-991e2bfb2dc1",
+        "name": "Shattering Blow",
+        "oracle_text": "Exile target artifact.",
+        "mana_cost": "{1}{R/W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/225/shattering-blow?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13053,
+        "iid": 8602,
+        "name": "Shattering Blow",
+        "handler": "manalinkeh_card_shattering_blow",
+        "kind": "card"
+      }
+    },
+    "Wreak Havoc": {
+      "oracle": {
+        "oracle_id": "b1d2519e-7340-4ea4-a62e-cf0740d4e57a",
+        "name": "Wreak Havoc",
+        "oracle_text": "This spell can't be countered.\nDestroy target artifact or land.",
+        "mana_cost": "{2}{R}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gpt/139/wreak-havoc?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8162,
+        "iid": 11123,
+        "name": "Wreak Havoc",
+        "handler": "manalinkeh_card_wreak_havok",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Crystal Ball": {
+      "oracle": {
+        "oracle_id": "bd85fe4d-1d62-416f-ac2d-e287911c84e3",
+        "name": "Crystal Ball",
+        "oracle_text": "{1}, {T}: Scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Scry"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/201/crystal-ball?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11109,
+        "iid": 2120,
+        "name": "Crystal Ball",
+        "handler": "manalinkeh_card_crystal_ball",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace of Rath": {
+      "oracle": {
+        "oracle_id": "68715465-6cf9-4006-87e9-31f227fe9ed3",
+        "name": "Furnace of Rath",
+        "oracle_text": "If a source would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+        "mana_cost": "{1}{R}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [
+          "Double"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hop/55/furnace-of-rath?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1041,
+        "iid": 3686,
+        "name": "Furnace of Rath",
+        "handler": "manalinkeh_card_furnace_of_rath",
+        "kind": "card"
+      }
+    },
+    "Glorious Anthem": {
+      "oracle": {
+        "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+        "name": "Glorious Anthem",
+        "oracle_text": "Creatures you control get +1/+1.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/21/glorious-anthem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 966,
+        "iid": 3948,
+        "name": "Glorious Anthem",
+        "handler": "manalinkeh_card_gaeas_anthem",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Millstone": {
+      "oracle": {
+        "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+        "name": "Millstone",
+        "oracle_text": "{2}, {T}: Target player mills two cards.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/242/millstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 507,
+        "iid": 6116,
+        "name": "Millstone",
+        "handler": "manalinkeh_card_millstone",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Darksteel Ingot": {
+      "oracle": {
+        "oracle_id": "a2529491-7389-4cfa-92d2-145eda779603",
+        "name": "Darksteel Ingot",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)\n{T}: Add one mana of any color.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/256/darksteel-ingot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1561,
+        "iid": 2251,
+        "name": "Darksteel Ingot",
+        "handler": "manalinkeh_card_darksteel_ingot",
+        "kind": "card"
+      }
+    },
+    "Fires of Yavimaya": {
+      "oracle": {
+        "oracle_id": "e23d6f3b-0e18-423b-943b-15db7837255b",
+        "name": "Fires of Yavimaya",
+        "oracle_text": "Creatures you control have haste.\nSacrifice this enchantment: Target creature gets +2/+2 until end of turn.",
+        "mana_cost": "{1}{R}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pca/92/fires-of-yavimaya?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5000,
+        "iid": 3435,
+        "name": "Fires of Yavimaya",
+        "handler": "manalinkeh_card_fires_of_yavimaya",
+        "kind": "card"
+      }
+    },
+    "Gaea's Anthem": {
+      "oracle": {
+        "oracle_id": "3754dce0-3e97-406f-8807-a4942a222c41",
+        "name": "Gaea's Anthem",
+        "oracle_text": "Creatures you control get +1/+1.",
+        "mana_cost": "{1}{G}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/204/gaeas-anthem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1371,
+        "iid": 3702,
+        "name": "Gaea's Anthem",
+        "handler": "manalinkeh_card_gaeas_anthem",
+        "kind": "card"
+      }
+    },
+    "Heroic Intervention": {
+      "oracle": {
+        "oracle_id": "24882fa2-3fe9-4c1b-aa3d-0e6488b9db27",
+        "name": "Heroic Intervention",
+        "oracle_text": "Permanents you control gain hexproof and indestructible until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/295/heroic-intervention?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16718,
+        "iid": 16811,
+        "name": "Heroic Intervention",
+        "handler": "manalinkeh_card_heroic_intervention",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    },
+    "Molten Nursery": {
+      "oracle": {
+        "oracle_id": "92abb79d-3c60-48f7-87a0-13c25a5e1128",
+        "name": "Molten Nursery",
+        "oracle_text": "Devoid (This card has no color.)\nWhenever you cast a colorless spell, this enchantment deals 1 damage to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [
+          "Devoid"
+        ],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/130/molten-nursery?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15377,
+        "iid": 13674,
+        "name": "Molten Nursery",
+        "handler": "manalinkeh_card_molten_nursery",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature \u2014 Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Sphinx of the Steel Wind": {
+      "oracle": {
+        "oracle_id": "1c96772b-463c-4655-836b-cf6e9dc6319f",
+        "name": "Sphinx of the Steel Wind",
+        "oracle_text": "Flying, first strike, vigilance, lifelink, protection from red and from green",
+        "mana_cost": "{5}{W}{U}{B}",
+        "type_line": "Artifact Creature \u2014 Sphinx",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Flying",
+          "Lifelink",
+          "Vigilance",
+          "First strike",
+          "Protection"
+        ],
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/207/sphinx-of-the-steel-wind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10353,
+        "iid": 9140,
+        "name": "Sphinx of the Steel Wind",
+        "handler": "manalinkeh_card_sphinx_steel_wind",
+        "kind": "card"
+      }
+    },
+    "Welding Jar": {
+      "oracle": {
+        "oracle_id": "e4a6c421-bef1-4360-a2dc-ae9c61d86b2f",
+        "name": "Welding Jar",
+        "oracle_text": "Sacrifice this artifact: Regenerate target artifact.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/307/welding-jar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6836,
+        "iid": 10899,
+        "name": "Welding Jar",
+        "handler": "manalinkeh_card_welding_jar",
+        "kind": "card"
+      }
+    }
+  },
+  "capability_holds": [
+    {
+      "intent": "Independent chosenX/mismatched-X declaration",
+      "reason": "Requires an actually offered numericX/charge input. If the current cast API infers X solely from funds/target, retain mismatched draft OUT. Never fake X, reduce a positive funding buffer, pad an incorrect fee or infer a Known from source alone."
+    },
+    {
+      "intent": "Unoffered optional second target/repeated fee/hybrid alternative",
+      "reason": "Calibrate seven real controls first. Preserve original intents when a native branch offers no selector; no extra unconditional Done/Stop, unused-choice or protocol known."
+    },
+    {
+      "intent": "Arbitrary AI target/payment preference",
+      "reason": "Use actual offered choices or invariant fixtures. Do not assert one uncontrolled Oracle-legal strategy."
+    },
+    {
+      "intent": "Generic illegal offturn Sorcery cast",
+      "reason": "Direct cast API bypasses general timing. All successful Sorceries use actual own main; real offturn Instant positives are supported."
+    },
+    {
+      "intent": "Pending damage versus dealt damage",
+      "reason": "Detonate life expectations require actual settled damage. Qualify native boundary on actual capture; no arbitrary silent carrier or pending-flag-only rule Known."
+    },
+    {
+      "intent": "Regeneration/terminal observations",
+      "reason": "Only actual existing native destruction/regeneration-window choices; no manual shield/event or unqualified exit winner. First controls remain nonterminal."
+    }
+  ],
+  "scope": "Seven actual paid controls only; whole Oracle and source-specific input order; matrix waits calibration.",
+  "matrix_notes": {
+    "scope": "185 supported cases,7 exact calibrated and178novel; no inferred failures.",
+    "Molder": "Target-MV-dependent fixed generic payment; no independent numericX offered. Original numeric-X draft is archived and held; OracleX2/fee/life expectations unchanged.",
+    "additional_holds": [
+      "Underfunded independently declared X or additional fee without an offered input remains held. Four fixed-cost sources have clean generic-shortage scenes; Justice tests short BASE cost only.",
+      "Optional or AI paths not actually offered require fixture qualification, never a rules/protocol baseline."
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Beastmaster's Magemark",
+  "csvid": 8023,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 8023,
+        "mana_cost": "{2}{G}",
+        "mechanism": "audited_combat_8023"
+      },
+      "oracle_text": "Enchant creature\nCreatures you control that are enchanted get +1/+1.\nWhenever a creature you control that's enchanted becomes blocked, it gets +1/+1 until end of turn for each creature blocking it.",
+      "variants": [
+        "host_blocked_0",
+        "host_blocked_1",
+        "ally_enchanted_0",
+        "ally_enchanted_1",
+        "two_blockers_0",
+        "two_blockers_1",
+        "unenchant_0",
+        "unenchant_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Spirit Shackle",
+  "csvid": 795,
+  "recipes": [
+    {
+      "family": "aura_upkeep_and_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 795,
+        "printed_cost": "{B}{B}",
+        "model": "tap_persistent_minus0_minus2_counter"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "tap_0",
+        "foreign_tap_0",
+        "already_tapped_0",
+        "untap_only_0",
+        "other_tap_0",
+        "persistent_0",
+        "second_tap_0",
+        "same_tap_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "tap_1",
+        "foreign_tap_1",
+        "already_tapped_1",
+        "untap_only_1",
+        "other_tap_1",
+        "persistent_1",
+        "second_tap_1",
+        "same_tap_1"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature becomes tapped, put a -0/-2 counter on it."
+    }
+  ]
+}

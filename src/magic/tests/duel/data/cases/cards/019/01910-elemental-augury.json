@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Elemental Augury",
+  "csvid": 1910,
+  "recipes": [
+    {
+      "family": "activated_top_library_reordering",
+      "version": 2,
+      "params": {
+        "csvid": 1910,
+        "mana_cost": "{U}{B}{R}"
+      },
+      "oracle_text": "{3}: Look at the top three cards of target player's library, then put them back in any order.",
+      "variants": [
+        "other_owner_0",
+        "other_owner_1",
+        "own_owner_0",
+        "own_owner_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "one_card_1",
+        "two_cards_0",
+        "two_cards_1",
+        "repeat_0",
+        "repeat_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

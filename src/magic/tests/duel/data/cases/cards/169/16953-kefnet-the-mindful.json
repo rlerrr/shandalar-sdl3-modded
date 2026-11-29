@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Kefnet the Mindful",
+  "csvid": 16953,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 16953,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Flying, indestructible\nKefnet can't attack or block unless you have seven or more cards in hand.\n{3}{U}: Draw a card, then you may return a land you control to its owner's hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "attack_six_0",
+        "attack_six_1",
+        "attack_seven_0",
+        "attack_seven_1",
+        "block_six_0",
+        "block_six_1",
+        "block_seven_0",
+        "block_seven_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "destroy_0",
+        "destroy_1",
+        "draw_no_land_0",
+        "draw_no_land_1",
+        "draw_return_0",
+        "draw_decline_0",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

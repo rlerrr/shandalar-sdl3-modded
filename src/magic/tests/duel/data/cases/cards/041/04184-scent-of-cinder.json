@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Scent of Cinder",
+  "csvid": 4184,
+  "recipes": [
+    {
+      "family": "hand_reveal_counted_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4184,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Reveal any number of red cards in your hand. Scent of Cinder deals X damage to any target, where X is the number of cards revealed this way.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "three_0",
+        "three_1",
+        "mixed_0",
+        "mixed_1",
+        "manual_subset_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "creature_0",
+        "creature_1",
+        "own_creature_0",
+        "own_creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Ivy Dancer",
+  "csvid": 7889,
+  "recipes": [
+    {
+      "family": "activated_landwalk_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7889,
+        "mana_cost": "{2}{G}",
+        "printed_type": "Creature — Dryad Shaman",
+        "power": 1,
+        "toughness": 2,
+        "mechanism": "tap_any_creature_forestwalk"
+      },
+      "oracle_text": "{T}: Target creature gains forestwalk until end of turn. (It can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "target_forestwalk_1",
+        "target_forestwalk_0",
+        "baseline_0",
+        "baseline_1",
+        "wrong_land_0",
+        "wrong_land_1",
+        "attacker_land_0",
+        "attacker_land_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "land_removed_0",
+        "land_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "source_left_0",
+        "source_left_1",
+        "after_block_0",
+        "after_block_1",
+        "self_target_0",
+        "self_target_1",
+        "opponent_target_0",
+        "opponent_target_1",
+        "noncreature_probe_0",
+        "noncreature_probe_1"
+      ]
+    }
+  ]
+}

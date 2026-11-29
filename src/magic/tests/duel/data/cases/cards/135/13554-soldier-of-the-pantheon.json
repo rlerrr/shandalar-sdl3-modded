@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Soldier of the Pantheon",
+  "csvid": 13554,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "soldier",
+        "csvid": 13554,
+        "printed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Protection from multicolored\nWhenever an opponent casts a multicolored spell, you gain 1 life.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "protection_0",
+        "protection_1",
+        "combat_0",
+        "combat_1"
+      ]
+    }
+  ]
+}

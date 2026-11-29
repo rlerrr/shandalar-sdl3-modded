@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 14055,
+  "card": "Selvala, Explorer Returned",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14055,
+        "printed_cost": "{1}{G}{W}",
+        "kind": "life_rider_14055"
+      },
+      "oracle_text": "Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)",
+      "variants": [
+        "both_nonland_0",
+        "mixed_0",
+        "both_land_0",
+        "sick_0",
+        "both_nonland_1",
+        "mixed_1",
+        "both_land_1",
+        "sick_1"
+      ]
+    }
+  ]
+}

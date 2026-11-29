@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Multani, Maro-Sorcerer",
+  "csvid": 4025,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4025,
+        "mana_cost": "{4}{G}{G}"
+      },
+      "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nMultani's power and toughness are each equal to the total number of cards in all players' hands.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "shroud_0",
+        "shroud_1"
+      ]
+    }
+  ]
+}

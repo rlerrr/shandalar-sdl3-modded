@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 11161,
+  "card": "Primal Cocoon",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 11161,
+        "printed_cost": "{G}"
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.\nWhen enchanted creature attacks or blocks, sacrifice this Aura.",
+      "variants": [
+        "own_upkeeps_0",
+        "foreign_host_0",
+        "attack_sacrifice_0",
+        "block_sacrifice_0",
+        "removed_0",
+        "countered_0",
+        "own_upkeeps_1",
+        "foreign_host_1",
+        "attack_sacrifice_1",
+        "block_sacrifice_1",
+        "removed_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

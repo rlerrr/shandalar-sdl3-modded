@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "csvid": 15599,
+  "card": "Fall of the Titans",
+  "recipes": [
+    {
+      "family": "surge_spell_history_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15599,
+        "model": "actual_cast_history_XXR_or_XR_two_target_damage",
+        "printed_cost": "{X}{X}{R}",
+        "base": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "surge_cost": "{X}{R}",
+        "surge_base": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "normal_x_count": 2,
+        "surge_x_count": 1,
+        "oracle_text": "Surge {X}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFall of the Titans deals X damage to each of up to two targets.",
+        "keywords": [
+          "Surge"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Surge {X}{R} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFall of the Titans deals X damage to each of up to two targets.",
+      "variants": [
+        "surge_0",
+        "surge_1",
+        "normal_0",
+        "normal_1",
+        "choose_surge_0",
+        "choose_normal_0",
+        "wrong_color_0",
+        "wrong_color_1",
+        "foe_history_0",
+        "foe_history_1",
+        "expired_0",
+        "expired_1",
+        "countered_history_0",
+        "counter_source_0",
+        "replay_0",
+        "creature_history_0",
+        "zero_X_0",
+        "zero_targets_0",
+        "one_target_0",
+        "partial_0"
+      ]
+    }
+  ]
+}

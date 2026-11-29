@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Nantuko Shrine",
+  "csvid": 5633,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 5633,
+        "role": "token_shrine",
+        "printed_mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "Whenever a player casts a spell, that player creates X 1/1 green Squirrel creature tokens, where X is the number of cards in all graveyards with the same name as that spell.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "own_one_0",
+        "own_one_1",
+        "opponent_two_0",
+        "opponent_two_1",
+        "token_combat_0",
+        "token_combat_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

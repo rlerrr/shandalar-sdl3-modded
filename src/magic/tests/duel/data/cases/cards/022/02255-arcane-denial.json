@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Arcane Denial",
+  "csvid": 2255,
+  "recipes": [
+    {
+      "family": "delayed_upkeep_draw_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2255,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Counter target spell. Its controller may draw up to two cards at the beginning of the next turn's upkeep.\nYou draw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "draw_two_0",
+        "draw_two_1",
+        "draw_one_0",
+        "draw_one_1",
+        "decline_0",
+        "decline_1",
+        "own_spell_0",
+        "own_spell_1",
+        "source_countered_0",
+        "source_countered_1",
+        "no_stack_0",
+        "no_stack_1",
+        "short_fee_0",
+        "short_fee_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "upkeep_cast_0",
+        "upkeep_cast_1",
+        "uncounterable_0",
+        "uncounterable_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Rootwater Mystic",
+  "csvid": 3550,
+  "recipes": [
+    {
+      "family": "activated_target_library_inspection",
+      "version": 2,
+      "params": {
+        "csvid": 3550,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "{1}{U}: Look at the top card of target player's library.",
+      "variants": [
+        "look_other_0",
+        "look_other_1",
+        "look_own_0",
+        "look_own_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "one_card_1",
+        "repeat_0",
+        "repeat_1",
+        "tapped_usable_0",
+        "tapped_usable_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_generic_0",
+        "short_generic_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "source_lost_0",
+        "source_lost_1",
+        "top_changed_0",
+        "top_changed_1"
+      ]
+    }
+  ]
+}

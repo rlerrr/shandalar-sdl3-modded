@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Chasm Guide",
+  "csvid": 15292,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15292,
+        "mana_cost": "{3}{R}",
+        "printed_type": "Creature — Goblin Scout Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain haste until end of turn.",
+      "variants": [
+        "fresh_haste_0",
+        "fresh_haste_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_late_0",
+        "nonally_late_1",
+        "source_departed_0",
+        "source_departed_1",
+        "repeat_0",
+        "repeat_1",
+        "cleanup_boundary_0",
+        "cleanup_boundary_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

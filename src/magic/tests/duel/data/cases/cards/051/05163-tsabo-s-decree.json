@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Tsabo's Decree",
+  "csvid": 5163,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5163,
+        "kind": "typed_discard",
+        "mana": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Choose a creature type. Target player reveals their hand and discards all creature cards of that type. Then destroy all creatures of that type that player controls. They can't be regenerated."
+        ]
+      },
+      "oracle_text": "Choose a creature type. Target player reveals their hand and discards all creature cards of that type. Then destroy all creatures of that type that player controls. They can't be regenerated.",
+      "variants": [
+        "effect_0",
+        "empty_0",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "foreign_owner_0",
+        "replay_0",
+        "self_player_0",
+        "type_giant_0",
+        "hand_only_0",
+        "kindred_noncreature_0",
+        "player_shroud_0",
+        "changeling_0"
+      ]
+    }
+  ]
+}

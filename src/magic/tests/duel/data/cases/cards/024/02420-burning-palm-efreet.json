@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Burning Palm Efreet",
+  "csvid": 2420,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 2420
+      },
+      "oracle_text": "{1}{R}{R}: This creature deals 2 damage to target creature with flying and that creature loses flying until end of turn.",
+      "variants": [
+        "flying_0",
+        "flying_1",
+        "ground_denied_0",
+        "ground_denied_1",
+        "expiry_0",
+        "expiry_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

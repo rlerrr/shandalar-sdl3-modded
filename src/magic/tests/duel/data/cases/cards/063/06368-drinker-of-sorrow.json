@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Drinker of Sorrow",
+  "csvid": 6368,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6368,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "This creature can't block.\nWhenever this creature deals combat damage, sacrifice a permanent.",
+      "variants": [
+        "self_sacrifice_0",
+        "self_sacrifice_1",
+        "other_sacrifice_0",
+        "creature_contact_0",
+        "creature_contact_1",
+        "cannot_block_0",
+        "cannot_block_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

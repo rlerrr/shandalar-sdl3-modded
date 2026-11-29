@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Suppress",
+  "csvid": 5441,
+  "recipes": [
+    {
+      "family": "hand_exile_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5441,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Target player exiles all cards from their hand face down. At the beginning of the end step of that player's next turn, that player returns those cards to their hand.",
+      "variants": [
+        "next_target_end_0",
+        "next_target_end_1",
+        "own_target_0",
+        "own_target_1",
+        "empty_0",
+        "empty_1",
+        "one_0",
+        "one_1",
+        "late_card_0",
+        "late_card_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

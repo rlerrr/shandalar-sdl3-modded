@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Endless Ranks of the Dead",
+  "csvid": 11939,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11939,
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, create X 2/2 black Zombie creature tokens, where X is half the number of Zombies you control, rounded down.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "odd_growth_0",
+        "odd_growth_1",
+        "typed_0",
+        "typed_1"
+      ]
+    }
+  ]
+}

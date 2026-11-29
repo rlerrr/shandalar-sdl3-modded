@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Kentaro, the Smiling Cat",
+  "csvid": 7503,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7503,
+        "mana_cost": "{1}{W}",
+        "mechanism": "bushido_samurai_generic_alternative"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nYou may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value.",
+      "variants": [
+        "generic_samurai_0",
+        "generic_samurai_1",
+        "printed_samurai_0",
+        "printed_samurai_1",
+        "short_alt_0",
+        "short_alt_1",
+        "non_samurai_0",
+        "non_samurai_1",
+        "foe_samurai_0",
+        "foe_samurai_1",
+        "bushido_0",
+        "bushido_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

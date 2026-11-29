@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Nightmare Lash",
+  "csvid": 6743,
+  "recipes": [
+    {
+      "family": "equipment_alternative_attachment_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6743,
+        "printed_cost": "{4}",
+        "model": "pay3life_equip_Swamp_count"
+      },
+      "variants": [
+        "life_equip_1",
+        "life_equip_0",
+        "countered_0",
+        "unfunded_0",
+        "remove_0",
+        "move_0",
+        "target_lost_0",
+        "source_lost_0",
+        "replay_0",
+        "offturn_equip_0",
+        "stack_equip_0",
+        "combat_0",
+        "foreign_only_0",
+        "low_life_0",
+        "insufficient_life_0",
+        "land_added_0",
+        "land_removed_0",
+        "opponent_land_0",
+        "countered_1",
+        "unfunded_1",
+        "remove_1",
+        "move_1",
+        "target_lost_1",
+        "source_lost_1",
+        "replay_1",
+        "offturn_equip_1",
+        "stack_equip_1",
+        "combat_1",
+        "foreign_only_1",
+        "low_life_1",
+        "insufficient_life_1",
+        "land_added_1",
+        "land_removed_1",
+        "opponent_land_1"
+      ],
+      "oracle_text": "Equipped creature gets +1/+1 for each Swamp you control.\nEquip—Pay 3 life. (Pay 3 life: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

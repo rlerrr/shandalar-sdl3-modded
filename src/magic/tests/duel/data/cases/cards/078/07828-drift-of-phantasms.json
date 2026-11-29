@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Drift of Phantasms",
+  "csvid": 7828,
+  "recipes": [
+    {
+      "family": "transmute_library_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7828,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nFlying\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
+      "variants": [
+        "transmute_0",
+        "transmute_1",
+        "transmute_alt_0",
+        "transmute_alt_1",
+        "transmute_decline_0",
+        "transmute_decline_1",
+        "transmute_none_0",
+        "transmute_none_1",
+        "transmute_short_generic_0",
+        "transmute_short_generic_1",
+        "transmute_short_color_0",
+        "transmute_short_color_1",
+        "transmute_offturn_0",
+        "transmute_offturn_1",
+        "transmute_stack_0",
+        "transmute_stack_1",
+        "normal_cast_0",
+        "normal_cast_1",
+        "defender_0",
+        "defender_1",
+        "air_block_0",
+        "air_block_1",
+        "ground_block_0",
+        "ground_block_1",
+        "normal_countered_0",
+        "normal_countered_1",
+        "normal_short_0",
+        "normal_short_1"
+      ]
+    }
+  ]
+}

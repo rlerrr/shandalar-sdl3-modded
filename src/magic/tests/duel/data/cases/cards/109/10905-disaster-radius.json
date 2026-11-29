@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 10905,
+  "card": "Disaster Radius",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10905,
+        "printed_cost": "{5}{R}{R}",
+        "payment": [
+          5,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, reveal a creature card from your hand.\nDisaster Radius deals X damage to each creature your opponents control, where X is the revealed card's mana value.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, reveal a creature card from your hand.\nDisaster Radius deals X damage to each creature your opponents control, where X is the revealed card's mana value.",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "high_mv_0",
+        "high_mv_1",
+        "zero_mv_0",
+        "zero_mv_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "countered_0",
+        "countered_1",
+        "no_foe_0",
+        "no_foe_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

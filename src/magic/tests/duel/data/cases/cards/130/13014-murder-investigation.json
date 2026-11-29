@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Murder Investigation",
+  "csvid": 13014,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13014,
+        "source_cost": "{1}{W}",
+        "whole_clauses": [
+          "Enchant creature you control",
+          "When enchanted creature dies, create X 1/1 white Soldier creature tokens, where X is its power."
+        ],
+        "model": "whole_pinned_aura_death_zone_lifecycle"
+      },
+      "oracle_text": "Enchant creature you control\nWhen enchanted creature dies, create X 1/1 white Soldier creature tokens, where X is its power.",
+      "variants": [
+        "power_one_0",
+        "power_one_1",
+        "power_four_0",
+        "power_four_1",
+        "negative_power_0",
+        "negative_power_1",
+        "foreign_denied_0",
+        "foreign_denied_1",
+        "removed_0",
+        "removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

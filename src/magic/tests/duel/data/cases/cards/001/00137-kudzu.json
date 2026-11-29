@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kudzu",
+  "csvid": 137,
+  "recipes": [
+    {
+      "family": "aura_host_event_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 137,
+        "printed_cost": "{1}{G}{G}",
+        "model": "tap_relocates_then_last_land_dies"
+      },
+      "variants": [
+        "tap_relocates_then_last_land_dies_0",
+        "countered_0",
+        "source_removed_0",
+        "target_left_0",
+        "short_payment_0",
+        "decline_relocation_0",
+        "untap_negative_0",
+        "other_land_tap_0",
+        "indestructible_land_0",
+        "foreign_chooser_0"
+      ],
+      "oracle_text": "Enchant land\nWhen enchanted land becomes tapped, destroy it. That land's controller may attach this Aura to a land of their choice."
+    }
+  ]
+}

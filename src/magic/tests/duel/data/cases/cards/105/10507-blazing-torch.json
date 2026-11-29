@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Blazing Torch",
+  "csvid": 10507,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 10507,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Equipped creature can't be blocked by Vampires or Zombies.\nEquipped creature has \"{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target.\"\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "vampire_0",
+        "vampire_1",
+        "zombie_0",
+        "zombie_1",
+        "ground_0",
+        "ground_1",
+        "host_lifelink_0",
+        "host_lifelink_1"
+      ]
+    }
+  ]
+}

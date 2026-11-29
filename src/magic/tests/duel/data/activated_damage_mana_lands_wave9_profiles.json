@@ -1,0 +1,1782 @@
+{
+  "sources": {
+    "Balduvian Trading Post": {
+      "oracle": {
+        "oracle_id": "7647940e-c99c-401c-ad1d-9ec730f66b6f",
+        "name": "Balduvian Trading Post",
+        "oracle_text": "If this land would enter, sacrifice an untapped Mountain instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{R}.\n{1}, {T}: This land deals 1 damage to target attacking creature.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/226/balduvian-trading-post?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2260,
+        "iid": 818,
+        "name": "Balduvian Trading Post",
+        "handler": "manalinkeh_card_balduvian_trading_post",
+        "kind": "card"
+      }
+    },
+    "Burning Palm Efreet": {
+      "oracle": {
+        "oracle_id": "55cbc0e8-eeec-433a-b70c-3501238b658b",
+        "name": "Burning Palm Efreet",
+        "oracle_text": "{1}{R}{R}: This creature deals 2 damage to target creature with flying and that creature loses flying until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Efreet",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/161/burning-palm-efreet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2420,
+        "iid": 1406,
+        "name": "Burning Palm Efreet",
+        "handler": "manalinkeh_card_burning_palm_efreet",
+        "kind": "card"
+      }
+    },
+    "Catapult Squad": {
+      "oracle": {
+        "oracle_id": "f1ff7a67-1add-4de1-bc25-62f63626c43a",
+        "name": "Catapult Squad",
+        "oracle_text": "Tap two untapped Soldiers you control: This creature deals 2 damage to target attacking or blocking creature.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/11/catapult-squad?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6081,
+        "iid": 1540,
+        "name": "Catapult Squad",
+        "handler": "manalinkeh_card_catapult_squad",
+        "kind": "card"
+      }
+    },
+    "Crackling Perimeter": {
+      "oracle": {
+        "oracle_id": "413e880a-bdc8-41bc-923a-566b08e68d0b",
+        "name": "Crackling Perimeter",
+        "oracle_text": "Tap an untapped Gate you control: This enchantment deals 1 damage to each opponent.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/88/crackling-perimeter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12914,
+        "iid": 2017,
+        "name": "Crackling Perimeter",
+        "handler": "manalinkeh_card_crackling_perimeter",
+        "kind": "card"
+      }
+    },
+    "Crypt Rats": {
+      "oracle": {
+        "oracle_id": "104095ed-55e3-408e-bf70-4fe06bb16d2f",
+        "name": "Crypt Rats",
+        "oracle_text": "{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh1/84/crypt-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1410,
+        "iid": 2112,
+        "name": "Crypt Rats",
+        "handler": "manalinkeh_card_crypt_rats",
+        "kind": "card"
+      }
+    },
+    "Desert": {
+      "oracle": {
+        "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+        "name": "Desert",
+        "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+        "mana_cost": "",
+        "type_line": "Land — Desert",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/233/desert?utm_source=api"
+      },
+      "registry": {
+        "csvid": 407,
+        "iid": 2462,
+        "name": "Desert",
+        "handler": "manalinkeh_card_desert2",
+        "kind": "card"
+      }
+    },
+    "Firedrinker Satyr": {
+      "oracle": {
+        "oracle_id": "bb107b33-ae2e-4d45-b537-1e6e25c66ec8",
+        "name": "Firedrinker Satyr",
+        "oracle_text": "Whenever this creature is dealt damage, it deals that much damage to you.\n{1}{R}: This creature gets +1/+0 until end of turn and deals 1 damage to you.",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Satyr Shaman",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ths/122/firedrinker-satyr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13442,
+        "iid": 3427,
+        "name": "Firedrinker Satyr",
+        "handler": "manalinkeh_card_firedrinker_satyr",
+        "kind": "card"
+      }
+    },
+    "Goblin Cannon": {
+      "oracle": {
+        "oracle_id": "c939e74d-4206-4ad1-bdaa-84103db0ac41",
+        "name": "Goblin Cannon",
+        "oracle_text": "{2}: This artifact deals 1 damage to any target. Sacrifice this artifact.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/125/goblin-cannon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7062,
+        "iid": 3988,
+        "name": "Goblin Cannon",
+        "handler": "manalinkeh_card_goblin_cannon",
+        "kind": "card"
+      }
+    },
+    "Keldon Megaliths": {
+      "oracle": {
+        "oracle_id": "ec0ea7f7-52ce-40d1-b34c-e36dd4b26120",
+        "name": "Keldon Megaliths",
+        "oracle_text": "This land enters tapped.\n{T}: Add {R}.\nHellbent — {1}{R}, {T}: This land deals 1 damage to any target. Activate only if you have no cards in hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hellbent"
+        ],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jvc/58/keldon-megaliths?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8954,
+        "iid": 5215,
+        "name": "Keldon Megaliths",
+        "handler": "manalinkeh_card_keldon_megaliths",
+        "kind": "card"
+      }
+    },
+    "Keldon Necropolis": {
+      "oracle": {
+        "oracle_id": "ea4d6fcd-21e0-4e9f-b406-a89042998d98",
+        "name": "Keldon Necropolis",
+        "oracle_text": "{T}: Add {C}.\n{4}{R}, {T}, Sacrifice a creature: Keldon Necropolis deals 2 damage to any target.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/300/keldon-necropolis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5029,
+        "iid": 5216,
+        "name": "Keldon Necropolis",
+        "handler": "manalinkeh_card_keldon_necropolis",
+        "kind": "card"
+      }
+    },
+    "Kumano, Master Yamabushi": {
+      "oracle": {
+        "oracle_id": "6d776c7b-4ca1-48cd-88c7-dfbbe5a56a0b",
+        "name": "Kumano, Master Yamabushi",
+        "oracle_text": "{1}{R}: Kumano deals 1 damage to any target.\nIf a creature dealt damage by Kumano this turn would die, exile it instead.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Legendary Creature — Human Shaman",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/176/kumano-master-yamabushi?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7290,
+        "iid": 5428,
+        "name": "Kumano, Master Yamabushi",
+        "handler": "manalinkeh_card_kumano_master_yamabushi",
+        "kind": "card"
+      }
+    },
+    "Kyren Negotiations": {
+      "oracle": {
+        "oracle_id": "50090188-651d-4402-968f-3f6bf9276029",
+        "name": "Kyren Negotiations",
+        "oracle_text": "Tap an untapped creature you control: This enchantment deals 1 damage to target player or planeswalker.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/198/kyren-negotiations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4514,
+        "iid": 5434,
+        "name": "Kyren Negotiations",
+        "handler": "manalinkeh_card_kyren_negotiations",
+        "kind": "card"
+      }
+    },
+    "Marjhan": {
+      "oracle": {
+        "oracle_id": "3fdee2ab-7ec6-4fc6-ad99-f04571f94583",
+        "name": "Marjhan",
+        "oracle_text": "This creature doesn't untap during your untap step.\n{U}{U}, Sacrifice a creature: Untap this creature. Activate only during your upkeep.\nThis creature can't attack unless defending player controls an Island.\n{U}{U}: This creature gets -1/-0 until end of turn and deals 1 damage to target attacking creature without flying.\nWhen you control no Islands, sacrifice this creature.",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Creature — Serpent",
+        "power": "8",
+        "toughness": "8",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/54/marjhan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2224,
+        "iid": 5899,
+        "name": "Marjhan",
+        "handler": "manalinkeh_card_marjhan",
+        "kind": "card"
+      }
+    },
+    "Mouth of Ronom": {
+      "oracle": {
+        "oracle_id": "7c05d239-39fc-4d34-a853-e3d591f4a235",
+        "name": "Mouth of Ronom",
+        "oracle_text": "{T}: Add {C}.\n{4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)",
+        "mana_cost": "",
+        "type_line": "Snow Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/csp/148/mouth-of-ronom?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8415,
+        "iid": 6359,
+        "name": "Mouth of Ronom",
+        "handler": "manalinkeh_card_mouth_of_ronom",
+        "kind": "card"
+      }
+    },
+    "Murmuring Bosk": {
+      "oracle": {
+        "oracle_id": "42b9d383-3fe2-4fc8-ab86-f80a288d502b",
+        "name": "Murmuring Bosk",
+        "oracle_text": "({T}: Add {G}.)\nAs this land enters, you may reveal a Treefolk card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {B}. This land deals 1 damage to you.",
+        "mana_cost": "",
+        "type_line": "Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "G",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/220/murmuring-bosk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9392,
+        "iid": 6391,
+        "name": "Murmuring Bosk",
+        "handler": "manalinkeh_card_murmuring_bosk",
+        "kind": "card"
+      }
+    },
+    "Nightfire Giant": {
+      "oracle": {
+        "oracle_id": "2f351af6-0c94-4881-b91a-0211645c43c8",
+        "name": "Nightfire Giant",
+        "oracle_text": "This creature gets +1/+1 as long as you control a Mountain.\n{4}{R}: This creature deals 2 damage to any target.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Zombie Giant",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/109/nightfire-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14141,
+        "iid": 6606,
+        "name": "Nightfire Giant",
+        "handler": "manalinkeh_card_nightfire_giant",
+        "kind": "card"
+      }
+    },
+    "Pyrohemia": {
+      "oracle": {
+        "oracle_id": "9ac57a10-3402-4656-9079-f713884cde35",
+        "name": "Pyrohemia",
+        "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{R}: This enchantment deals 1 damage to each creature and each player.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/86/pyrohemia?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8827,
+        "iid": 7518,
+        "name": "Pyrohemia",
+        "handler": "manalinkeh_card_pyrohemia",
+        "kind": "card"
+      }
+    },
+    "Rath's Edge": {
+      "oracle": {
+        "oracle_id": "e10e84a7-d564-487a-ac64-5a001a45ee90",
+        "name": "Rath's Edge",
+        "oracle_text": "{T}: Add {C}.\n{4}, {T}, Sacrifice a land: Rath's Edge deals 1 damage to any target.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nem/142/raths-edge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4740,
+        "iid": 7677,
+        "name": "Rath's Edge",
+        "handler": "manalinkeh_card_raths_edge",
+        "kind": "card"
+      }
+    },
+    "Rocket Launcher": {
+      "oracle": {
+        "oracle_id": "11720db4-5b6b-49ba-bf31-4d944921d6f1",
+        "name": "Rocket Launcher",
+        "oracle_text": "{2}: This artifact deals 1 damage to any target. Destroy this artifact at the beginning of the next end step. Activate only if you've controlled this artifact continuously since the beginning of your most recent turn.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sum/272/rocket-launcher?utm_source=api"
+      },
+      "registry": {
+        "csvid": 523,
+        "iid": 8034,
+        "name": "Rocket Launcher",
+        "handler": "manalinkeh_card_rocket_launcher",
+        "kind": "card"
+      }
+    },
+    "Shivan Gorge": {
+      "oracle": {
+        "oracle_id": "e90a1381-c9c1-4f57-928c-5d19dc065274",
+        "name": "Shivan Gorge",
+        "oracle_text": "{T}: Add {C}.\n{2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/297/shivan-gorge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3897,
+        "iid": 8649,
+        "name": "Shivan Gorge",
+        "handler": "manalinkeh_card_shivan_gorge",
+        "kind": "card"
+      }
+    },
+    "Splintering Wind": {
+      "oracle": {
+        "oracle_id": "184f68a1-0c13-42f4-aee6-3ca744f6a30b",
+        "name": "Splintering Wind",
+        "oracle_text": "{2}{G}: This enchantment deals 1 damage to target creature. Create a 1/1 green Splinter creature token. It has flying and \"Cumulative upkeep {G}.\" When it leaves the battlefield, it deals 1 damage to you and each creature you control. (At the beginning of its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay its upkeep cost for each age counter on it.)",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/all/99/splintering-wind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2357,
+        "iid": 9235,
+        "name": "Splintering Wind",
+        "handler": "manalinkeh_card_splintering_wind",
+        "kind": "card"
+      }
+    },
+    "Stensia Bloodhall": {
+      "oracle": {
+        "oracle_id": "8220c5fa-28dc-40d0-a38a-d8eefc2795d6",
+        "name": "Stensia Bloodhall",
+        "oracle_text": "{T}: Add {C}.\n{3}{B}{R}, {T}: This land deals 2 damage to target player or planeswalker.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/247/stensia-bloodhall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12087,
+        "iid": 9348,
+        "name": "Stensia Bloodhall",
+        "handler": "manalinkeh_card_stensia_bloodhall",
+        "kind": "card"
+      }
+    },
+    "Thrashing Wumpus": {
+      "oracle": {
+        "oracle_id": "ef220824-fab4-4d8e-9ba4-65ff5ba1db66",
+        "name": "Thrashing Wumpus",
+        "oracle_text": "{B}: This creature deals 1 damage to each creature and each player.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Beast",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/166/thrashing-wumpus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1259,
+        "iid": 9949,
+        "name": "Thrashing Wumpus",
+        "handler": "manalinkeh_card_thrashing_wumpus",
+        "kind": "card"
+      }
+    },
+    "Tomb of Urami": {
+      "oracle": {
+        "oracle_id": "f002be6a-e459-49c4-b765-062e30107439",
+        "name": "Tomb of Urami",
+        "oracle_text": "{T}: Add {B}. Tomb of Urami deals 1 damage to you if you don't control an Ogre.\n{2}{B}{B}, {T}, Sacrifice all lands you control: Create Urami, a legendary 5/5 black Demon Spirit creature token with flying.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/165/tomb-of-urami?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7759,
+        "iid": 10070,
+        "name": "Tomb of Urami",
+        "handler": "manalinkeh_card_tomb_of_urami",
+        "kind": "card"
+      }
+    },
+    "Words of War": {
+      "oracle": {
+        "oracle_id": "76d6d4cc-607f-4a33-a964-a38b5dbfe710",
+        "name": "Words of War",
+        "oracle_text": "{1}: The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/244/words-of-war?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6327,
+        "iid": 11093,
+        "name": "Words of War",
+        "handler": "manalinkeh_card_words_of_war",
+        "kind": "card"
+      }
+    },
+    "Wormwood Treefolk": {
+      "oracle": {
+        "oracle_id": "2a014ef1-0450-4485-8a8c-8210a985be4c",
+        "name": "Wormwood Treefolk",
+        "oracle_text": "{G}{G}: This creature gains forestwalk until end of turn and deals 2 damage to you. (It can't be blocked as long as defending player controls a Forest.)\n{B}{B}: This creature gains swampwalk until end of turn and deals 2 damage to you. (It can't be blocked as long as defending player controls a Swamp.)",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Treefolk",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/140/wormwood-treefolk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 389,
+        "iid": 11111,
+        "name": "Wormwood Treefolk",
+        "handler": "manalinkeh_card_wormwood_treefolk",
+        "kind": "card"
+      }
+    },
+    "Blighted Gorge": {
+      "oracle": {
+        "oracle_id": "c2cb0afd-781f-4cfa-b680-ed1edfa81868",
+        "name": "Blighted Gorge",
+        "oracle_text": "{T}: Add {C}.\n{4}{R}, {T}, Sacrifice this land: It deals 2 damage to any target.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddt/58/blighted-gorge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15275,
+        "iid": 11728,
+        "name": "Blighted Gorge",
+        "handler": "manalinkeh_card_blighted_gorge",
+        "kind": "card"
+      }
+    },
+    "Ghirapur Aether Grid": {
+      "oracle": {
+        "oracle_id": "05d75b10-4f20-4083-af27-f85c6e207fd0",
+        "name": "Ghirapur Aether Grid",
+        "oracle_text": "Tap two untapped artifacts you control: This enchantment deals 1 damage to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/281/ghirapur-aether-grid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15135,
+        "iid": 12758,
+        "name": "Ghirapur Aether Grid",
+        "handler": "manalinkeh_card_ghirapur_aether_grid",
+        "kind": "card"
+      }
+    },
+    "Withering Wisps": {
+      "oracle": {
+        "oracle_id": "ce65c6ed-e5d4-48d8-b569-4e2774b2912c",
+        "name": "Withering Wisps",
+        "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player. Activate no more times each turn than the number of snow Swamps you control.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/114/withering-wisps?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2160,
+        "iid": 15524,
+        "name": "Withering Wisps",
+        "handler": "manalinkeh_card_withering_wisps",
+        "kind": "card"
+      }
+    },
+    "Nahiri's Machinations": {
+      "oracle": {
+        "oracle_id": "b119e0de-6af4-4b5b-9920-187f0a414231",
+        "name": "Nahiri's Machinations",
+        "oracle_text": "At the beginning of combat on your turn, target creature you control gains indestructible until end of turn.\n{1}{R}: This enchantment deals 1 damage to target blocking creature.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/28/nahiris-machinations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15899,
+        "iid": 15972,
+        "name": "Nahiri's Machinations",
+        "handler": "manalinkeh_card_nahiri_machinations",
+        "kind": "card"
+      }
+    },
+    "Aetherflux Reservoir": {
+      "oracle": {
+        "oracle_id": "5f15125e-ae89-471e-b055-226a783bc7c1",
+        "name": "Aetherflux Reservoir",
+        "oracle_text": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.\nPay 50 life: This artifact deals 50 damage to any target.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/192/aetherflux-reservoir?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16274,
+        "iid": 16363,
+        "name": "Aetherflux Reservoir",
+        "handler": "manalinkeh_card_aetherflux_reservoir",
+        "kind": "card"
+      }
+    },
+    "Welder Automaton": {
+      "oracle": {
+        "oracle_id": "52eae443-fbe5-479f-a5a4-b5e4401d62d3",
+        "name": "Welder Automaton",
+        "oracle_text": "{3}{R}: This creature deals 1 damage to each opponent.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gnt/58/welder-automaton?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16824,
+        "iid": 16918,
+        "name": "Welder Automaton",
+        "handler": "manalinkeh_card_welder_automaton",
+        "kind": "card"
+      }
+    },
+    "Ramunap Ruins": {
+      "oracle": {
+        "oracle_id": "d0d35864-1edc-4af1-9b89-3d7e94908011",
+        "name": "Ramunap Ruins",
+        "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add {R}.\n{2}{R}{R}, {T}, Sacrifice a Desert: This land deals 2 damage to each opponent.",
+        "mana_cost": "",
+        "type_line": "Land — Desert",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/311/ramunap-ruins?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17202,
+        "iid": 17296,
+        "name": "Ramunap Ruins",
+        "handler": "manalinkeh_card_ramunap_ruins",
+        "kind": "card"
+      }
+    },
+    "Skarrgan Hellkite": {
+      "oracle": {
+        "oracle_id": "bfbe28a2-b656-4575-8b7e-9dbc22f8d4bc",
+        "name": "Skarrgan Hellkite",
+        "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nFlying\n{3}{R}: This creature deals 2 damage divided as you choose among one or two targets. Activate only if this creature has a +1/+1 counter on it.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Riot"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/233/skarrgan-hellkite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19741,
+        "iid": 19675,
+        "name": "Skarrgan Hellkite",
+        "handler": "manalinkeh_card_skarrgan_hellkite",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boros Elite": {
+      "oracle": {
+        "oracle_id": "7c83fb45-03af-4f1a-b7e3-2c4f47511658",
+        "name": "Boros Elite",
+        "oracle_text": "Battalion — Whenever this creature and at least two other creatures attack, this creature gets +2/+2 until end of turn.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Battalion"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/10/boros-elite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12899,
+        "iid": 1250,
+        "name": "Boros Elite",
+        "handler": "manalinkeh_card_boros_elite",
+        "kind": "card"
+      }
+    },
+    "Bosk Banneret": {
+      "oracle": {
+        "oracle_id": "b84dedfd-4020-444f-ac5a-54c65c0d0378",
+        "name": "Bosk Banneret",
+        "oracle_text": "Treefolk spells and Shaman spells you cast cost {1} less to cast.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Treefolk Shaman",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/114/bosk-banneret?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9328,
+        "iid": 1264,
+        "name": "Bosk Banneret",
+        "handler": "manalinkeh_card_bosk_banneret",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Desert": {
+      "oracle": {
+        "oracle_id": "195107ad-879d-4b02-a44a-a3ba70fedf88",
+        "name": "Desert",
+        "oracle_text": "{T}: Add {C}.\n{T}: This land deals 1 damage to target attacking creature. Activate only during the end of combat step.",
+        "mana_cost": "",
+        "type_line": "Land — Desert",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/233/desert?utm_source=api"
+      },
+      "registry": {
+        "csvid": 407,
+        "iid": 2462,
+        "name": "Desert",
+        "handler": "manalinkeh_card_desert2",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Goblin Tinkerer": {
+      "oracle": {
+        "oracle_id": "0afc2d2f-4fdb-440f-9c35-45bf103c0437",
+        "name": "Goblin Tinkerer",
+        "oracle_text": "{R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/180/goblin-tinkerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2493,
+        "iid": 4056,
+        "name": "Goblin Tinkerer",
+        "handler": "manalinkeh_card_goblin_tinkerer",
+        "kind": "card"
+      }
+    },
+    "Indestructibility": {
+      "oracle": {
+        "oracle_id": "9aaa0a28-e342-48bd-8f59-0cd289491f98",
+        "name": "Indestructibility",
+        "oracle_text": "Enchant permanent\nEnchanted permanent has indestructible. (Effects that say \"destroy\" don't destroy that permanent. A creature with indestructible can't be destroyed by damage.)",
+        "mana_cost": "{3}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/23/indestructibility?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10434,
+        "iid": 4842,
+        "name": "Indestructibility",
+        "handler": "manalinkeh_card_indestructibility",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Izzet Guildgate": {
+      "oracle": {
+        "oracle_id": "bf75a3d1-f184-4b48-a913-21caee1db084",
+        "name": "Izzet Guildgate",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.",
+        "mana_cost": "",
+        "type_line": "Land — Gate",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/691/izzet-guildgate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12754,
+        "iid": 4990,
+        "name": "Izzet Guildgate",
+        "handler": "manalinkeh_plain_mana_producer_tapped",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Lava Dart": {
+      "oracle": {
+        "oracle_id": "e48891e3-30a2-4fc8-a858-cec33c6e4ab5",
+        "name": "Lava Dart",
+        "oracle_text": "Lava Dart deals 1 damage to any target.\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh1/134/lava-dart?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5967,
+        "iid": 5489,
+        "name": "Lava Dart",
+        "handler": "manalinkeh_card_lava_dart",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Ogre Taskmaster": {
+      "oracle": {
+        "oracle_id": "5604f04e-fd72-41bf-906f-eb89d4a3475d",
+        "name": "Ogre Taskmaster",
+        "oracle_text": "This creature can't block.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Ogre",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/128/ogre-taskmaster?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1101,
+        "iid": 6798,
+        "name": "Ogre Taskmaster",
+        "handler": "manalinkeh_card_vampire_interloper",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Serra Angel": {
+      "oracle": {
+        "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+        "name": "Serra Angel",
+        "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 221,
+        "iid": 8519,
+        "name": "Serra Angel",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Snow-Covered Mountain": {
+      "oracle": {
+        "oracle_id": "ca9f660b-e07d-4f42-a46e-abd0ca72510c",
+        "name": "Snow-Covered Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Snow Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/khm/282/snow-covered-mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2102,
+        "iid": 11402,
+        "name": "Snow-Covered Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Snow-Covered Swamp": {
+      "oracle": {
+        "oracle_id": "d8239a86-7184-4005-ba1e-2dddcd756c47",
+        "name": "Snow-Covered Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Snow Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/khm/280/snow-covered-swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2104,
+        "iid": 11399,
+        "name": "Snow-Covered Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sol Ring": {
+      "oracle": {
+        "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+        "name": "Sol Ring",
+        "oracle_text": "{T}: Add {C}{C}.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api"
+      },
+      "registry": {
+        "csvid": 230,
+        "iid": 8968,
+        "name": "Sol Ring",
+        "handler": "manalinkeh_card_sol_ring",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Stone Rain": {
+      "oracle": {
+        "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+        "name": "Stone Rain",
+        "oracle_text": "Destroy target land.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/221/stone-rain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 236,
+        "iid": 9381,
+        "name": "Stone Rain",
+        "handler": "manalinkeh_card_ice_storm",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    }
+  },
+  "tokens": {
+    "Splinter Token": {
+      "registry": {
+        "csvid": 18831,
+        "iid": 9232,
+        "name": "Splinter Token",
+        "handler": "manalinkeh_card_splinter_token",
+        "kind": "card"
+      },
+      "creator": "Splintering Wind",
+      "creator_oracle": {
+        "oracle_id": "184f68a1-0c13-42f4-aee6-3ca744f6a30b",
+        "name": "Splintering Wind",
+        "oracle_text": "{2}{G}: This enchantment deals 1 damage to target creature. Create a 1/1 green Splinter creature token. It has flying and \"Cumulative upkeep {G}.\" When it leaves the battlefield, it deals 1 damage to you and each creature you control. (At the beginning of its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay its upkeep cost for each age counter on it.)",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/all/99/splintering-wind?utm_source=api"
+      },
+      "characteristics": {
+        "power": 1,
+        "toughness": 1,
+        "color": "green",
+        "keywords": [
+          "Flying"
+        ],
+        "subtypes": [
+          "Splinter"
+        ]
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/alliances.c",
+        "line": 3480,
+        "sha256": "4d2791f016e09bfaea017421bbc397ec702ccac538500ea1311f62a1edb35d47",
+        "body_sha256": "49bf3b96d3f8e5cddba69e5bcc9fa8648ddf52d79872a6b9a16759ce948f1ba1",
+        "body": "int card_splinter_token(int player, int card, event_t event)\n{\n/*\nCumulative upkeep |G.\nWhen Splinter leaves the battlefield, it deals 1 damage to you and each creature you control.\n*/\n\n\tcumulative_upkeep(player, card, event, MANACOST_G(1));\n\tleaves_play(player, card, event, 1, 1);\n\tif (event == EVENT_LEAVES_PLAY_ABILITY){\n\t\tcard_instance_t* instance = get_card_instance(player, card);\n\t\tif (instance && instance->damage_source_player >= 0 && instance->damage_source_card >= 0 && in_play(instance->damage_source_player, instance->damage_source_card)){\n\t\t\tnew_damage_all(player, card, instance->damage_source_player, 1, NDA_PLAYER_TOO, NULL);\n\t\t}\n\t}\n\treturn 0;\n}"
+      }
+    },
+    "Urami": {
+      "registry": {
+        "csvid": 18847,
+        "iid": 10401,
+        "name": "Urami",
+        "handler": "manalinkeh_card_urami",
+        "kind": "card"
+      },
+      "creator": "Tomb of Urami",
+      "creator_oracle": {
+        "oracle_id": "f002be6a-e459-49c4-b765-062e30107439",
+        "name": "Tomb of Urami",
+        "oracle_text": "{T}: Add {B}. Tomb of Urami deals 1 damage to you if you don't control an Ogre.\n{2}{B}{B}, {T}, Sacrifice all lands you control: Create Urami, a legendary 5/5 black Demon Spirit creature token with flying.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/165/tomb-of-urami?utm_source=api"
+      },
+      "characteristics": {
+        "power": 5,
+        "toughness": 5,
+        "color": "black",
+        "keywords": [
+          "Flying"
+        ],
+        "subtypes": [
+          "Demon",
+          "Spirit"
+        ],
+        "legendary": true
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/saviors_of_kamigawa.c",
+        "line": 3654,
+        "sha256": "53d8f22c7bc76470a5995fa87129af52af16a65ca5a8067c6faf55f0b95badd4",
+        "body_sha256": "6927f2b21cc04a279b32b06663054dbd31210cb3abd955062ac1edbdbed284cc",
+        "body": "int card_urami(int player, int card, event_t event){\n/* CARD_ID_URAMI\t17504\nUrami\t\"\"(token)\nLegendary Creature - Demon Spirit 5/5\nFlying */\n\n\tcheck_legend_rule(player, card, event);\n\treturn 0;\n}"
+      }
+    }
+  }
+}

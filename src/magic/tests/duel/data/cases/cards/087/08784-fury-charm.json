@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Fury Charm",
+  "csvid": 8784,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 8784,
+        "source_cost": "{1}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target artifact.",
+          "• Target creature gets +1/+1 and gains trample until end of turn.",
+          "• Remove two time counters from target permanent or suspended card."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Destroy target artifact.\n• Target creature gets +1/+1 and gains trample until end of turn.\n• Remove two time counters from target permanent or suspended card.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "pump_0",
+        "pump_1",
+        "trample_0",
+        "expiry_0",
+        "time_0",
+        "time_1",
+        "time_zero_0",
+        "time_zero_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

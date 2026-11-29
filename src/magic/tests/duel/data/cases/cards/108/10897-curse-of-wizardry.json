@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Curse of Wizardry",
+  "csvid": 10897,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 10897,
+        "role": "curse",
+        "printed_mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "As this enchantment enters, choose a color.\nWhenever a player casts a spell of the chosen color, that player loses 1 life.",
+      "variants": [
+        "match_0",
+        "match_1",
+        "own_spell_0",
+        "own_spell_1",
+        "mismatch_0",
+        "mismatch_1",
+        "colorless_0",
+        "colorless_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 16840,
+  "card": "As Foretold",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 16840,
+        "printed_cost": "{2}{U}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "offturn_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "offturn_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

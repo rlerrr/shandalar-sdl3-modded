@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Seasons Past",
+  "csvid": 15944,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15944,
+        "kind": "values",
+        "printed_cost": "{4}{G}{G}",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "clauses": [
+          "Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library."
+        ]
+      },
+      "oracle_text": "Return any number of cards with different mana values from your graveyard to your hand. Put Seasons Past on the bottom of its owner's library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "subset_0",
+        "zero_0",
+        "same_mv_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Pack Hunt",
+  "csvid": 4728,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 4728,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Search your library for up to three cards with the same name as target creature, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "three_matches_0",
+        "three_matches_1",
+        "one_match_0",
+        "one_match_1",
+        "opponent_target_0",
+        "opponent_target_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "empty_library_0",
+        "empty_library_1",
+        "target_lost_0",
+        "target_lost_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

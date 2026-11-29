@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 9966,
+  "card": "Exuberant Firestoker",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9966,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of your end step, if you control a creature with power 5 or greater, you may have this creature deal 2 damage to target player or planeswalker.\n{T}: Add {C}.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may have this creature deal 2 damage to target player or planeswalker.\n{T}: Add {C}.",
+      "variants": [
+        "power5_0",
+        "power5_1",
+        "power4_0",
+        "power4_1",
+        "enemy5_0",
+        "enemy5_1",
+        "temporary5_0",
+        "temporary5_1",
+        "decline_0",
+        "self_target_0",
+        "walker_0",
+        "walker_1",
+        "mana_0",
+        "mana_1",
+        "sick_0",
+        "sick_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Morsel Theft",
+  "csvid": 9388,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9388,
+        "mana_cost": "{2}{B}{B}",
+        "mechanism": "prowl",
+        "printed_type": "Kindred Sorcery — Rogue"
+      },
+      "oracle_text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nTarget player loses 3 life and you gain 3 life. If this spell's prowl cost was paid, draw a card.",
+      "variants": [
+        "prowl_0",
+        "prowl_1",
+        "normal_choice_0",
+        "normal_choice_1",
+        "no_hit_0",
+        "no_hit_1",
+        "wrong_tribe_0",
+        "wrong_tribe_1",
+        "blocked_hit_0",
+        "blocked_hit_1",
+        "foe_hit_0",
+        "foe_hit_1",
+        "shock_only_0",
+        "shock_only_1",
+        "self_target_0",
+        "self_target_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

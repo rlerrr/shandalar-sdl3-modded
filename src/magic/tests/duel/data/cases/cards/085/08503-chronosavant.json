@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Chronosavant",
+  "csvid": 8503,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 8503,
+        "cost": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "{1}{W}: Return this card from your graveyard to the battlefield tapped. You skip your next turn.",
+      "variants": [
+        "return_skip_0",
+        "return_skip_1",
+        "normal_0",
+        "normal_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

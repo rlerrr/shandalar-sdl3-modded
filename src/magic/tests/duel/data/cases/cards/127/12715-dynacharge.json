@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 12715,
+  "card": "Dynacharge",
+  "recipes": [
+    {
+      "family": "overload_battlefield_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12715,
+        "printed_cost": "{R}",
+        "overload_cost": "{2}{R}",
+        "normal_payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "overload_payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Target creature you control gets +2/+0 until end of turn.\nOverload {2}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+        "keywords": [
+          "Overload"
+        ]
+      },
+      "oracle_text": "Target creature you control gets +2/+0 until end of turn.\nOverload {2}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "overload_0",
+        "overload_1",
+        "empty_overload_0",
+        "empty_overload_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "combat_0",
+        "combat_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Suncrusher",
+  "csvid": 7133,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7133,
+        "cost": [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\n{4}, {T}, Remove a +1/+1 counter from this creature: Destroy target creature.\n{2}, Remove a +1/+1 counter from this creature: Return this creature to its owner's hand.",
+      "variants": [
+        "zero_colors_0",
+        "zero_colors_1",
+        "one_color_0",
+        "one_color_1",
+        "three_colors_0",
+        "three_colors_1",
+        "bounce_0",
+        "bounce_1",
+        "destroy_0",
+        "destroy_1",
+        "counter_exhausted_0",
+        "counter_exhausted_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

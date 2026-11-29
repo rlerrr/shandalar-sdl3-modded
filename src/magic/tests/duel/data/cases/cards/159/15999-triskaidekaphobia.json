@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Triskaidekaphobia",
+  "csvid": 15999,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 15999,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, choose one —\n• Each player with exactly 13 life loses the game, then each player gains 1 life.\n• Each player with exactly 13 life loses the game, then each player loses 1 life.",
+      "variants": [
+        "gain_0",
+        "gain_1",
+        "lose_0",
+        "lose_1",
+        "opponent_thirteen_0",
+        "opponent_thirteen_1",
+        "own_thirteen_0",
+        "own_thirteen_1"
+      ]
+    }
+  ]
+}

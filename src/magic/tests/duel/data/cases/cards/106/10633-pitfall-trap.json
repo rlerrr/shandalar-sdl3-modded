@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10633,
+  "card": "Pitfall Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10633,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "If exactly one creature is attacking, you may pay {W} rather than pay this spell's mana cost.\nDestroy target attacking creature without flying.",
+        "keywords": []
+      },
+      "oracle_text": "If exactly one creature is attacking, you may pay {W} rather than pay this spell's mana cost.\nDestroy target attacking creature without flying.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "extra_attacker_0",
+        "extra_attacker_1",
+        "flying_only_0",
+        "flying_only_1",
+        "own_attackers_0",
+        "own_attackers_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "One with the Machine",
+  "csvid": 18974,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 18974,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Draw cards equal to the greatest mana value among artifacts you control.",
+      "variants": [
+        "no_artifacts_0",
+        "no_artifacts_1",
+        "zero_0",
+        "zero_1",
+        "mixed_max_0",
+        "mixed_max_1",
+        "foe_only_0",
+        "foe_only_1",
+        "target_removed_0",
+        "target_removed_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

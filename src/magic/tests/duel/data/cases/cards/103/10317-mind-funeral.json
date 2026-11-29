@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Mind Funeral",
+  "csvid": 10317,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10317,
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "Target opponent reveals cards from the top of their library until four land cards are revealed. That player puts all cards revealed this way into their graveyard.",
+      "variants": [
+        "four_lands_0",
+        "four_lands_1",
+        "first_four_0",
+        "first_four_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

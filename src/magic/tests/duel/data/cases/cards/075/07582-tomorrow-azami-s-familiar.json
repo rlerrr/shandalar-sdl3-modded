@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Tomorrow, Azami's Familiar",
+  "csvid": 7582,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7582,
+        "mana_cost": "{5}{U}"
+      },
+      "oracle_text": "If you would draw a card, look at the top three cards of your library instead. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "choose_0",
+        "choose_1",
+        "alternate_0",
+        "alternate_1",
+        "short_two_0",
+        "short_two_1",
+        "short_one_0",
+        "short_one_1",
+        "empty_library_0",
+        "empty_library_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

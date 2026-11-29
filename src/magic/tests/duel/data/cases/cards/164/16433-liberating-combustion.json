@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Liberating Combustion",
+  "csvid": 16433,
+  "recipes": [
+    {
+      "family": "named_planeswalker_companion_search_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16433,
+        "printed_cost": "{4}{R}",
+        "whole_clauses": [
+          "Liberating Combustion deals 6 damage to target creature. You may search your library and/or graveyard for a card named Chandra, Pyrogenius, reveal it, and put it into your hand. If you search your library this way, shuffle."
+        ],
+        "companion": "Chandra, Pyrogenius",
+        "control_model": "paid_primary_and_named_library_hand_search"
+      },
+      "oracle_text": "Liberating Combustion deals 6 damage to target creature. You may search your library and/or graveyard for a card named Chandra, Pyrogenius, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "six_damage_library_0",
+        "named_filter_0",
+        "named_absent_0",
+        "search_none_0",
+        "buffer_0",
+        "replay_0",
+        "decline_0",
+        "grave_after_library_0",
+        "lethal_0",
+        "own_target_0",
+        "indestructible_0",
+        "target_bounced_0",
+        "short_color_0",
+        "short_generic_0",
+        "countered_0",
+        "short_color_1",
+        "short_generic_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Bloodfire Colossus",
+  "csvid": 5335,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 5335,
+        "printed_mana": "{6}{R}{R}",
+        "rules": "{R}, Sacrifice this creature: It deals 6 damage to each creature and each player."
+      },
+      "oracle_text": "{R}, Sacrifice this creature: It deals 6 damage to each creature and each player.",
+      "variants": [
+        "global_0",
+        "global_1",
+        "protection_0",
+        "protection_1",
+        "indestructible_0",
+        "indestructible_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

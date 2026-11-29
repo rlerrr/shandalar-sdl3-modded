@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Silverfur Partisan",
+  "csvid": 15952,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15952,
+        "mana_cost": "{2}{G}",
+        "printed_type": "Creature — Wolf Warrior",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Trample\nWhenever a Wolf or Werewolf you control becomes the target of an instant or sorcery spell, create a 2/2 green Wolf creature token.",
+      "variants": [
+        "source_spell_0",
+        "source_spell_1",
+        "own_wolf_0",
+        "own_wolf_1",
+        "own_werewolf_0",
+        "own_werewolf_1",
+        "changeling_0",
+        "changeling_1",
+        "enemy_wolf_0",
+        "enemy_wolf_1",
+        "other_creature_0",
+        "other_creature_1",
+        "aura_0",
+        "aura_1",
+        "ability_0",
+        "ability_1",
+        "repeat_0",
+        "repeat_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

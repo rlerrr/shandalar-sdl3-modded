@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Karakas",
+  "csvid": 694,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 694,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{T}: Add {W}.\n{T}: Return target legendary creature to its owner's hand.",
+      "variants": [
+        "legend_0",
+        "legend_1",
+        "enemy_legend_0",
+        "enemy_legend_1",
+        "mana_0",
+        "mana_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Shielded by Faith",
+  "csvid": 15541,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 15541,
+        "printed_cost": "{1}{W}{W}",
+        "model": "accepted_entry_reattachment"
+      },
+      "variants": [
+        "accepted_entry_reattachment_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_0",
+        "host_removed_1",
+        "replay_0",
+        "replay_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "destroy_0",
+        "destroy_1",
+        "lethal_0",
+        "lethal_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "exile_0",
+        "exile_1",
+        "zero_toughness_0",
+        "zero_toughness_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "entry_accept_0",
+        "entry_decline_0",
+        "foreign_entry_accept_0",
+        "foreign_entry_decline_0",
+        "noncreature_entry_0",
+        "shroud_entry_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has indestructible.\nWhenever a creature enters, you may attach this Aura to that creature."
+    }
+  ]
+}

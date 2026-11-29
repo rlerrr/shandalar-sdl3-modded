@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Alhammarret's Archive",
+  "csvid": 15075,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15075,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "If you would gain life, you gain twice that much life instead.\nIf you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+      "variants": [
+        "gain_0",
+        "gain_1",
+        "gain_other_0",
+        "gain_other_1",
+        "outside_draw_0",
+        "outside_draw_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

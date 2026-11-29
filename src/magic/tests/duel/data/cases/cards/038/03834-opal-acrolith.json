@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Opal Acrolith",
+  "csvid": 3834,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3834,
+        "predicate": "creature",
+        "power": 2,
+        "toughness": 4,
+        "subtype": "Soldier",
+        "printed_mana_cost": "{2}{W}"
+      },
+      "oracle_text": "Whenever an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 2/4 Soldier creature.\n{0}: This permanent becomes an enchantment.",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "reset_0"
+      ]
+    }
+  ]
+}

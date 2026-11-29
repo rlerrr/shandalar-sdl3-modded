@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "card": "Loam Lion",
+  "csvid": 10795,
+  "recipes": [
+    {
+      "family": "permanent_condition_stat_rules",
+      "version": 2,
+      "params": {
+        "csvid": 10795,
+        "printed_cost": "{W}",
+        "whole_clauses": [
+          "This creature gets +1/+2 as long as you control a Forest."
+        ],
+        "effect": "forest_bonus",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature gets +1/+2 as long as you control a Forest.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "absent_0",
+        "absent_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_kind_0",
+        "wrong_kind_1",
+        "enabler_hand_0",
+        "enabler_hand_1",
+        "enabler_grave_0",
+        "enabler_grave_1",
+        "enabler_tapped_0",
+        "enabler_tapped_1",
+        "many_0",
+        "many_1",
+        "enabler_added_0",
+        "enabler_added_1",
+        "enabler_bounced_0",
+        "enabler_bounced_1",
+        "enabler_replayed_0",
+        "enabler_replayed_1",
+        "enabler_destroyed_0",
+        "enabler_destroyed_1",
+        "enabler_control_return_0",
+        "enabler_control_return_1",
+        "source_bounce_replay_0",
+        "source_bounce_replay_1",
+        "source_control_return_0",
+        "source_control_return_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "pending_remove_0",
+        "pending_remove_1",
+        "dual_taiga_0",
+        "dual_taiga_1",
+        "wrong_land_subtype_0",
+        "wrong_land_subtype_1"
+      ]
+    }
+  ]
+}

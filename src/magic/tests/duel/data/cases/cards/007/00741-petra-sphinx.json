@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Petra Sphinx",
+  "csvid": 741,
+  "recipes": [
+    {
+      "family": "named_and_typed_library_reveal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 741,
+        "mana_cost": "{2}{W}{W}{W}"
+      },
+      "oracle_text": "{T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. If it doesn't, the player puts it into their graveyard.",
+      "variants": [
+        "named_match_0",
+        "named_miss_0",
+        "land_match_0",
+        "empty_library_0",
+        "short_one_0",
+        "cross_owner_1",
+        "sick_0",
+        "tapped_0",
+        "short_cast_0",
+        "countered_0",
+        "source_lost_0",
+        "current_library_0",
+        "put_not_draw_0"
+      ]
+    }
+  ]
+}

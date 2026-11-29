@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Fire Ants",
+  "csvid": 3769,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3769,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "{T}: This creature deals 1 damage to each other creature without flying.",
+      "variants": [
+        "both_seats_0",
+        "both_seats_1",
+        "source_removed_0",
+        "source_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

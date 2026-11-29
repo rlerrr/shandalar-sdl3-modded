@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Thought Erasure",
+  "csvid": 19504,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 19504,
+        "cost": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.\nSurveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+      "variants": [
+        "discard_mill_0",
+        "discard_mill_1",
+        "discard_keep_0",
+        "discard_keep_1",
+        "empty_target_mill_0",
+        "empty_target_mill_1",
+        "land_only_mill_0",
+        "land_only_mill_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

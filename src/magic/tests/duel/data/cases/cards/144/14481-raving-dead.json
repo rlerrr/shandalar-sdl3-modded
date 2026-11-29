@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Raving Dead",
+  "csvid": 14481,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14481,
+        "cost": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Deathtouch\nAt the beginning of combat on your turn, choose an opponent at random. This creature attacks that player this combat if able.\nWhenever this creature deals combat damage to a player, that player loses half their life, rounded down.",
+      "variants": [
+        "half_life_0",
+        "half_life_1",
+        "must_attack_0",
+        "must_attack_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

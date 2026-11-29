@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Sangromancer",
+  "csvid": 11518,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11518,
+        "source_cost": "{2}{B}{B}",
+        "whole_clauses": [
+          "Flying",
+          "Whenever a creature an opponent controls dies, you may gain 3 life.",
+          "Whenever an opponent discards a card, you may gain 3 life."
+        ],
+        "model": "whole_death_reward_11518"
+      },
+      "oracle_text": "Flying\nWhenever a creature an opponent controls dies, you may gain 3 life.\nWhenever an opponent discards a card, you may gain 3 life.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "discard_0",
+        "discard_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

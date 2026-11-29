@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Avarice Amulet",
+  "csvid": 14072,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14072,
+        "source_cost": "{4}",
+        "whole_clauses": [
+          "Equipped creature gets +2/+0 and has vigilance and \"At the beginning of your upkeep, draw a card.\"",
+          "Whenever equipped creature dies, target opponent gains control of this Equipment.",
+          "Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+        ],
+        "model": "whole_pinned_equipment_death_zone_lifecycle"
+      },
+      "oracle_text": "Equipped creature gets +2/+0 and has vigilance and \"At the beginning of your upkeep, draw a card.\"\nWhenever equipped creature dies, target opponent gains control of this Equipment.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "upkeep_0",
+        "upkeep_1",
+        "foreign_upkeep_0",
+        "foreign_upkeep_1",
+        "vigilance_0",
+        "vigilance_1",
+        "death_transfer_0",
+        "death_transfer_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

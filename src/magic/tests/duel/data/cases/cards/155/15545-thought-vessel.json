@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Thought Vessel",
+  "csvid": 15545,
+  "recipes": [
+    {
+      "family": "maximum_hand_size_static_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15545,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "You have no maximum hand size.\n{T}: Add {C}.",
+      "variants": [
+        "limit_1",
+        "below_seven_1",
+        "large_hand_1",
+        "opponent_scope_0",
+        "source_lost_1",
+        "mana_0",
+        "mana_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Gruesome Slaughter",
+  "csvid": 15341,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 15341,
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "Until end of turn, colorless creatures you control gain \"{T}: This creature deals damage equal to its power to target creature.\"",
+      "variants": [
+        "own_golem_0",
+        "own_golem_1",
+        "own_devoid_0",
+        "own_devoid_1",
+        "power_changes_0",
+        "power_changes_1",
+        "colored_illegal_0",
+        "colored_illegal_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "fresh_provider_0",
+        "fresh_provider_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

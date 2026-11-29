@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Blood Reckoning",
+  "csvid": 12544,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12544,
+        "mana_cost": "{3}{B}",
+        "mechanism": "per_attacker_controller_life_loss"
+      },
+      "oracle_text": "Whenever a creature attacks you or a planeswalker you control, that creature's controller loses 1 life.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "own_attack_0",
+        "own_attack_1",
+        "zero_0",
+        "zero_1",
+        "creature_removed_0",
+        "creature_removed_1",
+        "fogged_0",
+        "fogged_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

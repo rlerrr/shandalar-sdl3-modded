@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "War-Name Aspirant",
+  "csvid": 14426,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14426,
+        "mana_cost": "{1}{R}",
+        "mechanism": "raid",
+        "printed_type": "Creature — Human Warrior"
+      },
+      "oracle_text": "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn.\nThis creature can't be blocked by creatures with power 1 or less.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "no_attack_0",
+        "no_attack_1",
+        "block_one_0",
+        "block_one_1",
+        "block_two_0",
+        "block_two_1",
+        "removed_attacker_0",
+        "removed_attacker_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

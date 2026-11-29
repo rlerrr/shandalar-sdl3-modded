@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Hagra Diabolist",
+  "csvid": 10560,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 10560,
+        "printed_cost": "{4}{B}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "own_target_0",
+        "decline_0",
+        "loss_unprevented_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "loss_unprevented_1"
+      ],
+      "oracle_text": "Whenever this creature or another Ally you control enters, you may have target player lose life equal to the number of Allies you control."
+    }
+  ]
+}

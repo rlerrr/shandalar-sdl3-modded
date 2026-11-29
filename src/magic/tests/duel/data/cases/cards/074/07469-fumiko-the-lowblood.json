@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Fumiko the Lowblood",
+  "csvid": 7469,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7469,
+        "mana_cost": "{2}{R}{R}",
+        "mechanism": "variable_bushido_required_opponents"
+      },
+      "oracle_text": "Fumiko has bushido X, where X is the number of attacking creatures. (Whenever this creature blocks or becomes blocked, it gets +X/+X until end of turn.)\nCreatures your opponents control attack each combat if able.",
+      "variants": [
+        "blocked_one_0",
+        "blocked_one_1",
+        "blocked_three_0",
+        "blocked_three_1",
+        "blocking_three_0",
+        "blocking_three_1",
+        "required_exclusions_0",
+        "required_exclusions_1",
+        "owner_not_required_0",
+        "owner_not_required_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

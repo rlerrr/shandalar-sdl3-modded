@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Energy Bolt",
+  "csvid": 2465,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 2465,
+        "source_cost": "{X}{R}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Energy Bolt deals X damage to target player or planeswalker.",
+          "• Target player gains X life."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Energy Bolt deals X damage to target player or planeswalker.\n• Target player gains X life.",
+      "variants": [
+        "damage_own_0",
+        "damage_own_1",
+        "damage_foe_0",
+        "damage_foe_1",
+        "gain_own_0",
+        "gain_own_1",
+        "gain_foe_0",
+        "gain_foe_1",
+        "walker_0",
+        "walker_1",
+        "lost_walker_0",
+        "lost_walker_1",
+        "xzero_0",
+        "xzero_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Words of Waste",
+  "csvid": 6328,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 6328,
+        "printed_mana": "{2}{B}",
+        "rules": "{1}: The next time you would draw a card this turn, each opponent discards a card instead."
+      },
+      "oracle_text": "{1}: The next time you would draw a card this turn, each opponent discards a card instead.",
+      "variants": [
+        "one_draw_0",
+        "one_draw_1",
+        "two_draws_0",
+        "two_draws_1",
+        "expired_0",
+        "expired_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

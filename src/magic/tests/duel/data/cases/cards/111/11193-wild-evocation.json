@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Wild Evocation",
+  "csvid": 11193,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 11193,
+        "printed_mana": "{5}{R}",
+        "rules": "At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able."
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player reveals a card at random from their hand. If it's a land card, the player puts it onto the battlefield. Otherwise, the player casts it without paying its mana cost if able.",
+      "variants": [
+        "both_lands_0",
+        "both_lands_1",
+        "both_creatures_0",
+        "both_creatures_1",
+        "both_spells_0",
+        "both_spells_1"
+      ]
+    }
+  ]
+}

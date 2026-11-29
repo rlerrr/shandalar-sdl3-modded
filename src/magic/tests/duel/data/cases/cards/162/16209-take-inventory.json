@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Take Inventory",
+  "csvid": 16209,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16209,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Draw a card, then draw cards equal to the number of cards named Take Inventory in your graveyard.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "foe_only_0",
+        "foe_only_1",
+        "nonmatching_0",
+        "nonmatching_1",
+        "two_casts_0",
+        "two_casts_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

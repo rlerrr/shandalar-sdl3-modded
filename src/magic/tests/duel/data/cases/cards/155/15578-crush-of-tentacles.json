@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Crush of Tentacles",
+  "csvid": 15578,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15578,
+        "kind": "surge",
+        "printed_cost": "{4}{U}{U}",
+        "normal_mana": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Surge {3}{U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nReturn all nonland permanents to their owners' hands. If this spell's surge cost was paid, create an 8/8 blue Octopus creature token."
+        ]
+      },
+      "oracle_text": "Surge {3}{U}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nReturn all nonland permanents to their owners' hands. If this spell's surge cost was paid, create an 8/8 blue Octopus creature token.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "normal_1",
+        "surge_0",
+        "surge_normal_0",
+        "surge_choice_0",
+        "foe_cast_0",
+        "prior_countered_0",
+        "token_type_0"
+      ]
+    }
+  ]
+}

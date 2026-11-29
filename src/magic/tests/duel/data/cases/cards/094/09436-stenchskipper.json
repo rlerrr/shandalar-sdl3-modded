@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 9436,
+  "card": "Stenchskipper",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9436,
+        "printed_cost": "{3}{B}",
+        "payment": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "Flying\nAt the beginning of the end step, if you control no Goblins, sacrifice this creature.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of the end step, if you control no Goblins, sacrifice this creature.",
+      "variants": [
+        "goblin_0",
+        "goblin_1",
+        "none_0",
+        "none_1",
+        "foreign_goblin_0",
+        "foreign_goblin_1",
+        "kindred_0",
+        "kindred_1",
+        "last_removed_0",
+        "last_removed_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "flight_0",
+        "flight_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

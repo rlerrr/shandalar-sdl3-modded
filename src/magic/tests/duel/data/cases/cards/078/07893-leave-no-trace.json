@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Leave No Trace",
+  "csvid": 7893,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7893,
+        "printed_cost": "{1}{W}",
+        "whole_clauses": [
+          "Radiance \u2014 Destroy target enchantment and each other enchantment that shares a color with it."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "Radiance \u2014 Destroy target enchantment and each other enchantment that shares a color with it.",
+      "variants": [
+        "radiance_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "short_generic_0",
+        "colorless_0",
+        "multicolor_0",
+        "countered_0",
+        "radiance_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "short_generic_1",
+        "colorless_1",
+        "multicolor_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

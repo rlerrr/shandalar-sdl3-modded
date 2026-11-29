@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 13668,
+  "card": "Aspect of Hydra",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 13668,
+        "model": "own_BF_G_symbols_target_pump_until_EOT",
+        "printed_cost": "{G}",
+        "base": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "Target creature gets +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Target creature gets +X/+X until end of turn, where X is your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+      "variants": [
+        "combat_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "many_0",
+        "foe_target_0",
+        "removed_pips_response_0",
+        "added_pips_response_0",
+        "target_left_0",
+        "color_change_0",
+        "combat_1"
+      ]
+    }
+  ]
+}

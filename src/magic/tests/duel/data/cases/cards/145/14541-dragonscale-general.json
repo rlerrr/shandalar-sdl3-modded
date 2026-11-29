@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 14541,
+  "card": "Dragonscale General",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 14541,
+        "printed_cost": "{3}{W}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "ability": "At the beginning of your end step, bolster X, where X is the number of tapped creatures you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)",
+        "keywords": [
+          "Bolster"
+        ]
+      },
+      "oracle_text": "At the beginning of your end step, bolster X, where X is the number of tapped creatures you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)",
+      "variants": [
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "zero_0",
+        "zero_1",
+        "foe_only_0",
+        "foe_only_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

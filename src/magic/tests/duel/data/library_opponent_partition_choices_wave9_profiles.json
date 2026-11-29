@@ -1,0 +1,815 @@
+{
+  "sources": {
+    "Fact or Fiction": {
+      "oracle": {
+        "oracle_id": "437b2dab-15e0-4b9a-a204-58622d37a3b3",
+        "name": "Fact or Fiction",
+        "oracle_text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/41/fact-or-fiction?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4996,
+        "iid": 3233,
+        "name": "Fact or Fiction",
+        "handler": "manalinkeh_card_fact_or_fiction",
+        "kind": "card"
+      }
+    },
+    "Guided Passage": {
+      "oracle": {
+        "oracle_id": "f4b30f6c-09ac-407e-9c72-da64d212ce93",
+        "name": "Guided Passage",
+        "oracle_text": "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.",
+        "mana_cost": "{G}{U}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/224/guided-passage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5381,
+        "iid": 4304,
+        "name": "Guided Passage",
+        "handler": "manalinkeh_card_guided_passage",
+        "kind": "card"
+      }
+    },
+    "Murmurs from Beyond": {
+      "oracle": {
+        "oracle_id": "1e8be8b4-f7be-49cb-b32e-d92015dea7a2",
+        "name": "Murmurs from Beyond",
+        "oracle_text": "Reveal the top three cards of your library. An opponent chooses one of them. Put that card into your graveyard and the rest into your hand.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant \u2014 Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmd/53/murmurs-from-beyond?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7700,
+        "iid": 6393,
+        "name": "Murmurs from Beyond",
+        "handler": "manalinkeh_card_murmurs_from_beyond",
+        "kind": "card"
+      }
+    },
+    "Steam Augury": {
+      "oracle": {
+        "oracle_id": "0aa556a6-66aa-42f1-ba41-0001e10c20a4",
+        "name": "Steam Augury",
+        "oracle_text": "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.",
+        "mana_cost": "{2}{U}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c15/233/steam-augury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13561,
+        "iid": 9333,
+        "name": "Steam Augury",
+        "handler": "manalinkeh_card_steam_augury",
+        "kind": "card"
+      }
+    },
+    "Epiphany at the Drownyard": {
+      "oracle": {
+        "oracle_id": "33befbd6-56ac-45a7-a4d0-448167162707",
+        "name": "Epiphany at the Drownyard",
+        "oracle_text": "Reveal the top X plus one cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.",
+        "mana_cost": "{X}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/59/epiphany-at-the-drownyard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15803,
+        "iid": 15875,
+        "name": "Epiphany at the Drownyard",
+        "handler": "manalinkeh_card_epiphany_at_the_drownyard",
+        "kind": "card"
+      }
+    },
+    "Fortune's Favor": {
+      "oracle": {
+        "oracle_id": "9baff93e-4ef9-404d-884b-f651a11f3742",
+        "name": "Fortune's Favor",
+        "oracle_text": "Target opponent looks at the top four cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/61/fortunes-favor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16101,
+        "iid": 16192,
+        "name": "Fortune's Favor",
+        "handler": "manalinkeh_card_fortunes_favor",
+        "kind": "card"
+      }
+    },
+    "Thran Tome": {
+      "oracle": {
+        "oracle_id": "78d2a3fd-864c-49f3-b531-c71dc3b35977",
+        "name": "Thran Tome",
+        "oracle_text": "{5}, {T}: Reveal the top three cards of your library. Target opponent chooses one of those cards. Put that card into your graveyard, then draw two cards.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wth/160/thran-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3051,
+        "iid": 9945,
+        "name": "Thran Tome",
+        "handler": "manalinkeh_card_thran_tome",
+        "kind": "card"
+      }
+    },
+    "Manifold Insights": {
+      "oracle": {
+        "oracle_id": "9c793037-6ba8-400a-b24d-6032141e8dae",
+        "name": "Manifold Insights",
+        "oracle_text": "Reveal the top ten cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/44/manifold-insights?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16617,
+        "iid": 16708,
+        "name": "Manifold Insights",
+        "handler": "manalinkeh_card_manifold_insights",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Citadel": {
+      "oracle": {
+        "oracle_id": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+        "name": "Darksteel Citadel",
+        "oracle_text": "Indestructible\n{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Artifact Land",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/285/darksteel-citadel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6870,
+        "iid": 2248,
+        "name": "Darksteel Citadel",
+        "handler": "manalinkeh_card_darksteel_citadel",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ivory Mask": {
+      "oracle": {
+        "oracle_id": "028bc726-0e86-4c53-9648-625153ae4b01",
+        "name": "Ivory Mask",
+        "oracle_text": "You have shroud. (You can't be the target of spells or abilities.)",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/23/ivory-mask?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1064,
+        "iid": 4976,
+        "name": "Ivory Mask",
+        "handler": "manalinkeh_card_ivory_mask",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "4996": {
+      "cost": "{3}{U}",
+      "protocol": "effect_fof(caster,caster,5,TUTOR_GRAVE). separate_into_two_piles(opponent) repeatedly shows pile0: numeric live slot toggles membership; Cancel ends division. Human choose_between_two_piles clicks any real offered slot to toggle between displayed piles; Cancel accepts the currently displayed pile. AI choice/division bypasses those controls, with a real HUMAN informational notice after an AI choice.",
+      "receipts": "Paid3U; original min(5,size) prefix partitioned into own hand/grave, untouched suffix and no draw/shuffle; caster1 human opponent can split a short four-card homogeneous prefix into equal identical piles so either uncontrolled AI selection has the same required multiset. Empty/single-card cases and actual counter/no-effect/replay.",
+      "risks_and_holds": "Do not prescribe a heterogeneous AI division or which of two unequal piles the AI selects. Actor0 positive multi-card division may use aggregate conservation plus human selected-offer receipts; exact outcomes must be independent of autonomous splitter policy. Dummy pile placeholders are actual iid_draw_a_card slots, so use real numeric slot toggles rather than a fabricated CSVID, and do not treat the placeholder-punctuated offered list as complete pile membership."
+    },
+    "13561": {
+      "cost": "{2}{U}{R}",
+      "protocol": "effect_fof(caster,opponent,5,TUTOR_GRAVE) reverses the same real separator/chooser roles. Human caster0 can explicitly form equal identical piles; the opponent may pick either with equal Oracle-required result. Caster1/opponent0 can exercise the human actual pile selection on single-card/empty alternatives without forcing a native multi-card AI division.",
+      "receipts": "Paid2UR, two distinct roles, exact owner hand/grave partition/untouched suffix and no draw; both human pile alternatives where a real offer exists; counter/short/replay.",
+      "risks_and_holds": "Actual AI role is not a scripted optional trigger. Heterogeneous unequal-pile AI outcomes remain held; never turn current value heuristics into Oracle expectations."
+    },
+    "15803": {
+      "cost": "{X}{U}",
+      "protocol": "True ordinary numeric X; printed XU fee independent of the min(deck_count,X+1) reveal bound; same effect_fof roles as Steam Augury. X3 on four real homogeneous cards permits an explicitly human-created2/2 partition. X0 still reveals one card and supports a real single-card/empty pile choice.",
+      "receipts": "XU fee/residual, original X+1 membership, zero-X still one revealed card, short/empty libraries without a draw loss, exact hand/grave/suffix, countered/replay.",
+      "risks_and_holds": "No second declared-X intent or invented pile API. Actor1 heterogeneous partition strategy is unoffered and held; large-X VLA/resource limits are not normalized into a smaller chosenX."
+    },
+    "16101": {
+      "cost": "{3}{U}",
+      "protocol": "Target opponent is the only opposite seat in this driver; native callback has no target-player selection and uses basic_spell. Actual opponent new_select_a_card chooses face-down members from bounded top4; human caster selects face-up by a real offered-card click or the alternate pile by Cancel. A real final show_deck acknowledgement goes to the opponent.",
+      "receipts": "Paid3U, actual owner hand/grave partition of min4 and suffix. Human0 selection contrasts both piles after source-offered splitter choices; caster1 uses a human0-created equal identical2/2 partition, making either native pile selection equivalent. Empty and short nonterminal library controls.",
+      "risks_and_holds": "Never add an unoffered choose_player. Other multiplayer target choice, true concealed GUI visibility and player-target protection interaction are explicit gaps. Source caster0 limits the opponent splitter loop early; only actually offered legal partitions can be selected. Caster1 unequal-pile native value/random strategy is held; no forced Accept/decline. Dummy hidden information is not used as an observable Oracle identity."
+    },
+    "7700": {
+      "cost": "{2}{U}",
+      "protocol": "Actual Arcane wrapper; own reveal informational ACK then mandatory new_global_tutor(opponent,caster,deck,grave,1) with bounded top3. Source moves every remaining revealed card into caster hand; this is not draw. Use the actual opponent named zone-card decision, not a player target or caster card choice.",
+      "receipts": "Paid2U, selected original top3 card to owner grave and every other revealed card to owner hand; distinct real identities and untouched suffix; one/zero-card prefixes, countered/replay and correct Arcane source disposal.",
+      "risks_and_holds": "New_global_tutor may reveal its chosen card through the existing informational-notice policy; actual ACK cardinality needs first capture. No substitute draw receipts or forced autonomous AI choice. Splice is not printed on Murmurs and is not fabricated."
+    },
+    "5381": {
+      "cost": "{G}{U}{R}",
+      "protocol": "Actual sequential mandatory new_select_a_card(opponent,caster,deck) roles: Creature, Land, then noncreature/nonland, guarded by actual available typed matches. Each selected card is really removed into caster hand; a single real shuffle follows. Opponent choices use existing named zone picks and optional read-only legal-mask observer.",
+      "receipts": "PaidURG, exact one real creature/land/other eligible hand choice from the original library; missing-type and disjoint wrong-type/foreign-library negatives; actual remaining multiset, owner hand and shuffle counter including empty remainder perCR701.24d. Printed reveals represented by real offered IDs, not a false visual privacy claim.",
+      "risks_and_holds": "No phantom picker for an absent type. Artifact-creature belongs to Creature; artifact-land belongs to Land; noncreature/nonland branch excludes both. Source does not explicitly show_deck the whole library first, so public-reveal notification visibility remains an observer gap rather than inferred zone movement."
+    },
+    "3051": {
+      "cost": "{4}",
+      "protocol": "Real paid artifact4 entry, then5 generic plus tap as activation cost. GAA_CAN_ONLY_TARGET_OPPONENT assigns the only legal opponent automatically; no phantom choose_player. At resolution that opponent selects one original top3 card with the actual typed-deck choice, then the source really draws2.",
+      "receipts": "Real source card/tap, immediate exact5 payment and stack1, no payment/tap when unaffordable/already tapped, selected owner grave identity, two actual drawn cards and untouched suffix; own/opposing turn, source departure while ability pending, natural untap/replay.",
+      "risks_and_holds": "Printed draw2 remains2 when the initial library has fewer than3; source instead draws remaining reveal count, a prospective rule defect only after capture. Terminal one/zero-card draw-overflow cases stay held under current exit-only observer; use adequate nonterminal library for primary controls. Do not model put-to-hand as draw or a legal AI choice as mandated identity."
+    },
+    "16617": {
+      "cost": "{2}{U}",
+      "protocol": "Both actual top10 informational show_deck ACKs occur in absolute player0 then1 order. If any looked nonland exists, the opponent chooses one mandatory eligible named card using new_global_tutor; remove it to caster hand and use real random-bottom helper on the rest.",
+      "receipts": "Paid2U, actual bounded original top10, one chosen nonland with opponent/caster roles intact, all-land no-picker negative, untouched suffix before a random-bottom multiset block, no draw/no full-library shuffle, zero/short/replay.",
+      "risks_and_holds": "Two-player driver has exactly one opponent. Arbitrary multiplayer turn-order/distinct choices remain explicit. Random bottom order cannot be a prescribed permutation. Do not queue a nonland selector when no eligible nonland exists."
+    }
+  },
+  "actor_variant_holds": [
+    {
+      "csvid": 4996,
+      "mode": "balanced",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 4996,
+      "mode": "one_pile0",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 4996,
+      "mode": "one_pile1",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 13561,
+      "mode": "balanced",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 13561,
+      "mode": "one_pile0",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 13561,
+      "mode": "one_pile1",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 15803,
+      "mode": "balanced",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 15803,
+      "mode": "short_library",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 15803,
+      "mode": "x0_pile0",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 15803,
+      "mode": "x0_pile1",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 16101,
+      "mode": "balanced",
+      "excluded_actors": [
+        0
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 16101,
+      "mode": "face_down",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    },
+    {
+      "csvid": 16101,
+      "mode": "face_up",
+      "excluded_actors": [
+        1
+      ],
+      "reason": "Native role/outcome is unoffered; preserve whole Oracle without prescribing one allowed AI strategy."
+    }
+  ],
+  "capability_holds": {
+    "AI": "Unequal or heterogeneous AI split/selection outcomes are not prescribed. Human-created equal identical piles or explicit single-card human choices have exact independent outcomes; full-five uses only mandated per-CSVID combined hand/grave conservation.",
+    "hidden_information": "Actual numeric offered pile-slot actions and final owner zones are exercised, not arbitrary private GUI visibility. Native dummy placeholders are not fabricated card references.",
+    "targeting": "Fortune has no native choose_player offer. The only opponent path and actual affordable protected-opponent rejection are separate tests; no unoffered target input.",
+    "terminal": "No unqualified draw-loss result normalization. All six pilots put cards into hand rather than draw; Thran terminal draw drafts belong to the held follower scope.",
+    "protocol": "Native pile ACK cardinality and optional cancellation must be confirmed by actual first capture; no unused/strategy/harness baselines or guessed repeat intents.",
+    "multiplayer": "Two seats only; arbitrary multiplayer opponent/order/hidden information remains explicitly unobserved."
+  },
+  "follower_capability_holds": {
+    "artifact": "Thran actually pays4/casts/resolves/binds before real5+tap activation. Pure-Artifact raw EVENT_CAN_CAST preflight is omitted as unsupported; no printed cost or effect is changed.",
+    "pending_activation": "A paid Disenchant uses the existing duration model ordinary-cast instant-response path while an activation is pending, then full resolution drains both. No pending-spell-only cast_response adapter is substituted.",
+    "draw": "Thran draws2 after actual opponent grave selection. Terminal zero/one-card draw drafts remain held, never normalized to the native remaining reveal count.",
+    "random_bottom": "Manifold literal informational ACK order is0 then1, followed only by an actually eligible opposite-seat nonland choice. Random remainder uses exact multiset/count plus exact untouched suffix at the front, with shuffle_count0.",
+    "multiplayer": "Exactly one real opposing chooser is modeled. No arbitrary multiplayer/hidden GUI claim or uncontrolled strategy expectation."
+  }
+}

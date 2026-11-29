@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Needle Specter",
+  "csvid": 9830,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9830,
+        "cost": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals combat damage to a player, that player discards that many cards.",
+      "variants": [
+        "one_card_0",
+        "one_card_1",
+        "short_hand_0",
+        "short_hand_1",
+        "wither_contact_0",
+        "wither_contact_1",
+        "blocked_survive_0",
+        "blocked_survive_1",
+        "noncombat_0",
+        "noncombat_1",
+        "other_attacker_0",
+        "other_attacker_1"
+      ]
+    }
+  ]
+}

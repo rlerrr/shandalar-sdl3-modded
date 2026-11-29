@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Mnemonic Sliver",
+  "csvid": 3205,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 3205,
+        "printed_mana": "{2}{U}",
+        "rules": "All Slivers have \"{2}, Sacrifice this permanent: Draw a card.\""
+      },
+      "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: Draw a card.\"",
+      "variants": [
+        "self_cost_0",
+        "self_cost_1",
+        "other_cost_0",
+        "opposing_grant_0",
+        "opposing_grant_1",
+        "unfunded_0",
+        "unfunded_1",
+        "non_sliver_0",
+        "non_sliver_1"
+      ]
+    }
+  ]
+}

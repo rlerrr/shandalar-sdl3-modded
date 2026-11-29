@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Electrolyze",
+  "csvid": 1552,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 1552,
+        "source_cost": "{1}{U}{R}",
+        "whole_clauses": [
+          "Electrolyze deals 2 damage divided as you choose among one or two targets.",
+          "Draw a card."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Electrolyze deals 2 damage divided as you choose among one or two targets.\nDraw a card.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "split_0",
+        "split_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "own_target_0",
+        "own_target_1",
+        "lost_first_0",
+        "lost_first_1",
+        "lost_all_0",
+        "lost_all_1",
+        "offturn_0",
+        "offturn_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

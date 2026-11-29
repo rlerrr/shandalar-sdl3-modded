@@ -1,0 +1,1099 @@
+{
+  "sources": {
+    "Cathedral of War": {
+      "oracle": {
+        "oracle_id": "5ff647e4-730a-498f-8f2c-5bd64d5a9780",
+        "name": "Cathedral of War",
+        "oracle_text": "This land enters tapped.\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Exalted"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/221/cathedral-of-war?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12549,
+        "iid": 1553,
+        "name": "Cathedral of War",
+        "handler": "manalinkeh_card_cathedral_of_war",
+        "kind": "card"
+      }
+    },
+    "Sublime Archangel": {
+      "oracle": {
+        "oracle_id": "b5479c97-df19-49c7-b305-7a0336fd1cb3",
+        "name": "Sublime Archangel",
+        "oracle_text": "Flying\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nOther creatures you control have exalted. (If a creature has multiple instances of exalted, each triggers separately.)",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Exalted"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/38/sublime-archangel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12624,
+        "iid": 9476,
+        "name": "Sublime Archangel",
+        "handler": "manalinkeh_card_sublime_archangel",
+        "kind": "card"
+      }
+    },
+    "Fumiko the Lowblood": {
+      "oracle": {
+        "oracle_id": "cba58942-b98c-45aa-8651-7dc666e31c93",
+        "name": "Fumiko the Lowblood",
+        "oracle_text": "Fumiko has bushido X, where X is the number of attacking creatures. (Whenever this creature blocks or becomes blocked, it gets +X/+X until end of turn.)\nCreatures your opponents control attack each combat if able.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Legendary Creature — Human Samurai",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/152/fumiko-the-lowblood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7469,
+        "iid": 3675,
+        "name": "Fumiko the Lowblood",
+        "handler": "manalinkeh_card_fumiko_the_lowblood",
+        "kind": "card"
+      }
+    },
+    "Kentaro, the Smiling Cat": {
+      "oracle": {
+        "oracle_id": "bfaf20a7-a11c-4f57-8eb6-b03b5223704d",
+        "name": "Kentaro, the Smiling Cat",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nYou may pay {X} rather than pay the mana cost for Samurai spells you cast, where X is that spell's mana value.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Legendary Creature — Human Samurai",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/13/kentaro-the-smiling-cat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7503,
+        "iid": 5224,
+        "name": "Kentaro, the Smiling Cat",
+        "handler": "manalinkeh_card_kentaro_the_smiling_cat",
+        "kind": "card"
+      }
+    },
+    "Konda's Hatamoto": {
+      "oracle": {
+        "oracle_id": "6c076776-f497-4abf-ab06-f551768cffae",
+        "name": "Konda's Hatamoto",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nAs long as you control a legendary Samurai, this creature gets +1/+2 and has vigilance. (Attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Samurai",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/31/kondas-hatamoto?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7289,
+        "iid": 5349,
+        "name": "Konda's Hatamoto",
+        "handler": "manalinkeh_card_kondas_hatamoto",
+        "kind": "card"
+      }
+    },
+    "Samurai of the Pale Curtain": {
+      "oracle": {
+        "oracle_id": "6df6e834-1917-4bf4-b0b7-09834bf90fb2",
+        "name": "Samurai of the Pale Curtain",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nIf a permanent would be put into a graveyard, exile it instead.",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature — Fox Samurai",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/43/samurai-of-the-pale-curtain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7366,
+        "iid": 8203,
+        "name": "Samurai of the Pale Curtain",
+        "handler": "manalinkeh_card_samurai_of_the_pale_courtain",
+        "kind": "card"
+      }
+    },
+    "Takeno, Samurai General": {
+      "oracle": {
+        "oracle_id": "f995e0cc-b2bd-41c3-8c08-c8873312cebe",
+        "name": "Takeno, Samurai General",
+        "oracle_text": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)\nEach other Samurai creature you control gets +1/+1 for each point of bushido it has.",
+        "mana_cost": "{5}{W}",
+        "type_line": "Legendary Creature — Human Samurai",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/46/takeno-samurai-general?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7400,
+        "iid": 9675,
+        "name": "Takeno, Samurai General",
+        "handler": "manalinkeh_card_takeno_samurai_general",
+        "kind": "card"
+      }
+    },
+    "Pentarch Paladin": {
+      "oracle": {
+        "oracle_id": "f27f91fb-009a-4cbd-858e-15db88b65b9f",
+        "name": "Pentarch Paladin",
+        "oracle_text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\nAs this creature enters, choose a color.\n{W}{W}, {T}: Destroy target permanent of the chosen color.",
+        "mana_cost": "{2}{W}{W}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flanking"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/32/pentarch-paladin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8628,
+        "iid": 7076,
+        "name": "Pentarch Paladin",
+        "handler": "manalinkeh_card_pentarch_paladin",
+        "kind": "card"
+      }
+    },
+    "Frenzy Sliver": {
+      "oracle": {
+        "oracle_id": "d512d4ae-5db3-4fe5-8017-6a942004712d",
+        "name": "Frenzy Sliver",
+        "oracle_text": "All Sliver creatures have frenzy 1. (Whenever a Sliver attacks and isn't blocked, it gets +1/+0 until end of turn.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fut/85/frenzy-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8930,
+        "iid": 3640,
+        "name": "Frenzy Sliver",
+        "handler": "manalinkeh_card_frenzy_sliver",
+        "kind": "card"
+      }
+    },
+    "Virulent Sliver": {
+      "oracle": {
+        "oracle_id": "767c896d-4ff6-4cd4-b3a4-80179e84e1cd",
+        "name": "Virulent Sliver",
+        "oracle_text": "All Sliver creatures have poisonous 1. (Whenever a Sliver deals combat damage to a player, that player gets a poison counter. A player with ten or more poison counters loses the game.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/246/virulent-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9050,
+        "iid": 10624,
+        "name": "Virulent Sliver",
+        "handler": "manalinkeh_card_virulent_sliver",
+        "kind": "card"
+      }
+    },
+    "Legion Loyalist": {
+      "oracle": {
+        "oracle_id": "560a5452-0dc3-421d-bf16-8843a35dae6f",
+        "name": "Legion Loyalist",
+        "oracle_text": "Haste\nBattalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Battalion",
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/97/legion-loyalist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12993,
+        "iid": 5524,
+        "name": "Legion Loyalist",
+        "handler": "manalinkeh_card_legion_loyalist",
+        "kind": "card"
+      }
+    },
+    "Tajic, Blade of the Legion": {
+      "oracle": {
+        "oracle_id": "8951d797-6356-4f27-a6de-e013216274d6",
+        "name": "Tajic, Blade of the Legion",
+        "oracle_text": "Indestructible\nBattalion — Whenever Tajic and at least two other creatures attack, Tajic gets +5/+5 until end of turn.",
+        "mana_cost": "{2}{R}{W}",
+        "type_line": "Legendary Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Indestructible",
+          "Battalion"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/171/tajic-blade-of-the-legion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13230,
+        "iid": 9670,
+        "name": "Tajic, Blade of the Legion",
+        "handler": "manalinkeh_card_tajic_blade_of_the_legion",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Accorder's Shield": {
+      "oracle": {
+        "oracle_id": "dd70d439-bd60-43d1-ac26-13b744cc4a37",
+        "name": "Accorder's Shield",
+        "oracle_text": "Equipped creature gets +0/+3 and has vigilance. (Attacking doesn't cause it to tap.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/204/accorders-shield?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11195,
+        "iid": 206,
+        "name": "Accorder's Shield",
+        "handler": "manalinkeh_card_accorder_shield",
+        "kind": "card"
+      }
+    },
+    "Amoeboid Changeling": {
+      "oracle": {
+        "oracle_id": "68865793-daeb-4c55-80cb-12853f9f96c4",
+        "name": "Amoeboid Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/51/amoeboid-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9059,
+        "iid": 393,
+        "name": "Amoeboid Changeling",
+        "handler": "manalinkeh_card_amoeboid_changeling",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Benalish Cavalry": {
+      "oracle": {
+        "oracle_id": "0bf619f9-4b19-404c-995f-f23a4b859dd4",
+        "name": "Benalish Cavalry",
+        "oracle_text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flanking"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/7/benalish-cavalry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8486,
+        "iid": 974,
+        "name": "Benalish Cavalry",
+        "handler": "manalinkeh_card_benalish_cavalry",
+        "kind": "card"
+      }
+    },
+    "Devoted Retainer": {
+      "oracle": {
+        "oracle_id": "54970935-b3d3-4f65-a262-c4975f2787e5",
+        "name": "Devoted Retainer",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Samurai",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/7/devoted-retainer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7194,
+        "iid": 2497,
+        "name": "Devoted Retainer",
+        "handler": "manalinkeh_card_devoted_retainer",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Doom Blade": {
+      "oracle": {
+        "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa",
+        "name": "Doom Blade",
+        "oracle_text": "Destroy target nonblack creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/576/doom-blade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10408,
+        "iid": 2639,
+        "name": "Doom Blade",
+        "handler": "manalinkeh_card_doom_blade",
+        "kind": "card"
+      }
+    },
+    "Fecundity": {
+      "oracle": {
+        "oracle_id": "ffa64ac6-fe55-48b8-b015-849982cd7ad8",
+        "name": "Fecundity",
+        "oracle_text": "Whenever a creature dies, that creature's controller may draw a card.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/165/fecundity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1033,
+        "iid": 3329,
+        "name": "Fecundity",
+        "handler": "manalinkeh_card_fecundity",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Konda, Lord of Eiganjo": {
+      "oracle": {
+        "oracle_id": "efea2342-bb24-472a-acfb-1b9e012af91b",
+        "name": "Konda, Lord of Eiganjo",
+        "oracle_text": "Vigilance, indestructible\nBushido 5 (Whenever this creature blocks or becomes blocked, it gets +5/+5 until end of turn.)",
+        "mana_cost": "{5}{W}{W}",
+        "type_line": "Legendary Creature — Human Samurai",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Indestructible",
+          "Bushido",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/30/konda-lord-of-eiganjo?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7287,
+        "iid": 5347,
+        "name": "Konda, Lord of Eiganjo",
+        "handler": "manalinkeh_card_konda_lord_of_eiganjo",
+        "kind": "card"
+      }
+    },
+    "Millstone": {
+      "oracle": {
+        "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+        "name": "Millstone",
+        "oracle_text": "{2}, {T}: Target player mills two cards.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/242/millstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 507,
+        "iid": 6116,
+        "name": "Millstone",
+        "handler": "manalinkeh_card_millstone",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Prodigal Pyromancer": {
+      "oracle": {
+        "oracle_id": "29b3cb3e-aeb1-43eb-8095-9f7881aa34bd",
+        "name": "Prodigal Pyromancer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/180/prodigal-pyromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1361,
+        "iid": 7402,
+        "name": "Prodigal Pyromancer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Raise the Alarm": {
+      "oracle": {
+        "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+        "name": "Raise the Alarm",
+        "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/41/raise-the-alarm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1450,
+        "iid": 7615,
+        "name": "Raise the Alarm",
+        "handler": "manalinkeh_card_raise_the_alarm",
+        "kind": "card"
+      }
+    },
+    "Sliver Construct": {
+      "oracle": {
+        "oracle_id": "7d592d5b-95cf-4416-9ade-1c23a8ba01d1",
+        "name": "Sliver Construct",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Sliver Construct",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/218/sliver-construct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13337,
+        "iid": 8922,
+        "name": "Sliver Construct",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Steel Wall": {
+      "oracle": {
+        "oracle_id": "5ccb57e1-ca94-4b5a-8e5f-b8b5e692cfb9",
+        "name": "Steel Wall",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Wall",
+        "power": "0",
+        "toughness": "4",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/3/steel-wall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1300,
+        "iid": 9342,
+        "name": "Steel Wall",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Swords to Plowshares": {
+      "oracle": {
+        "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+        "name": "Swords to Plowshares",
+        "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api"
+      },
+      "registry": {
+        "csvid": 240,
+        "iid": 9616,
+        "name": "Swords to Plowshares",
+        "handler": "manalinkeh_card_swords_to_plowshares",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "native_tokens": {
+    "Soldier": {
+      "registry": {
+        "csvid": 18822,
+        "iid": 8976,
+        "name": "Soldier",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      },
+      "producer_oracle": {
+        "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+        "name": "Raise the Alarm",
+        "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/41/raise-the-alarm?utm_source=api"
+      },
+      "derived_expectations": {
+        "csvid": 18822,
+        "power": 1,
+        "toughness": 1,
+        "color": 32,
+        "artifact": 0,
+        "token": 1
+      }
+    }
+  }
+}

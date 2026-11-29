@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 18459,
+  "card": "Memorial to Folly",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 18459,
+        "printed_cost": null,
+        "ability": "This land enters tapped.\n{T}: Add {B}.\n{2}{B}, {T}, Sacrifice this land: Return target creature card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{2}{B}, {T}, Sacrifice this land: Return target creature card from your graveyard to your hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "return_0",
+        "return_1",
+        "wrong_type_mana_0",
+        "wrong_type_mana_1"
+      ]
+    }
+  ]
+}

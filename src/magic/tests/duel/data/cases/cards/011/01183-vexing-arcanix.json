@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Vexing Arcanix",
+  "csvid": 1183,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 1183,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{3}, {T}: Target player chooses a card name, then reveals the top card of their library. If that card has the chosen name, that player puts it into their hand. Otherwise, they put it into their graveyard and this artifact deals 2 damage to them.",
+      "variants": [
+        "match_0",
+        "match_1",
+        "miss_0",
+        "miss_1",
+        "empty_0",
+        "empty_1",
+        "tapped_0",
+        "tapped_1",
+        "short_mana_0",
+        "short_mana_1",
+        "source_removed_0",
+        "source_removed_1"
+      ]
+    }
+  ]
+}

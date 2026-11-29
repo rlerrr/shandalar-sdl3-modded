@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 5896,
+  "card": "Vengeful Dreams",
+  "recipes": [
+    {
+      "family": "discard_x_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5896,
+        "printed_cost": "{W}{W}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nExile X target attacking creatures.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nExile X target attacking creatures.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "nonattacker_survives_0",
+        "nonattacker_survives_1",
+        "target_bounced_0",
+        "target_bounced_1",
+        "countered_0",
+        "countered_1",
+        "zero_no_attack_0",
+        "zero_no_attack_1"
+      ]
+    }
+  ]
+}

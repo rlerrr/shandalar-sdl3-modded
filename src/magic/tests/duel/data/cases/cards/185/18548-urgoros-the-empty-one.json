@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Urgoros, the Empty One",
+  "csvid": 18548,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18548,
+        "cost": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Urgoros deals combat damage to a player, that player discards a card at random. If the player can't, you draw a card.",
+      "variants": [
+        "discard_0",
+        "discard_1",
+        "empty_draw_0",
+        "empty_draw_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

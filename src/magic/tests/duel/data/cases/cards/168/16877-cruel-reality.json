@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Cruel Reality",
+  "csvid": 16877,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16877,
+        "printed_cost": "{5}{B}{B}",
+        "model": "creature_sacrifice"
+      },
+      "variants": [
+        "creature_sacrifice_1",
+        "creature_sacrifice_0",
+        "no_victim_0",
+        "no_victim_1",
+        "artifact_only_0",
+        "artifact_only_1",
+        "land_only_0",
+        "land_only_1",
+        "indestructible_0",
+        "indestructible_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "self_player_0",
+        "self_player_1",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_0",
+        "short_1"
+      ],
+      "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, that player sacrifices a creature or planeswalker of their choice. If the player can't, they lose 5 life."
+    }
+  ]
+}

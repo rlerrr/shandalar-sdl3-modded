@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Epitaph Golem",
+  "csvid": 15804,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15804,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "{2}: Put target card from your graveyard on the bottom of your library.",
+      "variants": [
+        "own_bottom_0",
+        "mirror_1",
+        "creature_bottom_0",
+        "creature_bottom_1",
+        "land_bottom_0",
+        "land_bottom_1",
+        "empty_library_0",
+        "empty_library_1",
+        "repeat_0",
+        "repeat_1",
+        "tapped_usable_0",
+        "tapped_usable_1",
+        "short_fee_0",
+        "short_fee_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "target_lost_0",
+        "target_lost_1",
+        "grave_shift_0",
+        "grave_shift_1",
+        "source_lost_0",
+        "source_lost_1"
+      ]
+    }
+  ]
+}

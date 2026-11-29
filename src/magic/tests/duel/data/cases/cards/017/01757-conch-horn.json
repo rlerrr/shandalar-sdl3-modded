@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Conch Horn",
+  "csvid": 1757,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 1757,
+        "printed_mana": "{2}",
+        "rules": "{1}, {T}, Sacrifice this artifact: Draw two cards, then put a card from your hand on top of your library."
+      },
+      "oracle_text": "{1}, {T}, Sacrifice this artifact: Draw two cards, then put a card from your hand on top of your library.",
+      "variants": [
+        "draw_top_0",
+        "draw_top_1",
+        "offturn_0",
+        "offturn_1",
+        "unfunded_0",
+        "unfunded_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

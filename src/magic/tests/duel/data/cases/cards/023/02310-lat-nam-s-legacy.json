@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Lat-Nam's Legacy",
+  "csvid": 2310,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2310,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Shuffle a card from your hand into your library. If you do, draw two cards at the beginning of the next turn's upkeep.",
+      "variants": [
+        "return_next_foe_upkeep_0",
+        "return_next_foe_upkeep_1",
+        "no_early_draw_0",
+        "no_early_draw_1",
+        "return_next_own_upkeep_0",
+        "return_next_own_upkeep_1",
+        "once_only_0",
+        "once_only_1",
+        "no_card_0",
+        "no_card_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

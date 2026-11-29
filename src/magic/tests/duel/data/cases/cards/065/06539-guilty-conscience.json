@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Guilty Conscience",
+  "csvid": 6539,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6539,
+        "printed_cost": "{W}",
+        "model": "host_dealt_damage_Aura_reflection"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "unblocked_0",
+        "blocked_0",
+        "noncombat_player_0",
+        "noncombat_creature_0",
+        "prevented_reflection_0",
+        "indestructible_0",
+        "other_damage_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "unblocked_1",
+        "blocked_1",
+        "noncombat_player_1",
+        "noncombat_creature_1",
+        "prevented_reflection_1",
+        "indestructible_1",
+        "other_damage_1"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage, this Aura deals that much damage to that creature."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Blight",
+  "csvid": 582,
+  "recipes": [
+    {
+      "family": "aura_upkeep_and_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 582,
+        "printed_cost": "{B}{B}",
+        "model": "land_tap_destroy"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "tap_0",
+        "foreign_tap_0",
+        "already_tapped_0",
+        "untap_only_0",
+        "other_tap_0",
+        "indestructible_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "tap_1",
+        "foreign_tap_1",
+        "already_tapped_1",
+        "untap_only_1",
+        "other_tap_1",
+        "indestructible_1"
+      ],
+      "oracle_text": "Enchant land\nWhen enchanted land becomes tapped, destroy it."
+    }
+  ]
+}

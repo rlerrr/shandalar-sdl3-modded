@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Fleshmad Steed",
+  "csvid": 13447,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13447,
+        "source_cost": "{1}{B}",
+        "whole_clauses": [
+          "Whenever another creature dies, tap this creature."
+        ],
+        "model": "whole_death_reward_13447"
+      },
+      "oracle_text": "Whenever another creature dies, tap this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "source_death_0",
+        "source_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

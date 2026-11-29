@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Slithering Shade",
+  "csvid": 8289,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 8289,
+        "pump": {
+          "delta": [
+            1,
+            1
+          ],
+          "mana": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "printed_cost": "{B}"
+        }
+      },
+      "oracle_text": "Defender (This creature can't attack.)\n{B}: This creature gets +1/+1 until end of turn.\nHellbent — This creature can attack as though it didn't have defender as long as you have no cards in hand.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "hellbent_0",
+        "hellbent_1",
+        "defender_0",
+        "defender_1"
+      ]
+    }
+  ]
+}

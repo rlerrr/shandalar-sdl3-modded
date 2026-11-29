@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Nightveil Specter",
+  "csvid": 13017,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13017,
+        "cost": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player exiles the top card of their library.\nYou may play lands and cast spells from among cards exiled with this creature.",
+      "variants": [
+        "paid_spell_0",
+        "paid_spell_1",
+        "paid_land_0",
+        "paid_land_1",
+        "source_left_0",
+        "source_left_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Celestial Ancient",
+  "csvid": 8185,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "ancient",
+        "csvid": 8185,
+        "printed": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "Flying\nWhenever you cast an enchantment spell, put a +1/+1 counter on each creature you control.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Vanguard's Shield",
+  "csvid": 12500,
+  "recipes": [
+    {
+      "family": "equipment_static_combat_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 12500,
+        "printed_cost": "{2}",
+        "equip_generic": 3
+      },
+      "variants": [
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "fresh_0",
+        "capacity_0",
+        "removed_capacity_0",
+        "third_rejected_0",
+        "repeat_capacity_0",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "fresh_1",
+        "capacity_1",
+        "removed_capacity_1",
+        "third_rejected_1",
+        "repeat_capacity_1"
+      ],
+      "oracle_text": "Equipped creature gets +0/+3 and can block an additional creature each combat.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

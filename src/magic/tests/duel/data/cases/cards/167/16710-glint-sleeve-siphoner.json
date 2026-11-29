@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Glint-Sleeve Siphoner",
+  "csvid": 16710,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 16710,
+        "printed_mana": "{1}{B}",
+        "rules": "Menace\nWhenever this creature enters or attacks, you get {E} (an energy counter).\nAt the beginning of your upkeep, you may pay {E}{E}. If you do, you draw a card and you lose 1 life."
+      },
+      "oracle_text": "Menace\nWhenever this creature enters or attacks, you get {E} (an energy counter).\nAt the beginning of your upkeep, you may pay {E}{E}. If you do, you draw a card and you lose 1 life.",
+      "variants": [
+        "one_blocker_draw_0",
+        "one_blocker_draw_1",
+        "two_blockers_draw_0",
+        "two_blockers_draw_1",
+        "short_energy_0",
+        "short_energy_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Soulshriek",
+  "csvid": 2617,
+  "recipes": [
+    {
+      "family": "graveyard_count_creature_stat_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2617,
+        "printed_cost": "{B}",
+        "whole_clauses": [
+          "Target creature you control gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard. Sacrifice that creature at the beginning of the next end step."
+        ],
+        "control_model": "paid_graveyard_census_and_creature_stats"
+      },
+      "oracle_text": "Target creature you control gets +X/+0 until end of turn, where X is the number of creature cards in your graveyard. Sacrifice that creature at the beginning of the next end step.",
+      "variants": [
+        "own_creatures_next_end_0",
+        "zero_count_0",
+        "own_only_0",
+        "foe_only_0",
+        "wrong_zones_0",
+        "buffer_0",
+        "short_color_0",
+        "countered_0",
+        "replay_0",
+        "count_before_0",
+        "count_after_0",
+        "foreign_only_0",
+        "target_bounced_0",
+        "borrowed_target_0",
+        "zero_count_1"
+      ]
+    }
+  ]
+}

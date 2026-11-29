@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Wurmweaver Coil",
+  "csvid": 8163,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8163,
+        "mana_cost": "{4}{G}{G}",
+        "token": {
+          "name": "Wurm",
+          "power": 6,
+          "toughness": 6,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Wurm",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Enchant green creature\nEnchanted creature gets +6/+6.\n{G}{G}{G}, Sacrifice this Aura: Create a 6/6 green Wurm creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "host_stats_0",
+        "host_stats_1",
+        "foreign_green_0",
+        "foreign_green_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

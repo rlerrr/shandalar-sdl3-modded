@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Punish the Enemy",
+  "csvid": 13197,
+  "recipes": [
+    {
+      "family": "fixed_multi_recipient_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13197,
+        "kind": "player3_creature3",
+        "printed_cost": "{4}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "amounts": [
+          3,
+          3
+        ],
+        "recipient_roles": [
+          "player_or_planeswalker",
+          "creature"
+        ],
+        "mandatory_target_count": 2,
+        "distinct_targets": false,
+        "clauses": [
+          "Punish the Enemy deals 3 damage to target player or planeswalker and 3 damage to target creature."
+        ]
+      },
+      "oracle_text": "Punish the Enemy deals 3 damage to target player or planeswalker and 3 damage to target creature.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "creature_removed_0",
+        "creature_hexproof_0",
+        "player_shroud_0",
+        "prevention_0",
+        "own_creature_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "combat_0",
+        "replay_0",
+        "walker_0"
+      ]
+    }
+  ]
+}

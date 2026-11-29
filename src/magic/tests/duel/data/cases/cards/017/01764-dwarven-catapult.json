@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Dwarven Catapult",
+  "csvid": 1764,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 1764,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Dwarven Catapult deals X damage divided evenly, rounded down, among all creatures target opponent controls."
+        ],
+        "logical_x": 5,
+        "paid_mana": [
+          5,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Dwarven Catapult deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
+      "variants": [
+        "paid_x_0",
+        "zero_damage_0",
+        "shrouded_opponent_0",
+        "countered_0",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "prevented_rider_0",
+        "empty_opponent_0",
+        "one_creature_0",
+        "three_creatures_0"
+      ]
+    }
+  ]
+}

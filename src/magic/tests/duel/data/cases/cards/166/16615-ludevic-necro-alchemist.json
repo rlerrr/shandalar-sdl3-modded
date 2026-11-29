@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 16615,
+  "card": "Ludevic, Necro-Alchemist",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 16615,
+        "printed_cost": "{1}{U}{R}",
+        "payment": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.\nPartner (You can have two commanders if both have partner.)",
+        "keywords": [
+          "Partner"
+        ]
+      },
+      "oracle_text": "At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.\nPartner (You can have two commanders if both have partner.)",
+      "variants": [
+        "opponent_loss_0",
+        "opponent_loss_1",
+        "own_loss_0",
+        "own_loss_1",
+        "decline_0",
+        "decline_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "no_loss_0",
+        "no_loss_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

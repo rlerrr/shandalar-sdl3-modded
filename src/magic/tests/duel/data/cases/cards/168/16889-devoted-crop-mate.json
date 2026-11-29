@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Devoted Crop-Mate",
+  "csvid": 16889,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16889,
+        "mana_cost": "{2}{W}",
+        "mechanism": "exert_target_grave_mv_at_most_two"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, return target creature card with mana value 2 or less from your graveyard to the battlefield. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "mv_zero_0",
+        "mv_zero_1",
+        "no_legal_0",
+        "no_legal_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

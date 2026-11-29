@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Ulvenwald Bear",
+  "csvid": 12283,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12283,
+        "mana_cost": "{2}{G}",
+        "gate": "morbid",
+        "printed_type": "Creature — Bear"
+      },
+      "oracle_text": "Morbid — When this creature enters, if a creature died this turn, put two +1/+1 counters on target creature.",
+      "variants": [
+        "own_target_0",
+        "own_target_1",
+        "enemy_target_0",
+        "enemy_target_1",
+        "self_target_0",
+        "self_target_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

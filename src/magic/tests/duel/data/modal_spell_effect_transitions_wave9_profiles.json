@@ -1,0 +1,2519 @@
+{
+  "sources": {
+    "Hull Breach": {
+      "oracle": {
+        "oracle_id": "2da232d8-580f-4116-b977-2c59cd21b5a4",
+        "name": "Hull Breach",
+        "oracle_text": "Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Destroy target artifact and target enchantment.",
+        "mana_cost": "{R}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/185/hull-breach?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5244,
+        "iid": 4691,
+        "name": "Hull Breach",
+        "handler": "manalinkeh_card_hull_breach",
+        "kind": "card"
+      }
+    },
+    "Austere Command": {
+      "oracle": {
+        "oracle_id": "09cc8709-fe10-472a-b05c-e89f3523018d",
+        "name": "Austere Command",
+        "oracle_text": "Choose two —\n• Destroy all artifacts.\n• Destroy all enchantments.\n• Destroy all creatures with mana value 3 or less.\n• Destroy all creatures with mana value 4 or greater.",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/121/austere-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9067,
+        "iid": 731,
+        "name": "Austere Command",
+        "handler": "manalinkeh_card_austere_command",
+        "kind": "card"
+      }
+    },
+    "Azorius Charm": {
+      "oracle": {
+        "oracle_id": "e7592863-4aee-47b3-9abf-4b863ab0b6ec",
+        "name": "Azorius Charm",
+        "oracle_text": "Choose one —\n• Creatures you control gain lifelink until end of turn.\n• Draw a card.\n• Put target attacking or blocking creature on top of its owner's library.",
+        "mana_cost": "{W}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ima/192/azorius-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12661,
+        "iid": 785,
+        "name": "Azorius Charm",
+        "handler": "manalinkeh_card_azorius_charm",
+        "kind": "card"
+      }
+    },
+    "Selesnya Charm": {
+      "oracle": {
+        "oracle_id": "a1a49639-bcc4-4522-8862-c9fb13d40880",
+        "name": "Selesnya Charm",
+        "oracle_text": "Choose one —\n• Target creature gets +2/+2 and gains trample until end of turn.\n• Exile target creature with power 5 or greater.\n• Create a 2/2 white Knight creature token with vigilance.",
+        "mana_cost": "{G}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/192/selesnya-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12814,
+        "iid": 8468,
+        "name": "Selesnya Charm",
+        "handler": "manalinkeh_card_selesnya_charm",
+        "kind": "card"
+      }
+    },
+    "Orzhov Charm": {
+      "oracle": {
+        "oracle_id": "26f8626a-ce64-450c-bda5-833df2fbb4fb",
+        "name": "Orzhov Charm",
+        "oracle_text": "Choose one —\n• Return target creature you control and all Auras you control attached to it to their owner's hand.\n• Destroy target creature and you lose life equal to its toughness.\n• Return target creature card with mana value 1 or less from your graveyard to the battlefield.",
+        "mana_cost": "{W}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/185/orzhov-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13024,
+        "iid": 6915,
+        "name": "Orzhov Charm",
+        "handler": "manalinkeh_card_orzhov_charm",
+        "kind": "card"
+      }
+    },
+    "Simic Charm": {
+      "oracle": {
+        "oracle_id": "c767aa2e-0a95-401f-8e36-d90a87648eab",
+        "name": "Simic Charm",
+        "oracle_text": "Choose one —\n• Target creature gets +3/+3 until end of turn.\n• Permanents you control gain hexproof until end of turn.\n• Return target creature to its owner's hand.",
+        "mana_cost": "{G}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/451/simic-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13056,
+        "iid": 8764,
+        "name": "Simic Charm",
+        "handler": "manalinkeh_card_simic_charm",
+        "kind": "card"
+      }
+    },
+    "Mardu Charm": {
+      "oracle": {
+        "oracle_id": "147eabab-9d93-4cf4-811b-0efa3b84c5b5",
+        "name": "Mardu Charm",
+        "oracle_text": "Choose one —\n• Mardu Charm deals 4 damage to target creature.\n• Create two 1/1 white Warrior creature tokens. They gain first strike until end of turn.\n• Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+        "mana_cost": "{R}{W}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/186/mardu-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14317,
+        "iid": 5889,
+        "name": "Mardu Charm",
+        "handler": "manalinkeh_card_mardu_charm",
+        "kind": "card"
+      }
+    },
+    "Wretched Confluence": {
+      "oracle": {
+        "oracle_id": "fb430640-81b6-4720-84d6-b8ec3af6a2c3",
+        "name": "Wretched Confluence",
+        "oracle_text": "Choose three. You may choose the same mode more than once.\n• Target player draws a card and loses 1 life.\n• Target creature gets -2/-2 until end of turn.\n• Return target creature card from your graveyard to your hand.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/200/wretched-confluence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15548,
+        "iid": 15554,
+        "name": "Wretched Confluence",
+        "handler": "manalinkeh_card_wretched_confluence",
+        "kind": "card"
+      }
+    },
+    "Flash Flood": {
+      "oracle": {
+        "oracle_id": "c2b5d847-f52a-43e3-a5d2-d53cae3d8936",
+        "name": "Flash Flood",
+        "oracle_text": "Choose one —\n• Destroy target red permanent.\n• Return target Mountain to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/35/flash-flood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 638,
+        "iid": 3489,
+        "name": "Flash Flood",
+        "handler": "manalinkeh_card_flash_flood",
+        "kind": "card"
+      }
+    },
+    "Feast or Famine": {
+      "oracle": {
+        "oracle_id": "485f710d-5bc2-4c8f-b7e9-eed6caa261a6",
+        "name": "Feast or Famine",
+        "oracle_text": "Choose one —\n• Create a 2/2 black Zombie creature token.\n• Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddj/72/feast-or-famine?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2282,
+        "iid": 3327,
+        "name": "Feast or Famine",
+        "handler": "manalinkeh_card_feast_or_famine",
+        "kind": "card"
+      }
+    },
+    "Reign of Chaos": {
+      "oracle": {
+        "oracle_id": "436b5989-9b8c-4e03-a82e-046837c891ca",
+        "name": "Reign of Chaos",
+        "oracle_text": "Choose one —\n• Destroy target Plains and target white creature.\n• Destroy target Island and target blue creature.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/190/reign-of-chaos?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2581,
+        "iid": 7795,
+        "name": "Reign of Chaos",
+        "handler": "manalinkeh_card_reign_of_chaos",
+        "kind": "card"
+      }
+    },
+    "Funeral Charm": {
+      "oracle": {
+        "oracle_id": "8866272d-89cb-478c-82ae-20e1d510eab7",
+        "name": "Funeral Charm",
+        "oracle_text": "Choose one —\n• Target player discards a card.\n• Target creature gets +2/-1 until end of turn.\n• Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)",
+        "mana_cost": "{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/44/funeral-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2710,
+        "iid": 3676,
+        "name": "Funeral Charm",
+        "handler": "manalinkeh_card_funeral_charm",
+        "kind": "card"
+      }
+    },
+    "Hearth Charm": {
+      "oracle": {
+        "oracle_id": "4ce95005-82b3-4921-b1c4-60d775a012a2",
+        "name": "Hearth Charm",
+        "oracle_text": "Choose one —\n• Destroy target artifact creature.\n• Attacking creatures get +1/+0 until end of turn.\n• Target creature with power 2 or less can't be blocked this turn.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/82/hearth-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2717,
+        "iid": 4441,
+        "name": "Hearth Charm",
+        "handler": "manalinkeh_card_heart_charm",
+        "kind": "card"
+      }
+    },
+    "Thunderbolt": {
+      "oracle": {
+        "oracle_id": "6ffae2fa-511a-45bf-93c4-5d53c85324f5",
+        "name": "Thunderbolt",
+        "oracle_text": "Choose one —\n• Thunderbolt deals 3 damage to target player or planeswalker.\n• Thunderbolt deals 4 damage to target creature with flying.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/159/thunderbolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3052,
+        "iid": 9982,
+        "name": "Thunderbolt",
+        "handler": "manalinkeh_card_thunderbolt",
+        "kind": "card"
+      }
+    },
+    "Crosis's Charm": {
+      "oracle": {
+        "oracle_id": "e59d70a2-40ac-45b0-995d-65b9caa290c8",
+        "name": "Crosis's Charm",
+        "oracle_text": "Choose one —\n• Return target permanent to its owner's hand.\n• Destroy target nonblack creature. It can't be regenerated.\n• Destroy target artifact.",
+        "mana_cost": "{U}{B}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/169/crosiss-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5210,
+        "iid": 2067,
+        "name": "Crosis's Charm",
+        "handler": "manalinkeh_card_crosis_charm",
+        "kind": "card"
+      }
+    },
+    "Treva's Charm": {
+      "oracle": {
+        "oracle_id": "e9795590-0918-49f9-b37c-1278c8616ab1",
+        "name": "Treva's Charm",
+        "oracle_text": "Choose one —\n• Destroy target enchantment.\n• Exile target attacking creature.\n• Draw a card, then discard a card.",
+        "mana_cost": "{G}{W}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dde/61/trevas-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5324,
+        "iid": 10199,
+        "name": "Treva's Charm",
+        "handler": "manalinkeh_card_treva_charm",
+        "kind": "card"
+      }
+    },
+    "Piety Charm": {
+      "oracle": {
+        "oracle_id": "3d4ec57a-8541-42ed-9790-7933f96c8adf",
+        "name": "Piety Charm",
+        "oracle_text": "Choose one —\n• Destroy target Aura attached to a creature.\n• Target Soldier creature gets +2/+2 until end of turn.\n• Creatures you control gain vigilance until end of turn.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/49/piety-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6224,
+        "iid": 7199,
+        "name": "Piety Charm",
+        "handler": "manalinkeh_card_piety_charm",
+        "kind": "card"
+      }
+    },
+    "Piracy Charm": {
+      "oracle": {
+        "oracle_id": "dffde884-15bc-4985-90e2-a0888ef4cb48",
+        "name": "Piracy Charm",
+        "oracle_text": "Choose one —\n• Target creature gains islandwalk until end of turn. (It can't be blocked as long as defending player controls an Island.)\n• Target creature gets +2/-1 until end of turn.\n• Target player discards a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/78/piracy-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8821,
+        "iid": 7218,
+        "name": "Piracy Charm",
+        "handler": "manalinkeh_card_piracy_charm",
+        "kind": "card"
+      }
+    },
+    "Esper Charm": {
+      "oracle": {
+        "oracle_id": "d40ea3d9-8c48-4846-b1f4-99018d4fd789",
+        "name": "Esper Charm",
+        "oracle_text": "Choose one —\n• Destroy target enchantment.\n• Draw two cards.\n• Target player discards two cards.",
+        "mana_cost": "{W}{U}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/179/esper-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9959,
+        "iid": 3121,
+        "name": "Esper Charm",
+        "handler": "manalinkeh_card_esper_charm",
+        "kind": "card"
+      }
+    },
+    "Grixis Charm": {
+      "oracle": {
+        "oracle_id": "387ae7be-1cb5-4ae8-bb63-edf4941945a9",
+        "name": "Grixis Charm",
+        "oracle_text": "Choose one —\n• Return target permanent to its owner's hand.\n• Target creature gets -4/-4 until end of turn.\n• Creatures you control get +2/+0 until end of turn.",
+        "mana_cost": "{U}{B}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/192/grixis-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9981,
+        "iid": 4252,
+        "name": "Grixis Charm",
+        "handler": "manalinkeh_card_grixis_charm",
+        "kind": "card"
+      }
+    },
+    "Crushing Vines": {
+      "oracle": {
+        "oracle_id": "aebe0ba5-70b2-406b-b53b-03b12a95c2c2",
+        "name": "Crushing Vines",
+        "oracle_text": "Choose one —\n• Destroy target creature with flying.\n• Destroy target artifact.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/221/crushing-vines?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12155,
+        "iid": 2104,
+        "name": "Crushing Vines",
+        "handler": "manalinkeh_card_crushing_vines",
+        "kind": "card"
+      }
+    },
+    "Merciless Eviction": {
+      "oracle": {
+        "oracle_id": "3c8d4999-e18b-48d8-8ed9-f2feaa38300d",
+        "name": "Merciless Eviction",
+        "oracle_text": "Choose one —\n• Exile all artifacts.\n• Exile all creatures.\n• Exile all enchantments.\n• Exile all planeswalkers.",
+        "mana_cost": "{4}{W}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/160/merciless-eviction?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13003,
+        "iid": 6045,
+        "name": "Merciless Eviction",
+        "handler": "manalinkeh_card_merciless_eviction",
+        "kind": "card"
+      }
+    },
+    "Sultai Charm": {
+      "oracle": {
+        "oracle_id": "46ed38d1-e642-4cea-99ed-a9c17fd982b1",
+        "name": "Sultai Charm",
+        "oracle_text": "Choose one —\n• Destroy target monocolored creature.\n• Destroy target artifact or enchantment.\n• Draw two cards, then discard a card.",
+        "mana_cost": "{B}{G}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "G",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/168/sultai-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14390,
+        "iid": 9497,
+        "name": "Sultai Charm",
+        "handler": "manalinkeh_card_sultai_charm",
+        "kind": "card"
+      }
+    },
+    "Crux of Fate": {
+      "oracle": {
+        "oracle_id": "52a0dae4-2a95-487e-acd4-eabdb2d031e2",
+        "name": "Crux of Fate",
+        "oracle_text": "Choose one —\n• Destroy all Dragon creatures.\n• Destroy all non-Dragon creatures.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/107/crux-of-fate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14532,
+        "iid": 11268,
+        "name": "Crux of Fate",
+        "handler": "manalinkeh_card_crux_of_fate",
+        "kind": "card"
+      }
+    },
+    "Valorous Stance": {
+      "oracle": {
+        "oracle_id": "1f938353-9081-4dc1-b8e7-d18ece038bd4",
+        "name": "Valorous Stance",
+        "oracle_text": "Choose one —\n• Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)\n• Destroy target creature with toughness 4 or greater.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/145/valorous-stance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14648,
+        "iid": 11383,
+        "name": "Valorous Stance",
+        "handler": "manalinkeh_card_valorous_stance",
+        "kind": "card"
+      }
+    },
+    "Kolaghan's Command": {
+      "oracle": {
+        "oracle_id": "45f1e957-09f0-4d46-8e32-238f26060a87",
+        "name": "Kolaghan's Command",
+        "oracle_text": "Choose two —\n• Return target creature card from your graveyard to your hand.\n• Target player discards a card.\n• Destroy target artifact.\n• Kolaghan's Command deals 2 damage to any target.",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/239/kolaghans-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14949,
+        "iid": 13308,
+        "name": "Kolaghan's Command",
+        "handler": "manalinkeh_card_kolaghans_command",
+        "kind": "card"
+      }
+    },
+    "Vandalize": {
+      "oracle": {
+        "oracle_id": "8c71cbb3-e900-4ea3-aced-8439b5803654",
+        "name": "Vandalize",
+        "oracle_text": "Choose one or both —\n• Destroy target artifact.\n• Destroy target land.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/165/vandalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15057,
+        "iid": 15279,
+        "name": "Vandalize",
+        "handler": "manalinkeh_card_vandalize",
+        "kind": "card"
+      }
+    },
+    "Fiery Confluence": {
+      "oracle": {
+        "oracle_id": "3c22e031-4804-4c31-bd3c-c3f29d456b34",
+        "name": "Fiery Confluence",
+        "oracle_text": "Choose three. You may choose the same mode more than once.\n• Fiery Confluence deals 1 damage to each creature.\n• Fiery Confluence deals 2 damage to each opponent.\n• Destroy target artifact.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tle/165/fiery-confluence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15515,
+        "iid": 12605,
+        "name": "Fiery Confluence",
+        "handler": "manalinkeh_card_fiery_confluence",
+        "kind": "card"
+      }
+    },
+    "Righteous Confluence": {
+      "oracle": {
+        "oracle_id": "ee28937b-7ead-45ad-8448-35c51a09fb32",
+        "name": "Righteous Confluence",
+        "oracle_text": "Choose three. You may choose the same mode more than once.\n• Create a 2/2 white Knight creature token with vigilance.\n• Exile target enchantment.\n• You gain 5 life.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/53/righteous-confluence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15535,
+        "iid": 14255,
+        "name": "Righteous Confluence",
+        "handler": "manalinkeh_card_righteous_confluence",
+        "kind": "card"
+      }
+    },
+    "Engineered Might": {
+      "oracle": {
+        "oracle_id": "38462d26-f252-4055-9f1a-59bc3ab2c75e",
+        "name": "Engineered Might",
+        "oracle_text": "Choose one —\n• Target creature gets +5/+5 and gains trample until end of turn.\n• Creatures you control get +2/+2 and gain vigilance until end of turn.",
+        "mana_cost": "{3}{G}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/181/engineered-might?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16364,
+        "iid": 16451,
+        "name": "Engineered Might",
+        "handler": "manalinkeh_card_engineered_might",
+        "kind": "card"
+      }
+    },
+    "Invigorated Rampage": {
+      "oracle": {
+        "oracle_id": "d1a665f1-b06f-4775-bcb1-c57a476fa651",
+        "name": "Invigorated Rampage",
+        "oracle_text": "Choose one —\n• Target creature gets +4/+0 and gains trample until end of turn.\n• Two target creatures each get +2/+0 and gain trample until end of turn.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/86/invigorated-rampage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16735,
+        "iid": 16828,
+        "name": "Invigorated Rampage",
+        "handler": "manalinkeh_card_invigorated_rampage",
+        "kind": "card"
+      }
+    },
+    "Doomfall": {
+      "oracle": {
+        "oracle_id": "ba2c2a65-256a-46db-bf2b-b02b7d114a42",
+        "name": "Doomfall",
+        "oracle_text": "Choose one —\n• Target opponent exiles a creature they control.\n• Target opponent reveals their hand. You choose a nonland card from it. Exile that card.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/795/doomfall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17122,
+        "iid": 17216,
+        "name": "Doomfall",
+        "handler": "manalinkeh_card_doomfall",
+        "kind": "card"
+      }
+    },
+    "Crushing Canopy": {
+      "oracle": {
+        "oracle_id": "618cd1bc-4422-441b-906f-1a209277be93",
+        "name": "Crushing Canopy",
+        "oracle_text": "Choose one —\n• Destroy target creature with flying.\n• Destroy target enchantment.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vow/194/crushing-canopy?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17377,
+        "iid": 17474,
+        "name": "Crushing Canopy",
+        "handler": "manalinkeh_card_crushing_canopy",
+        "kind": "card"
+      }
+    },
+    "Cleansing Nova": {
+      "oracle": {
+        "oracle_id": "aff34f28-f707-4458-8af3-1bd5b13a6b10",
+        "name": "Cleansing Nova",
+        "oracle_text": "Choose one —\n• Destroy all creatures.\n• Destroy all artifacts and enchantments.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/124/cleansing-nova?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18895,
+        "iid": 18828,
+        "name": "Cleansing Nova",
+        "handler": "manalinkeh_card_cleansing_nova",
+        "kind": "card"
+      }
+    },
+    "Crush Contraband": {
+      "oracle": {
+        "oracle_id": "ecbc234d-e1d3-4bcc-81d4-fffc2c7ea16a",
+        "name": "Crush Contraband",
+        "oracle_text": "Choose one or both —\n• Exile target artifact.\n• Exile target enchantment.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nec/82/crush-contraband?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19325,
+        "iid": 19258,
+        "name": "Crush Contraband",
+        "handler": "manalinkeh_card_crush_contraband",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Control Magic": {
+      "oracle": {
+        "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+        "name": "Control Magic",
+        "oracle_text": "Enchant creature\nYou control enchanted creature.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/34/control-magic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 44,
+        "iid": 1938,
+        "name": "Control Magic",
+        "handler": "manalinkeh_card_control_magic",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Dryad Arbor": {
+      "oracle": {
+        "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+        "name": "Dryad Arbor",
+        "oracle_text": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+        "mana_cost": "",
+        "type_line": "Land Creature — Forest Dryad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/273/dryad-arbor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8916,
+        "iid": 2792,
+        "name": "Dryad Arbor",
+        "handler": "manalinkeh_card_dryad_arbor",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Evacuation": {
+      "oracle": {
+        "oracle_id": "fdd94383-b573-439a-8e1c-925af887c5a6",
+        "name": "Evacuation",
+        "oracle_text": "Return all creatures to their owners' hands.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/156/evacuation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1031,
+        "iid": 3154,
+        "name": "Evacuation",
+        "handler": "manalinkeh_card_evacuation",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Kami of False Hope": {
+      "oracle": {
+        "oracle_id": "49984248-4800-4f46-933a-fedd970ae910",
+        "name": "Kami of False Hope",
+        "oracle_text": "Sacrifice this creature: Prevent all combat damage that would be dealt this turn.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/10/kami-of-false-hope?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7500,
+        "iid": 5143,
+        "name": "Kami of False Hope",
+        "handler": "manalinkeh_card_kami_of_false_hope",
+        "kind": "card"
+      }
+    },
+    "Loxodon Smiter": {
+      "oracle": {
+        "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688",
+        "name": "Loxodon Smiter",
+        "oracle_text": "This spell can't be countered.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature — Elephant Soldier",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/178/loxodon-smiter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12768,
+        "iid": 5718,
+        "name": "Loxodon Smiter",
+        "handler": "manalinkeh_card_loxodon_smither",
+        "kind": "card"
+      }
+    },
+    "Mardu Roughrider": {
+      "oracle": {
+        "oracle_id": "10177654-c342-4537-a141-887a3fef13e8",
+        "name": "Mardu Roughrider",
+        "oracle_text": "Whenever this creature attacks, target creature can't block this turn.",
+        "mana_cost": "{2}{R}{W}{B}",
+        "type_line": "Creature — Orc Warrior",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/187/mardu-roughrider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14321,
+        "iid": 5893,
+        "name": "Mardu Roughrider",
+        "handler": "manalinkeh_card_mardu_roughrider",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Underworld Dreams": {
+      "oracle": {
+        "oracle_id": "967cf377-ae26-464d-85ac-8448b5a911f7",
+        "name": "Underworld Dreams",
+        "oracle_text": "Whenever an opponent draws a card, this enchantment deals 1 damage to that player.",
+        "mana_cost": "{B}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/thb/121/underworld-dreams?utm_source=api"
+      },
+      "registry": {
+        "csvid": 829,
+        "iid": 10353,
+        "name": "Underworld Dreams",
+        "handler": "manalinkeh_card_underworld_dreams",
+        "kind": "card"
+      }
+    },
+    "Weakness": {
+      "oracle": {
+        "oracle_id": "f07a24c0-bf3c-4733-9473-c6be3b16950e",
+        "name": "Weakness",
+        "oracle_text": "Enchant creature\nEnchanted creature gets -2/-1.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/101/weakness?utm_source=api"
+      },
+      "registry": {
+        "csvid": 280,
+        "iid": 10875,
+        "name": "Weakness",
+        "handler": "manalinkeh_card_weakness",
+        "kind": "card"
+      }
+    },
+    "Wirewood Elf": {
+      "oracle": {
+        "oracle_id": "4aab6794-506f-413c-91e0-d886e0019dce",
+        "name": "Wirewood Elf",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/301/wirewood-elf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6321,
+        "iid": 15519,
+        "name": "Wirewood Elf",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Alabaster Mage": {
+      "oracle": {
+        "oracle_id": "ea7a8acb-f01f-4a69-9b3c-954d8f0d3155",
+        "name": "Alabaster Mage",
+        "oracle_text": "{1}{W}: Target creature you control gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/2/alabaster-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11773,
+        "iid": 338,
+        "name": "Alabaster Mage",
+        "handler": "manalinkeh_card_alabaster_mage",
+        "kind": "card"
+      }
+    },
+    "Bloodthrone Vampire": {
+      "oracle": {
+        "oracle_id": "aa76cc50-5be0-4844-b3a4-fb33fca3cdd3",
+        "name": "Bloodthrone Vampire",
+        "oracle_text": "Sacrifice a creature: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Vampire",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddp/46/bloodthrone-vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10880,
+        "iid": 1161,
+        "name": "Bloodthrone Vampire",
+        "handler": "manalinkeh_card_nantuko_husk",
+        "kind": "card"
+      }
+    },
+    "Goblin War Drums": {
+      "oracle": {
+        "oracle_id": "29c21edd-781b-448e-824a-17bc8b8f4077",
+        "name": "Goblin War Drums",
+        "oracle_text": "Creatures you control have menace. (They can't be blocked except by two or more creatures.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/133/goblin-war-drums?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1785,
+        "iid": 4062,
+        "name": "Goblin War Drums",
+        "handler": "manalinkeh_card_goblin_war_drums",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Leaden Myr": {
+      "oracle": {
+        "oracle_id": "f62cabf0-df0d-4c4f-a93a-9340967d1775",
+        "name": "Leaden Myr",
+        "oracle_text": "{T}: Add {B}.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/170/leaden-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1209,
+        "iid": 5505,
+        "name": "Leaden Myr",
+        "handler": "manalinkeh_card_generic_noncombat_1_mana_producing_creature",
+        "kind": "card"
+      }
+    },
+    "Liliana Vess": {
+      "oracle": {
+        "oracle_id": "a6c05941-2cfb-4dac-a7c0-ab808187eb7c",
+        "name": "Liliana Vess",
+        "oracle_text": "+1: Target player discards a card.\n−2: Search your library for a card, then shuffle and put that card on top.\n−8: Put all creature cards from all graveyards onto the battlefield under your control.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Planeswalker — Liliana",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/103/liliana-vess?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9201,
+        "iid": 5616,
+        "name": "Liliana Vess",
+        "handler": "manalinkeh_card_liliana_vess",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Juggernaut": {
+      "oracle": {
+        "oracle_id": "009fcd1e-5c5f-435b-afc1-099f1622e45c",
+        "name": "Phyrexian Juggernaut",
+        "oracle_text": "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\nThis creature attacks each combat if able.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact Creature — Phyrexian Juggernaut",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Infect"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/63/phyrexian-juggernaut?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11499,
+        "iid": 7169,
+        "name": "Phyrexian Juggernaut",
+        "handler": "manalinkeh_card_berserkers_of_blood_ridge",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Skyhunter Prowler": {
+      "oracle": {
+        "oracle_id": "5e0d13b0-d5d0-4c5f-945e-5cda7d980670",
+        "name": "Skyhunter Prowler",
+        "oracle_text": "Flying, vigilance (This creature can't be blocked except by creatures with flying or reach, and attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Cat Knight",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/42/skyhunter-prowler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7120,
+        "iid": 8863,
+        "name": "Skyhunter Prowler",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "Sphinx of Uthuun": {
+      "oracle": {
+        "oracle_id": "4b4f268d-34ae-416d-a412-66f4fe37659c",
+        "name": "Sphinx of Uthuun",
+        "oracle_text": "Flying\nWhen this creature enters, reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Creature — Sphinx",
+        "power": "5",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/406/sphinx-of-uthuun?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11847,
+        "iid": 9141,
+        "name": "Sphinx of Uthuun",
+        "handler": "manalinkeh_card_sphinx_of_uthuun",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    },
+    "Sphinx of Magosi": {
+      "oracle": {
+        "oracle_id": "1c9cf20c-51e4-4a87-b9f8-231b6baf5d6b",
+        "name": "Sphinx of Magosi",
+        "oracle_text": "Flying\n{2}{U}: Draw a card, then put a +1/+1 counter on this creature.",
+        "mana_cost": "{3}{U}{U}{U}",
+        "type_line": "Creature — Sphinx",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/w17/12/sphinx-of-magosi?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11048,
+        "iid": 9138,
+        "name": "Sphinx of Magosi",
+        "handler": "manalinkeh_card_sphinx_of_magosi",
+        "kind": "card"
+      }
+    }
+  },
+  "tokens": {
+    "Knight": {
+      "registry": {
+        "csvid": 18776,
+        "iid": 5308,
+        "name": "Knight",
+        "handler": "manalinkeh_card_knight_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "a1a49639-bcc4-4522-8862-c9fb13d40880",
+        "name": "Selesnya Charm",
+        "oracle_text": "Choose one —\n• Target creature gets +2/+2 and gains trample until end of turn.\n• Exile target creature with power 5 or greater.\n• Create a 2/2 white Knight creature token with vigilance.",
+        "mana_cost": "{G}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/192/selesnya-charm?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Selesnya Charm",
+        "power": 2,
+        "toughness": 2,
+        "color": 32,
+        "keywords": [
+          "Vigilance"
+        ],
+        "subtype": "Knight"
+      },
+      "generic_token_name_oracle_used": false
+    },
+    "Warrior": {
+      "registry": {
+        "csvid": 18852,
+        "iid": 10838,
+        "name": "Warrior",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "147eabab-9d93-4cf4-811b-0efa3b84c5b5",
+        "name": "Mardu Charm",
+        "oracle_text": "Choose one —\n• Mardu Charm deals 4 damage to target creature.\n• Create two 1/1 white Warrior creature tokens. They gain first strike until end of turn.\n• Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+        "mana_cost": "{R}{W}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/186/mardu-charm?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Mardu Charm",
+        "count": 2,
+        "power": 1,
+        "toughness": 1,
+        "color": 32,
+        "keywords_until_end_of_turn": [
+          "First strike"
+        ],
+        "subtype": "Warrior"
+      },
+      "generic_token_name_oracle_used": false
+    },
+    "Zombie": {
+      "registry": {
+        "csvid": 18860,
+        "iid": 11220,
+        "name": "Zombie",
+        "handler": "manalinkeh_card_zombie",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "485f710d-5bc2-4c8f-b7e9-eed6caa261a6",
+        "name": "Feast or Famine",
+        "oracle_text": "Choose one —\n• Create a 2/2 black Zombie creature token.\n• Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddj/72/feast-or-famine?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Feast or Famine",
+        "count": 1,
+        "power": 2,
+        "toughness": 2,
+        "color": 2,
+        "keywords": [],
+        "subtype": "Zombie"
+      },
+      "generic_token_name_oracle_used": false
+    }
+  },
+  "input_annotations": {
+    "5244": {
+      "displayed_labels": [
+        "Kill an artifact",
+        "Kill an enchantment",
+        "Do both"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "12661": {
+      "displayed_labels": [
+        "Lifelink to your crits",
+        "Draw a card",
+        "Put creature on deck"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "12814": {
+      "displayed_labels": [
+        "Give +2/+2 and trample",
+        "Exile a crit with POW >= 5",
+        "Create a Knight"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "13024": {
+      "displayed_labels": [
+        "Bounce creature & auras",
+        "Kill a creature",
+        "Reanimate creature with CMC 1"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "14317": {
+      "displayed_labels": [
+        "4 damage to a creature",
+        "2 warriors",
+        "Duress"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "13056": {
+      "displayed_labels": [
+        "Pump a creature",
+        "Hexproof to all",
+        "Bounce a creature"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "mode first, then actual target/grave/hand callback-stage inputs"
+    },
+    "9067": {
+      "displayed_labels": [
+        "Destroy all artifacts",
+        "Destroy all enchantments",
+        "Destroy creatures CMC <= 3",
+        "Destroy creatures CMC >= 4"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "two distinct choices; first disabled in second menu, same displayed index because no omit-illegal"
+    },
+    "15548": {
+      "displayed_labels": [
+        "Target player draw & lose 1",
+        "-2/-2 to target creature",
+        "Raise Dead"
+      ],
+      "indices": "zero based actual displayed menu; Cancel last",
+      "actor_policy": "Source-backed initial prediction, uncalibrated until actual root capture; no Oracle property derives from this policy",
+      "ordering": "choose all three modes before targets"
+    },
+    "638": {
+      "source_handler": "manalinkeh_card_flash_flood",
+      "source_path": "src/manalinkeh/cards/legends.c",
+      "source_line": 2522,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "2282": {
+      "source_handler": "manalinkeh_card_feast_or_famine",
+      "source_path": "src/manalinkeh/cards/alliances.c",
+      "source_line": 1034,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Printed cannot-be-regenerated destruction is retained independently; the native KILL_BURY path is exercised, but a separate live regeneration-shield replacement comparison is unobserved."
+      ]
+    },
+    "2581": {
+      "source_handler": "manalinkeh_card_reign_of_chaos",
+      "source_path": "src/manalinkeh/cards/mirage.c",
+      "source_line": 4603,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "2710": {
+      "source_handler": "manalinkeh_card_funeral_charm",
+      "source_path": "src/manalinkeh/cards/visions.c",
+      "source_line": 1420,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "2717": {
+      "source_handler": "manalinkeh_card_heart_charm",
+      "source_path": "src/manalinkeh/cards/visions.c",
+      "source_line": 1721,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "3052": {
+      "source_handler": "manalinkeh_card_thunderbolt",
+      "source_path": "src/manalinkeh/cards/weatherlight.c",
+      "source_line": 3759,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "5210": {
+      "source_handler": "manalinkeh_card_crosis_charm",
+      "source_path": "src/manalinkeh/cards/planeshift.c",
+      "source_line": 456,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Printed cannot-be-regenerated destruction is retained independently; the native KILL_BURY path is exercised, but a separate live regeneration-shield replacement comparison is unobserved."
+      ]
+    },
+    "5324": {
+      "source_handler": "manalinkeh_card_treva_charm",
+      "source_path": "src/manalinkeh/cards/planeshift.c",
+      "source_line": 2452,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "6224": {
+      "source_handler": "manalinkeh_card_piety_charm",
+      "source_path": "src/manalinkeh/cards/onslaught.c",
+      "source_line": 3590,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "8821": {
+      "source_handler": "manalinkeh_card_piracy_charm",
+      "source_path": "src/manalinkeh/cards/planar_chaos.c",
+      "source_line": 2615,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "9959": {
+      "source_handler": "manalinkeh_card_esper_charm",
+      "source_path": "src/manalinkeh/cards/shards_of_alara.c",
+      "source_line": 1566,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "9981": {
+      "source_handler": "manalinkeh_card_grixis_charm",
+      "source_path": "src/manalinkeh/cards/shards_of_alara.c",
+      "source_line": 2154,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "12155": {
+      "source_handler": "manalinkeh_card_crushing_vines",
+      "source_path": "src/manalinkeh/cards/dark_ascension.c",
+      "source_line": 3029,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Single union target selector without a mode menu",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Native Crushing Vines has a single union target selector, not a separate mode dialog. Exclusive flying-creature/noncreature-artifact targets exercise both printed alternatives; overlapping artifact-flyer modal presentation is unobserved."
+      ]
+    },
+    "13003": {
+      "source_handler": "manalinkeh_card_merciless_eviction",
+      "source_path": "src/manalinkeh/cards/gatecrash.c",
+      "source_line": 5075,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Planeswalkers enter through a real paid Liliana Vess cast before the typed exile spell; no loyalty setter or fabricated source type is used."
+      ]
+    },
+    "14390": {
+      "source_handler": "manalinkeh_card_sultai_charm",
+      "source_path": "src/manalinkeh/cards/khans_of_tarkir.c",
+      "source_line": 5531,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "14532": {
+      "source_handler": "manalinkeh_card_crux_of_fate",
+      "source_path": "src/manalinkeh/cards/fate_reforged.c",
+      "source_line": 2200,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "14648": {
+      "source_handler": "manalinkeh_card_valorous_stance",
+      "source_path": "src/manalinkeh/cards/fate_reforged.c",
+      "source_line": 1144,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "14949": {
+      "source_handler": "manalinkeh_card_kolaghans_command",
+      "source_path": "src/manalinkeh/cards/dragons_of_tarkir.c",
+      "source_line": 4911,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Two distinct modes before sorted mode-specific targets",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Discard fixtures use identical Forests and real offered-card default policy, avoiding an expectation of a particular legal AI discard identity. Hand visibility is not inferred from the zone ledger."
+      ]
+    },
+    "15057": {
+      "source_handler": "manalinkeh_card_vandalize",
+      "source_path": "src/manalinkeh/cards/dragons_of_tarkir.c",
+      "source_line": 3265,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "15515": {
+      "source_handler": "manalinkeh_card_fiery_confluence",
+      "source_path": "src/manalinkeh/cards/commander_2015.c",
+      "source_line": 1031,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "All three modes before targets",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "15535": {
+      "source_handler": "manalinkeh_card_righteous_confluence",
+      "source_path": "src/manalinkeh/cards/commander_2015.c",
+      "source_line": 148,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "All three modes before targets",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "16364": {
+      "source_handler": "manalinkeh_card_engineered_might",
+      "source_path": "src/manalinkeh/cards/kaladesh.c",
+      "source_line": 5577,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Single-blocker trample damage uses the calibrated human0 default assignment path. AI1 arbitrary legal damage allocation is unobserved; both actors exercise actual P/T changes, other modes and cleanup."
+      ]
+    },
+    "16735": {
+      "source_handler": "manalinkeh_card_invigorated_rampage",
+      "source_path": "src/manalinkeh/cards/aether_revolt.c",
+      "source_line": 3357,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Single-blocker trample damage uses the calibrated human0 default assignment path. AI1 arbitrary legal damage allocation is unobserved; both actors exercise actual P/T changes, other modes and cleanup."
+      ]
+    },
+    "17122": {
+      "source_handler": "manalinkeh_card_doomfall",
+      "source_path": "src/manalinkeh/cards/hour_of_devastation.c",
+      "source_line": 1498,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved.",
+        "Native GS_PLAYER_OPPONENT sets the actual opponent without a player-choice dialog. Creature mode uses the real opponent-owned target chooser at resolution, with a unique eligible creature; hand mode uses the caster selecting an actual nonland."
+      ]
+    },
+    "17377": {
+      "source_handler": "manalinkeh_card_crushing_canopy",
+      "source_path": "src/manalinkeh/cards/ixalan.c",
+      "source_line": 2298,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "18895": {
+      "source_handler": "manalinkeh_card_cleansing_nova",
+      "source_path": "src/manalinkeh/cards/m19.c",
+      "source_line": 601,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    },
+    "19325": {
+      "source_handler": "manalinkeh_card_crush_contraband",
+      "source_path": "src/manalinkeh/cards/guilds_of_ravnica.c",
+      "source_line": 686,
+      "actor_policy": "Source-backed uncalibrated input prediction; real root capture is required. This is not an Oracle legality rule.",
+      "ordering": "Mode followed by actual source-specific target/zone chooser",
+      "special_contract": [
+        "Whole fixed-cost printed modes and selected restrictions use independent pinned Oracle outcomes. Source-specific mode/target inputs are prospective UI annotations until actual capture. Arbitrary multiplayer and priority scheduling are unobserved."
+      ]
+    }
+  },
+  "additional_token_creators": {
+    "Righteous Confluence": {
+      "oracle": {
+        "oracle_id": "ee28937b-7ead-45ad-8448-35c51a09fb32",
+        "name": "Righteous Confluence",
+        "oracle_text": "Choose three. You may choose the same mode more than once.\n• Create a 2/2 white Knight creature token with vigilance.\n• Exile target enchantment.\n• You gain 5 life.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/53/righteous-confluence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18776,
+        "iid": 5308,
+        "name": "Knight",
+        "handler": "manalinkeh_card_knight_token",
+        "kind": "card"
+      },
+      "characteristics": {
+        "power": 2,
+        "toughness": 2,
+        "color": 32,
+        "keywords": [
+          "Vigilance"
+        ],
+        "subtype": "Knight"
+      },
+      "generic_token_name_oracle_used": false
+    }
+  },
+  "fixture_calibration_revision002": {
+    "authority": "out/wave9/batch009/preinstall/modal-expansion404-complement/native-001/scout-receipt.json",
+    "reason": "Only8 actual nonpasses corrected. No changed Oracle outcome or AI strategy assertion.",
+    "resolution_only_modes": {
+      "13003": "Omit menu when Counterspell prevents EVENT_RESOLVE_SPELL",
+      "14532": "Omit menu when Counterspell prevents EVENT_RESOLVE_SPELL"
+    },
+    "extra_cast_dialog": {
+      "18895": "Acknowledge actually offered repeated choice0 on source controller when response cast broadcasts EVENT_CAST_SPELL; callback lacks affect_me."
+    },
+    "surviving_flyer": {
+      "3052": "Sphinx of Magosi6/6 Flying; activated draw/counter ability is dormant, no ETB trigger. Original Sphinx of Uthuun seeded real pile trigger, so it was not a dormant control."
+    }
+  }
+}

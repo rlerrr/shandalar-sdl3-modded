@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Balduvian Trading Post",
+  "csvid": 2260,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 2260
+      },
+      "oracle_text": "If this land would enter, sacrifice an untapped Mountain instead. If you do, put this land onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add {C}{R}.\n{1}, {T}: This land deals 1 damage to target attacking creature.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "attacker_0",
+        "attacker_1",
+        "entry_no_mountain_0",
+        "entry_no_mountain_1",
+        "entry_tapped_mountain_0",
+        "entry_tapped_mountain_1"
+      ]
+    }
+  ]
+}

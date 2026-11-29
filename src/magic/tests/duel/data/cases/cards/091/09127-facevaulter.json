@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Facevaulter",
+  "csvid": 9127,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9127,
+        "printed_mana": "{B}",
+        "rules": "{B}, Sacrifice a Goblin: This creature gets +2/+2 until end of turn."
+      },
+      "oracle_text": "{B}, Sacrifice a Goblin: This creature gets +2/+2 until end of turn.",
+      "variants": [
+        "other_cost_0",
+        "self_cost_0",
+        "self_cost_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

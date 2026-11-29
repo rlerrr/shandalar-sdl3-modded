@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Kiyomaro, First to Stand",
+  "csvid": 7682,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7682,
+        "mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "Kiyomaro's power and toughness are each equal to the number of cards in your hand.\nAs long as you have four or more cards in hand, Kiyomaro has vigilance.\nWhenever Kiyomaro deals damage, if you have seven or more cards in hand, you gain 7 life.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "vigilance_three_0",
+        "vigilance_three_1",
+        "vigilance_four_0",
+        "vigilance_four_1",
+        "damage_six_0",
+        "damage_six_1",
+        "damage_seven_0",
+        "damage_seven_1",
+        "noncombat_gain_0",
+        "noncombat_gain_1"
+      ]
+    }
+  ]
+}

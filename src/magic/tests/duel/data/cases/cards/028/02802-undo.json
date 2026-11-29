@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Undo",
+  "csvid": 2802,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2802,
+        "source_cost": "{1}{U}{U}",
+        "whole_clauses": [
+          "Return two target creatures to their owners' hands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return two target creatures to their owners' hands.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "own_pair_0",
+        "own_pair_1",
+        "lost_first_0",
+        "lost_first_1",
+        "lost_second_0",
+        "lost_second_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

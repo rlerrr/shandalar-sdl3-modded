@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 4905,
+  "card": "Troublesome Spirit",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 4905,
+        "printed_cost": "{2}{U}{U}",
+        "payment": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "ability": "Flying\nAt the beginning of your end step, tap all lands you control.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your end step, tap all lands you control.",
+      "variants": [
+        "lands_0",
+        "lands_1",
+        "empty_0",
+        "empty_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "flight_0",
+        "flight_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

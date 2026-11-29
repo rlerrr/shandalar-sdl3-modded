@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Teferi's Realm",
+  "csvid": 2794,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 2794,
+        "cost": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player chooses artifact, creature, land, or non-Aura enchantment. All nontoken permanents of that type phase out. (While they're phased out, they're treated as though they don't exist. Each one phases in before its controller untaps during their next untap step.)",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "creature_0",
+        "creature_1",
+        "land_0",
+        "land_1",
+        "non_aura_0",
+        "non_aura_1"
+      ]
+    }
+  ]
+}

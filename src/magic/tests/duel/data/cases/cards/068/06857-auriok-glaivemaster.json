@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "card": "Auriok Glaivemaster",
+  "csvid": 6857,
+  "recipes": [
+    {
+      "family": "conditional_creature_bonuses",
+      "version": 2,
+      "params": {
+        "csvid": 6857,
+        "printed_cost": "{W}",
+        "whole_clauses": [
+          "As long as this creature is equipped, it gets +1/+1 and has first strike."
+        ],
+        "effect": "equipped_first_strike",
+        "printed_keywords": []
+      },
+      "oracle_text": "As long as this creature is equipped, it gets +1/+1 and has first strike.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "first_strike_0",
+        "first_strike_1",
+        "absent_0",
+        "absent_1",
+        "foreign_0",
+        "foreign_1",
+        "wrong_kind_0",
+        "wrong_kind_1",
+        "many_0",
+        "many_1",
+        "enabler_hand_0",
+        "enabler_hand_1",
+        "enabler_grave_0",
+        "enabler_grave_1",
+        "enabler_tapped_0",
+        "enabler_tapped_1",
+        "enabler_cast_0",
+        "enabler_cast_1",
+        "enabler_bounce_replay_0",
+        "enabler_bounce_replay_1",
+        "source_bounce_replay_0",
+        "source_bounce_replay_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "enabler_control_return_0",
+        "enabler_control_return_1",
+        "keyword_absent_0",
+        "keyword_absent_1",
+        "keyword_removed_0",
+        "keyword_removed_1",
+        "keyword_restored_0",
+        "keyword_restored_1",
+        "equip_other_0",
+        "equip_other_1",
+        "equipment_destroyed_0",
+        "equipment_destroyed_1",
+        "equipment_bounced_0",
+        "equipment_bounced_1"
+      ]
+    }
+  ]
+}

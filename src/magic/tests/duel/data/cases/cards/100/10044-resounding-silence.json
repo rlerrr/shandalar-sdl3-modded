@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "csvid": 10044,
+  "card": "Resounding Silence",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 10044,
+        "cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "cycling_cost": "{5}{G}{W}{U}",
+        "cycling_payment": [
+          5,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "life_fee": 0,
+        "oracle_text": "Exile target attacking creature.\nCycling {5}{G}{W}{U} ({5}{G}{W}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, exile up to two target attacking creatures.",
+        "keywords": [
+          "Cycling"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Exile target attacking creature.\nCycling {5}{G}{W}{U} ({5}{G}{W}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, exile up to two target attacking creatures.",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "cancel_0",
+        "repeat_0",
+        "offturn_0",
+        "plain_discard_0",
+        "reducer_0",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "zero_0",
+        "one_0",
+        "stop_one_0",
+        "nonattacker_0"
+      ]
+    }
+  ]
+}

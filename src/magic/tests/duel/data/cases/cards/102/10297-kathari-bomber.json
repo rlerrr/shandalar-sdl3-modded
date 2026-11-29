@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Kathari Bomber",
+  "csvid": 10297,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 10297,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhen this creature deals combat damage to a player, create two 1/1 red Goblin creature tokens and sacrifice this creature.\nUnearth {3}{B}{R} ({3}{B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+      "variants": [
+        "normal_hit_0",
+        "normal_hit_1",
+        "unearth_hit_0",
+        "unearth_hit_1",
+        "unearth_expiry_0",
+        "unearth_expiry_1",
+        "sorcery_denied_0",
+        "sorcery_denied_1"
+      ]
+    }
+  ]
+}

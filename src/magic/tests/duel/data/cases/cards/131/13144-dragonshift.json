@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 13144,
+  "card": "Dragonshift",
+  "recipes": [
+    {
+      "family": "overload_battlefield_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 13144,
+        "printed_cost": "{1}{U}{R}",
+        "overload_cost": "{3}{U}{U}{R}{R}",
+        "normal_payment": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "overload_payment": [
+          3,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "Until end of turn, target creature you control becomes a blue and red Dragon with base power and toughness 4/4, loses all abilities, and gains flying.\nOverload {3}{U}{U}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+        "keywords": [
+          "Overload"
+        ]
+      },
+      "oracle_text": "Until end of turn, target creature you control becomes a blue and red Dragon with base power and toughness 4/4, loses all abilities, and gains flying.\nOverload {3}{U}{U}{R}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "overload_0",
+        "overload_1",
+        "empty_overload_0",
+        "empty_overload_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "combat_0",
+        "combat_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

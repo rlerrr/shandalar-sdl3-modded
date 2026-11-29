@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Silhouette",
+  "csvid": 788,
+  "recipes": [
+    {
+      "family": "receiver_damage_prevention_riders",
+      "version": 2,
+      "params": {
+        "csvid": 788,
+        "printed_cost": "{1}{U}",
+        "whole_clauses": [
+          "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent that damage."
+        ],
+        "model": "paid_receiver_prevention_riders"
+      },
+      "oracle_text": "Choose target creature. If a spell or ability that targets that creature would cause a source to deal damage to that creature this turn, prevent that damage.",
+      "variants": [
+        "targeted_contrast_0",
+        "route_0",
+        "route_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "ability_0",
+        "ability_1",
+        "unselected_0",
+        "unselected_1",
+        "combat_0",
+        "combat_1",
+        "target_lost_0",
+        "target_lost_1",
+        "foreign_creature_0",
+        "foreign_creature_1"
+      ]
+    }
+  ]
+}

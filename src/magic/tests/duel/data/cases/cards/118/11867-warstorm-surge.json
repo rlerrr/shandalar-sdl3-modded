@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Warstorm Surge",
+  "csvid": 11867,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 11867,
+        "printed_cost": "{5}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "own_target_0",
+        "lifelink_source_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "own_target_1",
+        "lifelink_source_1"
+      ],
+      "oracle_text": "Whenever a creature you control enters, it deals damage equal to its power to any target."
+    }
+  ]
+}

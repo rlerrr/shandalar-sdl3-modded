@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Boris Devilboon",
+  "csvid": 586,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 586,
+        "mana_cost": "{3}{B}{R}",
+        "token": {
+          "name": "Minor Demon",
+          "power": 1,
+          "toughness": 1,
+          "color": 18,
+          "artifact": false,
+          "subtype": "Demon",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{2}{B}{R}, {T}: Create a 1/1 black and red Demon creature token named Minor Demon.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "short_mana_0",
+        "short_mana_1",
+        "fresh_0",
+        "fresh_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

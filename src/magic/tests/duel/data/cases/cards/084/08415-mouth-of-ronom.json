@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Mouth of Ronom",
+  "csvid": 8415,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 8415
+      },
+      "oracle_text": "{T}: Add {C}.\n{4}{S}, {T}, Sacrifice this land: It deals 4 damage to target creature. ({S} can be paid with one mana from a snow source.)",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "creature_0",
+        "creature_1",
+        "no_snow_0",
+        "no_snow_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

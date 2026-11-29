@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Vengeful Rebirth",
+  "csvid": 10371,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 10371,
+        "kind": "rebirth",
+        "printed_cost": "{4}{R}{G}",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "clauses": [
+          "Return target card from your graveyard to your hand. If you return a nonland card to your hand this way, Vengeful Rebirth deals damage equal to that card's mana value to any target.\nExile Vengeful Rebirth."
+        ]
+      },
+      "oracle_text": "Return target card from your graveyard to your hand. If you return a nonland card to your hand this way, Vengeful Rebirth deals damage equal to that card's mana value to any target.\nExile Vengeful Rebirth.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "land_0",
+        "lethal_0",
+        "player_0",
+        "target_removed_0",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

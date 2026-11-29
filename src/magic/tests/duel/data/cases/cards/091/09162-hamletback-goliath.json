@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Hamletback Goliath",
+  "csvid": 9162,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 9162,
+        "printed_cost": "{6}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "countered_entry_0",
+        "unfunded_0",
+        "replay_0",
+        "decline_0",
+        "anthem_scale_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "countered_entry_1",
+        "unfunded_1",
+        "replay_1",
+        "anthem_scale_1"
+      ],
+      "oracle_text": "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power."
+    }
+  ]
+}

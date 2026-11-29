@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Crater Elemental",
+  "csvid": 14874,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 14874,
+        "printed_mana": "{2}{R}",
+        "rules": "{R}, {T}, Sacrifice this creature: It deals 4 damage to target creature.\nFormidable — {2}{R}: This creature has base power 8 until end of turn. Activate only if creatures you control have total power 8 or greater."
+      },
+      "oracle_text": "{R}, {T}, Sacrifice this creature: It deals 4 damage to target creature.\nFormidable — {2}{R}: This creature has base power 8 until end of turn. Activate only if creatures you control have total power 8 or greater.",
+      "variants": [
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "damage_survive_0",
+        "damage_survive_1",
+        "formidable_eight_0",
+        "formidable_eight_1",
+        "formidable_seven_0",
+        "formidable_seven_1",
+        "formidable_lost_0",
+        "formidable_lost_1"
+      ]
+    }
+  ]
+}

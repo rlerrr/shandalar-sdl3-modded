@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Edge of Autumn",
+  "csvid": 8918,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 8918,
+        "printed_mana": "{1}{G}",
+        "rules": "If you control four or fewer lands, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nCycling—Sacrifice a land. (Sacrifice a land, Discard this card: Draw a card.)"
+      },
+      "oracle_text": "If you control four or fewer lands, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nCycling—Sacrifice a land. (Sacrifice a land, Discard this card: Draw a card.)",
+      "variants": [
+        "four_lands_0",
+        "four_lands_1",
+        "five_lands_0",
+        "five_lands_1",
+        "cycle_land_0",
+        "cycle_land_1",
+        "cycle_no_land_0",
+        "cycle_no_land_1"
+      ]
+    }
+  ]
+}

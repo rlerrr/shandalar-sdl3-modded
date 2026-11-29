@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Destroy the Evidence",
+  "csvid": 12703,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 12703,
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "Destroy target land. Its controller reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+      "variants": [
+        "indestructible_0",
+        "indestructible_1",
+        "destroy_0",
+        "destroy_1",
+        "own_land_0",
+        "own_land_1",
+        "first_land_0",
+        "first_land_1",
+        "target_lost_0",
+        "target_lost_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

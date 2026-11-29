@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Awaken the Ancient",
+  "csvid": 13260,
+  "recipes": [
+    {
+      "family": "aura_base_stats_and_animation",
+      "version": 2,
+      "params": {
+        "csvid": 13260,
+        "printed_cost": "{1}{R}{R}{R}",
+        "model": "Mountain_continuous7_7_red_Giant_Haste",
+        "base": [
+          7,
+          7
+        ]
+      },
+      "variants": [
+        "fresh_haste_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "growth_0",
+        "minus_counter_0",
+        "target_scope_0",
+        "giant_type_0",
+        "retains_land_0",
+        "foreign_land_0",
+        "fresh_haste_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "growth_1",
+        "minus_counter_1",
+        "target_scope_1",
+        "giant_type_1",
+        "retains_land_1",
+        "foreign_land_1"
+      ],
+      "oracle_text": "Enchant Mountain\nEnchanted Mountain is a 7/7 red Giant creature with haste. It's still a land."
+    }
+  ]
+}

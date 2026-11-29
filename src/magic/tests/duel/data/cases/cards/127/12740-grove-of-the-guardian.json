@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Grove of the Guardian",
+  "csvid": 12740,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 12740,
+        "mana_cost": "",
+        "token": {
+          "name": "Elemental",
+          "power": 8,
+          "toughness": 8,
+          "color": 40,
+          "artifact": false,
+          "subtype": "Elemental",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}{G}{W}, {T}, Tap two untapped creatures you control, Sacrifice this land: Create an 8/8 green and white Elemental creature token with vigilance.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "mana_0",
+        "mana_1",
+        "vigilance_0",
+        "vigilance_1",
+        "short_creatures_0",
+        "short_creatures_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

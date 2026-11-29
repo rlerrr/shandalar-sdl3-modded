@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Frenzy Sliver",
+  "csvid": 8930,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8930,
+        "mana_cost": "{1}{B}",
+        "mechanism": "all_sliver_unblocked_power"
+      },
+      "oracle_text": "All Sliver creatures have frenzy 1. (Whenever a Sliver attacks and isn't blocked, it gets +1/+0 until end of turn.)",
+      "variants": [
+        "own_unblocked_0",
+        "own_unblocked_1",
+        "own_blocked_0",
+        "own_blocked_1",
+        "foe_unblocked_0",
+        "foe_unblocked_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "two_sources_0",
+        "two_sources_1",
+        "source_removed_0",
+        "source_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

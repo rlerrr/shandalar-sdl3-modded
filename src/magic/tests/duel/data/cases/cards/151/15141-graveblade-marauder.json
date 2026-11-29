@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Graveblade Marauder",
+  "csvid": 15141,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15141,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever this creature deals combat damage to a player, that player loses life equal to the number of creature cards in your graveyard.",
+      "variants": [
+        "two_creatures_0",
+        "two_creatures_1",
+        "foe_only_0",
+        "foe_only_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

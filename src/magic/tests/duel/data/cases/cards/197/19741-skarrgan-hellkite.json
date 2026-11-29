@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Skarrgan Hellkite",
+  "csvid": 19741,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 19741
+      },
+      "oracle_text": "Riot (This creature enters with your choice of a +1/+1 counter or haste.)\nFlying\n{3}{R}: This creature deals 2 damage divided as you choose among one or two targets. Activate only if this creature has a +1/+1 counter on it.",
+      "variants": [
+        "single_0",
+        "single_1",
+        "split_0",
+        "split_1",
+        "haste_0",
+        "haste_1",
+        "flying_0",
+        "flying_1",
+        "counter_required_0",
+        "counter_required_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

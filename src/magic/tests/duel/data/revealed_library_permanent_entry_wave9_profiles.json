@@ -1,0 +1,1168 @@
+{
+  "sources": {
+    "Polymorph": {
+      "oracle": {
+        "oracle_id": "039115f2-6322-4674-bc64-f21883ed375a",
+        "name": "Polymorph",
+        "oracle_text": "Destroy target creature. It can't be regenerated. Its controller reveals cards from the top of their library until they reveal a creature card. The player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/67/polymorph?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2563,
+        "iid": 7290,
+        "name": "Polymorph",
+        "handler": "manalinkeh_card_polymorph",
+        "kind": "card"
+      }
+    },
+    "Telemin Performance": {
+      "oracle": {
+        "oracle_id": "4014f665-08a6-4ae0-b4d7-5a69d043af6a",
+        "name": "Telemin Performance",
+        "oracle_text": "Target opponent reveals cards from the top of their library until they reveal a creature card. That player puts all noncreature cards revealed this way into their graveyard, then you put the creature card onto the battlefield under your control.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/35/telemin-performance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10214,
+        "iid": 9754,
+        "name": "Telemin Performance",
+        "handler": "manalinkeh_card_telemin_performance",
+        "kind": "card"
+      }
+    },
+    "Genesis Wave": {
+      "oracle": {
+        "oracle_id": "e2487868-f386-438e-a73f-b494f6d35fac",
+        "name": "Genesis Wave",
+        "oracle_text": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+        "mana_cost": "{X}{G}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/221/genesis-wave?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11260,
+        "iid": 3798,
+        "name": "Genesis Wave",
+        "handler": "manalinkeh_card_genesis_wave",
+        "kind": "card"
+      }
+    },
+    "Animist's Awakening": {
+      "oracle": {
+        "oracle_id": "6f1bfe50-b61a-4fdd-963c-40d59117bdf4",
+        "name": "Animist's Awakening",
+        "oracle_text": "Reveal the top X cards of your library. Put all land cards from among them onto the battlefield tapped and the rest on the bottom of your library in a random order.\nSpell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, untap those lands.",
+        "mana_cost": "{X}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Spell mastery"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/261/animists-awakening?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15079,
+        "iid": 11528,
+        "name": "Animist's Awakening",
+        "handler": "manalinkeh_card_animists_awakening",
+        "kind": "card"
+      }
+    },
+    "Synthetic Destiny": {
+      "oracle": {
+        "oracle_id": "640a7d2c-42c4-4ea7-bd5b-72f12a65785e",
+        "name": "Synthetic Destiny",
+        "oracle_text": "Exile all creatures you control. At the beginning of the next end step, reveal cards from the top of your library until you reveal that many creature cards, put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/45/synthetic-destiny?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15543,
+        "iid": 14985,
+        "name": "Synthetic Destiny",
+        "handler": "manalinkeh_card_synthetic_destiny",
+        "kind": "card"
+      }
+    },
+    "Madcap Experiment": {
+      "oracle": {
+        "oracle_id": "684e2237-b860-45bf-a053-a02cc7ed1527",
+        "name": "Madcap Experiment",
+        "oracle_text": "Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Madcap Experiment deals damage to you equal to the number of cards revealed this way.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/122/madcap-experiment?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16439,
+        "iid": 16526,
+        "name": "Madcap Experiment",
+        "handler": "manalinkeh_card_madcap_experiment",
+        "kind": "card"
+      }
+    },
+    "Indomitable Creativity": {
+      "oracle": {
+        "oracle_id": "e2161ae2-e5d2-4a56-85d4-d2214c5b3e2e",
+        "name": "Indomitable Creativity",
+        "oracle_text": "Destroy X target artifacts and/or creatures. For each permanent destroyed this way, its controller reveals cards from the top of their library until an artifact or creature card is revealed and exiles that card. Those players put the exiled cards onto the battlefield, then shuffle.",
+        "mana_cost": "{X}{R}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/85/indomitable-creativity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16732,
+        "iid": 16825,
+        "name": "Indomitable Creativity",
+        "handler": "manalinkeh_card_indomitable_creativity",
+        "kind": "card"
+      }
+    },
+    "Saheeli's Directive": {
+      "oracle": {
+        "oracle_id": "1aee3a93-d064-4d10-9fe6-879a1f342c1f",
+        "name": "Saheeli's Directive",
+        "oracle_text": "Improvise (Each artifact you tap after you're done activating mana abilities pays for {1}.)\nReveal the top X cards of your library. You may put any number of artifact cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+        "mana_cost": "{X}{R}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Improvise"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/26/saheelis-directive?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19118,
+        "iid": 19051,
+        "name": "Saheeli's Directive",
+        "handler": "manalinkeh_card_saheelis_directive",
+        "kind": "card"
+      }
+    },
+    "Mass Polymorph": {
+      "oracle": {
+        "oracle_id": "b133129d-1ffb-4b78-9f5b-852d163cc9b7",
+        "name": "Mass Polymorph",
+        "oracle_text": "Exile all creatures you control, then reveal cards from the top of your library until you reveal that many creature cards. Put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+        "mana_cost": "{5}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/42/mass-polymorph?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11147,
+        "iid": 5951,
+        "name": "Mass Polymorph",
+        "handler": "manalinkeh_card_mass_polymorph",
+        "kind": "card"
+      }
+    },
+    "Shape Anew": {
+      "oracle": {
+        "oracle_id": "21b7cf4f-1c86-4700-be71-68c974d143b0",
+        "name": "Shape Anew",
+        "oracle_text": "The controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card. That player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/43/shape-anew?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11359,
+        "iid": 8579,
+        "name": "Shape Anew",
+        "handler": "manalinkeh_card_shape_anew",
+        "kind": "card"
+      }
+    },
+    "See the Unwritten": {
+      "oracle": {
+        "oracle_id": "b0060b32-b856-4ff7-a113-cec2dc8f8dc6",
+        "name": "See the Unwritten",
+        "oracle_text": "Reveal the top eight cards of your library. You may put a creature card from among them onto the battlefield. Put the rest into your graveyard.\nFerocious \u2014 If you control a creature with power 4 or greater, you may put two creature cards onto the battlefield instead of one.",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Ferocious"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/149/see-the-unwritten?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14374,
+        "iid": 8436,
+        "name": "See the Unwritten",
+        "handler": "manalinkeh_card_see_the_unwritten",
+        "kind": "card"
+      }
+    },
+    "Divergent Transformations": {
+      "oracle": {
+        "oracle_id": "f08e835a-7827-4fdc-8dcf-ae74507da052",
+        "name": "Divergent Transformations",
+        "oracle_text": "Undaunted (This spell costs {1} less to cast for each opponent.)\nExile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library.",
+        "mana_cost": "{6}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Undaunted"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/216/divergent-transformations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16601,
+        "iid": 16692,
+        "name": "Divergent Transformations",
+        "handler": "manalinkeh_card_divergent_transformations",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact \u2014 Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Izzet Guildgate": {
+      "oracle": {
+        "oracle_id": "bf75a3d1-f184-4b48-a913-21caee1db084",
+        "name": "Izzet Guildgate",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.",
+        "mana_cost": "",
+        "type_line": "Land \u2014 Gate",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/691/izzet-guildgate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12754,
+        "iid": 4990,
+        "name": "Izzet Guildgate",
+        "handler": "manalinkeh_plain_mana_producer_tapped",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Welding Jar": {
+      "oracle": {
+        "oracle_id": "e4a6c421-bef1-4360-a2dc-ae9c61d86b2f",
+        "name": "Welding Jar",
+        "oracle_text": "Sacrifice this artifact: Regenerate target artifact.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/307/welding-jar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6836,
+        "iid": 10899,
+        "name": "Welding Jar",
+        "handler": "manalinkeh_card_welding_jar",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    },
+    "Centaur Courser": {
+      "oracle": {
+        "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e",
+        "name": "Centaur Courser",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature \u2014 Centaur Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/168/centaur-courser?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10397,
+        "iid": 1596,
+        "name": "Centaur Courser",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Dragon Fodder": {
+      "oracle": {
+        "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+        "name": "Dragon Fodder",
+        "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/535/dragon-fodder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1448,
+        "iid": 2677,
+        "name": "Dragon Fodder",
+        "handler": "manalinkeh_card_dragon_fodder",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Loxodon Smiter": {
+      "oracle": {
+        "oracle_id": "18ac2282-83af-4acc-b20b-6a95771da688",
+        "name": "Loxodon Smiter",
+        "oracle_text": "This spell can't be countered.\nIf a spell or ability an opponent controls causes you to discard this card, put it onto the battlefield instead of putting it into your graveyard.",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature \u2014 Elephant Soldier",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/178/loxodon-smiter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12768,
+        "iid": 5718,
+        "name": "Loxodon Smiter",
+        "handler": "manalinkeh_card_loxodon_smither",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "2563": {
+      "cost": "{3}{U}",
+      "protocol": "Actual3U sorcery, one real creature target. Native calls metamorphosis(target controller, target card, TYPE_CREATURE,KILL_BURY); helper destroys then calls common reveal-until-type.",
+      "receipts": "Own/foe/borrowed creature; targeted destroy cannot regenerate; true indestructible target remains but its controller must still reveal and enter the first creature. Noncreature prefix reshuffled, creature under that controller with correct owner; illegal target gives no reveal. Actual paid regeneration attempt where offered must fail to save the destroyed target.",
+      "risks_and_holds": "Fixed original library prefixes and real destruction, then rebind entered physical card. Common informational show_deck acknowledgements are current_turn then opposite, not necessarily spell actor. No invented regenerate/entry counter state."
+    },
+    "10214": {
+      "cost": "{3}{U}{U}",
+      "protocol": "Actual3UU, opponent-player target via GS_CAN_ONLY_TARGET_OPPONENT, common helper PUT_TEST_INTO_PLAY|MILL_REST|OPPONENT_REVEAL.",
+      "receipts": "Reveal opponent library to first creature, mill only preceding noncreatures, enter that actual creature under caster while preserving original owner. Subsequent real destruction must go to owner grave. Wrong self target is a qualified offered-eligibility/admission probe, no illegal unoffered input. No creature/short library exhausts reveal without drawing or an exit-only loss assertion.",
+      "risks_and_holds": "Source helper deck_copy VLA size uses caster count while scans target deck; legal unequal-library scenes can expose an engine defect. Do not silently pad caster library or infer crash; start bounded normal protocol controls then actual unequal case. Preserve owner flags and actual library contents independently."
+    },
+    "11260": {
+      "cost": "{X}{G}{G}{G}",
+      "protocol": "ActualXGGG; active carddata cc[1]=-1 has generic casting X. Source generic_spell stores X. Resolution reveal=min(X,library size), informational display then typed select_card_from_zone, rest mill.",
+      "receipts": "X0/X3, exactly printed paid vector and leftover; permanents of each supported type with MV<=X, MV>X and nonpermanents stay for grave; actual human accepted any-number choices and zero choice, empty/short library, counter, replay. Threshold remains declared X when library is shorter; source uses reveal count for eligibility prospectively.",
+      "risks_and_holds": "Numeric prompt cardinality is source-specific, never copied from Wake/Repeal cc[1]=0. Real show_deck acknowledgment precedes named zone choices; observe_search_filters1 only supports eligibility receipts when an actual legal mask is supplied. AI optional entries are asserted only with consumed legal choices or a constrained deterministic accepted path, not presumed strategy."
+    },
+    "15079": {
+      "cost": "{X}{G}",
+      "protocol": "ActualXG, active carddata cc[1]=-1. Reveals top min(X,size), show_deck(HUMAN) even for actor1 and even num0, removes lands and bottoms rest randomly; tests real spell_mastery before entry then untaps entered lands.",
+      "receipts": "Own zero/one/two instant-or-sorcery grave threshold vs opponent-only cards; exact tapped entry below threshold, true post-entry untap at mastery, intrinsic enters-tapped land contrast, original bottom-block multiset and unchanged suffix, X0/short library, real mana capability after entry.",
+      "risks_and_holds": "Use legitimate graveyard cards, not a manual spell-mastery flag. Land entry is production put_into_play, no play_land/subtype substitute. Human0 reveal acknowledgment is fixed by source, not actor. Assert random-bottom permutation and unaffected prefix/suffix without inventing a shuffle."
+    },
+    "15543": {
+      "cost": "{4}{U}{U}",
+      "protocol": "Actual4UU instant, source exiles all own creatures immediately and creates its native eot legacy with exact count; legacy performs common typed reveal then removes itself.",
+      "receipts": "Immediate exile count/owner zones, before-EOT no entry, actual NEXT end step on own or opposing turn enters matching number; new creatures added after resolution do not inflate count; one-shot next-end-step behavior, zero/tokens, countered no exile or delayed effect, snapshot/replay.",
+      "risks_and_holds": "Existing cleanup operation calls real cleanup_phase+end_turn_phase, the same proven end-step path; no fake upkeep or direct event. Do not bind a guessed903 legacy. Source exile and later library entry remain separate receipts."
+    },
+    "16439": {
+      "cost": "{3}{R}",
+      "protocol": "Actual3R. Common helper scans through first artifact then puts that card in play and nonmatches on bottom in random order; source damage_player uses helper return.",
+      "receipts": "Count EVERY revealed card including the found artifact for printed self noncombat damage, first-hit/deeper/no-artifact short library, exact found card entry/tapped traits, random bottom-block multiset. Correct count must not be copied from helper remaining/scanned return.",
+      "risks_and_holds": "Actual pending damage settlement must be observed before life claims. If ordinary resolve/cleanup leaves a packet pending, use a separately explicit paid real carrier (e.g.Shock to opponent) with independently accounted damage, as already qualified in prior lanes; never classify unsettled life or fabricate Damage901. No terminal defeat observer needed in bounded prefixes."
+    },
+    "16732": {
+      "cost": "{X}{R}{R}{R}",
+      "protocol": "ActualXRRR; active carddata cc[1]=0, native selected target count defines X, not a generic numeric prompt. Destruction accumulator triggers EVENT_RESOLVE_GENERAL_EFFECT per actual destroyed counts, common artifact-or-creature reveal and shuffle.",
+      "receipts": "X0 and positive actual distinct artifact/creature picks, exact chosen count/printed fee/leftover, only permanents actually destroyed cause entries, real indestructible/regeneration contrasts, both controllers, tokens and partial target loss; stage deferred/general-effect receipts after genuine deaths and resolution boundary.",
+      "risks_and_holds": "Actor1 adds not_indestructible THREE-argument predicate through intptr_t while target extra expects FIVE. This is only prospective source ABI risk; no trap or portability claim without actual captures. AI strategic indestructible exclusion is not Oracle illegality; human legal-target contrast retained. Actual target/payment sequence and zero-target source cap must be calibrated, no forced X policy or unoffered repeated inputs."
+    },
+    "19118": {
+      "cost": "{X}{R}{R}{R}",
+      "protocol": "ActualXRRR plus printed Improvise. Static wrapper calls improvise_impl(...is_x_spell); its X branch displays Use Improvise/Play normally, selects real untapped own artifacts then custom variable mana, followed by typed top-X artifact reveal/selection. Active carddata cc[1]=-1 also has ordinary casting X path.",
+      "receipts": "Mana-only and actual artifact-contribution controls, own fresh artifact creatures may help despite sickness; tapped/enemy/nonartifact exclusions. Exact chosen gameX, printed total generic reduction per actual artifact tapped, RRR cannot be paid by Improvise, leftover/actual taps and actual revealed count. Optional artifact entries satisfy MV<=declaredX, remainder grave; X0/short/decline/counter/replay.",
+      "risks_and_holds": "This genuinely adds a new payment protocol: do not guess X cardinality, neutralize a stage or treat native chosen count as Oracle. Early human controls must establish actual core/menu/artifact/helper sequence; opt-in numeric X intents only at source-supported real charge_mana(-1). Existing helper may produce negative amount or miscount artifact contribution, a prospective engine defect, not a primary stub/API deferral. Preserve correct costs and overfunded measurement only when explicit. Actual optional accepted card/eligibility evidence required; no AI strategy baseline."
+    },
+    "11147": {
+      "cost": "{5}{U}",
+      "protocol": "Actual5U; source counts its real own creature exile via new_manipulate_all then test.qty=count in common helper.",
+      "receipts": "Zero/one/two own creatures including real generated tokens; opposing creatures excluded. Exact exiled-owner zones, reveal that many creatures or all available, enter all found under caster; rest reshuffled, retained suffix and global library multiset exact. Zero creatures means no revealed or entering replacement cards, not native quantity normalization. Empty-rest shuffle semantics need independent qualification before any shuffle-event expectation.",
+      "risks_and_holds": "Mandatory typed entry needs no optional AI acceptance. Real tokens from a paid creator; no fake count variable or creature spawning. Correct zero-count Oracle retained even if helper mishandles qty0."
+    },
+    "11359": {
+      "cost": "{3}{U}",
+      "protocol": "Actual3U, targeted artifact; metamorphosis uses TYPE_ARTIFACT,KILL_SACRIFICE.",
+      "receipts": "Creature/noncreature artifact target, own/foe/foreign controller, indestructible artifact still sacrificed; first artifact revealed enters target controller, all preceding cards shuffled back. Exact owner sacrifice zone and original library identity, no artifact found, lost target, counter/replay.",
+      "risks_and_holds": "Targeted mandatory sacrifice names that actual artifact, not an arbitrary AI victim. Artifact creature is both typed; no fake source replacement or ordinary cast of revealed card."
+    },
+    "14374": {
+      "cost": "{4}{G}{G}",
+      "protocol": "Actual4GG. Source shows top min(8,size) to1-player, uses minideck tutor qty1 or2 from real ferocious, then mills remaining.",
+      "receipts": "No qualifying creature, actual one accepted selection, real power3 vs4 permanent condition for up to2 accepted creatures, zero decline, short library. Correct max8 prefix and remaining unchosen cards to grave; chosen two cannot cause an extra suffix card to mill.",
+      "risks_and_holds": "Initial normal4/4 or real paid power change, never seeded ferocious history. Optional AI selection identity is not prescribed. If a source omits/filters an optional offer, require actual eligibility/accepted-intent evidence before certifying a missing optional entry."
+    },
+    "16601": {
+      "cost": "{6}{R}",
+      "protocol": "Actual6R with Undaunted: one opponent in this two-seat driver independently yields5R. Two distinct creature target picks; each valid controller gets common typed reveal.",
+      "receipts": "Same/different controllers, each illegal/lost target independently, both invalid no effect; exiled card owner separated from controller library and entering card owner; actual next-creature identities and shuffle predicates, countered and exact discounted fee.",
+      "risks_and_holds": "No multiplayer claim or synthetic opponent count. Native exiled[2] initializer only explicitly sets first to-1; retain lawful partial-target expectations rather than normalizing prospective extra reveal. Actual capture alone can certify a defect."
+    }
+  },
+  "actor_variant_holds": [
+    {
+      "csvid": 16732,
+      "mode": "indestructible",
+      "actor": 1,
+      "reason": [
+        "Whole printed Oracle and independent effect/cost expectations are pinned. Actual source-backed input order awaits capture; input availability and native AI policy are not rules. Two seats only; arbitrary multiplayer/priority is unobserved. Revealed-card identities/counts and resulting zones are tested, not private visual information.",
+        "X is the number of actual selected targets; carddata has no ordinary numeric-X intent. Buffer C=2X permits possible native extra costs while expected fee remains XRRR and residual X. No Done is queued when all eligible targets are exhausted. AI indestructible selection is held because its native strategic extra predicate excludes that offer. Prospective three-versus-five-argument predicate ABI mismatch is not certified without actual platform evidence. X0 admission and regenerated-destruction counting await a separately qualified selector probe."
+      ]
+    }
+  ],
+  "capability_holds": {
+    "terminal": "Bounded libraries and life; unqualified terminal exit observer is not substituted.",
+    "optional": "Optional entry and decline are real offered scripted zone selections; no autonomous AI preference is asserted.",
+    "X": "Numeric core/helper source intent and target-count X are distinct. Printed fees and residual remain independent of any native repeated charge.",
+    "improvise": "Real artifact selection and helper numeric path must be calibrated; no guessed pool clicks, cancellations or neutral X stage.",
+    "regeneration": "Polymorph cannot-regenerate text is retained; separately qualified shield-window interaction remains unobserved.",
+    "platform": "Source predicate ABI concerns are prospective until actual runtime evidence. No portable crash is inferred."
+  },
+  "tokens": {
+    "Goblin": {
+      "registry": {
+        "csvid": 18746,
+        "iid": 3975,
+        "name": "Goblin",
+        "handler": "manalinkeh_card_goblin_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+        "name": "Dragon Fodder",
+        "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/535/dragon-fodder?utm_source=api"
+      },
+      "characteristics": {
+        "power": 1,
+        "toughness": 1,
+        "color": 16,
+        "subtypes": [
+          "Goblin"
+        ],
+        "count": 2
+      },
+      "generic_token_name_Oracle_used": false
+    }
+  },
+  "follower_capability_holds": {
+    "multiplayer": "Undaunted independently uses one opponent in this two-player driver; no fake count setter.",
+    "late_legality": "Divergent lost-first is active. Second-target-lost/all-targets-lost branches retain correct Oracle expectations as explicit coverage holds; their informational-display cardinality is unqualified due native exiled second slot default0. No speculative extra ACK is padded.",
+    "random_identity": "Two identical real library copies make same-controller sequential reveal deterministic without forcing a random shuffle order.",
+    "optional": "Unwritten actual offered zone choices/declines are explicit for both actors. No uncontrolled optional AI outcome is prescribed."
+  }
+}

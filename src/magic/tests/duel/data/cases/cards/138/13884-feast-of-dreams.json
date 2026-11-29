@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Feast of Dreams",
+  "csvid": 13884,
+  "recipes": [
+    {
+      "family": "conditional_creature_destruction_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13884,
+        "kind": "enchanted_or_enchantment",
+        "printed_cost": "{1}{B}",
+        "normal_mana": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Destroy target enchanted creature or enchantment creature."
+        ]
+      },
+      "oracle_text": "Destroy target enchanted creature or enchantment creature.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "foreign_0",
+        "replay_0",
+        "indestructible_0",
+        "enchantment_creature_0",
+        "enchantment_creature_1",
+        "aura_removed_0"
+      ]
+    }
+  ]
+}

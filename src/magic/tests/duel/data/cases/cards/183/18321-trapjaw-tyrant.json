@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Trapjaw Tyrant",
+  "csvid": 18321,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18321,
+        "mana_cost": "{3}{W}{W}",
+        "printed_type": "Creature — Dinosaur",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, exile target creature an opponent controls until this creature leaves the battlefield.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "own_scope_0",
+        "own_scope_1",
+        "empty_0",
+        "empty_1",
+        "source_bounce_0",
+        "source_bounce_1",
+        "source_dies_0",
+        "source_dies_1",
+        "two_links_0",
+        "two_links_1",
+        "source_control_0",
+        "source_control_1",
+        "owner_return_0",
+        "owner_return_1",
+        "token_victim_0",
+        "token_victim_1",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

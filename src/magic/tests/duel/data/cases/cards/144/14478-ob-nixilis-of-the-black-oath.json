@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ob Nixilis of the Black Oath",
+  "csvid": 14478,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 14478,
+        "printed_mana": "{3}{B}{B}",
+        "rules": "+2: Each opponent loses 1 life. You gain life equal to the life lost this way.\n−2: Create a 5/5 black Demon creature token with flying. You lose 2 life.\n−8: You get an emblem with \"{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.\"\nOb Nixilis of the Black Oath can be your commander."
+      },
+      "oracle_text": "+2: Each opponent loses 1 life. You gain life equal to the life lost this way.\n−2: Create a 5/5 black Demon creature token with flying. You lose 2 life.\n−8: You get an emblem with \"{1}{B}, Sacrifice a creature: You gain X life and draw X cards, where X is the sacrificed creature's power.\"\nOb Nixilis of the Black Oath can be your commander.",
+      "variants": [
+        "drain_0",
+        "drain_1",
+        "demon_0",
+        "demon_1",
+        "emblem_0",
+        "emblem_1",
+        "emblem_unfunded_0",
+        "emblem_unfunded_1",
+        "emblem_foreign_0",
+        "emblem_foreign_1",
+        "emblem_replay_0",
+        "emblem_replay_1"
+      ]
+    }
+  ]
+}

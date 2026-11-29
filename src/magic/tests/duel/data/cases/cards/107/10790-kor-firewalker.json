@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Kor Firewalker",
+  "csvid": 10790,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "firewalker",
+        "csvid": 10790,
+        "printed": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "Protection from red\nWhenever a player casts a red spell, you may gain 1 life.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "protection_0",
+        "protection_1",
+        "combat_0",
+        "combat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Briarbridge Patrol",
+  "csvid": 15757,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15757,
+        "printed_mana": "{3}{G}",
+        "rules": "Whenever this creature deals damage to one or more creatures, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nAt the beginning of each end step, if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the battlefield."
+      },
+      "oracle_text": "Whenever this creature deals damage to one or more creatures, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nAt the beginning of each end step, if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the battlefield.",
+      "variants": [
+        "combat_investigate_0",
+        "combat_investigate_1",
+        "three_clues_0",
+        "three_clues_1",
+        "two_clues_0",
+        "two_clues_1",
+        "foe_end_step_0",
+        "foe_end_step_1"
+      ]
+    }
+  ]
+}

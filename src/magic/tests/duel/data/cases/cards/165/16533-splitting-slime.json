@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Splitting Slime",
+  "csvid": 16533,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16533,
+        "mana_cost": "{3}{G}{G}",
+        "printed_type": "Creature — Ooze",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "{4}{G}{G}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, create a token that's a copy of this creature. (The token has no counters and isn't monstrous.)",
+      "variants": [
+        "copy_0",
+        "copy_1",
+        "copy_activation_0",
+        "copy_activation_1",
+        "copy_survives_source_0",
+        "copy_survives_source_1",
+        "copy_bounced_0",
+        "copy_bounced_1",
+        "copy_killed_0",
+        "copy_killed_1",
+        "cleanup_0",
+        "cleanup_1",
+        "reentry_0",
+        "reentry_1",
+        "repeat_action_0",
+        "repeat_action_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

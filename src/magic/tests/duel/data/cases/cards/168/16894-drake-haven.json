@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Drake Haven",
+  "csvid": 16894,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16894,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with flying.",
+      "variants": [
+        "cycle_token_0",
+        "cycle_token_1",
+        "discard_pay_0",
+        "discard_pay_1",
+        "air_block_0",
+        "air_block_1",
+        "no_budget_0",
+        "no_budget_1",
+        "opponent_cycle_0",
+        "opponent_cycle_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

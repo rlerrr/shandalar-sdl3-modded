@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Epic Struggle",
+  "csvid": 5938,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 5938,
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control twenty or more creatures, you win the game.",
+      "variants": [
+        "nineteen_0",
+        "nineteen_1",
+        "twenty_0",
+        "twenty_1",
+        "foreign_twenty_0",
+        "foreign_twenty_1"
+      ]
+    }
+  ]
+}

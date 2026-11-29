@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Bloodsoaked Champion",
+  "csvid": 14233,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 14233,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "This creature can't block.\nRaid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.",
+      "variants": [
+        "raid_return_0",
+        "raid_return_1",
+        "no_raid_0",
+        "no_raid_1",
+        "opponent_raid_0",
+        "opponent_raid_1",
+        "cannot_block_0",
+        "cannot_block_1"
+      ]
+    }
+  ]
+}

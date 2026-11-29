@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Head Games",
+  "csvid": 6177,
+  "recipes": [
+    {
+      "family": "hand_to_library_transition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 6177,
+        "whole_clauses": [
+          "Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles."
+        ],
+        "model": "actual_paid_hand_to_library_transition"
+      },
+      "oracle_text": "Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles.",
+      "variants": [
+        "exchange_0",
+        "three_hand_0",
+        "short_library_0",
+        "choose_other_0",
+        "one_0",
+        "empty_0",
+        "short_generic_0",
+        "wrong_color_0",
+        "countered_0",
+        "protected_0",
+        "late_shroud_0",
+        "replay_0",
+        "exchange_1",
+        "three_hand_1",
+        "short_library_1",
+        "one_1",
+        "empty_1",
+        "short_generic_1",
+        "wrong_color_1",
+        "countered_1",
+        "protected_1",
+        "late_shroud_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

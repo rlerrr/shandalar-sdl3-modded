@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Wren's Run Vanquisher",
+  "csvid": 1360,
+  "recipes": [
+    {
+      "family": "typed_hand_reveal_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1360,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, reveal an Elf card from your hand or pay {3}.\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "no_buddy_pay_0",
+        "no_buddy_pay_1",
+        "choose_pay_0",
+        "choose_pay_1",
+        "choose_reveal_0",
+        "choose_reveal_1",
+        "no_buddy_short_0",
+        "no_buddy_short_1",
+        "colored_short_0",
+        "colored_short_1",
+        "countered_0",
+        "countered_1",
+        "duplicate_reveal_0",
+        "duplicate_reveal_1",
+        "deathtouch_combat_0",
+        "deathtouch_combat_1",
+        "deathtouch_fight_0",
+        "deathtouch_fight_1"
+      ]
+    }
+  ]
+}

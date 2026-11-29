@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Curse of Death's Hold",
+  "csvid": 11914,
+  "recipes": [
+    {
+      "family": "player_aura_static_rule_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11914,
+        "printed_cost": "{3}{B}{B}",
+        "model": "enchanted_player_all_creatures_minus1_minus1"
+      },
+      "variants": [
+        "player_stats_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_aura_0",
+        "replay_0",
+        "self_player_0",
+        "growth_0",
+        "zero_toughness_0",
+        "indestructible_zero_0",
+        "later_creature_0",
+        "two_copies_0",
+        "change_control_0",
+        "player_stats_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "remove_aura_1",
+        "replay_1",
+        "self_player_1",
+        "growth_1",
+        "zero_toughness_1",
+        "indestructible_zero_1",
+        "later_creature_1",
+        "two_copies_1",
+        "change_control_1"
+      ],
+      "oracle_text": "Enchant player\nCreatures enchanted player controls get -1/-1."
+    }
+  ]
+}

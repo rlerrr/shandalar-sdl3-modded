@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Oppression",
+  "csvid": 3844,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 3844,
+        "role": "oppression",
+        "printed_mana_cost": "{1}{B}{B}"
+      },
+      "oracle_text": "Whenever a player casts a spell, that player discards a card.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "empty_0",
+        "empty_1",
+        "noncreature_0",
+        "noncreature_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

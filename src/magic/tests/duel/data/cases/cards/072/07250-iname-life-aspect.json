@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Iname, Life Aspect",
+  "csvid": 7250,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7250,
+        "source_cost": "{4}{G}{G}",
+        "whole_clauses": [
+          "When Iname dies, you may exile it. If you do, return any number of target Spirit cards from your graveyard to your hand."
+        ],
+        "model": "whole_pinned_spirit_death_zone_lifecycle"
+      },
+      "oracle_text": "When Iname dies, you may exile it. If you do, return any number of target Spirit cards from your graveyard to your hand.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "decline_0",
+        "decline_1",
+        "nonspirit_0",
+        "nonspirit_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 16243,
+  "card": "Wretched Gryff",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16243,
+        "model": "emerge",
+        "printed_cost": "{7}",
+        "base": [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": "{5}{U}",
+        "emerge_payment": [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "offering_subtype": null,
+        "oracle_text": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, draw a card.\nFlying",
+        "power": 3,
+        "toughness": 4,
+        "keywords": [
+          "Flying",
+          "Emerge"
+        ]
+      },
+      "oracle_text": "Emerge {5}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, draw a card.\nFlying",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "decline_0",
+        "short_0",
+        "wrong_color_0",
+        "floor_0",
+        "zero_payer_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "counter_0",
+        "put_not_cast_0",
+        "base_1",
+        "flight_0",
+        "air_block_0"
+      ]
+    }
+  ]
+}

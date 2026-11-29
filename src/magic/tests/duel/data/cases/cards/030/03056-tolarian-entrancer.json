@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Tolarian Entrancer",
+  "csvid": 3056,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 3056,
+        "mana_cost": "{1}{U}",
+        "mechanism": "audited_combat_3056"
+      },
+      "oracle_text": "Whenever this creature becomes blocked by a creature, gain control of that creature at end of combat.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_removed_0",
+        "source_removed_1",
+        "owner_return_0",
+        "owner_return_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

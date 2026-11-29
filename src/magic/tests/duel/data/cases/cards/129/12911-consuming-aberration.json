@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Consuming Aberration",
+  "csvid": 12911,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 12911,
+        "mana_cost": "{3}{U}{B}"
+      },
+      "oracle_text": "Consuming Aberration's power and toughness are each equal to the number of cards in your opponents' graveyards.\nWhenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+      "variants": [
+        "cast_twice_0",
+        "cast_twice_1",
+        "cast_once_0",
+        "cast_once_1",
+        "opposing_cast_0",
+        "opposing_cast_1",
+        "activation_foil_0",
+        "activation_foil_1",
+        "zero_grave_0",
+        "zero_grave_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

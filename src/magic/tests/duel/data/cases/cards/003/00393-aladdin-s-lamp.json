@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "card": "Aladdin's Lamp",
+  "csvid": 393,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 393,
+        "mana_cost": "{10}"
+      },
+      "oracle_text": "{X}, {T}: The next time you would draw a card this turn, instead look at the top X cards of your library, put all but one of them on the bottom of your library in a random order, then draw a card. X can't be 0.",
+      "variants": [
+        "armed_three_0",
+        "armed_three_1"
+      ]
+    }
+  ]
+}

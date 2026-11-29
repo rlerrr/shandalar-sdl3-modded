@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "One Dozen Eyes",
+  "csvid": 6752,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6752,
+        "source_cost": "{5}{G}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{G}{G}{G}",
+          "vector": [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Create a 5/5 green Beast creature token.",
+          "• Create five 1/1 green Insect creature tokens.",
+          "Entwine {G}{G}{G} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Create a 5/5 green Beast creature token.\n• Create five 1/1 green Insect creature tokens.\nEntwine {G}{G}{G} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "beast_0",
+        "beast_1",
+        "insects_0",
+        "insects_1",
+        "both_0",
+        "both_1",
+        "beast_attack_0",
+        "beast_attack_1",
+        "insect_attack_0",
+        "insect_attack_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

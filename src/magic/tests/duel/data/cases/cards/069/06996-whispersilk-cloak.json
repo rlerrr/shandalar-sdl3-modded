@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Whispersilk Cloak",
+  "csvid": 6996,
+  "recipes": [
+    {
+      "family": "equipment_static_combat_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 6996,
+        "printed_cost": "{3}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "fresh_0",
+        "ground_blocker_0",
+        "flying_blocker_0",
+        "removed_block_0",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "fresh_1",
+        "ground_blocker_1",
+        "flying_blocker_1",
+        "removed_block_1"
+      ],
+      "oracle_text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\nEquip {2}"
+    }
+  ]
+}

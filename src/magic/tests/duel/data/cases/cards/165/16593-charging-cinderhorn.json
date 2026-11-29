@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 16593,
+  "card": "Charging Cinderhorn",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 16593,
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "Haste\nAt the beginning of each player's end step, if no creatures attacked this turn, put a fury counter on this creature. Then this creature deals damage equal to the number of fury counters on it to that player.",
+        "keywords": [
+          "Haste"
+        ]
+      },
+      "oracle_text": "Haste\nAt the beginning of each player's end step, if no creatures attacked this turn, put a fury counter on this creature. Then this creature deals damage equal to the number of fury counters on it to that player.",
+      "variants": [
+        "idle_0",
+        "idle_1",
+        "two_idle_0",
+        "two_idle_1",
+        "remove_counters_0",
+        "remove_counters_1",
+        "source_attack_0",
+        "source_attack_1",
+        "other_attack_0",
+        "other_attack_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

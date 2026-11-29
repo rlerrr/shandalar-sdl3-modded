@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Banshee",
+  "csvid": 296,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 296,
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "{X}, {T}: This creature deals half X damage, rounded down, to any target, and half X damage, rounded up, to you.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "x_even_0",
+        "x_even_1",
+        "x_odd_0",
+        "x_odd_1",
+        "self_0",
+        "self_1",
+        "walker_0",
+        "walker_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

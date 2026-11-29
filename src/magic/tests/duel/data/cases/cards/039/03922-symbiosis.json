@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Symbiosis",
+  "csvid": 3922,
+  "recipes": [
+    {
+      "family": "two_creature_temporary_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "kind": "targeted_pair",
+        "csvid": 3922,
+        "printed_cost": "{1}{G}",
+        "instant": true,
+        "minimum": 2,
+        "maximum": 2,
+        "power": 2,
+        "toughness": 2,
+        "grants": [],
+        "target_controller": "either",
+        "life_gain": 0,
+        "clauses": [
+          "Two target creatures each get +2/+2 until end of turn."
+        ]
+      },
+      "oracle_text": "Two target creatures each get +2/+2 until end of turn.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "all_removed_0",
+        "cleanup_0",
+        "replay_0",
+        "foreign_1",
+        "late_entry_0",
+        "return_recast_0",
+        "one_available_0",
+        "no_creatures_0",
+        "opponent_targets_0"
+      ]
+    }
+  ]
+}

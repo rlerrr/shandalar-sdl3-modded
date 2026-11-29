@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 12864,
+  "card": "Vandalblast",
+  "recipes": [
+    {
+      "family": "overload_battlefield_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12864,
+        "printed_cost": "{R}",
+        "overload_cost": "{4}{R}",
+        "normal_payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "overload_payment": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Destroy target artifact you don't control.\nOverload {4}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+        "keywords": [
+          "Overload"
+        ]
+      },
+      "oracle_text": "Destroy target artifact you don't control.\nOverload {4}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "overload_0",
+        "overload_1",
+        "empty_overload_0",
+        "empty_overload_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "indestructible_0",
+        "indestructible_1",
+        "foreign_owner_0",
+        "foreign_owner_1"
+      ]
+    }
+  ]
+}

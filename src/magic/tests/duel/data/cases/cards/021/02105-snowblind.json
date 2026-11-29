@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Snowblind",
+  "csvid": 2105,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 2105,
+        "printed_cost": "{3}{G}",
+        "model": "attacking_snow"
+      },
+      "variants": [
+        "attacking_snow_1",
+        "attacking_snow_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "zero_snow_0",
+        "zero_snow_1",
+        "own_only_0",
+        "own_only_1",
+        "foe_only_0",
+        "foe_only_1",
+        "land_removed_0",
+        "land_removed_1",
+        "temporary_growth_0",
+        "temporary_growth_1",
+        "more_snow_floor_0",
+        "more_snow_floor_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets -X/-Y. If that creature is attacking, X is the number of snow lands defending player controls. Otherwise, X is the number of snow lands its controller controls. Y is equal to X or to enchanted creature's toughness minus 1, whichever is smaller."
+    }
+  ]
+}

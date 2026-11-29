@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Scepter of Empires",
+  "csvid": 11841,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11841,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{T}: This artifact deals 1 damage to target player or planeswalker. It deals 3 damage instead if you control artifacts named Crown of Empires and Throne of Empires.",
+      "variants": [
+        "alone_0",
+        "alone_1",
+        "own_set_0",
+        "own_set_1",
+        "foreign_set_0",
+        "foreign_set_1",
+        "one_missing_0",
+        "one_missing_1",
+        "walker_0",
+        "walker_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

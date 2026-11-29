@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 3168,
+  "card": "Heartwood Giant",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3168,
+        "printed_cost": "{3}{G}{G}"
+      },
+      "oracle_text": "{T}, Sacrifice a Forest: This creature deals 2 damage to target player or planeswalker.",
+      "variants": [
+        "player_0",
+        "own_player_0",
+        "no_resource_0",
+        "wrong_type_0",
+        "foe_only_0",
+        "countered_0",
+        "player_1",
+        "own_player_1",
+        "no_resource_1",
+        "wrong_type_1",
+        "foe_only_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

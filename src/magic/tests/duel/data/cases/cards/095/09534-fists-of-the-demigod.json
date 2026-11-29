@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Fists of the Demigod",
+  "csvid": 9534,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 9534,
+        "printed_cost": "{1}{B/R}",
+        "model": "host_black_wither_red_first_strike"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "pay_red_0",
+        "black_0",
+        "red_0",
+        "both_0",
+        "neither_0",
+        "first_strike_0",
+        "both_first_strike_0",
+        "wither_persists_0",
+        "recolor_0",
+        "removed_wither_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "pay_red_1",
+        "black_1",
+        "red_1",
+        "both_1",
+        "neither_1",
+        "first_strike_1",
+        "both_first_strike_1",
+        "wither_persists_1",
+        "recolor_1",
+        "removed_wither_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is black, it gets +1/+1 and has wither. (It deals damage to creatures in the form of -1/-1 counters.)\nAs long as enchanted creature is red, it gets +1/+1 and has first strike."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bloodfire Dwarf",
+  "csvid": 5336,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 5336,
+        "printed_mana": "{R}",
+        "rules": "{R}, Sacrifice this creature: It deals 1 damage to each creature without flying."
+      },
+      "oracle_text": "{R}, Sacrifice this creature: It deals 1 damage to each creature without flying.",
+      "variants": [
+        "global_0",
+        "global_1",
+        "protection_0",
+        "protection_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

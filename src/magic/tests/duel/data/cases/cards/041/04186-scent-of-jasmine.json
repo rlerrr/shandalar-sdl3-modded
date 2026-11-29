@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Scent of Jasmine",
+  "csvid": 4186,
+  "recipes": [
+    {
+      "family": "hand_reveal_counted_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4186,
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "three_0",
+        "three_1",
+        "mixed_0",
+        "mixed_1",
+        "manual_subset_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

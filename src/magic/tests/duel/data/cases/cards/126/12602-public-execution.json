@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Public Execution",
+  "csvid": 12602,
+  "recipes": [
+    {
+      "family": "targeted_temporary_negative_stats",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12602,
+        "kind": "other_opposing_team",
+        "printed_cost": "{5}{B}",
+        "control_mana": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 0,
+        "control_X": null,
+        "Phyrexian_options": [],
+        "clauses": [
+          "Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn."
+        ]
+      },
+      "oracle_text": "Destroy target creature an opponent controls. Each other creature that player controls gets -2/-0 until end of turn.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_hexproof_0",
+        "foreign_0",
+        "cleanup_0",
+        "replay_0",
+        "combat_0",
+        "effect_1",
+        "wrong_color_1",
+        "target_removed_0",
+        "target_indestructible_0",
+        "regeneration_1",
+        "new_entry_0"
+      ]
+    }
+  ]
+}

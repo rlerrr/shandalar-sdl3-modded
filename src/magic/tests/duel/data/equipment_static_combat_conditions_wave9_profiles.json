@@ -1,0 +1,1233 @@
+{
+  "sources": {
+    "Angelic Armaments": {
+      "oracle": {
+        "oracle_id": "c2042b38-1f06-44d4-b56f-2cb4d9197712",
+        "name": "Angelic Armaments",
+        "oracle_text": "Equipped creature gets +2/+2, has flying, and is a white Angel in addition to its other colors and types.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/296/angelic-armaments?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12305,
+        "iid": 453,
+        "name": "Angelic Armaments",
+        "handler": "manalinkeh_card_angelic_armaments",
+        "kind": "card"
+      }
+    },
+    "Bladed Bracers": {
+      "oracle": {
+        "oracle_id": "24d373cd-245a-4051-b187-ba8cc83b0c48",
+        "name": "Bladed Bracers",
+        "oracle_text": "Equipped creature gets +1/+1.\nAs long as equipped creature is a Human or an Angel, it has vigilance.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/213/bladed-bracers?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12314,
+        "iid": 1036,
+        "name": "Bladed Bracers",
+        "handler": "manalinkeh_card_bladed_bracers",
+        "kind": "card"
+      }
+    },
+    "Butcher's Cleaver": {
+      "oracle": {
+        "oracle_id": "5cc5be7a-cbe6-4853-bb95-0390e25b4f2b",
+        "name": "Butcher's Cleaver",
+        "oracle_text": "Equipped creature gets +3/+0.\nAs long as equipped creature is a Human, it has lifelink.\nEquip {3}",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/256/butchers-cleaver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11896,
+        "iid": 1422,
+        "name": "Butcher's Cleaver",
+        "handler": "manalinkeh_card_butchers_cleaver",
+        "kind": "card"
+      }
+    },
+    "Champion's Helm": {
+      "oracle": {
+        "oracle_id": "c01aafb8-3da5-4eb1-8731-2a223e747d63",
+        "name": "Champion's Helm",
+        "oracle_text": "Equipped creature gets +2/+2.\nAs long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)\nEquip {1}",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/375/champions-helm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11768,
+        "iid": 1638,
+        "name": "Champion's Helm",
+        "handler": "manalinkeh_card_champions_helm",
+        "kind": "card"
+      }
+    },
+    "Heavy Mattock": {
+      "oracle": {
+        "oracle_id": "f1f45310-d665-400d-934f-e48e7858ce8c",
+        "name": "Heavy Mattock",
+        "oracle_text": "Equipped creature gets +1/+1.\nAs long as equipped creature is a Human, it gets an additional +1/+1.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dka/150/heavy-mattock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12203,
+        "iid": 4460,
+        "name": "Heavy Mattock",
+        "handler": "manalinkeh_card_heavy_mattock",
+        "kind": "card"
+      }
+    },
+    "Sharpened Pitchfork": {
+      "oracle": {
+        "oracle_id": "409b44fc-fae2-4804-83a7-78cf95038f58",
+        "name": "Sharpened Pitchfork",
+        "oracle_text": "Equipped creature has first strike.\nAs long as equipped creature is a Human, it gets +1/+1.\nEquip {1}",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddq/32/sharpened-pitchfork?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12068,
+        "iid": 8595,
+        "name": "Sharpened Pitchfork",
+        "handler": "manalinkeh_card_sharpened_pitchfork",
+        "kind": "card"
+      }
+    },
+    "Silver-Inlaid Dagger": {
+      "oracle": {
+        "oracle_id": "93e9b0d6-97a8-4357-bcd4-f82d81bad232",
+        "name": "Silver-Inlaid Dagger",
+        "oracle_text": "Equipped creature gets +2/+0.\nAs long as equipped creature is a Human, it gets an additional +1/+0.\nEquip {2}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/233/silver-inlaid-dagger?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12070,
+        "iid": 8748,
+        "name": "Silver-Inlaid Dagger",
+        "handler": "manalinkeh_card_silver_inlaid_dagger",
+        "kind": "card"
+      }
+    },
+    "True-Faith Censer": {
+      "oracle": {
+        "oracle_id": "330f2e60-810d-4fe0-9a35-b3f2b29e3e2a",
+        "name": "True-Faith Censer",
+        "oracle_text": "Equipped creature gets +1/+1 and has vigilance.\nAs long as equipped creature is a Human, it gets an additional +1/+0.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/267/true-faith-censer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16000,
+        "iid": 16073,
+        "name": "True-Faith Censer",
+        "handler": "manalinkeh_card_true_faith_censer",
+        "kind": "card"
+      }
+    },
+    "Tenza, Godo's Maul": {
+      "oracle": {
+        "oracle_id": "f8180ed7-84e9-49f7-8256-dcc21f9d334b",
+        "name": "Tenza, Godo's Maul",
+        "oracle_text": "Equipped creature gets +1/+1. As long as it's legendary, it gets an additional +2/+2. As long as it's red, it has trample.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{3}",
+        "type_line": "Legendary Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/193/tenza-godos-maul?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7403,
+        "iid": 9806,
+        "name": "Tenza, Godo's Maul",
+        "handler": "manalinkeh_card_tenza_godos_maul",
+        "kind": "card"
+      }
+    },
+    "Copper Carapace": {
+      "oracle": {
+        "oracle_id": "8ffbff60-a59d-4f71-864e-3c16cb61e43b",
+        "name": "Copper Carapace",
+        "oracle_text": "Equipped creature gets +2/+2 and can't block.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/205/copper-carapace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11431,
+        "iid": 1950,
+        "name": "Copper Carapace",
+        "handler": "manalinkeh_card_copper_carapace",
+        "kind": "card"
+      }
+    },
+    "Echo Circlet": {
+      "oracle": {
+        "oracle_id": "17134950-fdb3-48d0-b541-419db673f4c9",
+        "name": "Echo Circlet",
+        "oracle_text": "Equipped creature can block an additional creature each combat.\nEquip {1}",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/153/echo-circlet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11243,
+        "iid": 2882,
+        "name": "Echo Circlet",
+        "handler": "manalinkeh_card_echo_circlet",
+        "kind": "card"
+      }
+    },
+    "Executioner's Hood": {
+      "oracle": {
+        "oracle_id": "041738f9-7465-4a6c-8046-a897d88cbcdd",
+        "name": "Executioner's Hood",
+        "oracle_text": "Equipped creature has intimidate. (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dka/148/executioners-hood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12173,
+        "iid": 3185,
+        "name": "Executioner's Hood",
+        "handler": "manalinkeh_card_executioners_hood",
+        "kind": "card"
+      }
+    },
+    "Prowler's Helm": {
+      "oracle": {
+        "oracle_id": "603ef53f-6191-4229-b85f-adad6f4503ce",
+        "name": "Prowler's Helm",
+        "oracle_text": "Equipped creature can't be blocked except by Walls.\nEquip {2}",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ths/219/prowlers-helm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13522,
+        "iid": 7431,
+        "name": "Prowler's Helm",
+        "handler": "manalinkeh_card_prowlers_helm",
+        "kind": "card"
+      }
+    },
+    "Skyblinder Staff": {
+      "oracle": {
+        "oracle_id": "3fea3d1a-067b-4eae-8433-f7e1e7b724a3",
+        "name": "Skyblinder Staff",
+        "oracle_text": "Equipped creature gets +1/+0 and can't be blocked by creatures with flying.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/238/skyblinder-staff?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13065,
+        "iid": 8858,
+        "name": "Skyblinder Staff",
+        "handler": "manalinkeh_card_skyblinder_staff",
+        "kind": "card"
+      }
+    },
+    "Vanguard's Shield": {
+      "oracle": {
+        "oracle_id": "bc628018-f5d0-4bd2-91e7-ee4e4a5af9aa",
+        "name": "Vanguard's Shield",
+        "oracle_text": "Equipped creature gets +0/+3 and can block an additional creature each combat.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/223/vanguards-shield?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12500,
+        "iid": 10471,
+        "name": "Vanguard's Shield",
+        "handler": "manalinkeh_card_vanguards_shield",
+        "kind": "card"
+      }
+    },
+    "Vorrac Battlehorns": {
+      "oracle": {
+        "oracle_id": "89750d72-d1c0-4c8a-aa72-fdd48570aa92",
+        "name": "Vorrac Battlehorns",
+        "oracle_text": "Equipped creature has trample and can't be blocked by more than one creature.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/271/vorrac-battlehorns?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6827,
+        "iid": 10711,
+        "name": "Vorrac Battlehorns",
+        "handler": "manalinkeh_card_vorrac_battlehorns",
+        "kind": "card"
+      }
+    },
+    "Vulshok Gauntlets": {
+      "oracle": {
+        "oracle_id": "e8b1672c-e5b1-41e7-9f34-c822f1587369",
+        "name": "Vulshok Gauntlets",
+        "oracle_text": "Equipped creature gets +4/+2 and doesn't untap during its controller's untap step.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/305/vulshok-gauntlets?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6831,
+        "iid": 10727,
+        "name": "Vulshok Gauntlets",
+        "handler": "manalinkeh_card_vulshock_gauntlets",
+        "kind": "card"
+      }
+    },
+    "Warmonger's Chariot": {
+      "oracle": {
+        "oracle_id": "90f4ec87-d33d-46c1-8cc7-3e7ad3f8ad70",
+        "name": "Warmonger's Chariot",
+        "oracle_text": "Equipped creature gets +2/+2.\nAs long as equipped creature has defender, it can attack as though it didn't have defender.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/490/warmongers-chariot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11079,
+        "iid": 10829,
+        "name": "Warmonger's Chariot",
+        "handler": "manalinkeh_card_warmongers_chariot",
+        "kind": "card"
+      }
+    },
+    "Whispersilk Cloak": {
+      "oracle": {
+        "oracle_id": "9ad4f730-a18e-4a7c-a468-a926c718c741",
+        "name": "Whispersilk Cloak",
+        "oracle_text": "Equipped creature can't be blocked and has shroud. (It can't be the target of spells or abilities.)\nEquip {2}",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/225/whispersilk-cloak?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6996,
+        "iid": 10937,
+        "name": "Whispersilk Cloak",
+        "handler": "manalinkeh_card_whispersilk_cloak",
+        "kind": "card"
+      }
+    },
+    "Trailblazer's Boots": {
+      "oracle": {
+        "oracle_id": "634d5009-cbf3-44cb-8c15-7057f501a210",
+        "name": "Trailblazer's Boots",
+        "oracle_text": "Equipped creature has nonbasic landwalk. (It can't be blocked as long as defending player controls a nonbasic land.)\nEquip {2}",
+        "mana_cost": "{2}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/269/trailblazers-boots?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10690,
+        "iid": 10137,
+        "name": "Trailblazer's Boots",
+        "handler": "manalinkeh_card_trailblazers_boots",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Angelic Page": {
+      "oracle": {
+        "oracle_id": "f7f76abc-8656-4e97-9b7f-7f89ca3e6d93",
+        "name": "Angelic Page",
+        "oracle_text": "Flying\n{T}: Target attacking or blocking creature gets +1/+1 until end of turn.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Angel Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/88/angelic-page?utm_source=api"
+      },
+      "registry": {
+        "csvid": 954,
+        "iid": 461,
+        "name": "Angelic Page",
+        "handler": "manalinkeh_card_angelic_page",
+        "kind": "card"
+      }
+    },
+    "Chandler": {
+      "oracle": {
+        "oracle_id": "520abf49-7631-4e7f-889e-547ccc8c3b95",
+        "name": "Chandler",
+        "oracle_text": "{R}{R}{R}, {T}: Destroy target artifact creature.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Legendary Creature — Human Rogue",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hml/69/chandler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1633,
+        "iid": 1645,
+        "name": "Chandler",
+        "handler": "manalinkeh_card_chandler",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Goblin Piker": {
+      "oracle": {
+        "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+        "name": "Goblin Piker",
+        "oracle_text": "",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10423,
+        "iid": 4027,
+        "name": "Goblin Piker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Guardians of Meletis": {
+      "oracle": {
+        "oracle_id": "7604aac7-82ae-4f5b-888d-a008754f716a",
+        "name": "Guardians of Meletis",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "0",
+        "toughness": "6",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/228/guardians-of-meletis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13452,
+        "iid": 4301,
+        "name": "Guardians of Meletis",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jungle Shrine": {
+      "oracle": {
+        "oracle_id": "2e69537c-c898-4e13-a72d-ce3957a90304",
+        "name": "Jungle Shrine",
+        "oracle_text": "This land enters tapped.\n{T}: Add {R}, {G}, or {W}.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/154/jungle-shrine?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1203,
+        "iid": 5106,
+        "name": "Jungle Shrine",
+        "handler": "manalinkeh_plain_mana_producer_tapped",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Scaled Wurm": {
+      "oracle": {
+        "oracle_id": "009a8e38-74d0-4b4a-b8ca-62c9f3183531",
+        "name": "Scaled Wurm",
+        "oracle_text": "",
+        "mana_cost": "{7}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "7",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/178/scaled-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2085,
+        "iid": 8287,
+        "name": "Scaled Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spined Wurm": {
+      "oracle": {
+        "oracle_id": "05425f2f-7228-4bf5-8fe1-6fe99107e8e0",
+        "name": "Spined Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/198/spined-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1156,
+        "iid": 9179,
+        "name": "Spined Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Squire": {
+      "oracle": {
+        "oracle_id": "aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1",
+        "name": "Squire",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/15/squire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 948,
+        "iid": 9275,
+        "name": "Squire",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Stone Rain": {
+      "oracle": {
+        "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+        "name": "Stone Rain",
+        "oracle_text": "Destroy target land.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/221/stone-rain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 236,
+        "iid": 9381,
+        "name": "Stone Rain",
+        "handler": "manalinkeh_card_ice_storm",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Tropical Island": {
+      "oracle": {
+        "oracle_id": "74b7fe23-5d3a-4092-8d78-7c0eba8f6f73",
+        "name": "Tropical Island",
+        "oracle_text": "({T}: Add {G} or {U}.)",
+        "mana_cost": "",
+        "type_line": "Land — Forest Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/321/tropical-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 252,
+        "iid": 11,
+        "name": "Tropical Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wall of Wood": {
+      "oracle": {
+        "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+        "name": "Wall of Wood",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/309/wall-of-wood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 275,
+        "iid": 10793,
+        "name": "Wall of Wood",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  }
+}

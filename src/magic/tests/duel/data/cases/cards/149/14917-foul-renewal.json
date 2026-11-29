@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Foul Renewal",
+  "csvid": 14917,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14917,
+        "kind": "toughness_debuff",
+        "printed_cost": "{3}{B}",
+        "normal_mana": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Return target creature card from your graveyard to your hand. Target creature gets -X/-X until end of turn, where X is the toughness of the card returned this way."
+        ]
+      },
+      "oracle_text": "Return target creature card from your graveyard to your hand. Target creature gets -X/-X until end of turn, where X is the toughness of the card returned this way.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "lethal_0",
+        "expiry_0",
+        "target_removed_0",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

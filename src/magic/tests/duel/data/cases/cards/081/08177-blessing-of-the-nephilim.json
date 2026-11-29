@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Blessing of the Nephilim",
+  "csvid": 8177,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 8177,
+        "printed_cost": "{W}",
+        "model": "recipient_color_quantity"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "colorless_0",
+        "two_colors_0",
+        "five_colors_0",
+        "colorless_to_blue_0",
+        "two_to_blue_0",
+        "player_hit_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "colorless_1",
+        "two_colors_1",
+        "five_colors_1",
+        "colorless_to_blue_1",
+        "two_to_blue_1",
+        "player_hit_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each of its colors."
+    }
+  ]
+}

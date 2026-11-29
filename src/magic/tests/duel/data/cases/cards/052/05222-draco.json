@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Draco",
+  "csvid": 5222,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5222,
+        "source_cost": "{16}",
+        "whole_clauses": [
+          "Domain \u2014 This spell costs {2} less to cast for each basic land type among lands you control.",
+          "Flying",
+          "Domain \u2014 At the beginning of your upkeep, sacrifice this creature unless you pay {10}. This cost is reduced by {2} for each basic land type among lands you control."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "Domain \u2014 This spell costs {2} less to cast for each basic land type among lands you control.\nFlying\nDomain \u2014 At the beginning of your upkeep, sacrifice this creature unless you pay {10}. This cost is reduced by {2} for each basic land type among lands you control.",
+      "variants": [
+        "pay_upkeep_0",
+        "five_0",
+        "zero_0",
+        "duplicate_0",
+        "decline_0",
+        "unpaid_0",
+        "zero_upkeep_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "five_1",
+        "zero_1",
+        "duplicate_1",
+        "unpaid_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

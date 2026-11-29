@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Teysa, Orzhov Scion",
+  "csvid": 8146,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8146,
+        "source_cost": "{1}{W}{B}",
+        "whole_clauses": [
+          "Sacrifice three white creatures: Exile target creature.",
+          "Whenever another black creature you control dies, create a 1/1 white Spirit creature token with flying."
+        ],
+        "model": "whole_death_reward_8146"
+      },
+      "oracle_text": "Sacrifice three white creatures: Exile target creature.\nWhenever another black creature you control dies, create a 1/1 white Spirit creature token with flying.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "activation_0",
+        "activation_1",
+        "short_cost_0",
+        "short_cost_1",
+        "spirit_flying_0",
+        "spirit_flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

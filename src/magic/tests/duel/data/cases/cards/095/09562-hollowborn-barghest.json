@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Hollowborn Barghest",
+  "csvid": 9562,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 9562
+      },
+      "oracle_text": "At the beginning of your upkeep, if you have no cards in hand, each opponent loses 2 life.\nAt the beginning of each opponent's upkeep, if that player has no cards in hand, they lose 2 life.",
+      "variants": [
+        "both_empty_0",
+        "both_empty_1",
+        "owner_nonempty_0",
+        "owner_nonempty_1",
+        "foe_nonempty_0",
+        "foe_nonempty_1",
+        "both_nonempty_0",
+        "both_nonempty_1",
+        "emptied_owner_0",
+        "emptied_owner_1"
+      ]
+    }
+  ]
+}

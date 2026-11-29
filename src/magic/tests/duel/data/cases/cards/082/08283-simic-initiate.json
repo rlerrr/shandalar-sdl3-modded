@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Simic Initiate",
+  "csvid": 8283,
+  "recipes": [
+    {
+      "family": "graft_counter_transfer_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8283,
+        "printed_cost": "{G}",
+        "whole_clauses": [
+          "Graft 1 (This creature enters with a +1/+1 counter on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)"
+        ],
+        "graft": 1,
+        "control_model": "paid_entry_and_real_graft_transfer"
+      },
+      "oracle_text": "Graft 1 (This creature enters with a +1/+1 counter on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)",
+      "variants": [
+        "paid_entry_transfer_0",
+        "decline_0",
+        "noncreature_0",
+        "exhaustion_0",
+        "source_bounced_before_entry_0",
+        "replay_transfer_0",
+        "cleanup_keeps_counters_0",
+        "unfunded_0",
+        "short_color_0",
+        "countered_source_0"
+      ]
+    }
+  ]
+}

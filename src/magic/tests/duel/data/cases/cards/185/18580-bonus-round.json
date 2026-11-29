@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Bonus Round",
+  "csvid": 18580,
+  "recipes": [
+    {
+      "family": "instant_sorcery_copy_effects",
+      "version": 2,
+      "params": {
+        "csvid": 18580,
+        "source_cost": "{1}{R}{R}",
+        "whole_clauses": [
+          "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy."
+        ],
+        "model": "real_paid_parent_copy_roles_and_effects"
+      },
+      "oracle_text": "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
+      "variants": [
+        "both_players_0",
+        "repeat_own_0",
+        "foreign_first_0",
+        "nonqualifying_0",
+        "expiry_0",
+        "layered_0",
+        "source_countered_0",
+        "short_color_0",
+        "short_generic_0",
+        "replay_0",
+        "repeat_own_1",
+        "foreign_first_1",
+        "nonqualifying_1",
+        "expiry_1",
+        "layered_1",
+        "source_countered_1",
+        "short_color_1",
+        "short_generic_1",
+        "replay_1",
+        "both_players_1"
+      ]
+    }
+  ]
+}

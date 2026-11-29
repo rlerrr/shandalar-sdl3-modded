@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Raka Sanctuary",
+  "csvid": 5426,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 5426
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control a white or blue permanent, this enchantment deals 1 damage to target creature. If you control a white permanent and a blue permanent, this enchantment deals 3 damage instead.",
+      "variants": [
+        "white_0",
+        "white_1",
+        "both_0",
+        "both_1",
+        "foreign_only_0",
+        "foreign_only_1"
+      ]
+    }
+  ]
+}

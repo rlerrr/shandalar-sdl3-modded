@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Path of Bravery",
+  "csvid": 13321,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13321,
+        "mana_cost": "{2}{W}",
+        "keywords": [],
+        "mechanism": "audited_13321"
+      },
+      "oracle_text": "As long as your life total is greater than or equal to your starting life total, creatures you control get +1/+1.\nWhenever one or more creatures you control attack, you gain life equal to the number of attacking creatures.",
+      "variants": [
+        "above_0",
+        "above_1",
+        "below_0",
+        "below_1",
+        "recover_0",
+        "recover_1",
+        "two_0",
+        "two_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

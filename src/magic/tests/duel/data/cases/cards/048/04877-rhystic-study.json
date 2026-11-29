@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Rhystic Study",
+  "csvid": 4877,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 4877,
+        "role": "study",
+        "printed_mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, you may draw a card unless that player pays {1}.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "own_spell_0",
+        "own_spell_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

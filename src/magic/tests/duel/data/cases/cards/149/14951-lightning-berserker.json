@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Lightning Berserker",
+  "csvid": 14951,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 14951,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "{R}: This creature gets +1/+0 until end of turn.\nDash {R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "dash_0",
+        "dash_1"
+      ]
+    }
+  ]
+}

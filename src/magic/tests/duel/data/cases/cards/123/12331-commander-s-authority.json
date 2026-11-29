@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Commander's Authority",
+  "csvid": 12331,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12331,
+        "printed_cost": "{4}{W}",
+        "model": "own_upkeep_Human"
+      },
+      "variants": [
+        "own_upkeep_Human_1",
+        "own_upkeep_Human_0",
+        "foreign_host_0",
+        "foreign_host_1",
+        "repeat_0",
+        "repeat_1",
+        "two_sources_0",
+        "two_sources_1",
+        "source_after_upkeep_0",
+        "source_after_upkeep_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_0",
+        "short_1",
+        "host_removed_0",
+        "host_removed_1",
+        "target_lost_0",
+        "target_lost_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, create a 1/1 white Human creature token.\""
+    }
+  ]
+}

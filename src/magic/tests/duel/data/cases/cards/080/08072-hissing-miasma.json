@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Hissing Miasma",
+  "csvid": 8072,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8072,
+        "mana_cost": "{1}{B}{B}",
+        "keywords": [],
+        "mechanism": "defending_life_loss"
+      },
+      "oracle_text": "Whenever a creature attacks you, its controller loses 1 life.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "own_attack_0",
+        "own_attack_1",
+        "no_attack_0",
+        "no_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "combat_prevented_0",
+        "combat_prevented_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

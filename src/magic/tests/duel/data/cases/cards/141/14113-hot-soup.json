@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Hot Soup",
+  "csvid": 14113,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14113,
+        "printed_cost": "{1}",
+        "equip_generic": 3
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "player_hit_0",
+        "damaged_0",
+        "other_damaged_0",
+        "indestructible_0",
+        "prevented_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "player_hit_1",
+        "damaged_1",
+        "other_damaged_1",
+        "indestructible_1",
+        "prevented_1"
+      ],
+      "oracle_text": "Equipped creature can't be blocked.\nWhenever equipped creature is dealt damage, destroy it.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

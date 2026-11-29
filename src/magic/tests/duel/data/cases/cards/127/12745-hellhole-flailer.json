@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Hellhole Flailer",
+  "csvid": 12745,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 12745,
+        "mana_cost": "{1}{B}{R}"
+      },
+      "oracle_text": "Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\n{2}{B}{R}, Sacrifice this creature: It deals damage equal to its power to target player or planeswalker.",
+      "variants": [
+        "no_counter_0",
+        "no_counter_1",
+        "counter_0",
+        "counter_1",
+        "power_changes_0",
+        "power_changes_1",
+        "unleash_blocks_0",
+        "unleash_blocks_1",
+        "normal_blocks_0",
+        "normal_blocks_1",
+        "short_mana_0",
+        "short_mana_1",
+        "walker_0",
+        "walker_1"
+      ]
+    }
+  ]
+}

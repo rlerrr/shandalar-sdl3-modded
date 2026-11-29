@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Mechanized Production",
+  "csvid": 16749,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 16749,
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "Enchant artifact you control\nAt the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you control eight or more artifacts with the same name as one another, you win the game.",
+      "variants": [
+        "copy_0",
+        "copy_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "seventh_0",
+        "seventh_1",
+        "victory_0",
+        "victory_1"
+      ]
+    }
+  ]
+}

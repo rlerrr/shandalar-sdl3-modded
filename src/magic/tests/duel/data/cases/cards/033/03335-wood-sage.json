@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Wood Sage",
+  "csvid": 3335,
+  "recipes": [
+    {
+      "family": "named_and_typed_library_reveal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3335,
+        "mana_cost": "{G}{U}"
+      },
+      "oracle_text": "{T}: Choose a creature card name. Reveal the top four cards of your library and put all of them with that name into your hand. Put the rest into your graveyard.",
+      "variants": [
+        "two_matches_0",
+        "no_match_0",
+        "all_matches_0",
+        "short_two_0",
+        "empty_library_0",
+        "sick_0",
+        "tapped_0",
+        "short_cast_0",
+        "countered_0",
+        "source_lost_0",
+        "current_library_0",
+        "repeat_after_untap_0",
+        "put_not_draw_0"
+      ]
+    }
+  ]
+}

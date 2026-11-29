@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Gravetiller Wurm",
+  "csvid": 12193,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12193,
+        "mana_cost": "{5}{G}",
+        "gate": "morbid",
+        "printed_type": "Creature — Wurm"
+      },
+      "oracle_text": "Trample\nMorbid — This creature enters with four +1/+1 counters on it if a creature died this turn.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "pending_death_0",
+        "pending_death_1",
+        "trample_0",
+        "trample_1",
+        "reanimate_0",
+        "reanimate_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

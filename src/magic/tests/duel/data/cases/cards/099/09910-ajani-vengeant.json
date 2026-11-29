@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 9910,
+  "card": "Ajani Vengeant",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 9910,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "starting_loyalty": 3,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Target permanent doesn't untap during its controller's next untap step.",
+          "−2: Ajani deals 3 damage to any target and you gain 3 life.",
+          "−7: Destroy all lands target player controls."
+        ]
+      },
+      "oracle_text": "+1: Target permanent doesn't untap during its controller's next untap step.\n−2: Ajani deals 3 damage to any target and you gain 3 life.\n−7: Destroy all lands target player controls.",
+      "variants": [
+        "lock_foe_0",
+        "lock_foe_1",
+        "lock_own_0",
+        "lock_own_1",
+        "lock_ready_0",
+        "lock_ready_1",
+        "helix_player_0",
+        "helix_player_1",
+        "helix_creature_0",
+        "helix_creature_1",
+        "lands_foe_0",
+        "lands_foe_1",
+        "lands_own_0",
+        "lands_own_1"
+      ]
+    }
+  ]
+}

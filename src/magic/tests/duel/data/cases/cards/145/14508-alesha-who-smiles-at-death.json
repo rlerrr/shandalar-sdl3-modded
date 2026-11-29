@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Alesha, Who Smiles at Death",
+  "csvid": 14508,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14508,
+        "mana_cost": "{2}{R}",
+        "mechanism": "first_strike_hybrid_power_reanimation"
+      },
+      "oracle_text": "First strike\nWhenever Alesha attacks, you may pay {W/B}{W/B}. If you do, return target creature card with power 2 or less from your graveyard to the battlefield tapped and attacking.",
+      "variants": [
+        "black_0",
+        "black_1",
+        "white_0",
+        "white_1",
+        "mixed_0",
+        "mixed_1",
+        "wrong_power_0",
+        "wrong_power_1",
+        "opponent_grave_0",
+        "opponent_grave_1",
+        "first_strike_0",
+        "first_strike_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

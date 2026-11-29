@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Curse of Bloodletting",
+  "csvid": 12156,
+  "recipes": [
+    {
+      "family": "player_aura_static_rule_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12156,
+        "printed_cost": "{3}{R}{R}",
+        "model": "enchanted_player_damage_double_replacement"
+      },
+      "variants": [
+        "player_damage_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_aura_0",
+        "replay_0",
+        "self_player_0",
+        "other_player_0",
+        "creature_damage_0",
+        "combat_0",
+        "foreign_source_0",
+        "two_copies_0",
+        "life_loss_0",
+        "player_damage_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "remove_aura_1",
+        "replay_1",
+        "self_player_1",
+        "other_player_1",
+        "creature_damage_1",
+        "combat_1",
+        "foreign_source_1",
+        "two_copies_1",
+        "life_loss_1"
+      ],
+      "oracle_text": "Enchant player\nIf a source would deal damage to enchanted player, it deals double that damage to that player instead."
+    }
+  ]
+}

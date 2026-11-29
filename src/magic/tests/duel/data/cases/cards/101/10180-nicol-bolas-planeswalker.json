@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 10180,
+  "card": "Nicol Bolas, Planeswalker",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 10180,
+        "printed_cost": [
+          4,
+          2,
+          1,
+          0,
+          1,
+          0
+        ],
+        "starting_loyalty": 5,
+        "keywords": [],
+        "activated_lines": [
+          "+3: Destroy target noncreature permanent.",
+          "−2: Gain control of target creature.",
+          "−9: Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice."
+        ]
+      },
+      "oracle_text": "+3: Destroy target noncreature permanent.\n−2: Gain control of target creature.\n−9: Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice.",
+      "variants": [
+        "destroy_foe_0",
+        "destroy_foe_1",
+        "destroy_own_0",
+        "destroy_own_1",
+        "destroy_indestructible_0",
+        "destroy_indestructible_1",
+        "steal_0",
+        "steal_1",
+        "ultimate_0",
+        "ultimate_1",
+        "ultimate_short_0",
+        "ultimate_short_1"
+      ]
+    }
+  ]
+}

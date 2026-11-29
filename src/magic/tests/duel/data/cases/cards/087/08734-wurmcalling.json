@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "csvid": 8734,
+  "card": "Wurmcalling",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 8734,
+        "printed_cost": "{X}{G}",
+        "payment": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "buyback_cost": "{2}{G}",
+        "buyback_payment": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "Buyback {2}{G} (You may pay an additional {2}{G} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate an X/X green Wurm creature token.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "G"
+        ]
+      },
+      "oracle_text": "Buyback {2}{G} (You may pay an additional {2}{G} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate an X/X green Wurm creature token.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "decline_0",
+        "counter_0",
+        "short_fee_0",
+        "recast_0",
+        "zero_0",
+        "three_0",
+        "wrong_color_fee_0",
+        "combat_0",
+        "ordinary_wurm_0",
+        "normal_1"
+      ]
+    }
+  ]
+}

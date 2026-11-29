@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Surgical Extraction",
+  "csvid": 11693,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11693,
+        "mana_cost": "{B/P}"
+      },
+      "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+      "variants": [
+        "all_zones_0",
+        "all_zones_1",
+        "own_grave_0",
+        "both_graves_0",
+        "both_graves_1",
+        "nonbasic_land_0",
+        "nonbasic_land_1",
+        "pay_life_0",
+        "pay_life_1",
+        "decline_all_0",
+        "decline_all_1",
+        "countered_0",
+        "countered_1",
+        "countered_life_0",
+        "countered_life_1",
+        "basic_only_0",
+        "basic_only_1",
+        "no_target_0",
+        "no_target_1",
+        "shroud_0",
+        "shroud_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

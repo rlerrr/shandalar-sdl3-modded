@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 762,
+  "card": "Rasputin Dreamweaver",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 762,
+        "printed_cost": "{4}{W}{U}"
+      },
+      "oracle_text": "Rasputin enters with seven dream counters on it.\nRemove a dream counter from Rasputin: Add {C}.\nRemove a dream counter from Rasputin: Prevent the next 1 damage that would be dealt to Rasputin this turn.\nAt the beginning of your upkeep, if Rasputin started the turn untapped, put a dream counter on it.\nRasputin can't have more than seven dream counters on it.",
+      "variants": [
+        "mana_cap_0",
+        "tapped_start_0",
+        "prevention_0",
+        "countered_0",
+        "mana_cap_1",
+        "tapped_start_1",
+        "prevention_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

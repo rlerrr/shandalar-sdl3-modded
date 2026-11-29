@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Scythe Specter",
+  "csvid": 11733,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11733,
+        "cost": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, each opponent discards a card. Each player who discarded a card with the greatest mana value among cards discarded this way loses life equal to that mana value.",
+      "variants": [
+        "nonzero_mana_value_0",
+        "nonzero_mana_value_1",
+        "zero_mana_value_0",
+        "zero_mana_value_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

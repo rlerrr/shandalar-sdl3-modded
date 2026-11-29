@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Dormant Gomazoa",
+  "csvid": 10908,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 10908,
+        "mana_cost": "{1}{U}{U}",
+        "printed_type": "Creature — Jellyfish",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Flying\nThis creature enters tapped.\nThis creature doesn't untap during your untap step.\nWhenever you become the target of a spell, you may untap this creature.",
+      "variants": [
+        "own_player_0",
+        "own_player_1",
+        "foe_player_0",
+        "foe_player_1",
+        "creature_0",
+        "creature_1",
+        "other_player_0",
+        "other_player_1",
+        "player_ability_0",
+        "player_ability_1",
+        "decline_0",
+        "ordinary_untap_0",
+        "ordinary_untap_1",
+        "repeat_0",
+        "repeat_1",
+        "retap_0",
+        "retap_1",
+        "source_removed_0",
+        "source_removed_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

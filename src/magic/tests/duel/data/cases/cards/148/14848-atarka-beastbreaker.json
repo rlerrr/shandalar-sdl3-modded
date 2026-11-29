@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Atarka Beastbreaker",
+  "csvid": 14848,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 14848,
+        "pump": {
+          "delta": [
+            4,
+            4
+          ],
+          "mana": [
+            4,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "printed_cost": "Formidable — {4}{G}"
+        }
+      },
+      "oracle_text": "Formidable — {4}{G}: This creature gets +4/+4 until end of turn. Activate only if creatures you control have total power 8 or greater.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "below_0",
+        "below_1",
+        "foreign_power_0",
+        "foreign_power_1"
+      ]
+    }
+  ]
+}

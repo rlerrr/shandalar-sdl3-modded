@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Emberwilde Djinn",
+  "csvid": 2464,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 2464,
+        "printed_mana": "{2}{R}{R}",
+        "rules": "Flying\nAt the beginning of each player's upkeep, that player may pay {R}{R} or 2 life. If the player does, they gain control of this creature."
+      },
+      "oracle_text": "Flying\nAt the beginning of each player's upkeep, that player may pay {R}{R} or 2 life. If the player does, they gain control of this creature.",
+      "variants": [
+        "life_claim_0",
+        "life_claim_1",
+        "mana_claim_0",
+        "mana_claim_1",
+        "decline_flying_0",
+        "decline_flying_1"
+      ]
+    }
+  ]
+}

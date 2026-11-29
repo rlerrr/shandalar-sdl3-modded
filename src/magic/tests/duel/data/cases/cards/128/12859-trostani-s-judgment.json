@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Trostani's Judgment",
+  "csvid": 12859,
+  "recipes": [
+    {
+      "family": "targeted_creature_exile_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12859,
+        "kind": "populate",
+        "printed_cost": "{5}{W}",
+        "normal_mana": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "clauses": [
+          "Exile target creature, then populate. (Create a token that's a copy of a creature token you control.)"
+        ]
+      },
+      "oracle_text": "Exile target creature, then populate. (Create a token that's a copy of a creature token you control.)",
+      "variants": [
+        "populate_0",
+        "populate_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "no_tokens_0",
+        "foe_tokens_0",
+        "noncreature_token_0",
+        "fresh_token_0",
+        "token_combat_0"
+      ]
+    }
+  ]
+}

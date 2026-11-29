@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Ghirapur Orrery",
+  "csvid": 16392,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 16392,
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Each player may play an additional land on each of their turns.\nAt the beginning of each player's upkeep, if that player has no cards in hand, that player draws three cards.",
+      "variants": [
+        "owner_draw_0",
+        "owner_draw_1",
+        "enemy_draw_0",
+        "enemy_draw_1",
+        "held_0",
+        "held_1",
+        "additional_land_0",
+        "additional_land_1",
+        "additional_land_enemy_0",
+        "additional_land_enemy_1"
+      ]
+    }
+  ]
+}

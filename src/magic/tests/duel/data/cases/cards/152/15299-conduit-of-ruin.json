@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 15299,
+  "card": "Conduit of Ruin",
+  "recipes": [
+    {
+      "family": "conditional_global_spell_cost_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 15299,
+        "model": "own_first_creature_generic_minus_two_with_cast_tutor",
+        "printed_cost": "{6}",
+        "base": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "When you cast this spell, you may search your library for a colorless creature card with mana value 7 or greater, reveal it, then shuffle and put that card on top.\nThe first creature spell you cast each turn costs {2} less to cast.",
+        "keywords": [],
+        "power": "5",
+        "toughness": "5"
+      },
+      "oracle_text": "When you cast this spell, you may search your library for a colorless creature card with mana value 7 or greater, reveal it, then shuffle and put that card on top.\nThe first creature spell you cast each turn costs {2} less to cast.",
+      "variants": [
+        "first_0",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "same_turn_0",
+        "noncreature_first_0",
+        "counter_first_0",
+        "opponent_0",
+        "decline_0",
+        "fail_to_find_0",
+        "no_match_0",
+        "filter_0",
+        "put_not_cast_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Vein Drinker",
+  "csvid": 10093,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 10093,
+        "mana_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "Flying\n{R}, {T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.\nWhenever a creature dealt damage by this creature this turn dies, put a +1/+1 counter on this creature.",
+      "variants": [
+        "small_0",
+        "small_1",
+        "large_0",
+        "large_1",
+        "power_changes_0",
+        "power_changes_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

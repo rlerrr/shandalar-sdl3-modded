@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 4571,
+  "card": "Reverent Mantra",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4571,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "You may exile a white card from your hand rather than pay this spell's mana cost.\nChoose a color. All creatures gain protection from the chosen color until end of turn.",
+        "keywords": []
+      },
+      "oracle_text": "You may exile a white card from your hand rather than pay this spell's mana cost.\nChoose a color. All creatures gain protection from the chosen color until end of turn.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "blue_choice_0",
+        "blue_choice_1",
+        "wrong_pitch_0",
+        "wrong_pitch_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "The Locust God",
+  "csvid": 17237,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 17237,
+        "printed_mana": "{4}{U}{R}",
+        "rules": "Flying\nWhenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.\n{2}{U}{R}: Draw a card, then discard a card.\nWhen The Locust God dies, return it to its owner's hand at the beginning of the next end step."
+      },
+      "oracle_text": "Flying\nWhenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.\n{2}{U}{R}: Draw a card, then discard a card.\nWhen The Locust God dies, return it to its owner's hand at the beginning of the next end step.",
+      "variants": [
+        "loot_0",
+        "loot_1",
+        "haste_flying_0",
+        "haste_flying_1",
+        "source_flying_0",
+        "source_flying_1",
+        "return_owner_0",
+        "return_owner_1",
+        "return_foreign_0",
+        "return_foreign_1"
+      ]
+    }
+  ]
+}

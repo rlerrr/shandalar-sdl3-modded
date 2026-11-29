@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Invoke the Firemind",
+  "csvid": 8076,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 8076,
+        "source_cost": "{X}{U}{U}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Draw X cards.",
+          "• Invoke the Firemind deals X damage to any target."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Draw X cards.\n• Invoke the Firemind deals X damage to any target.",
+      "variants": [
+        "draw_0",
+        "draw_1",
+        "player_0",
+        "player_1",
+        "own_player_0",
+        "own_player_1",
+        "creature_0",
+        "creature_1",
+        "lethal_0",
+        "lethal_1",
+        "walker_0",
+        "walker_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "xzero_0",
+        "xzero_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

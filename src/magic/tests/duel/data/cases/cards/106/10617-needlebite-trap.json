@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 10617,
+  "card": "Needlebite Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10617,
+        "printed_cost": [
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If an opponent gained life this turn, you may pay {B} rather than pay this spell's mana cost.\nTarget player loses 5 life and you gain 5 life.",
+        "keywords": []
+      },
+      "oracle_text": "If an opponent gained life this turn, you may pay {B} rather than pay this spell's mana cost.\nTarget player loses 5 life and you gain 5 life.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "own_gain_0",
+        "own_gain_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "self_target_0",
+        "self_target_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 4146,
+  "card": "Jasmine Seer",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4146,
+        "printed_cost": "{3}{W}",
+        "kind": "life_rider_4146"
+      },
+      "oracle_text": "{2}{W}, {T}: Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.",
+      "variants": [
+        "zero_0",
+        "two_0",
+        "foreign_only_0",
+        "short_0",
+        "zero_1",
+        "two_1",
+        "foreign_only_1",
+        "short_1"
+      ]
+    }
+  ]
+}

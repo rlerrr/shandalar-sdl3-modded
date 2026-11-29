@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 14035,
+  "card": "Flamewright",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 14035,
+        "printed_cost": "{R}{W}"
+      },
+      "oracle_text": "{1}, {T}: Create a 1/1 colorless Construct artifact creature token with defender.\n{T}, Sacrifice a creature with defender: This creature deals 1 damage to any target.",
+      "variants": [
+        "create_0",
+        "defender_0",
+        "no_defender_0",
+        "sick_0",
+        "token_sac_0",
+        "countered_0",
+        "create_1",
+        "defender_1",
+        "no_defender_1",
+        "sick_1",
+        "token_sac_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

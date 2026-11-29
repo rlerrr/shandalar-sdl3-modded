@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sekki, Seasons' Guide",
+  "csvid": 7739,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 7739,
+        "cost": [
+          5,
+          0,
+          0,
+          3,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Sekki enters with eight +1/+1 counters on it.\nIf damage would be dealt to Sekki, prevent that damage, remove that many +1/+1 counters from Sekki, and create that many 1/1 colorless Spirit creature tokens.\nSacrifice eight Spirits: Return this card from your graveyard to the battlefield.",
+      "variants": [
+        "prevent_two_0",
+        "prevent_two_1",
+        "lethal_creates_eight_0",
+        "lethal_creates_eight_1",
+        "sacrifice_eight_0",
+        "sacrifice_eight_1",
+        "seven_denied_0",
+        "seven_denied_1"
+      ]
+    }
+  ]
+}

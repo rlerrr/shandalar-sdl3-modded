@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Curse of Predation",
+  "csvid": 13610,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13610,
+        "mana_cost": "{2}{G}",
+        "mechanism": "audited_combat_13610"
+      },
+      "oracle_text": "Enchant player\nWhenever a creature attacks enchanted player, put a +1/+1 counter on it.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "wrong_player_0",
+        "wrong_player_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

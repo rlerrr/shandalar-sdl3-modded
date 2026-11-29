@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Magnifying Glass",
+  "csvid": 15884,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15884,
+        "printed_mana": "{3}",
+        "rules": "{T}: Add {C}.\n{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "{T}: Add {C}.\n{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "investigate_0",
+        "investigate_1",
+        "four_only_0",
+        "four_only_1",
+        "clue_unfunded_0",
+        "clue_unfunded_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

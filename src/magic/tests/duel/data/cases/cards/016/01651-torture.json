@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Torture",
+  "csvid": 1651,
+  "recipes": [
+    {
+      "family": "aura_activated_recipient_changes",
+      "version": 2,
+      "params": {
+        "csvid": 1651,
+        "printed_cost": "{B}",
+        "model": "permanent_counters_after_source_loss"
+      },
+      "variants": [
+        "permanent_counters_after_source_loss_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "one_counter_0",
+        "host_tapped_0",
+        "lethal_counters_0",
+        "cleanup_persists_0",
+        "short_black_0",
+        "short_generic_0",
+        "foreign_funds_0",
+        "own_host_0"
+      ],
+      "oracle_text": "Enchant creature\n{1}{B}: Put a -1/-1 counter on enchanted creature."
+    }
+  ]
+}

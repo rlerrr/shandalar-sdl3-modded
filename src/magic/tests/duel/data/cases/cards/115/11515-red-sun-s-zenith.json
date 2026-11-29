@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Red Sun's Zenith",
+  "csvid": 11515,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 11515,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Red Sun's Zenith deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Shuffle Red Sun's Zenith into its owner's library."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Red Sun's Zenith deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Shuffle Red Sun's Zenith into its owner's library.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "rider_expired_0",
+        "rider_expired_1",
+        "target_type_0",
+        "target_type_1"
+      ]
+    }
+  ]
+}

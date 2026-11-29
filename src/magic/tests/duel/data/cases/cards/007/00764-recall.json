@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Recall",
+  "csvid": 764,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 764,
+        "kind": "recall",
+        "printed_cost": "{X}{X}{U}",
+        "normal_mana": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Discard X cards, then return a card from your graveyard to your hand for each card discarded this way. Exile Recall."
+        ]
+      },
+      "oracle_text": "Discard X cards, then return a card from your graveyard to your hand for each card discarded this way. Exile Recall.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "x_zero_0",
+        "x_two_0",
+        "short_hand_0"
+      ]
+    }
+  ]
+}

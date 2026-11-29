@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Realmwright",
+  "csvid": 13036,
+  "recipes": [
+    {
+      "family": "permanent_land_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 13036,
+        "printed_cost": "{U}",
+        "model": "added_forest_mana_walk"
+      },
+      "variants": [
+        "added_forest_mana_walk_0",
+        "added_forest_mana_walk_1",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "source_removed_0",
+        "source_removed_1",
+        "recipient_leaves_0",
+        "recipient_leaves_1",
+        "replay_0",
+        "replay_1",
+        "type_swamp_0",
+        "type_swamp_1",
+        "type_island_0",
+        "type_island_1",
+        "type_mountain_0",
+        "type_mountain_1",
+        "type_plains_0",
+        "type_plains_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "original_mana_0",
+        "original_mana_1",
+        "later_land_0",
+        "later_land_1"
+      ],
+      "oracle_text": "As this creature enters, choose a basic land type.\nLands you control are the chosen type in addition to their other types."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Zoologist",
+  "csvid": 5761,
+  "recipes": [
+    {
+      "family": "activated_library_battlefield_entry_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5761,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "{3}{G}, {T}: Reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, put it into your graveyard.",
+      "variants": [
+        "creature_entry_0",
+        "creature_entry_1",
+        "land_top_0",
+        "land_top_1",
+        "spell_top_0",
+        "spell_top_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "source_lost_0",
+        "current_library_0",
+        "repeat_0",
+        "repeat_1",
+        "off_turn_0",
+        "off_turn_1",
+        "persistent_0",
+        "persistent_1"
+      ]
+    }
+  ]
+}

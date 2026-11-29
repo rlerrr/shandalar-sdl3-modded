@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Etherium-Horn Sorcerer",
+  "csvid": 12522,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 12522,
+        "cost": [
+          4,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "{1}{U}{R}: Return this creature to its owner's hand.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+      "variants": [
+        "return_0",
+        "return_1",
+        "cascade_accept_0",
+        "cascade_accept_1",
+        "cascade_decline_0",
+        "cascade_decline_1",
+        "cascade_threshold_0",
+        "cascade_threshold_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

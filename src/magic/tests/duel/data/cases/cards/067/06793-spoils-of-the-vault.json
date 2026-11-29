@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Spoils of the Vault",
+  "csvid": 6793,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6793,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Choose a card name. Reveal cards from the top of your library until you reveal a card with that name, then put that card into your hand. Exile all other cards revealed this way, and you lose 1 life for each of the exiled cards.",
+      "variants": [
+        "match_0",
+        "first_match_0",
+        "last_match_0",
+        "no_match_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

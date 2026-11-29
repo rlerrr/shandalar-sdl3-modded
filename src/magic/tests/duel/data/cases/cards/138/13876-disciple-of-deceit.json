@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Disciple of Deceit",
+  "csvid": 13876,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13876,
+        "mana_cost": "{U}{B}",
+        "printed_type": "Creature — Human Rogue",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, you may discard a nonland card. If you do, search your library for a card with the same mana value as that card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "same_mv_0",
+        "same_mv_1",
+        "noncreature_match_0",
+        "noncreature_match_1",
+        "land_mv_zero_0",
+        "land_mv_zero_1",
+        "decline_0",
+        "decline_1",
+        "land_only_0",
+        "land_only_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "ready_untap_0",
+        "ready_untap_1",
+        "other_untap_0",
+        "other_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

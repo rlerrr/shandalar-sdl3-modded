@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ninja of the Deep Hours",
+  "csvid": 7524,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7524,
+        "cost": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Ninjutsu {1}{U} ({1}{U}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nWhenever this creature deals combat damage to a player, you may draw a card.",
+      "variants": [
+        "normal_draw_0",
+        "normal_draw_1",
+        "ninjutsu_0",
+        "ninjutsu_1",
+        "short_fee_0",
+        "short_fee_1",
+        "blocked_guard_0",
+        "blocked_guard_1",
+        "wrong_phase_0",
+        "wrong_phase_1",
+        "no_attacker_0",
+        "no_attacker_1",
+        "declined_0",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

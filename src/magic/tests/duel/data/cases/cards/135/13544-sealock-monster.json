@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Sealock Monster",
+  "csvid": 13544,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13544,
+        "mana_cost": "{3}{U}{U}",
+        "printed_type": "Creature — Octopus",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "This creature can't attack unless defending player controls an Island.\n{5}{U}{U}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, target land becomes an Island in addition to its other types.",
+      "variants": [
+        "no_island_0",
+        "no_island_1",
+        "foe_island_0",
+        "foe_island_1",
+        "own_island_0",
+        "own_island_1",
+        "own_land_0",
+        "own_land_1",
+        "foe_land_0",
+        "foe_land_1",
+        "no_lands_0",
+        "no_lands_1",
+        "source_removed_0",
+        "source_removed_1",
+        "original_mana_0",
+        "original_mana_1",
+        "islandwalk_0",
+        "islandwalk_1",
+        "repeat_action_0",
+        "repeat_action_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 10710,
+  "card": "Whiplash Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10710,
+        "printed_cost": [
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If an opponent had two or more creatures enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nReturn two target creatures to their owners' hands.",
+        "keywords": []
+      },
+      "oracle_text": "If an opponent had two or more creatures enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nReturn two target creatures to their owners' hands.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "one_entry_0",
+        "one_entry_1",
+        "token_entries_0",
+        "token_entries_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "partial_invalid_0",
+        "partial_invalid_1"
+      ]
+    }
+  ]
+}

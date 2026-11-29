@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Keeper of the Beasts",
+  "csvid": 3501,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 3501,
+        "mana_cost": "{G}{G}",
+        "token": {
+          "name": "Beast",
+          "power": 2,
+          "toughness": 2,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Beast",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{G}, {T}: Choose target opponent who controls more creatures than you do as you activate this ability. Create a 2/2 green Beast creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "equal_0",
+        "equal_1",
+        "fewer_0",
+        "fewer_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

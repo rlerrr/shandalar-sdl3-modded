@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Gate to the Afterlife",
+  "csvid": 16914,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 16914,
+        "source_cost": "{3}",
+        "whole_clauses": [
+          "Whenever a nontoken creature you control dies, you gain 1 life. Then you may draw a card. If you do, discard a card.",
+          "{2}, {T}, Sacrifice this artifact: Search your graveyard, hand, and/or library for a card named God-Pharaoh's Gift and put it onto the battlefield. If you search your library this way, shuffle. Activate only if there are six or more creature cards in your graveyard."
+        ],
+        "model": "nontoken_death_life_loot_and_real_six_creature_named_search"
+      },
+      "oracle_text": "Whenever a nontoken creature you control dies, you gain 1 life. Then you may draw a card. If you do, discard a card.\n{2}, {T}, Sacrifice this artifact: Search your graveyard, hand, and/or library for a card named God-Pharaoh's Gift and put it onto the battlefield. If you search your library this way, shuffle. Activate only if there are six or more creature cards in your graveyard.",
+      "variants": [
+        "life_only_0",
+        "life_only_1",
+        "loot_0",
+        "loot_1",
+        "foreign_death_0",
+        "foreign_death_1",
+        "token_death_0",
+        "token_death_1",
+        "gift_grave_0",
+        "gift_grave_1",
+        "gift_library_0",
+        "gift_library_1",
+        "threshold_five_0",
+        "threshold_five_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ],
+  "capability_holds": [
+    {
+      "variants": [
+        "gift_hand_0",
+        "gift_hand_1"
+      ],
+      "reason": "Hand-search intention and offered-zone choice are not independently observable with this selector. Oracle permits hidden-zone search failure; declining the actual library search does not mandate finding the held Gift. These two scenarios remain privately staged, unenrolled and ineligible Known failures until conditional zone-choice/offer receipt support exists."
+    }
+  ]
+}

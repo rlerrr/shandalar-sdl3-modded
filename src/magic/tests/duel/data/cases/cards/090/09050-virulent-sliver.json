@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Virulent Sliver",
+  "csvid": 9050,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9050,
+        "mana_cost": "{G}",
+        "mechanism": "all_sliver_poisonous_combat"
+      },
+      "oracle_text": "All Sliver creatures have poisonous 1. (Whenever a Sliver deals combat damage to a player, that player gets a poison counter. A player with ten or more poison counters loses the game.)",
+      "variants": [
+        "own_hit_0",
+        "own_hit_1",
+        "foe_hit_0",
+        "foe_hit_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "blocked_0",
+        "blocked_1",
+        "two_sources_0",
+        "two_sources_1",
+        "high_power_0",
+        "high_power_1",
+        "noncombat_0",
+        "noncombat_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

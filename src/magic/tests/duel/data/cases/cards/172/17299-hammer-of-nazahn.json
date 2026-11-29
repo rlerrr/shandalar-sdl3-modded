@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Hammer of Nazahn",
+  "csvid": 17299,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 17299,
+        "printed_cost": "{4}"
+      },
+      "variants": [
+        "entry_0",
+        "another_equipment_0",
+        "opposing_equipment_0",
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "indestructible_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "decline_0",
+        "entry_1",
+        "another_equipment_1",
+        "opposing_equipment_1",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "indestructible_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Whenever Hammer of Nazahn or another Equipment you control enters, you may attach that Equipment to target creature you control.\nEquipped creature gets +2/+0 and has indestructible.\nEquip {4}"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Psychic Miasma",
+  "csvid": 11339,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11339,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Target player discards a card. If a land card is discarded this way, return Psychic Miasma to its owner's hand.",
+      "variants": [
+        "land_0",
+        "land_1",
+        "nonland_0",
+        "nonland_1",
+        "own_target_0",
+        "own_target_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

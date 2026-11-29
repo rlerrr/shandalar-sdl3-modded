@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Kiora's Follower",
+  "csvid": 13743,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13743,
+        "oracle_cost": "{G}{U}",
+        "clauses": [
+          "{T}: Untap another target permanent."
+        ],
+        "model": "tap_other_permanent"
+      },
+      "oracle_text": "{T}: Untap another target permanent.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "self_denied_0",
+        "self_denied_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

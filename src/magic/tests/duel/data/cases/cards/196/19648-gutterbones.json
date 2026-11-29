@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 19648,
+  "card": "Gutterbones",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 19648,
+        "printed_cost": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an opponent lost life this turn.",
+        "keywords": []
+      },
+      "oracle_text": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an opponent lost life this turn.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "offturn_0",
+        "offturn_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "no_loss_0",
+        "no_loss_1",
+        "own_loss_0",
+        "own_loss_1",
+        "next_turn_reset_0",
+        "next_turn_reset_1"
+      ]
+    }
+  ]
+}

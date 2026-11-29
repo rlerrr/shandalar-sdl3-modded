@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Freejam Regent",
+  "csvid": 16706,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 16706,
+        "pump": {
+          "delta": [
+            2,
+            0
+          ],
+          "mana": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{1}{R}"
+        }
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\n{1}{R}: This creature gets +2/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "improvise_0",
+        "improvise_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

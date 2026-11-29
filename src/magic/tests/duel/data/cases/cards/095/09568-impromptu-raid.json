@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Impromptu Raid",
+  "csvid": 9568,
+  "recipes": [
+    {
+      "family": "activated_library_battlefield_entry_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9568,
+        "mana_cost": "{3}{R/G}"
+      },
+      "oracle_text": "{2}{R/G}: Reveal the top card of your library. If it isn't a creature card, put it into your graveyard. Otherwise, put that card onto the battlefield. That creature gains haste. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "green_haste_next_end_0",
+        "green_haste_next_end_1",
+        "red_activation_0",
+        "red_activation_1",
+        "land_top_0",
+        "land_top_1",
+        "spell_top_0",
+        "spell_top_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "repeat_0",
+        "repeat_1",
+        "source_lost_0",
+        "returned_before_end_0",
+        "blocked_0",
+        "current_library_0",
+        "off_turn_0",
+        "off_turn_1",
+        "tapped_0"
+      ]
+    }
+  ]
+}

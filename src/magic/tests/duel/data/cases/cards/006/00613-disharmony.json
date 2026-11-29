@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Disharmony",
+  "csvid": 613,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 613,
+        "source_cost": "{2}{R}",
+        "whole_clauses": [
+          "Cast this spell only during combat before blockers are declared.",
+          "Untap target attacking creature and remove it from combat. Gain control of that creature until end of turn."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "Cast this spell only during combat before blockers are declared.\nUntap target attacking creature and remove it from combat. Gain control of that creature until end of turn.",
+      "variants": [
+        "attacking_0",
+        "own_attacker_0",
+        "main_denied_0",
+        "late_denied_0",
+        "empty_combat_0",
+        "target_bounced_0",
+        "countered_0",
+        "owner_bounce_0",
+        "replay_0",
+        "attacking_1",
+        "own_attacker_1",
+        "main_denied_1",
+        "late_denied_1",
+        "empty_combat_1",
+        "target_bounced_1",
+        "countered_1",
+        "owner_bounce_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

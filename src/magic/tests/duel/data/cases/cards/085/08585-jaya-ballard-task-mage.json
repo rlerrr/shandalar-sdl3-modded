@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 8585,
+  "card": "Jaya Ballard, Task Mage",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8585,
+        "printed_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "{R}, {T}, Discard a card: Destroy target blue permanent.\n{1}{R}, {T}, Discard a card: Jaya Ballard deals 3 damage to any target. A creature dealt damage this way can't be regenerated this turn.\n{5}{R}{R}, {T}, Discard a card: Jaya Ballard deals 6 damage to each creature and each player.",
+      "variants": [
+        "destroy_blue_0",
+        "bolt_0",
+        "inferno_0",
+        "prevent_regen_0",
+        "sick_0",
+        "no_hand_0",
+        "countered_0",
+        "destroy_blue_1",
+        "bolt_1",
+        "inferno_1",
+        "prevent_regen_1",
+        "sick_1",
+        "no_hand_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

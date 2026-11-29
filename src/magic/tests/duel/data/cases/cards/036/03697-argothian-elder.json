@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Argothian Elder",
+  "csvid": 3697,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3697,
+        "oracle_cost": "{3}{G}",
+        "clauses": [
+          "{T}: Untap two target lands."
+        ],
+        "model": "two_distinct_lands"
+      },
+      "oracle_text": "{T}: Untap two target lands.",
+      "variants": [
+        "two_own_0",
+        "two_own_1",
+        "foreign_0",
+        "foreign_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "one_land_0",
+        "one_land_1",
+        "untapped_targets_0",
+        "untapped_targets_1",
+        "partial_removed_0",
+        "partial_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

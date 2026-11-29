@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Morgue Burst",
+  "csvid": 13182,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13182,
+        "kind": "power_damage",
+        "printed_cost": "{4}{B}{R}",
+        "normal_mana": [
+          4,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "clauses": [
+          "Return target creature card from your graveyard to your hand. Morgue Burst deals damage to any target equal to the power of the card returned this way."
+        ]
+      },
+      "oracle_text": "Return target creature card from your graveyard to your hand. Morgue Burst deals damage to any target equal to the power of the card returned this way.",
+      "variants": [
+        "unfunded_0",
+        "wrong_color_1",
+        "cancel_grave_0",
+        "cancel_grave_player_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sakiko, Mother of Summer",
+  "csvid": 7548,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7548,
+        "cost": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever a creature you control deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.",
+      "variants": [
+        "retain_spend_0",
+        "retain_spend_1",
+        "multiple_0",
+        "multiple_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

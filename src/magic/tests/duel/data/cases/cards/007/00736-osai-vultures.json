@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 736,
+  "card": "Osai Vultures",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 736,
+        "printed_cost": "{1}{W}"
+      },
+      "oracle_text": "Flying\nAt the beginning of each end step, if a creature died this turn, put a carrion counter on this creature.\nRemove two carrion counters from this creature: This creature gets +1/+1 until end of turn.",
+      "variants": [
+        "no_death_0",
+        "one_turn_0",
+        "two_turns_0",
+        "flying_0",
+        "countered_0",
+        "no_death_1",
+        "one_turn_1",
+        "two_turns_1",
+        "flying_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

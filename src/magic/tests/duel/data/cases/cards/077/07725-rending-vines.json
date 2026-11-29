@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Rending Vines",
+  "csvid": 7725,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7725,
+        "kind": "hand_threshold_draw",
+        "printed_cost": "{1}{G}{G}",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "target_types": [
+          "Artifact",
+          "Enchantment"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target artifact or enchantment if its mana value is less than or equal to the number of cards in your hand.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Destroy target artifact or enchantment if its mana value is less than or equal to the number of cards in your hand.\nDraw a card.",
+      "variants": [
+        "threshold_0",
+        "threshold_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "no_hand_0",
+        "threshold_fail_0",
+        "hand_up_0",
+        "hand_down_0",
+        "regeneration_allowed_0"
+      ]
+    }
+  ]
+}

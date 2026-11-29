@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Silver-Inlaid Dagger",
+  "csvid": 12070,
+  "recipes": [
+    {
+      "family": "equipment_static_combat_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 12070,
+        "printed_cost": "{1}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "fresh_0",
+        "human_hit_0",
+        "nonhuman_hit_0",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "fresh_1",
+        "human_hit_1",
+        "nonhuman_hit_1"
+      ],
+      "oracle_text": "Equipped creature gets +2/+0.\nAs long as equipped creature is a Human, it gets an additional +1/+0.\nEquip {2}"
+    }
+  ]
+}

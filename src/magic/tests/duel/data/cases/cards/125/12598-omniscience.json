@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 12598,
+  "card": "Omniscience",
+  "recipes": [
+    {
+      "family": "global_spell_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12598,
+        "model": "controller_hand_spell_free",
+        "printed_cost": "{7}{U}{U}{U}",
+        "base": [
+          7,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "You may cast spells from your hand without paying their mana costs.",
+        "keywords": []
+      },
+      "oracle_text": "You may cast spells from your hand without paying their mana costs.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "empty_0",
+        "paid_1",
+        "opponent_0",
+        "target_0",
+        "no_target_0",
+        "offturn_instant_0",
+        "flashback_0",
+        "additional_0"
+      ]
+    }
+  ]
+}

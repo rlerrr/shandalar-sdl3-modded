@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "sources": {
+    "Megrim": {
+      "oracle": {
+        "oracle_id": "633ad9e2-9f55-4a1c-9248-661ad4b0e1dc",
+        "name": "Megrim",
+        "oracle_text": "Whenever an opponent discards a card, this enchantment deals 2 damage to that player.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/104/megrim?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1082,
+        "iid": 6007,
+        "name": "Megrim",
+        "handler": "manalinkeh_card_megrim",
+        "kind": "card"
+      }
+    },
+    "Spiritual Focus": {
+      "oracle": {
+        "oracle_id": "da350f46-6d6e-4257-8f4f-77769c442d0c",
+        "name": "Spiritual Focus",
+        "oracle_text": "Whenever a spell or ability an opponent controls causes you to discard a card, you gain 2 life and you may draw a card.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/49/spiritual-focus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4615,
+        "iid": 9211,
+        "name": "Spiritual Focus",
+        "handler": "manalinkeh_card_spiritual_focus",
+        "kind": "card"
+      }
+    },
+    "Abyssal Nocturnus": {
+      "oracle": {
+        "oracle_id": "b79c4066-66a9-4a53-8716-23f7a340a85f",
+        "name": "Abyssal Nocturnus",
+        "oracle_text": "Whenever an opponent discards a card, this creature gets +2/+2 and gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Horror",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gpt/43/abyssal-nocturnus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8019,
+        "iid": 191,
+        "name": "Abyssal Nocturnus",
+        "handler": "manalinkeh_card_abyssal_nocturnus",
+        "kind": "card"
+      }
+    },
+    "Liliana's Caress": {
+      "oracle": {
+        "oracle_id": "a4aec0d6-13fa-4709-b1a9-2f483f032744",
+        "name": "Liliana's Caress",
+        "oracle_text": "Whenever an opponent discards a card, that player loses 2 life.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/103/lilianas-caress?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11143,
+        "iid": 5617,
+        "name": "Liliana's Caress",
+        "handler": "manalinkeh_card_megrim",
+        "kind": "card"
+      }
+    },
+    "Waste Not": {
+      "oracle": {
+        "oracle_id": "00fdcc19-88ed-46c3-91f0-095806228105",
+        "name": "Waste Not",
+        "oracle_text": "Whenever an opponent discards a creature card, create a 2/2 black Zombie creature token.\nWhenever an opponent discards a land card, add {B}{B}.\nWhenever an opponent discards a noncreature, nonland card, draw a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/117/waste-not?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14012,
+        "iid": 10849,
+        "name": "Waste Not",
+        "handler": "manalinkeh_card_waste_not",
+        "kind": "card"
+      }
+    },
+    "Drake Haven": {
+      "oracle": {
+        "oracle_id": "86d3def3-53fa-4cad-bb25-d3275af1e3f5",
+        "name": "Drake Haven",
+        "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, create a 2/2 blue Drake creature token with flying.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/110/drake-haven?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16894,
+        "iid": 16988,
+        "name": "Drake Haven",
+        "handler": "manalinkeh_card_drake_haven",
+        "kind": "card"
+      }
+    },
+    "Faith of the Devoted": {
+      "oracle": {
+        "oracle_id": "99af5247-06cf-40b2-9a7c-65ad59b1ddf6",
+        "name": "Faith of the Devoted",
+        "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/112/faith-of-the-devoted?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16905,
+        "iid": 16999,
+        "name": "Faith of the Devoted",
+        "handler": "manalinkeh_card_faith_of_the_devoted",
+        "kind": "card"
+      }
+    },
+    "Ruthless Sniper": {
+      "oracle": {
+        "oracle_id": "02a506bd-203f-421c-b72e-e2ba77e922aa",
+        "name": "Ruthless Sniper",
+        "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, put a -1/-1 counter on target creature.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Human Archer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/105/ruthless-sniper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17009,
+        "iid": 17103,
+        "name": "Ruthless Sniper",
+        "handler": "manalinkeh_card_ruthless_sniper",
+        "kind": "card"
+      }
+    },
+    "Confessor": {
+      "oracle": {
+        "oracle_id": "b78973fa-a4cb-4927-8a75-6b1c963c1c0c",
+        "name": "Confessor",
+        "oracle_text": "Whenever a player discards a card, you may gain 1 life.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/15/confessor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5522,
+        "iid": 1901,
+        "name": "Confessor",
+        "handler": "manalinkeh_card_confessor",
+        "kind": "card"
+      }
+    },
+    "Spirit Cairn": {
+      "oracle": {
+        "oracle_id": "ae896d87-59c7-4d8d-a137-9e471d3e174e",
+        "name": "Spirit Cairn",
+        "oracle_text": "Whenever a player discards a card, you may pay {W}. If you do, create a 1/1 white Spirit creature token with flying.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/100/spirit-cairn?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6009,
+        "iid": 9196,
+        "name": "Spirit Cairn",
+        "handler": "manalinkeh_card_spirit_cairn",
+        "kind": "card"
+      }
+    },
+    "Geth's Grimoire": {
+      "oracle": {
+        "oracle_id": "ef809e99-34a2-4471-8269-f56bf8037686",
+        "name": "Geth's Grimoire",
+        "oracle_text": "Whenever an opponent discards a card, you may draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/123/geths-grimoire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6896,
+        "iid": 3814,
+        "name": "Geth's Grimoire",
+        "handler": "manalinkeh_card_geths_grimoire",
+        "kind": "card"
+      }
+    },
+    "Archfiend of Ifnir": {
+      "oracle": {
+        "oracle_id": "535e2af0-7b08-4026-b1bf-87626407dd42",
+        "name": "Archfiend of Ifnir",
+        "oracle_text": "Flying\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Demon",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Cycling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/70/archfiend-of-ifnir?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16839,
+        "iid": 16933,
+        "name": "Archfiend of Ifnir",
+        "handler": "manalinkeh_card_arcfiend_of_ifnir",
+        "kind": "card"
+      }
+    },
+    "Zenith Seeker": {
+      "oracle": {
+        "oracle_id": "a0fdc716-31b9-47f6-8639-de8bb7e3629f",
+        "name": "Zenith Seeker",
+        "oracle_text": "Flying\nWhenever you cycle or discard a card, target creature gains flying until end of turn.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Bird Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/77/zenith-seeker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17073,
+        "iid": 17167,
+        "name": "Zenith Seeker",
+        "handler": "manalinkeh_card_zenith_seeker",
+        "kind": "card"
+      }
+    },
+    "Ominous Sphinx": {
+      "oracle": {
+        "oracle_id": "2cb968c4-5b50-4242-8db7-dd1fa9ce4948",
+        "name": "Ominous Sphinx",
+        "oracle_text": "Flying\nWhenever you cycle or discard a card, target creature an opponent controls gets -2/-0 until end of turn.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Sphinx",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hou/41/ominous-sphinx?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17191,
+        "iid": 17285,
+        "name": "Ominous Sphinx",
+        "handler": "manalinkeh_card_ominous_sphinx",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mind Rot": {
+      "oracle": {
+        "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+        "name": "Mind Rot",
+        "oracle_text": "Target player discards two cards.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/115/mind-rot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1087,
+        "iid": 6132,
+        "name": "Mind Rot",
+        "handler": "manalinkeh_card_mind_rot",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Urza's Armor": {
+      "oracle": {
+        "oracle_id": "e5fa232a-c8f2-4532-88bf-60d1223181b0",
+        "name": "Urza's Armor",
+        "oracle_text": "If a source would deal damage to you, prevent 1 of that damage.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/318/urzas-armor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1179,
+        "iid": 10419,
+        "name": "Urza's Armor",
+        "handler": "manalinkeh_card_urzas_armor",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Liliana's Specter": {
+      "oracle": {
+        "oracle_id": "1a7e0e55-41c3-4fd8-b718-55b59b5cab90",
+        "name": "Liliana's Specter",
+        "oracle_text": "Flying\nWhen this creature enters, each opponent discards a card.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Specter",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pca/34/lilianas-specter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11144,
+        "iid": 5621,
+        "name": "Liliana's Specter",
+        "handler": "manalinkeh_card_lilianas_specter",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Zombie": {
+      "oracle": {
+        "oracle_id": "ec6e76e8-e80e-4534-990a-03c3bbeda53a",
+        "name": "Zombie",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Zombie",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tinr/12/zombie?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18860,
+        "iid": 11220,
+        "name": "Zombie",
+        "handler": "manalinkeh_card_zombie",
+        "kind": "card"
+      }
+    },
+    "Sign in Blood": {
+      "oracle": {
+        "oracle_id": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+        "name": "Sign in Blood",
+        "oracle_text": "Target player draws two cards and loses 2 life.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/156/sign-in-blood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10465,
+        "iid": 8729,
+        "name": "Sign in Blood",
+        "handler": "manalinkeh_card_sign_in_blood",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Dryad Arbor": {
+      "oracle": {
+        "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+        "name": "Dryad Arbor",
+        "oracle_text": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+        "mana_cost": "",
+        "type_line": "Land Creature — Forest Dryad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/273/dryad-arbor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8916,
+        "iid": 2792,
+        "name": "Dryad Arbor",
+        "handler": "manalinkeh_card_dryad_arbor",
+        "kind": "card"
+      }
+    },
+    "Tranquil Thicket": {
+      "oracle": {
+        "oracle_id": "9f8fe514-77ed-41b4-a6f3-c6f095bb97be",
+        "name": "Tranquil Thicket",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nCycling {G} ({G}, Discard this card: Draw a card.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/318/tranquil-thicket?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6300,
+        "iid": 10150,
+        "name": "Tranquil Thicket",
+        "handler": "manalinkeh_card_tranquil_thicket",
+        "kind": "card"
+      }
+    },
+    "Drake": {
+      "oracle": {
+        "oracle_id": "9e266374-80f1-458a-9417-16220d2a013a",
+        "name": "Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Creature — Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfdn/8/drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18721,
+        "iid": 2706,
+        "name": "Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spirit": {
+      "oracle": {
+        "oracle_id": "f39a3005-bc92-49bf-9e32-28e99c4de5c5",
+        "name": "Spirit",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Creature — Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmoc/13/spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18829,
+        "iid": 9193,
+        "name": "Spirit",
+        "handler": "manalinkeh_card_spirit2",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole source/witness Oracle and registry, substantive primaries reused from frozen source audit.",
+    "Actual paid source, real Mind Rot / Lilianas Specter opponent cause, native paid CyclingG from hand and real per-event trigger payment. No fake discard/history/counter/keyword or accrued resource.",
+    "Human discarded identity is consumed at native hand selector. AI hands are homogeneous; only source-qualified real notices and optional draw choices, never AI preference baselines.",
+    "Mind Rot imposed by opponent occurs in that opponent actual main after real scheduled turn/untap/upkeep. Focus immediate draws cannot create guessed additional discard events because its initial hand has two homogeneous Forests.",
+    "Real paid Shock carrier settles damage with independently counted cost/zone/damage, Urzas Armor contrast distinguishes life loss. Actual BB reward is spent without resetting pool.",
+    "Actual tokens with source printed statistics/color and real Flying air block; actual Fear ground/artifact block and scheduled cleanup. Binding/matching fatal guards limit later claims if token is genuinely missing.",
+    "Precise own-cause conditional-dialog, optional pay/decline, actual normal discard-phase and terminal holds remain original drafts; no unconsumed/priority/sentinel/strategy knowns.",
+    "Stable explicit order with fresh hash seeds and unforced generation; canonical FULL/decoded bodies agree."
+  ]
+}

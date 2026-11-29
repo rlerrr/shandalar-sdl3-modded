@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Splintering Wind",
+  "csvid": 2357,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 2357
+      },
+      "oracle_text": "{2}{G}: This enchantment deals 1 damage to target creature. Create a 1/1 green Splinter creature token. It has flying and \"Cumulative upkeep {G}.\" When it leaves the battlefield, it deals 1 damage to you and each creature you control. (At the beginning of its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay its upkeep cost for each age counter on it.)",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "backlash_0",
+        "backlash_1",
+        "creator_leaves_0",
+        "creator_leaves_1",
+        "upkeep_pay_0",
+        "upkeep_pay_1",
+        "upkeep_decline_0",
+        "upkeep_decline_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

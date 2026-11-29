@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Hungering Hydra",
+  "csvid": 18942,
+  "recipes": [
+    {
+      "family": "single_blocker_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18942,
+        "mana_cost": "{X}{G}",
+        "printed_type": "Creature — Hydra",
+        "power": 0,
+        "toughness": 0,
+        "max_blockers": 1,
+        "counter_grant": false,
+        "x_entry": true,
+        "damage_counters": true
+      },
+      "oracle_text": "This creature enters with X +1/+1 counters on it.\nThis creature can't be blocked by more than one creature.\nWhenever this creature is dealt damage, put that many +1/+1 counters on it. (It must survive the damage to get the counters.)",
+      "variants": [
+        "cap_finalization_0",
+        "cap_finalization_1",
+        "damage_growth_0",
+        "damage_growth_1",
+        "unblocked_0",
+        "unblocked_1",
+        "combat_damage_0",
+        "combat_damage_1",
+        "prevented_combat_0",
+        "prevented_combat_1",
+        "lethal_damage_0",
+        "lethal_damage_1",
+        "two_hits_0",
+        "two_hits_1",
+        "damage_cleanup_0",
+        "damage_cleanup_1",
+        "reentry_0",
+        "reentry_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "replay_0",
+        "replay_1",
+        "x_zero_0",
+        "x_zero_1",
+        "other_damaged_0",
+        "other_damaged_1",
+        "source_defends_0",
+        "source_defends_1"
+      ]
+    }
+  ]
+}

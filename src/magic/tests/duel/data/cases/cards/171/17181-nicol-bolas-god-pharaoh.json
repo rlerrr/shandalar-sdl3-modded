@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 17181,
+  "card": "Nicol Bolas, God-Pharaoh",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 17181,
+        "printed_cost": [
+          4,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "starting_loyalty": 7,
+        "keywords": [],
+        "activated_lines": [
+          "+2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.",
+          "+1: Each opponent exiles two cards from their hand.",
+          "−4: Nicol Bolas deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.",
+          "−12: Exile each nonland permanent your opponents control."
+        ]
+      },
+      "oracle_text": "+2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.\n+1: Each opponent exiles two cards from their hand.\n−4: Nicol Bolas deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.\n−12: Exile each nonland permanent your opponents control.",
+      "variants": [
+        "steal_cast_0",
+        "steal_cast_1",
+        "steal_expiry_0",
+        "steal_expiry_1",
+        "hand_two_0",
+        "hand_two_1",
+        "damage_player_0",
+        "damage_player_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "damage_walker_0",
+        "damage_walker_1",
+        "ultimate_0",
+        "ultimate_1"
+      ]
+    }
+  ]
+}

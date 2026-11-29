@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Engulf the Shore",
+  "csvid": 15802,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15802,
+        "kind": "island_toughness",
+        "printed_cost": "{3}{U}",
+        "normal_mana": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Return to their owners' hands all creatures with toughness less than or equal to the number of Islands you control."
+        ]
+      },
+      "oracle_text": "Return to their owners' hands all creatures with toughness less than or equal to the number of Islands you control.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "normal_1",
+        "zero_islands_0",
+        "dual_island_1",
+        "toughness_response_0",
+        "land_response_0"
+      ]
+    }
+  ]
+}

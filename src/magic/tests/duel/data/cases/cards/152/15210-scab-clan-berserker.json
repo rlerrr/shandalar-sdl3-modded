@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Scab-Clan Berserker",
+  "csvid": 15210,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 15210,
+        "role": "scab",
+        "printed_mana_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "Haste\nRenown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhenever an opponent casts a noncreature spell, if this creature is renowned, this creature deals 2 damage to that player.",
+      "variants": [
+        "not_renowned_0",
+        "not_renowned_1",
+        "renowned_0",
+        "renowned_1",
+        "creature_0",
+        "creature_1",
+        "own_spell_0",
+        "own_spell_1",
+        "renown_once_0",
+        "renown_once_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ashling the Pilgrim",
+  "csvid": 9063,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 9063,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "{1}{R}: Put a +1/+1 counter on Ashling. If this is the third time this ability has resolved this turn, remove all +1/+1 counters from Ashling, and it deals that much damage to each creature and each player.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "third_0",
+        "third_1",
+        "split_turn_0",
+        "split_turn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

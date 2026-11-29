@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Soul's Majesty",
+  "csvid": 10209,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 10209,
+        "mana_cost": "{4}{G}"
+      },
+      "oracle_text": "Draw cards equal to the power of target creature you control.",
+      "variants": [
+        "power_zero_0",
+        "power_zero_1",
+        "power_two_0",
+        "power_two_1",
+        "pumped_0",
+        "pumped_1",
+        "target_lost_0",
+        "target_lost_1",
+        "foe_only_0",
+        "foe_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "csvid": 8216,
+  "card": "Grand Arbiter Augustin IV",
+  "recipes": [
+    {
+      "family": "qualified_spell_cost_reducer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8216,
+        "model": "own_white_and_blue_minus1_each_foe_plus1",
+        "cost": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "White spells you cast cost {1} less to cast.\nBlue spells you cast cost {1} less to cast.\nSpells your opponents cast cost {1} more to cast.",
+        "keywords": [],
+        "type_line": "Legendary Creature — Human Advisor",
+        "power": "2",
+        "toughness": "3"
+      },
+      "oracle_text": "White spells you cast cost {1} less to cast.\nBlue spells you cast cost {1} less to cast.\nSpells your opponents cast cost {1} more to cast.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "opponent_0",
+        "opponent_1",
+        "unrelated_0",
+        "unrelated_1",
+        "removed_0",
+        "removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "white_0",
+        "white_1",
+        "blue_0",
+        "blue_1",
+        "floor_0",
+        "floor_1",
+        "land_0",
+        "land_1",
+        "taxed_response_0",
+        "taxed_response_1",
+        "combined_0"
+      ]
+    }
+  ]
+}

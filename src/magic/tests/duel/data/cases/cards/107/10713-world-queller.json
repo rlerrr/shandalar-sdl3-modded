@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 10713,
+  "card": "World Queller",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 10713,
+        "printed_cost": "{3}{W}{W}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, you may choose a card type. If you do, each player sacrifices a permanent of their choice of that type.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "land_0",
+        "land_1",
+        "enchantment_0",
+        "enchantment_1",
+        "creature_0",
+        "creature_1",
+        "decline_0",
+        "decline_1"
+      ]
+    }
+  ]
+}

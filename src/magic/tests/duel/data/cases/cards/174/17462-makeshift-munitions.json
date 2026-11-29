@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 17462,
+  "card": "Makeshift Munitions",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 17462,
+        "printed_cost": "{1}{R}"
+      },
+      "oracle_text": "{1}, Sacrifice an artifact or creature: This enchantment deals 1 damage to any target.",
+      "variants": [
+        "creature_0",
+        "artifact_0",
+        "artifact_creature_0",
+        "no_resource_0",
+        "land_only_0",
+        "countered_0",
+        "creature_1",
+        "artifact_1",
+        "artifact_creature_1",
+        "no_resource_1",
+        "land_only_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

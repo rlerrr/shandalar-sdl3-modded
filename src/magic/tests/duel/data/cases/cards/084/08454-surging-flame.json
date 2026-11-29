@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 8454,
+  "card": "Surging Flame",
+  "recipes": [
+    {
+      "family": "ripple_library_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 8454,
+        "model": "Ripple4_any_target_damage2",
+        "printed_cost": "{1}{R}",
+        "base": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nSurging Flame deals 2 damage to any target.",
+        "keywords": [
+          "Ripple"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nSurging Flame deals 2 damage to any target.",
+      "variants": [
+        "ripple_0",
+        "no_match_0",
+        "no_match_1",
+        "decline_0",
+        "short_0",
+        "empty_library_0",
+        "one_match_0",
+        "small_library_0",
+        "wrong_color_0",
+        "creature_lethal_0",
+        "surviving_targets_0",
+        "self_damage_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Aetherflame Wall",
+  "csvid": 8481,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 8481,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "Defender\nThis creature can block creatures with shadow as though they didn't have shadow.\n{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "defender_0",
+        "defender_1",
+        "shadow_block_0",
+        "shadow_block_1"
+      ]
+    }
+  ]
+}

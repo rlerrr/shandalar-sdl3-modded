@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Seize the Soul",
+  "csvid": 8123,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 8123,
+        "source_cost": "{2}{B}{B}",
+        "whole_clauses": [
+          "Destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying.",
+          "Haunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)",
+          "When the creature this card haunts dies, destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying."
+        ],
+        "model": "restricted_removal_and_real_haunt_repetition_with_spirits"
+      },
+      "oracle_text": "Destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying.\nHaunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, destroy target nonwhite, nonblack creature. Create a 1/1 white Spirit creature token with flying.",
+      "variants": [
+        "initial_0",
+        "initial_1",
+        "haunt_death_0",
+        "haunt_death_1",
+        "wrong_white_0",
+        "wrong_white_1",
+        "wrong_black_0",
+        "wrong_black_1",
+        "haunt_target_gone_0",
+        "haunt_target_gone_1",
+        "spirit_flying_0",
+        "spirit_flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

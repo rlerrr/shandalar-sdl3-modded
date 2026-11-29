@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "Giant Slug",
+  "csvid": 648,
+  "recipes": [
+    {
+      "family": "activated_landwalk_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 648,
+        "mana_cost": "{1}{B}",
+        "printed_type": "Creature — Slug",
+        "power": 1,
+        "toughness": 1,
+        "mechanism": "5_next_own_upkeep_basic_land_type"
+      },
+      "oracle_text": "{5}: At the beginning of your next upkeep, choose a basic land type. This creature gains landwalk of the chosen type until the end of that turn. (It can't be blocked as long as defending player controls a land of that type.)",
+      "variants": [
+        "next_own_upkeep_0",
+        "next_own_upkeep_1",
+        "baseline_0",
+        "baseline_1",
+        "wrong_land_0",
+        "wrong_land_1",
+        "attacker_land_0",
+        "attacker_land_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "land_removed_0",
+        "land_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_activation_0",
+        "short_activation_1",
+        "slug_swamp_0",
+        "slug_swamp_1",
+        "slug_island_0",
+        "slug_island_1",
+        "slug_mountain_0",
+        "slug_mountain_1",
+        "slug_plains_0",
+        "slug_plains_1",
+        "two_payments_0",
+        "two_payments_1",
+        "activate_other_turn_0",
+        "activate_other_turn_1"
+      ]
+    }
+  ]
+}

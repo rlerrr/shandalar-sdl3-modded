@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "card": "Dismember",
+  "csvid": 11592,
+  "recipes": [
+    {
+      "family": "targeted_temporary_negative_stats",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11592,
+        "kind": "Phyrexian",
+        "printed_cost": "{1}{B/P}{B/P}",
+        "control_mana": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 4,
+        "control_X": null,
+        "Phyrexian_options": [
+          {
+            "mana": [
+              1,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "life": 2
+          },
+          {
+            "mana": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "life": 4
+          }
+        ],
+        "clauses": [
+          "({B/P} can be paid with either {B} or 2 life.)\nTarget creature gets -5/-5 until end of turn."
+        ]
+      },
+      "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nTarget creature gets -5/-5 until end of turn.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_hexproof_0",
+        "foreign_0",
+        "cleanup_0",
+        "replay_0",
+        "combat_0",
+        "target_removed_0",
+        "own_target_0",
+        "mixed_life_0",
+        "voluntary_life_0",
+        "mixed_voluntary_0",
+        "payment_prevention_0",
+        "lethal_0",
+        "indestructible_sba_0",
+        "regeneration_sba_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 9710,
+  "card": "Valleymaker",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9710,
+        "printed_cost": "{5}{R/G}"
+      },
+      "oracle_text": "{T}, Sacrifice a Mountain: This creature deals 3 damage to target creature.\n{T}, Sacrifice a Forest: Choose a player. That player adds {G}{G}{G}.",
+      "variants": [
+        "mountain_0",
+        "mana_owner_0",
+        "mana_foe_0",
+        "wrong_land_0",
+        "sick_0",
+        "countered_0",
+        "mountain_1",
+        "mana_owner_1",
+        "mana_foe_1",
+        "wrong_land_1",
+        "sick_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Tunnel Ignus",
+  "csvid": 11393,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 11393,
+        "printed_cost": "{1}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "next_turn_reset_0",
+        "prevented_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "next_turn_reset_1",
+        "prevented_1"
+      ],
+      "oracle_text": "Whenever a land enters under an opponent's control, if that player had another land enter the battlefield under their control this turn, this creature deals 3 damage to that player."
+    }
+  ]
+}

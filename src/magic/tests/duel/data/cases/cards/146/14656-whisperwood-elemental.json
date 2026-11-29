@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 14656,
+  "card": "Whisperwood Elemental",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 14656,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "At the beginning of your end step, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\nSacrifice this creature: Until end of turn, face-up nontoken creatures you control gain \"When this creature dies, manifest the top card of your library.\"",
+        "keywords": [
+          "Manifest"
+        ]
+      },
+      "oracle_text": "At the beginning of your end step, manifest the top card of your library. (Put it onto the battlefield face down as a 2/2 creature. Turn it face up any time for its mana cost if it's a creature card.)\nSacrifice this creature: Until end of turn, face-up nontoken creatures you control gain \"When this creature dies, manifest the top card of your library.\"",
+      "variants": [
+        "manifest_creature_0",
+        "manifest_creature_1",
+        "flip_0",
+        "flip_1",
+        "flip_short_0",
+        "flip_short_1",
+        "noncreature_0",
+        "noncreature_1",
+        "artifact_top_0",
+        "artifact_top_1",
+        "empty_0",
+        "empty_1",
+        "death_grant_0",
+        "death_grant_1",
+        "token_negative_0",
+        "token_negative_1",
+        "face_down_negative_0",
+        "face_down_negative_1",
+        "foe_negative_0",
+        "foe_negative_1",
+        "expired_0",
+        "expired_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

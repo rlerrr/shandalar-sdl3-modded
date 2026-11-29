@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Blue Sun's Zenith",
+  "csvid": 11422,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11422,
+        "mana_cost": "{X}{U}{U}{U}"
+      },
+      "oracle_text": "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "x_three_0",
+        "x_three_1",
+        "target_other_0",
+        "target_other_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

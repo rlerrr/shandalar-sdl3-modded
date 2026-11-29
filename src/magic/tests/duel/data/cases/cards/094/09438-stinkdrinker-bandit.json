@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Stinkdrinker Bandit",
+  "csvid": 9438,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9438,
+        "mana_cost": "{3}{B}",
+        "mechanism": "prowl",
+        "printed_type": "Creature — Goblin Rogue"
+      },
+      "oracle_text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Goblin or Rogue.)\nWhenever a Rogue you control attacks and isn't blocked, it gets +2/+1 until end of turn.",
+      "variants": [
+        "prowl_0",
+        "prowl_1",
+        "goblin_hit_0",
+        "goblin_hit_1",
+        "wrong_tribe_0",
+        "wrong_tribe_1",
+        "blocked_hit_0",
+        "blocked_hit_1",
+        "normal_choice_0",
+        "normal_choice_1",
+        "team_unblocked_0",
+        "team_unblocked_1",
+        "team_blocked_0",
+        "team_blocked_1",
+        "foe_rogue_0",
+        "foe_rogue_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

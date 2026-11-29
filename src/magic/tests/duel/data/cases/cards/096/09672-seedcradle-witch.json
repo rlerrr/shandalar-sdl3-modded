@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 9672,
+  "card": "Seedcradle Witch",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 9672,
+        "printed_cost": "{G/W}",
+        "keywords": [],
+        "activated_lines": [
+          "{2}{G}{W}: Target creature gets +3/+3 until end of turn. Untap that creature."
+        ]
+      },
+      "oracle_text": "{2}{G}{W}: Target creature gets +3/+3 until end of turn. Untap that creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foe_0",
+        "foe_1",
+        "tapped_own_0",
+        "tapped_own_1",
+        "tapped_foe_0",
+        "tapped_foe_1",
+        "cleanup_0",
+        "cleanup_1",
+        "shroud_0",
+        "shroud_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

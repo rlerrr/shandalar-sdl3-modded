@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Aether Tradewinds",
+  "csvid": 10725,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 10725,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Return target permanent you control and target permanent you don't control to their owners' hands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target permanent you control and target permanent you don't control to their owners' hands.",
+      "variants": [
+        "pair_0",
+        "pair_1",
+        "own_land_0",
+        "own_land_1",
+        "enemy_land_0",
+        "enemy_land_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "lost_own_0",
+        "lost_own_1",
+        "lost_enemy_0",
+        "lost_enemy_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ben-Ben, Akki Hermit",
+  "csvid": 7163,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 7163,
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "{T}: Ben-Ben deals damage to target attacking creature equal to the number of untapped Mountains you control.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "mixed_mountains_0",
+        "mixed_mountains_1",
+        "idle_illegal_0",
+        "idle_illegal_1",
+        "target_removed_0",
+        "target_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

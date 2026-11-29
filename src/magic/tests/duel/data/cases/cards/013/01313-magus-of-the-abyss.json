@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Magus of the Abyss",
+  "csvid": 1313,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 1313,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "At the beginning of each player's upkeep, destroy target nonartifact creature that player controls of their choice. It can't be regenerated.",
+      "variants": [
+        "both_players_0",
+        "both_players_1",
+        "artifact_exclusion_0",
+        "artifact_exclusion_1",
+        "shroud_exclusion_0",
+        "shroud_exclusion_1"
+      ]
+    }
+  ]
+}

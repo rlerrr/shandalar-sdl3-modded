@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Decommission",
+  "csvid": 16688,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16688,
+        "mana_cost": "{2}{W}",
+        "gate": "revolt",
+        "printed_type": "Instant"
+      },
+      "oracle_text": "Destroy target artifact or enchantment.\nRevolt — If a permanent left the battlefield under your control this turn, you gain 3 life.",
+      "variants": [
+        "own_artifact_0",
+        "own_artifact_1",
+        "enemy_artifact_0",
+        "enemy_artifact_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "indestructible_0",
+        "indestructible_1",
+        "enchantment_0",
+        "enchantment_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

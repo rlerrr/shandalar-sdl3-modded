@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Withering Wisps",
+  "csvid": 2160,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 2160
+      },
+      "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{B}: This enchantment deals 1 damage to each creature and each player. Activate no more times each turn than the number of snow Swamps you control.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "limit_0",
+        "limit_1",
+        "next_turn_0",
+        "next_turn_1",
+        "no_snow_swamp_0",
+        "no_snow_swamp_1",
+        "end_empty_0",
+        "end_empty_1",
+        "end_creature_0",
+        "end_creature_1"
+      ]
+    }
+  ]
+}

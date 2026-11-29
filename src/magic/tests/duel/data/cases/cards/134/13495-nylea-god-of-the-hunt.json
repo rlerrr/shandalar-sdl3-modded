@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 13495,
+  "card": "Nylea, God of the Hunt",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 13495,
+        "printed_cost": "{3}{G}",
+        "keywords": [
+          "Indestructible"
+        ],
+        "activated_lines": [
+          "{3}{G}: Target creature gets +2/+2 until end of turn."
+        ]
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to green is less than five, Nylea isn't a creature. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\nOther creatures you control have trample.\n{3}{G}: Target creature gets +2/+2 until end of turn.",
+      "variants": [
+        "own_target_0",
+        "own_target_1",
+        "foe_target_0",
+        "foe_target_1",
+        "cleanup_0",
+        "cleanup_1",
+        "devotion_0",
+        "devotion_1",
+        "trample_0",
+        "trample_1",
+        "source_no_trample_0",
+        "source_no_trample_1",
+        "indestructible_0",
+        "indestructible_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

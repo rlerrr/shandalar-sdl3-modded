@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Flamespeaker's Will",
+  "csvid": 13886,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13886,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+1.\nWhenever enchanted creature deals combat damage to a player, you may sacrifice this Aura. If you do, destroy target artifact.",
+      "variants": [
+        "sacrifice_0",
+        "sacrifice_1",
+        "declined_0",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "own_only_legality_0",
+        "own_only_legality_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 3580,
+  "card": "Vampire Hounds",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3580,
+        "printed_cost": "{2}{B}"
+      },
+      "oracle_text": "Discard a creature card: This creature gets +2/+2 until end of turn.",
+      "variants": [
+        "one_0",
+        "two_0",
+        "spell_only_0",
+        "opposing_hand_0",
+        "cancel_0",
+        "combat_0",
+        "countered_0",
+        "one_1",
+        "two_1",
+        "spell_only_1",
+        "opposing_hand_1",
+        "cancel_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

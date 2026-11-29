@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Mark of Sakiko",
+  "csvid": 7513,
+  "recipes": [
+    {
+      "family": "aura_host_event_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7513,
+        "printed_cost": "{1}{G}",
+        "model": "combat_mana_retained_and_spent"
+      },
+      "variants": [
+        "combat_mana_retained_and_spent_0",
+        "countered_0",
+        "source_removed_0",
+        "target_left_0",
+        "short_payment_0",
+        "noncombat_0",
+        "blocked_creature_0",
+        "prevented_0",
+        "foreign_recipient_0",
+        "other_attacker_0",
+        "grown_power_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"Whenever this creature deals combat damage to a player, add that much {G}. Until end of turn, you don't lose this mana as steps and phases end.\""
+    }
+  ]
+}

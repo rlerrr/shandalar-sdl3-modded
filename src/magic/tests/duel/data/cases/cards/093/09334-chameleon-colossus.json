@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Chameleon Colossus",
+  "csvid": 9334,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9334,
+        "source_cost": "{2}{G}{G}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Protection from black",
+          "{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nProtection from black\n{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.",
+      "variants": [
+        "power_0",
+        "double_power_0",
+        "grown_power_0",
+        "short_activation_0",
+        "wrong_color_0",
+        "black_block_0",
+        "black_damage_0",
+        "nonblack_block_0",
+        "replay_0",
+        "power_1",
+        "double_power_1",
+        "grown_power_1",
+        "short_activation_1",
+        "wrong_color_1",
+        "black_block_1",
+        "black_damage_1",
+        "nonblack_block_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

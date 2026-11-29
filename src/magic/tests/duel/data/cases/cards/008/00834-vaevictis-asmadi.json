@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 834,
+  "card": "Vaevictis Asmadi",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 834,
+        "printed_cost": "{2}{B}{B}{R}{R}{G}{G}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice Vaevictis Asmadi unless you pay {B}{R}{G}.\n{B}: Vaevictis Asmadi gets +1/+0 until end of turn.\n{R}: Vaevictis Asmadi gets +1/+0 until end of turn.\n{G}: Vaevictis Asmadi gets +1/+0 until end of turn.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "decline_0",
+        "decline_1",
+        "pump_colors_0",
+        "pump_colors_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

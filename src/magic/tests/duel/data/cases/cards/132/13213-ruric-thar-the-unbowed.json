@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Ruric Thar, the Unbowed",
+  "csvid": 13213,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 13213,
+        "role": "ruric",
+        "printed_mana_cost": "{4}{R}{G}"
+      },
+      "oracle_text": "Reach, vigilance\nRuric Thar attacks each combat if able.\nWhenever a player casts a noncreature spell, Ruric Thar deals 6 damage to that player.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "creature_0",
+        "creature_1",
+        "damage_guard_0",
+        "damage_guard_1",
+        "required_vigilance_0",
+        "required_vigilance_1",
+        "reach_0",
+        "reach_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

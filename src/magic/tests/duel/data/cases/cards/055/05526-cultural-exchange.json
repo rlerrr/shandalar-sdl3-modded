@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cultural Exchange",
+  "csvid": 5526,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5526,
+        "source_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures. (This effect lasts indefinitely.)"
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Choose any number of creatures target player controls. Choose the same number of creatures another target player controls. Those players exchange control of those creatures. (This effect lasts indefinitely.)",
+      "variants": [
+        "one_pair_0",
+        "players_shroud_0",
+        "countered_0",
+        "short_0",
+        "players_shroud_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

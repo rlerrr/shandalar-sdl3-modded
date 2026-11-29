@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Woodland Sleuth",
+  "csvid": 12128,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12128,
+        "mana_cost": "{3}{G}",
+        "gate": "morbid",
+        "printed_type": "Creature — Human Scout"
+      },
+      "oracle_text": "Morbid — When this creature enters, if a creature died this turn, return a creature card at random from your graveyard to your hand.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "empty_grave_0",
+        "empty_grave_1",
+        "noncreature_grave_0",
+        "noncreature_grave_1",
+        "foe_grave_0",
+        "foe_grave_1",
+        "homogeneous_pool_0",
+        "homogeneous_pool_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

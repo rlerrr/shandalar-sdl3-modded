@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Deadeye Harpooner",
+  "csvid": 16687,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16687,
+        "mana_cost": "{2}{W}",
+        "gate": "revolt",
+        "printed_type": "Creature — Dwarf Warrior"
+      },
+      "oracle_text": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls.",
+      "variants": [
+        "own_bounce_0",
+        "own_bounce_1",
+        "own_death_0",
+        "own_death_1",
+        "artifact_death_0",
+        "artifact_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "foe_death_0",
+        "foe_death_1",
+        "untapped_enemy_0",
+        "untapped_enemy_1",
+        "indestructible_0",
+        "indestructible_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

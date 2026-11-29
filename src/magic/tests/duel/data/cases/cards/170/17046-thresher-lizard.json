@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Thresher Lizard",
+  "csvid": 17046,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 17046,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "This creature gets +1/+2 as long as you have one or fewer cards in hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "zero_hand_0",
+        "zero_hand_1",
+        "one_hand_0",
+        "one_hand_1",
+        "two_hand_0",
+        "two_hand_1",
+        "pump_layer_0",
+        "pump_layer_1"
+      ]
+    }
+  ]
+}

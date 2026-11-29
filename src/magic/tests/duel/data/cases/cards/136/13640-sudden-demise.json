@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Sudden Demise",
+  "csvid": 13640,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 13640,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Choose a color. Sudden Demise deals X damage to each creature of the chosen color."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Choose a color. Sudden Demise deals X damage to each creature of the chosen color.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "scope_edge_0",
+        "scope_edge_1"
+      ]
+    }
+  ]
+}

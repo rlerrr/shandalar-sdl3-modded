@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Tezzeret's Betrayal",
+  "csvid": 16810,
+  "recipes": [
+    {
+      "family": "named_planeswalker_companion_search_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16810,
+        "printed_cost": "{3}{U}{B}",
+        "whole_clauses": [
+          "Destroy target creature. You may search your library and/or graveyard for a card named Tezzeret, Master of Metal, reveal it, and put it into your hand. If you search your library this way, shuffle."
+        ],
+        "companion": "Tezzeret, Master of Metal",
+        "control_model": "paid_primary_and_named_library_hand_search"
+      },
+      "oracle_text": "Destroy target creature. You may search your library and/or graveyard for a card named Tezzeret, Master of Metal, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "destroy_library_0",
+        "named_filter_0",
+        "named_absent_0",
+        "search_none_0",
+        "buffer_0",
+        "replay_0",
+        "grave_first_0",
+        "grave_filter_0",
+        "grave_cancel_library_0",
+        "indestructible_0",
+        "own_target_0",
+        "target_bounced_0",
+        "short_color_0",
+        "short_generic_0",
+        "countered_0",
+        "short_color_1",
+        "short_generic_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

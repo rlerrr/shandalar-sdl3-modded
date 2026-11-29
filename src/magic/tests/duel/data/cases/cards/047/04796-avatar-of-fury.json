@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Avatar of Fury",
+  "csvid": 4796,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 4796,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "If an opponent controls seven or more lands, this spell costs {6} less to cast.\nFlying\n{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "foe_six_0",
+        "foe_six_1",
+        "foe_seven_0",
+        "foe_seven_1",
+        "own_seven_0",
+        "own_seven_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

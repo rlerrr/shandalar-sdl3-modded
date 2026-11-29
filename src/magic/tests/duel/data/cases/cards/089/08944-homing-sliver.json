@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 8944,
+  "card": "Homing Sliver",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 8944,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "cycling_cost": "{3}",
+        "cycling_payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "oracle_text": "Each Sliver card in each player's hand has slivercycling {3}.\nSlivercycling {3} ({3}, Discard this card: Search your library for a Sliver card, reveal it, put it into your hand, then shuffle.)",
+        "keywords": [
+          "Typecycling",
+          "Cycling",
+          "Slivercycling"
+        ],
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Each Sliver card in each player's hand has slivercycling {3}.\nSlivercycling {3} ({3}, Discard this card: Search your library for a Sliver card, reveal it, put it into your hand, then shuffle.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "cancel_0",
+        "repeat_0",
+        "offturn_0",
+        "plain_discard_0",
+        "reducer_0",
+        "short_0",
+        "short_1",
+        "grant_0",
+        "grant_1",
+        "grant_foe_0",
+        "provider_removed_0",
+        "sliver_filter_0"
+      ]
+    }
+  ]
+}

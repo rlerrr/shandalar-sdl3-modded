@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Stalking Assassin",
+  "csvid": 5129,
+  "recipes": [
+    {
+      "family": "tap_activation_composed_effects",
+      "version": 2,
+      "params": {
+        "csvid": 5129,
+        "printed_cost": "{1}{U}{B}",
+        "whole_clauses": [
+          "{3}{U}, {T}: Tap target creature.",
+          "{3}{B}, {T}: Destroy target tapped creature."
+        ],
+        "activation_cost": "{3}{U}",
+        "target_witness": "Grizzly Bears",
+        "mode_label": "Tap a creature"
+      },
+      "oracle_text": "{3}{U}, {T}: Tap target creature.\n{3}{B}, {T}: Destroy target tapped creature.",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tax_0",
+        "tax_1",
+        "friendly_0",
+        "friendly_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "target_bounced_pending_0",
+        "target_bounced_pending_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "repeat_0",
+        "repeat_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "destroy_0",
+        "destroy_1",
+        "destroy_untapped_denied_0",
+        "destroy_untapped_denied_1",
+        "indestructible_0",
+        "indestructible_1",
+        "destroy_target_bounced_0",
+        "destroy_target_bounced_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

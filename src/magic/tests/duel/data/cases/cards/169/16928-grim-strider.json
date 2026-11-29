@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Grim Strider",
+  "csvid": 16928,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 16928,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "This creature gets -1/-1 for each card in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "zero_hand_0",
+        "zero_hand_1",
+        "five_hand_0",
+        "five_hand_1",
+        "six_death_0",
+        "six_death_1",
+        "pump_layer_0",
+        "pump_layer_1"
+      ]
+    }
+  ]
+}

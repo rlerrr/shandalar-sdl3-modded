@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Mosswort Bridge",
+  "csvid": 9215,
+  "recipes": [
+    {
+      "family": "hideaway_land_play_permissions",
+      "version": 2,
+      "params": {
+        "csvid": 9215,
+        "mana_color": 3,
+        "whole_clauses": [
+          "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)",
+          "This land enters tapped.",
+          "{T}: Add {G}.",
+          "{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater."
+        ],
+        "model": "actual_hideaway_link_paid_true_condition_free_play"
+      },
+      "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {G}.\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+      "variants": [
+        "free_creature_0",
+        "free_spell_0",
+        "decline_0",
+        "mana_0",
+        "wrong_color_mana_0",
+        "short_library_0",
+        "empty_0",
+        "free_land_0",
+        "land_used_0",
+        "offturn_0",
+        "land_offturn_0",
+        "condition_false_0",
+        "source_lost_0",
+        "target_lost_0",
+        "replay_0",
+        "condition_gained_0",
+        "mana_1",
+        "wrong_color_mana_1",
+        "condition_false_1",
+        "empty_1",
+        "land_used_1",
+        "land_offturn_1"
+      ]
+    }
+  ]
+}

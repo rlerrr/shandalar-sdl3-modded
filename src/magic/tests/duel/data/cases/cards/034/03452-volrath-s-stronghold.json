@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Volrath's Stronghold",
+  "csvid": 3452,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3452,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}{B}, {T}: Put target creature card from your graveyard on top of your library.",
+      "variants": [
+        "creature_top_mana_legend_0",
+        "mirror_1",
+        "typed_filters_0",
+        "empty_library_0",
+        "exact_fee_0",
+        "tapped_again_0",
+        "mana_only_0",
+        "target_lost_0",
+        "grave_shift_0",
+        "source_lost_0"
+      ]
+    }
+  ]
+}

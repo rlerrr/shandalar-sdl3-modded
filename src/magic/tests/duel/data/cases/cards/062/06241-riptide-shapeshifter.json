@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Riptide Shapeshifter",
+  "csvid": 6241,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6241,
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "{2}{U}{U}, Sacrifice this creature: Choose a creature type. Reveal cards from the top of your library until you reveal a creature card of that type. Put that card onto the battlefield and shuffle the rest into your library.",
+      "variants": [
+        "bear_scan_0",
+        "bear_first_0",
+        "bear_only_0",
+        "no_match_0",
+        "empty_library_0",
+        "short_fee_0",
+        "short_fee_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

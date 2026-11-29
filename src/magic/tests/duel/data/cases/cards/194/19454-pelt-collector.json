@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Pelt Collector",
+  "csvid": 19454,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19454,
+        "source_cost": "{G}",
+        "whole_clauses": [
+          "Whenever another creature you control enters or dies, if that creature's power is greater than this creature's, put a +1/+1 counter on this creature.",
+          "As long as this creature has three or more +1/+1 counters on it, it has trample."
+        ],
+        "model": "whole_death_reward_19454"
+      },
+      "oracle_text": "Whenever another creature you control enters or dies, if that creature's power is greater than this creature's, put a +1/+1 counter on this creature.\nAs long as this creature has three or more +1/+1 counters on it, it has trample.",
+      "variants": [
+        "greater_death_0",
+        "greater_death_1",
+        "equal_death_0",
+        "equal_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "greater_entry_0",
+        "greater_entry_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

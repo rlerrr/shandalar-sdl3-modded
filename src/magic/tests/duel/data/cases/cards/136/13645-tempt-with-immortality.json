@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Tempt with Immortality",
+  "csvid": 13645,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13645,
+        "kind": "tempt",
+        "printed_cost": "{4}{B}",
+        "control_payment": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_X": null,
+        "clauses": [
+          "Tempting offer — Return a creature card from your graveyard to the battlefield. Each opponent may return a creature card from their graveyard to the battlefield. For each opponent who does, return a creature card from your graveyard to the battlefield."
+        ]
+      },
+      "oracle_text": "Tempting offer — Return a creature card from your graveyard to the battlefield. Each opponent may return a creature card from their graveyard to the battlefield. For each opponent who does, return a creature card from your graveyard to the battlefield.",
+      "variants": [
+        "decline_1",
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "accept_1",
+        "empty_opponent_0",
+        "empty_opponent_1",
+        "source_empty_0",
+        "no_bonus_0"
+      ]
+    }
+  ]
+}

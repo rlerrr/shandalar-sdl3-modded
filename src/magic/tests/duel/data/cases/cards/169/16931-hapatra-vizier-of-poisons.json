@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Hapatra, Vizier of Poisons",
+  "csvid": 16931,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16931,
+        "cost": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever Hapatra deals combat damage to a player, you may put a -1/-1 counter on target creature.\nWhenever you put one or more -1/-1 counters on a creature, create a 1/1 green Snake creature token with deathtouch.",
+      "variants": [
+        "minus_counter_0",
+        "minus_counter_1",
+        "external_counter_0",
+        "external_counter_1",
+        "foreign_putter_0",
+        "foreign_putter_1",
+        "declined_0",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

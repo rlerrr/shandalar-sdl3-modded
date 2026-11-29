@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Ragamuffyn",
+  "csvid": 8265,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 8265,
+        "printed_mana": "{2}{B}",
+        "rules": "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand."
+      },
+      "oracle_text": "Hellbent — {T}, Sacrifice a creature or land: Draw a card. Activate only if you have no cards in hand.",
+      "variants": [
+        "self_cost_0",
+        "self_cost_1",
+        "land_cost_0",
+        "hand_guard_0",
+        "hand_guard_1",
+        "fresh_guard_0",
+        "fresh_guard_1"
+      ]
+    }
+  ]
+}

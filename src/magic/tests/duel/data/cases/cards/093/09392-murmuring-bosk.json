@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Murmuring Bosk",
+  "csvid": 9392,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 9392
+      },
+      "oracle_text": "({T}: Add {G}.)\nAs this land enters, you may reveal a Treefolk card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {B}. This land deals 1 damage to you.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "white_0",
+        "white_1",
+        "black_0",
+        "black_1",
+        "reveal_0",
+        "reveal_1",
+        "entry_tapped_0",
+        "entry_tapped_1"
+      ]
+    }
+  ]
+}

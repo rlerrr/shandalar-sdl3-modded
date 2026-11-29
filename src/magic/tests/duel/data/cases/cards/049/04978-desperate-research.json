@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Desperate Research",
+  "csvid": 4978,
+  "recipes": [
+    {
+      "family": "named_and_typed_library_reveal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4978,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "Choose a card name other than a basic land card name. Reveal the top seven cards of your library and put all of them with that name into your hand. Exile the rest.",
+      "variants": [
+        "two_matches_0",
+        "nonbasic_name_0",
+        "artifact_name_0",
+        "no_match_0",
+        "all_matches_0",
+        "short_two_0",
+        "empty_library_0",
+        "named_eighth_0",
+        "short_cast_0",
+        "countered_0",
+        "current_library_0",
+        "put_not_draw_0"
+      ]
+    }
+  ]
+}

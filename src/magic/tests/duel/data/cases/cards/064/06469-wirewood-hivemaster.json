@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Wirewood Hivemaster",
+  "csvid": 6469,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 6469,
+        "printed_cost": "{1}{G}"
+      },
+      "variants": [
+        "entry_0",
+        "opposing_entry_0",
+        "nonelf_0",
+        "token_entry_0",
+        "token_combat_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "decline_0",
+        "entry_1",
+        "opposing_entry_1",
+        "nonelf_1",
+        "token_entry_1",
+        "token_combat_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Whenever another nontoken Elf enters, you may create a 1/1 green Insect creature token."
+    }
+  ]
+}

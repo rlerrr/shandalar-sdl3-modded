@@ -1,0 +1,1453 @@
+{
+  "sources": {
+    "Primal Cocoon": {
+      "oracle": {
+        "oracle_id": "79f575b3-ebd7-4d6a-acb9-27c16bcc7a39",
+        "name": "Primal Cocoon",
+        "oracle_text": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.\nWhen enchanted creature attacks or blocks, sacrifice this Aura.",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/191/primal-cocoon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11161,
+        "iid": 7364,
+        "name": "Primal Cocoon",
+        "handler": "manalinkeh_card_primal_cocoon",
+        "kind": "card"
+      }
+    },
+    "Quest for Ula's Temple": {
+      "oracle": {
+        "oracle_id": "434807c5-5948-4181-a46c-2c834d0a2f0b",
+        "name": "Quest for Ula's Temple",
+        "oracle_text": "At the beginning of your upkeep, you may look at the top card of your library. If it's a creature card, you may reveal it and put a quest counter on this enchantment.\nAt the beginning of each end step, if there are three or more quest counters on this enchantment, you may put a Kraken, Leviathan, Octopus, or Serpent creature card from your hand onto the battlefield.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wwk/35/quest-for-ulas-temple?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10812,
+        "iid": 7545,
+        "name": "Quest for Ula's Temple",
+        "handler": "manalinkeh_card_quest_for_ulas_temple",
+        "kind": "card"
+      }
+    },
+    "Quicksilver Fountain": {
+      "oracle": {
+        "oracle_id": "0e7cf14a-6149-4ba9-b3f5-c5faf9f772bc",
+        "name": "Quicksilver Fountain",
+        "oracle_text": "At the beginning of each player's upkeep, that player puts a flood counter on target non-Island land they control of their choice. That land is an Island for as long as it has a flood counter on it.\nAt the beginning of each end step, if all lands on the battlefield are Islands, remove all flood counters from them.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/233/quicksilver-fountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6766,
+        "iid": 7552,
+        "name": "Quicksilver Fountain",
+        "handler": "manalinkeh_card_quicksilver_fountain",
+        "kind": "card"
+      }
+    },
+    "Rasputin Dreamweaver": {
+      "oracle": {
+        "oracle_id": "fef452ee-9018-4175-bb79-476544e48433",
+        "name": "Rasputin Dreamweaver",
+        "oracle_text": "Rasputin enters with seven dream counters on it.\nRemove a dream counter from Rasputin: Add {C}.\nRemove a dream counter from Rasputin: Prevent the next 1 damage that would be dealt to Rasputin this turn.\nAt the beginning of your upkeep, if Rasputin started the turn untapped, put a dream counter on it.\nRasputin can't have more than seven dream counters on it.",
+        "mana_cost": "{4}{W}{U}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "4",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/170/rasputin-dreamweaver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 762,
+        "iid": 7673,
+        "name": "Rasputin Dreamweaver",
+        "handler": "manalinkeh_card_rasputin_dreamweaver",
+        "kind": "card"
+      }
+    },
+    "Recantation": {
+      "oracle": {
+        "oracle_id": "02269353-2949-4599-b5a3-f20fdb501285",
+        "name": "Recantation",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{U}, Sacrifice this enchantment: Return up to X target permanents to their owners' hands, where X is the number of verse counters on this enchantment.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/91/recantation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3866,
+        "iid": 7750,
+        "name": "Recantation",
+        "handler": "manalinkeh_card_recantation",
+        "kind": "card"
+      }
+    },
+    "Rogue Skycaptain": {
+      "oracle": {
+        "oracle_id": "e600136a-8b4f-4725-a29e-021e0cfc7d0a",
+        "name": "Rogue Skycaptain",
+        "oracle_text": "Flying\nAt the beginning of your upkeep, put a wage counter on this creature. You may pay {2} for each wage counter on it. If you don't, remove all wage counters from this creature and an opponent gains control of it.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Rogue Mercenary",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/149/rogue-skycaptain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2338,
+        "iid": 8041,
+        "name": "Rogue Skycaptain",
+        "handler": "manalinkeh_card_rogue_skycaptain",
+        "kind": "card"
+      }
+    },
+    "Rumbling Crescendo": {
+      "oracle": {
+        "oracle_id": "2e7e19c2-5399-433d-9653-d956f11838f5",
+        "name": "Rumbling Crescendo",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{R}, Sacrifice this enchantment: Destroy up to X target lands, where X is the number of verse counters on this enchantment.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/210/rumbling-crescendo?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3875,
+        "iid": 8109,
+        "name": "Rumbling Crescendo",
+        "handler": "manalinkeh_card_rumbling_crescendo",
+        "kind": "card"
+      }
+    },
+    "Rushwood Elemental": {
+      "oracle": {
+        "oracle_id": "d98edd47-c9de-46e9-a184-ba3bc0be42c4",
+        "name": "Rushwood Elemental",
+        "oracle_text": "Trample\nAt the beginning of your upkeep, you may put a +1/+1 counter on this creature.",
+        "mana_cost": "{G}{G}{G}{G}{G}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/264/rushwood-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4582,
+        "iid": 8136,
+        "name": "Rushwood Elemental",
+        "handler": "manalinkeh_card_rushwood_elemental",
+        "kind": "card"
+      }
+    },
+    "Serra's Liturgy": {
+      "oracle": {
+        "oracle_id": "17b7b7e4-4ae8-495d-bf0c-d18697f250ea",
+        "name": "Serra's Liturgy",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{W}, Sacrifice this enchantment: Destroy up to X target artifacts and/or enchantments, where X is the number of verse counters on this enchantment.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/49/serras-liturgy?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3893,
+        "iid": 8527,
+        "name": "Serra's Liturgy",
+        "handler": "manalinkeh_card_serras_liturgy",
+        "kind": "card"
+      }
+    },
+    "Smokestack": {
+      "oracle": {
+        "oracle_id": "fda61506-ed79-47fd-badd-639185297913",
+        "name": "Smokestack",
+        "oracle_text": "At the beginning of your upkeep, you may put a soot counter on this artifact.\nAt the beginning of each player's upkeep, that player sacrifices a permanent of their choice for each soot counter on this artifact.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/282/smokestack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3908,
+        "iid": 8944,
+        "name": "Smokestack",
+        "handler": "manalinkeh_card_smokestack",
+        "kind": "card"
+      }
+    },
+    "Sun Droplet": {
+      "oracle": {
+        "oracle_id": "1820af5c-9cc2-4b77-b4ca-86084442f087",
+        "name": "Sun Droplet",
+        "oracle_text": "Whenever you're dealt damage, put that many charge counters on this artifact.\nAt the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/268/sun-droplet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6794,
+        "iid": 9510,
+        "name": "Sun Droplet",
+        "handler": "manalinkeh_card_sun_droplet",
+        "kind": "card"
+      }
+    },
+    "Tangle Wire": {
+      "oracle": {
+        "oracle_id": "c4ea0931-43e0-4214-9e0b-213eee3a7e69",
+        "name": "Tangle Wire",
+        "oracle_text": "Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nAt the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Fading"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nem/139/tangle-wire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4781,
+        "iid": 9702,
+        "name": "Tangle Wire",
+        "handler": "manalinkeh_card_tangle_wire",
+        "kind": "card"
+      }
+    },
+    "Tidal Influence": {
+      "oracle": {
+        "oracle_id": "b1393388-b8b3-4c54-a086-f5e6d9908972",
+        "name": "Tidal Influence",
+        "oracle_text": "Cast this spell only if no permanents named Tidal Influence are on the battlefield.\nThis enchantment enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this enchantment.\nAs long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.\nAs long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.\nWhenever there are four or more tide counters on this enchantment, remove all tide counters from it.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fem/28/tidal-influence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1838,
+        "iid": 10004,
+        "name": "Tidal Influence",
+        "handler": "manalinkeh_card_tidal_influence",
+        "kind": "card"
+      }
+    },
+    "Time Bomb": {
+      "oracle": {
+        "oracle_id": "29062094-594d-4557-9496-11a15d7e3bb0",
+        "name": "Time Bomb",
+        "oracle_text": "At the beginning of your upkeep, put a time counter on this artifact.\n{1}, {T}, Sacrifice this artifact: This artifact deals damage equal to the number of time counters on it to each creature and each player.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/223/time-bomb?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2133,
+        "iid": 10021,
+        "name": "Time Bomb",
+        "handler": "manalinkeh_card_time_bomb",
+        "kind": "card"
+      }
+    },
+    "Torch Song": {
+      "oracle": {
+        "oracle_id": "69826a0d-3ec9-47e7-b129-2fc13b41a07e",
+        "name": "Torch Song",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{2}{R}, Sacrifice this enchantment: It deals X damage to any target, where X is the number of verse counters on this enchantment.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/222/torch-song?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3930,
+        "iid": 10085,
+        "name": "Torch Song",
+        "handler": "manalinkeh_card_torch_song",
+        "kind": "card"
+      }
+    },
+    "Torture Chamber": {
+      "oracle": {
+        "oracle_id": "12436f2f-eaed-4b46-8570-81316ce15962",
+        "name": "Torture Chamber",
+        "oracle_text": "At the beginning of your upkeep, put a pain counter on this artifact.\nAt the beginning of your end step, this artifact deals damage to you equal to the number of pain counters on it.\n{1}, {T}, Remove all pain counters from this artifact: It deals damage to target creature equal to the number of pain counters removed this way.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmp/313/torture-chamber?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3317,
+        "iid": 10102,
+        "name": "Torture Chamber",
+        "handler": "manalinkeh_card_torture_chamber",
+        "kind": "card"
+      }
+    },
+    "Tourach's Gate": {
+      "oracle": {
+        "oracle_id": "03e27ebd-6141-4002-b41f-0bf9d6ec2908",
+        "name": "Tourach's Gate",
+        "oracle_text": "Enchant land you control\nSacrifice a Thrull: Put three time counters on this Aura.\nAt the beginning of your upkeep, remove a time counter from this Aura. If there are no time counters on this Aura, sacrifice it.\nTap enchanted land: Attacking creatures you control get +2/-1 until end of turn. Activate only if enchanted land is untapped.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fem/48/tourachs-gate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1840,
+        "iid": 10111,
+        "name": "Tourach's Gate",
+        "handler": "manalinkeh_card_tourachs_gate",
+        "kind": "card"
+      }
+    },
+    "Trade Caravan": {
+      "oracle": {
+        "oracle_id": "8faccd56-dfc2-4cfc-880c-db40b935336a",
+        "name": "Trade Caravan",
+        "oracle_text": "At the beginning of your upkeep, put a currency counter on this creature.\nRemove two currency counters from this creature: Untap target basic land. Activate only during an opponent's upkeep.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Nomad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hml/19a/trade-caravan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2247,
+        "iid": 10131,
+        "name": "Trade Caravan",
+        "handler": "manalinkeh_card_trade_caravan",
+        "kind": "card"
+      }
+    },
+    "Vebulid": {
+      "oracle": {
+        "oracle_id": "a887def5-c9e1-4cbb-8b08-79b7bd808deb",
+        "name": "Vebulid",
+        "oracle_text": "This creature enters with a +1/+1 counter on it.\nAt the beginning of your upkeep, you may put a +1/+1 counter on this creature.\nWhen this creature attacks or blocks, destroy it at end of combat.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Phyrexian Horror",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/165/vebulid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3938,
+        "iid": 10487,
+        "name": "Vebulid",
+        "handler": "manalinkeh_card_vebulid",
+        "kind": "card"
+      }
+    },
+    "Vedalken Infuser": {
+      "oracle": {
+        "oracle_id": "68cce1e6-1043-41b2-abd6-7e27ae0125e3",
+        "name": "Vedalken Infuser",
+        "oracle_text": "At the beginning of your upkeep, you may put a charge counter on target artifact.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Vedalken Wizard",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/74/vedalken-infuser?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11549,
+        "iid": 10496,
+        "name": "Vedalken Infuser",
+        "handler": "manalinkeh_card_vedalken_infuser",
+        "kind": "card"
+      }
+    },
+    "Vile Requiem": {
+      "oracle": {
+        "oracle_id": "a72213e7-16f0-4fbe-91d3-750ca51a4336",
+        "name": "Vile Requiem",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{1}{B}, Sacrifice this enchantment: Destroy up to X target nonblack creatures, where X is the number of verse counters on this enchantment. They can't be regenerated.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/98/vile-requiem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3950,
+        "iid": 10594,
+        "name": "Vile Requiem",
+        "handler": "manalinkeh_card_vile_requiem",
+        "kind": "card"
+      }
+    },
+    "Voodoo Doll": {
+      "oracle": {
+        "oracle_id": "4d330c40-3d72-4528-a254-d036683958d3",
+        "name": "Voodoo Doll",
+        "oracle_text": "At the beginning of your upkeep, put a pin counter on this artifact.\nAt the beginning of your end step, if this artifact is untapped, destroy this artifact and it deals damage to you equal to the number of pin counters on it.\n{X}{X}, {T}: This artifact deals damage equal to the number of pin counters on it to any target. X is the number of pin counters on this artifact.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/203/voodoo-doll?utm_source=api"
+      },
+      "registry": {
+        "csvid": 838,
+        "iid": 10702,
+        "name": "Voodoo Doll",
+        "handler": "manalinkeh_card_voodoo_doll",
+        "kind": "card"
+      }
+    },
+    "War Dance": {
+      "oracle": {
+        "oracle_id": "ecfc81df-1271-47ca-9184-49bf5798e195",
+        "name": "War Dance",
+        "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\nSacrifice this enchantment: Target creature gets +X/+X until end of turn, where X is the number of verse counters on this enchantment.",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/282/war-dance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3953,
+        "iid": 10804,
+        "name": "War Dance",
+        "handler": "manalinkeh_card_war_dance",
+        "kind": "card"
+      }
+    },
+    "Wiitigo": {
+      "oracle": {
+        "oracle_id": "7f956a21-854e-41cc-96f9-ad774e69fa8e",
+        "name": "Wiitigo",
+        "oracle_text": "This creature enters with six +1/+1 counters on it.\nAt the beginning of your upkeep, put a +1/+1 counter on this creature if it has blocked or been blocked since your last upkeep. Otherwise, remove a +1/+1 counter from it.",
+        "mana_cost": "{3}{G}{G}{G}",
+        "type_line": "Creature — Yeti",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/186/wiitigo?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2156,
+        "iid": 10953,
+        "name": "Wiitigo",
+        "handler": "manalinkeh_card_wiitigo",
+        "kind": "card"
+      }
+    },
+    "Fretwork Colony": {
+      "oracle": {
+        "oracle_id": "95f5ddb6-e3e5-4b35-88ac-eae192783eda",
+        "name": "Fretwork Colony",
+        "oracle_text": "This creature can't block.\nAt the beginning of your upkeep, put a +1/+1 counter on this creature and you lose 1 life.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Insect",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/83/fretwork-colony?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16384,
+        "iid": 16471,
+        "name": "Fretwork Colony",
+        "handler": "manalinkeh_card_fretwork_colony",
+        "kind": "card"
+      }
+    },
+    "As Foretold": {
+      "oracle": {
+        "oracle_id": "e4b3e0af-5caa-47c1-b5be-c56a875cbb15",
+        "name": "As Foretold",
+        "oracle_text": "At the beginning of your upkeep, put a time counter on this enchantment.\nOnce each turn, you may pay {0} rather than pay the mana cost for a spell you cast with mana value X or less, where X is the number of time counters on this enchantment.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/38/as-foretold?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16840,
+        "iid": 16934,
+        "name": "As Foretold",
+        "handler": "manalinkeh_card_as_foretold",
+        "kind": "card"
+      }
+    },
+    "Hungry Hungry Heifer": {
+      "oracle": {
+        "oracle_id": "7ccaf9cc-84c3-4617-ae8a-236c5fe5d2dc",
+        "name": "Hungry Hungry Heifer",
+        "oracle_text": "At the beginning of your upkeep, you may remove a counter from a permanent you control. If you don't, sacrifice this creature.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Cow",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ugl/63/hungry-hungry-heifer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17780,
+        "iid": 17880,
+        "name": "Hungry Hungry Heifer",
+        "handler": "manalinkeh_card_hungry_hungry_heifer",
+        "kind": "card"
+      }
+    },
+    "Temp of the Damned": {
+      "oracle": {
+        "oracle_id": "f7461c8f-eec1-4335-813e-1a6d25976137",
+        "name": "Temp of the Damned",
+        "oracle_text": "As this creature enters, roll a six-sided die. This creature enters with a number of funk counters on it equal to the result.\nAt the beginning of your upkeep, remove a funk counter from this creature. If you can't, sacrifice it.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ugl/38/temp-of-the-damned?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17874,
+        "iid": 17974,
+        "name": "Temp of the Damned",
+        "handler": "manalinkeh_card_temp_of_the_damned",
+        "kind": "card"
+      }
+    },
+    "Inhumaniac": {
+      "oracle": {
+        "oracle_id": "dc65cf70-c3aa-4e3c-82c6-260cbdf5f522",
+        "name": "Inhumaniac",
+        "oracle_text": "At the beginning of your upkeep, roll a six-sided die. On a 3 or 4, put a +1/+1 counter on this creature. On a 5 or higher, put two +1/+1 counters on it. On a 1, remove all +1/+1 counters from this creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Brainiac",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/und/41/inhumaniac?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18013,
+        "iid": 18113,
+        "name": "Inhumaniac",
+        "handler": "manalinkeh_card_inhumaniac",
+        "kind": "card"
+      }
+    },
+    "Spawn of Mayhem": {
+      "oracle": {
+        "oracle_id": "6a290adf-7b75-451e-bb79-9c13e10b38aa",
+        "name": "Spawn of Mayhem",
+        "oracle_text": "Spectacle {1}{B}{B} (You may cast this spell for its spectacle cost rather than its mana cost if an opponent lost life this turn.)\nFlying, trample\nAt the beginning of your upkeep, this creature deals 1 damage to each player. Then if you have 10 or less life, put a +1/+1 counter on this creature.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Demon",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Spectacle",
+          "Trample"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/122/spawn-of-mayhem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19749,
+        "iid": 19683,
+        "name": "Spawn of Mayhem",
+        "handler": "manalinkeh_card_spawn_of_mayhem",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Armor Thrull": {
+      "oracle": {
+        "oracle_id": "35453c9e-e1ae-4fe9-926d-75724deb0555",
+        "name": "Armor Thrull",
+        "oracle_text": "{T}, Sacrifice this creature: Put a +1/+2 counter on target creature.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Thrull",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/77/armor-thrull?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1750,
+        "iid": 608,
+        "name": "Armor Thrull",
+        "handler": "manalinkeh_card_armor_thrull",
+        "kind": "card"
+      }
+    },
+    "Chromatic Star": {
+      "oracle": {
+        "oracle_id": "fedbd40b-e3a5-449c-a8a3-b42e9da191a9",
+        "name": "Chromatic Star",
+        "oracle_text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color.\nWhen this artifact is put into a graveyard from the battlefield, draw a card.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/263/chromatic-star?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8501,
+        "iid": 1727,
+        "name": "Chromatic Star",
+        "handler": "manalinkeh_card_chromatic_star",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Gargoyle": {
+      "oracle": {
+        "oracle_id": "73010421-374f-458e-aa88-248ef8ae4f8b",
+        "name": "Darksteel Gargoyle",
+        "oracle_text": "Flying\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature.)",
+        "mana_cost": "{7}",
+        "type_line": "Artifact Creature — Gargoyle",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/19/darksteel-gargoyle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6873,
+        "iid": 12185,
+        "name": "Darksteel Gargoyle",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hunger of the Howlpack": {
+      "oracle": {
+        "oracle_id": "296dee6b-6ec1-4ea4-8dc3-23080dd37646",
+        "name": "Hunger of the Howlpack",
+        "oracle_text": "Put a +1/+1 counter on target creature.\nMorbid — Put three +1/+1 counters on that creature instead if a creature died this turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [
+          "Morbid"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/168/hunger-of-the-howlpack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12212,
+        "iid": 4700,
+        "name": "Hunger of the Howlpack",
+        "handler": "manalinkeh_card_hunger_of_the_howlpack",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Kraken Hatchling": {
+      "oracle": {
+        "oracle_id": "08e6c786-d553-4c23-9137-cfad84146739",
+        "name": "Kraken Hatchling",
+        "oracle_text": "",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Kraken",
+        "power": "0",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/121/kraken-hatchling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10591,
+        "iid": 5378,
+        "name": "Kraken Hatchling",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Millstone": {
+      "oracle": {
+        "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+        "name": "Millstone",
+        "oracle_text": "{2}, {T}: Target player mills two cards.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/242/millstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 507,
+        "iid": 6116,
+        "name": "Millstone",
+        "handler": "manalinkeh_card_millstone",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Tidal Influence": {
+      "oracle": {
+        "oracle_id": "b1393388-b8b3-4c54-a086-f5e6d9908972",
+        "name": "Tidal Influence",
+        "oracle_text": "Cast this spell only if no permanents named Tidal Influence are on the battlefield.\nThis enchantment enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this enchantment.\nAs long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.\nAs long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.\nWhenever there are four or more tide counters on this enchantment, remove all tide counters from it.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fem/28/tidal-influence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1838,
+        "iid": 10004,
+        "name": "Tidal Influence",
+        "handler": "manalinkeh_card_tidal_influence",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Uthden Troll": {
+      "oracle": {
+        "oracle_id": "d6329dcc-b450-482a-8ee3-45449f7a4b3d",
+        "name": "Uthden Troll",
+        "oracle_text": "{R}: Regenerate this creature.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Troll",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/71/uthden-troll?utm_source=api"
+      },
+      "registry": {
+        "csvid": 261,
+        "iid": 10433,
+        "name": "Uthden Troll",
+        "handler": "manalinkeh_card_uthden_troll",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  }
+}

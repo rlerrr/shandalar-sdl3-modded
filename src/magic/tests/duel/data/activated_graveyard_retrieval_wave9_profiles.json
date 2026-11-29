@@ -1,0 +1,895 @@
+{
+  "sources": {
+    "Buried Ruin": {
+      "oracle": {
+        "oracle_id": "3644f316-f9a3-46c9-9b1e-747f86cf4ead",
+        "name": "Buried Ruin",
+        "oracle_text": "{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Return target artifact card from your graveyard to your hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/150/buried-ruin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11787,
+        "iid": 1396,
+        "name": "Buried Ruin",
+        "handler": "manalinkeh_card_buried_ruin",
+        "kind": "card"
+      }
+    },
+    "Forcemage Advocate": {
+      "oracle": {
+        "oracle_id": "c8c5cd28-4f27-424d-92bc-e7d6f15a5f9f",
+        "name": "Forcemage Advocate",
+        "oracle_text": "{T}: Return target card from an opponent's graveyard to their hand. Put a +1/+1 counter on target creature.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Centaur Shaman",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jud/116/forcemage-advocate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5946,
+        "iid": 3596,
+        "name": "Forcemage Advocate",
+        "handler": "manalinkeh_card_forcemage_advocate",
+        "kind": "card"
+      }
+    },
+    "Haunted Fengraf": {
+      "oracle": {
+        "oracle_id": "7c6143f3-ad2c-4d7f-9041-aa59f01d8fb7",
+        "name": "Haunted Fengraf",
+        "oracle_text": "{T}: Add {C}.\n{3}, {T}, Sacrifice this land: Return a creature card at random from your graveyard to your hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/254/haunted-fengraf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12199,
+        "iid": 4403,
+        "name": "Haunted Fengraf",
+        "handler": "manalinkeh_card_haunted_fengraf",
+        "kind": "card"
+      }
+    },
+    "Holistic Wisdom": {
+      "oracle": {
+        "oracle_id": "7e108285-52da-473c-accd-d48e646a49c0",
+        "name": "Holistic Wisdom",
+        "oracle_text": "{2}, Exile a card from your hand: Return target card from your graveyard to your hand if it shares a card type with the card exiled this way. (Artifact, battle, creature, enchantment, kindred, instant, land, planeswalker, and sorcery are card types.)",
+        "mana_cost": "{1}{G}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/243/holistic-wisdom?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5579,
+        "iid": 4597,
+        "name": "Holistic Wisdom",
+        "handler": "manalinkeh_card_holistic_wisdom",
+        "kind": "card"
+      }
+    },
+    "Myr Reservoir": {
+      "oracle": {
+        "oracle_id": "82b327c6-5cd9-4bee-bef4-860522bded9c",
+        "name": "Myr Reservoir",
+        "oracle_text": "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.\n{3}, {T}: Return target Myr card from your graveyard to your hand.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/183/myr-reservoir?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11315,
+        "iid": 6425,
+        "name": "Myr Reservoir",
+        "handler": "manalinkeh_card_myr_reservoir",
+        "kind": "card"
+      }
+    },
+    "Nullmage Advocate": {
+      "oracle": {
+        "oracle_id": "558568a6-5e22-482f-9096-e76682965c21",
+        "name": "Nullmage Advocate",
+        "oracle_text": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target artifact or enchantment.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Insect Druid",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pca/70/nullmage-advocate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5983,
+        "iid": 6712,
+        "name": "Nullmage Advocate",
+        "handler": "manalinkeh_card_nullmage_advocate",
+        "kind": "card"
+      }
+    },
+    "Petrified Field": {
+      "oracle": {
+        "oracle_id": "c4bc5bc4-e589-42c5-91fa-2ebc96448e85",
+        "name": "Petrified Field",
+        "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Return target land card from your graveyard to your hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/323/petrified-field?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5654,
+        "iid": 7108,
+        "name": "Petrified Field",
+        "handler": "manalinkeh_card_petrified_field",
+        "kind": "card"
+      }
+    },
+    "Salvage Titan": {
+      "oracle": {
+        "oracle_id": "823cd586-92db-4e44-ba1f-394b2404cafc",
+        "name": "Salvage Titan",
+        "oracle_text": "You may sacrifice three artifacts rather than pay this spell's mana cost.\nExile three artifact cards from your graveyard: Return this card from your graveyard to your hand.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/104/salvage-titan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10051,
+        "iid": 8200,
+        "name": "Salvage Titan",
+        "handler": "manalinkeh_card_salvage_titan",
+        "kind": "card"
+      }
+    },
+    "Skeleton Shard": {
+      "oracle": {
+        "oracle_id": "076fa82d-2a62-4590-bff7-69f0d3bee647",
+        "name": "Skeleton Shard",
+        "oracle_text": "{3}, {T} or {B}, {T}: Return target artifact creature card from your graveyard to your hand.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hop/127/skeleton-shard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6781,
+        "iid": 8811,
+        "name": "Skeleton Shard",
+        "handler": "manalinkeh_card_skeleton_shard",
+        "kind": "card"
+      }
+    },
+    "Spurnmage Advocate": {
+      "oracle": {
+        "oracle_id": "0477b923-9f32-4e7f-ac08-c715cca819a4",
+        "name": "Spurnmage Advocate",
+        "oracle_text": "{T}: Return two target cards from an opponent's graveyard to their hand. Destroy target attacking creature.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Nomad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmd/33/spurnmage-advocate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6010,
+        "iid": 14835,
+        "name": "Spurnmage Advocate",
+        "handler": "manalinkeh_card_spurnmage_advocate",
+        "kind": "card"
+      }
+    },
+    "Nissa, Vital Force": {
+      "oracle": {
+        "oracle_id": "31d4d8ce-36ba-4297-8c7a-34a83ba25255",
+        "name": "Nissa, Vital Force",
+        "oracle_text": "+1: Untap target land you control. Until your next turn, it becomes a 5/5 Elemental creature with haste. It's still a land.\n−3: Return target permanent card from your graveyard to your hand.\n−6: You get an emblem with \"Whenever a land you control enters, you may draw a card.\"",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Legendary Planeswalker — Nissa",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/163/nissa-vital-force?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16462,
+        "iid": 16549,
+        "name": "Nissa, Vital Force",
+        "handler": "manalinkeh_card_nissa_vital_force",
+        "kind": "card"
+      }
+    },
+    "Atzocan Seer": {
+      "oracle": {
+        "oracle_id": "affced7f-797d-4e50-8a24-2da14de44e43",
+        "name": "Atzocan Seer",
+        "oracle_text": "{T}: Add one mana of any color.\nSacrifice this creature: Return target Dinosaur card from your graveyard to your hand.",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Creature — Human Druid",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/265/atzocan-seer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18158,
+        "iid": 18266,
+        "name": "Atzocan Seer",
+        "handler": "manalinkeh_card_atzocan_seer",
+        "kind": "card"
+      }
+    },
+    "Memorial to Folly": {
+      "oracle": {
+        "oracle_id": "2bc38f14-0314-4351-8138-e2b8bf041404",
+        "name": "Memorial to Folly",
+        "oracle_text": "This land enters tapped.\n{T}: Add {B}.\n{2}{B}, {T}, Sacrifice this land: Return target creature card from your graveyard to your hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/377/memorial-to-folly?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18459,
+        "iid": 18566,
+        "name": "Memorial to Folly",
+        "handler": "manalinkeh_card_memorial_to_folly",
+        "kind": "card"
+      }
+    },
+    "Multani, Yavimaya's Avatar": {
+      "oracle": {
+        "oracle_id": "4b8bf64b-4800-45ff-81c6-2857f34999b5",
+        "name": "Multani, Yavimaya's Avatar",
+        "oracle_text": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Legendary Creature — Elemental Avatar",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Reach",
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/100/multani-yavimayas-avatar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18469,
+        "iid": 18576,
+        "name": "Multani, Yavimaya's Avatar",
+        "handler": "manalinkeh_card_multani_yavimayas_avatar",
+        "kind": "card"
+      }
+    },
+    "Gutterbones": {
+      "oracle": {
+        "oracle_id": "76ae3779-c821-4cd3-8d0f-8c42d1206ce4",
+        "name": "Gutterbones",
+        "oracle_text": "This creature enters tapped.\n{1}{B}: Return this card from your graveyard to your hand. Activate only during your turn and only if an opponent lost life this turn.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Skeleton Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rna/76/gutterbones?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19648,
+        "iid": 19582,
+        "name": "Gutterbones",
+        "handler": "manalinkeh_card_gutterbones",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Colossal Dreadmaw": {
+      "oracle": {
+        "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+        "name": "Colossal Dreadmaw",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Dinosaur",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/176/colossal-dreadmaw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17370,
+        "iid": 17467,
+        "name": "Colossal Dreadmaw",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Frost Lynx": {
+      "oracle": {
+        "oracle_id": "9400e348-b0c6-4aa3-b92c-1fbc8bc3baf9",
+        "name": "Frost Lynx",
+        "oracle_text": "When this creature enters, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Elemental Cat",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/iko/51/frost-lynx?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14102,
+        "iid": 3658,
+        "name": "Frost Lynx",
+        "handler": "manalinkeh_card_frost_lynx",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mind Stone": {
+      "oracle": {
+        "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+        "name": "Mind Stone",
+        "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mbc/76/mind-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3009,
+        "iid": 6137,
+        "name": "Mind Stone",
+        "handler": "manalinkeh_card_mind_stone",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Myr Propagator": {
+      "oracle": {
+        "oracle_id": "d071e2fc-3be8-4168-afa9-ba34edad18b9",
+        "name": "Myr Propagator",
+        "oracle_text": "{3}, {T}: Create a token that's a copy of this creature.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/182/myr-propagator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11314,
+        "iid": 6423,
+        "name": "Myr Propagator",
+        "handler": "manalinkeh_card_myr_propagator",
+        "kind": "card"
+      }
+    },
+    "Myr Retriever": {
+      "oracle": {
+        "oracle_id": "d07d3be3-f69d-4484-8467-cffd43871788",
+        "name": "Myr Retriever",
+        "oracle_text": "When this creature dies, return another target artifact card from your graveyard to your hand.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/277/myr-retriever?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6736,
+        "iid": 6426,
+        "name": "Myr Retriever",
+        "handler": "manalinkeh_card_myr_retriver",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "runtime_effects": {
+    "#16463": {
+      "registry": {
+        "csvid": 16463,
+        "iid": 16672,
+        "name": "#16463",
+        "handler": "manalinkeh_card_nissa_vital_force_emblem",
+        "kind": "internal"
+      }
+    }
+  }
+}

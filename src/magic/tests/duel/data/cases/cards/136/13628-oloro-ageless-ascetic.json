@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Oloro, Ageless Ascetic",
+  "csvid": 13628,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 13628
+      },
+      "oracle_text": "At the beginning of your upkeep, you gain 2 life.\nWhenever you gain life, you may pay {1}. If you do, draw a card and each opponent loses 1 life.\nAt the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.",
+      "variants": [
+        "gain_decline_0",
+        "gain_decline_1",
+        "paid_self_gain_0",
+        "paid_self_gain_1",
+        "foe_gain_0",
+        "foe_gain_1"
+      ]
+    }
+  ]
+}

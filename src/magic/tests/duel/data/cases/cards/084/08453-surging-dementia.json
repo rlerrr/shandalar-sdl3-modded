@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 8453,
+  "card": "Surging Dementia",
+  "recipes": [
+    {
+      "family": "ripple_library_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 8453,
+        "model": "Ripple4_player_discard",
+        "printed_cost": "{1}{B}",
+        "base": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nTarget player discards a card.",
+        "keywords": [
+          "Ripple"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Ripple 4 (When you cast this spell, you may reveal the top four cards of your library. You may cast spells with the same name as this spell from among those cards without paying their mana costs. Put the rest on the bottom of your library.)\nTarget player discards a card.",
+      "variants": [
+        "ripple_0",
+        "no_match_0",
+        "no_match_1",
+        "decline_0",
+        "short_0",
+        "empty_library_0",
+        "one_match_0",
+        "small_library_0",
+        "wrong_color_0",
+        "empty_hand_0",
+        "self_target_0"
+      ]
+    }
+  ]
+}

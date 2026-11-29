@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Battering Wurm",
+  "csvid": 8022,
+  "recipes": [
+    {
+      "family": "combat_damage_counter_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8022,
+        "mana_cost": "{6}{G}",
+        "printed_type": "Creature — Wurm",
+        "mechanism": "actual_damage_history_and_first_combat_hit_counters"
+      },
+      "oracle_text": "Bloodthirst 1 (If an opponent was dealt damage this turn, this creature enters with a +1/+1 counter on it.)\nCreatures with power less than this creature's power can't block it.",
+      "variants": [
+        "bloodthirst_0",
+        "bloodthirst_1",
+        "no_damage_0",
+        "no_damage_1",
+        "own_damage_0",
+        "own_damage_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "lower_block_0",
+        "lower_block_1",
+        "equal_block_0",
+        "equal_block_1",
+        "higher_block_0",
+        "higher_block_1",
+        "dynamic_power_0",
+        "dynamic_power_1",
+        "cleanup_0",
+        "cleanup_1",
+        "recast_0",
+        "recast_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

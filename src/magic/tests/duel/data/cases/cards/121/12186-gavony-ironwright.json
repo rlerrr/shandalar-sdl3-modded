@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "card": "Gavony Ironwright",
+  "csvid": 12186,
+  "recipes": [
+    {
+      "family": "low_life_conditional_creatures",
+      "version": 2,
+      "params": {
+        "csvid": 12186,
+        "printed_cost": "{2}{W}",
+        "whole_clauses": [
+          "Fateful hour — As long as you have 5 or less life, other creatures you control get +1/+4."
+        ],
+        "effect": "own_five_other_stats",
+        "printed_keywords": [
+          "Fateful hour"
+        ]
+      },
+      "oracle_text": "Fateful hour — As long as you have 5 or less life, other creatures you control get +1/+4.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "combat_0",
+        "combat_1",
+        "below_0",
+        "below_1",
+        "above_0",
+        "above_1",
+        "opposing_only_0",
+        "opposing_only_1",
+        "late_gain_0",
+        "late_gain_1",
+        "late_loss_0",
+        "late_loss_1",
+        "pending_gain_0",
+        "pending_gain_1",
+        "pending_loss_0",
+        "pending_loss_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_replayed_0",
+        "source_replayed_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "humility_0",
+        "humility_1",
+        "control_return_0",
+        "control_return_1",
+        "control_other_life_0",
+        "control_other_life_1",
+        "short_generic_0",
+        "short_generic_1",
+        "multiple_sources_0",
+        "multiple_sources_1",
+        "recipient_added_0",
+        "recipient_added_1",
+        "source_removed_0",
+        "source_removed_1",
+        "keyword_lost_0",
+        "keyword_lost_1",
+        "keyword_restored_0",
+        "keyword_restored_1",
+        "damage_then_gain_0",
+        "damage_then_gain_1"
+      ]
+    }
+  ]
+}

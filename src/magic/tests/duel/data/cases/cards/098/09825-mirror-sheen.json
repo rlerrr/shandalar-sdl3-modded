@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Mirror Sheen",
+  "csvid": 9825,
+  "recipes": [
+    {
+      "family": "activated_spell_copy_providers",
+      "version": 2,
+      "params": {
+        "csvid": 9825,
+        "source_cost": "{1}{U/R}{U/R}",
+        "whole_clauses": [
+          "{1}{U/R}{U/R}: Copy target instant or sorcery spell that targets you. You may choose new targets for the copy."
+        ],
+        "model": "paid_provider_pending_spell_copy_control"
+      },
+      "oracle_text": "{1}{U/R}{U/R}: Copy target instant or sorcery spell that targets you. You may choose new targets for the copy.",
+      "variants": [
+        "targeted_you_0",
+        "own_target_0",
+        "not_you_0",
+        "creature_target_0",
+        "untargeted_0",
+        "short_color_0",
+        "short_generic_0",
+        "hybrid_red_0",
+        "hybrid_mixed_0",
+        "replay_0",
+        "targeted_you_1",
+        "own_target_1",
+        "not_you_1",
+        "creature_target_1",
+        "untargeted_1",
+        "short_color_1",
+        "short_generic_1",
+        "hybrid_red_1",
+        "hybrid_mixed_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

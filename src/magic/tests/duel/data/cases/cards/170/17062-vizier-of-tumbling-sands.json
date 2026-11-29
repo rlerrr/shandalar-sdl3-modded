@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Vizier of Tumbling Sands",
+  "csvid": 17062,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 17062,
+        "oracle_cost": "{2}{U}",
+        "clauses": [
+          "{T}: Untap another target permanent.",
+          "Cycling {1}{U} ({1}{U}, Discard this card: Draw a card.)",
+          "When you cycle this card, untap target permanent."
+        ],
+        "model": "tap_other_and_cycling_untap"
+      },
+      "oracle_text": "{T}: Untap another target permanent.\nCycling {1}{U} ({1}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, untap target permanent.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "self_denied_0",
+        "self_denied_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "cycling_0",
+        "cycling_1",
+        "cycling_short_0",
+        "cycling_short_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

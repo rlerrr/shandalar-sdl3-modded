@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Serenity",
+  "csvid": 3036,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3036,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, destroy all artifacts and enchantments. They can't be regenerated.",
+      "variants": [
+        "both_types_0",
+        "both_types_1",
+        "indestructible_0",
+        "indestructible_1",
+        "creature_land_exclusion_0",
+        "creature_land_exclusion_1"
+      ]
+    }
+  ]
+}

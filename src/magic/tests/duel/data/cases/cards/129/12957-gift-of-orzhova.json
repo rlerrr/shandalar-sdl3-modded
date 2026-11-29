@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Gift of Orzhova",
+  "csvid": 12957,
+  "recipes": [
+    {
+      "family": "aura_damage_keyword_and_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12957,
+        "printed_cost": "{1}{W/B}{W/B}",
+        "model": "hybrid_flying_lifelink"
+      },
+      "variants": [
+        "hybrid_flying_lifelink_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "black_payment_0",
+        "mixed_payment_0",
+        "options_payment_0",
+        "flying_blocker_0",
+        "reach_blocker_0",
+        "prevented_combat_0",
+        "noncombat_player_0",
+        "noncombat_creature_0",
+        "foreign_host_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has flying and lifelink."
+    }
+  ]
+}

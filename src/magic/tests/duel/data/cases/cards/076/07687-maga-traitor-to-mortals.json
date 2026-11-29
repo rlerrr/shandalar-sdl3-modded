@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Maga, Traitor to Mortals",
+  "csvid": 7687,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 7687,
+        "printed_cost": "{X}{B}{B}{B}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "x_one_0",
+        "own_target_0",
+        "loss_unprevented_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "x_one_1",
+        "own_target_1",
+        "loss_unprevented_1"
+      ],
+      "oracle_text": "Maga enters with X +1/+1 counters on it.\nWhen Maga enters, target player loses life equal to the number of +1/+1 counters on it."
+    }
+  ]
+}

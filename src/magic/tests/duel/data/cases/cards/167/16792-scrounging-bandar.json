@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Scrounging Bandar",
+  "csvid": 16792,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 16792,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "This creature enters with two +1/+1 counters on it.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto another target creature.",
+      "variants": [
+        "move_own_0",
+        "move_own_1",
+        "move_foreign_0",
+        "move_foreign_1",
+        "partial_0",
+        "decline_0"
+      ]
+    }
+  ]
+}

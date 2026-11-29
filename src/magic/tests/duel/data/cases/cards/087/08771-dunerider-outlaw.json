@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 8771,
+  "card": "Dunerider Outlaw",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 8771,
+        "printed_cost": "{B}{B}",
+        "payment": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "Protection from green\nAt the beginning of each end step, if this creature dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+        "keywords": [
+          "Protection"
+        ]
+      },
+      "oracle_text": "Protection from green\nAt the beginning of each end step, if this creature dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+      "variants": [
+        "hit_0",
+        "hit_1",
+        "noncombat_0",
+        "noncombat_1",
+        "self_damage_0",
+        "self_damage_1",
+        "creature_damage_0",
+        "creature_damage_1",
+        "protection_target_0",
+        "protection_target_1",
+        "protection_block_0",
+        "protection_block_1",
+        "protection_defend_0",
+        "protection_defend_1",
+        "repeat_0",
+        "repeat_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

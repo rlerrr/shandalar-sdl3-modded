@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Well of Lost Dreams",
+  "csvid": 6995,
+  "recipes": [
+    {
+      "family": "life_gain_optional_payments",
+      "version": 2,
+      "params": {
+        "csvid": 6995,
+        "printed_cost": "{4}",
+        "whole_clauses": [
+          "Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards."
+        ],
+        "effect": "draw_x",
+        "printed_keywords": []
+      },
+      "oracle_text": "Whenever you gain life, you may pay {X}, where X is less than or equal to the amount of life you gained. If you do, draw X cards.",
+      "variants": [
+        "gain_four_0",
+        "gain_four_1",
+        "decline_0",
+        "decline_1",
+        "unfunded_0",
+        "unfunded_1",
+        "opponent_gain_0",
+        "opponent_gain_1",
+        "no_gain_0",
+        "no_gain_1",
+        "source_removed_0",
+        "source_removed_1",
+        "two_events_0",
+        "two_events_1",
+        "expiry_0",
+        "expiry_1",
+        "x_zero_0",
+        "x_zero_1",
+        "x_maximum_0",
+        "x_maximum_1"
+      ]
+    }
+  ]
+}

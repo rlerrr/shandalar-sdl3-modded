@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Unmoored Ego",
+  "csvid": 19514,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 19514,
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them. That player shuffles, then draws a card for each card exiled from their hand this way.",
+      "variants": [
+        "all_zones_0",
+        "all_zones_1",
+        "basic_name_0",
+        "cap_four_library_0",
+        "cap_four_library_1",
+        "decline_all_0",
+        "decline_all_1",
+        "only_hand_0",
+        "only_grave_0",
+        "only_library_0",
+        "only_library_1",
+        "no_matches_0",
+        "empty_zones_0",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

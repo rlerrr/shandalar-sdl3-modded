@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Meletis Charlatan",
+  "csvid": 13483,
+  "recipes": [
+    {
+      "family": "activated_spell_copy_providers",
+      "version": 2,
+      "params": {
+        "csvid": 13483,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "{2}{U}, {T}: The controller of target instant or sorcery spell copies it. That player may choose new targets for the copy."
+        ],
+        "model": "paid_provider_pending_spell_copy_control"
+      },
+      "oracle_text": "{2}{U}, {T}: The controller of target instant or sorcery spell copies it. That player may choose new targets for the copy.",
+      "variants": [
+        "own_spell_0",
+        "foreign_0",
+        "untargeted_0",
+        "foreign_draw_0",
+        "creature_parent_0",
+        "fresh_source_0",
+        "repeat_tapped_0",
+        "short_color_0",
+        "short_generic_0",
+        "copied_X_0",
+        "source_removed_0",
+        "victim_bounced_0",
+        "replay_0",
+        "own_spell_1",
+        "foreign_1",
+        "untargeted_1",
+        "foreign_draw_1",
+        "creature_parent_1",
+        "fresh_source_1",
+        "repeat_tapped_1",
+        "short_color_1",
+        "short_generic_1",
+        "copied_X_1",
+        "source_removed_1",
+        "victim_bounced_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Advice from the Fae",
+  "csvid": 9466,
+  "recipes": [
+    {
+      "family": "library_prefix_ordering_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9466,
+        "source_cost": "{2/U}{2/U}{2/U}",
+        "whole_clauses": [
+          "({2/U} can be paid with any two mana or with {U}. This card's mana value is 6.)",
+          "Look at the top five cards of your library. If you control more creatures than each other player, put two of those cards into your hand. Otherwise, put one of them into your hand. Then put the rest on the bottom of your library in any order."
+        ],
+        "model": "real_bounded_library_prefix_order_selection_and_printed_riders"
+      },
+      "oracle_text": "({2/U} can be paid with any two mana or with {U}. This card's mana value is 6.)\nLook at the top five cards of your library. If you control more creatures than each other player, put two of those cards into your hand. Otherwise, put one of them into your hand. Then put the rest on the bottom of your library in any order.",
+      "variants": [
+        "more_0",
+        "more_1",
+        "equal_0",
+        "equal_1",
+        "less_0",
+        "less_1",
+        "generic_0",
+        "generic_1",
+        "mixed_0",
+        "mixed_1",
+        "changed_count_0",
+        "changed_count_1",
+        "short_library_0",
+        "short_library_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

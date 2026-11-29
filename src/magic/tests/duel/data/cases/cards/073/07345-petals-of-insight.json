@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Petals of Insight",
+  "csvid": 7345,
+  "recipes": [
+    {
+      "family": "library_prefix_ordering_spells",
+      "version": 2,
+      "params": {
+        "csvid": 7345,
+        "source_cost": "{4}{U}",
+        "whole_clauses": [
+          "Look at the top three cards of your library. You may put those cards on the bottom of your library in any order. If you do, return Petals of Insight to its owner's hand. Otherwise, draw three cards."
+        ],
+        "model": "real_bounded_library_prefix_order_selection_and_printed_riders"
+      },
+      "oracle_text": "Look at the top three cards of your library. You may put those cards on the bottom of your library in any order. If you do, return Petals of Insight to its owner's hand. Otherwise, draw three cards.",
+      "variants": [
+        "bottom_0",
+        "bottom_1",
+        "draw_0",
+        "draw_1",
+        "short_bottom_0",
+        "draw_three_exact_0",
+        "draw_three_exact_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

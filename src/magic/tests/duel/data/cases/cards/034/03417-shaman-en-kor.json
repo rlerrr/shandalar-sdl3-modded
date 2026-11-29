@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 3417,
+  "card": "Shaman en-Kor",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 3417,
+        "printed_cost": "{1}{W}",
+        "kind": "enkor_modal"
+      },
+      "oracle_text": "{0}: The next 1 damage that would be dealt to this creature this turn is dealt to target creature you control instead.\n{1}{W}: The next time a source of your choice would deal damage to target creature this turn, that damage is dealt to this creature instead.",
+      "variants": [
+        "pass_one_0",
+        "take_own_0",
+        "take_opponent_0",
+        "repeat_0",
+        "combat_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "pass_one_1",
+        "take_own_1",
+        "take_opponent_1",
+        "repeat_1",
+        "combat_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

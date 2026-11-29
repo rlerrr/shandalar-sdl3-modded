@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Sparkspitter",
+  "csvid": 9024,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 9024,
+        "mana_cost": "{2}{R}",
+        "token": {
+          "name": "Spark Elemental",
+          "power": 3,
+          "toughness": 1,
+          "color": 16,
+          "artifact": false,
+          "subtype": "Elemental"
+        }
+      },
+      "oracle_text": "{R}, {T}, Discard a card: Create a 3/1 red Elemental creature token named Spark Elemental. It has trample, haste, and \"At the beginning of the end step, sacrifice this token.\"",
+      "variants": [
+        "create_0",
+        "create_1",
+        "fresh_0",
+        "fresh_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "haste_trample_0",
+        "haste_trample_1",
+        "offturn_expiry_0",
+        "offturn_expiry_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

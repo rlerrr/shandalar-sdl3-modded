@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Word of Seizing",
+  "csvid": 8732,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8732,
+        "source_cost": "{3}{R}{R}",
+        "whole_clauses": [
+          "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "Untap target permanent and gain control of it until end of turn. It gains haste until end of turn."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nUntap target permanent and gain control of it until end of turn. It gains haste until end of turn.",
+      "variants": [
+        "split_second_0",
+        "resolved_0",
+        "own_target_0",
+        "noncreature_0",
+        "mana_allowed_0",
+        "offturn_0",
+        "owner_bounce_0",
+        "replay_0",
+        "activation_block_0",
+        "resolved_1",
+        "own_target_1",
+        "noncreature_1",
+        "mana_allowed_1",
+        "offturn_1",
+        "owner_bounce_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

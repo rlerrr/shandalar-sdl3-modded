@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Quest for the Gravelord",
+  "csvid": 10642,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10642,
+        "source_cost": "{B}",
+        "whole_clauses": [
+          "Whenever a creature dies, you may put a quest counter on this enchantment.",
+          "Remove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token."
+        ],
+        "model": "death_quest_and_real_three_counter_cashout"
+      },
+      "oracle_text": "Whenever a creature dies, you may put a quest counter on this enchantment.\nRemove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "three_activate_0",
+        "three_activate_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "token_death_0",
+        "token_death_1",
+        "replay_0",
+        "replay_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

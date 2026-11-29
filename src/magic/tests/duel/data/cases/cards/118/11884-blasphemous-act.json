@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Blasphemous Act",
+  "csvid": 11884,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11884,
+        "kind": "discount",
+        "mana": [
+          8,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature."
+        ]
+      },
+      "oracle_text": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "count0_0",
+        "count0_1",
+        "count8_0",
+        "count8_1",
+        "count9_0",
+        "count9_1",
+        "short_red_0",
+        "short_red_1"
+      ]
+    }
+  ]
+}

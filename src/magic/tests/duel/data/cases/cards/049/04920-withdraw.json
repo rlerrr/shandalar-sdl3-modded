@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Withdraw",
+  "csvid": 4920,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 4920,
+        "source_cost": "{U}{U}",
+        "whole_clauses": [
+          "Return target creature to its owner's hand. Then return another target creature to its owner's hand unless its controller pays {1}."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target creature to its owner's hand. Then return another target creature to its owner's hand unless its controller pays {1}.",
+      "variants": [
+        "unfunded_0",
+        "unfunded_1",
+        "pay_0",
+        "pay_1",
+        "decline_0",
+        "decline_1",
+        "lost_first_0",
+        "lost_first_1",
+        "lost_second_0",
+        "lost_second_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 14203,
+  "card": "Yisan, the Wanderer Bard",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 14203,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "{2}{G}, {T}, Put a verse counter on Yisan: Search your library for a creature card with mana value equal to the number of verse counters on Yisan, put it onto the battlefield, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "{2}{G}, {T}, Put a verse counter on Yisan: Search your library for a creature card with mana value equal to the number of verse counters on Yisan, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "progress_three_0",
+        "progress_three_1",
+        "short_0",
+        "short_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 7534,
+  "card": "Patron of the Akki",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7534,
+        "model": "offering",
+        "printed_cost": "{4}{R}{R}",
+        "base": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "emerge_cost": null,
+        "emerge_payment": null,
+        "offering_subtype": "Goblin",
+        "oracle_text": "Goblin offering (You may cast this spell any time you could cast an instant by sacrificing a Goblin and paying the difference in mana costs between this and the sacrificed Goblin. Mana cost includes color.)\nWhenever Patron of the Akki attacks, creatures you control get +2/+0 until end of turn.",
+        "power": 5,
+        "toughness": 5,
+        "keywords": [
+          "Offering"
+        ]
+      },
+      "oracle_text": "Goblin offering (You may cast this spell any time you could cast an instant by sacrificing a Goblin and paying the difference in mana costs between this and the sacrificed Goblin. Mana cost includes color.)\nWhenever Patron of the Akki attacks, creatures you control get +2/+0 until end of turn.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "attack_team_0",
+        "foe_attack_0"
+      ]
+    }
+  ]
+}

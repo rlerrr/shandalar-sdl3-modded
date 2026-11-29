@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 8333,
+  "card": "Arcum Dagsson",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 8333,
+        "printed_cost": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Target artifact creature's controller sacrifices it. That player may search their library for a noncreature artifact card, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foe_0",
+        "foe_1",
+        "decline_0",
+        "decline_1",
+        "indestructible_0",
+        "indestructible_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "fresh_0",
+        "fresh_1",
+        "target_lost_0",
+        "target_lost_1",
+        "foreign_owned_0",
+        "foreign_owned_1"
+      ]
+    }
+  ]
+}

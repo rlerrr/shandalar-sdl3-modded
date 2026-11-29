@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "csvid": 4172,
+  "card": "Powder Keg",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 4172,
+        "printed_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a fuse counter on this artifact.\n{T}, Sacrifice this artifact: Destroy each artifact and creature with mana value equal to the number of fuse counters on this artifact.",
+      "variants": [
+        "zero_0",
+        "two_0",
+        "zero_1",
+        "two_1"
+      ]
+    }
+  ]
+}

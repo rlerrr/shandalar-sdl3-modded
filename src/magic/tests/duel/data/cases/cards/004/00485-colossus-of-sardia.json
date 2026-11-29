@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Colossus of Sardia",
+  "csvid": 485,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 485,
+        "oracle_cost": "{9}",
+        "clauses": [
+          "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+          "This creature doesn't untap during your untap step.",
+          "{9}: Untap this creature. Activate only during your upkeep."
+        ],
+        "model": "upkeep_nine_self_trample"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nThis creature doesn't untap during your untap step.\n{9}: Untap this creature. Activate only during your upkeep.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "wrong_turn_0",
+        "wrong_turn_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

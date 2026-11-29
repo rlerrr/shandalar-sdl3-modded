@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 2757,
+  "card": "Pillar Tombs of Aku",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 2757,
+        "printed_cost": "{2}{B}{B}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player may sacrifice a creature of their choice. If that player doesn't, they lose 5 life and you sacrifice this enchantment.",
+      "variants": [
+        "both_pay_0",
+        "both_pay_1",
+        "decline_0",
+        "decline_1",
+        "own_decline_0",
+        "own_decline_1",
+        "empty_0",
+        "empty_1"
+      ]
+    }
+  ]
+}

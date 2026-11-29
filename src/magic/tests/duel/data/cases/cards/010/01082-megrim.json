@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Megrim",
+  "csvid": 1082,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1082,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Whenever an opponent discards a card, this enchantment deals 2 damage to that player.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "prevention_0",
+        "prevention_1",
+        "two_cards_0",
+        "two_cards_1",
+        "own_discard_0",
+        "own_discard_1",
+        "empty_target_0",
+        "empty_target_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

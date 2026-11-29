@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Mardu Skullhunter",
+  "csvid": 14322,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14322,
+        "mana_cost": "{1}{B}",
+        "mechanism": "raid",
+        "printed_type": "Creature — Human Warrior"
+      },
+      "oracle_text": "This creature enters tapped.\nRaid — When this creature enters, if you attacked this turn, target opponent discards a card.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "no_attack_0",
+        "no_attack_1",
+        "blocked_0",
+        "blocked_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

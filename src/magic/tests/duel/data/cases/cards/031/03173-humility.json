@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Humility",
+  "csvid": 3173,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 3173,
+        "source_cost": "{2}{W}{W}",
+        "whole_clauses": [
+          "All creatures lose all abilities and have base power and toughness 1/1."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "All creatures lose all abilities and have base power and toughness 1/1.",
+      "variants": [
+        "continuous_layers_0",
+        "later_entry_0",
+        "source_leaves_0",
+        "modifiers_0",
+        "combat_0",
+        "changeling_types_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "continuous_layers_1",
+        "later_entry_1",
+        "source_leaves_1",
+        "modifiers_1",
+        "combat_1",
+        "changeling_types_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

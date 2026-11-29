@@ -1,0 +1,1645 @@
+{
+  "sources": {
+    "Aurelia's Fury": {
+      "oracle": {
+        "oracle_id": "ceaa0e02-2dec-412d-86aa-c1129fd0fb08",
+        "name": "Aurelia's Fury",
+        "oracle_text": "Aurelia's Fury deals X damage divided as you choose among any number of targets. Tap each creature dealt damage this way. Players dealt damage this way can't cast noncreature spells this turn.",
+        "mana_cost": "{X}{R}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/144/aurelias-fury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12887,
+        "iid": 716,
+        "name": "Aurelia's Fury",
+        "handler": "manalinkeh_card_aurelias_fury",
+        "kind": "card"
+      }
+    },
+    "Brightflame": {
+      "oracle": {
+        "oracle_id": "6473eac1-6786-47dd-8124-9f1c4b790ddf",
+        "name": "Brightflame",
+        "oracle_text": "Radiance — Brightflame deals X damage to target creature and each other creature that shares a color with it. You gain life equal to the damage dealt this way.",
+        "mana_cost": "{X}{R}{R}{W}{W}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Radiance"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/194/brightflame?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7786,
+        "iid": 1329,
+        "name": "Brightflame",
+        "handler": "manalinkeh_card_brightflame",
+        "kind": "card"
+      }
+    },
+    "Corrosive Gale": {
+      "oracle": {
+        "oracle_id": "6143073f-4110-4a37-bc0c-89fbda2fc839",
+        "name": "Corrosive Gale",
+        "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nCorrosive Gale deals X damage to each creature with flying.",
+        "mana_cost": "{X}{G/P}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/107/corrosive-gale?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11584,
+        "iid": 1977,
+        "name": "Corrosive Gale",
+        "handler": "manalinkeh_card_corrosive_gale",
+        "kind": "card"
+      }
+    },
+    "Crater's Claws": {
+      "oracle": {
+        "oracle_id": "b8cf8614-14f4-4c20-9697-2e5ea34e0039",
+        "name": "Crater's Claws",
+        "oracle_text": "Crater's Claws deals X damage to any target.\nFerocious — Crater's Claws deals X plus 2 damage instead if you control a creature with power 4 or greater.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Ferocious"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/106/craters-claws?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14246,
+        "iid": 2028,
+        "name": "Crater's Claws",
+        "handler": "manalinkeh_card_craters_claw",
+        "kind": "card"
+      }
+    },
+    "Disintegrate": {
+      "oracle": {
+        "oracle_id": "92d6af2f-728e-4e41-87cb-5c90878a2f2f",
+        "name": "Disintegrate",
+        "oracle_text": "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/58/disintegrate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 65,
+        "iid": 2578,
+        "name": "Disintegrate",
+        "handler": "manalinkeh_card_disintegrate",
+        "kind": "card"
+      }
+    },
+    "Drain Life": {
+      "oracle": {
+        "oracle_id": "e75ba79f-4cc2-4ede-8641-559ab94e7e36",
+        "name": "Drain Life",
+        "oracle_text": "Spend only black mana on X.\nDrain Life deals X damage to any target. You gain life equal to the damage dealt, but not more life than the player's life total before the damage was dealt, the planeswalker's loyalty before the damage was dealt, or the creature's toughness.",
+        "mana_cost": "{X}{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5ed/156/drain-life?utm_source=api"
+      },
+      "registry": {
+        "csvid": 68,
+        "iid": 2702,
+        "name": "Drain Life",
+        "handler": "manalinkeh_card_drain_life",
+        "kind": "card"
+      }
+    },
+    "Dwarven Catapult": {
+      "oracle": {
+        "oracle_id": "2aae77ed-1a91-41f5-8dc2-e353d63a7586",
+        "name": "Dwarven Catapult",
+        "oracle_text": "Dwarven Catapult deals X damage divided evenly, rounded down, among all creatures target opponent controls.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me1/91/dwarven-catapult?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1764,
+        "iid": 2836,
+        "name": "Dwarven Catapult",
+        "handler": "manalinkeh_card_dwarven_catapult",
+        "kind": "card"
+      }
+    },
+    "Ghitu Fire": {
+      "oracle": {
+        "oracle_id": "c15ae9d8-b423-4628-ad88-3f44515e0c77",
+        "name": "Ghitu Fire",
+        "oracle_text": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)\nGhitu Fire deals X damage to any target.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/144/ghitu-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5004,
+        "iid": 3826,
+        "name": "Ghitu Fire",
+        "handler": "manalinkeh_card_ghitu_fire",
+        "kind": "card"
+      }
+    },
+    "Lavalanche": {
+      "oracle": {
+        "oracle_id": "4475e9a7-4e94-4965-8e7e-211d40a98217",
+        "name": "Lavalanche",
+        "oracle_text": "Lavalanche deals X damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+        "mana_cost": "{X}{B}{R}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "G",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/157/lavalanche?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10301,
+        "iid": 5497,
+        "name": "Lavalanche",
+        "handler": "manalinkeh_card_lavalanche",
+        "kind": "card"
+      }
+    },
+    "Meteor Shower": {
+      "oracle": {
+        "oracle_id": "d2110083-b30f-43f1-9352-7536f5e19d3c",
+        "name": "Meteor Shower",
+        "oracle_text": "Meteor Shower deals X plus 1 damage divided as you choose among any number of targets.",
+        "mana_cost": "{X}{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/135/meteor-shower?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2032,
+        "iid": 6084,
+        "name": "Meteor Shower",
+        "handler": "manalinkeh_card_meteor_shower",
+        "kind": "card"
+      }
+    },
+    "Red Sun's Zenith": {
+      "oracle": {
+        "oracle_id": "82e61db8-4625-488f-8a5f-66ace9bbf34a",
+        "name": "Red Sun's Zenith",
+        "oracle_text": "Red Sun's Zenith deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead. Shuffle Red Sun's Zenith into its owner's library.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mbs/74/red-suns-zenith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11515,
+        "iid": 7774,
+        "name": "Red Sun's Zenith",
+        "handler": "manalinkeh_card_red_suns_zenith",
+        "kind": "card"
+      }
+    },
+    "Rock Slide": {
+      "oracle": {
+        "oracle_id": "0b2e7c1a-dc07-4138-a560-dc80fa723860",
+        "name": "Rock Slide",
+        "oracle_text": "Rock Slide deals X damage divided as you choose among any number of target attacking or blocking creatures without flying.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/92/rock-slide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2771,
+        "iid": 8033,
+        "name": "Rock Slide",
+        "handler": "manalinkeh_card_rock_slide",
+        "kind": "card"
+      }
+    },
+    "Rolling Thunder": {
+      "oracle": {
+        "oracle_id": "9c47888b-28a5-4c43-9ee4-a9059e3c367d",
+        "name": "Rolling Thunder",
+        "oracle_text": "Rolling Thunder deals X damage divided as you choose among any number of targets.",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gnt/40/rolling-thunder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3248,
+        "iid": 8052,
+        "name": "Rolling Thunder",
+        "handler": "manalinkeh_card_rolling_thunder",
+        "kind": "card"
+      }
+    },
+    "Sudden Demise": {
+      "oracle": {
+        "oracle_id": "b34b5b3f-7f17-4292-814e-634408a5d7a5",
+        "name": "Sudden Demise",
+        "oracle_text": "Choose a color. Sudden Demise deals X damage to each creature of the chosen color.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/e01/59/sudden-demise?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13640,
+        "iid": 9481,
+        "name": "Sudden Demise",
+        "handler": "manalinkeh_card_sudden_demise",
+        "kind": "card"
+      }
+    },
+    "Ravaging Blaze": {
+      "oracle": {
+        "oracle_id": "a41760a2-d359-4581-b8d3-c1b572ac15c2",
+        "name": "Ravaging Blaze",
+        "oracle_text": "Ravaging Blaze deals X damage to target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Ravaging Blaze also deals X damage to that creature's controller.",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Spell mastery"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/250/ravaging-blaze?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15204,
+        "iid": 14142,
+        "name": "Ravaging Blaze",
+        "handler": "manalinkeh_card_ravaging_blaze",
+        "kind": "card"
+      }
+    },
+    "Burn from Within": {
+      "oracle": {
+        "oracle_id": "8a1ccbdb-3d89-42fb-a731-6db4241acf24",
+        "name": "Burn from Within",
+        "oracle_text": "Burn from Within deals X damage to any target. If a creature is dealt damage this way, it loses indestructible until end of turn. If that creature would die this turn, exile it instead.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/148/burn-from-within?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15759,
+        "iid": 15834,
+        "name": "Burn from Within",
+        "handler": "manalinkeh_card_burn_from_within",
+        "kind": "card"
+      }
+    },
+    "Subterranean Tremors": {
+      "oracle": {
+        "oracle_id": "f0881756-de74-43b1-a9fe-c2fde93faf5a",
+        "name": "Subterranean Tremors",
+        "oracle_text": "Subterranean Tremors deals X damage to each creature without flying. If X is 4 or more, destroy all artifacts. If X is 8 or more, create an 8/8 red Lizard creature token.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/58/subterranean-tremors?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16538,
+        "iid": 16624,
+        "name": "Subterranean Tremors",
+        "handler": "manalinkeh_card_subterranean_tremors",
+        "kind": "card"
+      }
+    },
+    "Jaya's Immolating Inferno": {
+      "oracle": {
+        "oracle_id": "f5f0deb0-070a-45b6-9b81-0bc8143f3040",
+        "name": "Jaya's Immolating Inferno",
+        "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nJaya's Immolating Inferno deals X damage to each of up to three targets.",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Legendary Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/415/jayas-immolating-inferno?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18433,
+        "iid": 18540,
+        "name": "Jaya's Immolating Inferno",
+        "handler": "manalinkeh_card_jayas_immolating_inferno",
+        "kind": "card"
+      }
+    },
+    "Electrodominance": {
+      "oracle": {
+        "oracle_id": "4a59d86e-405d-4c70-b2a5-c64f5cecfd9e",
+        "name": "Electrodominance",
+        "oracle_text": "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost.",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/212/electrodominance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19611,
+        "iid": 19545,
+        "name": "Electrodominance",
+        "handler": "manalinkeh_card_electrodominance",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Cudgel Troll": {
+      "oracle": {
+        "oracle_id": "c2f86723-4765-4dac-a9f6-9cfa543613b2",
+        "name": "Cudgel Troll",
+        "oracle_text": "{G}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Troll",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Heal",
+          "Regenerate"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/169/cudgel-troll?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10401,
+        "iid": 2130,
+        "name": "Cudgel Troll",
+        "handler": "manalinkeh_card_wall_of_brambles",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Sentinel": {
+      "oracle": {
+        "oracle_id": "b91c8946-591b-4c0d-a37e-36803df40db7",
+        "name": "Darksteel Sentinel",
+        "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nVigilance\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it's still put into its owner's graveyard.)",
+        "mana_cost": "{6}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Indestructible",
+          "Vigilance",
+          "Flash"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/16/darksteel-sentinel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11239,
+        "iid": 2260,
+        "name": "Darksteel Sentinel",
+        "handler": "manalinkeh_card_darksteel_sentinel",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Drudge Skeletons": {
+      "oracle": {
+        "oracle_id": "c180ed02-07f4-4538-9bea-8c249234a8e2",
+        "name": "Drudge Skeletons",
+        "oracle_text": "{B}: Regenerate this creature. (The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Skeleton",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Heal",
+          "Regenerate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/36/drudge-skeletons?utm_source=api"
+      },
+      "registry": {
+        "csvid": 70,
+        "iid": 2782,
+        "name": "Drudge Skeletons",
+        "handler": "manalinkeh_card_drudge_skeletons",
+        "kind": "card"
+      }
+    },
+    "Endless One": {
+      "oracle": {
+        "oracle_id": "7a51780a-fa28-4ee0-94c7-4330800ca9cb",
+        "name": "Endless One",
+        "oracle_text": "This creature enters with X +1/+1 counters on it.",
+        "mana_cost": "{X}",
+        "type_line": "Creature — Eldrazi",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/804/endless-one?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15320,
+        "iid": 12465,
+        "name": "Endless One",
+        "handler": "manalinkeh_card_endless_one",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Goblin Piker": {
+      "oracle": {
+        "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+        "name": "Goblin Piker",
+        "oracle_text": "",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10423,
+        "iid": 4027,
+        "name": "Goblin Piker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grasp of Darkness": {
+      "oracle": {
+        "oracle_id": "494c819d-7d73-432b-8c96-4cb9dcd31094",
+        "name": "Grasp of Darkness",
+        "oracle_text": "Target creature gets -4/-4 until end of turn.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/102/grasp-of-darkness?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11274,
+        "iid": 4149,
+        "name": "Grasp of Darkness",
+        "handler": "manalinkeh_card_grasp_of_darkness",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hero's Downfall": {
+      "oracle": {
+        "oracle_id": "03df6a57-37c9-46d3-83b3-4a6240100714",
+        "name": "Hero's Downfall",
+        "oracle_text": "Destroy target creature or planeswalker.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/175/heros-downfall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13458,
+        "iid": 4523,
+        "name": "Hero's Downfall",
+        "handler": "manalinkeh_card_dreadbore",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ivory Mask": {
+      "oracle": {
+        "oracle_id": "028bc726-0e86-4c53-9648-625153ae4b01",
+        "name": "Ivory Mask",
+        "oracle_text": "You have shroud. (You can't be the target of spells or abilities.)",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/23/ivory-mask?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1064,
+        "iid": 4976,
+        "name": "Ivory Mask",
+        "handler": "manalinkeh_card_ivory_mask",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Jump": {
+      "oracle": {
+        "oracle_id": "f7518456-45ed-41d4-bd3c-5aacea28eb35",
+        "name": "Jump",
+        "oracle_text": "Target creature gains flying until end of turn.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/59/jump?utm_source=api"
+      },
+      "registry": {
+        "csvid": 133,
+        "iid": 5097,
+        "name": "Jump",
+        "handler": "manalinkeh_card_jump",
+        "kind": "card"
+      }
+    },
+    "Lava Spike": {
+      "oracle": {
+        "oracle_id": "2837888c-bfa8-4955-9334-0605ad409f7e",
+        "name": "Lava Spike",
+        "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker.",
+        "mana_cost": "{R}",
+        "type_line": "Sorcery — Arcane",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/136/lava-spike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1290,
+        "iid": 5491,
+        "name": "Lava Spike",
+        "handler": "manalinkeh_card_lava_spike",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Lizard": {
+      "oracle": {
+        "oracle_id": "49db8af8-de3b-4503-acc6-04cac2f87a2e",
+        "name": "Lizard",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Lizard",
+        "power": "8",
+        "toughness": "8",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tcn2/9/lizard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18783,
+        "iid": 16110,
+        "name": "Lizard",
+        "handler": "manalinkeh_card_beast_token",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Platinum Angel": {
+      "oracle": {
+        "oracle_id": "b148578c-c0bf-4785-b97c-4b6f83028008",
+        "name": "Platinum Angel",
+        "oracle_text": "Flying\nYou can't lose the game and your opponents can't win the game.",
+        "mana_cost": "{7}",
+        "type_line": "Artifact Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/214/platinum-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1308,
+        "iid": 7267,
+        "name": "Platinum Angel",
+        "handler": "manalinkeh_card_platinum_angel",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Rhox War Monk": {
+      "oracle": {
+        "oracle_id": "5c05c350-1b11-4dda-9de6-01c7e0f07ffc",
+        "name": "Rhox War Monk",
+        "oracle_text": "Lifelink",
+        "mana_cost": "{G}{W}{U}",
+        "type_line": "Creature — Rhino Monk",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Lifelink"
+        ],
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/180/rhox-war-monk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1357,
+        "iid": 7919,
+        "name": "Rhox War Monk",
+        "handler": "manalinkeh_card_child_of_night",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Sacred Nectar": {
+      "oracle": {
+        "oracle_id": "30870ee5-6ad7-48a9-983e-d3b018f2344f",
+        "name": "Sacred Nectar",
+        "oracle_text": "You gain 4 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/38/sacred-nectar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1137,
+        "iid": 8161,
+        "name": "Sacred Nectar",
+        "handler": "manalinkeh_card_sacred_nectar",
+        "kind": "card"
+      }
+    },
+    "Safe Passage": {
+      "oracle": {
+        "oracle_id": "dfa459a1-b065-4488-88d3-4da388261b52",
+        "name": "Safe Passage",
+        "oracle_text": "Prevent all damage that would be dealt to you and creatures you control this turn.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/30/safe-passage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10462,
+        "iid": 8169,
+        "name": "Safe Passage",
+        "handler": "manalinkeh_card_safe_passage",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Shu Cavalry": {
+      "oracle": {
+        "oracle_id": "d9180f63-c745-41a1-9f01-273e7ee13176",
+        "name": "Shu Cavalry",
+        "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Horsemanship"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/23/shu-cavalry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4228,
+        "iid": 8691,
+        "name": "Shu Cavalry",
+        "handler": "manalinkeh_card_shu_cavalry",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Watchwolf": {
+      "oracle": {
+        "oracle_id": "a35c2e20-eb90-4132-b65f-be1fcb569819",
+        "name": "Watchwolf",
+        "oracle_text": "",
+        "mana_cost": "{G}{W}",
+        "type_line": "Creature — Wolf",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/220/watchwolf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1297,
+        "iid": 10854,
+        "name": "Watchwolf",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "White Knight": {
+      "oracle": {
+        "oracle_id": "ddb021df-ae4a-4ac1-8353-d0b375761714",
+        "name": "White Knight",
+        "oracle_text": "First strike (This creature deals combat damage before creatures without first strike.)\nProtection from black (This creature can't be blocked, targeted, dealt damage, or enchanted by anything black.)",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "First strike",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddg/9/white-knight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 283,
+        "iid": 10939,
+        "name": "White Knight",
+        "handler": "manalinkeh_card_white_knight",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "scope": "Additive replacement matrices with exact current7-case preservation; full rider completion still required."
+}

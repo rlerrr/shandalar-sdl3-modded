@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Hornet Nest",
+  "csvid": 14112,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14112,
+        "mana_cost": "{2}{G}",
+        "printed_type": "Creature — Insect",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, create that many 1/1 green Insect creature tokens with flying and deathtouch. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)",
+      "variants": [
+        "one_0",
+        "one_1",
+        "grown_two_0",
+        "grown_two_1",
+        "repeat_0",
+        "repeat_1",
+        "flying_0",
+        "flying_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "defender_0",
+        "defender_1",
+        "prevented_0",
+        "prevented_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

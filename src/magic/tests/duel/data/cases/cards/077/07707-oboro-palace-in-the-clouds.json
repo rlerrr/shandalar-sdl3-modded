@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Oboro, Palace in the Clouds",
+  "csvid": 7707,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7707,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{T}: Add {U}.\n{1}: Return Oboro to its owner's hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "return_0",
+        "return_1",
+        "tapped_return_0",
+        "tapped_return_1"
+      ]
+    }
+  ]
+}

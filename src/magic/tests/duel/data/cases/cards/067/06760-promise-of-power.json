@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Promise of Power",
+  "csvid": 6760,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6760,
+        "source_cost": "{2}{B}{B}{B}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{4}",
+          "vector": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• You draw five cards and you lose 5 life.",
+          "• Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.",
+          "Entwine {4} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• You draw five cards and you lose 5 life.\n• Create an X/X black Demon creature token with flying, where X is the number of cards in your hand.\nEntwine {4} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "draw_0",
+        "draw_1",
+        "demon_0",
+        "demon_1",
+        "both_0",
+        "both_1",
+        "demon_zero_0",
+        "demon_zero_1",
+        "flying_0",
+        "flying_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

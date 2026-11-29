@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Runechanter's Pike",
+  "csvid": 12059,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12059,
+        "printed_cost": "{2}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "grave_spells_0",
+        "grave_nontypes_0",
+        "foe_spells_0",
+        "first_strike_0",
+        "removed_first_strike_0",
+        "cast_adds_spell_0",
+        "player_hit_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "grave_spells_1",
+        "grave_nontypes_1",
+        "foe_spells_1",
+        "first_strike_1",
+        "removed_first_strike_1",
+        "cast_adds_spell_1",
+        "player_hit_1"
+      ],
+      "oracle_text": "Equipped creature has first strike and gets +X/+0, where X is the number of instant and sorcery cards in your graveyard.\nEquip {2}"
+    }
+  ]
+}

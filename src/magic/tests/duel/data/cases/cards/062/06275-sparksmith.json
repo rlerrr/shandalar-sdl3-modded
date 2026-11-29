@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Sparksmith",
+  "csvid": 6275,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6275,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "{T}: This creature deals X damage to target creature and X damage to you, where X is the number of Goblins on the battlefield.",
+      "variants": [
+        "alone_0",
+        "alone_1",
+        "both_goblins_0",
+        "both_goblins_1",
+        "kindred_0",
+        "kindred_1",
+        "count_changes_0",
+        "count_changes_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

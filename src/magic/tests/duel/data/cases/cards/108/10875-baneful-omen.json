@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 10875,
+  "card": "Baneful Omen",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 10875,
+        "printed_cost": "{4}{B}{B}{B}",
+        "payment": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of your end step, you may reveal the top card of your library. If you do, each opponent loses life equal to that card's mana value.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, you may reveal the top card of your library. If you do, each opponent loses life equal to that card's mana value.",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "land_0",
+        "land_1",
+        "x_card_0",
+        "x_card_1",
+        "decline_0",
+        "empty_0",
+        "empty_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

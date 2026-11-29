@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Power Leak",
+  "csvid": 190,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 190,
+        "printed_cost": "{1}{U}",
+        "model": "enchantment_controller_upkeep_optional_mana_prevents_damage2"
+      },
+      "variants": [
+        "unpaid_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "foreign_0",
+        "other_upkeep_0",
+        "second_upkeep_0",
+        "pay1_0",
+        "pay2_0",
+        "pay3_0",
+        "decline_0",
+        "prevented_0",
+        "scope_denied_0",
+        "unpaid_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "foreign_1",
+        "other_upkeep_1",
+        "second_upkeep_1",
+        "prevented_1",
+        "scope_denied_1"
+      ],
+      "oracle_text": "Enchant enchantment\nAt the beginning of the upkeep of enchanted enchantment's controller, that player may pay any amount of mana. This Aura deals 2 damage to that player. Prevent X of that damage, where X is the amount of mana that player paid this way."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 13808,
+  "card": "Skyreaping",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 13808,
+        "model": "own_BF_G_symbols_all_Flying_damage",
+        "printed_cost": "{1}{G}",
+        "base": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "Skyreaping deals damage to each creature with flying equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Skyreaping deals damage to each creature with flying equal to your devotion to green. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)",
+      "variants": [
+        "flying_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "one_0",
+        "two_0",
+        "four_0",
+        "foe_only_0",
+        "removed_pips_response_0",
+        "added_pips_response_0",
+        "color_change_0",
+        "shroud_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

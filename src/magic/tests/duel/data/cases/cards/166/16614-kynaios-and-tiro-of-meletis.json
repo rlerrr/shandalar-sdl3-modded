@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 16614,
+  "card": "Kynaios and Tiro of Meletis",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 16614,
+        "printed_cost": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "oracle_text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, draw a card. Each player may put a land card from their hand onto the battlefield, then each opponent who didn't draws a card.",
+      "variants": [
+        "empty_foe_0",
+        "empty_foe_1",
+        "foe_decline_both_land_0",
+        "foe_decline_both_land_1",
+        "foe_decline_owner_no_land_0",
+        "foe_decline_owner_no_land_1",
+        "foe_no_land_0",
+        "foe_no_land_1",
+        "decline_owner_0",
+        "opponent_end_0",
+        "opponent_end_1",
+        "put_not_play_0",
+        "put_not_play_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

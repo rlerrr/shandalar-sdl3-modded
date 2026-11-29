@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Confiscation Coup",
+  "csvid": 16323,
+  "recipes": [
+    {
+      "family": "permanent_control_acquisition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16323,
+        "source_cost": "{3}{U}{U}",
+        "whole_clauses": [
+          "Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it."
+        ],
+        "model": "paid_control_acquisition_typed_cost_and_rider"
+      },
+      "oracle_text": "Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it.",
+      "variants": [
+        "pay_two_0",
+        "decline_0",
+        "artifact_0",
+        "pay_five_0",
+        "insufficient_energy_0",
+        "own_target_0",
+        "target_bounced_0",
+        "protected_blue_0",
+        "countered_0",
+        "short_blue_0",
+        "short_generic_0",
+        "cleanup_0",
+        "replay_0",
+        "countered_1",
+        "short_blue_1",
+        "protected_blue_1"
+      ]
+    }
+  ]
+}

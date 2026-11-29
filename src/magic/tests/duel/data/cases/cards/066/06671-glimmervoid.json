@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 6671,
+  "card": "Glimmervoid",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 6671,
+        "printed_cost": "",
+        "payment": null,
+        "ability": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "foreign_artifact_0",
+        "foreign_artifact_1",
+        "removed_artifact_0",
+        "removed_artifact_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "mana_black_0",
+        "mana_black_1",
+        "mana_blue_0",
+        "mana_blue_1",
+        "mana_green_0",
+        "mana_green_1",
+        "mana_red_0",
+        "mana_red_1",
+        "mana_white_0",
+        "mana_white_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kezzerdrix",
+  "csvid": 3182,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 3182
+      },
+      "oracle_text": "First strike\nAt the beginning of your upkeep, if your opponents control no creatures, this creature deals 4 damage to you.",
+      "variants": [
+        "no_creatures_0",
+        "no_creatures_1",
+        "opposing_creature_0",
+        "opposing_creature_1",
+        "first_strike_0",
+        "first_strike_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

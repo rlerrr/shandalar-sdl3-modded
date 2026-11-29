@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Dwarven Driller",
+  "csvid": 5932,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5932,
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "{T}: Destroy target land unless its controller has this creature deal 2 damage to them.",
+      "variants": [
+        "damage_own_0",
+        "damage_own_1",
+        "damage_foreign_0",
+        "damage_foreign_1",
+        "destroy_own_0",
+        "destroy_own_1",
+        "destroy_foreign_0",
+        "destroy_foreign_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

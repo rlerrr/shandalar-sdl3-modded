@@ -1,0 +1,1291 @@
+{
+  "version": 1,
+  "card": "Champion of Stray Souls",
+  "csvid": 13675,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 13675,
+        "cost": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{3}{B}{B}, {T}, Sacrifice X other creatures: Return X target creature cards from your graveyard to the battlefield.\n{5}{B}{B}: Put this card from your graveyard on top of your library.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "ActivatedGraveyardReanimationTopLibraryFollowup_13675_paid_0",
+      "fixture": "empty_main",
+      "seed": 9005,
+      "setup": [
+        {
+          "ref": "source",
+          "player": 0,
+          "zone": "graveyard",
+          "name": "Champion of Stray Souls"
+        },
+        {
+          "ref": "own_top",
+          "player": 0,
+          "zone": "library",
+          "name": "Plains"
+        },
+        {
+          "ref": "foe_top",
+          "player": 1,
+          "zone": "library",
+          "name": "Mountain"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 0,
+          "value": 13675,
+          "zone": "graveyard",
+          "index": 0
+        },
+        {
+          "op": "prepare_graveyard_abilities"
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 5,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 2,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "refresh"
+        },
+        {
+          "op": "require_can_activate_graveyard",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_dialog",
+          "player": 0,
+          "value": 1
+        },
+        {
+          "op": "activate_graveyard",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_unused_choices",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 0,
+          "value": 13675,
+          "zone": "graveyard",
+          "index": 0
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_unused_choices",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        },
+        {
+          "op": "refresh"
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_shuffle_count",
+          "player": 0,
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "hand"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 2,
+          "zone": "library"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 1,
+          "zone": "library",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "library",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 1,
+          "zone": "library",
+          "index": 188
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 0,
+          "value": 13675,
+          "zone": "library",
+          "index": 0
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 0,
+          "value": 188,
+          "zone": "library",
+          "index": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "exile"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 188
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_shuffle_count",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "hand"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 1,
+          "zone": "library"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "library",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 1,
+          "zone": "library",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "library",
+          "index": 188
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 1,
+          "value": 164,
+          "zone": "library",
+          "index": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "exile"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 188
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "ActivatedGraveyardReanimationTopLibraryFollowup_13675_paid_1",
+      "fixture": "empty_main",
+      "seed": 9005,
+      "setup": [
+        {
+          "ref": "source",
+          "player": 1,
+          "zone": "graveyard",
+          "name": "Champion of Stray Souls"
+        },
+        {
+          "ref": "own_top",
+          "player": 1,
+          "zone": "library",
+          "name": "Plains"
+        },
+        {
+          "ref": "foe_top",
+          "player": 0,
+          "zone": "library",
+          "name": "Mountain"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 1,
+          "value": 13675,
+          "zone": "graveyard",
+          "index": 0
+        },
+        {
+          "op": "prepare_graveyard_abilities"
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 5,
+          "color": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 2,
+          "color": 1
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "refresh"
+        },
+        {
+          "op": "require_can_activate_graveyard",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_dialog",
+          "player": 1,
+          "value": 1
+        },
+        {
+          "op": "activate_graveyard",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_unused_choices",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 1,
+          "value": 13675,
+          "zone": "graveyard",
+          "index": 0
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_unused_choices",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        },
+        {
+          "op": "refresh"
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_shuffle_count",
+          "player": 0,
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "hand"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "hand",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 1,
+          "zone": "library"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "library",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 1,
+          "zone": "library",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "library",
+          "index": 188
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 0,
+          "value": 164,
+          "zone": "library",
+          "index": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "value": 0,
+          "zone": "exile"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 0,
+          "zone": "exile",
+          "index": 188
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 0
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 3
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 4
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "value": 0,
+          "color": 5
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_shuffle_count",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "hand"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "hand",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "battlefield",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 2,
+          "zone": "library"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 1,
+          "zone": "library",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "library",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 1,
+          "zone": "library",
+          "index": 188
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 1,
+          "value": 13675,
+          "zone": "library",
+          "index": 0
+        },
+        {
+          "op": "assert_zone_card",
+          "player": 1,
+          "value": 188,
+          "zone": "library",
+          "index": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "graveyard",
+          "index": 188
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "value": 0,
+          "zone": "exile"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 13675
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 164
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "zone": "exile",
+          "index": 188
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

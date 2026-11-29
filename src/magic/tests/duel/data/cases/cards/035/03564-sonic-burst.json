@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Sonic Burst",
+  "csvid": 3564,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 3564,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard a card at random.\nSonic Burst deals 4 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_survives_0",
+        "creature_survives_1",
+        "creature_dies_0",
+        "creature_dies_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "no_cost_card_0",
+        "no_cost_card_1"
+      ]
+    }
+  ]
+}

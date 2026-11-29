@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Herd Gnarr",
+  "csvid": 8575,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 8575,
+        "printed_cost": "{3}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "countered_entry_0",
+        "unfunded_0",
+        "replay_0",
+        "expiry_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "countered_entry_1",
+        "unfunded_1",
+        "replay_1",
+        "expiry_1"
+      ],
+      "oracle_text": "Whenever another creature you control enters, this creature gets +2/+2 until end of turn."
+    }
+  ]
+}

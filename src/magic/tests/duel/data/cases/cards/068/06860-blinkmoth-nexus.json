@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Blinkmoth Nexus",
+  "csvid": 6860,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6860,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Blinkmoth artifact creature with flying until end of turn. It's still a land.\n{1}, {T}: Target Blinkmoth creature gets +1/+1 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_cleanup_0",
+        "animate_cleanup_1",
+        "flying_0",
+        "flying_1",
+        "pump_self_0",
+        "pump_self_1",
+        "pump_foreign_0",
+        "pump_foreign_1",
+        "wrong_subtype_0",
+        "wrong_subtype_1"
+      ]
+    }
+  ]
+}

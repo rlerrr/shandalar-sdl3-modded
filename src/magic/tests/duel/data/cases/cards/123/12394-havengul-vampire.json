@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Havengul Vampire",
+  "csvid": 12394,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12394,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+          "Whenever another creature dies, put a +1/+1 counter on this creature."
+        ],
+        "model": "whole_death_reward_12394"
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "combat_hit_0",
+        "combat_hit_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

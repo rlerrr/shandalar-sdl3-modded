@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Pristine Angel",
+  "csvid": 6931,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "angel",
+        "csvid": 6931,
+        "printed": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "Flying\nAs long as this creature is untapped, it has protection from artifacts and from each color.\nWhenever you cast a spell, you may untap this creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "combat_untap_0",
+        "combat_untap_1",
+        "protection_0",
+        "protection_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 6580,
+  "card": "Sliver Overlord",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 6580,
+        "printed_cost": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "oracle_text": "{3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle.\n{3}: Gain control of target Sliver. (This effect lasts indefinitely.)",
+        "keywords": []
+      },
+      "oracle_text": "{3}: Search your library for a Sliver card, reveal that card, put it into your hand, then shuffle.\n{3}: Gain control of target Sliver. (This effect lasts indefinitely.)",
+      "variants": [
+        "search_0",
+        "search_1",
+        "kindred_search_0",
+        "kindred_search_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "control_0",
+        "control_1",
+        "control_own_0",
+        "control_own_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

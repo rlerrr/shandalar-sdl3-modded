@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Kor Entanglers",
+  "csvid": 15361,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15361,
+        "mana_cost": "{4}{W}",
+        "printed_type": "Creature — Kor Soldier Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, tap target creature an opponent controls.",
+      "variants": [
+        "opposing_tap_0",
+        "opposing_tap_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_0",
+        "nonally_1",
+        "opposing_ally_0",
+        "opposing_ally_1",
+        "already_tapped_0",
+        "already_tapped_1",
+        "empty_0",
+        "empty_1",
+        "repeat_0",
+        "repeat_1",
+        "untap_0",
+        "untap_1",
+        "source_departed_0",
+        "source_departed_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

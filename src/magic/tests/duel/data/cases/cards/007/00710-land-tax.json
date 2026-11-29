@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Land Tax",
+  "csvid": 710,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 710,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, if an opponent controls more lands than you, you may search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "one_0",
+        "one_1",
+        "decline_search_0",
+        "decline_search_1",
+        "equal_0",
+        "equal_1"
+      ]
+    }
+  ]
+}

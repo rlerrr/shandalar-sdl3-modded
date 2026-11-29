@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Austere Command",
+  "csvid": 9067,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9067,
+        "source_cost": "{4}{W}{W}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Destroy all artifacts.",
+          "• Destroy all enchantments.",
+          "• Destroy all creatures with mana value 3 or less.",
+          "• Destroy all creatures with mana value 4 or greater."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose two —\n• Destroy all artifacts.\n• Destroy all enchantments.\n• Destroy all creatures with mana value 3 or less.\n• Destroy all creatures with mana value 4 or greater.",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair02_1",
+        "pair03_0",
+        "pair03_1",
+        "pair12_0",
+        "pair12_1",
+        "pair13_0",
+        "pair13_1",
+        "pair23_0",
+        "pair23_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

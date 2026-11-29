@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "False Demise",
+  "csvid": 2280,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2280,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Enchant creature",
+          "When enchanted creature dies, return that card to the battlefield under your control."
+        ],
+        "model": "whole_pinned_aura_death_zone_lifecycle"
+      },
+      "oracle_text": "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under your control.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "removed_0",
+        "removed_1",
+        "unbound_0",
+        "unbound_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

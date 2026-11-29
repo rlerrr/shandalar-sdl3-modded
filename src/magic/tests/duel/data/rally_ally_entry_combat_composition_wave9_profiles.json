@@ -1,0 +1,846 @@
+{
+  "sources": {
+    "Chasm Guide": {
+      "oracle": {
+        "oracle_id": "446d3207-bff8-4edf-9b20-62abcc56427e",
+        "name": "Chasm Guide",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain haste until end of turn.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Goblin Scout Ally",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/143/chasm-guide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15292,
+        "iid": 11965,
+        "name": "Chasm Guide",
+        "handler": "manalinkeh_card_chasm_guide",
+        "kind": "card"
+      }
+    },
+    "Firemantle Mage": {
+      "oracle": {
+        "oracle_id": "27599eff-19df-48e2-9a1e-0c087f42a075",
+        "name": "Firemantle Mage",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Shaman Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/145/firemantle-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15327,
+        "iid": 12623,
+        "name": "Firemantle Mage",
+        "handler": "manalinkeh_card_firemantle_mage",
+        "kind": "card"
+      }
+    },
+    "Grovetender Druids": {
+      "oracle": {
+        "oracle_id": "1fc8b186-bb74-4fe1-a2da-e8ce3074f988",
+        "name": "Grovetender Druids",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, you may pay {1}. If you do, create a 1/1 green Plant creature token.",
+        "mana_cost": "{2}{G}{W}",
+        "type_line": "Creature — Elf Druid Ally",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/212/grovetender-druids?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15340,
+        "iid": 12921,
+        "name": "Grovetender Druids",
+        "handler": "manalinkeh_card_grovetender_druids",
+        "kind": "card"
+      }
+    },
+    "Hero of Goma Fada": {
+      "oracle": {
+        "oracle_id": "f15908ea-2be0-4035-933d-4412fe032164",
+        "name": "Hero of Goma Fada",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain indestructible until end of turn.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Human Knight Ally",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/31/hero-of-goma-fada?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15349,
+        "iid": 13020,
+        "name": "Hero of Goma Fada",
+        "handler": "manalinkeh_card_hero_of_goma_fada",
+        "kind": "card"
+      }
+    },
+    "Kor Bladewhirl": {
+      "oracle": {
+        "oracle_id": "7024d9db-df2e-4eba-9fa0-76ebe3df05a7",
+        "name": "Kor Bladewhirl",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain first strike until end of turn.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Kor Soldier Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/34/kor-bladewhirl?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15359,
+        "iid": 13310,
+        "name": "Kor Bladewhirl",
+        "handler": "manalinkeh_card_kor_bladewhirl",
+        "kind": "card"
+      }
+    },
+    "Kor Entanglers": {
+      "oracle": {
+        "oracle_id": "6fedd98c-9c58-4ca5-b77b-dcb4cd88d238",
+        "name": "Kor Entanglers",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, tap target creature an opponent controls.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Kor Soldier Ally",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/36/kor-entanglers?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15361,
+        "iid": 13313,
+        "name": "Kor Entanglers",
+        "handler": "manalinkeh_card_kor_entanglers",
+        "kind": "card"
+      }
+    },
+    "Lantern Scout": {
+      "oracle": {
+        "oracle_id": "803f2f95-533e-4b5a-8ede-d00fad779430",
+        "name": "Lantern Scout",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain lifelink until end of turn.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Scout Ally",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/37/lantern-scout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15364,
+        "iid": 13356,
+        "name": "Lantern Scout",
+        "handler": "manalinkeh_card_lantern_scout",
+        "kind": "card"
+      }
+    },
+    "Makindi Patrol": {
+      "oracle": {
+        "oracle_id": "d3f58efb-ba75-4caf-9e33-74236c707b83",
+        "name": "Makindi Patrol",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain vigilance until end of turn.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Knight Ally",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/39/makindi-patrol?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15370,
+        "iid": 13505,
+        "name": "Makindi Patrol",
+        "handler": "manalinkeh_card_makindi_patrol",
+        "kind": "card"
+      }
+    },
+    "Ondu Champion": {
+      "oracle": {
+        "oracle_id": "b638407b-4749-41fa-8054-f9db57b849ea",
+        "name": "Ondu Champion",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain trample until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Minotaur Warrior Ally",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/149/ondu-champion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15391,
+        "iid": 13853,
+        "name": "Ondu Champion",
+        "handler": "manalinkeh_card_ondu_champion",
+        "kind": "card"
+      }
+    },
+    "Resolute Blademaster": {
+      "oracle": {
+        "oracle_id": "fec7b50a-7ed3-461d-9e91-e5c6ca9f774f",
+        "name": "Resolute Blademaster",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain double strike until end of turn.",
+        "mana_cost": "{3}{R}{W}",
+        "type_line": "Creature — Human Soldier Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/218/resolute-blademaster?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15410,
+        "iid": 14213,
+        "name": "Resolute Blademaster",
+        "handler": "manalinkeh_card_resolute_blademaster",
+        "kind": "card"
+      }
+    },
+    "Tajuru Beastmaster": {
+      "oracle": {
+        "oracle_id": "cc72ec48-9e8b-4ded-b445-f3a839fd1abe",
+        "name": "Tajuru Beastmaster",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control get +1/+1 until end of turn.",
+        "mana_cost": "{5}{G}",
+        "type_line": "Creature — Elf Warrior Ally",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/193/tajuru-beastmaster?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15458,
+        "iid": 14992,
+        "name": "Tajuru Beastmaster",
+        "handler": "manalinkeh_card_tajuru_beastmaster",
+        "kind": "card"
+      }
+    },
+    "Tajuru Warcaller": {
+      "oracle": {
+        "oracle_id": "8b89c6f1-8c9e-43ef-ad6b-11424de090e4",
+        "name": "Tajuru Warcaller",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control get +2/+2 until end of turn.",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Creature — Elf Warrior Ally",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/195/tajuru-warcaller?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15460,
+        "iid": 14994,
+        "name": "Tajuru Warcaller",
+        "handler": "manalinkeh_card_tajuru_warcaller",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Amoeboid Changeling": {
+      "oracle": {
+        "oracle_id": "68865793-daeb-4c55-80cb-12853f9f96c4",
+        "name": "Amoeboid Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/51/amoeboid-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9059,
+        "iid": 393,
+        "name": "Amoeboid Changeling",
+        "handler": "manalinkeh_card_amoeboid_changeling",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Doom Blade": {
+      "oracle": {
+        "oracle_id": "59e7f2ae-4535-4191-98be-3e65b6b2befa",
+        "name": "Doom Blade",
+        "oracle_text": "Destroy target nonblack creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/576/doom-blade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10408,
+        "iid": 2639,
+        "name": "Doom Blade",
+        "handler": "manalinkeh_card_doom_blade",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Expedite": {
+      "oracle": {
+        "oracle_id": "3501a839-eef5-44e4-8637-b5754780454e",
+        "name": "Expedite",
+        "oracle_text": "Target creature gains haste until end of turn.\nDraw a card.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/413/expedite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15597,
+        "iid": 15672,
+        "name": "Expedite",
+        "handler": "manalinkeh_card_expedite",
+        "kind": "card"
+      }
+    },
+    "Eye of Nowhere": {
+      "oracle": {
+        "oracle_id": "27ffdf11-bb7f-40bf-94c4-6bfbc41668e5",
+        "name": "Eye of Nowhere",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Sorcery — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/59/eye-of-nowhere?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1295,
+        "iid": 3216,
+        "name": "Eye of Nowhere",
+        "handler": "manalinkeh_card_eye_of_nowhere",
+        "kind": "card"
+      }
+    },
+    "Fog": {
+      "oracle": {
+        "oracle_id": "27e9db49-7af7-4bef-ad4c-bf5dfb92030d",
+        "name": "Fog",
+        "oracle_text": "Prevent all combat damage that would be dealt this turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/167/fog?utm_source=api"
+      },
+      "registry": {
+        "csvid": 88,
+        "iid": 3563,
+        "name": "Fog",
+        "handler": "manalinkeh_card_fog",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Goblin Chariot": {
+      "oracle": {
+        "oracle_id": "6ef0dd51-31df-4fd3-8153-49a427a7fdcf",
+        "name": "Goblin Chariot",
+        "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/191/goblin-chariot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1047,
+        "iid": 3992,
+        "name": "Goblin Chariot",
+        "handler": "manalinkeh_card_ambush_party",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Pyroclasm": {
+      "oracle": {
+        "oracle_id": "e4bcd4ea-e7cd-4471-8f3b-18bb51d3d70c",
+        "name": "Pyroclasm",
+        "oracle_text": "Pyroclasm deals 2 damage to each creature.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/149/pyroclasm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1121,
+        "iid": 7515,
+        "name": "Pyroclasm",
+        "handler": "manalinkeh_card_pyroclasm",
+        "kind": "card"
+      }
+    },
+    "Stonework Puma": {
+      "oracle": {
+        "oracle_id": "841b1010-a7d3-415e-b76d-7b50fea909cb",
+        "name": "Stonework Puma",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Cat Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddp/30/stonework-puma?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10677,
+        "iid": 9397,
+        "name": "Stonework Puma",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Wall of Earth": {
+      "oracle": {
+        "oracle_id": "1e3e1916-bb82-481e-9b10-225504ef06b3",
+        "name": "Wall of Earth",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "6",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/leg/169/wall-of-earth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 842,
+        "iid": 10759,
+        "name": "Wall of Earth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wall of Wood": {
+      "oracle": {
+        "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+        "name": "Wall of Wood",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/309/wall-of-wood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 275,
+        "iid": 10793,
+        "name": "Wall of Wood",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "native_tokens": {
+    "Plant": {
+      "registry": {
+        "csvid": 18803,
+        "iid": 7256,
+        "name": "Plant",
+        "handler": "manalinkeh_card_plant_token",
+        "kind": "card"
+      },
+      "producer_oracle": {
+        "oracle_id": "1fc8b186-bb74-4fe1-a2da-e8ce3074f988",
+        "name": "Grovetender Druids",
+        "oracle_text": "Rally — Whenever this creature or another Ally you control enters, you may pay {1}. If you do, create a 1/1 green Plant creature token.",
+        "mana_cost": "{2}{G}{W}",
+        "type_line": "Creature — Elf Druid Ally",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Rally"
+        ],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/212/grovetender-druids?utm_source=api"
+      },
+      "expected": {
+        "name": "Plant",
+        "power": 1,
+        "toughness": 1,
+        "color": 8,
+        "artifact": 0,
+        "token": 1
+      }
+    }
+  }
+}

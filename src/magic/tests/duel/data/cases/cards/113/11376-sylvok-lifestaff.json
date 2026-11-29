@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Sylvok Lifestaff",
+  "csvid": 11376,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11376,
+        "source_cost": "{1}",
+        "whole_clauses": [
+          "Equipped creature gets +1/+0.",
+          "Whenever equipped creature dies, you gain 3 life.",
+          "Equip {1}"
+        ],
+        "model": "whole_death_reward_11376"
+      },
+      "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature dies, you gain 3 life.\nEquip {1}",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "unattached_0",
+        "unattached_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Crackleburr",
+  "csvid": 9756,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9756,
+        "mana_cost": "{1}{U/R}{U/R}"
+      },
+      "oracle_text": "{U/R}{U/R}, {T}, Tap two untapped red creatures you control: This creature deals 3 damage to any target.\n{U/R}{U/R}, {Q}, Untap two tapped blue creatures you control: Return target creature to its owner's hand. ({Q} is the untap symbol.)",
+      "variants": [
+        "red_damage_0",
+        "red_damage_1",
+        "blue_damage_0",
+        "blue_damage_1",
+        "mixed_damage_0",
+        "mixed_damage_1",
+        "bounce_0",
+        "bounce_1",
+        "insufficient_support_0",
+        "insufficient_support_1",
+        "fresh_q_0",
+        "fresh_q_1"
+      ]
+    }
+  ]
+}

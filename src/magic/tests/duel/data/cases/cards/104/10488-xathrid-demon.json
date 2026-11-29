@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 10488,
+  "card": "Xathrid Demon",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 10488,
+        "printed_cost": "{3}{B}{B}{B}",
+        "keywords": [
+          "Flying",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a creature other than this creature, then each opponent loses life equal to the sacrificed creature's power. If you can't sacrifice a creature, tap this creature and you lose 7 life.",
+      "variants": [
+        "pay_0",
+        "pay_1",
+        "empty_0",
+        "empty_1",
+        "zero_power_0",
+        "zero_power_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

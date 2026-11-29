@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Funeral March",
+  "csvid": 2206,
+  "recipes": [
+    {
+      "family": "aura_host_event_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 2206,
+        "printed_cost": "{1}{B}{B}",
+        "model": "bounce_requires_real_sacrifice"
+      },
+      "variants": [
+        "bounce_requires_real_sacrifice_0",
+        "countered_0",
+        "source_removed_0",
+        "target_left_0",
+        "short_payment_0",
+        "destroy_host_0",
+        "exile_host_0",
+        "sacrifice_cost_0",
+        "no_other_creature_0",
+        "other_creature_leaves_0",
+        "foreign_controller_0",
+        "temporary_controller_0"
+      ],
+      "oracle_text": "Enchant creature\nWhen enchanted creature leaves the battlefield, its controller sacrifices a creature of their choice."
+    }
+  ]
+}

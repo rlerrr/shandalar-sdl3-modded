@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 14349,
+  "card": "Retribution of the Ancients",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 14349,
+        "printed_cost": "{B}"
+      },
+      "oracle_text": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+      "variants": [
+        "one_0",
+        "split_0",
+        "zero_0",
+        "no_mana_0",
+        "target_gone_0",
+        "countered_0",
+        "one_1",
+        "split_1",
+        "zero_1",
+        "no_mana_1",
+        "target_gone_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

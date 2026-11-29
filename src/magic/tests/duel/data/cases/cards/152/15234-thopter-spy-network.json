@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Thopter Spy Network",
+  "csvid": 15234,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15234,
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card.",
+      "variants": [
+        "no_artifact_0",
+        "no_artifact_1",
+        "foreign_artifact_0",
+        "foreign_artifact_1",
+        "draw_once_0",
+        "draw_once_1",
+        "blocked_0",
+        "blocked_1"
+      ]
+    }
+  ]
+}

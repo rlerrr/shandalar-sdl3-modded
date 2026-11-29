@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Artificer's Hex",
+  "csvid": 13259,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 13259,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Enchant Equipment\nAt the beginning of your upkeep, if enchanted Equipment is attached to a creature, destroy that creature.",
+      "variants": [
+        "own_equipment_0",
+        "own_equipment_1",
+        "foreign_equipment_0",
+        "foreign_equipment_1",
+        "unequipped_0",
+        "unequipped_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

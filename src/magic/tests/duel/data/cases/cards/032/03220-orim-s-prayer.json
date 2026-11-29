@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Orim's Prayer",
+  "csvid": 3220,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3220,
+        "mana_cost": "{1}{W}{W}",
+        "keywords": [],
+        "mechanism": "audited_3220"
+      },
+      "oracle_text": "Whenever one or more creatures attack you, you gain 1 life for each attacking creature.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "own_attack_0",
+        "own_attack_1",
+        "no_attack_0",
+        "no_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

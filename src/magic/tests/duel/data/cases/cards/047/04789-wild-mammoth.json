@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Wild Mammoth",
+  "csvid": 4789,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 4789,
+        "cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, if a player controls more creatures than each other player, the player who controls the most creatures gains control of this creature.",
+      "variants": [
+        "opponent_more_0",
+        "opponent_more_1",
+        "tie_0",
+        "tie_1",
+        "own_more_0",
+        "own_more_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

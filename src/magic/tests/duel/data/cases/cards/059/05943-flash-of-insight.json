@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 5943,
+  "card": "Flash of Insight",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5943,
+        "printed_cost": "{X}{1}{U}",
+        "payment": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\nFlashback—{1}{U}, Exile X blue cards from your graveyard. (You may cast this card from your graveyard for its flashback cost, then exile it. You can't exile Flash of Insight to pay for its own flashback cost.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\nFlashback—{1}{U}, Exile X blue cards from your graveyard. (You may cast this card from your graveyard for its flashback cost, then exile it. You can't exile Flash of Insight to pay for its own flashback cost.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "two_blue_0",
+        "two_blue_1",
+        "no_blue_0",
+        "no_blue_1",
+        "mixed_library_0",
+        "short_library_0",
+        "short_library_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "zero_hand_0",
+        "zero_hand_1",
+        "put_not_draw_0",
+        "put_not_draw_1"
+      ]
+    }
+  ]
+}

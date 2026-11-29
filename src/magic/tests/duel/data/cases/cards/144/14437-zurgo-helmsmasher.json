@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Zurgo Helmsmasher",
+  "csvid": 14437,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14437,
+        "source_cost": "{2}{R}{W}{B}",
+        "whole_clauses": [
+          "Haste",
+          "Zurgo attacks each combat if able.",
+          "During your turn, Zurgo has indestructible.",
+          "Whenever a creature dealt damage by Zurgo this turn dies, put a +1/+1 counter on Zurgo."
+        ],
+        "model": "whole_death_reward_14437"
+      },
+      "oracle_text": "Haste\nZurgo attacks each combat if able.\nDuring your turn, Zurgo has indestructible.\nWhenever a creature dealt damage by Zurgo this turn dies, put a +1/+1 counter on Zurgo.",
+      "variants": [
+        "marked_0",
+        "marked_1",
+        "unmarked_0",
+        "unmarked_1",
+        "haste_0",
+        "haste_1",
+        "indestructible_own_0",
+        "indestructible_own_1",
+        "destroy_foreign_0",
+        "destroy_foreign_1",
+        "required_attack_0",
+        "required_attack_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

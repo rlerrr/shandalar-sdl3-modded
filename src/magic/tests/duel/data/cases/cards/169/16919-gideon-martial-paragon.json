@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 16919,
+  "card": "Gideon, Martial Paragon",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 16919,
+        "printed_cost": "{4}{W}",
+        "keywords": [],
+        "activated_lines": [
+          "+2: Untap all creatures you control. Those creatures get +1/+1 until end of turn.",
+          "0: Until end of turn, Gideon becomes a 5/5 Human Soldier creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.",
+          "−10: Creatures you control get +2/+2 until end of turn. Tap all creatures your opponents control."
+        ]
+      },
+      "oracle_text": "+2: Untap all creatures you control. Those creatures get +1/+1 until end of turn.\n0: Until end of turn, Gideon becomes a 5/5 Human Soldier creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.\n−10: Creatures you control get +2/+2 until end of turn. Tap all creatures your opponents control.",
+      "variants": [
+        "untap_0",
+        "untap_1",
+        "animate_0",
+        "animate_1",
+        "animate_combat_0",
+        "animate_combat_1",
+        "ultimate_0",
+        "ultimate_1"
+      ]
+    }
+  ]
+}

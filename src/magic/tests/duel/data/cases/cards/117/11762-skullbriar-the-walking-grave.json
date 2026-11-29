@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Skullbriar, the Walking Grave",
+  "csvid": 11762,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11762,
+        "cost": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Haste\nWhenever Skullbriar deals combat damage to a player, put a +1/+1 counter on it.\nCounters remain on Skullbriar as it moves to any zone other than a player's hand or library.",
+      "variants": [
+        "haste_hit_0",
+        "haste_hit_1",
+        "death_return_0",
+        "death_return_1",
+        "exile_blink_0",
+        "exile_blink_1",
+        "exile_recover_0",
+        "exile_recover_1",
+        "hand_reset_0",
+        "hand_reset_1",
+        "library_reset_0",
+        "library_reset_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

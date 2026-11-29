@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Goldenglow Moth",
+  "csvid": 9552,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9552,
+        "mana_cost": "{W}",
+        "keywords": [
+          "Flying"
+        ],
+        "mechanism": "optional_block_life"
+      },
+      "oracle_text": "Flying\nWhenever this creature blocks, you may gain 4 life.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "decline_0",
+        "decline_1",
+        "other_block_0",
+        "other_block_1",
+        "unblocked_attack_0",
+        "unblocked_attack_1",
+        "ground_block_0",
+        "ground_block_1",
+        "flying_block_0",
+        "flying_block_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

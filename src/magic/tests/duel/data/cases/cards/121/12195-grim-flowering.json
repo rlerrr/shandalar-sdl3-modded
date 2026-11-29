@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Grim Flowering",
+  "csvid": 12195,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12195,
+        "mana_cost": "{5}{G}"
+      },
+      "oracle_text": "Draw a card for each creature card in your graveyard.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "typed_foils_0",
+        "typed_foils_1",
+        "foe_only_0",
+        "foe_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

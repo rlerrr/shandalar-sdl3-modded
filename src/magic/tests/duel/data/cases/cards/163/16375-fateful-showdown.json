@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Fateful Showdown",
+  "csvid": 16375,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16375,
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "Fateful Showdown deals damage to any target equal to the number of cards in your hand. Discard all the cards in your hand, then draw that many cards.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "own_player_0",
+        "own_player_1",
+        "creature_0",
+        "creature_1",
+        "creature_survives_0",
+        "creature_survives_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "hand_four_0",
+        "hand_four_1",
+        "target_lost_0",
+        "target_lost_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Moltensteel Dragon",
+  "csvid": 11639,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 11639,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R/P}"
+        }
+      },
+      "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nFlying\n{R/P}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "life_0",
+        "life_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "cast_life_0",
+        "cast_life_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

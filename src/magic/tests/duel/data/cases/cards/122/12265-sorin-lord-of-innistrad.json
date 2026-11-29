@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sorin, Lord of Innistrad",
+  "csvid": 12265,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 12265,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "+1: Create a 1/1 black Vampire creature token with lifelink.\n−2: You get an emblem with \"Creatures you control get +1/+0.\"\n−6: Destroy up to three target creatures and/or other planeswalkers. Return each card put into a graveyard this way to the battlefield under your control.",
+      "variants": [
+        "token_lifelink_0",
+        "token_lifelink_1",
+        "emblem_team_0",
+        "emblem_team_1",
+        "ultimate_three_0",
+        "ultimate_three_1",
+        "ultimate_indestructible_0",
+        "ultimate_indestructible_1"
+      ]
+    }
+  ]
+}

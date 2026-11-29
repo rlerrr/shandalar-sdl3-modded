@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Tyrannize",
+  "csvid": 9708,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9708,
+        "mana_cost": "{3}{B/R}{B/R}"
+      },
+      "oracle_text": "Target player discards their hand unless they pay 7 life.",
+      "variants": [
+        "pay_life_0",
+        "pay_life_1",
+        "discard_all_0",
+        "discard_all_1",
+        "own_player_0",
+        "own_player_1",
+        "red_paid_0",
+        "red_paid_1",
+        "mixed_paid_0",
+        "mixed_paid_1",
+        "prevention_0",
+        "prevention_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

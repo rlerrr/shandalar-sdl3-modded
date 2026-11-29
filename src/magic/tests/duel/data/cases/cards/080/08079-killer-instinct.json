@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 8079,
+  "card": "Killer Instinct",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8079,
+        "printed_cost": "{4}{R}{G}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card, put it onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "noncreature_0",
+        "noncreature_1",
+        "empty_0",
+        "empty_1"
+      ]
+    }
+  ]
+}

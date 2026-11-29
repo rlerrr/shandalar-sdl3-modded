@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Armadillo Cloak",
+  "csvid": 1319,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1319,
+        "printed_cost": "{1}{G}{W}",
+        "model": "pump_trample_Aura_owner_damage_gain"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "unblocked_0",
+        "trample_0",
+        "incoming_0",
+        "noncombat_player_0",
+        "noncombat_creature_0",
+        "foreign_damage_0",
+        "prevented_player_0",
+        "other_damage_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "unblocked_1",
+        "trample_1",
+        "incoming_1",
+        "noncombat_player_1",
+        "noncombat_creature_1",
+        "foreign_damage_1",
+        "prevented_player_1",
+        "other_damage_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has trample.\nWhenever enchanted creature deals damage, you gain that much life."
+    }
+  ]
+}

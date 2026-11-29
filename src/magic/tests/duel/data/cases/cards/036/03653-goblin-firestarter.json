@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Goblin Firestarter",
+  "csvid": 3653,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 3653,
+        "printed_mana": "{R}",
+        "rules": "Sacrifice this creature: It deals 1 damage to any target. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "Sacrifice this creature: It deals 1 damage to any target. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "late_0",
+        "late_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

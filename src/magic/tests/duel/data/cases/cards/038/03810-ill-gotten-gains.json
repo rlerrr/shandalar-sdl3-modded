@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Ill-Gotten Gains",
+  "csvid": 3810,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3810,
+        "kind": "hands",
+        "printed_cost": "{2}{B}{B}",
+        "normal_mana": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Exile Ill-Gotten Gains. Each player discards their hand, then returns up to three cards from their graveyard to their hand."
+        ]
+      },
+      "oracle_text": "Exile Ill-Gotten Gains. Each player discards their hand, then returns up to three cards from their graveyard to their hand.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "one_0",
+        "zero_0",
+        "empty_0"
+      ]
+    }
+  ]
+}

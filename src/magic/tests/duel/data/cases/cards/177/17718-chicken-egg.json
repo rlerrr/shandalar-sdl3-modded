@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Chicken Egg",
+  "csvid": 17718,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 17718,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "At the beginning of your upkeep, roll a six-sided die. If you roll a 6, sacrifice this creature and create a 4/4 red Giant Bird creature token.",
+      "variants": [
+        "hatch_0",
+        "hatch_1",
+        "miss_0",
+        "miss_1"
+      ]
+    }
+  ]
+}

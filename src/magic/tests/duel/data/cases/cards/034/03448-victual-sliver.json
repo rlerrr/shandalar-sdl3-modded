@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 3448,
+  "card": "Victual Sliver",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 3448,
+        "printed_cost": "{G}{W}",
+        "kind": "life_rider_3448"
+      },
+      "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: You gain 4 life.\"",
+      "variants": [
+        "self_0",
+        "own_0",
+        "foreign_0",
+        "short_0",
+        "self_1",
+        "own_1",
+        "foreign_1",
+        "short_1"
+      ]
+    }
+  ]
+}

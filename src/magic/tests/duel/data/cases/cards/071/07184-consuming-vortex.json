@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "csvid": 7184,
+  "card": "Consuming Vortex",
+  "recipes": [
+    {
+      "family": "splice_arcane_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7184,
+        "printed_cost": "{1}{U}",
+        "normal_payment": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "splice_kind": "mana",
+        "splice_payment": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "splice_clause": "Splice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "oracle_text": "Return target creature to its owner's hand.\nSplice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "U"
+        ]
+      },
+      "oracle_text": "Return target creature to its owner's hand.\nSplice onto Arcane {3}{U} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "splice_0",
+        "decline_0",
+        "counter_0",
+        "fizzle_0"
+      ]
+    }
+  ]
+}

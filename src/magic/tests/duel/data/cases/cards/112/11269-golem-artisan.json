@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "csvid": 11269,
+  "card": "Golem Artisan",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 11269,
+        "printed_cost": "{5}",
+        "keywords": [],
+        "activated_lines": [
+          "{2}: Target artifact creature gets +1/+1 until end of turn.",
+          "{2}: Target artifact creature gains your choice of flying, trample, or haste until end of turn."
+        ]
+      },
+      "oracle_text": "{2}: Target artifact creature gets +1/+1 until end of turn.\n{2}: Target artifact creature gains your choice of flying, trample, or haste until end of turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foe_0",
+        "foe_1",
+        "flying_0",
+        "flying_1",
+        "trample_0",
+        "trample_1",
+        "haste_0",
+        "wrong_type_0",
+        "wrong_type_1"
+      ]
+    }
+  ]
+}

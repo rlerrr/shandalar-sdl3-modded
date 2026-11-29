@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Weird Harvest",
+  "csvid": 6317,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 6317,
+        "mana_cost": "{X}{G}{G}"
+      },
+      "oracle_text": "Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle.",
+      "variants": [
+        "both_search_0",
+        "both_search_1",
+        "human_declines_0",
+        "human_declines_1",
+        "one_each_0",
+        "one_each_1",
+        "zero_0",
+        "zero_1",
+        "empty_libraries_0",
+        "empty_libraries_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

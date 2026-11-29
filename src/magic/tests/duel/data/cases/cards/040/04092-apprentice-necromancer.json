@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Apprentice Necromancer",
+  "csvid": 4092,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 4092,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+      "variants": [
+        "haste_attack_0",
+        "haste_attack_1",
+        "grave_position_0",
+        "grave_position_1",
+        "enemy_end_0",
+        "enemy_end_1",
+        "sick_0",
+        "sick_1",
+        "tapped_0",
+        "tapped_1",
+        "short_fee_0",
+        "short_fee_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "grave_shroud_0",
+        "grave_shroud_1"
+      ]
+    }
+  ]
+}

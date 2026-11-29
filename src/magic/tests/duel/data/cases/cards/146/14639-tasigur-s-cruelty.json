@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 14639,
+  "card": "Tasigur's Cruelty",
+  "recipes": [
+    {
+      "family": "graveyard_and_rebound_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 14639,
+        "printed_cost": "{5}{B}",
+        "payment": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nEach opponent discards two cards.",
+        "keywords": [
+          "Delve"
+        ]
+      },
+      "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nEach opponent discards two cards.",
+      "variants": [
+        "delve_0",
+        "delve_1",
+        "paid_0",
+        "paid_1",
+        "partial_0",
+        "partial_1",
+        "short_hand_0",
+        "short_hand_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "countered_0",
+        "countered_1",
+        "foreign_grave_0",
+        "foreign_grave_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

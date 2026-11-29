@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 19462,
+  "card": "Quasiduplicate",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 19462,
+        "printed_cost": "{1}{U}{U}",
+        "payment": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Create a token that's a copy of target creature you control.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ]
+      },
+      "oracle_text": "Create a token that's a copy of target creature you control.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "foe_only_0",
+        "foe_only_1",
+        "artifact_copy_0",
+        "artifact_copy_1",
+        "flying_0",
+        "flying_1",
+        "nonland_cost_0",
+        "nonland_cost_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "hand_fizzle_0",
+        "hand_fizzle_1"
+      ]
+    }
+  ]
+}

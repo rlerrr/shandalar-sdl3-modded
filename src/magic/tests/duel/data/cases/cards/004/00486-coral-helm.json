@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 486,
+  "card": "Coral Helm",
+  "recipes": [
+    {
+      "family": "activated_pump_discard_counter_costs",
+      "version": 2,
+      "params": {
+        "csvid": 486,
+        "printed_cost": "{3}"
+      },
+      "oracle_text": "{3}, Discard a card at random: Target creature gets +2/+2 until end of turn.",
+      "variants": [
+        "one_card_0",
+        "foreign_target_0",
+        "no_hand_0",
+        "short_0",
+        "target_gone_0",
+        "countered_0",
+        "one_card_1",
+        "foreign_target_1",
+        "no_hand_1",
+        "short_1",
+        "target_gone_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

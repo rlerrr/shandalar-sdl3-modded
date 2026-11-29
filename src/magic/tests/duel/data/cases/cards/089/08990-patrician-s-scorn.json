@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 8990,
+  "card": "Patrician's Scorn",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8990,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "If you've cast another white spell this turn, you may cast this spell without paying its mana cost.\nDestroy all enchantments.",
+        "keywords": []
+      },
+      "oracle_text": "If you've cast another white spell this turn, you may cast this spell without paying its mana cost.\nDestroy all enchantments.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "two_white_0",
+        "two_white_1",
+        "countered_white_0",
+        "countered_white_1",
+        "nonwhite_0",
+        "nonwhite_1",
+        "prior_turn_0",
+        "prior_turn_1"
+      ]
+    }
+  ]
+}

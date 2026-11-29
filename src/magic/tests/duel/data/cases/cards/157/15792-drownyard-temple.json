@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Drownyard Temple",
+  "csvid": 15792,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 15792,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}: Return this card from your graveyard to the battlefield tapped.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "short_fee_0",
+        "short_fee_1",
+        "normal_mana_0",
+        "normal_mana_1",
+        "anytime_0",
+        "anytime_1"
+      ]
+    }
+  ]
+}

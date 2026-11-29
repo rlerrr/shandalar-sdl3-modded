@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Witherscale Wurm",
+  "csvid": 9723,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9723,
+        "mana_cost": "{4}{G}{G}",
+        "mechanism": "contact_grants_wither_remove_on_opponent_damage"
+      },
+      "oracle_text": "Whenever this creature blocks or becomes blocked by a creature, that creature gains wither until end of turn. (It deals damage to creatures in the form of -1/-1 counters.)\nWhenever this creature deals damage to an opponent, remove all -1/-1 counters from it.",
+      "variants": [
+        "attacking_0",
+        "attacking_1",
+        "blocking_0",
+        "blocking_1",
+        "remove_counters_0",
+        "remove_counters_1",
+        "other_hits_0",
+        "other_hits_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

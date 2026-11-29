@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Polukranos, World Eater",
+  "csvid": 13516,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13516,
+        "mana_cost": "{2}{G}{G}",
+        "printed_type": "Legendary Creature — Hydra",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "{X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen Polukranos becomes monstrous, it deals X damage divided as you choose among any number of target creatures your opponents control. Each of those creatures deals damage equal to its power to Polukranos.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "single_one_0",
+        "single_one_1",
+        "single_three_0",
+        "single_three_1",
+        "split_three_0",
+        "split_three_1",
+        "damage_back_once_0",
+        "damage_back_once_1",
+        "no_enemy_0",
+        "no_enemy_1",
+        "counters_removed_0",
+        "counters_removed_1",
+        "repeat_admission_0",
+        "repeat_admission_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

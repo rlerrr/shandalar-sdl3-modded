@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 18625,
+  "card": "Regna, the Redeemer",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 18625,
+        "printed_cost": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "Partner with Krav, the Unredeemed (When this creature enters, target player may put Krav into their hand from their library, then shuffle.)\nFlying\nAt the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens.",
+        "keywords": [
+          "Flying",
+          "Partner with",
+          "Partner"
+        ]
+      },
+      "oracle_text": "Partner with Krav, the Unredeemed (When this creature enters, target player may put Krav into their hand from their library, then shuffle.)\nFlying\nAt the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens.",
+      "variants": [
+        "gain_and_partner_0",
+        "gain_and_partner_1",
+        "foe_gain_0",
+        "foe_gain_1",
+        "no_partner_0",
+        "no_partner_1",
+        "fail_to_find_0",
+        "flight_0",
+        "flight_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

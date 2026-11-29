@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Storm Fleet Pyromancer",
+  "csvid": 17548,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17548,
+        "mana_cost": "{4}{R}",
+        "mechanism": "raid",
+        "printed_type": "Creature — Human Pirate Wizard"
+      },
+      "oracle_text": "Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "own_creature_0",
+        "own_creature_1",
+        "enemy_creature_0",
+        "enemy_creature_1",
+        "walker_0",
+        "walker_1",
+        "no_attack_0",
+        "no_attack_1",
+        "blocked_0",
+        "blocked_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

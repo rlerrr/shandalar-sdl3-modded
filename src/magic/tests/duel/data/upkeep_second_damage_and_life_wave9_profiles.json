@@ -1,0 +1,867 @@
+{
+  "sources": {
+    "Subversion": {
+      "oracle": {
+        "oracle_id": "0772c5d2-9189-47e2-b0ee-13babd94ea93",
+        "name": "Subversion",
+        "oracle_text": "At the beginning of your upkeep, each opponent loses 1 life. You gain life equal to the life lost this way.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ulg/68/subversion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4064,
+        "iid": 9479,
+        "name": "Subversion",
+        "handler": "manalinkeh_card_subversion",
+        "kind": "card"
+      }
+    },
+    "Sulfuric Vortex": {
+      "oracle": {
+        "oracle_id": "7652f328-e142-494b-a869-772ced10c26a",
+        "name": "Sulfuric Vortex",
+        "oracle_text": "At the beginning of each player's upkeep, this enchantment deals 2 damage to that player.\nIf a player would gain life, that player gains no life instead.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/144/sulfuric-vortex?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6586,
+        "iid": 9492,
+        "name": "Sulfuric Vortex",
+        "handler": "manalinkeh_card_sulfuric_vortex",
+        "kind": "card"
+      }
+    },
+    "Test of Endurance": {
+      "oracle": {
+        "oracle_id": "ffdad8fb-69ee-40d3-b2eb-b0aee0a5becc",
+        "name": "Test of Endurance",
+        "oracle_text": "At the beginning of your upkeep, if you have 50 or more life, you win the game.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/32/test-of-endurance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1537,
+        "iid": 9825,
+        "name": "Test of Endurance",
+        "handler": "manalinkeh_card_test_of_endurance",
+        "kind": "card"
+      }
+    },
+    "The Fallen": {
+      "oracle": {
+        "oracle_id": "19348c1e-b683-4d2c-b4eb-82e538b314b0",
+        "name": "The Fallen",
+        "oracle_text": "At the beginning of your upkeep, this creature deals 1 damage to each opponent and planeswalker it has dealt damage to this game.",
+        "mana_cost": "{1}{B}{B}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me1/69/the-fallen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 372,
+        "iid": 9862,
+        "name": "The Fallen",
+        "handler": "manalinkeh_card_the_fallen",
+        "kind": "card"
+      }
+    },
+    "Urborg Stalker": {
+      "oracle": {
+        "oracle_id": "e5ef45e4-8c19-40bf-8756-c1b408dcb2fb",
+        "name": "Urborg Stalker",
+        "oracle_text": "At the beginning of each player's upkeep, if that player controls a nonblack, nonland permanent, this creature deals 1 damage to that player.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Horror",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wth/85/urborg-stalker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3062,
+        "iid": 10410,
+        "name": "Urborg Stalker",
+        "handler": "manalinkeh_card_urborg_stalker",
+        "kind": "card"
+      }
+    },
+    "Vampire Lacerator": {
+      "oracle": {
+        "oracle_id": "dc261758-0982-4b7d-9986-042c03cc8366",
+        "name": "Vampire Lacerator",
+        "oracle_text": "At the beginning of your upkeep, you lose 1 life unless an opponent has 10 or less life.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Vampire Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/114/vampire-lacerator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10702,
+        "iid": 10456,
+        "name": "Vampire Lacerator",
+        "handler": "manalinkeh_card_vampire_lacerator",
+        "kind": "card"
+      }
+    },
+    "Venser's Journal": {
+      "oracle": {
+        "oracle_id": "f7907327-4df3-4bb2-a274-03d9e266af2f",
+        "name": "Venser's Journal",
+        "oracle_text": "You have no maximum hand size.\nAt the beginning of your upkeep, you gain 1 life for each card in your hand.",
+        "mana_cost": "{5}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/273/vensers-journal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11401,
+        "iid": 10531,
+        "name": "Venser's Journal",
+        "handler": "manalinkeh_card_vensers_journal",
+        "kind": "card"
+      }
+    },
+    "Witch Hunt": {
+      "oracle": {
+        "oracle_id": "e86bd38f-7804-449d-af29-21e96a56ab30",
+        "name": "Witch Hunt",
+        "oracle_text": "Players can't gain life.\nAt the beginning of your upkeep, this enchantment deals 4 damage to you.\nAt the beginning of your end step, target opponent chosen at random gains control of this enchantment.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/133/witch-hunt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13654,
+        "iid": 11036,
+        "name": "Witch Hunt",
+        "handler": "manalinkeh_card_witch_hunt",
+        "kind": "card"
+      }
+    },
+    "Agent of Masks": {
+      "oracle": {
+        "oracle_id": "632ccf7e-eaf4-42a6-9069-6ad915d03a5b",
+        "name": "Agent of Masks",
+        "oracle_text": "At the beginning of your upkeep, each opponent loses 1 life. You gain life equal to the life lost this way.",
+        "mana_cost": "{3}{W}{B}",
+        "type_line": "Creature — Human Advisor",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/149/agent-of-masks?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8020,
+        "iid": 11454,
+        "name": "Agent of Masks",
+        "handler": "manalinkeh_card_subversion",
+        "kind": "card"
+      }
+    },
+    "Pitiless Horde": {
+      "oracle": {
+        "oracle_id": "d5726b60-60f6-4481-bc76-759fbb55bb49",
+        "name": "Pitiless Horde",
+        "oracle_text": "At the beginning of your upkeep, you lose 2 life.\nDash {2}{B}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Orc Berserker",
+        "power": "5",
+        "toughness": "3",
+        "keywords": [
+          "Dash"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/112/pitiless-horde?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14978,
+        "iid": 13993,
+        "name": "Pitiless Horde",
+        "handler": "manalinkeh_card_pitiless_horde",
+        "kind": "card"
+      }
+    },
+    "Zealots en-Dal": {
+      "oracle": {
+        "oracle_id": "3fa67c92-6328-4d0a-95e3-656d447ab20e",
+        "name": "Zealots en-Dal",
+        "oracle_text": "At the beginning of your upkeep, if all nonland permanents you control are white, you gain 1 life.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/exo/26/zealots-en-dal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3587,
+        "iid": 15582,
+        "name": "Zealots en-Dal",
+        "handler": "manalinkeh_card_zealots_en_dal",
+        "kind": "card"
+      }
+    },
+    "Sin Prodder": {
+      "oracle": {
+        "oracle_id": "745efa76-7063-4971-9d1b-b2b4cb336a57",
+        "name": "Sin Prodder",
+        "oracle_text": "Menace\nAt the beginning of your upkeep, reveal the top card of your library. Any opponent may have you put that card into your graveyard. If a player does, this creature deals damage to that player equal to that card's mana value. Otherwise, put that card into your hand.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Devil",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Menace"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/363/sin-prodder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15954,
+        "iid": 16030,
+        "name": "Sin Prodder",
+        "handler": "manalinkeh_card_sin_prodder",
+        "kind": "card"
+      }
+    },
+    "Inventors' Fair": {
+      "oracle": {
+        "oracle_id": "91d4a5fe-fd6d-4b14-a63f-61b4d0ecd9c4",
+        "name": "Inventors' Fair",
+        "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/247/inventors-fair?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16418,
+        "iid": 16505,
+        "name": "Inventors' Fair",
+        "handler": "manalinkeh_card_inventors_fair",
+        "kind": "card"
+      }
+    },
+    "Axis of Mortality": {
+      "oracle": {
+        "oracle_id": "158cb888-a115-4d50-a82f-746622f0578e",
+        "name": "Axis of Mortality",
+        "oracle_text": "At the beginning of your upkeep, you may have two target players exchange life totals.",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/xln/3/axis-of-mortality?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17348,
+        "iid": 17444,
+        "name": "Axis of Mortality",
+        "handler": "manalinkeh_card_axis_of_mortality",
+        "kind": "card"
+      }
+    },
+    "Twilight Prophet": {
+      "oracle": {
+        "oracle_id": "a3afd8b9-d499-40f7-be41-f8fee6636a1d",
+        "name": "Twilight Prophet",
+        "oracle_text": "Flying\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Vampire Cleric",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Ascend"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/143/twilight-prophet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18322,
+        "iid": 18427,
+        "name": "Twilight Prophet",
+        "handler": "manalinkeh_card_twilight_prophet",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Azorius Guildmage": {
+      "oracle": {
+        "oracle_id": "16f61f69-cdde-4b6c-b855-c74db9038ceb",
+        "name": "Azorius Guildmage",
+        "oracle_text": "{2}{W}: Tap target creature.\n{2}{U}: Counter target activated ability. (Mana abilities can't be targeted.)",
+        "mana_cost": "{W/U}{W/U}",
+        "type_line": "Creature — Vedalken Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/165/azorius-guildmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8172,
+        "iid": 788,
+        "name": "Azorius Guildmage",
+        "handler": "manalinkeh_card_azorius_guildmage",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Fiery Hellhound": {
+      "oracle": {
+        "oracle_id": "ab71c8ba-c7ac-4ad2-a6db-29d903bbca78",
+        "name": "Fiery Hellhound",
+        "oracle_text": "{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Elemental Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/284/fiery-hellhound?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10417,
+        "iid": 3392,
+        "name": "Fiery Hellhound",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Goblin Tinkerer": {
+      "oracle": {
+        "oracle_id": "0afc2d2f-4fdb-440f-9c35-45bf103c0437",
+        "name": "Goblin Tinkerer",
+        "oracle_text": "{R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/180/goblin-tinkerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2493,
+        "iid": 4056,
+        "name": "Goblin Tinkerer",
+        "handler": "manalinkeh_card_goblin_tinkerer",
+        "kind": "card"
+      }
+    },
+    "Hermetic Study": {
+      "oracle": {
+        "oracle_id": "792d7818-ee5c-4254-b969-7b50f475c629",
+        "name": "Hermetic Study",
+        "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\"",
+        "mana_cost": "{1}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/53/hermetic-study?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3793,
+        "iid": 4517,
+        "name": "Hermetic Study",
+        "handler": "manalinkeh_card_hermetic_study",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Renewed Faith": {
+      "oracle": {
+        "oracle_id": "aa4ecefa-808e-4706-af16-4ea5af9743fc",
+        "name": "Renewed Faith",
+        "oracle_text": "You gain 6 life.\nCycling {1}{W} ({1}{W}, Discard this card: Draw a card.)\nWhen you cycle this card, you may gain 2 life.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/23/renewed-faith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6234,
+        "iid": 14203,
+        "name": "Renewed Faith",
+        "handler": "manalinkeh_card_renewed_faith",
+        "kind": "card"
+      }
+    },
+    "Serra Angel": {
+      "oracle": {
+        "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+        "name": "Serra Angel",
+        "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 221,
+        "iid": 8519,
+        "name": "Serra Angel",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Traveler's Amulet": {
+      "oracle": {
+        "oracle_id": "48b561dd-f23d-409a-87c8-e49902b2477b",
+        "name": "Traveler's Amulet",
+        "oracle_text": "{1}, Sacrifice this artifact: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/273/travelers-amulet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12102,
+        "iid": 10166,
+        "name": "Traveler's Amulet",
+        "handler": "manalinkeh_card_travelers_amulet",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Vampire Nighthawk": {
+      "oracle": {
+        "oracle_id": "feb244f8-bcb1-44cf-9940-2719221a7309",
+        "name": "Vampire Nighthawk",
+        "oracle_text": "Flying\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nLifelink (Damage dealt by this creature also causes you to gain that much life.)",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Vampire Shaman",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Deathtouch",
+          "Flying",
+          "Lifelink"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/757/vampire-nighthawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10703,
+        "iid": 10457,
+        "name": "Vampire Nighthawk",
+        "handler": "manalinkeh_card_vampire_nighthawk",
+        "kind": "card"
+      }
+    },
+    "Welding Jar": {
+      "oracle": {
+        "oracle_id": "e4a6c421-bef1-4360-a2dc-ae9c61d86b2f",
+        "name": "Welding Jar",
+        "oracle_text": "Sacrifice this artifact: Regenerate target artifact.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/307/welding-jar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6836,
+        "iid": 10899,
+        "name": "Welding Jar",
+        "handler": "manalinkeh_card_welding_jar",
+        "kind": "card"
+      }
+    }
+  }
+}

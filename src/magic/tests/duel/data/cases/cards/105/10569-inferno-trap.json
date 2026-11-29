@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 10569,
+  "card": "Inferno Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10569,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "If you've been dealt damage by two or more creatures this turn, you may pay {R} rather than pay this spell's mana cost.\nInferno Trap deals 4 damage to target creature.",
+        "keywords": []
+      },
+      "oracle_text": "If you've been dealt damage by two or more creatures this turn, you may pay {R} rather than pay this spell's mana cost.\nInferno Trap deals 4 damage to target creature.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "noncombat_two_0",
+        "noncombat_two_1",
+        "one_creature_0",
+        "one_creature_1",
+        "own_sources_0",
+        "own_sources_1",
+        "prevented_0",
+        "prevented_1"
+      ]
+    }
+  ]
+}

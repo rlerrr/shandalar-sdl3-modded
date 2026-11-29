@@ -695,8 +695,14 @@ int do_dialog(int who_chooses,
               const char *options,
               int ai_choice)
 {
-  if (duel_host_scripted_input())
-    return duel_host_choose(DUEL_CHOICE_DIALOG, who_chooses, options, 0, NULL, NULL);
+  if (duel_host_scripted_input()) {
+    /* Read the actual displayed card, including DLG_FULLCARD_ID's temporary
+       invisible native instance. Never infer a card from affected globals. */
+    int source_csvid=-1;
+    if (bigcard_player>=0 && bigcard_player<2 && bigcard_card>=0 && bigcard_card<150)
+      source_csvid=get_card_id(bigcard_player,bigcard_card);
+    return duel_host_choose_dialog(who_chooses,options,source_csvid);
+  }
 
 
   int dialog_mode;

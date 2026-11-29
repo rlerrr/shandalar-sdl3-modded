@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cranial Archive",
+  "csvid": 14245,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14245,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{2}, Exile this artifact: Target player shuffles their graveyard into their library. Draw a card.",
+      "variants": [
+        "other_grave_0",
+        "other_grave_1",
+        "own_grave_0",
+        "own_grave_1",
+        "empty_grave_0",
+        "empty_grave_1",
+        "multiple_graves_0",
+        "multiple_graves_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

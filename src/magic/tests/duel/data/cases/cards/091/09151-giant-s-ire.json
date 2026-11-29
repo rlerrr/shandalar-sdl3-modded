@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Giant's Ire",
+  "csvid": 9151,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9151,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Giant's Ire deals 4 damage to target player or planeswalker. If you control a Giant, draw a card."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Giant's Ire deals 4 damage to target player or planeswalker. If you control a Giant, draw a card.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "giant_0",
+        "giant_1",
+        "enemy_giant_0",
+        "enemy_giant_1",
+        "lost_giant_0",
+        "lost_giant_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

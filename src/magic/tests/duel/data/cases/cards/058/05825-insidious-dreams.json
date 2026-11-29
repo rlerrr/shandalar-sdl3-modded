@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Insidious Dreams",
+  "csvid": 5825,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 5825,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nSearch your library for X cards, then shuffle and put those cards on top in any order.",
+      "variants": [
+        "discard_two_0",
+        "discard_two_1",
+        "discard_one_0",
+        "discard_one_1",
+        "zero_0",
+        "zero_1",
+        "empty_library_0",
+        "empty_library_1",
+        "off_turn_0",
+        "off_turn_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

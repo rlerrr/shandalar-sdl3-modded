@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Quilled Sliver",
+  "csvid": 8645,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 8645,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "All Slivers have \"{T}: This permanent deals 1 damage to target attacking or blocking creature.\"",
+      "variants": [
+        "attacking_0",
+        "attacking_1",
+        "blocking_0",
+        "blocking_1",
+        "noncombat_0",
+        "noncombat_1",
+        "sick_0",
+        "sick_1",
+        "enemy_grant_0",
+        "enemy_grant_1",
+        "provider_removed_0",
+        "provider_removed_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Crackling Perimeter",
+  "csvid": 12914,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 12914
+      },
+      "oracle_text": "Tap an untapped Gate you control: This enchantment deals 1 damage to each opponent.",
+      "variants": [
+        "gate_0",
+        "gate_1",
+        "foreign_gate_0",
+        "foreign_gate_1",
+        "tapped_gate_0",
+        "tapped_gate_1",
+        "repeat_0",
+        "repeat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Orc General",
+  "csvid": 349,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 349,
+        "printed_mana": "{2}{R}",
+        "rules": "{T}, Sacrifice another Orc or Goblin: Other Orc creatures get +1/+1 until end of turn."
+      },
+      "oracle_text": "{T}, Sacrifice another Orc or Goblin: Other Orc creatures get +1/+1 until end of turn.",
+      "variants": [
+        "other_cost_0",
+        "other_cost_1",
+        "source_only_0",
+        "source_only_1",
+        "tapped_denied_0",
+        "tapped_denied_1"
+      ]
+    }
+  ]
+}

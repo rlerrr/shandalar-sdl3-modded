@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "csvid": 17023,
+  "card": "Shefet Monitor",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 17023,
+        "cost": [
+          5,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "cycling_cost": "{3}{G}",
+        "cycling_payment": [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "oracle_text": "Cycling {3}{G} ({3}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card or a Desert card, put it onto the battlefield, then shuffle. (Do this before you draw.)",
+        "keywords": [
+          "Cycling"
+        ],
+        "power": "6",
+        "toughness": "5"
+      },
+      "oracle_text": "Cycling {3}{G} ({3}{G}, Discard this card: Draw a card.)\nWhen you cycle this card, you may search your library for a basic land card or a Desert card, put it onto the battlefield, then shuffle. (Do this before you draw.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "cancel_0",
+        "repeat_0",
+        "offturn_0",
+        "plain_discard_0",
+        "reducer_0",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "decline_0",
+        "basic_0",
+        "land_filter_0",
+        "fail_find_0"
+      ]
+    }
+  ]
+}

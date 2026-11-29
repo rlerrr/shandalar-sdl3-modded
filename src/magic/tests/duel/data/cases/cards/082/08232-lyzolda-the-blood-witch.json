@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 8232,
+  "card": "Lyzolda, the Blood Witch",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8232,
+        "printed_cost": "{1}{B}{R}"
+      },
+      "oracle_text": "{2}, Sacrifice a creature: Lyzolda deals 2 damage to any target if the sacrificed creature was red. Draw a card if the sacrificed creature was black.",
+      "variants": [
+        "self_0",
+        "red_0",
+        "black_0",
+        "green_0",
+        "multi_0",
+        "countered_0",
+        "self_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

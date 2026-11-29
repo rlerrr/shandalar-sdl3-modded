@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Divergent Transformations",
+  "csvid": 16601,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 16601,
+        "source_cost": "{6}{R}",
+        "whole_clauses": [
+          "Undaunted (This spell costs {1} less to cast for each opponent.)",
+          "Exile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Undaunted (This spell costs {1} less to cast for each opponent.)\nExile two target creatures. For each of those creatures, its controller reveals cards from the top of their library until they reveal a creature card, puts that card onto the battlefield, then shuffles the rest into their library.",
+      "variants": [
+        "cross_0",
+        "cross_1",
+        "same_0",
+        "same_1",
+        "lost_first_0",
+        "lost_first_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "offturn_0",
+        "offturn_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

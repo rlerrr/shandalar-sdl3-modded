@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Vandalize",
+  "csvid": 15057,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 15057,
+        "source_cost": "{4}{R}",
+        "whole_clauses": [
+          "Choose one or both —",
+          "• Destroy target artifact.",
+          "• Destroy target land."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one or both —\n• Destroy target artifact.\n• Destroy target land.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "land_0",
+        "land_1",
+        "both_0",
+        "both_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "lost_land_0",
+        "lost_land_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

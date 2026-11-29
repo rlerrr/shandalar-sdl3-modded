@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gurzigost",
+  "csvid": 5818,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 5818,
+        "printed_mana": "{3}{G}{G}",
+        "rules": "At the beginning of your upkeep, sacrifice this creature unless you put two cards from your graveyard on the bottom of your library.\n{G}{G}, Discard a card: You may have this creature assign its combat damage this turn as though it weren't blocked."
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice this creature unless you put two cards from your graveyard on the bottom of your library.\n{G}{G}, Discard a card: You may have this creature assign its combat damage this turn as though it weren't blocked.",
+      "variants": [
+        "pay_and_redirect_0",
+        "pay_and_redirect_1",
+        "normal_combat_0",
+        "normal_combat_1",
+        "short_grave_0",
+        "short_grave_1"
+      ]
+    }
+  ]
+}

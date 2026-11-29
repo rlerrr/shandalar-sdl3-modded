@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Hidden Spider",
+  "csvid": 3801,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3801,
+        "predicate": "flying_creature",
+        "power": 3,
+        "toughness": 5,
+        "subtype": "Spider",
+        "printed_mana_cost": "{G}"
+      },
+      "oracle_text": "When an opponent casts a creature spell with flying, if this permanent is an enchantment, it becomes a 3/5 Spider creature with reach. (It can block creatures with flying.)",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "reach_0",
+        "reach_1"
+      ]
+    }
+  ]
+}

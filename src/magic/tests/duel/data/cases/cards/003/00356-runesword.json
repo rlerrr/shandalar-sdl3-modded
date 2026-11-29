@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Runesword",
+  "csvid": 356,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 356,
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "{3}, {T}: Target attacking creature gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, sacrifice this artifact. If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn. If a creature dealt damage by the targeted creature would die this turn, exile that creature instead.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "enemy_attack_0",
+        "enemy_attack_1",
+        "victim_exile_0",
+        "victim_exile_1",
+        "no_regenerate_0",
+        "no_regenerate_1",
+        "later_death_0",
+        "later_death_1",
+        "target_leaves_0",
+        "target_leaves_1",
+        "not_attacking_0",
+        "not_attacking_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

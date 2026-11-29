@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 2037,
+  "card": "Minion of Tevesh Szat",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 2037,
+        "printed_cost": "{4}{B}{B}{B}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, this creature deals 2 damage to you unless you pay {B}{B}.\n{T}: Target creature gets +3/-2 until end of turn.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "decline_0",
+        "decline_1",
+        "ability_own_0",
+        "ability_own_1",
+        "ability_foe_0",
+        "ability_foe_1"
+      ]
+    }
+  ]
+}

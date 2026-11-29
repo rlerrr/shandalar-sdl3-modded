@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Tidespout Tyrant",
+  "csvid": 8304,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "tyrant",
+        "csvid": 8304,
+        "printed": [
+          5,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever you cast a spell, return target permanent to its owner's hand.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "flying_0",
+        "flying_1",
+        "own_artifact_0",
+        "own_artifact_1"
+      ]
+    }
+  ]
+}

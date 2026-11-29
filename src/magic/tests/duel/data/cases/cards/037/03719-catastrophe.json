@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Catastrophe",
+  "csvid": 3719,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3719,
+        "kind": "modal_land_creature",
+        "mana": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all lands or all creatures. Creatures destroyed this way can't be regenerated."
+        ]
+      },
+      "oracle_text": "Destroy all lands or all creatures. Creatures destroyed this way can't be regenerated.",
+      "variants": [
+        "effect_0",
+        "empty_0",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "foreign_owner_0",
+        "replay_0",
+        "lands_0",
+        "lands_land_creature_0",
+        "no_regen_0"
+      ]
+    }
+  ]
+}

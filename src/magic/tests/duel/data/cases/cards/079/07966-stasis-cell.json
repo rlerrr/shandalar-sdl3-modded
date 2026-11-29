@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Stasis Cell",
+  "csvid": 7966,
+  "recipes": [
+    {
+      "family": "aura_activated_recipient_changes",
+      "version": 2,
+      "params": {
+        "csvid": 7966,
+        "printed_cost": "{4}{U}",
+        "model": "paid_move_changes_untap_receiver"
+      },
+      "variants": [
+        "paid_move_changes_untap_receiver_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "short_blue_0",
+        "short_generic_0",
+        "foreign_funds_0",
+        "move_same_0",
+        "move_foreign_0",
+        "move_target_lost_0",
+        "untapped_entry_0",
+        "foreign_host_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\n{3}{U}: Attach this Aura to target creature."
+    }
+  ]
+}

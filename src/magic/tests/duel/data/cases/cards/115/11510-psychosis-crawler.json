@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Psychosis Crawler",
+  "csvid": 11510,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11510,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.\nWhenever you draw a card, each opponent loses 1 life.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "nondraw_return_0",
+        "nondraw_return_1",
+        "zero_death_0",
+        "zero_death_1"
+      ]
+    }
+  ]
+}

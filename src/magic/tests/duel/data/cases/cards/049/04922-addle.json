@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Addle",
+  "csvid": 4922,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 4922,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Choose a color. Target player reveals their hand and you choose a card of that color from it. That player discards that card.",
+      "variants": [
+        "blue_0",
+        "blue_1",
+        "green_0",
+        "green_1",
+        "own_target_0",
+        "own_target_1",
+        "no_match_0",
+        "no_match_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "duplicates_0",
+        "duplicates_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

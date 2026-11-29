@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Reap and Sow",
+  "csvid": 6942,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6942,
+        "source_cost": "{3}{G}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{1}{G}",
+          "vector": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target land.",
+          "• Search your library for a land card, put that card onto the battlefield, then shuffle.",
+          "Entwine {1}{G} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Destroy target land.\n• Search your library for a land card, put that card onto the battlefield, then shuffle.\nEntwine {1}{G} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "destroy_0",
+        "destroy_1",
+        "own_land_0",
+        "own_land_1",
+        "tutor_0",
+        "both_0",
+        "empty_search_0",
+        "empty_search_1",
+        "lost_land_0",
+        "lost_land_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0"
+      ]
+    }
+  ]
+}

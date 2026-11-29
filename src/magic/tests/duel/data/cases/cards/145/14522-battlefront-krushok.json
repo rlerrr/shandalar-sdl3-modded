@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Battlefront Krushok",
+  "csvid": 14522,
+  "recipes": [
+    {
+      "family": "single_blocker_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14522,
+        "mana_cost": "{4}{G}",
+        "printed_type": "Creature — Beast",
+        "power": 3,
+        "toughness": 4,
+        "max_blockers": 1,
+        "counter_grant": true,
+        "x_entry": false,
+        "damage_counters": false
+      },
+      "oracle_text": "This creature can't be blocked by more than one creature.\nEach creature you control with a +1/+1 counter on it can't be blocked by more than one creature.",
+      "variants": [
+        "counter_grant_0",
+        "counter_grant_1",
+        "unblocked_0",
+        "unblocked_1",
+        "counterless_ally_0",
+        "counterless_ally_1",
+        "foreign_counter_0",
+        "foreign_counter_1",
+        "grant_removed_0",
+        "grant_removed_1",
+        "counter_reentry_0",
+        "counter_reentry_1",
+        "source_defends_0",
+        "source_defends_1",
+        "reentry_0",
+        "reentry_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Genesis Wave",
+  "csvid": 11260,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 11260,
+        "source_cost": "{X}{G}{G}{G}",
+        "whole_clauses": [
+          "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Reveal the top X cards of your library. You may put any number of permanent cards with mana value X or less from among them onto the battlefield. Then put all cards revealed this way that weren't put onto the battlefield into your graveyard.",
+      "variants": [
+        "permanents_0",
+        "permanents_1",
+        "mixed_0",
+        "mixed_1",
+        "decline_0",
+        "decline_1",
+        "short_library_filter_0",
+        "short_library_filter_1",
+        "zero_0",
+        "zero_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

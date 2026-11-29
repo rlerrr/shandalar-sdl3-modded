@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Explosive Revelation",
+  "csvid": 10926,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10926,
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "Choose any target. Reveal cards from the top of your library until you reveal a nonland card. Explosive Revelation deals damage equal to that card's mana value to that permanent or player. Put the nonland card into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "mv_two_0",
+        "mv_two_1",
+        "mv_zero_0",
+        "mv_zero_1",
+        "mv_five_0",
+        "mv_five_1",
+        "first_match_0",
+        "first_match_1",
+        "creature_0",
+        "creature_1",
+        "own_creature_0",
+        "own_creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "lethal_0",
+        "lethal_1",
+        "target_lost_0",
+        "target_lost_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

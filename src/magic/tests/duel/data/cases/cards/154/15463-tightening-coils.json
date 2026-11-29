@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Tightening Coils",
+  "csvid": 15463,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 15463,
+        "printed_cost": "{1}{U}",
+        "model": "minus6_power_and_remove_Flying"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "ground_block_0",
+        "nonflyer_0",
+        "remove_restores_0",
+        "incoming_flyer_0",
+        "reach_block_0",
+        "other_flyer_0",
+        "zero_power_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "ground_block_1",
+        "nonflyer_1",
+        "remove_restores_1",
+        "incoming_flyer_1",
+        "reach_block_1",
+        "other_flyer_1",
+        "zero_power_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets -6/-0 and loses flying."
+    }
+  ]
+}

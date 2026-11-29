@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Electrodominance",
+  "csvid": 19611,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 19611,
+        "printed_cost": "{X}{R}{R}",
+        "whole_clauses": [
+          "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost.",
+      "variants": [
+        "paid_x_0",
+        "zero_free_spell_0",
+        "decline_free_cast_0",
+        "paid_x_1",
+        "zero_free_spell_1",
+        "decline_free_cast_1",
+        "countered_0",
+        "countered_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "ineligible_only_0",
+        "ineligible_only_1",
+        "free_sorcery_offturn_0",
+        "free_sorcery_offturn_1",
+        "free_child_x_0",
+        "free_child_x_1",
+        "target_type_0",
+        "target_type_1"
+      ]
+    }
+  ]
+}

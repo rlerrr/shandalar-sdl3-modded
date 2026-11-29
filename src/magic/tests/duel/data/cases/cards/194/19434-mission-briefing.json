@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Mission Briefing",
+  "csvid": 19434,
+  "recipes": [
+    {
+      "family": "surveil_selection_and_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19434,
+        "mana_cost": "{U}{U}"
+      },
+      "oracle_text": "Surveil 2, then choose an instant or sorcery card in your graveyard. You may cast it this turn. If that spell would be put into your graveyard, exile it instead. (To surveil 2, look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "paid_grave_permission_0",
+        "mirror_1",
+        "sorcery_permission_0",
+        "sorcery_permission_1",
+        "keep_both_0",
+        "keep_both_1",
+        "keep_one_0",
+        "keep_reordered_0",
+        "short_one_0",
+        "short_one_1",
+        "empty_library_0",
+        "empty_library_1",
+        "owner_foil_0",
+        "owner_foil_1",
+        "unaffordable_0",
+        "unaffordable_1",
+        "expiry_0",
+        "expiry_1",
+        "grave_shift_0",
+        "grave_shift_1",
+        "source_departure_0",
+        "source_departure_1",
+        "chosen_leaves_0",
+        "chosen_leaves_1",
+        "off_turn_instant_0",
+        "off_turn_instant_1",
+        "off_turn_sorcery_0",
+        "off_turn_sorcery_1",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

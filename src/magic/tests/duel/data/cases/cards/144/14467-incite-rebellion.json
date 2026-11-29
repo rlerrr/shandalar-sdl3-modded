@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "card": "Incite Rebellion",
+  "csvid": 14467,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14467,
+        "kind": "per_player_creatures",
+        "mana": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "For each player, Incite Rebellion deals damage to that player and each creature that player controls equal to the number of creatures they control."
+        ]
+      },
+      "oracle_text": "For each player, Incite Rebellion deals damage to that player and each creature that player controls equal to the number of creatures they control.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "asymmetric_0",
+        "asymmetric_1",
+        "gain_tokens_0",
+        "gain_tokens_1",
+        "lose_creature_0",
+        "lose_creature_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mindlash Sliver",
+  "csvid": 8605,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8605,
+        "printed_mana": "{B}",
+        "rules": "All Slivers have \"{1}, Sacrifice this permanent: Each player discards a card.\""
+      },
+      "oracle_text": "All Slivers have \"{1}, Sacrifice this permanent: Each player discards a card.\"",
+      "variants": [
+        "self_cost_0",
+        "self_cost_1",
+        "opposing_grant_0",
+        "opposing_grant_1",
+        "empty_opponent_0",
+        "empty_opponent_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

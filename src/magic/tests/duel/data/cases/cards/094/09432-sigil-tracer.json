@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Sigil Tracer",
+  "csvid": 9432,
+  "recipes": [
+    {
+      "family": "activated_spell_copy_providers",
+      "version": 2,
+      "params": {
+        "csvid": 9432,
+        "source_cost": "{1}{U}{U}",
+        "whole_clauses": [
+          "{1}{U}, Tap two untapped Wizards you control: Copy target instant or sorcery spell. You may choose new targets for the copy."
+        ],
+        "model": "paid_provider_pending_spell_copy_control"
+      },
+      "oracle_text": "{1}{U}, Tap two untapped Wizards you control: Copy target instant or sorcery spell. You may choose new targets for the copy.",
+      "variants": [
+        "two_wizards_0",
+        "enemy_wizard_0",
+        "nonwizard_0",
+        "tapped_wizard_0",
+        "short_color_0",
+        "short_generic_0",
+        "source_removed_0",
+        "replay_0",
+        "two_wizards_1",
+        "enemy_wizard_1",
+        "nonwizard_1",
+        "tapped_wizard_1",
+        "short_color_1",
+        "short_generic_1",
+        "source_removed_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

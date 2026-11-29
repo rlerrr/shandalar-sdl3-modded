@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10594,
+  "card": "Lethargy Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10594,
+        "printed_cost": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If three or more creatures are attacking, you may pay {U} rather than pay this spell's mana cost.\nAttacking creatures get -3/-0 until end of turn.",
+        "keywords": []
+      },
+      "oracle_text": "If three or more creatures are attacking, you may pay {U} rather than pay this spell's mana cost.\nAttacking creatures get -3/-0 until end of turn.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "two_attackers_0",
+        "two_attackers_1",
+        "own_attackers_0",
+        "own_attackers_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

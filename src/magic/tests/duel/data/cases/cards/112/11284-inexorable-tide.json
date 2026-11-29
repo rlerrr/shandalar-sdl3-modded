@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Inexorable Tide",
+  "csvid": 11284,
+  "recipes": [
+    {
+      "family": "proliferate_counter_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11284,
+        "source_cost": "{3}{U}{U}",
+        "whole_clauses": [
+          "Whenever you cast a spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+        ],
+        "model": "paid_proliferate_each_existing_kind_real_counter_creation"
+      },
+      "oracle_text": "Whenever you cast a spell, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "variants": [
+        "loyalty_0",
+        "none_0",
+        "opponent_spell_0",
+        "countered_witness_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "none_1",
+        "opponent_spell_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

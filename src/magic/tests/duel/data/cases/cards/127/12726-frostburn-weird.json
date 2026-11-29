@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Frostburn Weird",
+  "csvid": 12726,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 12726,
+        "pump": {
+          "delta": [
+            1,
+            -1
+          ],
+          "mana": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "printed_cost": "{U/R}"
+        }
+      },
+      "oracle_text": "{U/R}: This creature gets +1/-1 until end of turn.",
+      "variants": [
+        "blue_0",
+        "blue_1",
+        "red_0",
+        "red_1",
+        "repeat_0",
+        "repeat_1",
+        "lethal_shrink_0",
+        "lethal_shrink_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

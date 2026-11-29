@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Corrupted Conscience",
+  "csvid": 11433,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11433,
+        "printed_cost": "{3}{U}{U}",
+        "model": "continuous_control_and_infect"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "unblocked_0",
+        "blocked_0",
+        "noncombat_player_0",
+        "noncombat_creature_0",
+        "prevented_0",
+        "removed_infect_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "unblocked_1",
+        "blocked_1",
+        "noncombat_player_1",
+        "noncombat_creature_1",
+        "prevented_1",
+        "removed_infect_1"
+      ],
+      "oracle_text": "Enchant creature\nYou control enchanted creature.\nEnchanted creature has infect. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+    }
+  ]
+}

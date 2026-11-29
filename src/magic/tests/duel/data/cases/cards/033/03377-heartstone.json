@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "csvid": 3377,
+  "card": "Heartstone",
+  "recipes": [
+    {
+      "family": "activated_ability_fee_modifier_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3377,
+        "model": "bilateral_creature_minus1_min1",
+        "cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Activated abilities of creatures cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+      "variants": [
+        "paid_0",
+        "existing_0",
+        "existing_1",
+        "new_0",
+        "new_1",
+        "opponent_0",
+        "opponent_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "zero_mana_0",
+        "colored_0",
+        "removed_0",
+        "removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "response_0",
+        "reanimated_0",
+        "stacked_0",
+        "combined_0",
+        "min_one_0"
+      ]
+    }
+  ]
+}

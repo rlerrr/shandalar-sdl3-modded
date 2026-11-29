@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Wirewood Symbiote",
+  "csvid": 6605,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 6605,
+        "oracle_cost": "{G}",
+        "clauses": [
+          "Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn."
+        ],
+        "model": "return_own_elf_once_target_creature"
+      },
+      "oracle_text": "Return an Elf you control to its owner's hand: Untap target creature. Activate only once each turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "once_0",
+        "once_1",
+        "reset_0",
+        "reset_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

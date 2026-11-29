@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 16372,
+  "card": "Fairgrounds Trumpeter",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 16372,
+        "printed_cost": "{2}{G}",
+        "payment": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "ability": "At the beginning of each end step, if a +1/+1 counter was put on a permanent under your control this turn, put a +1/+1 counter on this creature.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each end step, if a +1/+1 counter was put on a permanent under your control this turn, put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_counter_0",
+        "own_counter_1",
+        "foe_counter_0",
+        "foe_counter_1",
+        "source_counter_0",
+        "source_counter_1",
+        "land_counter_0",
+        "land_counter_1",
+        "no_counter_0",
+        "no_counter_1",
+        "next_turn_reset_0",
+        "next_turn_reset_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

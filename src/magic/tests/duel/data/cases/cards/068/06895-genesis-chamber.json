@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Genesis Chamber",
+  "csvid": 6895,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 6895,
+        "printed_cost": "{2}"
+      },
+      "variants": [
+        "entry_0",
+        "opposing_entry_0",
+        "noncreature_0",
+        "tapped_0",
+        "token_entry_0",
+        "token_combat_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "entry_1",
+        "opposing_entry_1",
+        "noncreature_1",
+        "tapped_1",
+        "token_entry_1",
+        "token_combat_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Whenever a nontoken creature enters, if this artifact is untapped, that creature's controller creates a 1/1 colorless Myr artifact creature token."
+    }
+  ]
+}

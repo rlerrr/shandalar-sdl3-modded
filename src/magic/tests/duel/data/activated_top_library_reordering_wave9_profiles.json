@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "sources": {
+    "Sensei's Divining Top": {
+      "oracle": {
+        "oracle_id": "13575cf9-65c1-4861-b21e-eb2155e07766",
+        "name": "Sensei's Divining Top",
+        "oracle_text": "{1}: Look at the top three cards of your library, then put them back in any order.\n{T}: Draw a card, then put this artifact on top of its owner's library.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/314/senseis-divining-top?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1543,
+        "iid": 8491,
+        "name": "Sensei's Divining Top",
+        "handler": "manalinkeh_card_senseis_divining_top",
+        "kind": "card"
+      }
+    },
+    "Elemental Augury": {
+      "oracle": {
+        "oracle_id": "42cffe5d-6e6b-4ac4-b539-36a7b3bc9a65",
+        "name": "Elemental Augury",
+        "oracle_text": "{3}: Look at the top three cards of target player's library, then put them back in any order.",
+        "mana_cost": "{U}{B}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/193/elemental-augury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1910,
+        "iid": 2928,
+        "name": "Elemental Augury",
+        "handler": "manalinkeh_card_elemental_augury",
+        "kind": "card"
+      }
+    },
+    "Soothsaying": {
+      "oracle": {
+        "oracle_id": "517b702a-2c5c-40d7-825e-6c674019b298",
+        "name": "Soothsaying",
+        "oracle_text": "{3}{U}{U}: Shuffle your library.\n{X}: Look at the top X cards of your library, then put them back in any order.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/104/soothsaying?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4612,
+        "iid": 9010,
+        "name": "Soothsaying",
+        "handler": "manalinkeh_card_soothsaying",
+        "kind": "card"
+      }
+    },
+    "Information Dealer": {
+      "oracle": {
+        "oracle_id": "52d10e81-c8ae-44bb-bb83-f4fe737f30d7",
+        "name": "Information Dealer",
+        "oracle_text": "{T}: Look at the top X cards of your library, where X is the number of Wizards on the battlefield, then put them back in any order.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/88/information-dealer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6183,
+        "iid": 4875,
+        "name": "Information Dealer",
+        "handler": "manalinkeh_card_information_dealer",
+        "kind": "card"
+      }
+    },
+    "Descendant of Soramaro": {
+      "oracle": {
+        "oracle_id": "1cf3126e-fbac-4245-beba-3d4eedda24bf",
+        "name": "Descendant of Soramaro",
+        "oracle_text": "{1}{U}: Look at the top X cards of your library, where X is the number of cards in your hand, then put them back in any order.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/33/descendant-of-soramaro?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7626,
+        "iid": 2454,
+        "name": "Descendant of Soramaro",
+        "handler": "manalinkeh_card_descendant_of_soramaro",
+        "kind": "card"
+      }
+    },
+    "Gilt-Leaf Seer": {
+      "oracle": {
+        "oracle_id": "eab27405-f590-40b7-ad7c-0e6c52410c0a",
+        "name": "Gilt-Leaf Seer",
+        "oracle_text": "{G}, {T}: Look at the top two cards of your library, then put them back in any order.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddr/11/gilt-leaf-seer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9154,
+        "iid": 3901,
+        "name": "Gilt-Leaf Seer",
+        "handler": "manalinkeh_card_gilt_leaf_seer",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Seal of Primordium": {
+      "oracle": {
+        "oracle_id": "f14dbb39-c9f9-4f64-b22a-38dba28f5b1e",
+        "name": "Seal of Primordium",
+        "oracle_text": "Sacrifice this enchantment: Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/228/seal-of-primordium?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8843,
+        "iid": 8396,
+        "name": "Seal of Primordium",
+        "handler": "manalinkeh_card_seal_of_primordium",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole pinned source/witness Oracle and registry; substantive live primary audits from frozen proposal, including active champions_of_kamigawa Top rather than deferred artifacts.c.",
+    "Real paid legal-main source entry and printed activated fees, actual modal DIALOG/X/player target choices. Source-qualified human0 rearrange_top_x moves each actual selected card to front; Done commits the current order.",
+    "AI1 has no reorder selector. Equivalent target prefix cards plus independent payment/owner/count/suffix/source receipts avoid arbitrary AI-order or hidden visibility claims.",
+    "Independent Top T draw and same source owner-top, Soothsaying3UU shuffle count/multiset, global both-controller Wizard3 after actual source maturity, and actual own-hand3 after source payment.",
+    "Sparse8 controls across5 pilots only. Full matrix and Gilt-Leaf Seer9154 follower remain held until root calibration; singleton informational ACK/conditional count and original unsupported drafts remain explicit.",
+    "Strict consumed choices, snapshot replay, explicit stable serialization and five fresh seeded/unforced production generation checks. No runtime/live edits or source-only Known."
+  ]
+}

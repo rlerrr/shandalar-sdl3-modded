@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Scroll of Avacyn",
+  "csvid": 12458,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 12458,
+        "printed_mana": "{1}",
+        "rules": "{1}, Sacrifice this artifact: Draw a card. If you control an Angel, you gain 5 life."
+      },
+      "oracle_text": "{1}, Sacrifice this artifact: Draw a card. If you control an Angel, you gain 5 life.",
+      "variants": [
+        "no_angel_0",
+        "no_angel_1",
+        "own_angel_0",
+        "own_angel_1",
+        "enemy_angel_0",
+        "enemy_angel_1",
+        "unfunded_0",
+        "unfunded_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Treva, the Renewer",
+  "csvid": 5159,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5159,
+        "cost": [
+          3,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Treva deals combat damage to a player, you may pay {2}{W}. If you do, choose a color, then you gain 1 life for each permanent of that color.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "declined_0",
+        "declined_1",
+        "unaffordable_0",
+        "unaffordable_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Illusory Gains",
+  "csvid": 14939,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14939,
+        "printed_cost": "{3}{U}{U}",
+        "model": "continuous_control_opponent_entry_retarget"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "opponent_entry_0",
+        "own_entry_0",
+        "noncreature_entry_0",
+        "two_entries_0",
+        "shroud_entry_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "opponent_entry_1",
+        "own_entry_1",
+        "noncreature_entry_1",
+        "two_entries_1",
+        "shroud_entry_1"
+      ],
+      "oracle_text": "Enchant creature\nYou control enchanted creature.\nWhenever a creature an opponent controls enters, attach this Aura to that creature."
+    }
+  ]
+}

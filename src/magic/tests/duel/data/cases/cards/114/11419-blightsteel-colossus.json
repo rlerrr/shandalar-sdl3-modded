@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Blightsteel Colossus",
+  "csvid": 11419,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11419,
+        "printed_cost": "{12}",
+        "whole_clauses": [
+          "Trample, infect, indestructible",
+          "If Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "Trample, infect, indestructible\nIf Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "exiled_hand_0",
+        "indestructible_0",
+        "lethal_damage_0",
+        "trample_0",
+        "fogged_0",
+        "exiled_battlefield_0",
+        "borrowed_sacrifice_0",
+        "infect_counters_0",
+        "replacement_not_death_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 6973,
+  "card": "Talon of Pain",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6973,
+        "printed_cost": "{4}"
+      },
+      "oracle_text": "Whenever a source you control other than this artifact deals damage to an opponent, put a charge counter on this artifact.\n{X}, {T}, Remove X charge counters from this artifact: It deals X damage to any target.",
+      "variants": [
+        "one_0",
+        "two_0",
+        "own_damage_0",
+        "foe_damage_0",
+        "creature_damage_0",
+        "zero_0",
+        "countered_0",
+        "one_1",
+        "two_1",
+        "own_damage_1",
+        "foe_damage_1",
+        "creature_damage_1",
+        "zero_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

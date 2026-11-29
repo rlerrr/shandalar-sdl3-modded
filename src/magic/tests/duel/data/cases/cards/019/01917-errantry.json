@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Errantry",
+  "csvid": 1917,
+  "recipes": [
+    {
+      "family": "attachment_attack_and_block_requirements",
+      "version": 2,
+      "params": {
+        "csvid": 1917,
+        "printed_cost": "{1}{R}",
+        "model": "alone_declaration"
+      },
+      "variants": [
+        "alone_declaration_0",
+        "alone_declaration_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "other_first_0",
+        "other_first_1",
+        "host_omitted_0",
+        "host_omitted_1",
+        "fresh_sick_0",
+        "fresh_sick_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+0 and can only attack alone."
+    }
+  ]
+}

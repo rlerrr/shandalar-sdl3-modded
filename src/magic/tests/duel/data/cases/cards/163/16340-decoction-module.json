@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Decoction Module",
+  "csvid": 16340,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 16340,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever a creature you control enters, you get {E} (an energy counter).\n{4}, {T}: Return target creature you control to its owner's hand.",
+      "variants": [
+        "creature_entry_0",
+        "creature_entry_1",
+        "foe_entry_0",
+        "foe_entry_1",
+        "bounce_recast_0",
+        "bounce_recast_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

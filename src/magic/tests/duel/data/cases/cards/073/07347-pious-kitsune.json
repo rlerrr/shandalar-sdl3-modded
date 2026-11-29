@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 7347,
+  "card": "Pious Kitsune",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 7347,
+        "printed_cost": "{2}{W}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a devotion counter on this creature. Then if a creature named Eight-and-a-Half-Tails is on the battlefield, you gain 1 life for each devotion counter on this creature.\n{T}, Remove a devotion counter from this creature: You gain 1 life.",
+      "variants": [
+        "alone_0",
+        "own_name_0",
+        "foreign_name_0",
+        "alone_1",
+        "own_name_1",
+        "foreign_name_1"
+      ]
+    }
+  ]
+}

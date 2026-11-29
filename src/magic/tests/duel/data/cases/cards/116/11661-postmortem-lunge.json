@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Postmortem Lunge",
+  "csvid": 11661,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11661,
+        "kind": "phyrexian",
+        "printed_cost": "{X}{B/P}",
+        "control_payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "({B/P} can be paid with either {B} or 2 life.)\nReturn target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "({B/P} can be paid with either {B} or 2 life.)\nReturn target creature card with mana value X from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "life_0",
+        "zero_0",
+        "x_two_0",
+        "cancel_0",
+        "recast_fresh_0"
+      ]
+    }
+  ]
+}

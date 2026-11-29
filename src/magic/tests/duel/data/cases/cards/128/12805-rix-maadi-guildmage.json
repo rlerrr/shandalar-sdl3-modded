@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 12805,
+  "card": "Rix Maadi Guildmage",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 12805,
+        "printed_cost": "{B}{R}",
+        "keywords": [],
+        "activated_lines": [
+          "{B}{R}: Target blocking creature gets -1/-1 until end of turn.",
+          "{B}{R}: Target player who lost life this turn loses 1 life."
+        ]
+      },
+      "oracle_text": "{B}{R}: Target blocking creature gets -1/-1 until end of turn.\n{B}{R}: Target player who lost life this turn loses 1 life.",
+      "variants": [
+        "own_block_0",
+        "own_block_1",
+        "foe_block_0",
+        "foe_block_1",
+        "life_own_0",
+        "life_own_1",
+        "life_foe_0",
+        "life_foe_1",
+        "life_reset_0",
+        "life_reset_1"
+      ]
+    }
+  ]
+}

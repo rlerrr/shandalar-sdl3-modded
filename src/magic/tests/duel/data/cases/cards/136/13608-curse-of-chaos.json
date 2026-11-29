@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Curse of Chaos",
+  "csvid": 13608,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13608,
+        "mana_cost": "{2}{R}",
+        "mechanism": "enchanted_player_attack_discard_draw"
+      },
+      "oracle_text": "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking player may discard a card. If the player does, they draw a card.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "wrong_player_0",
+        "wrong_player_1",
+        "decline_0",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

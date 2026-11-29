@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Ghostway",
+  "csvid": 8058,
+  "recipes": [
+    {
+      "family": "next_end_step_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 8058,
+        "kind": "all_creatures",
+        "printed_cost": "{2}{W}",
+        "instant": true,
+        "targeted": false,
+        "target_controller": "untargeted_own",
+        "minimum": 0,
+        "maximum": null,
+        "return_control": "owner",
+        "return_when": "beginning_of_next_end_step",
+        "return_counter": 0,
+        "clauses": [
+          "Exile each creature you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Exile each creature you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "borrowed_0",
+        "reset_0",
+        "offturn_1",
+        "tokens_0",
+        "simultaneous_0",
+        "reverse_1",
+        "attachments_0",
+        "empty_0",
+        "fresh_0"
+      ]
+    }
+  ]
+}

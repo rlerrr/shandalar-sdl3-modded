@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 17150,
+  "card": "Hollow One",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 17150,
+        "cost": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cycling_cost": "{2}",
+        "cycling_payment": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "oracle_text": "This spell costs {2} less to cast for each card you've cycled or discarded this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "keywords": [
+          "Cycling"
+        ],
+        "power": "4",
+        "toughness": "4"
+      },
+      "oracle_text": "This spell costs {2} less to cast for each card you've cycled or discarded this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "cancel_0",
+        "repeat_0",
+        "offturn_0",
+        "plain_discard_0",
+        "reducer_0",
+        "short_0",
+        "short_1",
+        "discard_history_0",
+        "foe_discard_0",
+        "two_history_0",
+        "three_history_0",
+        "history_reset_0"
+      ]
+    }
+  ]
+}

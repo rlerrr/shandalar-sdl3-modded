@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Castigate",
+  "csvid": 8032,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8032,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it and exile that card.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "artifact_0",
+        "artifact_1",
+        "land_only_0",
+        "land_only_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "duplicates_0",
+        "duplicates_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

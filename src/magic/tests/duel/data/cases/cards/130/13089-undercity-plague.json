@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 13089,
+  "card": "Undercity Plague",
+  "recipes": [
+    {
+      "family": "encoded_cipher_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 13089,
+        "printed_cost": "{4}{B}{B}",
+        "payment": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Target player loses 1 life, discards a card, then sacrifices a permanent of their choice.\nCipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+        "keywords": [
+          "Cipher"
+        ],
+        "colors": [
+          "B"
+        ]
+      },
+      "oracle_text": "Target player loses 1 life, discards a card, then sacrifices a permanent of their choice.\nCipher (Then you may exile this spell card encoded on a creature you control. Whenever that creature deals combat damage to a player, its controller may cast a copy of the encoded card without paying its mana cost.)",
+      "variants": [
+        "encode_0",
+        "decline_0",
+        "decline_1",
+        "counter_0",
+        "counter_1",
+        "decline_copy_0",
+        "no_host_0",
+        "no_host_1",
+        "empty_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Ruthless Cullblade",
+  "csvid": 10824,
+  "recipes": [
+    {
+      "family": "low_life_conditional_creatures",
+      "version": 2,
+      "params": {
+        "csvid": 10824,
+        "printed_cost": "{1}{B}",
+        "whole_clauses": [
+          "This creature gets +2/+1 as long as an opponent has 10 or less life."
+        ],
+        "effect": "opponent_ten_stats",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature gets +2/+1 as long as an opponent has 10 or less life.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "combat_0",
+        "combat_1",
+        "below_0",
+        "below_1",
+        "above_0",
+        "above_1",
+        "opposing_only_0",
+        "opposing_only_1",
+        "late_gain_0",
+        "late_gain_1",
+        "late_loss_0",
+        "late_loss_1",
+        "pending_gain_0",
+        "pending_gain_1",
+        "pending_loss_0",
+        "pending_loss_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_replayed_0",
+        "source_replayed_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_color_0",
+        "short_color_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "humility_0",
+        "humility_1",
+        "control_return_0",
+        "control_return_1",
+        "control_other_life_0",
+        "control_other_life_1",
+        "short_generic_0",
+        "short_generic_1",
+        "red_block_0",
+        "red_block_1"
+      ]
+    }
+  ]
+}

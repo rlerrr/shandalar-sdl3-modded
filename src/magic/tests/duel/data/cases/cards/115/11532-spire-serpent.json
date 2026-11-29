@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Spire Serpent",
+  "csvid": 11532,
+  "recipes": [
+    {
+      "family": "conditional_defender_attack_composition",
+      "version": 2,
+      "params": {
+        "csvid": 11532,
+        "mana_cost": "{4}{U}",
+        "printed_type": "Creature — Serpent",
+        "power": 3,
+        "toughness": 5,
+        "condition": "owned_artifacts_three"
+      },
+      "oracle_text": "Defender\nMetalcraft — As long as you control three or more artifacts, this creature gets +2/+2 and can attack as though it didn't have defender.",
+      "variants": [
+        "metalcraft_0",
+        "metalcraft_1",
+        "baseline_0",
+        "baseline_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "source_block_0",
+        "source_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "two_artifacts_0",
+        "two_artifacts_1",
+        "foe_artifacts_0",
+        "foe_artifacts_1",
+        "artifact_leaves_0",
+        "artifact_leaves_1",
+        "tapped_artifact_0",
+        "tapped_artifact_1",
+        "removed_after_attack_0",
+        "removed_after_attack_1"
+      ]
+    }
+  ]
+}

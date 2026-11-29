@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Steel of the Godhead",
+  "csvid": 9686,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 9686,
+        "printed_cost": "{2}{W/U}",
+        "model": "white_lifelink_blue_unblockable"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "pay_other_0",
+        "blue_0",
+        "both_0",
+        "neither_0",
+        "white_lifelink_0",
+        "foreign_lifelink_0",
+        "blue_unblockable_0",
+        "both_unblockable_0",
+        "white_blockable_0",
+        "recolor_0",
+        "noncombat_lifelink_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "pay_other_1",
+        "blue_1",
+        "both_1",
+        "neither_1",
+        "white_lifelink_1",
+        "foreign_lifelink_1",
+        "blue_unblockable_1",
+        "both_unblockable_1",
+        "white_blockable_1",
+        "recolor_1",
+        "noncombat_lifelink_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is white, it gets +1/+1 and has lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)\nAs long as enchanted creature is blue, it gets +1/+1 and can't be blocked."
+    }
+  ]
+}

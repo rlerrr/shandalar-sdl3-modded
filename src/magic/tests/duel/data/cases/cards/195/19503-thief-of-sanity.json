@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Thief of Sanity",
+  "csvid": 19503,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19503,
+        "cost": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, look at the top three cards of that player's library, exile one of them face down, then put the rest into their graveyard. You may cast that card for as long as it remains exiled, and mana of any type can be spent to cast that spell.",
+      "variants": [
+        "foreign_permission_0",
+        "foreign_permission_1",
+        "source_left_0",
+        "source_left_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

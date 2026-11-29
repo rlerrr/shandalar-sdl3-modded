@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Minamo Scrollkeeper",
+  "csvid": 7695,
+  "recipes": [
+    {
+      "family": "maximum_hand_size_static_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7695,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Defender\nYour maximum hand size is increased by one.",
+      "variants": [
+        "limit_1",
+        "at_limit_1",
+        "below_limit_1",
+        "opponent_scope_0",
+        "source_lost_1",
+        "two_sources_1",
+        "defender_attack_0",
+        "defender_attack_1",
+        "defender_block_0",
+        "defender_block_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

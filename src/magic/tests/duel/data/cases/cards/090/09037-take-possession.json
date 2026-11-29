@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Take Possession",
+  "csvid": 9037,
+  "recipes": [
+    {
+      "family": "aura_controller_role_rules",
+      "version": 2,
+      "params": {
+        "csvid": 9037,
+        "printed_cost": "{5}{U}{U}",
+        "whole_clauses": [
+          "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)",
+          "Enchant permanent",
+          "You control enchanted permanent."
+        ],
+        "control_model": "paid_aura_controller_roles"
+      },
+      "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nEnchant permanent\nYou control enchanted permanent.",
+      "variants": [
+        "paid_role_0",
+        "split_spell_0",
+        "split_ability_0",
+        "split_mana_0",
+        "trigger_counter_0",
+        "remove_aura_0",
+        "short_blue_0",
+        "replay_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "shroud_rejected_0",
+        "hexproof_rejected_0",
+        "host_bounced_0",
+        "host_killed_0",
+        "cleanup_0",
+        "aura_control_change_0",
+        "own_host_0",
+        "artifact_host_0",
+        "land_host_0",
+        "enchantment_host_0"
+      ]
+    }
+  ]
+}

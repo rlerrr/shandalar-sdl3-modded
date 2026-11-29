@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Rowen",
+  "csvid": 2772,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2772,
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Reveal the first card you draw each turn. Whenever you reveal a basic land card this way, draw a card.",
+      "variants": [
+        "basic_first_0",
+        "basic_first_1",
+        "nonbasic_first_0",
+        "nonbasic_first_1",
+        "nonland_first_0",
+        "nonland_first_1",
+        "second_same_turn_0",
+        "second_same_turn_1",
+        "reset_next_turn_0",
+        "reset_next_turn_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

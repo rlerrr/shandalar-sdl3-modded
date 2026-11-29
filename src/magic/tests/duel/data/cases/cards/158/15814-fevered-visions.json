@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 15814,
+  "card": "Fevered Visions",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 15814,
+        "printed_cost": "{1}{U}{R}",
+        "payment": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, that player draws a card. If the player is your opponent and has four or more cards in hand, this enchantment deals 2 damage to that player.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, that player draws a card. If the player is your opponent and has four or more cards in hand, this enchantment deals 2 damage to that player.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foe_three_0",
+        "foe_three_1",
+        "foe_two_0",
+        "foe_two_1",
+        "own_four_0",
+        "own_four_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Hero of Goma Fada",
+  "csvid": 15349,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15349,
+        "mana_cost": "{4}{W}",
+        "printed_type": "Creature — Human Knight Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain indestructible until end of turn.",
+      "variants": [
+        "team_indestructible_0",
+        "team_indestructible_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_late_0",
+        "nonally_late_1",
+        "opposing_ally_0",
+        "opposing_ally_1",
+        "source_departed_0",
+        "source_departed_1",
+        "source_destroy_0",
+        "source_destroy_1",
+        "team_damage_0",
+        "team_damage_1",
+        "expires_0",
+        "expires_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

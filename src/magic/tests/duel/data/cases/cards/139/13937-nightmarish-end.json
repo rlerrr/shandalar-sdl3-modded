@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Nightmarish End",
+  "csvid": 13937,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 13937,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Target creature gets -X/-X until end of turn, where X is the number of cards in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "zero_count_0",
+        "zero_count_1",
+        "own_target_0",
+        "own_target_1",
+        "resolution_draw_0",
+        "resolution_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "target_lost_0",
+        "target_lost_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

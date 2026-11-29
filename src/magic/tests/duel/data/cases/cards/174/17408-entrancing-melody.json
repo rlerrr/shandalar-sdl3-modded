@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Entrancing Melody",
+  "csvid": 17408,
+  "recipes": [
+    {
+      "family": "permanent_control_acquisition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 17408,
+        "source_cost": "{X}{U}{U}",
+        "whole_clauses": [
+          "Gain control of target creature with mana value X."
+        ],
+        "model": "paid_control_acquisition_typed_cost_and_rider"
+      },
+      "oracle_text": "Gain control of target creature with mana value X.",
+      "variants": [
+        "equal2_0",
+        "mv0_0",
+        "mv1_0",
+        "mv4_0",
+        "target_bounced_0",
+        "countered_0",
+        "protected_blue_0",
+        "short_blue_0",
+        "cleanup_0",
+        "replay_0",
+        "own_target_0",
+        "own_hexproof_0",
+        "equal2_1",
+        "mv0_1",
+        "mv1_1",
+        "mv4_1",
+        "target_bounced_1",
+        "countered_1",
+        "protected_blue_1",
+        "short_blue_1",
+        "cleanup_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

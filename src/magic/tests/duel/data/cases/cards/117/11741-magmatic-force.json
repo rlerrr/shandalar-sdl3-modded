@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Magmatic Force",
+  "csvid": 11741,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 11741
+      },
+      "oracle_text": "At the beginning of each upkeep, this creature deals 3 damage to any target.",
+      "variants": [
+        "each_player_0",
+        "each_player_1",
+        "creature_0",
+        "creature_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

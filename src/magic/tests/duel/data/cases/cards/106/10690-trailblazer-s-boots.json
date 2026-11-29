@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Trailblazer's Boots",
+  "csvid": 10690,
+  "recipes": [
+    {
+      "family": "equipment_static_combat_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 10690,
+        "printed_cost": "{2}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "fresh_0",
+        "basic_0",
+        "nonbasic_0",
+        "basic_types_0",
+        "own_only_0",
+        "removed_land_0",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "fresh_1",
+        "basic_1",
+        "nonbasic_1",
+        "basic_types_1",
+        "own_only_1",
+        "removed_land_1"
+      ],
+      "oracle_text": "Equipped creature has nonbasic landwalk. (It can't be blocked as long as defending player controls a nonbasic land.)\nEquip {2}"
+    }
+  ]
+}

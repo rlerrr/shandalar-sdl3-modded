@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Pillar of War",
+  "csvid": 13784,
+  "recipes": [
+    {
+      "family": "conditional_defender_attack_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13784,
+        "mana_cost": "{3}",
+        "printed_type": "Artifact Creature — Golem",
+        "power": 3,
+        "toughness": 3,
+        "condition": "enchanted"
+      },
+      "oracle_text": "Defender\nAs long as this creature is enchanted, it can attack as though it didn't have defender.",
+      "variants": [
+        "enchanted_0",
+        "enchanted_1",
+        "baseline_0",
+        "baseline_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "source_block_0",
+        "source_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "other_aura_0",
+        "other_aura_1",
+        "foe_aura_0",
+        "foe_aura_1",
+        "aura_removed_0",
+        "aura_removed_1",
+        "pacifism_0",
+        "pacifism_1",
+        "removed_after_attack_0",
+        "removed_after_attack_1"
+      ]
+    }
+  ]
+}

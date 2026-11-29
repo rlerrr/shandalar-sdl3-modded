@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Gild",
+  "csvid": 13722,
+  "recipes": [
+    {
+      "family": "targeted_creature_exile_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13722,
+        "kind": "Gold",
+        "printed_cost": "{3}{B}",
+        "normal_mana": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Exile target creature. Create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")"
+        ]
+      },
+      "oracle_text": "Exile target creature. Create a Gold token. (It's an artifact with \"Sacrifice this token: Add one mana of any color.\")",
+      "variants": [
+        "gold_mana_0",
+        "gold_mana_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "gold_black_0",
+        "gold_blue_0",
+        "gold_red_0",
+        "gold_white_0",
+        "gold_tapped_0"
+      ]
+    }
+  ]
+}

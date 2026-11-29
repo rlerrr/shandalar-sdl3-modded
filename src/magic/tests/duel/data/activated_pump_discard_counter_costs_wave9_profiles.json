@@ -1,0 +1,714 @@
+{
+  "sources": {
+    "Cackling Witch": {
+      "oracle": {
+        "oracle_id": "ee608650-410a-4d6b-be6e-63d7955cff39",
+        "name": "Cackling Witch",
+        "oracle_text": "{X}{B}, {T}, Discard a card: Target creature gets +X/+0 until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/119/cackling-witch?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4406,
+        "iid": 1434,
+        "name": "Cackling Witch",
+        "handler": "manalinkeh_card_cackling_witch",
+        "kind": "card"
+      }
+    },
+    "Coral Helm": {
+      "oracle": {
+        "oracle_id": "aa2970c8-f2ea-4e06-8b8f-ec89af0012a0",
+        "name": "Coral Helm",
+        "oracle_text": "{3}, Discard a card at random: Target creature gets +2/+2 until end of turn.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/194/coral-helm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 486,
+        "iid": 1961,
+        "name": "Coral Helm",
+        "handler": "manalinkeh_card_coral_helm",
+        "kind": "card"
+      }
+    },
+    "Fleshgrafter": {
+      "oracle": {
+        "oracle_id": "04b1fb9e-4aef-46d9-b163-f9beff198bad",
+        "name": "Fleshgrafter",
+        "oracle_text": "Discard an artifact card: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/51/fleshgrafter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7057,
+        "iid": 3514,
+        "name": "Fleshgrafter",
+        "handler": "manalinkeh_card_fleshgrafter",
+        "kind": "card"
+      }
+    },
+    "Necratog": {
+      "oracle": {
+        "oracle_id": "9f820f1e-3cd1-4a3e-8d00-194c8a80b296",
+        "name": "Necratog",
+        "oracle_text": "Exile the top creature card of your graveyard: this creature gets +2/+2 until end of turn.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Atog",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wth/76/necratog?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3016,
+        "iid": 6507,
+        "name": "Necratog",
+        "handler": "manalinkeh_card_necratog",
+        "kind": "card"
+      }
+    },
+    "Osai Vultures": {
+      "oracle": {
+        "oracle_id": "65b7a7ca-0e39-4612-9bcd-743bf903544a",
+        "name": "Osai Vultures",
+        "oracle_text": "Flying\nAt the beginning of each end step, if a creature died this turn, put a carrion counter on this creature.\nRemove two carrion counters from this creature: This creature gets +1/+1 until end of turn.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/21/osai-vultures?utm_source=api"
+      },
+      "registry": {
+        "csvid": 736,
+        "iid": 6923,
+        "name": "Osai Vultures",
+        "handler": "manalinkeh_card_osai_vultures",
+        "kind": "card"
+      }
+    },
+    "Pyrewild Shaman": {
+      "oracle": {
+        "oracle_id": "a1e71473-3eba-4d29-87e2-7f14acab2ccd",
+        "name": "Pyrewild Shaman",
+        "oracle_text": "Bloodrush — {1}{R}, Discard this card: Target attacking creature gets +3/+1 until end of turn.\nWhenever one or more creatures you control deal combat damage to a player, if this card is in your graveyard, you may pay {3}. If you do, return this card to your hand.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Goblin Shaman",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [
+          "Bloodrush"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/144/pyrewild-shaman?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13198,
+        "iid": 7513,
+        "name": "Pyrewild Shaman",
+        "handler": "manalinkeh_card_pyrewild_shaman",
+        "kind": "card"
+      }
+    },
+    "Quillspike": {
+      "oracle": {
+        "oracle_id": "b8c748ed-7ba2-4f92-a9de-5080382c2fc2",
+        "name": "Quillspike",
+        "oracle_text": "{B/G}, Remove a -1/-1 counter from a creature you control: This creature gets +3/+3 until end of turn.",
+        "mana_cost": "{2}{B/G}",
+        "type_line": "Creature — Beast",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/126/quillspike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9850,
+        "iid": 7561,
+        "name": "Quillspike",
+        "handler": "manalinkeh_card_quillspike",
+        "kind": "card"
+      }
+    },
+    "Retribution of the Ancients": {
+      "oracle": {
+        "oracle_id": "550b8bee-1773-427b-b300-aaceff243e11",
+        "name": "Retribution of the Ancients",
+        "oracle_text": "{B}, Remove X +1/+1 counters from among creatures you control: Target creature gets -X/-X until end of turn.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/85/retribution-of-the-ancients?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14349,
+        "iid": 7880,
+        "name": "Retribution of the Ancients",
+        "handler": "manalinkeh_card_retribution_of_the_ancients",
+        "kind": "card"
+      }
+    },
+    "Vampire Hounds": {
+      "oracle": {
+        "oracle_id": "0184d74b-e9aa-4b5a-8db0-b15cecbc17fb",
+        "name": "Vampire Hounds",
+        "oracle_text": "Discard a creature card: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/122/vampire-hounds?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3580,
+        "iid": 10454,
+        "name": "Vampire Hounds",
+        "handler": "manalinkeh_card_vampire_hounds",
+        "kind": "card"
+      }
+    },
+    "Void Maw": {
+      "oracle": {
+        "oracle_id": "ad2a1b07-58f5-44c2-92e0-464ea2d45e7e",
+        "name": "Void Maw",
+        "oracle_text": "Trample\nIf another creature would die, exile it instead.\nPut a card exiled with this creature into its owner's graveyard: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Creature — Horror",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/csp/74/void-maw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8468,
+        "iid": 10669,
+        "name": "Void Maw",
+        "handler": "manalinkeh_card_void_maw",
+        "kind": "card"
+      }
+    },
+    "Stromkirk Condemned": {
+      "oracle": {
+        "oracle_id": "67b87332-44e1-4948-9269-5fc8f6107d0e",
+        "name": "Stromkirk Condemned",
+        "oracle_text": "Discard a card: Vampires you control get +1/+1 until end of turn. Activate only once each turn.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Vampire Horror",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/voc/137/stromkirk-condemned?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16203,
+        "iid": 16291,
+        "name": "Stromkirk Condemned",
+        "handler": "manalinkeh_card_stromkirk_condemned",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hunger of the Howlpack": {
+      "oracle": {
+        "oracle_id": "296dee6b-6ec1-4ea4-8dc3-23080dd37646",
+        "name": "Hunger of the Howlpack",
+        "oracle_text": "Put a +1/+1 counter on target creature.\nMorbid — Put three +1/+1 counters on that creature instead if a creature died this turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [
+          "Morbid"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/168/hunger-of-the-howlpack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12212,
+        "iid": 4700,
+        "name": "Hunger of the Howlpack",
+        "handler": "manalinkeh_card_hunger_of_the_howlpack",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Millstone": {
+      "oracle": {
+        "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+        "name": "Millstone",
+        "oracle_text": "{2}, {T}: Target player mills two cards.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/242/millstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 507,
+        "iid": 6116,
+        "name": "Millstone",
+        "handler": "manalinkeh_card_millstone",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Skinrender": {
+      "oracle": {
+        "oracle_id": "c5c225a6-6a5e-4905-9412-dad15ba645b4",
+        "name": "Skinrender",
+        "oracle_text": "When this creature enters, put three -1/-1 counters on target creature.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Phyrexian Zombie",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/86/skinrender?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11360,
+        "iid": 8816,
+        "name": "Skinrender",
+        "handler": "manalinkeh_card_skinrender",
+        "kind": "card"
+      }
+    },
+    "Vampire Hounds": {
+      "oracle": {
+        "oracle_id": "0184d74b-e9aa-4b5a-8db0-b15cecbc17fb",
+        "name": "Vampire Hounds",
+        "oracle_text": "Discard a creature card: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Vampire Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/122/vampire-hounds?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3580,
+        "iid": 10454,
+        "name": "Vampire Hounds",
+        "handler": "manalinkeh_card_vampire_hounds",
+        "kind": "card"
+      }
+    }
+  }
+}

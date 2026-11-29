@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Runaway Carriage",
+  "csvid": 15936,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 15936,
+        "mana_cost": "{4}",
+        "mechanism": "audited_combat_15936"
+      },
+      "oracle_text": "Trample\nWhen this creature attacks or blocks, sacrifice it at end of combat.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "trample_0",
+        "trample_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

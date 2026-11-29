@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Intruder Alarm",
+  "csvid": 1063,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 1063,
+        "printed_cost": "{2}{U}"
+      },
+      "variants": [
+        "entry_0",
+        "opposing_entry_0",
+        "noncreature_0",
+        "own_untap_0",
+        "foe_untap_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "entry_1",
+        "opposing_entry_1",
+        "noncreature_1",
+        "own_untap_1",
+        "foe_untap_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Creatures don't untap during their controllers' untap steps.\nWhenever a creature enters, untap all creatures."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Ogre Slumlord",
+  "csvid": 13020,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13020,
+        "source_cost": "{3}{B}{B}",
+        "whole_clauses": [
+          "Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.",
+          "Rats you control have deathtouch."
+        ],
+        "model": "other_nontoken_death_optional_rat_and_deathtouch"
+      },
+      "oracle_text": "Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.\nRats you control have deathtouch.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "token_death_0",
+        "token_death_1",
+        "source_death_0",
+        "source_death_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "replay_0",
+        "replay_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

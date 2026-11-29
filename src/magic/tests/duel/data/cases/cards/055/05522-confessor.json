@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Confessor",
+  "csvid": 5522,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5522,
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Whenever a player discards a card, you may gain 1 life.",
+      "variants": [
+        "own_discard_0",
+        "own_discard_1",
+        "opponent_discard_0",
+        "opponent_discard_1",
+        "two_cards_0",
+        "two_cards_1",
+        "own_cycle_0",
+        "own_cycle_1",
+        "opponent_cycle_0",
+        "opponent_cycle_1",
+        "empty_target_0",
+        "empty_target_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

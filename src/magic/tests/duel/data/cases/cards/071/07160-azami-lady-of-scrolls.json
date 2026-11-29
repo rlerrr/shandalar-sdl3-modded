@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Azami, Lady of Scrolls",
+  "csvid": 7160,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7160,
+        "mana_cost": "{2}{U}{U}{U}"
+      },
+      "oracle_text": "Tap an untapped Wizard you control: Draw a card.",
+      "variants": [
+        "self_wizard_0",
+        "self_wizard_1",
+        "other_wizard_0",
+        "other_wizard_1",
+        "two_wizards_0",
+        "two_wizards_1",
+        "foe_wizard_0",
+        "foe_wizard_1",
+        "nonwizard_0",
+        "nonwizard_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

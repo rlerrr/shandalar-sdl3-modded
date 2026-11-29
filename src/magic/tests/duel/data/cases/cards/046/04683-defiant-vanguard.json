@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 4683,
+  "card": "Defiant Vanguard",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 4683,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.\n{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "When this creature blocks, at end of combat, destroy it and all creatures it blocked this turn.\n{5}, {T}: Search your library for a Rebel permanent card with mana value 4 or less, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "below_0",
+        "below_1",
+        "boundary_0",
+        "boundary_1",
+        "no_match_0",
+        "no_match_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1",
+        "defend_0",
+        "defend_1",
+        "attack_0",
+        "attack_1"
+      ]
+    }
+  ]
+}

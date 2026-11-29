@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 11790,
+  "card": "Chandra, the Firebrand",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 11790,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "starting_loyalty": 3,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Chandra deals 1 damage to any target.",
+          "−2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+          "−6: Chandra deals 6 damage to each of up to six targets."
+        ]
+      },
+      "oracle_text": "+1: Chandra deals 1 damage to any target.\n−2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\n−6: Chandra deals 6 damage to each of up to six targets.",
+      "variants": [
+        "ping_player_0",
+        "ping_player_1",
+        "ping_creature_0",
+        "ping_creature_1",
+        "copy_next_0",
+        "copy_next_1",
+        "copy_expiry_0",
+        "copy_expiry_1",
+        "ultimate_0",
+        "ultimate_1",
+        "ultimate_zero_0"
+      ]
+    }
+  ]
+}

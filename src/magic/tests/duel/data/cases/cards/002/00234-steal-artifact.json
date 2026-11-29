@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Steal Artifact",
+  "csvid": 234,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 234,
+        "printed_cost": "{2}{U}{U}",
+        "model": "artifact_continuous_control"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "artifact_ability_0",
+        "artifact_creature_0",
+        "nontap_ability_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "artifact_ability_1",
+        "artifact_creature_1",
+        "nontap_ability_1"
+      ],
+      "oracle_text": "Enchant artifact\nYou control enchanted artifact."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Blade of the Bloodchief",
+  "csvid": 10505,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10505,
+        "source_cost": "{1}",
+        "whole_clauses": [
+          "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.",
+          "Equip {1}"
+        ],
+        "model": "whole_death_reward_10505"
+      },
+      "oracle_text": "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.\nEquip {1}",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "vampire_0",
+        "vampire_1",
+        "unattached_0",
+        "unattached_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

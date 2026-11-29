@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Hollow Specter",
+  "csvid": 6398,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6398,
+        "cost": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may pay {X}. If you do, that player reveals X cards from their hand and you choose one of them. That player discards that card.",
+      "variants": [
+        "reveal_two_0",
+        "reveal_two_1",
+        "reveal_one_0",
+        "reveal_one_1",
+        "zero_0",
+        "zero_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

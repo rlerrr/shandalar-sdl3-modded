@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 8670,
+  "card": "Snapback",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8670,
+        "printed_cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "You may exile a blue card from your hand rather than pay this spell's mana cost.\nReturn target creature to its owner's hand.",
+        "keywords": []
+      },
+      "oracle_text": "You may exile a blue card from your hand rather than pay this spell's mana cost.\nReturn target creature to its owner's hand.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "own_target_0",
+        "own_target_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "wrong_pitch_0",
+        "wrong_pitch_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

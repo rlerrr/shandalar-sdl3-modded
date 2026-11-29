@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Crib Swap",
+  "csvid": 9103,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9103,
+        "source_cost": "{2}{W}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Exile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nExile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling.",
+      "variants": [
+        "foreign_token_0",
+        "own_token_0",
+        "indestructible_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "token_dies_0",
+        "replay_0",
+        "foreign_token_1",
+        "own_token_1",
+        "indestructible_1",
+        "lost_target_1",
+        "countered_1",
+        "short_1",
+        "token_dies_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

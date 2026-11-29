@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "csvid": 8537,
+  "card": "Evangelize",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 8537,
+        "printed_cost": "{4}{W}",
+        "payment": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "buyback_cost": "{2}{W}{W}",
+        "buyback_payment": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "Buyback {2}{W}{W} (You may pay an additional {2}{W}{W} as you cast this spell. If you do, put this card into your hand as it resolves.)\nGain control of target creature of an opponent's choice they control.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "W"
+        ]
+      },
+      "oracle_text": "Buyback {2}{W}{W} (You may pay an additional {2}{W}{W} as you cast this spell. If you do, put this card into your hand as it resolves.)\nGain control of target creature of an opponent's choice they control.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "decline_0",
+        "counter_0",
+        "recast_0",
+        "short_fee_0",
+        "normal_1",
+        "choice_1",
+        "owner_return_0",
+        "wrong_color_fee_0"
+      ]
+    }
+  ]
+}

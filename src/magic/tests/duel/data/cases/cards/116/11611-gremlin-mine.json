@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Gremlin Mine",
+  "csvid": 11611,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 11611,
+        "printed_mana": "{1}",
+        "rules": "{1}, {T}, Sacrifice this artifact: It deals 4 damage to target artifact creature.\n{1}, {T}, Sacrifice this artifact: Remove up to four charge counters from target noncreature artifact."
+      },
+      "oracle_text": "{1}, {T}, Sacrifice this artifact: It deals 4 damage to target artifact creature.\n{1}, {T}, Sacrifice this artifact: Remove up to four charge counters from target noncreature artifact.",
+      "variants": [
+        "artifact_survive_0",
+        "artifact_survive_1",
+        "remove_five_0",
+        "remove_five_1",
+        "remove_zero_0",
+        "remove_zero_1",
+        "partial_human_0",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

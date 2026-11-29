@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Cunning Strike",
+  "csvid": 14533,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 14533,
+        "source_cost": "{3}{U}{R}",
+        "whole_clauses": [
+          "Cunning Strike deals 2 damage to target creature and 2 damage to target player or planeswalker.",
+          "Draw a card."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Cunning Strike deals 2 damage to target creature and 2 damage to target player or planeswalker.\nDraw a card.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "own_creature_0",
+        "own_creature_1",
+        "lethal_0",
+        "lethal_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "lost_walker_0",
+        "lost_walker_1",
+        "lost_all_0",
+        "lost_all_1",
+        "no_creature_0",
+        "no_creature_1",
+        "offturn_0",
+        "offturn_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

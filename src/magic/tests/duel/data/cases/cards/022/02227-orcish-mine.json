@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Orcish Mine",
+  "csvid": 2227,
+  "recipes": [
+    {
+      "family": "aura_upkeep_and_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 2227,
+        "printed_cost": "{1}{R}{R}",
+        "model": "three_ore_owner_upkeep_or_land_tap_threshold"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "first_two_0",
+        "third_tap_0",
+        "three_upkeeps_0",
+        "mixed_threshold_0",
+        "host_upkeep_not_owner_0",
+        "already_tapped_0",
+        "untap_only_0",
+        "other_tap_0",
+        "prevented_last_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "first_two_1",
+        "third_tap_1",
+        "three_upkeeps_1",
+        "mixed_threshold_1",
+        "host_upkeep_not_owner_1",
+        "already_tapped_1",
+        "untap_only_1",
+        "other_tap_1",
+        "prevented_last_1"
+      ],
+      "oracle_text": "Enchant land\nThis Aura enters with three ore counters on it.\nAt the beginning of your upkeep and whenever enchanted land becomes tapped, remove an ore counter from this Aura.\nWhen the last ore counter is removed from this Aura, destroy enchanted land and this Aura deals 2 damage to that land's controller."
+    }
+  ]
+}

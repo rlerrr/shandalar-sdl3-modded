@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Gleam of Battle",
+  "csvid": 13152,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13152,
+        "mana_cost": "{4}{R}{W}",
+        "keywords": [],
+        "mechanism": "audited_13152"
+      },
+      "oracle_text": "Whenever a creature you control attacks, put a +1/+1 counter on it.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "resting_0",
+        "resting_1",
+        "source_removed_0",
+        "source_removed_1",
+        "two_combats_0",
+        "two_combats_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

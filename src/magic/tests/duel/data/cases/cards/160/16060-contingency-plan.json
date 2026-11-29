@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Contingency Plan",
+  "csvid": 16060,
+  "recipes": [
+    {
+      "family": "library_prefix_ordering_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16060,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Surveil 5. (Look at the top five cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)"
+        ],
+        "model": "real_bounded_library_prefix_order_selection_and_printed_riders"
+      },
+      "oracle_text": "Surveil 5. (Look at the top five cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "split_0",
+        "split_1",
+        "all_grave_0",
+        "all_grave_1",
+        "keep_all_0",
+        "keep_all_1",
+        "keyword_own_0",
+        "keyword_own_1",
+        "keyword_foe_0",
+        "short_library_0",
+        "short_library_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

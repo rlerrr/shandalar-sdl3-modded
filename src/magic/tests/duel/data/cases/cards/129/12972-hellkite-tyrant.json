@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Hellkite Tyrant",
+  "csvid": 12972,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 12972,
+        "mana_cost": "{4}{R}{R}"
+      },
+      "oracle_text": "Flying, trample\nWhenever this creature deals combat damage to a player, gain control of all artifacts that player controls.\nAt the beginning of your upkeep, if you control twenty or more artifacts, you win the game.",
+      "variants": [
+        "nineteen_0",
+        "nineteen_1",
+        "twenty_0",
+        "twenty_1",
+        "combat_theft_0",
+        "combat_theft_1",
+        "flying_trample_0",
+        "flying_trample_1"
+      ]
+    }
+  ]
+}

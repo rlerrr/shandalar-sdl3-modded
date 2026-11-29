@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Carnifex Demon",
+  "csvid": 11219,
+  "recipes": [
+    {
+      "family": "negative_counter_entry_activations",
+      "version": 2,
+      "params": {
+        "csvid": 11219,
+        "printed_cost": "{4}{B}{B}",
+        "whole_clauses": [
+          "Flying",
+          "This creature enters with two -1/-1 counters on it.",
+          "{B}, Remove a -1/-1 counter from this creature: Put a -1/-1 counter on each other creature."
+        ],
+        "effect": "global_minus",
+        "printed_keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nThis creature enters with two -1/-1 counters on it.\n{B}, Remove a -1/-1 counter from this creature: Put a -1/-1 counter on each other creature.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "source_removed_pending_0",
+        "source_removed_pending_1",
+        "deplete_0",
+        "deplete_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "flying_0",
+        "flying_1",
+        "tapped_activate_0",
+        "tapped_activate_1",
+        "shrouded_other_0",
+        "shrouded_other_1"
+      ]
+    }
+  ]
+}

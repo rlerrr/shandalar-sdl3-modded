@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Blightcaster",
+  "csvid": 13264,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "blightcaster",
+        "csvid": 13264,
+        "printed": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever you cast an enchantment spell, you may have target creature get -2/-2 until end of turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "lethal_0",
+        "lethal_1",
+        "cleanup_0",
+        "cleanup_1",
+        "decline_target_0"
+      ]
+    }
+  ]
+}

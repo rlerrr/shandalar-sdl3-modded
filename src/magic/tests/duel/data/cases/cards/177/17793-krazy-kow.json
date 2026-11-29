@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Krazy Kow",
+  "csvid": 17793,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 17793,
+        "printed_mana": "{3}{R}",
+        "rules": "At the beginning of your upkeep, roll a six-sided die. If you a roll a 1, sacrifice this creature and it deals 3 damage to each creature and each player."
+      },
+      "oracle_text": "At the beginning of your upkeep, roll a six-sided die. If you a roll a 1, sacrifice this creature and it deals 3 damage to each creature and each player.",
+      "variants": [
+        "roll_one_0",
+        "roll_other_0",
+        "opposing_upkeep_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Equestrian Skill",
+  "csvid": 15805,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 15805,
+        "printed_cost": "{3}{G}",
+        "model": "Human_trample"
+      },
+      "variants": [
+        "Human_trample_0",
+        "Human_trample_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "nonHuman_0",
+        "nonHuman_1",
+        "changeling_0",
+        "changeling_1",
+        "removed_combat_0",
+        "removed_combat_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3.\nAs long as enchanted creature is a Human, it has trample."
+    }
+  ]
+}

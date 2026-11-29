@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Rain of Filth",
+  "csvid": 3862,
+  "recipes": [
+    {
+      "family": "granted_mana_ability_scope_rules",
+      "version": 2,
+      "params": {
+        "csvid": 3862,
+        "printed_cost": "{B}",
+        "whole_clauses": [
+          "Until end of turn, lands you control gain \"Sacrifice this land: Add {B}.\""
+        ],
+        "effect": "own_current_lands_sacrifice_b_until_eot",
+        "printed_keywords": []
+      },
+      "oracle_text": "Until end of turn, lands you control gain \"Sacrifice this land: Add {B}.\"",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "paid_0",
+        "paid_1",
+        "countered_0",
+        "countered_1",
+        "direct_0",
+        "direct_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "multiple_costs_0",
+        "offturn_0",
+        "offturn_1",
+        "expired_0",
+        "expired_1",
+        "land_before_0",
+        "land_before_1",
+        "land_after_0",
+        "land_after_1",
+        "land_acquired_0",
+        "land_acquired_1",
+        "land_replayed_0",
+        "land_replayed_1",
+        "transport_control_0",
+        "transport_control_1",
+        "suppression_0",
+        "suppression_1",
+        "damping_0",
+        "damping_1",
+        "heartstone_0",
+        "heartstone_1",
+        "ability_counter_0",
+        "ability_counter_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Spectral Prison",
+  "csvid": 12474,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12474,
+        "mana_cost": "{1}{U}",
+        "printed_type": "Enchantment — Aura",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature becomes the target of a spell, sacrifice this Aura.",
+      "variants": [
+        "spell_0",
+        "spell_1",
+        "foe_spell_0",
+        "foe_spell_1",
+        "ability_0",
+        "ability_1",
+        "other_target_0",
+        "other_target_1",
+        "aura_target_0",
+        "aura_target_1",
+        "own_untap_0",
+        "own_untap_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

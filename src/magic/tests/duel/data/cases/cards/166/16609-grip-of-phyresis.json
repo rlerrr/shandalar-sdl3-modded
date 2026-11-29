@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Grip of Phyresis",
+  "csvid": 16609,
+  "recipes": [
+    {
+      "family": "permanent_control_acquisition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16609,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Gain control of target Equipment, then create a 0/0 black Phyrexian Germ creature token and attach that Equipment to it."
+        ],
+        "model": "paid_control_acquisition_typed_cost_and_rider"
+      },
+      "oracle_text": "Gain control of target Equipment, then create a 0/0 black Phyrexian Germ creature token and attach that Equipment to it.",
+      "variants": [
+        "germ_0",
+        "own_equipment_0",
+        "bonesplitter_0",
+        "equipment_bounced_0",
+        "equipment_destroyed_0",
+        "no_equipment_0",
+        "target_bounced_0",
+        "countered_0",
+        "short_blue_0",
+        "short_generic_0",
+        "cleanup_0",
+        "replay_0",
+        "reequip_0",
+        "germ_1",
+        "own_equipment_1",
+        "bonesplitter_1",
+        "equipment_bounced_1",
+        "equipment_destroyed_1",
+        "no_equipment_1",
+        "target_bounced_1",
+        "countered_1",
+        "short_blue_1",
+        "short_generic_1",
+        "cleanup_1",
+        "replay_1",
+        "prior_host_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Necrogen Censer",
+  "csvid": 11317,
+  "recipes": [
+    {
+      "family": "finite_counter_resource_activations",
+      "version": 2,
+      "params": {
+        "csvid": 11317,
+        "printed_cost": "{3}",
+        "whole_clauses": [
+          "This artifact enters with two charge counters on it.",
+          "{T}, Remove a charge counter from this artifact: Target player loses 2 life."
+        ],
+        "effect": "charge_life",
+        "printed_keywords": []
+      },
+      "oracle_text": "This artifact enters with two charge counters on it.\n{T}, Remove a charge counter from this artifact: Target player loses 2 life.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "deplete_0",
+        "deplete_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "own_player_0",
+        "own_player_1",
+        "shroud_response_0",
+        "shroud_response_1",
+        "loss_through_prevention_0",
+        "loss_through_prevention_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "ability_countered_0",
+        "ability_countered_1"
+      ]
+    }
+  ]
+}

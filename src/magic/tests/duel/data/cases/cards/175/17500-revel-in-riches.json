@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Revel in Riches",
+  "csvid": 17500,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 17500,
+        "mana_cost": "{4}{B}"
+      },
+      "oracle_text": "Whenever a creature an opponent controls dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAt the beginning of your upkeep, if you control ten or more Treasures, you win the game.",
+      "variants": [
+        "nine_0",
+        "nine_1",
+        "ten_0",
+        "ten_1",
+        "own_death_0",
+        "own_death_1",
+        "treasure_mana_0",
+        "treasure_mana_1"
+      ]
+    }
+  ]
+}

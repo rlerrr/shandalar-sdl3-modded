@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Mardu Ascendancy",
+  "csvid": 14314,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 14314,
+        "printed_mana": "{R}{W}{B}",
+        "rules": "Whenever a nontoken creature you control attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\nSacrifice this enchantment: Creatures you control get +0/+3 until end of turn."
+      },
+      "oracle_text": "Whenever a nontoken creature you control attacks, create a 1/1 red Goblin creature token that's tapped and attacking.\nSacrifice this enchantment: Creatures you control get +0/+3 until end of turn.",
+      "variants": [
+        "attack_mixed_0",
+        "attack_mixed_1",
+        "team_0",
+        "team_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Freewind Equenaut",
+  "csvid": 8211,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 8211,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nAs long as this creature is enchanted, it has \"{T}: This creature deals 2 damage to target attacking or blocking creature.\"",
+      "variants": [
+        "attacking_0",
+        "attacking_1",
+        "blocking_0",
+        "blocking_1",
+        "unenchanted_0",
+        "unenchanted_1",
+        "other_aura_0",
+        "other_aura_1",
+        "foreign_aura_0",
+        "foreign_aura_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

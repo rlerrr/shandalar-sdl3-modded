@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Creeping Dread",
+  "csvid": 15774,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15774,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, each player discards a card. Each opponent who discarded a card that shares a card type with the card you discarded loses 3 life. (Players reveal the discarded cards simultaneously.)",
+      "variants": [
+        "shared_0",
+        "shared_1",
+        "different_0",
+        "different_1",
+        "multi_type_0",
+        "multi_type_1",
+        "own_empty_0",
+        "own_empty_1",
+        "both_empty_0",
+        "both_empty_1"
+      ]
+    }
+  ]
+}

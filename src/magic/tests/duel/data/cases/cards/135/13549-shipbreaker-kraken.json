@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Shipbreaker Kraken",
+  "csvid": 13549,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13549,
+        "mana_cost": "{4}{U}{U}",
+        "printed_type": "Creature — Kraken",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "{6}{U}{U}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, tap up to four target creatures. Those creatures don't untap during their controllers' untap steps for as long as you control this creature.",
+      "variants": [
+        "zero_targets_0",
+        "zero_targets_1",
+        "one_target_0",
+        "one_target_1",
+        "two_targets_0",
+        "two_targets_1",
+        "four_targets_0",
+        "four_targets_1",
+        "already_tapped_0",
+        "already_tapped_1",
+        "two_untaps_0",
+        "two_untaps_1",
+        "manual_untap_0",
+        "manual_untap_1",
+        "target_returned_0",
+        "target_returned_1",
+        "source_removed_0",
+        "source_removed_1",
+        "source_dies_0",
+        "source_dies_1",
+        "source_control_0",
+        "source_control_1",
+        "repeat_action_0",
+        "repeat_action_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 5464,
+  "card": "Aegis of Honor",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 5464,
+        "printed_cost": "{W}",
+        "kind": "spell_reflect"
+      },
+      "oracle_text": "{1}: The next time an instant or sorcery spell would deal damage to you this turn, that spell deals that damage to its controller instead.",
+      "variants": [
+        "instant_0",
+        "sorcery_0",
+        "own_spell_0",
+        "creature_damage_0",
+        "second_packet_0",
+        "expiry_0",
+        "preemptive_0",
+        "countered_0",
+        "instant_1",
+        "sorcery_1",
+        "own_spell_1",
+        "creature_damage_1",
+        "second_packet_1",
+        "expiry_1",
+        "preemptive_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

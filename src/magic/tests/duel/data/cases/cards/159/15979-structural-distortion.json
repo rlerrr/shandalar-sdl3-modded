@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Structural Distortion",
+  "csvid": 15979,
+  "recipes": [
+    {
+      "family": "targeted_removal_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15979,
+        "kind": "exile_controller",
+        "printed_cost": "{3}{R}",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "clauses": [
+          "Exile target artifact or land. Structural Distortion deals 2 damage to that permanent's controller."
+        ]
+      },
+      "oracle_text": "Exile target artifact or land. Structural Distortion deals 2 damage to that permanent's controller.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "prevention_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "cleanup_0"
+      ]
+    }
+  ]
+}

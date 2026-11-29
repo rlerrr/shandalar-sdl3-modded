@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 11268,
+  "card": "Golden Urn",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 11268,
+        "printed_cost": "{1}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a charge counter on this artifact.\n{T}, Sacrifice this artifact: You gain life equal to the number of charge counters on this artifact.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "decline_0",
+        "tapped_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "tapped_1"
+      ]
+    }
+  ]
+}

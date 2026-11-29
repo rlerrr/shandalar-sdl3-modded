@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Lumberknot",
+  "csvid": 12008,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12008,
+        "source_cost": "{2}{G}{G}",
+        "whole_clauses": [
+          "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+          "Whenever a creature dies, put a +1/+1 counter on this creature."
+        ],
+        "model": "whole_death_reward_12008"
+      },
+      "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever a creature dies, put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "hexproof_0",
+        "hexproof_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

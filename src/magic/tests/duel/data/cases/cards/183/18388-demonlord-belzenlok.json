@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Demonlord Belzenlok",
+  "csvid": 18388,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 18388,
+        "printed_cost": "{4}{B}{B}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "repeat_0",
+        "nonland_first_0",
+        "prevented_0",
+        "flying_0",
+        "trample_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "repeat_1",
+        "nonland_first_1",
+        "prevented_1",
+        "flying_1",
+        "trample_1"
+      ],
+      "oracle_text": "Flying, trample\nWhen Demonlord Belzenlok enters, exile cards from the top of your library until you exile a nonland card, then put that card into your hand. If the card's mana value is 4 or greater, repeat this process. Demonlord Belzenlok deals 1 damage to you for each card put into your hand this way."
+    }
+  ]
+}

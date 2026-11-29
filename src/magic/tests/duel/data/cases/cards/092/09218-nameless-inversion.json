@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Nameless Inversion",
+  "csvid": 9218,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9218,
+        "source_cost": "{1}{B}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Target creature gets +3/-3 and loses all creature types until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nTarget creature gets +3/-3 and loses all creature types until end of turn.",
+      "variants": [
+        "survive_0",
+        "enemy_survive_0",
+        "lethal_0",
+        "changeling_loss_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "survive_1",
+        "enemy_survive_1",
+        "lethal_1",
+        "changeling_loss_1",
+        "lost_target_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

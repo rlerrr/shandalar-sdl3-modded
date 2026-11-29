@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Inventors' Fair",
+  "csvid": 16418,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 16418
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control three or more artifacts, you gain 1 life.\n{T}: Add {C}.\n{4}, {T}, Sacrifice Inventors' Fair: Search your library for an artifact card, reveal it, put it into your hand, then shuffle. Activate only if you control three or more artifacts.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "three_0",
+        "three_1",
+        "search_four_0",
+        "search_four_1",
+        "search_five_0",
+        "search_five_1"
+      ]
+    }
+  ]
+}

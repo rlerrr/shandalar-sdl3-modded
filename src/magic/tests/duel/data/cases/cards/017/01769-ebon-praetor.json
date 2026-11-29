@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 1769,
+  "card": "Ebon Praetor",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 1769,
+        "printed_cost": "{4}{B}{B}"
+      },
+      "oracle_text": "First strike, trample\nAt the beginning of your upkeep, put a -2/-2 counter on this creature.\nSacrifice a creature: Remove a -2/-2 counter from this creature. If the sacrificed creature was a Thrull, put a +1/+0 counter on this creature. Activate only during your upkeep and only once each turn.",
+      "variants": [
+        "thrull_0",
+        "nonthrull_0",
+        "once_reset_0",
+        "opposing_upkeep_0",
+        "combat_0",
+        "countered_0",
+        "thrull_1",
+        "nonthrull_1",
+        "once_reset_1",
+        "opposing_upkeep_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

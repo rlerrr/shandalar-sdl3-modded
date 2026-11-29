@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Donate",
+  "csvid": 4117,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 4117,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Target player gains control of target permanent you control."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Target player gains control of target permanent you control.",
+      "variants": [
+        "donate_0",
+        "self_recipient_0",
+        "land_0",
+        "artifact_0",
+        "foreign_owned_0",
+        "target_bounced_0",
+        "players_shroud_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "donate_1",
+        "self_recipient_1",
+        "land_1",
+        "artifact_1",
+        "foreign_owned_1",
+        "target_bounced_1",
+        "players_shroud_1",
+        "cleanup_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Engineered Explosives",
+  "csvid": 7046,
+  "recipes": [
+    {
+      "family": "spent_color_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7046,
+        "mana_cost": "{X}",
+        "printed_type": "Artifact",
+        "mechanism": "actual_colors_spent_entry_counters"
+      },
+      "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\n{2}, Sacrifice this artifact: Destroy each nonland permanent with mana value equal to the number of charge counters on this artifact.",
+      "variants": [
+        "detonate_two_0",
+        "detonate_two_1",
+        "x_zero_0",
+        "x_zero_1",
+        "one_color_0",
+        "one_color_1",
+        "three_colors_0",
+        "three_colors_1",
+        "five_colors_0",
+        "five_colors_1",
+        "repeated_0",
+        "repeated_1",
+        "detonate_zero_0",
+        "detonate_zero_1",
+        "detonate_three_0",
+        "detonate_three_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

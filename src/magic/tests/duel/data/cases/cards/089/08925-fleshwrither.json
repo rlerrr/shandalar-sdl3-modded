@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 8925,
+  "card": "Fleshwrither",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 8925,
+        "printed_cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Transfigure {1}{B}{B} ({1}{B}{B}, Sacrifice this creature: Search your library for a creature card with the same mana value as this creature, put that card onto the battlefield, then shuffle. Transfigure only as a sorcery.)",
+        "keywords": [
+          "Transfigure"
+        ]
+      },
+      "oracle_text": "Transfigure {1}{B}{B} ({1}{B}{B}, Sacrifice this creature: Search your library for a creature card with the same mana value as this creature, put that card onto the battlefield, then shuffle. Transfigure only as a sorcery.)",
+      "variants": [
+        "same_0",
+        "same_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "short_0",
+        "short_1",
+        "offturn_0",
+        "offturn_1",
+        "nonempty_stack_0",
+        "nonempty_stack_1"
+      ]
+    }
+  ]
+}

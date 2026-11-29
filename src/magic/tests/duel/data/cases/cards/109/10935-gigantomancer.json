@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Gigantomancer",
+  "csvid": 10935,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 10935,
+        "source_cost": "{7}{G}",
+        "whole_clauses": [
+          "{1}: Target creature you control has base power and toughness 7/7 until end of turn."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "{1}: Target creature you control has base power and toughness 7/7 until end of turn.",
+      "variants": [
+        "real_counter_0",
+        "self_target_0",
+        "asymmetric_aura_0",
+        "repeat_target_0",
+        "short_activation_0",
+        "offturn_0",
+        "lost_target_0",
+        "source_leaves_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "real_counter_1",
+        "self_target_1",
+        "asymmetric_aura_1",
+        "repeat_target_1",
+        "short_activation_1",
+        "offturn_1",
+        "lost_target_1",
+        "source_leaves_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

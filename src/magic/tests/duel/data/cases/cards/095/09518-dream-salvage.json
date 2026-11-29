@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Dream Salvage",
+  "csvid": 9518,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9518,
+        "mana_cost": "{U/B}"
+      },
+      "oracle_text": "Draw cards equal to the number of cards target opponent discarded this turn.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "own_only_0",
+        "own_only_1",
+        "turn_reset_0",
+        "turn_reset_1",
+        "blue_fee_0",
+        "blue_fee_1",
+        "opponent_hexproof_0",
+        "opponent_hexproof_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

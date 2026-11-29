@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Annex",
+  "csvid": 1325,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1325,
+        "printed_cost": "{2}{U}{U}",
+        "model": "land_continuous_control"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "native_mana_0",
+        "release_mana_0",
+        "tapped_stays_tapped_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "native_mana_1",
+        "release_mana_1",
+        "tapped_stays_tapped_1"
+      ],
+      "oracle_text": "Enchant land (Target a land as you cast this. This card enters attached to that land.)\nYou control enchanted land."
+    }
+  ]
+}

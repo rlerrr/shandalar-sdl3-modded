@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Phyrexian Tower",
+  "csvid": 3854,
+  "recipes": [
+    {
+      "family": "sacrifice_exile_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3854,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{T}, Sacrifice a creature: Add {B}{B}."
+        ],
+        "effect": "sac_black_mana",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add {B}{B}.",
+      "variants": [
+        "paid_cost_0",
+        "paid_cost_1",
+        "entry_0",
+        "entry_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "ordinary_mana_0",
+        "ordinary_mana_1",
+        "ordinary_with_creature_0",
+        "ordinary_with_creature_1",
+        "no_creature_sac_0",
+        "no_creature_sac_1",
+        "wrong_cost_type_0",
+        "wrong_cost_type_1",
+        "shroud_cost_0",
+        "shroud_cost_1",
+        "indestructible_cost_0",
+        "indestructible_cost_1",
+        "fresh_cost_0",
+        "fresh_cost_1",
+        "foreign_fodder_0",
+        "foreign_fodder_1"
+      ]
+    }
+  ]
+}

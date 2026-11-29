@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 4850,
+  "card": "Latulla, Keldon Overseer",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4850,
+        "printed_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{X}{R}, {T}, Discard two cards: Latulla deals X damage to any target.",
+      "variants": [
+        "x_two_0",
+        "x_zero_0",
+        "no_hand_0",
+        "sick_0",
+        "countered_0",
+        "x_two_1",
+        "x_zero_1",
+        "no_hand_1",
+        "sick_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

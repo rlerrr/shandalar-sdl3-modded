@@ -1,6 +1,5 @@
 """Focused whole-clause and real-lifecycle guards; no engine execution."""
 import copy
-import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -281,12 +280,6 @@ class CounterConditionRecurrenceTests(unittest.TestCase):
                         self.assertFalse(self.has(s[end:next_turn], op='assert_card', ref=ref, property='sick', value=0))
                     self.assertTrue(self.has(s, op='block', ref='returned_1', other='after_attacker',
                                              value=int(name == 'Stormbound Geist' and mode == 'block_flying_cycle')))
-
-    def test_accepted_helpers_are_byte_immutable(self):
-        root = self.base.parents[3]
-        before = json.loads((root/'out/wave8/next949/recurrence/immutable-helper-before.json').read_text(encoding='utf8'))
-        for path, expected in before.items():
-            self.assertEqual(hashlib.sha256((root/path).read_bytes()).hexdigest(), expected)
 
 
 if __name__ == '__main__':

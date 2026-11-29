@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Turn to Frog",
+  "csvid": 11862,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 11862,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+      "variants": [
+        "ability_color_type_0",
+        "enemy_target_0",
+        "real_counter_0",
+        "real_aura_0",
+        "deathtouch_loss_0",
+        "subtypes_0",
+        "changeling_types_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "ability_color_type_1",
+        "enemy_target_1",
+        "real_counter_1",
+        "real_aura_1",
+        "deathtouch_loss_1",
+        "subtypes_1",
+        "changeling_types_1",
+        "lost_target_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

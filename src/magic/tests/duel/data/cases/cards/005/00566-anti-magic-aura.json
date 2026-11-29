@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Anti-Magic Aura",
+  "csvid": 566,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 566,
+        "printed_cost": "{2}{U}",
+        "model": "spell_target_and_other_Aura_prohibition"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "existing_aura_0",
+        "foreign_existing_aura_0",
+        "other_aura_0",
+        "spell_probe_0",
+        "foreign_spell_probe_0",
+        "removed_spell_probe_0",
+        "remove_then_aura_0",
+        "artifact_ability_probe_0",
+        "nonartifact_ability_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "existing_aura_1",
+        "foreign_existing_aura_1",
+        "other_aura_1",
+        "spell_probe_1",
+        "foreign_spell_probe_1",
+        "removed_spell_probe_1",
+        "remove_then_aura_1",
+        "artifact_ability_probe_1",
+        "nonartifact_ability_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature can't be the target of spells and can't be enchanted by other Auras."
+    }
+  ]
+}

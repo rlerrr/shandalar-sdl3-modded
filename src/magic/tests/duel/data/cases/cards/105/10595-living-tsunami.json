@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Living Tsunami",
+  "csvid": 10595,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 10595,
+        "printed_mana": "{2}{U}{U}",
+        "rules": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you return a land you control to its owner's hand."
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice this creature unless you return a land you control to its owner's hand.",
+      "variants": [
+        "return_flying_0",
+        "return_flying_1",
+        "borrowed_land_0",
+        "borrowed_land_1",
+        "no_land_0",
+        "no_land_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

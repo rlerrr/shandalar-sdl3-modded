@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Lu Su, Wu Advisor",
+  "csvid": 4250,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4250,
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "{T}: Draw a card. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "main_0",
+        "main_1",
+        "upkeep_0",
+        "upkeep_1",
+        "after_attackers_0",
+        "after_attackers_1",
+        "off_turn_0",
+        "off_turn_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

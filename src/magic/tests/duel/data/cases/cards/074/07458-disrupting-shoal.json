@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 7458,
+  "card": "Disrupting Shoal",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7458,
+        "printed_cost": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.\nCounter target spell if its mana value is X.",
+        "keywords": []
+      },
+      "oracle_text": "You may exile a blue card with mana value X from your hand rather than pay this spell's mana cost.\nCounter target spell if its mana value is X.",
+      "variants": [
+        "paid_match_0",
+        "paid_match_1",
+        "paid_mismatch_0",
+        "paid_mismatch_1",
+        "pitch_filter_0",
+        "pitch_filter_1",
+        "wrong_pitch_0",
+        "wrong_pitch_1"
+      ]
+    }
+  ]
+}

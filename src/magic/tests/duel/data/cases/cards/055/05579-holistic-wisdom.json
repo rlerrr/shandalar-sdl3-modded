@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 5579,
+  "card": "Holistic Wisdom",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 5579,
+        "printed_cost": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "ability": "{2}, Exile a card from your hand: Return target card from your graveyard to your hand if it shares a card type with the card exiled this way. (Artifact, battle, creature, enchantment, kindred, instant, land, planeswalker, and sorcery are card types.)",
+        "keywords": []
+      },
+      "oracle_text": "{2}, Exile a card from your hand: Return target card from your graveyard to your hand if it shares a card type with the card exiled this way. (Artifact, battle, creature, enchantment, kindred, instant, land, planeswalker, and sorcery are card types.)",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "shared_artifact_0",
+        "shared_artifact_1",
+        "land_0",
+        "land_1",
+        "nonmatching_0",
+        "nonmatching_1",
+        "short_0",
+        "short_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "empty_grave_0",
+        "empty_grave_1"
+      ]
+    }
+  ]
+}

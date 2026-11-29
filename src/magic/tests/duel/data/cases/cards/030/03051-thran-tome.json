@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Thran Tome",
+  "csvid": 3051,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 3051,
+        "source_cost": "{4}",
+        "whole_clauses": [
+          "{5}, {T}: Reveal the top three cards of your library. Target opponent chooses one of those cards. Put that card into your graveyard, then draw two cards."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "{5}, {T}: Reveal the top three cards of your library. Target opponent chooses one of those cards. Put that card into your graveyard, then draw two cards.",
+      "variants": [
+        "select_first_0",
+        "select_first_1",
+        "select_middle_0",
+        "select_middle_1",
+        "two_activations_0",
+        "two_activations_1",
+        "tapped_0",
+        "tapped_1",
+        "short_activation_0",
+        "short_activation_1",
+        "source_leaves_pending_0",
+        "source_leaves_pending_1",
+        "offturn_0",
+        "offturn_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ramunap Ruins",
+  "csvid": 17202,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 17202
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add {R}.\n{2}{R}{R}, {T}, Sacrifice a Desert: This land deals 2 damage to each opponent.",
+      "variants": [
+        "colorless_0",
+        "colorless_1",
+        "red_0",
+        "red_1",
+        "opponent_0",
+        "opponent_1",
+        "foreign_desert_0",
+        "foreign_desert_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

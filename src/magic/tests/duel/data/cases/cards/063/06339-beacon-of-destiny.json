@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 6339,
+  "card": "Beacon of Destiny",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 6339,
+        "printed_cost": "{1}{W}",
+        "kind": "self_redirect"
+      },
+      "oracle_text": "{T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to this creature instead.",
+      "variants": [
+        "spell_0",
+        "combat_0",
+        "repeat_0",
+        "foreign_player_0",
+        "sick_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "spell_1",
+        "combat_1",
+        "repeat_1",
+        "foreign_player_1",
+        "sick_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

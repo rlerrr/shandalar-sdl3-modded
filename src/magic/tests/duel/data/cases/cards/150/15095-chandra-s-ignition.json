@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Chandra's Ignition",
+  "csvid": 15095,
+  "recipes": [
+    {
+      "family": "creature_power_directed_damage_spells",
+      "version": 2,
+      "params": {
+        "csvid": 15095,
+        "source_cost": "{3}{R}{R}",
+        "whole_clauses": [
+          "Target creature you control deals damage equal to its power to each other creature and each opponent."
+        ],
+        "model": "real_paid_controlled_creature_power_directed_noncombat_damage"
+      },
+      "oracle_text": "Target creature you control deals damage equal to its power to each other creature and each opponent.",
+      "variants": [
+        "other_group_0",
+        "solo_0",
+        "zero_power_0",
+        "power_response_0",
+        "source_bounced_0",
+        "untargeted_hexproof_0",
+        "untargeted_protection_red_0",
+        "protection_from_dealer_0",
+        "lifelink_0",
+        "deathtouch_0",
+        "no_owned_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "other_group_1",
+        "solo_1",
+        "zero_power_1",
+        "power_response_1",
+        "source_bounced_1",
+        "untargeted_hexproof_1",
+        "untargeted_protection_red_1",
+        "protection_from_dealer_1",
+        "lifelink_1",
+        "deathtouch_1",
+        "no_owned_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

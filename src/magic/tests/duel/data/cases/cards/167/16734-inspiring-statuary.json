@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 16734,
+  "card": "Inspiring Statuary",
+  "recipes": [
+    {
+      "family": "improvise_paid_creature_and_grant_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16734,
+        "model": "own_nonartifact_grant",
+        "printed_cost": "{3}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": null,
+        "toughness": null,
+        "keywords": [],
+        "oracle_text": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)"
+      },
+      "oracle_text": "Nonartifact spells you cast have improvise. (Your artifacts can help cast those spells. Each artifact you tap after you're done activating mana abilities pays for {1}.)",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "tapped_artifacts_0",
+        "foe_artifacts_0",
+        "nonartifacts_0",
+        "counter_0",
+        "artifact_negative_0",
+        "opponent_negative_0",
+        "source_removed_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Scaleguard Sentinels",
+  "csvid": 15007,
+  "recipes": [
+    {
+      "family": "typed_hand_reveal_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15007,
+        "mana_cost": "{G}{G}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nThis creature enters with a +1/+1 counter on it if you revealed a Dragon card or controlled a Dragon as you cast this spell.",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "decline_0",
+        "decline_1",
+        "no_dragon_0",
+        "no_dragon_1",
+        "controlled_0",
+        "controlled_1",
+        "opponent_dragon_0",
+        "opponent_dragon_1",
+        "controlled_leaves_0",
+        "controlled_leaves_1",
+        "arrives_late_0",
+        "arrives_late_1",
+        "reanimated_0",
+        "reanimated_1",
+        "countered_0",
+        "countered_1",
+        "colored_short_0",
+        "colored_short_1"
+      ]
+    }
+  ]
+}

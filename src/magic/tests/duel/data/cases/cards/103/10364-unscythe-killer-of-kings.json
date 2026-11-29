@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Unscythe, Killer of Kings",
+  "csvid": 10364,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10364,
+        "source_cost": "{U}{B}{B}{R}",
+        "whole_clauses": [
+          "Equipped creature gets +3/+3 and has first strike.",
+          "Whenever a creature dealt damage by equipped creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.",
+          "Equip {2}"
+        ],
+        "model": "whole_death_reward_10364"
+      },
+      "oracle_text": "Equipped creature gets +3/+3 and has first strike.\nWhenever a creature dealt damage by equipped creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.\nEquip {2}",
+      "variants": [
+        "marked_0",
+        "marked_1",
+        "unmarked_0",
+        "unmarked_1",
+        "first_strike_0",
+        "first_strike_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

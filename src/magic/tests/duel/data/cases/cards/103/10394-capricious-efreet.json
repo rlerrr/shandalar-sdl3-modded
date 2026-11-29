@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Capricious Efreet",
+  "csvid": 10394,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 10394,
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, choose target nonland permanent you control and up to two target nonland permanents you don't control. Destroy one of them at random.",
+      "variants": [
+        "own_only_0",
+        "own_only_1",
+        "three_indestructible_0",
+        "three_indestructible_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

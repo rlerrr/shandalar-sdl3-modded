@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Undercity Informer",
+  "csvid": 13088,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 13088,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "{1}, Sacrifice a creature: Target player reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.",
+      "variants": [
+        "self_sacrifice_0",
+        "self_sacrifice_1",
+        "other_sacrifice_0",
+        "own_target_0",
+        "first_land_0",
+        "short_library_0",
+        "empty_library_0",
+        "short_fee_0",
+        "short_fee_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Pitiless Horde",
+  "csvid": 14978,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 14978
+      },
+      "oracle_text": "At the beginning of your upkeep, you lose 2 life.\nDash {2}{B}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "upkeep_0",
+        "upkeep_1",
+        "dash_0",
+        "dash_1",
+        "dash_removed_0",
+        "dash_removed_1"
+      ]
+    }
+  ]
+}

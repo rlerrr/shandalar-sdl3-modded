@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Woolly Razorback",
+  "csvid": 8471,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8471,
+        "mana_cost": "{2}{W}{W}",
+        "mechanism": "entry_three_ice_block_remove_defender_prevention"
+      },
+      "oracle_text": "This creature enters with three ice counters on it.\nAs long as this creature has an ice counter on it, prevent all combat damage it would deal and it has defender.\nWhenever this creature blocks, remove an ice counter from it.",
+      "variants": [
+        "first_block_0",
+        "first_block_1",
+        "three_blocks_0",
+        "three_blocks_1",
+        "other_block_0",
+        "other_block_1",
+        "unblocked_then_three_0",
+        "unblocked_then_three_1",
+        "reentered_0",
+        "reentered_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

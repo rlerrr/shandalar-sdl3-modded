@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Okina, Temple to the Grandfathers",
+  "csvid": 7329,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7329,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {G}.\n{G}, {T}: Target legendary creature gets +1/+1 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "nonlegendary_0",
+        "nonlegendary_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

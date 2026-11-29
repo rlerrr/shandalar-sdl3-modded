@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Battlefield Scavenger",
+  "csvid": 16844,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16844,
+        "mana_cost": "{1}{R}",
+        "mechanism": "exert_optional_discard_draw"
+      },
+      "oracle_text": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, you may discard a card. If you do, draw a card.",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "loot_decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "opponent_attack_0",
+        "opponent_attack_1",
+        "repeat_0",
+        "repeat_1",
+        "empty_decline_0",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

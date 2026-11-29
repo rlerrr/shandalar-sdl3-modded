@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Gleam of Authority",
+  "csvid": 14923,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14923,
+        "printed_cost": "{1}{W}",
+        "model": "counters_vigilance_bolster"
+      },
+      "variants": [
+        "counters_vigilance_bolster_1",
+        "counters_vigilance_bolster_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "host_counters_only_0",
+        "host_counters_only_1",
+        "foe_counters_0",
+        "foe_counters_1",
+        "member_removed_0",
+        "member_removed_1",
+        "bolster_twice_0",
+        "bolster_twice_1",
+        "foreign_recipient_0",
+        "foreign_recipient_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each +1/+1 counter on other creatures you control.\nEnchanted creature has vigilance and \"{W}, {T}: Bolster 1.\" (To bolster 1, choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)"
+    }
+  ]
+}

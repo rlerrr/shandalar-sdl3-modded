@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Deep-Sea Terror",
+  "csvid": 15110,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15110,
+        "mana_cost": "{4}{U}{U}",
+        "printed_type": "Creature — Serpent",
+        "power": 6,
+        "toughness": 6,
+        "mechanism": "owned_grave_seven"
+      },
+      "oracle_text": "This creature can't attack unless there are seven or more cards in your graveyard.",
+      "variants": [
+        "seven_grave_1",
+        "seven_grave_0",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "grave_six_0",
+        "grave_six_1",
+        "grave_eight_0",
+        "grave_eight_1",
+        "foe_grave_0",
+        "foe_grave_1",
+        "grave_transition_0",
+        "grave_transition_1"
+      ]
+    }
+  ]
+}

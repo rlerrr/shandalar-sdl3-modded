@@ -1,0 +1,1091 @@
+{
+  "sources": {
+    "Amoeboid Changeling": {
+      "oracle": {
+        "oracle_id": "68865793-daeb-4c55-80cb-12853f9f96c4",
+        "name": "Amoeboid Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/51/amoeboid-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9059,
+        "iid": 393,
+        "name": "Amoeboid Changeling",
+        "handler": "manalinkeh_card_amoeboid_changeling",
+        "kind": "card"
+      }
+    },
+    "Blades of Velis Vel": {
+      "oracle": {
+        "oracle_id": "9955885b-fad7-4ee6-bd62-48d8a7731044",
+        "name": "Blades of Velis Vel",
+        "oracle_text": "Changeling (This card is every creature type.)\nUp to two target creatures each get +2/+0 and gain all creature types until end of turn.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/105/blades-of-velis-vel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9074,
+        "iid": 1040,
+        "name": "Blades of Velis Vel",
+        "handler": "manalinkeh_card_blades_of_velis_vel",
+        "kind": "card"
+      }
+    },
+    "Crib Swap": {
+      "oracle": {
+        "oracle_id": "2987c385-011a-4032-a516-a46d1e9dc9e8",
+        "name": "Crib Swap",
+        "oracle_text": "Changeling (This card is every creature type.)\nExile target creature. Its controller creates a 1/1 colorless Shapeshifter creature token with changeling.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecl/11/crib-swap?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9103,
+        "iid": 2049,
+        "name": "Crib Swap",
+        "handler": "manalinkeh_card_crib_swap",
+        "kind": "card"
+      }
+    },
+    "Nameless Inversion": {
+      "oracle": {
+        "oracle_id": "d6911456-42cb-4b23-a560-dc98784530f5",
+        "name": "Nameless Inversion",
+        "oracle_text": "Changeling (This card is every creature type.)\nTarget creature gets +3/-3 and loses all creature types until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecl/113/nameless-inversion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9218,
+        "iid": 6458,
+        "name": "Nameless Inversion",
+        "handler": "manalinkeh_card_nameless_inversion",
+        "kind": "card"
+      }
+    },
+    "Wings of Velis Vel": {
+      "oracle": {
+        "oracle_id": "0bb2b3cc-d3e6-40e9-a5da-d589e8e8f0bd",
+        "name": "Wings of Velis Vel",
+        "oracle_text": "Changeling (This card is every creature type.)\nUntil end of turn, target creature has base power and toughness 4/4, gains all creature types, and gains flying.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/70/wings-of-velis-vel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9313,
+        "iid": 11016,
+        "name": "Wings of Velis Vel",
+        "handler": "manalinkeh_card_wings_of_velis_vel",
+        "kind": "card"
+      }
+    },
+    "Chameleon Colossus": {
+      "oracle": {
+        "oracle_id": "7b8f1458-c638-4907-9363-f7cc22d04605",
+        "name": "Chameleon Colossus",
+        "oracle_text": "Changeling (This card is every creature type.)\nProtection from black\n{2}{G}{G}: This creature gets +X/+X until end of turn, where X is its power.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Protection",
+          "Changeling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/153/chameleon-colossus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9334,
+        "iid": 1632,
+        "name": "Chameleon Colossus",
+        "handler": "manalinkeh_card_chameleon_colossus",
+        "kind": "card"
+      }
+    },
+    "Moonglove Changeling": {
+      "oracle": {
+        "oracle_id": "61b74f82-39f3-4618-b8e7-292058421d1b",
+        "name": "Moonglove Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{B}: This creature gains deathtouch until end of turn. (Any amount of damage it deals to a creature is enough to destroy that creature.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/67/moonglove-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9387,
+        "iid": 6298,
+        "name": "Moonglove Changeling",
+        "handler": "manalinkeh_card_moonglove_changeling",
+        "kind": "card"
+      }
+    },
+    "Mothdust Changeling": {
+      "oracle": {
+        "oracle_id": "52237e6b-19f6-405c-a668-545c4ccb1b6d",
+        "name": "Mothdust Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\nTap an untapped creature you control: This creature gains flying until end of turn.",
+        "mana_cost": "{U}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/53/mothdust-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9390,
+        "iid": 6351,
+        "name": "Mothdust Changeling",
+        "handler": "manalinkeh_card_mothdust_changeling",
+        "kind": "card"
+      }
+    },
+    "Ego Erasure": {
+      "oracle": {
+        "oracle_id": "a7a47969-b29a-4f99-9500-29c59af43c48",
+        "name": "Ego Erasure",
+        "oracle_text": "Changeling (This card is every creature type.)\nCreatures target player controls get -2/-0 and lose all creature types until end of turn.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/59/ego-erasure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9115,
+        "iid": 2896,
+        "name": "Ego Erasure",
+        "handler": "manalinkeh_card_ego_erasure",
+        "kind": "card"
+      }
+    },
+    "Shields of Velis Vel": {
+      "oracle": {
+        "oracle_id": "7ad6be4e-5c3c-4633-a641-beb06e4129b9",
+        "name": "Shields of Velis Vel",
+        "oracle_text": "Changeling (This card is every creature type.)\nCreatures target player controls get +0/+1 and gain all creature types until end of turn.",
+        "mana_cost": "{W}",
+        "type_line": "Kindred Instant \u2014 Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/39/shields-of-velis-vel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9256,
+        "iid": 8629,
+        "name": "Shields of Velis Vel",
+        "handler": "manalinkeh_card_shields_of_velis_vel",
+        "kind": "card"
+      }
+    },
+    "Turtleshell Changeling": {
+      "oracle": {
+        "oracle_id": "87f8b403-765c-4a2a-8b21-edaaaa889234",
+        "name": "Turtleshell Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{1}{U}: Switch this creature's power and toughness until end of turn.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/94/turtleshell-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9294,
+        "iid": 10278,
+        "name": "Turtleshell Changeling",
+        "handler": "manalinkeh_card_turtleshell_changeling",
+        "kind": "card"
+      }
+    },
+    "Changeling Sentinel": {
+      "oracle": {
+        "oracle_id": "2977aae2-225d-4f3f-8bf7-535f542a7391",
+        "name": "Changeling Sentinel",
+        "oracle_text": "Changeling (This card is every creature type.)\nVigilance",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Vigilance",
+          "Changeling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/6/changeling-sentinel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9335,
+        "iid": 11952,
+        "name": "Changeling Sentinel",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "War-Spike Changeling": {
+      "oracle": {
+        "oracle_id": "b6ddb093-1fff-4648-b7a1-141a3875599c",
+        "name": "War-Spike Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{R}: This creature gains first strike until end of turn.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/139/war-spike-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9458,
+        "iid": 10813,
+        "name": "War-Spike Changeling",
+        "handler": "manalinkeh_card_warspike_changeling",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shapeshifter Token": {
+      "oracle": null,
+      "registry": {
+        "csvid": 18817,
+        "iid": 8585,
+        "name": "Shapeshifter Token",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      }
+    },
+    "Wirewood Guardian": {
+      "oracle": {
+        "oracle_id": "61ade140-5b11-4882-82e5-a075fc80b260",
+        "name": "Wirewood Guardian",
+        "oracle_text": "Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)",
+        "mana_cost": "{5}{G}{G}",
+        "type_line": "Creature \u2014 Elf Mutant",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Landcycling",
+          "Forestcycling",
+          "Typecycling",
+          "Cycling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/scg/132/wirewood-guardian?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6604,
+        "iid": 11024,
+        "name": "Wirewood Guardian",
+        "handler": "manalinkeh_card_wirewood_guardian",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature \u2014 Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Scathe Zombies": {
+      "oracle": {
+        "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+        "name": "Scathe Zombies",
+        "oracle_text": "",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature \u2014 Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/175/scathe-zombies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 214,
+        "iid": 8302,
+        "name": "Scathe Zombies",
+        "handler": "card_scathe_zombies",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Turtleshell Changeling": {
+      "oracle": {
+        "oracle_id": "87f8b403-765c-4a2a-8b21-edaaaa889234",
+        "name": "Turtleshell Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{1}{U}: Switch this creature's power and toughness until end of turn.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/94/turtleshell-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9294,
+        "iid": 10278,
+        "name": "Turtleshell Changeling",
+        "handler": "manalinkeh_card_turtleshell_changeling",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Elite Vanguard": {
+      "oracle": {
+        "oracle_id": "b3b9a87d-cb95-435c-90b6-037406cab32e",
+        "name": "Elite Vanguard",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Creature \u2014 Human Soldier",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/8/elite-vanguard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10412,
+        "iid": 2953,
+        "name": "Elite Vanguard",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Unholy Strength": {
+      "oracle": {
+        "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+        "name": "Unholy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/47/unholy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 259,
+        "iid": 10368,
+        "name": "Unholy Strength",
+        "handler": "manalinkeh_card_unholy_strenght",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "9059": {
+      "grammar": "target_first_tap_gain_or_remove_types",
+      "clauses": "Actual paid1U1/1 Changeling; mature tap ability targets a real creature FIRST, then actual Give all types/Remove all types/Cancel dialog. Both modes preserve P/T, last only until cleanup, and can affect own/foe creatures. Fresh Source tap-symbol denial is distinct from Mothdust text tap cost.",
+      "inputs": "lorwyn749 picks target before do_dialog; human menu0/1 follows actual target. Failed/countered/target-left branches queue no later choice. Actor1 unoffered mode choice remains held.",
+      "receipts": "Named Elf/Bird/Dragon/Zombie/Human/Warrior/Rogue type probes and real typed interaction; gain-all does not make an artifact/land. Later remove-all versus intrinsic Changeling is a real type-layer regression, not a reason to weaken Oracle."
+    },
+    "9334": {
+      "grammar": "self_power_doubling_and_black_protection",
+      "clauses": "Paid2GG4/4 Changeling, protection from black, actual2GG power-based self pump at resolution. Repeat4\u21928\u219216, paid prior/response power changes, expiry, real black-target denial/black block exclusion and nonblack contrast.",
+      "inputs": "Actual no-tap generic activated ability; no mode dialog or AI amount choice. card_chameleon_colossus delegates to substantive card_yew_spirit, which reads current actual parent power at resolution.",
+      "receipts": "Real paid growth, full payment/power/toughness/duration and typed Changeling predicates. Protected targets use actual legal cast/block contrast rather than an incidental raw callback query."
+    },
+    "9103": {
+      "grammar": "exile_then_controller_real_changeling_token",
+      "clauses": "Actual2W Kindred Instant with Changeling exiles real creature, then its actual controller creates a1/1 colorless Shapeshifter token with Changeling. Own/foe and genuinely stolen-controller target separate token recipient from original owner; target loss suppresses token.",
+      "inputs": "Actual choose_target at cast; no resolution creature/token picker. Native default_token_definition uses actual CARD_ID_SHAPESHIFTER_TOKEN; bind real generated identity after resolution.",
+      "receipts": "Physical exile/owner ledgers, token controller/colorless1/1/native token marker plus multiple true creature types. No manually spawned or seeded substitute. Token death ceases; no settled grave expectation."
+    },
+    "9390": {
+      "grammar": "tap_any_owned_creature_cost_self_flying",
+      "clauses": "ActualU1/1 Changeling; tap an untapped creature YOU control for Flying this turn. Source itself and a fresh creature are legal costs because there is no tap symbol in the activation cost. Tapped/foe exclusion; actual flying/expiry with real legal combat.",
+      "inputs": "Actual generic_activated_ability_with_tapsubtype_as_cost flags0 and owned untapped creature selector. Human picks actual cost object; actor1 use only a uniquely eligible cost or hold arbitrary preference. Mature Source/real tap or untap actions make a surviving Flying combat witness without fabricated age.",
+      "receipts": "Exact actual cost taps and no tap-symbol sickness rule substituted. Real ground exclusion/flying-blocker contrast and expiry; no forced unoffered cost target."
+    },
+    "9218": {
+      "grammar": "single_plus3_minus3_remove_types",
+      "clauses": "Actual1B Kindred Instant with Changeling. Real targeted creature gets+3/-3 and no creature types until end of turn. Surviving large typed Elf and real lethal shrink/owner grave, own/foe, actual target loss and expiry.",
+      "inputs": "Actual choose_target; no resolution mode. PAUE_FORCE_SUBTYPE NONE and ordinary pump are source-backed, including the genuine modern layer interaction if intrinsic Changeling is affected.",
+      "receipts": "Use a pinned simple large Elf such as Wirewood Guardian to observe Elf loss without a nonexistent Crab alias. Life/zone/PT after real resolution; never dereference dead shrink target."
+    },
+    "9313": {
+      "grammar": "base4_4_flying_gain_all_types",
+      "clauses": "Actual1U Kindred Instant with Changeling. Target receives BASE4/4, Flying and all creature types until end of turn. Real preexisting+1 counter or paid Giant Growth must remain additional, e.g.5/5 or7/7; expiry restores printed base without erasing counters.",
+      "inputs": "Actual choose_target during cast; no resolution choice. Native set_pt_and_abilities_until_eot(4,4,FLYING|CHANGELING). Real lost-target response queues no effect-only inputs.",
+      "receipts": "Typed predicates plus real flying block legality/combat, layered P/T with actual counter-producing entry and actual paid growth, not counter/state injection."
+    },
+    "9387": {
+      "grammar": "self_deathtouch_until_eot",
+      "clauses": "Actual2B2/2 Changeling; payB for Deathtouch until end of turn. Real combat against high-toughness creature distinguishes lethal Deathtouch from ordinary2 marked damage; actual cleanup removes it.",
+      "inputs": "generic_shade paidB, no mode or arbitrary native allocation. Real legal Source cast/control age, actual activation and full completed combat.",
+      "receipts": "Counters/zone fate, Source P/T and subtype witnesses; no direct invented keyword bit or synthetic deathtouch setter."
+    },
+    "9074": {
+      "grammar": "optional_up_to_two_plus2_gain_all",
+      "clauses": "Actual1R Kindred Instant itself has Changeling. Up to two distinct real targets each get+2/+0 and all creature types for the turn. Zero/one/two, own/foe, one/all illegal, partial resolution and expiry stay independent.",
+      "inputs": "generic_spell GS_OPTIONAL_TARGET max2. Done only while source actually offers optional target selection; no spare Done when exhausted. If native forces a mandatory picker, preserve the original zero-target draft and use actual cancellation/fallback diagnostic only after capture, never an unused-choice known.",
+      "receipts": "Actual targets/order, P/T/typed predicates, exact source/owner zones and paid response; kindred hand identity can affect an independently qualified real typed cost reducer."
+    },
+    "9115": {
+      "grammar": "target_player_minus2_remove_types",
+      "clauses": "Actual2U Kindred Instant with Changeling. Only creatures target player controls at resolution receive-2/-0 and lose all creature types until end of turn; other seat unaffected. Base Changeling, ordinary typed creatures, a later entrant and expiry establish object set and layering.",
+      "inputs": "Actual target-player selection; no creature picker. Source valid_target then per-current-creature pump with PAUE_FORCE_SUBTYPE and SUBTYPE_NONE.",
+      "receipts": "Correct negative/zero power, surviving typed creatures, all-type loss versus original single type, player shroud/target invalidity if genuine offered actions exist. No types of an unobservable pending spell are inferred."
+    },
+    "9256": {
+      "grammar": "target_player_plus0_plus1_gain_all_types",
+      "clauses": "ActualW Kindred Instant with Changeling. Current creatures target player controls get+0/+1 and all creature types this turn. Other seat and later entrant negatives; own/foe target, expiry and real combat.",
+      "inputs": "Actual target-player choice. No per-creature selector; pump_subtype_until_eot with subtype-1 and real all-types keyword.",
+      "receipts": "Exact static object set, multiple named types, unchanged base card types and actual toughness; no unoffered player/creature plan or forced AI choice."
+    },
+    "9294": {
+      "grammar": "self_power_toughness_switch",
+      "clauses": "Actual3U1/4 Changeling; pay1U to switch actual P/T until end of turn.4/1, real modifiers/counters, repeat switch and expiry separate layer7c/d effects from replacement or additive pump.",
+      "inputs": "Actual paid generic activated ability with no target/mode. parent_controller/parent_card identify actual Source, not an invented activation legacy.",
+      "receipts": "Real stats and combat/damage/cleanup, correctly paid amount, type predicates, fresh no-tap activation. Native activation-proxy problems remain prospective until actual capture."
+    },
+    "9335": {
+      "grammar": "static_changeling_vigilance",
+      "clauses": "Actual3W3/2 Changeling Sentinel has Vigilance. Shared Serra Angel callback supplies vigilance; printed Flying is NOT inherited because native keywords come from this card own registry. Real attack stays untapped and ground blocker can legally block.",
+      "inputs": "Actual paid ordinary creature cast, real age/untap and explicit attack/block. No activation or mode; no raw Creature CAN_CAST prerequisite.",
+      "receipts": "Actual no-tap attack and normal ground combat, multiple native creature types;5 different primary effects are not inferred from a shared handler name."
+    },
+    "9458": {
+      "grammar": "self_first_strike_until_eot",
+      "clauses": "Actual3R3/3 Changeling; payR for First strike this turn. Real completed combat against3/3 shows opposing death without simultaneous damage, compared with no activation/expiry.",
+      "inputs": "Paid generic_shade with First strike. No mode picker or source-specific fake effect. Real block declaration and both combat-damage steps.",
+      "receipts": "Exact first-strike zone fate/Source survival and paidR, all-type predicates, cleanup resets. No raw keyword-query-only replacement for actual combat."
+    }
+  },
+  "actor_variant_holds": [
+    "Only actual human0 choices in initial controls; unoffered actor1 modes, tap donors and optional targets stay held."
+  ],
+  "capability_holds": {
+    "scope": "Sparse8 early paid-effect controls only. Complete pilot matrix follows actual source/input calibration; no followers generated.",
+    "types": "Current named live-permanent/type aliases exercise actual has_subtype. They do not enumerate all creature types or authorize pending/hand/grave generic probes.",
+    "out_of_play": "No direct general stack/hand/grave subtype observer. Full matrix can qualify real independently controlled typed hand interaction; unrelated witness bugs cannot be attributed to primary Changeling.",
+    "cost": "Amoeboid target THEN dialog. Mothdust actual owned fresh-creature tap cost is not a tap symbol or a creature target. No forced AI donor identity.",
+    "layers": "Actual paid Modular Worker counter remains additional to Wings base4/4. Real cleanup expires temporary types/PT/keywords; no type/PT/counter setters.",
+    "tokens": "Actual Crib Swap generates native18817 colorless1/1 all-types token for true target controller. No seeded/spawn substitute.",
+    "combat": "Real Flying/Deathtouch combat and completed damage; actual later full power/protection and other printed riders remain whole Oracle obligations. No inferred knowns."
+  },
+  "pilot_matrix_notes": {
+    "early8": "Exact paid-effect controls passed Native, retained BODY/FULL and old profile fields. This matrix adds independent paid/expiry/real combat/mirrored source-backed choices.",
+    "out_of_play": "No direct general hand/grave/stack creature-subtype observer; intrinsic live identity and actual live type changes are measured, not generic sentinel probes.",
+    "AI": "Existing present_ai_dialogs and actual direct target/dialog callbacks only; no inferred strategic output. Any unoffered choices require actual calibration, never Known protocol.",
+    "protection": "Actual black blockedness and black combat damage contrasted against nonblack; arbitrary protection targeting restrictions are not claimed from raw generic probes.",
+    "future": "Five source-audited followers remain held until root calibration."
+  },
+  "follower_capability_holds": {
+    "scope": "Five exact released Changeling followers only; original130 BODY/FULL and old profile fields are exact. No new API or inferred knowns.",
+    "types": "Same native live subtype observer and real target-player type effects. Direct pending/hand/grave subtype observer remains held.",
+    "roles": "Both player targets use actual player picker. Real current-creature snapshots, later paid entries and opposing/noncreature guards; no arbitrary automatic AI decisions.",
+    "combat": "Actual vigilance and legal ground blocking, first strike and expiry, P/T switching after a real paid asymmetric Aura; all combat reaches actual damage/end boundary.",
+    "layer": "Intrinsic Changeling removed by a later actual type-changing effect keeps correct loss-all-types expectations; old source-qualified known4 remains unchanged, no inferred follower siblings."
+  }
+}

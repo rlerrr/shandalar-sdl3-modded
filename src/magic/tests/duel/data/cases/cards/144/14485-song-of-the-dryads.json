@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Song of the Dryads",
+  "csvid": 14485,
+  "recipes": [
+    {
+      "family": "permanent_land_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14485,
+        "printed_cost": "{2}{G}",
+        "model": "forest_permanent_mana_walk"
+      },
+      "variants": [
+        "forest_permanent_mana_walk_1",
+        "forest_permanent_mana_walk_0",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "source_removed_0",
+        "source_removed_1",
+        "recipient_leaves_0",
+        "recipient_leaves_1",
+        "replay_0",
+        "replay_1",
+        "foreign_controller_0",
+        "foreign_controller_1",
+        "target_lost_0",
+        "target_lost_1",
+        "artifact_loss_0",
+        "artifact_loss_1",
+        "noncreature_0",
+        "noncreature_1",
+        "layer_pump_0",
+        "layer_pump_1"
+      ],
+      "oracle_text": "Enchant permanent\nEnchanted permanent is a colorless Forest land."
+    }
+  ]
+}

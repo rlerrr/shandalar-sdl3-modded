@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Standstill",
+  "csvid": 5716,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 5716,
+        "role": "standstill",
+        "printed_mana_cost": "{1}{U}"
+      },
+      "oracle_text": "When a player casts a spell, sacrifice this enchantment. If you do, each of that player's opponents draws three cards.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "creature_0",
+        "creature_1",
+        "no_repeat_0",
+        "no_repeat_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

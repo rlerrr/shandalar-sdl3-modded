@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Furious Reprisal",
+  "csvid": 16386,
+  "recipes": [
+    {
+      "family": "equal_multi_target_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16386,
+        "kind": "mandatory_any2",
+        "printed_cost": "{3}{R}",
+        "printed_type": "Sorcery",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "damage": 2,
+        "minimum_targets": 2,
+        "maximum_targets": 2,
+        "distinct_targets": true,
+        "target_type": "any",
+        "cannot_block": false,
+        "hellbent_destroy": false,
+        "clauses": [
+          "Furious Reprisal deals 2 damage to each of two targets."
+        ]
+      },
+      "oracle_text": "Furious Reprisal deals 2 damage to each of two targets.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "first_removed_0",
+        "second_removed_0",
+        "all_illegal_0",
+        "prevention_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "replay_0",
+        "two_players_0",
+        "walker_0",
+        "player_shroud_0",
+        "mixed_targets_0"
+      ]
+    }
+  ]
+}

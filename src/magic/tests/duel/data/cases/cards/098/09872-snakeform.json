@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Snakeform",
+  "csvid": 9872,
+  "recipes": [
+    {
+      "family": "targeted_creature_cantrip_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9872,
+        "kind": "snake",
+        "printed_cost": "{2}{G/U}",
+        "target": "one_required_creature",
+        "target_controller": "either",
+        "draw": 1,
+        "clauses": [
+          "Until end of turn, target creature loses all abilities and becomes a green Snake with base power and toughness 1/1.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Until end of turn, target creature loses all abilities and becomes a green Snake with base power and toughness 1/1.\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "hexproof_0",
+        "foreign_1",
+        "cleanup_0",
+        "replay_0",
+        "one_card_0",
+        "opponent_target_0",
+        "blue_0",
+        "green_1",
+        "flying_loss_0",
+        "ability_loss_0",
+        "ability_loss_1",
+        "counter_layer_0",
+        "growth_before_0",
+        "growth_after_0",
+        "expiry_0"
+      ]
+    }
+  ]
+}

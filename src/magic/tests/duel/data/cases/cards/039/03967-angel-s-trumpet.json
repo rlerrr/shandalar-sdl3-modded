@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 3967,
+  "card": "Angel's Trumpet",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 3967,
+        "printed_cost": "{3}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "All creatures have vigilance.\nAt the beginning of each player's end step, tap all untapped creatures that player controls that didn't attack this turn. This artifact deals damage to the player equal to the number of creatures tapped this way.",
+        "keywords": []
+      },
+      "oracle_text": "All creatures have vigilance.\nAt the beginning of each player's end step, tap all untapped creatures that player controls that didn't attack this turn. This artifact deals damage to the player equal to the number of creatures tapped this way.",
+      "variants": [
+        "idle_0",
+        "idle_1",
+        "attack_0",
+        "attack_1",
+        "other_idle_0",
+        "other_idle_1",
+        "pre_tapped_0",
+        "pre_tapped_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Kruin Striker",
+  "csvid": 12408,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 12408,
+        "printed_cost": "{1}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "countered_entry_0",
+        "unfunded_0",
+        "replay_0",
+        "expiry_0",
+        "trample_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "countered_entry_1",
+        "unfunded_1",
+        "replay_1",
+        "expiry_1",
+        "trample_1"
+      ],
+      "oracle_text": "Whenever another creature you control enters, this creature gets +1/+0 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)"
+    }
+  ]
+}

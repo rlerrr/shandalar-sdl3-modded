@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 3504,
+  "card": "Keeper of the Light",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 3504,
+        "printed_cost": "{W}{W}",
+        "kind": "opponent_life_gate"
+      },
+      "oracle_text": "{W}, {T}: Choose target opponent who has more life than you do as you activate this ability. You gain 3 life.",
+      "variants": [
+        "lower_0",
+        "tie_0",
+        "ahead_0",
+        "sick_0",
+        "no_white_0",
+        "foe_turn_0",
+        "replay_0",
+        "countered_0",
+        "lower_1",
+        "tie_1",
+        "ahead_1",
+        "sick_1",
+        "no_white_1",
+        "foe_turn_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

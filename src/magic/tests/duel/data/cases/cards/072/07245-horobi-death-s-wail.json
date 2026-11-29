@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Horobi, Death's Wail",
+  "csvid": 7245,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7245,
+        "mana_cost": "{2}{B}{B}",
+        "printed_type": "Legendary Creature — Spirit",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Flying\nWhenever a creature becomes the target of a spell or ability, destroy that creature.",
+      "variants": [
+        "own_target_0",
+        "own_target_1",
+        "foe_target_0",
+        "foe_target_1",
+        "self_target_0",
+        "self_target_1",
+        "own_ability_0",
+        "own_ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "indestructible_0",
+        "indestructible_1",
+        "noncreature_0",
+        "noncreature_1",
+        "source_removed_0",
+        "source_removed_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

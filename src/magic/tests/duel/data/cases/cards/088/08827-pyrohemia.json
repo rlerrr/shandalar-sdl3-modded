@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pyrohemia",
+  "csvid": 8827,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 8827
+      },
+      "oracle_text": "At the beginning of the end step, if no creatures are on the battlefield, sacrifice this enchantment.\n{R}: This enchantment deals 1 damage to each creature and each player.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "repeat_0",
+        "repeat_1",
+        "end_empty_0",
+        "end_empty_1",
+        "end_creature_0",
+        "end_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

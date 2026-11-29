@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Adamaro, First to Desire",
+  "csvid": 7597,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7597,
+        "mana_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "Adamaro's power and toughness are each equal to the number of cards in the hand of the opponent with the most cards in hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "empty_opponent_0",
+        "empty_opponent_1",
+        "pump_layer_0",
+        "pump_layer_1"
+      ]
+    }
+  ]
+}

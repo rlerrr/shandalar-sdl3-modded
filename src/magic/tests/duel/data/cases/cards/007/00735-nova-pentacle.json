@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 735,
+  "card": "Nova Pentacle",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 735,
+        "printed_cost": "{4}",
+        "kind": "opponent_choose"
+      },
+      "oracle_text": "{3}, {T}: The next time a source of your choice would deal damage to you this turn, that damage is dealt to target creature of an opponent's choice instead.",
+      "variants": [
+        "spell_0",
+        "opponent_creature_0",
+        "combat_0",
+        "repeat_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "spell_1",
+        "opponent_creature_1",
+        "combat_1",
+        "repeat_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

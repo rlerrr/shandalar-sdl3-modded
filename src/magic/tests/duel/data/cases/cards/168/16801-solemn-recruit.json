@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Solemn Recruit",
+  "csvid": 16801,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16801,
+        "mana_cost": "{1}{W}{W}",
+        "gate": "revolt",
+        "printed_type": "Creature — Dwarf Warrior"
+      },
+      "oracle_text": "Double strike\nRevolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "two_turns_0",
+        "two_turns_1",
+        "double_hit_0",
+        "double_hit_1",
+        "first_strike_kill_0",
+        "first_strike_kill_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

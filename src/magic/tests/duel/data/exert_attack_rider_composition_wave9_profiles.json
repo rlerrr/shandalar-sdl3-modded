@@ -1,0 +1,895 @@
+{
+  "sources": {
+    "Ahn-Crop Champion": {
+      "oracle": {
+        "oracle_id": "c03d073e-ea59-4873-952a-bcf2730f1115",
+        "name": "Ahn-Crop Champion",
+        "oracle_text": "You may exert this creature as it attacks. When you do, untap all other creatures you control. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{G}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/194/ahn-crop-champion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16832,
+        "iid": 16926,
+        "name": "Ahn-Crop Champion",
+        "handler": "manalinkeh_card_ahn_crop_champion",
+        "kind": "card"
+      }
+    },
+    "Ahn-Crop Crasher": {
+      "oracle": {
+        "oracle_id": "5b3ef91a-5804-43cc-a947-f25f33b7b88c",
+        "name": "Ahn-Crop Crasher",
+        "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)\nYou may exert this creature as it attacks. When you do, target creature can't block this turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Minotaur Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Haste",
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/117/ahn-crop-crasher?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16833,
+        "iid": 16927,
+        "name": "Ahn-Crop Crasher",
+        "handler": "manalinkeh_card_ahn_crop_crasher",
+        "kind": "card"
+      }
+    },
+    "Battlefield Scavenger": {
+      "oracle": {
+        "oracle_id": "f88b0634-144a-4a33-a369-62df8edf05fe",
+        "name": "Battlefield Scavenger",
+        "oracle_text": "You may exert this creature as it attacks. (It won't untap during your next untap step.)\nWhenever you exert a creature, you may discard a card. If you do, draw a card.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Jackal Rogue",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/118/battlefield-scavenger?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16844,
+        "iid": 16938,
+        "name": "Battlefield Scavenger",
+        "handler": "manalinkeh_card_battlefield_scavenger",
+        "kind": "card"
+      }
+    },
+    "Bitterblade Warrior": {
+      "oracle": {
+        "oracle_id": "55b308b2-6e5b-438e-afee-d9b7d4960322",
+        "name": "Bitterblade Warrior",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+0 and gains deathtouch until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Jackal Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/157/bitterblade-warrior?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16847,
+        "iid": 16941,
+        "name": "Bitterblade Warrior",
+        "handler": "manalinkeh_card_bitterblade_warrior",
+        "kind": "card"
+      }
+    },
+    "Champion of Rhonas": {
+      "oracle": {
+        "oracle_id": "517502e4-4588-4327-b2c0-451f4531fecc",
+        "name": "Champion of Rhonas",
+        "oracle_text": "You may exert this creature as it attacks. When you do, you may put a creature card from your hand onto the battlefield. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Jackal Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/159/champion-of-rhonas?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16866,
+        "iid": 16960,
+        "name": "Champion of Rhonas",
+        "handler": "manalinkeh_card_champion_of_rhonas",
+        "kind": "card"
+      }
+    },
+    "Combat Celebrant": {
+      "oracle": {
+        "oracle_id": "5e15ff93-99a0-4000-918e-4bd2c257188d",
+        "name": "Combat Celebrant",
+        "oracle_text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Warrior",
+        "power": "4",
+        "toughness": "1",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/125/combat-celebrant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16869,
+        "iid": 16963,
+        "name": "Combat Celebrant",
+        "handler": "manalinkeh_card_combat_celebrant",
+        "kind": "card"
+      }
+    },
+    "Devoted Crop-Mate": {
+      "oracle": {
+        "oracle_id": "fcde4643-a212-4a9e-94c3-0a0a95841bc6",
+        "name": "Devoted Crop-Mate",
+        "oracle_text": "You may exert this creature as it attacks. When you do, return target creature card with mana value 2 or less from your graveyard to the battlefield. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/10/devoted-crop-mate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16889,
+        "iid": 16983,
+        "name": "Devoted Crop-Mate",
+        "handler": "manalinkeh_card_devoted_crop_mate",
+        "kind": "card"
+      }
+    },
+    "Emberhorn Minotaur": {
+      "oracle": {
+        "oracle_id": "c2d258be-8634-4534-bb09-c064329f0940",
+        "name": "Emberhorn Minotaur",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+1 and gains menace until end of turn. (An exerted creature won't untap during your next untap step. A creature with menace can't be blocked except by two or more creatures.)",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Minotaur Warrior",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/130/emberhorn-minotaur?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16901,
+        "iid": 16995,
+        "name": "Emberhorn Minotaur",
+        "handler": "manalinkeh_card_emberhorn_minotaur",
+        "kind": "card"
+      }
+    },
+    "Glory-Bound Initiate": {
+      "oracle": {
+        "oracle_id": "b5582be1-6c2f-4052-80da-bf8f1913567b",
+        "name": "Glory-Bound Initiate",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+3 and gains lifelink until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/16/glory-bound-initiate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16922,
+        "iid": 17016,
+        "name": "Glory-Bound Initiate",
+        "handler": "manalinkeh_card_glory_bound_initiate",
+        "kind": "card"
+      }
+    },
+    "Glorybringer": {
+      "oracle": {
+        "oracle_id": "b75c3902-633e-4d24-acde-d7a9cc8f466e",
+        "name": "Glorybringer",
+        "oracle_text": "Flying, haste\nYou may exert this creature as it attacks. When you do, it deals 4 damage to target non-Dragon creature an opponent controls. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Haste",
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/215/glorybringer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16923,
+        "iid": 17017,
+        "name": "Glorybringer",
+        "handler": "manalinkeh_card_glorybringer",
+        "kind": "card"
+      }
+    },
+    "Gust Walker": {
+      "oracle": {
+        "oracle_id": "48bf69ec-0030-44ee-9fbd-6c204b64da7d",
+        "name": "Gust Walker",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+1 and gains flying until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/17/gust-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16929,
+        "iid": 17023,
+        "name": "Gust Walker",
+        "handler": "manalinkeh_card_gust_walker",
+        "kind": "card"
+      }
+    },
+    "Hooded Brawler": {
+      "oracle": {
+        "oracle_id": "4e40a68a-5e0c-4f4f-9757-02f8139797e2",
+        "name": "Hooded Brawler",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +2/+2 until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Snake Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/173/hooded-brawler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16945,
+        "iid": 17039,
+        "name": "Hooded Brawler",
+        "handler": "manalinkeh_card_hooded_brawler",
+        "kind": "card"
+      }
+    },
+    "Nef-Crop Entangler": {
+      "oracle": {
+        "oracle_id": "04dc245b-011f-4207-ab5c-1528037200f5",
+        "name": "Nef-Crop Entangler",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nYou may exert this creature as it attacks. When you do, it gets +1/+2 until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Trample",
+          "Exert"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/144/nef-crop-entangler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16974,
+        "iid": 17068,
+        "name": "Nef-Crop Entangler",
+        "handler": "manalinkeh_card_nef_crop_entangler",
+        "kind": "card"
+      }
+    },
+    "Rhet-Crop Spearmaster": {
+      "oracle": {
+        "oracle_id": "4853bb11-2994-4caf-9981-8a480d472004",
+        "name": "Rhet-Crop Spearmaster",
+        "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+0 and gains first strike until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/26/rhet-crop-spearmaster?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17005,
+        "iid": 17099,
+        "name": "Rhet-Crop Spearmaster",
+        "handler": "manalinkeh_card_rhet_crop_spearmaster",
+        "kind": "card"
+      }
+    },
+    "Tah-Crop Elite": {
+      "oracle": {
+        "oracle_id": "9af1750e-90cc-446a-9ba2-d44e03c9d01b",
+        "name": "Tah-Crop Elite",
+        "oracle_text": "Flying\nYou may exert this creature as it attacks. When you do, creatures you control get +1/+1 until end of turn. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Bird Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Exert"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/31/tah-crop-elite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17041,
+        "iid": 17135,
+        "name": "Tah-Crop Elite",
+        "handler": "manalinkeh_card_tah_crop_elite",
+        "kind": "card"
+      }
+    },
+    "Watchful Naga": {
+      "oracle": {
+        "oracle_id": "21932be9-cdfb-48d9-87c7-3d62eca98150",
+        "name": "Watchful Naga",
+        "oracle_text": "You may exert this creature as it attacks. When you do, draw a card. (An exerted creature won't untap during your next untap step.)",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Snake Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Exert"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/193/watchful-naga?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17068,
+        "iid": 17162,
+        "name": "Watchful Naga",
+        "handler": "manalinkeh_card_watchful_naga",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shivan Dragon": {
+      "oracle": {
+        "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+        "name": "Shivan Dragon",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 224,
+        "iid": 8648,
+        "name": "Shivan Dragon",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  }
+}

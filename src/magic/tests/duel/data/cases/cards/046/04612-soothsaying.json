@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Soothsaying",
+  "csvid": 4612,
+  "recipes": [
+    {
+      "family": "activated_top_library_reordering",
+      "version": 2,
+      "params": {
+        "csvid": 4612,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "{3}{U}{U}: Shuffle your library.\n{X}: Look at the top X cards of your library, then put them back in any order.",
+      "variants": [
+        "x_three_0",
+        "x_three_1",
+        "shuffle_0",
+        "shuffle_1",
+        "x_zero_0",
+        "x_zero_1",
+        "zero_pool_0",
+        "zero_pool_1",
+        "x_one_0",
+        "x_one_1",
+        "x_five_0",
+        "x_five_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "repeat_0",
+        "repeat_1",
+        "shuffle_empty_0",
+        "shuffle_empty_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

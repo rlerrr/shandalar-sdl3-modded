@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Spectral Cloak",
+  "csvid": 792,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 792,
+        "printed_cost": "{U}{U}",
+        "model": "shroud_while_untapped"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "untapped_spell_0",
+        "foreign_untapped_spell_0",
+        "tapped_spell_0",
+        "untap_restores_0",
+        "own_ability_0",
+        "opponent_ability_0",
+        "spell_fizzles_after_untap_0",
+        "remove_allows_target_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "untapped_spell_1",
+        "foreign_untapped_spell_1",
+        "tapped_spell_1",
+        "untap_restores_1",
+        "own_ability_1",
+        "opponent_ability_1",
+        "spell_fizzles_after_untap_1",
+        "remove_allows_target_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has shroud as long as it's untapped. (It can't be the target of spells or abilities.)"
+    }
+  ]
+}

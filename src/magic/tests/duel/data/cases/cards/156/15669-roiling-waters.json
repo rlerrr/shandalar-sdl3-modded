@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Roiling Waters",
+  "csvid": 15669,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 15669,
+        "source_cost": "{5}{U}{U}",
+        "whole_clauses": [
+          "Return up to two target creatures your opponents control to their owners' hands. Target player draws two cards."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return up to two target creatures your opponents control to their owners' hands. Target player draws two cards.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "draw_foe_0",
+        "draw_foe_1",
+        "lost_first_0",
+        "lost_first_1",
+        "empty_enemy_0",
+        "empty_enemy_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

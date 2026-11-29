@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Orochi Ranger",
+  "csvid": 7338,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7338,
+        "cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.",
+      "variants": [
+        "attack_contact_0",
+        "attack_contact_1",
+        "block_contact_0",
+        "block_contact_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

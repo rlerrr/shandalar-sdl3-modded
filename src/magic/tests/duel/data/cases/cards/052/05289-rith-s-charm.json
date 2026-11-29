@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Rith's Charm",
+  "csvid": 5289,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 5289,
+        "source_cost": "{R}{G}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target nonbasic land.",
+          "• Create three 1/1 green Saproling creature tokens.",
+          "• Prevent all damage a source of your choice would deal this turn."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Destroy target nonbasic land.\n• Create three 1/1 green Saproling creature tokens.\n• Prevent all damage a source of your choice would deal this turn.",
+      "variants": [
+        "land_0",
+        "land_1",
+        "own_land_0",
+        "own_land_1",
+        "lost_land_0",
+        "lost_land_1",
+        "tokens_0",
+        "tokens_1",
+        "token_combat_0",
+        "token_combat_1",
+        "prevent_player_0",
+        "prevent_player_1",
+        "prevent_creature_0",
+        "prevent_creature_1",
+        "same_source_0",
+        "same_source_1",
+        "other_source_0",
+        "other_source_1",
+        "expiry_0",
+        "expiry_1",
+        "proactive_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

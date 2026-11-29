@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Spiritual Asylum",
+  "csvid": 4772,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 4772,
+        "mana_cost": "{2}{W}{W}",
+        "mechanism": "audited_combat_4772"
+      },
+      "oracle_text": "Creatures and lands you control have shroud. (They can't be the targets of spells or abilities.)\nWhen a creature you control attacks, sacrifice this enchantment.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "own_targets_0",
+        "own_targets_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

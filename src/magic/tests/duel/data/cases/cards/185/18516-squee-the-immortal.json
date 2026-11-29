@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "csvid": 18516,
+  "card": "Squee, the Immortal",
+  "recipes": [
+    {
+      "family": "self_zone_creature_cast_payments",
+      "version": 2,
+      "params": {
+        "csvid": 18516,
+        "model": "grave_or_exile_1RR",
+        "printed_cost": "{1}{R}{R}",
+        "base": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "grave_fee": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "oracle_text": "You may cast this card from your graveyard or from exile."
+      },
+      "oracle_text": "You may cast this card from your graveyard or from exile.",
+      "variants": [
+        "grave_0",
+        "exile_0",
+        "hand_0",
+        "hand_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "foreign_only_0",
+        "replay_0",
+        "grave_1",
+        "exile_1",
+        "recast_0"
+      ]
+    }
+  ]
+}

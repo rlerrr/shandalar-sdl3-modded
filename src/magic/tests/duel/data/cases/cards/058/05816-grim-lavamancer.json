@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 5816,
+  "card": "Grim Lavamancer",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5816,
+        "printed_cost": "{R}"
+      },
+      "oracle_text": "{R}, {T}, Exile two cards from your graveyard: This creature deals 2 damage to any target.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "one_card_0",
+        "foe_only_0",
+        "sick_0",
+        "replay_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "one_card_1",
+        "foe_only_1",
+        "sick_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

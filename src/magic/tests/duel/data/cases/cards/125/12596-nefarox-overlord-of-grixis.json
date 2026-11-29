@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Nefarox, Overlord of Grixis",
+  "csvid": 12596,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12596,
+        "mana_cost": "{4}{B}{B}",
+        "mechanism": "flying_exalted_source_alone_sacrifice"
+      },
+      "oracle_text": "Flying\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\nWhenever Nefarox attacks alone, defending player sacrifices a creature of their choice.",
+      "variants": [
+        "source_alone_0",
+        "source_alone_1",
+        "ally_alone_0",
+        "ally_alone_1",
+        "group_0",
+        "group_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Gruesome Encore",
+  "csvid": 11455,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11455,
+        "kind": "enemy_replacement",
+        "printed_cost": "{2}{B}",
+        "control_payment": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else."
+        ]
+      },
+      "oracle_text": "Put target creature card from an opponent's graveyard onto the battlefield under your control. It gains haste. Exile it at the beginning of the next end step. If that creature would leave the battlefield, exile it instead of putting it anywhere else.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "effect_1"
+      ]
+    }
+  ]
+}

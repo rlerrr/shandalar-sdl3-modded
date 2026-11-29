@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 13748,
+  "card": "Marshmist Titan",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 13748,
+        "model": "own_BF_B_symbols_generic_discount",
+        "printed_cost": "{6}{B}",
+        "base": [
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "This spell costs {X} less to cast, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+        "keywords": [],
+        "power": "4",
+        "toughness": "5"
+      },
+      "oracle_text": "This spell costs {X} less to cast, where X is your devotion to black. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)",
+      "variants": [
+        "reduced_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "six_0",
+        "excess_0",
+        "foe_only_0",
+        "grave_only_0",
+        "hand_only_0",
+        "added_pips_0",
+        "removed_pips_0",
+        "color_change_0",
+        "reduced_1"
+      ]
+    }
+  ]
+}

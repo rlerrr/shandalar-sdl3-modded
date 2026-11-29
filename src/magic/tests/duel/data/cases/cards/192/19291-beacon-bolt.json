@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 19291,
+  "card": "Beacon Bolt",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 19291,
+        "printed_cost": "{1}{U}{R}",
+        "payment": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ]
+      },
+      "oracle_text": "Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "discard_spell_0",
+        "discard_spell_1",
+        "foreign_zones_0",
+        "foreign_zones_1",
+        "hand_fizzle_0",
+        "hand_fizzle_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

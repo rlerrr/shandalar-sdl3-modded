@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Sinister Possession",
+  "csvid": 13222,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13222,
+        "mana_cost": "{B}",
+        "keywords": [
+          "Enchant"
+        ],
+        "mechanism": "audited_13222"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks or blocks, its controller loses 2 life.",
+      "variants": [
+        "own_attack_0",
+        "own_attack_1",
+        "foreign_attack_0",
+        "foreign_attack_1",
+        "own_block_0",
+        "own_block_1",
+        "foreign_block_0",
+        "foreign_block_1",
+        "other_creature_0",
+        "other_creature_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

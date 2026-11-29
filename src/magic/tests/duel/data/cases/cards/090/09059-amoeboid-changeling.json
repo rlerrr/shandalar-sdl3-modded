@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Amoeboid Changeling",
+  "csvid": 9059,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9059,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "{T}: Target creature gains all creature types until end of turn.",
+          "{T}: Target creature loses all creature types until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\n{T}: Target creature gains all creature types until end of turn.\n{T}: Target creature loses all creature types until end of turn.",
+      "variants": [
+        "grant_types_0",
+        "remove_types_0",
+        "grant_enemy_0",
+        "remove_self_0",
+        "fresh_denial_0",
+        "tapped_denial_0",
+        "lost_target_0",
+        "offturn_0",
+        "replay_0",
+        "grant_types_1",
+        "remove_types_1",
+        "grant_enemy_1",
+        "remove_self_1",
+        "fresh_denial_1",
+        "tapped_denial_1",
+        "lost_target_1",
+        "offturn_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Borrowed Grace",
+  "csvid": 16041,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16041,
+        "source_cost": "{2}{W}",
+        "whole_clauses": [
+          "Escalate {1}{W} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or both —",
+          "• Creatures you control get +2/+0 until end of turn.",
+          "• Creatures you control get +0/+2 until end of turn."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {1}{W} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Creatures you control get +2/+0 until end of turn.\n• Creatures you control get +0/+2 until end of turn.",
+      "variants": [
+        "power_0",
+        "power_1",
+        "toughness_0",
+        "toughness_1",
+        "both_0",
+        "both_1",
+        "expiry_0",
+        "expiry_1",
+        "own_scope_0",
+        "own_scope_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

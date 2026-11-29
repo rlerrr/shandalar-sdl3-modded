@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Feast or Famine",
+  "csvid": 2282,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2282,
+        "source_cost": "{3}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Create a 2/2 black Zombie creature token.",
+          "• Destroy target nonartifact, nonblack creature. It can't be regenerated."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Create a 2/2 black Zombie creature token.\n• Destroy target nonartifact, nonblack creature. It can't be regenerated.",
+      "variants": [
+        "zombie_0",
+        "zombie_1",
+        "kill_0",
+        "kill_1",
+        "own_kill_0",
+        "own_kill_1",
+        "token_combat_0",
+        "token_combat_1",
+        "ineligible_0",
+        "ineligible_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

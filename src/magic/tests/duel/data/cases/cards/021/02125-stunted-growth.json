@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Stunted Growth",
+  "csvid": 2125,
+  "recipes": [
+    {
+      "family": "hand_to_library_transition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2125,
+        "whole_clauses": [
+          "Target player chooses three cards from their hand and puts them on top of their library in any order."
+        ],
+        "model": "actual_paid_hand_to_library_transition"
+      },
+      "oracle_text": "Target player chooses three cards from their hand and puts them on top of their library in any order.",
+      "variants": [
+        "target_choose_three_0",
+        "two_0",
+        "four_0",
+        "self_0",
+        "reverse_0",
+        "one_0",
+        "empty_0",
+        "short_generic_0",
+        "wrong_color_0",
+        "countered_0",
+        "protected_0",
+        "late_shroud_0",
+        "replay_0",
+        "target_choose_three_1",
+        "two_1",
+        "four_1",
+        "self_1",
+        "reverse_1",
+        "one_1",
+        "empty_1",
+        "short_generic_1",
+        "wrong_color_1",
+        "countered_1",
+        "protected_1",
+        "late_shroud_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

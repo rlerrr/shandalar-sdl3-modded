@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Splatter Thug",
+  "csvid": 12835,
+  "recipes": [
+    {
+      "family": "unleash_combat_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12835,
+        "mana_cost": "{2}{R}",
+        "printed_type": "Creature — Human Warrior",
+        "power": 2,
+        "toughness": 2,
+        "keywords": [
+          "First strike",
+          "Unleash"
+        ],
+        "mechanism": "optional_entry_current_counter_block_and_printed_combat_riders"
+      },
+      "oracle_text": "First strike\nUnleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)",
+      "variants": [
+        "rider_control_0",
+        "rider_control_1",
+        "accept_0",
+        "accept_1",
+        "decline_0",
+        "decline_1",
+        "block_accept_0",
+        "block_accept_1",
+        "block_decline_0",
+        "block_decline_1",
+        "clear_block_0",
+        "clear_block_1",
+        "external_counter_0",
+        "external_counter_1",
+        "minus_only_block_0",
+        "minus_only_block_1",
+        "temporary_power_block_0",
+        "temporary_power_block_1",
+        "piper_accept_0",
+        "piper_accept_1",
+        "piper_decline_0",
+        "piper_decline_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

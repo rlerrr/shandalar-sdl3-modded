@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Voices from the Void",
+  "csvid": 10227,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10227,
+        "source_cost": "{4}{B}",
+        "whole_clauses": [
+          "Domain \u2014 Target player discards a card for each basic land type among lands you control."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "Domain \u2014 Target player discards a card for each basic land type among lands you control.",
+      "variants": [
+        "discard_two_0",
+        "five_0",
+        "zero_0",
+        "own_target_0",
+        "short_hand_0",
+        "opposing_only_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "discard_two_1",
+        "five_1",
+        "zero_1",
+        "own_target_1",
+        "short_hand_1",
+        "opposing_only_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

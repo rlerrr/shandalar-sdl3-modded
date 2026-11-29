@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Blast of Genius",
+  "csvid": 13122,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 13122,
+        "source_cost": "{4}{U}{R}",
+        "whole_clauses": [
+          "Choose any target. Draw three cards, then discard a card. Blast of Genius deals damage equal to the discarded card's mana value to that permanent or player."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Choose any target. Draw three cards, then discard a card. Blast of Genius deals damage equal to the discarded card's mana value to that permanent or player.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "old_hand_0",
+        "old_hand_1",
+        "zero_0",
+        "zero_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

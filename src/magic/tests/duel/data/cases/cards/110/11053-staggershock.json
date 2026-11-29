@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 11053,
+  "card": "Staggershock",
+  "recipes": [
+    {
+      "family": "graveyard_and_rebound_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 11053,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Staggershock deals 2 damage to any target.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+        "keywords": [
+          "Rebound"
+        ]
+      },
+      "oracle_text": "Staggershock deals 2 damage to any target.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+      "variants": [
+        "rebound_0",
+        "rebound_1",
+        "retarget_0",
+        "retarget_1",
+        "walker_0",
+        "walker_1",
+        "creature_0",
+        "creature_1",
+        "lethal_0",
+        "lethal_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

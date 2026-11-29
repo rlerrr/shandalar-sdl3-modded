@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Power Surge",
+  "csvid": 192,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 192
+      },
+      "oracle_text": "At the beginning of each player's upkeep, this enchantment deals X damage to that player, where X is the number of untapped lands they controlled at the beginning of this turn.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "none_0",
+        "none_1",
+        "later_tapped_0",
+        "later_tapped_1"
+      ]
+    }
+  ]
+}

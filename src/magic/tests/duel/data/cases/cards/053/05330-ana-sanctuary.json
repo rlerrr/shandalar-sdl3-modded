@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Ana Sanctuary",
+  "csvid": 5330,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 5330,
+        "cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control a blue or black permanent, target creature gets +1/+1 until end of turn. If you control a blue permanent and a black permanent, that creature gets +5/+5 until end of turn instead.",
+      "variants": [
+        "blue_0",
+        "blue_1",
+        "black_0",
+        "black_1",
+        "both_0",
+        "both_1",
+        "multicolor_0",
+        "multicolor_1",
+        "foe_colors_0",
+        "foe_colors_1",
+        "foreign_target_0",
+        "foreign_target_1"
+      ]
+    }
+  ]
+}

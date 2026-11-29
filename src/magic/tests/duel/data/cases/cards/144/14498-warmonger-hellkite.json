@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 14498,
+  "card": "Warmonger Hellkite",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 14498,
+        "printed_cost": "{4}{R}{R}",
+        "keywords": [
+          "Flying"
+        ],
+        "activated_lines": [
+          "{1}{R}: Attacking creatures get +1/+0 until end of turn."
+        ]
+      },
+      "oracle_text": "Flying\nAll creatures attack each combat if able.\n{1}{R}: Attacking creatures get +1/+0 until end of turn.",
+      "variants": [
+        "own_attackers_0",
+        "own_attackers_1",
+        "foe_attackers_0",
+        "foe_attackers_1",
+        "none_0",
+        "none_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

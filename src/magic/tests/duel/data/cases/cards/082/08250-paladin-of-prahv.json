@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 8250,
+  "card": "Paladin of Prahv",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8250,
+        "printed_cost": "{4}{W}{W}",
+        "kind": "life_rider_8250"
+      },
+      "oracle_text": "Whenever this creature deals damage, you gain that much life.\nForecast — {1}{W}, Reveal this card from your hand: Whenever target creature deals damage this turn, you gain that much life. (Activate only during your upkeep and only once each turn.)",
+      "variants": [
+        "combat_0",
+        "noncombat_0",
+        "forecast_0",
+        "forecast_once_0",
+        "forecast_main_0",
+        "expiry_0",
+        "combat_1",
+        "noncombat_1",
+        "forecast_1",
+        "forecast_once_1",
+        "forecast_main_1",
+        "expiry_1"
+      ]
+    }
+  ]
+}

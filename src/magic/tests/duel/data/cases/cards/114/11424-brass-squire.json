@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "card": "Brass Squire",
+  "csvid": 11424,
+  "recipes": [
+    {
+      "family": "equipment_support_creature_rules",
+      "version": 2,
+      "params": {
+        "csvid": 11424,
+        "printed_cost": "{3}",
+        "whole_clauses": [
+          "{T}: Attach target Equipment you control to target creature you control."
+        ],
+        "effect": "tap_attach_own_equipment_to_own_creature",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Attach target Equipment you control to target creature you control.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "count_changed_0",
+        "count_changed_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_replayed_0",
+        "source_replayed_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_exiled_0",
+        "source_exiled_1",
+        "source_countered_0",
+        "source_countered_1",
+        "short_generic_0",
+        "short_generic_1",
+        "humility_before_0",
+        "humility_before_1",
+        "control_return_0",
+        "control_return_1",
+        "multiple_sources_0",
+        "multiple_sources_1",
+        "lignify_source_0",
+        "lignify_source_1",
+        "activate_other_0",
+        "activate_other_1",
+        "activate_self_0",
+        "activate_self_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "repeat_untap_0",
+        "repeat_untap_1",
+        "response_attach_0",
+        "response_attach_1",
+        "recipient_lost_0",
+        "recipient_lost_1",
+        "equipment_lost_0",
+        "equipment_lost_1",
+        "source_lost_0",
+        "source_lost_1",
+        "humility_disabled_0",
+        "humility_disabled_1",
+        "humility_restore_0",
+        "humility_restore_1",
+        "combat_attached_0",
+        "combat_attached_1"
+      ]
+    }
+  ]
+}

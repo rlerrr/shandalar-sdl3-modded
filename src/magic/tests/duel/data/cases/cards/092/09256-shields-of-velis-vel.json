@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Shields of Velis Vel",
+  "csvid": 9256,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9256,
+        "source_cost": "{W}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Creatures target player controls get +0/+1 and gain all creature types until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nCreatures target player controls get +0/+1 and gain all creature types until end of turn.",
+      "variants": [
+        "own_team_0",
+        "enemy_team_0",
+        "later_entry_0",
+        "combat_0",
+        "empty_team_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "own_team_1",
+        "enemy_team_1",
+        "later_entry_1",
+        "combat_1",
+        "empty_team_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

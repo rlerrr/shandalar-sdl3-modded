@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "card": "Clout of the Dominus",
+  "csvid": 9754,
+  "recipes": [
+    {
+      "family": "aura_recipient_color_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9754,
+        "printed_cost": "{U/R}",
+        "model": "blue_shroud_red_haste_independent_plus1",
+        "mana_options": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "pay_alternate_0",
+        "blue_only_0",
+        "red_only_0",
+        "both_colors_0",
+        "neither_color_0",
+        "colorless_0",
+        "blue_spell_probe_0",
+        "red_spell_probe_0",
+        "blue_ability_probe_0",
+        "red_fresh_attack_0",
+        "blue_fresh_attack_0",
+        "both_fresh_attack_0",
+        "color_change_0",
+        "color_restore_0",
+        "remove_restores_target_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "pay_alternate_1",
+        "blue_only_1",
+        "red_only_1",
+        "both_colors_1",
+        "neither_color_1",
+        "colorless_1",
+        "blue_spell_probe_1",
+        "red_spell_probe_1",
+        "blue_ability_probe_1",
+        "red_fresh_attack_1",
+        "blue_fresh_attack_1",
+        "both_fresh_attack_1",
+        "color_change_1",
+        "color_restore_1",
+        "remove_restores_target_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is blue, it gets +1/+1 and has shroud. (It can't be the target of spells or abilities.)\nAs long as enchanted creature is red, it gets +1/+1 and has haste."
+    }
+  ]
+}

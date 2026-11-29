@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Terashi's Grasp",
+  "csvid": 7575,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7575,
+        "kind": "life_MV",
+        "printed_cost": "{2}{W}",
+        "normal_mana": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "target_types": [
+          "Artifact",
+          "Enchantment"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target artifact or enchantment. You gain life equal to its mana value."
+        ]
+      },
+      "oracle_text": "Destroy target artifact or enchantment. You gain life equal to its mana value.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "zero_MV_0",
+        "regeneration_allowed_0",
+        "gain_event_0"
+      ]
+    }
+  ]
+}

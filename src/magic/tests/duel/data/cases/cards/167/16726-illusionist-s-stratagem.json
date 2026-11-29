@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Illusionist's Stratagem",
+  "csvid": 16726,
+  "recipes": [
+    {
+      "family": "immediate_targeted_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16726,
+        "kind": "optional_owner_draw",
+        "printed_cost": "{3}{U}",
+        "instant": true,
+        "maximum": 2,
+        "minimum": 0,
+        "return_control": "owner",
+        "draw": 1,
+        "clauses": [
+          "Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Exile up to two target creatures you control, then return those cards to the battlefield under their owner's control.\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "borrowed_0",
+        "borrowed_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "reset_0",
+        "fresh_0",
+        "replay_0",
+        "cleanup_1",
+        "borrowed_death_1",
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "partial_1",
+        "all_illegal_0",
+        "simultaneous_0",
+        "simultaneous_1",
+        "reverse_1",
+        "tokens_0",
+        "one_card_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 8995,
+  "card": "Pyromancer's Swath",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 8995,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "If an instant or sorcery source you control would deal damage to a permanent or player, it deals that much damage plus 2 to that permanent or player instead.\nAt the beginning of each end step, discard your hand.",
+        "keywords": []
+      },
+      "oracle_text": "If an instant or sorcery source you control would deal damage to a permanent or player, it deals that much damage plus 2 to that permanent or player instead.\nAt the beginning of each end step, discard your hand.",
+      "variants": [
+        "player_and_discard_0",
+        "player_and_discard_1",
+        "creature_0",
+        "creature_1",
+        "foe_spell_0",
+        "foe_spell_1",
+        "ability_0",
+        "ability_1",
+        "other_end_0",
+        "other_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Shimian Specter",
+  "csvid": 9015,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9015,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, that player reveals their hand. You choose a nonland card from it. Search that player's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.",
+      "variants": [
+        "named_zones_0",
+        "named_zones_1",
+        "land_only_0",
+        "land_only_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

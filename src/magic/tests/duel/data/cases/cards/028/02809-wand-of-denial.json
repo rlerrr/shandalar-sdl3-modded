@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Wand of Denial",
+  "csvid": 2809,
+  "recipes": [
+    {
+      "family": "activated_target_library_inspection",
+      "version": 2,
+      "params": {
+        "csvid": 2809,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{T}: Look at the top card of target player's library. If it's a nonland card, you may pay 2 life. If you do, put it into that player's graveyard.",
+      "variants": [
+        "pay_nonland_0",
+        "pay_nonland_1",
+        "decline_0",
+        "decline_1",
+        "land_top_0",
+        "land_top_1",
+        "artifact_top_0",
+        "artifact_top_1",
+        "own_target_0",
+        "own_target_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "one_card_1",
+        "repeat_0",
+        "repeat_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "source_lost_0",
+        "source_lost_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

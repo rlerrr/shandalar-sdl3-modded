@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Camaraderie",
+  "csvid": 19303,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 19303,
+        "mana_cost": "{4}{G}{W}"
+      },
+      "oracle_text": "You gain X life and draw X cards, where X is the number of creatures you control. Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "cleanup_0",
+        "cleanup_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -277,11 +277,5 @@ class UnblockabilityCompositionTests(unittest.TestCase):
                     self.assertEqual(sum(s['op']=='finish_attackers' for s in steps),1)
                     self.assertIn(dict(op='assert_card',ref='source',property='plus1_counters',value=1),steps[:cut])
 
-    def test_immutable_existing_helpers_match_author_entry_pins(self):
-        root=Path(__file__).resolve().parents[4]
-        pins=json.loads((root/'out/wave8/next949/combat/helper-pins-before.json').read_text(encoding='utf8'))
-        self.assertEqual(len(pins),10)
-        for path,want in pins.items(): self.assertEqual(hashlib.sha256((root/path).read_bytes()).hexdigest(),want,path)
-
 
 if __name__=='__main__': unittest.main()

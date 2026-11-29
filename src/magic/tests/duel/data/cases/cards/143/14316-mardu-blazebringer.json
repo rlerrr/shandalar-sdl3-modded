@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Mardu Blazebringer",
+  "csvid": 14316,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 14316,
+        "mana_cost": "{2}{R}",
+        "mechanism": "audited_combat_14316"
+      },
+      "oracle_text": "When this creature attacks or blocks, sacrifice it at end of combat.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

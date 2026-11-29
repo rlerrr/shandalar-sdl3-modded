@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Breakthrough",
+  "csvid": 5776,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5776,
+        "mana_cost": "{X}{U}"
+      },
+      "oracle_text": "Draw four cards, then choose X cards in your hand and discard the rest.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "x_two_0",
+        "x_two_1",
+        "x_six_0",
+        "x_six_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

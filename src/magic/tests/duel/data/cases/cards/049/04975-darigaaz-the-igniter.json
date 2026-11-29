@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Darigaaz, the Igniter",
+  "csvid": 4975,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4975,
+        "cost": [
+          3,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Darigaaz deals combat damage to a player, you may pay {2}{R}. If you do, choose a color, then that player reveals their hand and Darigaaz deals damage to the player equal to the number of cards of that color revealed this way.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "declined_0",
+        "declined_1",
+        "unaffordable_0",
+        "unaffordable_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1"
+      ]
+    }
+  ]
+}

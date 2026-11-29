@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Preferred Selection",
+  "csvid": 2564,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 2564,
+        "printed_mana": "{2}{G}{G}",
+        "rules": "At the beginning of your upkeep, look at the top two cards of your library. You may sacrifice this enchantment and pay {2}{G}{G}. If you do, put one of those cards into your hand. If you don't, put one of those cards on the bottom of your library."
+      },
+      "oracle_text": "At the beginning of your upkeep, look at the top two cards of your library. You may sacrifice this enchantment and pay {2}{G}{G}. If you do, put one of those cards into your hand. If you don't, put one of those cards on the bottom of your library.",
+      "variants": [
+        "take_second_0",
+        "take_second_1",
+        "decline_first_bottom_0",
+        "decline_first_bottom_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

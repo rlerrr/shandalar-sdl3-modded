@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Cautery Sliver",
+  "csvid": 8754,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 8754,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "oracle_text": "All Slivers have \"{1}, Sacrifice this permanent: This permanent deals 1 damage to any target.\"\nAll Slivers have \"{1}, Sacrifice this permanent: Prevent the next 1 damage that would be dealt to target player, planeswalker, or Sliver creature this turn.\"",
+      "variants": [
+        "damage_player_0",
+        "damage_player_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "prevent_player_0",
+        "prevent_player_1",
+        "prevent_sliver_0",
+        "prevent_sliver_1",
+        "prevent_walker_0",
+        "prevent_walker_1",
+        "expired_shield_0",
+        "expired_shield_1",
+        "enemy_grant_0",
+        "enemy_grant_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

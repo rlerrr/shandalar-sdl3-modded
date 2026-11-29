@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Crown of Awe",
+  "csvid": 6098,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 6098,
+        "printed_cost": "{1}{W}",
+        "model": "sacrifice_protection"
+      },
+      "variants": [
+        "sacrifice_protection_1",
+        "sacrifice_protection_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "static_red_0",
+        "static_red_1",
+        "black_response_0",
+        "black_response_1",
+        "late_match_0",
+        "late_match_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has protection from black and from red.\nSacrifice this Aura: Enchanted creature and other creatures that share a creature type with it gain protection from black and from red until end of turn."
+    }
+  ]
+}

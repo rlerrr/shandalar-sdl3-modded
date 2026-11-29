@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Elenda, the Dusk Rose",
+  "csvid": 18194,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18194,
+        "source_cost": "{2}{W}{B}",
+        "whole_clauses": [
+          "Lifelink",
+          "Whenever another creature dies, put a +1/+1 counter on Elenda.",
+          "When Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power."
+        ],
+        "model": "whole_death_reward_18194"
+      },
+      "oracle_text": "Lifelink\nWhenever another creature dies, put a +1/+1 counter on Elenda.\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "source_death_0",
+        "source_death_1",
+        "power_lki_0",
+        "power_lki_1",
+        "lifelink_0",
+        "lifelink_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

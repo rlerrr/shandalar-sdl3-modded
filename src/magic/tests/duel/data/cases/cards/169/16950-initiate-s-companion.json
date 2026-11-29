@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Initiate's Companion",
+  "csvid": 16950,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16950,
+        "cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever this creature deals combat damage to a player, untap target creature or land.",
+      "variants": [
+        "own_land_0",
+        "own_land_1",
+        "foe_land_0",
+        "foe_land_1",
+        "own_creature_0",
+        "own_creature_1",
+        "foe_creature_0",
+        "foe_creature_1",
+        "untapped_legal_0",
+        "untapped_legal_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Furor of the Bitten",
+  "csvid": 11953,
+  "recipes": [
+    {
+      "family": "attachment_attack_and_block_requirements",
+      "version": 2,
+      "params": {
+        "csvid": 11953,
+        "printed_cost": "{R}",
+        "model": "required_attack"
+      },
+      "variants": [
+        "required_attack_0",
+        "required_attack_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "tapped_unable_0",
+        "tapped_unable_1",
+        "fresh_sick_0",
+        "fresh_sick_1",
+        "companion_only_0",
+        "companion_only_1",
+        "next_owner_turn_0",
+        "next_owner_turn_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and attacks each combat if able."
+    }
+  ]
+}

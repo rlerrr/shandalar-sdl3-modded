@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 4768,
+  "card": "Skyshroud Poacher",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 4768,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "{3}, {T}: Search your library for an Elf permanent card, put it onto the battlefield, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "{3}, {T}: Search your library for an Elf permanent card, put it onto the battlefield, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "kindred_permanent_0",
+        "kindred_permanent_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

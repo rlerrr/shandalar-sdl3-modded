@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Spectra Ward",
+  "csvid": 14182,
+  "recipes": [
+    {
+      "family": "aura_damage_keyword_and_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14182,
+        "printed_cost": "{3}{W}{W}",
+        "model": "existing_Aura_and_color_protection"
+      },
+      "variants": [
+        "existing_Aura_and_color_protection_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "foreign_host_0",
+        "all_color_blocks_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 and has protection from each color. This effect doesn't remove Auras. (It can't be blocked, targeted, or dealt damage by anything that's white, blue, black, red, or green.)"
+    }
+  ]
+}

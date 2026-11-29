@@ -1,0 +1,1092 @@
+{
+  "version": 1,
+  "sources": {
+    "Beseech the Queen": {
+      "oracle": {
+        "oracle_id": "cf94cafc-527e-4b27-8a28-7807435aaccf",
+        "name": "Beseech the Queen",
+        "oracle_text": "({2/B} can be paid with any two mana or with {B}. This card's mana value is 6.)\nSearch your library for a card with mana value less than or equal to the number of lands you control, reveal it, put it into your hand, then shuffle.",
+        "mana_cost": "{2/B}{2/B}{2/B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hop/19/beseech-the-queen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9478,
+        "iid": 988,
+        "name": "Beseech the Queen",
+        "handler": "manalinkeh_card_beseech_the_queen",
+        "kind": "card"
+      }
+    },
+    "Demonic Collusion": {
+      "oracle": {
+        "oracle_id": "53cbc12d-e182-4cde-8967-9b2664daa817",
+        "name": "Demonic Collusion",
+        "oracle_text": "Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nSearch your library for a card, put that card into your hand, then shuffle.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/103/demonic-collusion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8519,
+        "iid": 2428,
+        "name": "Demonic Collusion",
+        "handler": "manalinkeh_card_demonic_collusion",
+        "kind": "card"
+      }
+    },
+    "Gamble": {
+      "oracle": {
+        "oracle_id": "a54f0869-94c8-42af-9080-166efb9486a4",
+        "name": "Gamble",
+        "oracle_text": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle.",
+        "mana_cost": "{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/121/gamble?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3776,
+        "iid": 3725,
+        "name": "Gamble",
+        "handler": "manalinkeh_card_gamble",
+        "kind": "card"
+      }
+    },
+    "Gift of Estates": {
+      "oracle": {
+        "oracle_id": "1bd70be6-752c-4ecb-a3e8-2bacec4b94fc",
+        "name": "Gift of Estates",
+        "oracle_text": "If an opponent controls more lands than you, search your library for up to three Plains cards, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c14/73/gift-of-estates?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2905,
+        "iid": 3883,
+        "name": "Gift of Estates",
+        "handler": "manalinkeh_card_gift_of_estates",
+        "kind": "card"
+      }
+    },
+    "Gifts Ungiven": {
+      "oracle": {
+        "oracle_id": "58aec411-167d-4709-8560-793eaaed62c5",
+        "name": "Gifts Ungiven",
+        "oracle_text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/51/gifts-ungiven?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7216,
+        "iid": 3888,
+        "name": "Gifts Ungiven",
+        "handler": "manalinkeh_card_gifts_ungiven2",
+        "kind": "card"
+      }
+    },
+    "Infernal Tutor": {
+      "oracle": {
+        "oracle_id": "68a203a3-2283-4e29-b177-b3be43f76899",
+        "name": "Infernal Tutor",
+        "oracle_text": "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.\nHellbent — If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Hellbent"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/78/infernal-tutor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8225,
+        "iid": 4865,
+        "name": "Infernal Tutor",
+        "handler": "manalinkeh_card_infernal_tutor",
+        "kind": "card"
+      }
+    },
+    "Insidious Dreams": {
+      "oracle": {
+        "oracle_id": "4badd4e0-e5d7-4516-b220-cea2b02c79aa",
+        "name": "Insidious Dreams",
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nSearch your library for X cards, then shuffle and put those cards on top in any order.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tor/66/insidious-dreams?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5825,
+        "iid": 4899,
+        "name": "Insidious Dreams",
+        "handler": "manalinkeh_card_insidious_dreams",
+        "kind": "card"
+      }
+    },
+    "Uncage the Menagerie": {
+      "oracle": {
+        "oracle_id": "d2043685-f091-444f-9c35-d238afa24d7b",
+        "name": "Uncage the Menagerie",
+        "oracle_text": "Search your library for up to X creature cards with different names that each have mana value X, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{X}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hou/137/uncage-the-menagerie?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17245,
+        "iid": 17339,
+        "name": "Uncage the Menagerie",
+        "handler": "manalinkeh_card_uncage_the_menagerie",
+        "kind": "card"
+      }
+    },
+    "Intuition": {
+      "oracle": {
+        "oracle_id": "3c9faba7-f2d3-4978-be94-020dc8003dc0",
+        "name": "Intuition",
+        "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/54/intuition?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3177,
+        "iid": 4925,
+        "name": "Intuition",
+        "handler": "manalinkeh_card_intuition",
+        "kind": "card"
+      }
+    },
+    "Jarad's Orders": {
+      "oracle": {
+        "oracle_id": "93036f4e-f553-4cc7-a747-6cd087b0994c",
+        "name": "Jarad's Orders",
+        "oracle_text": "Search your library for up to two creature cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.",
+        "mana_cost": "{2}{B}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/175/jarads-orders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12759,
+        "iid": 5025,
+        "name": "Jarad's Orders",
+        "handler": "manalinkeh_card_jarads_orders",
+        "kind": "card"
+      }
+    },
+    "Pack Hunt": {
+      "oracle": {
+        "oracle_id": "3ee41993-9d14-43a8-bf92-433c4f3aab01",
+        "name": "Pack Hunt",
+        "oracle_text": "Search your library for up to three cards with the same name as target creature, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nem/109/pack-hunt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4728,
+        "iid": 6962,
+        "name": "Pack Hunt",
+        "handler": "manalinkeh_card_pack_hunt",
+        "kind": "card"
+      }
+    },
+    "Rites of Spring": {
+      "oracle": {
+        "oracle_id": "a7f682ce-3d1f-425c-b65a-11a15791aa9e",
+        "name": "Rites of Spring",
+        "oracle_text": "Discard any number of cards. Search your library for up to that many basic land cards, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/265/rites-of-spring?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5677,
+        "iid": 8006,
+        "name": "Rites of Spring",
+        "handler": "manalinkeh_card_rites_of_spring",
+        "kind": "card"
+      }
+    },
+    "Safewright Quest": {
+      "oracle": {
+        "oracle_id": "003c48d4-0303-4970-8637-47ae060385aa",
+        "name": "Safewright Quest",
+        "oracle_text": "Search your library for a Forest or Plains card, reveal it, put it into your hand, then shuffle.",
+        "mana_cost": "{G/W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/240/safewright-quest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9663,
+        "iid": 8172,
+        "name": "Safewright Quest",
+        "handler": "manalinkeh_card_safewright_quest",
+        "kind": "card"
+      }
+    },
+    "Shard Convergence": {
+      "oracle": {
+        "oracle_id": "c51fc4f2-76a6-4337-ab8f-1b3e84f82019",
+        "name": "Shard Convergence",
+        "oracle_text": "Search your library for a Plains card, an Island card, a Swamp card, and a Mountain card. Reveal those cards, put them into your hand, then shuffle.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/91/shard-convergence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10205,
+        "iid": 8587,
+        "name": "Shard Convergence",
+        "handler": "manalinkeh_card_shard_convergence",
+        "kind": "card"
+      }
+    },
+    "Three Dreams": {
+      "oracle": {
+        "oracle_id": "b3f9da94-c822-49b8-a1fc-be82189206af",
+        "name": "Three Dreams",
+        "oracle_text": "Search your library for up to three Aura cards with different names, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pca/13/three-dreams?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7986,
+        "iid": 9952,
+        "name": "Three Dreams",
+        "handler": "manalinkeh_card_three_dreams",
+        "kind": "card"
+      }
+    },
+    "Tithe": {
+      "oracle": {
+        "oracle_id": "318304f5-0929-4cd3-97e6-08ac1ac48aa6",
+        "name": "Tithe",
+        "oracle_text": "Search your library for a Plains card. If target opponent controls more lands than you, you may search your library for an additional Plains card. Reveal those cards, put them into your hand, then shuffle.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/23/tithe?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2799,
+        "iid": 10057,
+        "name": "Tithe",
+        "handler": "manalinkeh_card_tithe",
+        "kind": "card"
+      }
+    },
+    "Weird Harvest": {
+      "oracle": {
+        "oracle_id": "76587fa5-29eb-480f-a865-480cd39b1da7",
+        "name": "Weird Harvest",
+        "oracle_text": "Each player may search their library for up to X creature cards, reveal those cards, put them into their hand, then shuffle.",
+        "mana_cost": "{X}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/282/weird-harvest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6317,
+        "iid": 10897,
+        "name": "Weird Harvest",
+        "handler": "manalinkeh_card_weird_harvest",
+        "kind": "card"
+      }
+    },
+    "Realms Uncharted": {
+      "oracle": {
+        "oracle_id": "e21c8fc6-d4ef-42b6-b11e-d9c931da1387",
+        "name": "Realms Uncharted",
+        "oracle_text": "Search your library for up to four land cards with different names and reveal them. An opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/roe/206/realms-uncharted?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11027,
+        "iid": 14158,
+        "name": "Realms Uncharted",
+        "handler": "manalinkeh_card_realms_uncharted",
+        "kind": "card"
+      }
+    },
+    "Behold the Beyond": {
+      "oracle": {
+        "oracle_id": "b2402ac0-8ab8-413c-bac4-9f4ba2163c58",
+        "name": "Behold the Beyond",
+        "oracle_text": "Discard your hand. Search your library for three cards, put them into your hand, then shuffle.",
+        "mana_cost": "{5}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/101/behold-the-beyond?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15750,
+        "iid": 15825,
+        "name": "Behold the Beyond",
+        "handler": "manalinkeh_card_behold_the_beyond",
+        "kind": "card"
+      }
+    },
+    "Secret Salvage": {
+      "oracle": {
+        "oracle_id": "f42fa525-dd17-448a-b0c3-29b90db2e30e",
+        "name": "Secret Salvage",
+        "oracle_text": "Exile target nonland card from your graveyard. Search your library for any number of cards with the same name as that card, reveal them, put them into your hand, then shuffle.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/71/secret-salvage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16793,
+        "iid": 16887,
+        "name": "Secret Salvage",
+        "handler": "manalinkeh_card_secret_salvage",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Disdainful Stroke": {
+      "oracle": {
+        "oracle_id": "11e02134-7b1a-46a4-a89e-7539dd1efada",
+        "name": "Disdainful Stroke",
+        "oracle_text": "Counter target spell with mana value 4 or greater.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/woe/47/disdainful-stroke?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14254,
+        "iid": 2572,
+        "name": "Disdainful Stroke",
+        "handler": "manalinkeh_card_disdainful_stroke",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Hallowed Fountain": {
+      "oracle": {
+        "oracle_id": "f1750962-a87c-49f6-b731-02ae971ac6ea",
+        "name": "Hallowed Fountain",
+        "oracle_text": "({T}: Add {W} or {U}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+        "mana_cost": "",
+        "type_line": "Land — Plains Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/286/hallowed-fountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1713,
+        "iid": 4348,
+        "name": "Hallowed Fountain",
+        "handler": "manalinkeh_card_generic_shockland",
+        "kind": "card"
+      }
+    },
+    "Leyline of Sanctity": {
+      "oracle": {
+        "oracle_id": "492e0e6c-8c27-4376-938b-f8a8b6205810",
+        "name": "Leyline of Sanctity",
+        "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou have hexproof. (You can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/26/leyline-of-sanctity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11141,
+        "iid": 5551,
+        "name": "Leyline of Sanctity",
+        "handler": "manalinkeh_card_leyline_of_sanctity",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Temple Garden": {
+      "oracle": {
+        "oracle_id": "f413a83d-a40d-434c-b20a-4c707c0527fa",
+        "name": "Temple Garden",
+        "oracle_text": "({T}: Add {G} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+        "mana_cost": "",
+        "type_line": "Land — Forest Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/301/temple-garden?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1498,
+        "iid": 9768,
+        "name": "Temple Garden",
+        "handler": "manalinkeh_card_generic_shockland",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Unholy Strength": {
+      "oracle": {
+        "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+        "name": "Unholy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/47/unholy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 259,
+        "iid": 10368,
+        "name": "Unholy Strength",
+        "handler": "manalinkeh_card_unholy_strenght",
+        "kind": "card"
+      }
+    },
+    "Rancor": {
+      "oracle": {
+        "oracle_id": "9d2d6479-531c-4ce1-b52b-00e36fa63b64",
+        "name": "Rancor",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/156/rancor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4046,
+        "iid": 7662,
+        "name": "Rancor",
+        "handler": "manalinkeh_card_rancor",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Eight full pinned Oracle/registry sources; callbacks are current substantive mapped implementations, not registry-only smoke.",
+    "All casts pay through production routines. Mono-hybrid budgets make each printed combination uniquely affordable; mana value6 is independent.",
+    "Additional discard and buyback occur in the actual native cast window; costs remain paid when the spell is countered.",
+    "All desired library finds queue real named Zone intents. Typed searches may legally find fewer or none; no passive compulsory-find or AI identity assumption.",
+    "Actual opposing chooser controls the Gifts split; fewer than two found cards have forced whole-card destinations without artificial inputs.",
+    "Every random discard candidate has one name, and AI ordered-top selections have one name; no RNG permutation or strategy is normalized.",
+    "Uncage uses one actual callback X payment input: carddata generic cost is zero, so ordinary stack payment pays GG and the callback charges chosen X. Exact Oracle leftover is checked before legitimate floating-pool clearing. No fake X flags or extra-fee expectation.",
+    "Legacy hidden-zone indices are never inspected as unrelated live instances. All effect receipts use actual zones, multiplicity, permitted order and shuffle events.",
+    "Whole-action snapshot replay includes all actual payments and choices. Internal event-order/display limitations stay explicit and are never protocol-known failures."
+  ]
+}

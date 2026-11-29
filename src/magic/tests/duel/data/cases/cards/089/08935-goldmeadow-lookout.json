@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Goldmeadow Lookout",
+  "csvid": 8935,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8935,
+        "mana_cost": "{3}{W}",
+        "token": {
+          "name": "Goldmeadow Harrier",
+          "power": 1,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Kithkin Soldier",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{W}, {T}, Discard a card: Create a 1/1 white Kithkin Soldier creature token named Goldmeadow Harrier. It has \"{W}, {T}: Tap target creature.\"",
+      "variants": [
+        "create_0",
+        "create_1",
+        "token_tap_0",
+        "token_tap_1",
+        "fresh_0",
+        "fresh_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

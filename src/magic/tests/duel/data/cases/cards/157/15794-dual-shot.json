@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Dual Shot",
+  "csvid": 15794,
+  "recipes": [
+    {
+      "family": "equal_multi_target_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15794,
+        "kind": "optional_creature",
+        "printed_cost": "{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "damage": 1,
+        "minimum_targets": 0,
+        "maximum_targets": 2,
+        "distinct_targets": true,
+        "target_type": "creature",
+        "cannot_block": false,
+        "hellbent_destroy": false,
+        "clauses": [
+          "Dual Shot deals 1 damage to each of up to two target creatures."
+        ]
+      },
+      "oracle_text": "Dual Shot deals 1 damage to each of up to two target creatures.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "first_removed_0",
+        "second_removed_0",
+        "all_illegal_0",
+        "prevention_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "replay_0",
+        "zero_0",
+        "two_0",
+        "no_creatures_0",
+        "only_removed_0"
+      ]
+    }
+  ]
+}

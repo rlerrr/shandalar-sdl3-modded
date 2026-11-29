@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Gruesome Deformity",
+  "csvid": 11977,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 11977,
+        "printed_cost": "{B}",
+        "model": "artifact_or_shared_color_blockers"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "same_color_0",
+        "different_color_0",
+        "artifact_blocker_0",
+        "gold_shared_0",
+        "colorless_host_0",
+        "colored_host_0",
+        "remove_then_block_0",
+        "other_attacker_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "same_color_1",
+        "different_color_1",
+        "artifact_blocker_1",
+        "gold_shared_1",
+        "colorless_host_1",
+        "colored_host_1",
+        "remove_then_block_1",
+        "other_attacker_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has intimidate. (It can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+    }
+  ]
+}

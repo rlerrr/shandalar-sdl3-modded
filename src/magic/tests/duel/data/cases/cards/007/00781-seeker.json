@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Seeker",
+  "csvid": 781,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 781,
+        "printed_cost": "{2}{W}{W}",
+        "model": "artifact_or_white_blockers"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "white_blocker_0",
+        "nonwhite_blocker_0",
+        "artifact_blocker_0",
+        "gold_white_0",
+        "red_shared_0",
+        "other_attacker_0",
+        "remove_then_block_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "white_blocker_1",
+        "nonwhite_blocker_1",
+        "artifact_blocker_1",
+        "gold_white_1",
+        "red_shared_1",
+        "other_attacker_1",
+        "remove_then_block_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature can't be blocked except by artifact creatures and/or white creatures."
+    }
+  ]
+}

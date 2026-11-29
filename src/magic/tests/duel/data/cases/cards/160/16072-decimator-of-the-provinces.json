@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 16072,
+  "card": "Decimator of the Provinces",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16072,
+        "model": "emerge",
+        "printed_cost": "{10}",
+        "base": [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": "{6}{G}{G}{G}",
+        "emerge_payment": [
+          6,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "offering_subtype": null,
+        "oracle_text": "Emerge {6}{G}{G}{G} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, creatures you control get +2/+2 and gain trample until end of turn.\nTrample, haste",
+        "power": 7,
+        "toughness": 7,
+        "keywords": [
+          "Emerge",
+          "Haste",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Emerge {6}{G}{G}{G} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, creatures you control get +2/+2 and gain trample until end of turn.\nTrample, haste",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "decline_0",
+        "short_0",
+        "wrong_color_0",
+        "floor_0",
+        "zero_payer_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "counter_0",
+        "put_not_cast_0",
+        "base_1",
+        "trample_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Mindleech Mass",
+  "csvid": 7901,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7901,
+        "cost": [
+          5,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, you may look at that player's hand. If you do, you may cast a spell from among those cards without paying its mana cost.",
+      "variants": [
+        "foreign_spell_0",
+        "foreign_spell_1",
+        "foreign_creature_0",
+        "foreign_creature_1",
+        "land_only_0",
+        "land_only_1",
+        "trample_hit_0",
+        "trample_hit_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

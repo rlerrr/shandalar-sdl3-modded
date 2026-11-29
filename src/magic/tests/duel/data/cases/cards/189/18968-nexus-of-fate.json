@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Nexus of Fate",
+  "csvid": 18968,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18968,
+        "printed_cost": "{5}{U}{U}",
+        "whole_clauses": [
+          "Take an extra turn after this one.",
+          "If Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "Take an extra turn after this one.\nIf Nexus of Fate would be put into a graveyard from anywhere, reveal Nexus of Fate and shuffle it into its owner's library instead.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "exiled_hand_0",
+        "opponent_turn_0",
+        "two_extra_turns_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Panoptic Mirror",
+  "csvid": 6930,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 6930,
+        "printed_mana": "{5}",
+        "rules": "Imprint — {X}, {T}: You may exile an instant or sorcery card with mana value X from your hand.\nAt the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost."
+      },
+      "oracle_text": "Imprint — {X}, {T}: You may exile an instant or sorcery card with mana value X from your hand.\nAt the beginning of your upkeep, you may copy a card exiled with this artifact. If you do, you may cast the copy without paying its mana cost.",
+      "variants": [
+        "imprint_copy_0",
+        "imprint_copy_1",
+        "decline_copy_0",
+        "decline_copy_1",
+        "no_imprint_0",
+        "no_imprint_1"
+      ]
+    }
+  ]
+}

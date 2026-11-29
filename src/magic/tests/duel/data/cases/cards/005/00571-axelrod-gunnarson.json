@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Axelrod Gunnarson",
+  "csvid": 571,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 571,
+        "source_cost": "{4}{B}{B}{R}{R}",
+        "whole_clauses": [
+          "Trample",
+          "Whenever a creature dealt damage by Axelrod Gunnarson this turn dies, you gain 1 life and Axelrod Gunnarson deals 1 damage to target player or planeswalker."
+        ],
+        "model": "whole_death_reward_571"
+      },
+      "oracle_text": "Trample\nWhenever a creature dealt damage by Axelrod Gunnarson this turn dies, you gain 1 life and Axelrod Gunnarson deals 1 damage to target player or planeswalker.",
+      "variants": [
+        "marked_0",
+        "marked_1",
+        "unmarked_0",
+        "unmarked_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

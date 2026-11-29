@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 19467,
+  "card": "Ral, Izzet Viceroy",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 19467,
+        "printed_cost": [
+          3,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "starting_loyalty": 5,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.",
+          "−3: Ral deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.",
+          "−8: You get an emblem with \"Whenever you cast an instant or sorcery spell, this emblem deals 4 damage to any target and you draw two cards.\""
+        ]
+      },
+      "oracle_text": "+1: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\n−3: Ral deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\n−8: You get an emblem with \"Whenever you cast an instant or sorcery spell, this emblem deals 4 damage to any target and you draw two cards.\"",
+      "variants": [
+        "look_first_0",
+        "look_first_1",
+        "look_second_0",
+        "look_second_1",
+        "look_short_0",
+        "look_short_1",
+        "damage_mixed_0",
+        "damage_mixed_1",
+        "damage_foe_only_0",
+        "damage_foe_only_1",
+        "emblem_spell_0",
+        "emblem_spell_1",
+        "emblem_creature_0",
+        "emblem_creature_1"
+      ]
+    }
+  ]
+}

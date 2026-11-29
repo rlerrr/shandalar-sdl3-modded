@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Pyromancy",
+  "csvid": 4040,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 4040,
+        "mana_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "{3}, Discard a card at random: This enchantment deals damage to any target equal to the mana value of the discarded card.",
+      "variants": [
+        "zero_value_0",
+        "zero_value_1",
+        "four_value_0",
+        "four_value_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "target_removed_0",
+        "target_removed_1",
+        "walker_0",
+        "walker_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

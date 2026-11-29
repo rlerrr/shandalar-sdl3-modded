@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 2382,
+  "card": "Whirling Catapult",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2382,
+        "printed_cost": "{4}"
+      },
+      "oracle_text": "{2}, Exile the top two cards of your library: This artifact deals 1 damage to each creature with flying and each player.",
+      "variants": [
+        "sweep_0",
+        "short_library_0",
+        "foe_only_0",
+        "replay_0",
+        "countered_0",
+        "sweep_1",
+        "short_library_1",
+        "foe_only_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

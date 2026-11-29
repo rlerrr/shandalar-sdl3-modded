@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 15540,
+  "card": "Seal of the Guildpact",
+  "recipes": [
+    {
+      "family": "conditional_global_spell_cost_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 15540,
+        "model": "own_generic_minus_one_per_selected_matching_color",
+        "printed_cost": "{5}",
+        "base": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As this artifact enters, choose two colors.\nEach spell you cast costs {1} less to cast for each of the chosen colors it is.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "As this artifact enters, choose two colors.\nEach spell you cast costs {1} less to cast for each of the chosen colors it is.",
+      "variants": [
+        "colors_0",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "one_chosen_0",
+        "one_of_two_0",
+        "unrelated_0",
+        "colorless_0",
+        "floor_0",
+        "other_pair_0",
+        "opponent_0",
+        "target_spell_0"
+      ]
+    }
+  ]
+}

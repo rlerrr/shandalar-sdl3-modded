@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Goldmeadow Stalwart",
+  "csvid": 1465,
+  "recipes": [
+    {
+      "family": "typed_hand_reveal_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1465,
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, reveal a Kithkin card from your hand or pay {3}.",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "no_buddy_pay_0",
+        "no_buddy_pay_1",
+        "choose_pay_0",
+        "choose_pay_1",
+        "choose_reveal_0",
+        "choose_reveal_1",
+        "no_buddy_short_0",
+        "no_buddy_short_1",
+        "colored_short_0",
+        "colored_short_1",
+        "countered_0",
+        "countered_1",
+        "duplicate_reveal_0",
+        "duplicate_reveal_1"
+      ]
+    }
+  ]
+}

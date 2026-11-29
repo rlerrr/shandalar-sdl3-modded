@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Maelstrom Archangel",
+  "csvid": 10166,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10166,
+        "cost": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, you may cast a spell from your hand without paying its mana cost.",
+      "variants": [
+        "free_creature_0",
+        "free_creature_1",
+        "free_targeted_0",
+        "free_targeted_1",
+        "declined_0",
+        "empty_hand_0",
+        "empty_hand_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

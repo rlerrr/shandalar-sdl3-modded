@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Smoldering Tar",
+  "csvid": 5122,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 5122
+      },
+      "oracle_text": "At the beginning of your upkeep, target player loses 1 life.\nSacrifice this enchantment: It deals 4 damage to target creature. Activate only as a sorcery.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "self_0",
+        "self_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

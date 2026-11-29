@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Serendib Sorcerer",
+  "csvid": 8844,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 8844,
+        "source_cost": "{1}{U}{U}",
+        "whole_clauses": [
+          "{T}: Target creature other than this creature has base power and toughness 0/2 until end of turn."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "{T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.",
+      "variants": [
+        "retains_flying_0",
+        "enemy_target_0",
+        "counter_layer_0",
+        "asymmetric_aura_0",
+        "no_other_creature_0",
+        "fresh_denial_0",
+        "tapped_denial_0",
+        "lost_target_0",
+        "offturn_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "retains_flying_1",
+        "enemy_target_1",
+        "counter_layer_1",
+        "asymmetric_aura_1",
+        "no_other_creature_1",
+        "fresh_denial_1",
+        "tapped_denial_1",
+        "lost_target_1",
+        "offturn_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

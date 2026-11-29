@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kookus",
+  "csvid": 2736,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 2736
+      },
+      "oracle_text": "Trample\nAt the beginning of your upkeep, if you don't control a creature named Keeper of Kookus, this creature deals 3 damage to you and attacks this turn if able.\n{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "no_keeper_0",
+        "no_keeper_1",
+        "own_keeper_0",
+        "own_keeper_1",
+        "opposing_keeper_0",
+        "opposing_keeper_1",
+        "pump_trample_0",
+        "pump_trample_1",
+        "keeper_lost_0",
+        "keeper_lost_1"
+      ]
+    }
+  ]
+}

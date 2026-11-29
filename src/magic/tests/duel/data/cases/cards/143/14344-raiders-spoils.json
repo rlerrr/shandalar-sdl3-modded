@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Raiders' Spoils",
+  "csvid": 14344,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14344,
+        "cost": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Creatures you control get +1/+0.\nWhenever a Warrior you control deals combat damage to a player, you may pay 1 life. If you do, draw a card.",
+      "variants": [
+        "warrior_0",
+        "warrior_1",
+        "nonwarrior_0",
+        "nonwarrior_1",
+        "opposing_warrior_0",
+        "opposing_warrior_1",
+        "declined_0",
+        "declined_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

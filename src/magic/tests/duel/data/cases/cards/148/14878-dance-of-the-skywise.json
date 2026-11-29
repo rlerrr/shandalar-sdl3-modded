@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Dance of the Skywise",
+  "csvid": 14878,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 14878,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Until end of turn, target creature you control becomes a blue Dragon Illusion with base power and toughness 4/4, loses all abilities, and gains flying."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Until end of turn, target creature you control becomes a blue Dragon Illusion with base power and toughness 4/4, loses all abilities, and gains flying.",
+      "variants": [
+        "flying_replacement_0",
+        "real_counter_0",
+        "real_aura_0",
+        "ability_loss_0",
+        "ground_expiry_0",
+        "changeling_types_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "flying_replacement_1",
+        "real_counter_1",
+        "real_aura_1",
+        "ability_loss_1",
+        "ground_expiry_1",
+        "changeling_types_1",
+        "lost_target_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

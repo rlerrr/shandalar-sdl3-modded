@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Tidal Force",
+  "csvid": 13649,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 13649,
+        "cost": [
+          5,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of each upkeep, you may tap or untap target permanent.",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "untap_0",
+        "untap_1",
+        "decline_0",
+        "both_upkeeps_0",
+        "both_upkeeps_1"
+      ]
+    }
+  ]
+}

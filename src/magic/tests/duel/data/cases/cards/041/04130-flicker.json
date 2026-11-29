@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Flicker",
+  "csvid": 4130,
+  "recipes": [
+    {
+      "family": "immediate_targeted_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 4130,
+        "kind": "single_owner",
+        "printed_cost": "{1}{W}",
+        "instant": false,
+        "maximum": 1,
+        "minimum": 1,
+        "return_control": "owner",
+        "draw": 0,
+        "clauses": [
+          "Exile target nontoken permanent, then return it to the battlefield under its owner's control."
+        ]
+      },
+      "oracle_text": "Exile target nontoken permanent, then return it to the battlefield under its owner's control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "borrowed_0",
+        "borrowed_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "reset_0",
+        "fresh_0",
+        "replay_0",
+        "cleanup_1",
+        "borrowed_death_1",
+        "artifact_0",
+        "land_1",
+        "opponent_0",
+        "aura_target_0",
+        "attachments_1",
+        "token_only_0"
+      ]
+    }
+  ]
+}

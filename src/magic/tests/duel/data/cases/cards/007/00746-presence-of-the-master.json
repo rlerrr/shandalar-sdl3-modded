@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Presence of the Master",
+  "csvid": 746,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 746,
+        "role": "presence",
+        "printed_mana_cost": "{3}{W}"
+      },
+      "oracle_text": "Whenever a player casts an enchantment spell, counter it.",
+      "variants": [
+        "nonenchantment_0",
+        "nonenchantment_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

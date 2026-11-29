@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Goblin Tinkerer",
+  "csvid": 2493,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 2493,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "{R}, {T}: Destroy target artifact. That artifact deals damage equal to its mana value to this creature.",
+      "variants": [
+        "zero_value_0",
+        "zero_value_1",
+        "large_value_0",
+        "large_value_1",
+        "indestructible_0",
+        "indestructible_1",
+        "nonartifact_0",
+        "nonartifact_1",
+        "target_removed_0",
+        "target_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

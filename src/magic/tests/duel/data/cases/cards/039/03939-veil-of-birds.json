@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Veil of Birds",
+  "csvid": 3939,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3939,
+        "predicate": "spell",
+        "power": 1,
+        "toughness": 1,
+        "subtype": "Bird",
+        "printed_mana_cost": "{U}"
+      },
+      "oracle_text": "When an opponent casts a spell, if this permanent is an enchantment, it becomes a 1/1 Bird creature with flying.",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "flying_0",
+        "flying_1",
+        "flying_blocked_0",
+        "flying_blocked_1"
+      ]
+    }
+  ]
+}

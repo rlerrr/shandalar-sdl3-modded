@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Wolfcaller's Howl",
+  "csvid": 14501,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 14501,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, create X 2/2 green Wolf creature tokens, where X is the number of your opponents with four or more cards in hand.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "own_four_0",
+        "own_four_1",
+        "repeat_0",
+        "repeat_1"
+      ]
+    }
+  ]
+}

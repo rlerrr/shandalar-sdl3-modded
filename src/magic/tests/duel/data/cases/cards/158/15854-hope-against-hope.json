@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Hope Against Hope",
+  "csvid": 15854,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 15854,
+        "printed_cost": "{2}{W}",
+        "model": "Human_first_strike"
+      },
+      "variants": [
+        "Human_first_strike_1",
+        "Human_first_strike_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "nonHuman_0",
+        "nonHuman_1",
+        "late_creature_0",
+        "late_creature_1",
+        "token_count_0",
+        "token_count_1",
+        "member_removed_0",
+        "member_removed_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each creature you control.\nAs long as enchanted creature is a Human, it has first strike."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 13541,
+  "card": "Scholar of Athreos",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 13541,
+        "printed_cost": "{2}{W}",
+        "kind": "life_rider_13541"
+      },
+      "oracle_text": "{2}{B}: Each opponent loses 1 life. You gain life equal to the life lost this way.",
+      "variants": [
+        "paid_0",
+        "repeat_0",
+        "short_0",
+        "wrong_color_0",
+        "paid_1",
+        "repeat_1",
+        "short_1",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

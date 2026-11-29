@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Tooth and Claw",
+  "csvid": 3316,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 3316,
+        "mana_cost": "{3}{R}",
+        "token": {
+          "name": "Carnivore",
+          "power": 3,
+          "toughness": 1,
+          "color": 16,
+          "artifact": false,
+          "subtype": "Beast",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Sacrifice two creatures: Create a 3/1 red Beast creature token named Carnivore.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "short_sacrifice_0",
+        "short_sacrifice_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

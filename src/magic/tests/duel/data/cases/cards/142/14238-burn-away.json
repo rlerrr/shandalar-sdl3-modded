@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "card": "Burn Away",
+  "csvid": 14238,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14238,
+        "kind": "delayed_grave_exile",
+        "printed_cost": "{4}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 5.0,
+        "amount": 6,
+        "target_type": "creature",
+        "clauses": [
+          "Burn Away deals 6 damage to target creature. When that creature dies this turn, exile its controller's graveyard."
+        ]
+      },
+      "oracle_text": "Burn Away deals 6 damage to target creature. When that creature dies this turn, exile its controller's graveyard.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "survive_0",
+        "survive_1",
+        "indestructible_0",
+        "expiry_0"
+      ]
+    }
+  ]
+}

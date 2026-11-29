@@ -1,0 +1,1206 @@
+{
+  "sources": {
+    "Ajani Vengeant": {
+      "oracle": {
+        "oracle_id": "f953afdf-96f7-4851-994c-1617e8f5e5c9",
+        "name": "Ajani Vengeant",
+        "oracle_text": "+1: Target permanent doesn't untap during its controller's next untap step.\n−2: Ajani deals 3 damage to any target and you gain 3 life.\n−7: Destroy all lands target player controls.",
+        "mana_cost": "{2}{R}{W}",
+        "type_line": "Legendary Planeswalker — Ajani",
+        "loyalty": "3",
+        "keywords": [],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddh/1/ajani-vengeant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9910,
+        "iid": 305,
+        "name": "Ajani Vengeant",
+        "handler": "manalinkeh_card_ajani_vengeant",
+        "kind": "card"
+      }
+    },
+    "Chandra Ablaze": {
+      "oracle": {
+        "oracle_id": "3fae28e6-2ffc-460e-9dd3-e321e8a53ba9",
+        "name": "Chandra Ablaze",
+        "oracle_text": "+1: Discard a card. If a red card is discarded this way, Chandra deals 4 damage to any target.\n−2: Each player discards their hand, then draws three cards.\n−7: Cast any number of red instant and/or sorcery cards from your graveyard without paying their mana costs.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/zen/120/chandra-ablaze?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10520,
+        "iid": 1646,
+        "name": "Chandra Ablaze",
+        "handler": "manalinkeh_card_chandra_ablaze",
+        "kind": "card"
+      }
+    },
+    "Chandra Nalaar": {
+      "oracle": {
+        "oracle_id": "f4da7a43-e9d5-47ea-b2f0-3cf55a156f4a",
+        "name": "Chandra Nalaar",
+        "oracle_text": "+1: Chandra Nalaar deals 1 damage to target player or planeswalker.\n−X: Chandra Nalaar deals X damage to target creature.\n−8: Chandra Nalaar deals 10 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "6",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jvc/34/chandra-nalaar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9095,
+        "iid": 1647,
+        "name": "Chandra Nalaar",
+        "handler": "manalinkeh_card_chandra_nalaar",
+        "kind": "card"
+      }
+    },
+    "Chandra, Pyromaster": {
+      "oracle": {
+        "oracle_id": "68e12748-9a7b-4e99-a6de-be097a269342",
+        "name": "Chandra, Pyromaster",
+        "oracle_text": "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.\n0: Exile the top card of your library. You may play it this turn.\n−7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "4",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/e01/42/chandra-pyromaster?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13272,
+        "iid": 1648,
+        "name": "Chandra, Pyromaster",
+        "handler": "manalinkeh_card_chandra_pyromaster",
+        "kind": "card"
+      }
+    },
+    "Chandra, the Firebrand": {
+      "oracle": {
+        "oracle_id": "536c1112-694f-42f8-a7b1-604389e54a95",
+        "name": "Chandra, the Firebrand",
+        "oracle_text": "+1: Chandra deals 1 damage to any target.\n−2: When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\n−6: Chandra deals 6 damage to each of up to six targets.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/123/chandra-the-firebrand?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11790,
+        "iid": 1649,
+        "name": "Chandra, the Firebrand",
+        "handler": "manalinkeh_card_chandra_firebrand",
+        "kind": "card"
+      }
+    },
+    "Koth of the Hammer": {
+      "oracle": {
+        "oracle_id": "589186e0-3ebe-46a3-a9e7-798b1712fa93",
+        "name": "Koth of the Hammer",
+        "oracle_text": "+1: Untap target Mountain. It becomes a 4/4 red Elemental creature until end of turn. It's still a land.\n−2: Add {R} for each Mountain you control.\n−5: You get an emblem with \"Mountains you control have '{T}: This land deals 1 damage to any target.'\"",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Legendary Planeswalker — Koth",
+        "loyalty": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddi/44/koth-of-the-hammer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11289,
+        "iid": 5370,
+        "name": "Koth of the Hammer",
+        "handler": "manalinkeh_card_koth_of_the_hammer",
+        "kind": "card"
+      }
+    },
+    "Nicol Bolas, Planeswalker": {
+      "oracle": {
+        "oracle_id": "05e9b55e-6329-48ec-b7d7-24c6b9692244",
+        "name": "Nicol Bolas, Planeswalker",
+        "oracle_text": "+3: Destroy target noncreature permanent.\n−2: Gain control of target creature.\n−9: Nicol Bolas deals 7 damage to target player or planeswalker. That player or that planeswalker's controller discards seven cards, then sacrifices seven permanents of their choice.",
+        "mana_cost": "{4}{U}{B}{B}{R}",
+        "type_line": "Legendary Planeswalker — Bolas",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/e01/85/nicol-bolas-planeswalker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10180,
+        "iid": 6596,
+        "name": "Nicol Bolas, Planeswalker",
+        "handler": "manalinkeh_card_nicol_bolas_planeswalker",
+        "kind": "card"
+      }
+    },
+    "Sorin Markov": {
+      "oracle": {
+        "oracle_id": "c151e8b7-4b28-4f03-8a81-9bf623f893d7",
+        "name": "Sorin Markov",
+        "oracle_text": "+2: Sorin Markov deals 2 damage to any target and you gain 2 life.\n−3: Target opponent's life total becomes 10.\n−7: You control target player during that player's next turn.",
+        "mana_cost": "{3}{B}{B}{B}",
+        "type_line": "Legendary Planeswalker — Sorin",
+        "loyalty": "4",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/109/sorin-markov?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10668,
+        "iid": 9019,
+        "name": "Sorin Markov",
+        "handler": "manalinkeh_card_sorin_markov",
+        "kind": "card"
+      }
+    },
+    "Ugin, the Spirit Dragon": {
+      "oracle": {
+        "oracle_id": "eecb3047-a563-441a-9175-200421981ac3",
+        "name": "Ugin, the Spirit Dragon",
+        "oracle_text": "+2: Ugin deals 3 damage to any target.\n−X: Exile each permanent with mana value X or less that's one or more colors.\n−10: You gain 7 life, draw seven cards, then put up to seven permanent cards from your hand onto the battlefield.",
+        "mana_cost": "{8}",
+        "type_line": "Legendary Planeswalker — Ugin",
+        "loyalty": "7",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/1/ugin-the-spirit-dragon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14646,
+        "iid": 11381,
+        "name": "Ugin, the Spirit Dragon",
+        "handler": "manalinkeh_card_ugin_the_spirit_dragon",
+        "kind": "card"
+      }
+    },
+    "Sorin, Grim Nemesis": {
+      "oracle": {
+        "oracle_id": "0a01dd05-e289-489f-b3ad-88e15e157bd0",
+        "name": "Sorin, Grim Nemesis",
+        "oracle_text": "+1: Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.\n−X: Sorin deals X damage to target creature or planeswalker and you gain X life.\n−9: Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players.",
+        "mana_cost": "{4}{W}{B}",
+        "type_line": "Legendary Planeswalker — Sorin",
+        "loyalty": "6",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/251/sorin-grim-nemesis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15963,
+        "iid": 16038,
+        "name": "Sorin, Grim Nemesis",
+        "handler": "manalinkeh_card_sorin_grim_nemesis",
+        "kind": "card"
+      }
+    },
+    "Chandra, Pyrogenius": {
+      "oracle": {
+        "oracle_id": "ae2c89c2-66d6-484a-a176-9ea19e00f445",
+        "name": "Chandra, Pyrogenius",
+        "oracle_text": "+2: Chandra deals 2 damage to each opponent.\n−3: Chandra deals 4 damage to target creature.\n−10: Chandra deals 6 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/265/chandra-pyrogenius?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16315,
+        "iid": 16404,
+        "name": "Chandra, Pyrogenius",
+        "handler": "manalinkeh_card_chandra_pyrogenius",
+        "kind": "card"
+      }
+    },
+    "Chandra, Torch of Defiance": {
+      "oracle": {
+        "oracle_id": "12cc800c-c7be-4811-8207-fd01a99cc892",
+        "name": "Chandra, Torch of Defiance",
+        "oracle_text": "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent.\n+1: Add {R}{R}.\n−3: Chandra deals 4 damage to target creature.\n−7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Legendary Planeswalker — Chandra",
+        "loyalty": "4",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/244/chandra-torch-of-defiance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16316,
+        "iid": 16405,
+        "name": "Chandra, Torch of Defiance",
+        "handler": "manalinkeh_card_chandra_torch_of_defiance",
+        "kind": "card"
+      }
+    },
+    "Nicol Bolas, God-Pharaoh": {
+      "oracle": {
+        "oracle_id": "cb33e07b-9599-4979-991f-df0c43ddac31",
+        "name": "Nicol Bolas, God-Pharaoh",
+        "oracle_text": "+2: Target opponent exiles cards from the top of their library until they exile a nonland card. Until end of turn, you may cast that card without paying its mana cost.\n+1: Each opponent exiles two cards from their hand.\n−4: Nicol Bolas deals 7 damage to target opponent, creature an opponent controls, or planeswalker an opponent controls.\n−12: Exile each nonland permanent your opponents control.",
+        "mana_cost": "{4}{U}{B}{R}",
+        "type_line": "Legendary Planeswalker — Bolas",
+        "loyalty": "7",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/260/nicol-bolas-god-pharaoh?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17181,
+        "iid": 17275,
+        "name": "Nicol Bolas, God-Pharaoh",
+        "handler": "manalinkeh_card_nicol_bolas_god_pharaoh",
+        "kind": "card"
+      }
+    },
+    "Samut, the Tested": {
+      "oracle": {
+        "oracle_id": "fffdc2ac-bde4-4e4c-a5bd-0e6c6e49ad91",
+        "name": "Samut, the Tested",
+        "oracle_text": "+1: Up to one target creature gains double strike until end of turn.\n−2: Samut deals 2 damage divided as you choose among one or two targets.\n−7: Search your library for up to two creature and/or planeswalker cards, put them onto the battlefield, then shuffle.",
+        "mana_cost": "{2}{R}{G}",
+        "type_line": "Legendary Planeswalker — Samut",
+        "loyalty": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hou/144/samut-the-tested?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17214,
+        "iid": 17308,
+        "name": "Samut, the Tested",
+        "handler": "manalinkeh_card_samut_the_tested",
+        "kind": "card"
+      }
+    },
+    "Angrath, Minotaur Pirate": {
+      "oracle": {
+        "oracle_id": "2737a78c-77ed-4bd0-ac0d-39ca2d816e83",
+        "name": "Angrath, Minotaur Pirate",
+        "oracle_text": "+2: Angrath deals 1 damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls.\n−3: Return target Pirate card from your graveyard to the battlefield.\n−11: Destroy all creatures target opponent controls. Angrath deals damage to that player equal to their total power.",
+        "mana_cost": "{4}{B}{R}",
+        "type_line": "Legendary Planeswalker — Angrath",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rix/201/angrath-minotaur-pirate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18153,
+        "iid": 18260,
+        "name": "Angrath, Minotaur Pirate",
+        "handler": "manalinkeh_card_angrath_minotaur_pirate",
+        "kind": "card"
+      }
+    },
+    "Ral, Izzet Viceroy": {
+      "oracle": {
+        "oracle_id": "f29f4c73-5e5c-4341-8582-2873fbe5c5a3",
+        "name": "Ral, Izzet Viceroy",
+        "oracle_text": "+1: Look at the top two cards of your library. Put one of them into your hand and the other into your graveyard.\n−3: Ral deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\n−8: You get an emblem with \"Whenever you cast an instant or sorcery spell, this emblem deals 4 damage to any target and you draw two cards.\"",
+        "mana_cost": "{3}{U}{R}",
+        "type_line": "Legendary Planeswalker — Ral",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/grn/195/ral-izzet-viceroy?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19467,
+        "iid": 19400,
+        "name": "Ral, Izzet Viceroy",
+        "handler": "manalinkeh_card_ral_izzet_viceroy",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Chaplain's Blessing": {
+      "oracle": {
+        "oracle_id": "195837b4-e5e4-479d-8dab-6ac77f9fcd83",
+        "name": "Chaplain's Blessing",
+        "oracle_text": "You gain 5 life.",
+        "mana_cost": "{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/10/chaplains-blessing?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15764,
+        "iid": 15839,
+        "name": "Chaplain's Blessing",
+        "handler": "manalinkeh_card_whitesuns_passage",
+        "kind": "card"
+      }
+    },
+    "Darksteel Citadel": {
+      "oracle": {
+        "oracle_id": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+        "name": "Darksteel Citadel",
+        "oracle_text": "Indestructible\n{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Artifact Land",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/285/darksteel-citadel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6870,
+        "iid": 2248,
+        "name": "Darksteel Citadel",
+        "handler": "manalinkeh_card_darksteel_citadel",
+        "kind": "card"
+      }
+    },
+    "Darksteel Gargoyle": {
+      "oracle": {
+        "oracle_id": "73010421-374f-458e-aa88-248ef8ae4f8b",
+        "name": "Darksteel Gargoyle",
+        "oracle_text": "Flying\nIndestructible (Damage and effects that say \"destroy\" don't destroy this creature.)",
+        "mana_cost": "{7}",
+        "type_line": "Artifact Creature — Gargoyle",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/19/darksteel-gargoyle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6873,
+        "iid": 12185,
+        "name": "Darksteel Gargoyle",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Dryad Arbor": {
+      "oracle": {
+        "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+        "name": "Dryad Arbor",
+        "oracle_text": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+        "mana_cost": "",
+        "type_line": "Land Creature — Forest Dryad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/273/dryad-arbor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8916,
+        "iid": 2792,
+        "name": "Dryad Arbor",
+        "handler": "manalinkeh_card_dryad_arbor",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Fireball": {
+      "oracle": {
+        "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+        "name": "Fireball",
+        "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/175/fireball?utm_source=api"
+      },
+      "registry": {
+        "csvid": 84,
+        "iid": 3422,
+        "name": "Fireball",
+        "handler": "manalinkeh_card_fireball",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Lightning Strike": {
+      "oracle": {
+        "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+        "name": "Lightning Strike",
+        "oracle_text": "Lightning Strike deals 3 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/142/lightning-strike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13477,
+        "iid": 5610,
+        "name": "Lightning Strike",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Pirate Ship": {
+      "oracle": {
+        "oracle_id": "c6b3f924-806d-47d3-b044-72b48470196c",
+        "name": "Pirate Ship",
+        "oracle_text": "This creature can't attack unless defending player controls an Island.\n{T}: This creature deals 1 damage to any target.\nWhen you control no Islands, sacrifice this creature.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Human Pirate",
+        "power": "4",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/28/pirate-ship?utm_source=api"
+      },
+      "registry": {
+        "csvid": 186,
+        "iid": 7220,
+        "name": "Pirate Ship",
+        "handler": "manalinkeh_card_pirate_ship",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Seismic Assault": {
+      "oracle": {
+        "oracle_id": "8ad4f2fe-6d98-4279-a331-3817d40ae46d",
+        "name": "Seismic Assault",
+        "oracle_text": "Discard a land card: This enchantment deals 2 damage to any target.",
+        "mana_cost": "{R}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/146/seismic-assault?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1142,
+        "iid": 8453,
+        "name": "Seismic Assault",
+        "handler": "manalinkeh_card_seismic_assault",
+        "kind": "card"
+      }
+    },
+    "Tundra": {
+      "oracle": {
+        "oracle_id": "02418479-9455-417f-a6a1-004356faff37",
+        "name": "Tundra",
+        "oracle_text": "({T}: Add {W} or {U}.)",
+        "mana_cost": "",
+        "type_line": "Land — Plains Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/322/tundra?utm_source=api"
+      },
+      "registry": {
+        "csvid": 254,
+        "iid": 12,
+        "name": "Tundra",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Underworld Dreams": {
+      "oracle": {
+        "oracle_id": "967cf377-ae26-464d-85ac-8448b5a911f7",
+        "name": "Underworld Dreams",
+        "oracle_text": "Whenever an opponent draws a card, this enchantment deals 1 damage to that player.",
+        "mana_cost": "{B}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/thb/121/underworld-dreams?utm_source=api"
+      },
+      "registry": {
+        "csvid": 829,
+        "iid": 10353,
+        "name": "Underworld Dreams",
+        "handler": "manalinkeh_card_underworld_dreams",
+        "kind": "card"
+      }
+    },
+    "Vampire Knight": {
+      "oracle": {
+        "oracle_id": "6c51e34f-6577-4ae9-8e6c-dc1573e1f91a",
+        "name": "Vampire Knight",
+        "oracle_text": "Lifelink",
+        "mana_cost": "",
+        "type_line": "Token Creature — Vampire Knight",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Lifelink"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmoc/20/vampire-knight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18849,
+        "iid": 16114,
+        "name": "Vampire Knight",
+        "handler": "manalinkeh_card_beast_token",
+        "kind": "card"
+      }
+    },
+    "Vampiric Fury": {
+      "oracle": {
+        "oracle_id": "1e23457f-1ed9-4597-9f73-6f5b7206f5a1",
+        "name": "Vampiric Fury",
+        "oracle_text": "Vampire creatures you control get +2/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/167/vampiric-fury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12115,
+        "iid": 10464,
+        "name": "Vampiric Fury",
+        "handler": "manalinkeh_card_vampiric_fury",
+        "kind": "card"
+      }
+    },
+    "Volcanic Hammer": {
+      "oracle": {
+        "oracle_id": "98fa5a06-0553-40fd-999c-bc31c9b3f4db",
+        "name": "Volcanic Hammer",
+        "oracle_text": "Volcanic Hammer deals 3 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/226/volcanic-hammer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1187,
+        "iid": 10685,
+        "name": "Volcanic Hammer",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Volcanic Island": {
+      "oracle": {
+        "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "name": "Volcanic Island",
+        "oracle_text": "({T}: Add {U} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land — Island Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/324/volcanic-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 266,
+        "iid": 14,
+        "name": "Volcanic Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Whitesun's Passage": {
+      "oracle": {
+        "oracle_id": "df702285-3577-47cc-aa1e-868921cdf6f2",
+        "name": "Whitesun's Passage",
+        "oracle_text": "You gain 5 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/27/whitesuns-passage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11410,
+        "iid": 10946,
+        "name": "Whitesun's Passage",
+        "handler": "manalinkeh_card_whitesuns_passage",
+        "kind": "card"
+      }
+    }
+  },
+  "runtime_effects": {
+    "#11290": {
+      "registry": {
+        "csvid": 11290,
+        "iid": 5372,
+        "name": "#11290",
+        "handler": "manalinkeh_card_koth_emblem",
+        "kind": "internal"
+      },
+      "compiled_source": {
+        "file": "src/manalinkeh/cards/scars_of_mirrodin.c",
+        "line": 588,
+        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
+      }
+    }
+  }
+}

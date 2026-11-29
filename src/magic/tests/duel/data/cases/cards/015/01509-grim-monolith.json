@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Grim Monolith",
+  "csvid": 1509,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 1509,
+        "oracle_cost": "{2}",
+        "clauses": [
+          "This artifact doesn't untap during your untap step.",
+          "{T}: Add {C}{C}{C}.",
+          "{4}: Untap this artifact."
+        ],
+        "model": "four_self_and_three_colorless"
+      },
+      "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{4}: Untap this artifact.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "offturn_0",
+        "offturn_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

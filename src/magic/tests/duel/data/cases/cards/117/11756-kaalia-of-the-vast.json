@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Kaalia of the Vast",
+  "csvid": 11756,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 11756,
+        "mana_cost": "{1}{R}{W}{B}",
+        "mechanism": "flying_typed_hand_attacking_entry"
+      },
+      "oracle_text": "Flying\nWhenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.",
+      "variants": [
+        "angel_0",
+        "angel_1",
+        "demon_0",
+        "demon_1",
+        "dragon_0",
+        "dragon_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "other_attack_0",
+        "other_attack_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Dire Undercurrents",
+  "csvid": 9515,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 9515,
+        "printed_cost": "{3}{U/B}{U/B}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "black_entry_0",
+        "both_colors_0",
+        "blue_payment_0",
+        "black_payment_0",
+        "draw_opponent_0",
+        "discard_self_0",
+        "decline_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "black_entry_1",
+        "both_colors_1",
+        "blue_payment_1",
+        "black_payment_1",
+        "draw_opponent_1",
+        "discard_self_1"
+      ],
+      "oracle_text": "Whenever a blue creature you control enters, you may have target player draw a card.\nWhenever a black creature you control enters, you may have target player discard a card."
+    }
+  ]
+}

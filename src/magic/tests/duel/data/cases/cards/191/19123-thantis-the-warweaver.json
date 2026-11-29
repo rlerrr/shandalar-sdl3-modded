@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Thantis, the Warweaver",
+  "csvid": 19123,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19123,
+        "mana_cost": "{3}{B}{R}{G}",
+        "mechanism": "required_all_attacks_reach_vigilance_defensive_counters"
+      },
+      "oracle_text": "Reach, vigilance\nAll creatures attack each combat if able.\nWhenever a creature attacks you or a planeswalker you control, put a +1/+1 counter on Thantis.",
+      "variants": [
+        "required_own_0",
+        "required_own_1",
+        "opponent_one_0",
+        "opponent_one_1",
+        "opponent_two_0",
+        "opponent_two_1",
+        "reach_0",
+        "reach_1",
+        "own_vigilance_0",
+        "own_vigilance_1",
+        "required_exclusions_0",
+        "required_exclusions_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

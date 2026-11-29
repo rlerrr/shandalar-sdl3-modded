@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Geralf's Masterpiece",
+  "csvid": 15831,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 15831,
+        "cost": [
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nThis creature gets -1/-1 for each card in your hand.\n{3}{U}, Discard three cards: Return this card from your graveyard to the battlefield tapped.",
+      "variants": [
+        "discard_return_0",
+        "discard_return_1",
+        "short_discard_0",
+        "short_discard_1",
+        "normal_flying_0",
+        "normal_flying_1",
+        "hand_power_0",
+        "hand_power_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Puffer Extract",
+  "csvid": 4555,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4555,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "{X}, {T}: Target creature you control gets +X/+X until end of turn. Destroy it at the beginning of the next end step.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_three_0",
+        "x_three_1",
+        "indestructible_0",
+        "indestructible_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "leaves_0",
+        "leaves_1"
+      ]
+    }
+  ]
+}

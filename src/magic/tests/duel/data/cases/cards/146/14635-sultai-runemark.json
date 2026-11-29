@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Sultai Runemark",
+  "csvid": 14635,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 14635,
+        "printed_cost": "{2}{B}",
+        "model": "own_colored_permanent_deathtouch"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "first_flag_0",
+        "second_flag_0",
+        "both_flags_0",
+        "foreign_flag_0",
+        "other_color_0",
+        "no_flag_0",
+        "noncreature_flag_0",
+        "condition_added_0",
+        "condition_removed_0",
+        "effect_0",
+        "one_damage_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "first_flag_1",
+        "second_flag_1",
+        "both_flags_1",
+        "foreign_flag_1",
+        "other_color_1",
+        "no_flag_1",
+        "noncreature_flag_1",
+        "condition_added_1",
+        "condition_removed_1",
+        "effect_1",
+        "one_damage_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has deathtouch as long as you control a green or blue permanent. (Any amount of damage it deals to a creature is enough to destroy it.)"
+    }
+  ]
+}

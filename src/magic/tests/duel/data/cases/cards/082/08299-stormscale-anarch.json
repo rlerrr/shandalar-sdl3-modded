@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 8299,
+  "card": "Stormscale Anarch",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8299,
+        "printed_cost": "{2}{R}{R}"
+      },
+      "oracle_text": "{2}{R}, Discard a card at random: This creature deals 2 damage to any target. If the discarded card was multicolored, this creature deals 4 damage instead.",
+      "variants": [
+        "mono_0",
+        "multi_0",
+        "no_hand_0",
+        "short_0",
+        "countered_0",
+        "mono_1",
+        "multi_1",
+        "no_hand_1",
+        "short_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

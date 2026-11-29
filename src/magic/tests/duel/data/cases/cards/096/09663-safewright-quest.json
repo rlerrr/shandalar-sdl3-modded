@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Safewright Quest",
+  "csvid": 9663,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 9663,
+        "mana_cost": "{G/W}"
+      },
+      "oracle_text": "Search your library for a Forest or Plains card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "forest_green_0",
+        "forest_green_1",
+        "plains_white_0",
+        "plains_white_1",
+        "nonbasic_forest_0",
+        "nonbasic_forest_1",
+        "nonbasic_plains_0",
+        "nonbasic_plains_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "both_types_0",
+        "both_types_1"
+      ]
+    }
+  ]
+}

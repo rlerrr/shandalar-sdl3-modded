@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Arbalest Elite",
+  "csvid": 11778,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11778,
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "{2}{W}, {T}: This creature deals 3 damage to target attacking or blocking creature. This creature doesn't untap during your next untap step.",
+      "variants": [
+        "attacker_0",
+        "attacker_1",
+        "blocker_0",
+        "blocker_1",
+        "not_combat_0",
+        "not_combat_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1",
+        "target_removed_0",
+        "target_removed_1",
+        "next_untap_0",
+        "next_untap_1",
+        "source_removed_0",
+        "source_removed_1"
+      ]
+    }
+  ]
+}

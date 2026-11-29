@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Precognition",
+  "csvid": 3232,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 3232,
+        "cost": [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, you may look at the top card of target opponent's library. If you do, you may put that card on the bottom of that player's library.",
+      "variants": [
+        "bottom_0",
+        "bottom_1",
+        "keep_0",
+        "shroud_0",
+        "shroud_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

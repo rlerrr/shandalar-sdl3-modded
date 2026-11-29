@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Deicide",
+  "csvid": 13867,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 13867,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Exile target enchantment. If the exiled card is a God card, search its controller's graveyard, hand, and library for any number of cards with the same name as that card and exile them. Then that player shuffles.",
+      "variants": [
+        "non_god_0",
+        "non_god_1",
+        "god_decline_0",
+        "god_decline_1",
+        "no_matches_0",
+        "no_matches_1",
+        "target_lost_0",
+        "target_lost_1",
+        "no_enchantments_0",
+        "no_enchantments_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "god_decline_high_0",
+        "god_decline_high_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Martyr of Bones",
+  "csvid": 8410,
+  "recipes": [
+    {
+      "family": "hand_reveal_counted_effects",
+      "version": 2,
+      "params": {
+        "csvid": 8410,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "{1}, Reveal X black cards from your hand, Sacrifice this creature: Exile up to X target cards from a single graveyard.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "three_0",
+        "three_1",
+        "mixed_0",
+        "mixed_1",
+        "manual_subset_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "own_grave_0",
+        "own_grave_1",
+        "up_to_zero_0",
+        "up_to_zero_1",
+        "grave_subset_0",
+        "grave_subset_1",
+        "short_fee_0",
+        "short_fee_1",
+        "empty_graves_0",
+        "empty_graves_1"
+      ]
+    }
+  ]
+}

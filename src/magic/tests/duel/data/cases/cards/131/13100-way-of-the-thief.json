@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Way of the Thief",
+  "csvid": 13100,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 13100,
+        "printed_cost": "{3}{U}",
+        "model": "Aura_controller_Gate_unblockable"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "no_gate_0",
+        "foreign_gate_0",
+        "non_gate_0",
+        "add_gate_0",
+        "remove_gate_0",
+        "foreign_host_gate_0",
+        "player_hit_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "no_gate_1",
+        "foreign_gate_1",
+        "non_gate_1",
+        "add_gate_1",
+        "remove_gate_1",
+        "foreign_host_gate_1",
+        "player_hit_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature can't be blocked as long as you control a Gate."
+    }
+  ]
+}

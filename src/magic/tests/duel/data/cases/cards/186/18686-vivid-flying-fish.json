@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Vivid Flying Fish",
+  "csvid": 18686,
+  "recipes": [
+    {
+      "family": "conditional_flying_stat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18686,
+        "mana_cost": "{1}{U}",
+        "printed_type": "Creature — Fish Lizard",
+        "power": 1,
+        "toughness": 1,
+        "predicate": "actually_attacking",
+        "conditional_power": 0,
+        "conditional_toughness": 0
+      },
+      "oracle_text": "This creature has flying as long as it's attacking. (It can't be blocked except by creatures with flying or reach.)",
+      "variants": [
+        "attacking_0",
+        "attacking_1",
+        "unqualified_0",
+        "unqualified_1",
+        "flying_blocker_0",
+        "flying_blocker_1",
+        "reach_blocker_0",
+        "reach_blocker_1",
+        "defend_flyer_0",
+        "defend_flyer_1",
+        "defend_ground_0",
+        "defend_ground_1",
+        "fresh_source_0",
+        "fresh_source_1",
+        "reentry_0",
+        "reentry_1",
+        "returned_after_attack_0",
+        "returned_after_attack_1",
+        "countered_source_0",
+        "countered_source_1",
+        "short_source_0",
+        "short_source_1",
+        "control_change_0",
+        "control_change_1",
+        "replay_0",
+        "replay_1",
+        "repeat_attacks_0",
+        "repeat_attacks_1"
+      ]
+    }
+  ]
+}

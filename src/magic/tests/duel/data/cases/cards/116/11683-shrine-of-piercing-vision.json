@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Shrine of Piercing Vision",
+  "csvid": 11683,
+  "recipes": [
+    {
+      "family": "activated_library_hand_selection",
+      "version": 2,
+      "params": {
+        "csvid": 11683,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "upkeep_blue_two_0",
+        "upkeep_blue_two_1",
+        "zero_charges_0",
+        "zero_charges_1",
+        "one_upkeep_0",
+        "one_upkeep_1",
+        "blue_only_0",
+        "blue_only_1",
+        "foe_blue_0",
+        "foe_blue_1",
+        "nonblue_0",
+        "nonblue_1",
+        "blue_countered_0",
+        "blue_countered_1",
+        "two_upkeeps_0",
+        "two_upkeeps_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

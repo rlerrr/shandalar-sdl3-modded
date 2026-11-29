@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Puppet Master",
+  "csvid": 751,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 751,
+        "source_cost": "{U}{U}{U}",
+        "whole_clauses": [
+          "Enchant creature",
+          "When enchanted creature dies, return that card to its owner's hand. If that card is returned to its owner's hand this way, you may pay {U}{U}{U}. If you do, return this card to its owner's hand."
+        ],
+        "model": "whole_pinned_aura_death_zone_lifecycle"
+      },
+      "oracle_text": "Enchant creature\nWhen enchanted creature dies, return that card to its owner's hand. If that card is returned to its owner's hand this way, you may pay {U}{U}{U}. If you do, return this card to its owner's hand.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "pay_0",
+        "pay_1",
+        "short_payment_0",
+        "short_payment_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "removed_0",
+        "removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

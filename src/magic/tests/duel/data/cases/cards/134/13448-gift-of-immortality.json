@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Gift of Immortality",
+  "csvid": 13448,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13448,
+        "source_cost": "{2}{W}",
+        "whole_clauses": [
+          "Enchant creature",
+          "When enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step."
+        ],
+        "model": "owner_host_return_and_next_end_step_aura_reattachment"
+      },
+      "oracle_text": "Enchant creature\nWhen enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_before_end_0",
+        "host_removed_before_end_1",
+        "unbound_0",
+        "unbound_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

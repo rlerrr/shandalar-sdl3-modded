@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Ever After",
+  "csvid": 15809,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15809,
+        "kind": "zombie_two",
+        "printed_cost": "{4}{B}{B}",
+        "control_payment": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_X": null,
+        "clauses": [
+          "Return up to two target creature cards from your graveyard to the battlefield. Each of those creatures is a black Zombie in addition to its other colors and types. Put Ever After on the bottom of its owner's library."
+        ]
+      },
+      "oracle_text": "Return up to two target creature cards from your graveyard to the battlefield. Each of those creatures is a black Zombie in addition to its other colors and types. Put Ever After on the bottom of its owner's library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "zero_0",
+        "one_0",
+        "grave_removed_0",
+        "simultaneous_0"
+      ]
+    }
+  ]
+}

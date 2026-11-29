@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Painful Quandary",
+  "csvid": 11329,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 11329,
+        "role": "quandary",
+        "printed_mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, that player loses 5 life unless they discard a card.",
+      "variants": [
+        "lose_0",
+        "lose_1",
+        "discard_0",
+        "discard_1",
+        "empty_0",
+        "empty_1",
+        "own_spell_0",
+        "own_spell_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

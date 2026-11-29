@@ -1,0 +1,905 @@
+{
+  "sources": {
+    "Aquamoeba": {
+      "oracle": {
+        "oracle_id": "55de434c-0fb9-4127-81b6-47c1c0b088fe",
+        "name": "Aquamoeba",
+        "oracle_text": "Discard a card: Switch this creature's power and toughness until end of turn.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Elemental Beast",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/38/aquamoeba?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5768,
+        "iid": 509,
+        "name": "Aquamoeba",
+        "handler": "manalinkeh_card_aquamoeba",
+        "kind": "card"
+      }
+    },
+    "Mannichi, the Fevered Dream": {
+      "oracle": {
+        "oracle_id": "3aafbf63-35c0-4f62-9281-a4d460e8d6f3",
+        "name": "Mannichi, the Fevered Dream",
+        "oracle_text": "{1}{R}: Switch each creature's power and toughness until end of turn.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/112/mannichi-the-fevered-dream?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7512,
+        "iid": 5866,
+        "name": "Mannichi, the Fevered Dream",
+        "handler": "manalinkeh_card_mannichi_the_fevered_dream",
+        "kind": "card"
+      }
+    },
+    "Merfolk Thaumaturgist": {
+      "oracle": {
+        "oracle_id": "1220e11f-aab0-459b-ae3f-b095aad37294",
+        "name": "Merfolk Thaumaturgist",
+        "oracle_text": "{T}: Switch target creature's power and toughness until end of turn.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Merfolk Wizard",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/plc/56/merfolk-thaumaturgist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8806,
+        "iid": 6059,
+        "name": "Merfolk Thaumaturgist",
+        "handler": "manalinkeh_card_dwarven_thaumaturgist",
+        "kind": "card"
+      }
+    },
+    "Myr Quadropod": {
+      "oracle": {
+        "oracle_id": "f53732d3-d317-4042-a0ad-1a99c7ffc94f",
+        "name": "Myr Quadropod",
+        "oracle_text": "{3}: Switch this creature's power and toughness until end of turn.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/138/myr-quadropod?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7092,
+        "iid": 6424,
+        "name": "Myr Quadropod",
+        "handler": "manalinkeh_card_myr_quadropod",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Bind": {
+      "oracle": {
+        "oracle_id": "2b9557df-7158-4ada-be77-5c346851a568",
+        "name": "Bind",
+        "oracle_text": "Counter target activated ability. (Mana abilities can't be targeted.)\nDraw a card.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/182/bind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4949,
+        "iid": 998,
+        "name": "Bind",
+        "handler": "manalinkeh_card_bind2",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Burst of Strength": {
+      "oracle": {
+        "oracle_id": "1ab592fa-adfb-4879-af6c-0204eab323fb",
+        "name": "Burst of Strength",
+        "oracle_text": "Put a +1/+1 counter on target creature and untap it.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/115/burst-of-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12904,
+        "iid": 1417,
+        "name": "Burst of Strength",
+        "handler": "manalinkeh_card_burst_of_strength",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Disfigure": {
+      "oracle": {
+        "oracle_id": "77eafe49-b9c5-461d-89c5-cec217dd2974",
+        "name": "Disfigure",
+        "oracle_text": "Target creature gets -2/-2 until end of turn.",
+        "mana_cost": "{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bro/91/disfigure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10530,
+        "iid": 2576,
+        "name": "Disfigure",
+        "handler": "manalinkeh_card_disfigure",
+        "kind": "card"
+      }
+    },
+    "Ensouled Scimitar": {
+      "oracle": {
+        "oracle_id": "aa5865f5-aafc-4e46-995b-f005aeefde91",
+        "name": "Ensouled Scimitar",
+        "oracle_text": "{3}: This artifact becomes a 1/5 Spirit artifact creature with flying until end of turn. (Equipment that's a creature can't equip a creature.)\nEquipped creature gets +1/+5.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/119/ensouled-scimitar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7047,
+        "iid": 3072,
+        "name": "Ensouled Scimitar",
+        "handler": "manalinkeh_card_ensouled_scimitar",
+        "kind": "card"
+      }
+    },
+    "Fists of the Anvil": {
+      "oracle": {
+        "oracle_id": "fc05e582-e760-4fe2-ba43-e9d8e63f3f85",
+        "name": "Fists of the Anvil",
+        "oracle_text": "Target creature gets +4/+0 until end of turn.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/201/fists-of-the-anvil?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1743,
+        "iid": 3452,
+        "name": "Fists of the Anvil",
+        "handler": "manalinkeh_card_fists_of_the_anvil",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Goblin Piker": {
+      "oracle": {
+        "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+        "name": "Goblin Piker",
+        "oracle_text": "",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10423,
+        "iid": 4027,
+        "name": "Goblin Piker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Horned Turtle": {
+      "oracle": {
+        "oracle_id": "7a4ae76b-6241-4fa8-b239-5ec941a0e7df",
+        "name": "Horned Turtle",
+        "oracle_text": "",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Turtle",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/53/horned-turtle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1057,
+        "iid": 4656,
+        "name": "Horned Turtle",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Humility": {
+      "oracle": {
+        "oracle_id": "ed7bdb3e-5c51-4547-9266-76a791e0b2b0",
+        "name": "Humility",
+        "oracle_text": "All creatures lose all abilities and have base power and toughness 1/1.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/16/humility?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3173,
+        "iid": 4697,
+        "name": "Humility",
+        "handler": "manalinkeh_card_humility",
+        "kind": "card"
+      }
+    },
+    "Hussar Patrol": {
+      "oracle": {
+        "oracle_id": "bd73581c-c4bd-46cb-8004-75aeafa24288",
+        "name": "Hussar Patrol",
+        "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nVigilance",
+        "mana_cost": "{2}{W}{U}",
+        "type_line": "Creature — Human Knight",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Vigilance",
+          "Flash"
+        ],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddn/55/hussar-patrol?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12748,
+        "iid": 4728,
+        "name": "Hussar Patrol",
+        "handler": "manalinkeh_card_hussar_patrol",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Kodama of the North Tree": {
+      "oracle": {
+        "oracle_id": "15d8f129-2518-45f4-9f34-a4fcd4d859af",
+        "name": "Kodama of the North Tree",
+        "oracle_text": "Trample\nShroud (This creature can't be the target of spells or abilities.)",
+        "mana_cost": "{2}{G}{G}{G}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [
+          "Shroud",
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/222/kodama-of-the-north-tree?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7284,
+        "iid": 5342,
+        "name": "Kodama of the North Tree",
+        "handler": "manalinkeh_card_kodama_of_the_north_tree",
+        "kind": "card"
+      }
+    },
+    "Lignify": {
+      "oracle": {
+        "oracle_id": "63625b26-3a19-4c3c-b18a-91247bb2a40c",
+        "name": "Lignify",
+        "oracle_text": "Enchant creature\nEnchanted creature is a Treefolk with base power and toughness 0/4 and loses all abilities.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Kindred Enchantment — Treefolk Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/16/lignify?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9200,
+        "iid": 5613,
+        "name": "Lignify",
+        "handler": "manalinkeh_card_lignify",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ranger's Guile": {
+      "oracle": {
+        "oracle_id": "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f",
+        "name": "Ranger's Guile",
+        "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/199/rangers-guile?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12050,
+        "iid": 7665,
+        "name": "Ranger's Guile",
+        "handler": "manalinkeh_card_rangers_guile",
+        "kind": "card"
+      }
+    },
+    "Shrivel": {
+      "oracle": {
+        "oracle_id": "1be478ee-87f3-4265-94d7-08521703c888",
+        "name": "Shrivel",
+        "oracle_text": "All creatures get -1/-1 until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/95/shrivel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11038,
+        "iid": 8688,
+        "name": "Shrivel",
+        "handler": "manalinkeh_card_nausea",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swords to Plowshares": {
+      "oracle": {
+        "oracle_id": "b1544f21-7e98-461b-aed5-e748b0168c52",
+        "name": "Swords to Plowshares",
+        "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/37/swords-to-plowshares?utm_source=api"
+      },
+      "registry": {
+        "csvid": 240,
+        "iid": 9616,
+        "name": "Swords to Plowshares",
+        "handler": "manalinkeh_card_swords_to_plowshares",
+        "kind": "card"
+      }
+    },
+    "Troll Ascetic": {
+      "oracle": {
+        "oracle_id": "0585ea6a-ef78-4386-a22c-6b8d8fc6c03c",
+        "name": "Troll Ascetic",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\n{1}{G}: Regenerate this creature.",
+        "mana_cost": "{1}{G}{G}",
+        "type_line": "Creature — Troll Shaman",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Hexproof",
+          "Regenerate"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/146/troll-ascetic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6820,
+        "iid": 10231,
+        "name": "Troll Ascetic",
+        "handler": "manalinkeh_card_troll_ascetic",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Twisted Image": {
+      "oracle": {
+        "oracle_id": "4a40cee1-fc09-4f97-aef8-440778d8c0ca",
+        "name": "Twisted Image",
+        "oracle_text": "Switch target creature's power and toughness until end of turn.\nDraw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/75/twisted-image?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11396,
+        "iid": 10293,
+        "name": "Twisted Image",
+        "handler": "manalinkeh_card_twisted_image",
+        "kind": "card"
+      }
+    }
+  }
+}

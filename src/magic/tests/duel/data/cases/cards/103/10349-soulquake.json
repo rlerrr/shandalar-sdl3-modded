@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Soulquake",
+  "csvid": 10349,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 10349,
+        "kind": "battle_grave",
+        "printed_cost": "{3}{U}{U}{B}{B}",
+        "normal_mana": [
+          3,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Return all creatures on the battlefield and all creature cards in graveyards to their owners' hands."
+        ]
+      },
+      "oracle_text": "Return all creatures on the battlefield and all creature cards in graveyards to their owners' hands.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "normal_1",
+        "grave_only_0",
+        "foreign_1",
+        "attached_0",
+        "recast_0"
+      ]
+    }
+  ]
+}

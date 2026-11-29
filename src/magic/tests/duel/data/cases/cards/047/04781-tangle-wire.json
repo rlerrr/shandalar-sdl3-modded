@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 4781,
+  "card": "Tangle Wire",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 4781,
+        "printed_cost": "{3}"
+      },
+      "oracle_text": "Fading 4 (This artifact enters with four fade counters on it. At the beginning of your upkeep, remove a fade counter from it. If you can't, sacrifice it.)\nAt the beginning of each player's upkeep, that player taps an untapped artifact, creature, or land they control for each fade counter on this artifact.",
+      "variants": [
+        "one_cycle_0",
+        "lifecycle_0",
+        "countered_0",
+        "one_cycle_1",
+        "lifecycle_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

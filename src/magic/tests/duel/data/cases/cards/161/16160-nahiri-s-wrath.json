@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 16160,
+  "card": "Nahiri's Wrath",
+  "recipes": [
+    {
+      "family": "discard_x_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16160,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nNahiri's Wrath deals damage equal to the total mana value of the discarded cards to each of up to X target creatures and/or planeswalkers.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nNahiri's Wrath deals damage equal to the total mana value of the discarded cards to each of up to X target creatures and/or planeswalkers.",
+      "variants": [
+        "sum_0",
+        "sum_1",
+        "one_0",
+        "one_1",
+        "zero_mv_0",
+        "zero_mv_1",
+        "countered_0",
+        "countered_1",
+        "zero_boundary_0",
+        "zero_boundary_1",
+        "types_0",
+        "types_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2369 @@
+{
+  "sources": {
+    "Advocate of the Beast": {
+      "oracle": {
+        "oracle_id": "1208cb6e-34b4-4a23-9a5b-a01229113e38",
+        "name": "Advocate of the Beast",
+        "oracle_text": "At the beginning of your end step, put a +1/+1 counter on target Beast creature you control.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/164/advocate-of-the-beast?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13255,
+        "iid": 242,
+        "name": "Advocate of the Beast",
+        "handler": "manalinkeh_card_advocate_of_the_beast",
+        "kind": "card"
+      }
+    },
+    "Dunerider Outlaw": {
+      "oracle": {
+        "oracle_id": "934808a1-31d9-4b82-9626-5f1286a52f1d",
+        "name": "Dunerider Outlaw",
+        "oracle_text": "Protection from green\nAt the beginning of each end step, if this creature dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Human Rebel Rogue",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Protection"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/112/dunerider-outlaw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8771,
+        "iid": 2808,
+        "name": "Dunerider Outlaw",
+        "handler": "manalinkeh_card_whirling_dervish",
+        "kind": "card"
+      }
+    },
+    "Whirling Dervish": {
+      "oracle": {
+        "oracle_id": "43f89524-4b22-4707-9aba-6eb4c01d75dc",
+        "name": "Whirling Dervish",
+        "oracle_text": "Protection from black\nAt the beginning of each end step, if this creature dealt damage to an opponent this turn, put a +1/+1 counter on it.",
+        "mana_cost": "{G}{G}",
+        "type_line": "Creature — Human Monk",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Protection"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/90/whirling-dervish?utm_source=api"
+      },
+      "registry": {
+        "csvid": 851,
+        "iid": 10930,
+        "name": "Whirling Dervish",
+        "handler": "manalinkeh_card_whirling_dervish",
+        "kind": "card"
+      }
+    },
+    "Wall of Resistance": {
+      "oracle": {
+        "oracle_id": "e6f5f80c-2620-4558-8a5f-8fc36cea4793",
+        "name": "Wall of Resistance",
+        "oracle_text": "Defender (This creature can't attack.)\nFlying\nAt the beginning of each end step, if this creature was dealt damage this turn, put a +0/+1 counter on it.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/46/wall-of-resistance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2655,
+        "iid": 10776,
+        "name": "Wall of Resistance",
+        "handler": "manalinkeh_card_wall_of_resistance",
+        "kind": "card"
+      }
+    },
+    "Dragonscale General": {
+      "oracle": {
+        "oracle_id": "9fc6e1db-cf09-4b8c-be4f-bb02ffe7a188",
+        "name": "Dragonscale General",
+        "oracle_text": "At the beginning of your end step, bolster X, where X is the number of tapped creatures you control. (Choose a creature with the least toughness among creatures you control and put X +1/+1 counters on it.)",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Bolster"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frf/11/dragonscale-general?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14541,
+        "iid": 11277,
+        "name": "Dragonscale General",
+        "handler": "manalinkeh_card_dragonscale_general",
+        "kind": "card"
+      }
+    },
+    "Fairgrounds Trumpeter": {
+      "oracle": {
+        "oracle_id": "3dfc6a52-d58c-4455-96fe-ec193743d67a",
+        "name": "Fairgrounds Trumpeter",
+        "oracle_text": "At the beginning of each end step, if a +1/+1 counter was put on a permanent under your control this turn, put a +1/+1 counter on this creature.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Elephant",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mom/335/fairgrounds-trumpeter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16372,
+        "iid": 16459,
+        "name": "Fairgrounds Trumpeter",
+        "handler": "manalinkeh_card_fairgrounds_trumpeter",
+        "kind": "card"
+      }
+    },
+    "Discordant Spirit": {
+      "oracle": {
+        "oracle_id": "ce785306-eaf5-42b3-9840-884cd690ae0a",
+        "name": "Discordant Spirit",
+        "oracle_text": "At the beginning of each end step, if it's an opponent's turn, put a +1/+1 counter on this creature for each 1 damage dealt to you this turn.\nAt the beginning of your end step, remove all +1/+1 counters from this creature.",
+        "mana_cost": "{2}{B}{R}",
+        "type_line": "Creature — Spirit",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/261/discordant-spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2450,
+        "iid": 2571,
+        "name": "Discordant Spirit",
+        "handler": "manalinkeh_card_discordant_spirit",
+        "kind": "card"
+      }
+    },
+    "Charging Cinderhorn": {
+      "oracle": {
+        "oracle_id": "397e0d30-a3bf-4b33-98b6-b880f8de5cbb",
+        "name": "Charging Cinderhorn",
+        "oracle_text": "Haste\nAt the beginning of each player's end step, if no creatures attacked this turn, put a fury counter on this creature. Then this creature deals damage equal to the number of fury counters on it to that player.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Elemental Ox",
+        "power": "4",
+        "toughness": "2",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/16/charging-cinderhorn?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16593,
+        "iid": 16684,
+        "name": "Charging Cinderhorn",
+        "handler": "manalinkeh_card_charging_cinderhorn",
+        "kind": "card"
+      }
+    },
+    "Baneful Omen": {
+      "oracle": {
+        "oracle_id": "dc1711cf-c62b-436b-ba35-56bef8ef14d0",
+        "name": "Baneful Omen",
+        "oracle_text": "At the beginning of your end step, you may reveal the top card of your library. If you do, each opponent loses life equal to that card's mana value.",
+        "mana_cost": "{4}{B}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/roe/96/baneful-omen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10875,
+        "iid": 841,
+        "name": "Baneful Omen",
+        "handler": "manalinkeh_card_baneful_omen",
+        "kind": "card"
+      }
+    },
+    "Citadel of Pain": {
+      "oracle": {
+        "oracle_id": "2233c079-5ca6-4992-8bd2-84dbf9ed53a9",
+        "name": "Citadel of Pain",
+        "oracle_text": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/86/citadel-of-pain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4810,
+        "iid": 1760,
+        "name": "Citadel of Pain",
+        "handler": "manalinkeh_card_citadel_of_pain",
+        "kind": "card"
+      }
+    },
+    "Drumhunter": {
+      "oracle": {
+        "oracle_id": "3aab84f2-731c-4079-9623-0b0c433442c3",
+        "name": "Drumhunter",
+        "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may draw a card.\n{T}: Add {C}.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Human Druid Warrior",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/142/drumhunter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9954,
+        "iid": 2790,
+        "name": "Drumhunter",
+        "handler": "manalinkeh_card_drumhunter",
+        "kind": "card"
+      }
+    },
+    "Erg Raiders": {
+      "oracle": {
+        "oracle_id": "7feba745-7d27-4225-bc9d-9b7a8692872d",
+        "name": "Erg Raiders",
+        "oracle_text": "At the beginning of your end step, if this creature didn't attack this turn, it deals 2 damage to you unless it came under your control this turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/90/erg-raiders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 415,
+        "iid": 3106,
+        "name": "Erg Raiders",
+        "handler": "manalinkeh_card_erg_raiders",
+        "kind": "card"
+      }
+    },
+    "Exuberant Firestoker": {
+      "oracle": {
+        "oracle_id": "f8c0c555-c750-4842-8924-d634206bbb81",
+        "name": "Exuberant Firestoker",
+        "oracle_text": "At the beginning of your end step, if you control a creature with power 5 or greater, you may have this creature deal 2 damage to target player or planeswalker.\n{T}: Add {C}.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Druid Shaman",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/99/exuberant-firestoker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9966,
+        "iid": 3212,
+        "name": "Exuberant Firestoker",
+        "handler": "manalinkeh_card_exuberant_firestoker",
+        "kind": "card"
+      }
+    },
+    "Impatience": {
+      "oracle": {
+        "oracle_id": "97c8f5e1-9fc1-4a62-a757-1c0454754cd3",
+        "name": "Impatience",
+        "oracle_text": "At the beginning of each player's end step, if that player didn't cast a spell this turn, this enchantment deals 2 damage to that player.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/7ed/197/impatience?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4142,
+        "iid": 4808,
+        "name": "Impatience",
+        "handler": "manalinkeh_card_impatience",
+        "kind": "card"
+      }
+    },
+    "Mercadian Atlas": {
+      "oracle": {
+        "oracle_id": "5bae9ffb-99b3-4feb-8aed-265d874fd68b",
+        "name": "Mercadian Atlas",
+        "oracle_text": "At the beginning of your end step, if you didn't play a land this turn, you may draw a card.",
+        "mana_cost": "{5}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/305/mercadian-atlas?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4531,
+        "iid": 6039,
+        "name": "Mercadian Atlas",
+        "handler": "manalinkeh_card_mercadian_atlas",
+        "kind": "card"
+      }
+    },
+    "Razor Pendulum": {
+      "oracle": {
+        "oracle_id": "bf7c16db-01c9-41ed-bda6-c5326198ce77",
+        "name": "Razor Pendulum",
+        "oracle_text": "At the beginning of each player's end step, if that player has 5 or less life, this artifact deals 2 damage to that player.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/317/razor-pendulum?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2577,
+        "iid": 7709,
+        "name": "Razor Pendulum",
+        "handler": "manalinkeh_card_razor_pendulum",
+        "kind": "card"
+      }
+    },
+    "Sire of Insanity": {
+      "oracle": {
+        "oracle_id": "b55d8cd6-037d-4d7c-90ec-51249d34b02e",
+        "name": "Sire of Insanity",
+        "oracle_text": "At the beginning of each end step, each player discards their hand.",
+        "mana_cost": "{4}{B}{R}",
+        "type_line": "Creature — Demon",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dgm/104/sire-of-insanity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13223,
+        "iid": 8788,
+        "name": "Sire of Insanity",
+        "handler": "manalinkeh_card_sire_of_insanity",
+        "kind": "card"
+      }
+    },
+    "Sphinx Sovereign": {
+      "oracle": {
+        "oracle_id": "41907508-9ffc-4e01-969a-4f9c35cdf548",
+        "name": "Sphinx Sovereign",
+        "oracle_text": "Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.",
+        "mana_cost": "{4}{W}{U}{U}{B}",
+        "type_line": "Artifact Creature — Sphinx",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/196/sphinx-sovereign?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10076,
+        "iid": 9142,
+        "name": "Sphinx Sovereign",
+        "handler": "manalinkeh_card_sphinx_sovereign",
+        "kind": "card"
+      }
+    },
+    "Sygg, River Cutthroat": {
+      "oracle": {
+        "oracle_id": "cd4db500-0017-46c6-be94-1bf48f686b6a",
+        "name": "Sygg, River Cutthroat",
+        "oracle_text": "At the beginning of each end step, if an opponent lost 3 or more life this turn, you may draw a card. (Damage causes loss of life.)",
+        "mana_cost": "{U/B}{U/B}",
+        "type_line": "Legendary Creature — Merfolk Rogue",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/znc/103/sygg-river-cutthroat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9690,
+        "iid": 9619,
+        "name": "Sygg, River Cutthroat",
+        "handler": "manalinkeh_card_sygg_river_cutthroat",
+        "kind": "card"
+      }
+    },
+    "Wall of Reverence": {
+      "oracle": {
+        "oracle_id": "0810983f-818a-43e6-a7b5-ebe0bc8b9f6a",
+        "name": "Wall of Reverence",
+        "oracle_text": "Defender, flying\nAt the beginning of your end step, you may gain life equal to the power of target creature you control.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Spirit Wall",
+        "power": "1",
+        "toughness": "6",
+        "keywords": [
+          "Flying",
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/139/wall-of-reverence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10230,
+        "iid": 10777,
+        "name": "Wall of Reverence",
+        "handler": "manalinkeh_card_wall_of_reverence",
+        "kind": "card"
+      }
+    },
+    "Monsoon": {
+      "oracle": {
+        "oracle_id": "a86e7de8-8448-406c-b162-22c62bdc3813",
+        "name": "Monsoon",
+        "oracle_text": "At the beginning of each player's end step, tap all untapped Islands that player controls and this enchantment deals X damage to the player, where X is the number of Islands tapped this way.",
+        "mana_cost": "{2}{R}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ice/298/monsoon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2040,
+        "iid": 13682,
+        "name": "Monsoon",
+        "handler": "manalinkeh_card_monsoon",
+        "kind": "card"
+      }
+    },
+    "Ludevic, Necro-Alchemist": {
+      "oracle": {
+        "oracle_id": "3b9d587c-39d2-44a2-9802-e4217ed389c0",
+        "name": "Ludevic, Necro-Alchemist",
+        "oracle_text": "At the beginning of each player's end step, that player may draw a card if a player other than you lost life this turn.\nPartner (You can have two commanders if both have partner.)",
+        "mana_cost": "{1}{U}{R}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [
+          "Partner"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/37/ludevic-necro-alchemist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16615,
+        "iid": 16706,
+        "name": "Ludevic, Necro-Alchemist",
+        "handler": "manalinkeh_card_ludevic_necro_alchemist",
+        "kind": "card"
+      }
+    },
+    "Archfiend of Despair": {
+      "oracle": {
+        "oracle_id": "9c36760b-57c5-488b-afc9-ef141942c6ab",
+        "name": "Archfiend of Despair",
+        "oracle_text": "Flying\nYour opponents can't gain life.\nAt the beginning of each end step, each opponent loses life equal to the life that player lost this turn. (Damage causes loss of life.)",
+        "mana_cost": "{6}{B}{B}",
+        "type_line": "Creature — Demon",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/46/archfiend-of-despair?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18571,
+        "iid": 18681,
+        "name": "Archfiend of Despair",
+        "handler": "manalinkeh_card_archfiend_of_despair",
+        "kind": "card"
+      }
+    },
+    "Fevered Visions": {
+      "oracle": {
+        "oracle_id": "70763549-4b4e-4cb8-8c02-0639ba18bb1a",
+        "name": "Fevered Visions",
+        "oracle_text": "At the beginning of each player's end step, that player draws a card. If the player is your opponent and has four or more cards in hand, this enchantment deals 2 damage to that player.",
+        "mana_cost": "{1}{U}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/244/fevered-visions?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15814,
+        "iid": 15886,
+        "name": "Fevered Visions",
+        "handler": "manalinkeh_card_fevered_visions",
+        "kind": "card"
+      }
+    },
+    "Angel's Trumpet": {
+      "oracle": {
+        "oracle_id": "f187f766-3696-419e-9865-58023a46446b",
+        "name": "Angel's Trumpet",
+        "oracle_text": "All creatures have vigilance.\nAt the beginning of each player's end step, tap all untapped creatures that player controls that didn't attack this turn. This artifact deals damage to the player equal to the number of creatures tapped this way.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ulg/121/angels-trumpet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3967,
+        "iid": 449,
+        "name": "Angel's Trumpet",
+        "handler": "manalinkeh_card_angels_trumpet",
+        "kind": "card"
+      }
+    },
+    "Troublesome Spirit": {
+      "oracle": {
+        "oracle_id": "601d9bc3-ca75-43de-beea-ab3f0a49f543",
+        "name": "Troublesome Spirit",
+        "oracle_text": "Flying\nAt the beginning of your end step, tap all lands you control.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Creature — Spirit",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/52/troublesome-spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4905,
+        "iid": 10240,
+        "name": "Troublesome Spirit",
+        "handler": "manalinkeh_card_troublesome_spirit",
+        "kind": "card"
+      }
+    },
+    "Demonic Rising": {
+      "oracle": {
+        "oracle_id": "10064a1d-66f4-4018-94c2-c727e7838850",
+        "name": "Demonic Rising",
+        "oracle_text": "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon creature token with flying.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/94/demonic-rising?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12343,
+        "iid": 2432,
+        "name": "Demonic Rising",
+        "handler": "manalinkeh_card_demonic_rising",
+        "kind": "card"
+      }
+    },
+    "Glimmervoid": {
+      "oracle": {
+        "oracle_id": "b92e9854-4527-4133-8615-e282a213e7e3",
+        "name": "Glimmervoid",
+        "oracle_text": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/319/glimmervoid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6671,
+        "iid": 3928,
+        "name": "Glimmervoid",
+        "handler": "manalinkeh_card_glimmervoid",
+        "kind": "card"
+      }
+    },
+    "Stenchskipper": {
+      "oracle": {
+        "oracle_id": "0817d902-08c8-4ec3-9a84-2de65bc70e6a",
+        "name": "Stenchskipper",
+        "oracle_text": "Flying\nAt the beginning of the end step, if you control no Goblins, sacrifice this creature.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Elemental",
+        "power": "6",
+        "toughness": "5",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/79/stenchskipper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9436,
+        "iid": 9347,
+        "name": "Stenchskipper",
+        "handler": "manalinkeh_card_stenchskipper",
+        "kind": "card"
+      }
+    },
+    "Stoneshaker Shaman": {
+      "oracle": {
+        "oracle_id": "5458689c-48e0-48b6-bda8-048fa4718734",
+        "name": "Stoneshaker Shaman",
+        "oracle_text": "At the beginning of each player's end step, that player sacrifices an untapped land of their choice.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Human Shaman",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rav/145/stoneshaker-shaman?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7969,
+        "iid": 9393,
+        "name": "Stoneshaker Shaman",
+        "handler": "manalinkeh_card_stoneshaker_shaman",
+        "kind": "card"
+      }
+    },
+    "Thran Quarry": {
+      "oracle": {
+        "oracle_id": "57b4da3f-361a-4cbe-b77f-190ec33eefd8",
+        "name": "Thran Quarry",
+        "oracle_text": "At the beginning of the end step, if you control no creatures, sacrifice this land.\n{T}: Add one mana of any color.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/329/thran-quarry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3925,
+        "iid": 9944,
+        "name": "Thran Quarry",
+        "handler": "manalinkeh_card_thran_quarry",
+        "kind": "card"
+      }
+    },
+    "Archfiend of Depravity": {
+      "oracle": {
+        "oracle_id": "af247e2f-b271-4f5b-ab98-4579d2c17c21",
+        "name": "Archfiend of Depravity",
+        "oracle_text": "Flying\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Demon",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/e01/31/archfiend-of-depravity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14516,
+        "iid": 11253,
+        "name": "Archfiend of Depravity",
+        "handler": "manalinkeh_card_archfiend_of_depravity",
+        "kind": "card"
+      }
+    },
+    "Crested Sunmare": {
+      "oracle": {
+        "oracle_id": "054fedbb-062e-491e-9a94-594fda33094f",
+        "name": "Crested Sunmare",
+        "oracle_text": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Horse",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hou/6/crested-sunmare?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17105,
+        "iid": 17199,
+        "name": "Crested Sunmare",
+        "handler": "manalinkeh_card_crested_sunmare",
+        "kind": "card"
+      }
+    },
+    "Resplendent Angel": {
+      "oracle": {
+        "oracle_id": "2ac93092-1a57-4cf7-8f03-1dca86d5c476",
+        "name": "Resplendent Angel",
+        "oracle_text": "Flying\nAt the beginning of each end step, if you gained 5 or more life this turn, create a 4/4 white Angel creature token with flying and vigilance.\n{3}{W}{W}{W}: Until end of turn, this creature gets +2/+2 and gains lifelink.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lci/32/resplendent-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18987,
+        "iid": 18920,
+        "name": "Resplendent Angel",
+        "handler": "manalinkeh_card_resplendent_angel",
+        "kind": "card"
+      }
+    },
+    "Feed the Pack": {
+      "oracle": {
+        "oracle_id": "48981194-6465-4900-8cea-206f8ab5d00e",
+        "name": "Feed the Pack",
+        "oracle_text": "At the beginning of your end step, you may sacrifice a nontoken creature. If you do, create X 2/2 green Wolf creature tokens, where X is the sacrificed creature's toughness.",
+        "mana_cost": "{5}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dka/114/feed-the-pack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12180,
+        "iid": 3331,
+        "name": "Feed the Pack",
+        "handler": "manalinkeh_card_feed_the_pack",
+        "kind": "card"
+      }
+    },
+    "Blitz Hellion": {
+      "oracle": {
+        "oracle_id": "7ef3f240-05a5-4fc9-a977-a729010a53c2",
+        "name": "Blitz Hellion",
+        "oracle_text": "Trample, haste\nAt the beginning of the end step, this creature's owner shuffles it into their library.",
+        "mana_cost": "{3}{R}{G}",
+        "type_line": "Creature — Hellion",
+        "power": "7",
+        "toughness": "7",
+        "keywords": [
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/arb/49/blitz-hellion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10245,
+        "iid": 1100,
+        "name": "Blitz Hellion",
+        "handler": "manalinkeh_card_blitz_hellion",
+        "kind": "card"
+      }
+    },
+    "Lightning Serpent": {
+      "oracle": {
+        "oracle_id": "d07b4bb6-0c8d-44ea-a5b3-eeb6e36f3631",
+        "name": "Lightning Serpent",
+        "oracle_text": "Trample, haste\nThis creature enters with X +1/+0 counters on it.\nAt the beginning of the end step, sacrifice this creature.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Creature — Elemental Serpent",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/csp/88/lightning-serpent?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8404,
+        "iid": 5609,
+        "name": "Lightning Serpent",
+        "handler": "manalinkeh_card_lightning_serpent",
+        "kind": "card"
+      }
+    },
+    "Spark Trooper": {
+      "oracle": {
+        "oracle_id": "3c82389c-7442-4599-89a0-fb2482e727a3",
+        "name": "Spark Trooper",
+        "oracle_text": "Trample, lifelink, haste\nAt the beginning of the end step, sacrifice this creature.",
+        "mana_cost": "{1}{R}{R}{W}",
+        "type_line": "Creature — Elemental Soldier",
+        "power": "6",
+        "toughness": "1",
+        "keywords": [
+          "Lifelink",
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gtc/199/spark-trooper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13071,
+        "iid": 9078,
+        "name": "Spark Trooper",
+        "handler": "manalinkeh_card_spark_trooper",
+        "kind": "card"
+      }
+    },
+    "Lightning Shrieker": {
+      "oracle": {
+        "oracle_id": "a5196310-f449-4d5e-8ea8-901a83bad6ff",
+        "name": "Lightning Shrieker",
+        "oracle_text": "Flying, trample, haste\nAt the beginning of the end step, this creature's owner shuffles it into their library.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying",
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/345/lightning-shrieker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14579,
+        "iid": 11315,
+        "name": "Lightning Shrieker",
+        "handler": "manalinkeh_card_lightning_shrieker",
+        "kind": "card"
+      }
+    },
+    "Inferno Hellion": {
+      "oracle": {
+        "oracle_id": "68c88a4c-8c2b-4e6f-b835-7e269eb073c8",
+        "name": "Inferno Hellion",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each end step, if this creature attacked or blocked this turn, its owner shuffles it into their library.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Hellion",
+        "power": "7",
+        "toughness": "3",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/337/inferno-hellion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18944,
+        "iid": 18877,
+        "name": "Inferno Hellion",
+        "handler": "manalinkeh_card_inferno_hellion",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Angel": {
+      "oracle": {
+        "oracle_id": "835fdf98-b2ca-4e08-8dc0-4294bc0744ad",
+        "name": "Angel",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Angel",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/ptdmu/2/angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18687,
+        "iid": 435,
+        "name": "Angel",
+        "handler": "manalinkeh_card_angel_token",
+        "kind": "card"
+      }
+    },
+    "Armored Warhorse": {
+      "oracle": {
+        "oracle_id": "29233aa4-3fa0-4074-ad0f-c8e7101052f3",
+        "name": "Armored Warhorse",
+        "oracle_text": "",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature — Horse",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/7/armored-warhorse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11779,
+        "iid": 615,
+        "name": "Armored Warhorse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Boggart Shenanigans": {
+      "oracle": {
+        "oracle_id": "997d2f38-5a50-451e-bd48-e36dcb24d967",
+        "name": "Boggart Shenanigans",
+        "oracle_text": "Whenever another Goblin you control is put into a graveyard from the battlefield, you may have this enchantment deal 1 damage to target player or planeswalker.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Kindred Enchantment — Goblin",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/evg/54/boggart-shenanigans?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9083,
+        "iid": 1197,
+        "name": "Boggart Shenanigans",
+        "handler": "manalinkeh_card_boggart_shenanigans",
+        "kind": "card"
+      }
+    },
+    "Bump in the Night": {
+      "oracle": {
+        "oracle_id": "d9f2c571-b357-4d4d-94c5-fd47551bb842",
+        "name": "Bump in the Night",
+        "oracle_text": "Target opponent loses 3 life.\nFlashback {5}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddk/57/bump-in-the-night?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11894,
+        "iid": 1392,
+        "name": "Bump in the Night",
+        "handler": "manalinkeh_card_bump_in_the_night",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Defiant Strike": {
+      "oracle": {
+        "oracle_id": "f8c2d9c5-6fe6-4698-9972-83cdd625d94b",
+        "name": "Defiant Strike",
+        "oracle_text": "Target creature gets +1/+0 until end of turn.\nDraw a card.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/15/defiant-strike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14251,
+        "iid": 2395,
+        "name": "Defiant Strike",
+        "handler": "manalinkeh_card_defiant_strike",
+        "kind": "card"
+      }
+    },
+    "Demon": {
+      "oracle": {
+        "oracle_id": "bf9097ec-f28c-42dc-ab92-40885ed74ac4",
+        "name": "Demon",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Demon",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tclb/7/demon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18714,
+        "iid": 2422,
+        "name": "Demon",
+        "handler": "manalinkeh_card_demon_token",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Fireball": {
+      "oracle": {
+        "oracle_id": "aa7714b0-2bfb-458a-8ebf-37ec2c53383e",
+        "name": "Fireball",
+        "oracle_text": "This spell costs {1} more to cast for each target beyond the first.\nFireball deals X damage divided evenly, rounded down, among any number of targets.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/175/fireball?utm_source=api"
+      },
+      "registry": {
+        "csvid": 84,
+        "iid": 3422,
+        "name": "Fireball",
+        "handler": "manalinkeh_card_fireball",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Goblin Piker": {
+      "oracle": {
+        "oracle_id": "50608184-90d3-43d2-a221-deb186c78323",
+        "name": "Goblin Piker",
+        "oracle_text": "",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/141/goblin-piker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10423,
+        "iid": 4027,
+        "name": "Goblin Piker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hermetic Study": {
+      "oracle": {
+        "oracle_id": "792d7818-ee5c-4254-b969-7b50f475c629",
+        "name": "Hermetic Study",
+        "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: This creature deals 1 damage to any target.\"",
+        "mana_cost": "{1}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/53/hermetic-study?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3793,
+        "iid": 4517,
+        "name": "Hermetic Study",
+        "handler": "manalinkeh_card_hermetic_study",
+        "kind": "card"
+      }
+    },
+    "Horse": {
+      "oracle": {
+        "oracle_id": "e8ca1b87-27c4-41a7-ba45-ee1873712019",
+        "name": "Horse",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Horse",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/thou/10/horse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18762,
+        "iid": 17362,
+        "name": "Horse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hunger of the Howlpack": {
+      "oracle": {
+        "oracle_id": "296dee6b-6ec1-4ea4-8dc3-23080dd37646",
+        "name": "Hunger of the Howlpack",
+        "oracle_text": "Put a +1/+1 counter on target creature.\nMorbid — Put three +1/+1 counters on that creature instead if a creature died this turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [
+          "Morbid"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/168/hunger-of-the-howlpack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12212,
+        "iid": 4700,
+        "name": "Hunger of the Howlpack",
+        "handler": "manalinkeh_card_hunger_of_the_howlpack",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Leyline of Anticipation": {
+      "oracle": {
+        "oracle_id": "9dc65ffe-17fc-4280-b4bd-78073ac7e12b",
+        "name": "Leyline of Anticipation",
+        "oracle_text": "If this card is in your opening hand, you may begin the game with it on the battlefield.\nYou may cast spells as though they had flash.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/726/leyline-of-anticipation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11139,
+        "iid": 5547,
+        "name": "Leyline of Anticipation",
+        "handler": "manalinkeh_card_vedalken_orrery",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Llanowar Reborn": {
+      "oracle": {
+        "oracle_id": "92acb789-0e42-465c-ac16-40fefec48805",
+        "name": "Llanowar Reborn",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/341/llanowar-reborn?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8962,
+        "iid": 5659,
+        "name": "Llanowar Reborn",
+        "handler": "manalinkeh_card_llanowar_reborn",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Raise the Alarm": {
+      "oracle": {
+        "oracle_id": "5b2364d7-a811-4595-a1b4-224c70555ffa",
+        "name": "Raise the Alarm",
+        "oracle_text": "Create two 1/1 white Soldier creature tokens.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/41/raise-the-alarm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1450,
+        "iid": 7615,
+        "name": "Raise the Alarm",
+        "handler": "manalinkeh_card_raise_the_alarm",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Sacred Nectar": {
+      "oracle": {
+        "oracle_id": "30870ee5-6ad7-48a9-983e-d3b018f2344f",
+        "name": "Sacred Nectar",
+        "oracle_text": "You gain 4 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/38/sacred-nectar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1137,
+        "iid": 8161,
+        "name": "Sacred Nectar",
+        "handler": "manalinkeh_card_sacred_nectar",
+        "kind": "card"
+      }
+    },
+    "Scaled Wurm": {
+      "oracle": {
+        "oracle_id": "009a8e38-74d0-4b4a-b8ca-62c9f3183531",
+        "name": "Scaled Wurm",
+        "oracle_text": "",
+        "mana_cost": "{7}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "7",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/178/scaled-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2085,
+        "iid": 8287,
+        "name": "Scaled Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Scathe Zombies": {
+      "oracle": {
+        "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+        "name": "Scathe Zombies",
+        "oracle_text": "",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/175/scathe-zombies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 214,
+        "iid": 8302,
+        "name": "Scathe Zombies",
+        "handler": "card_scathe_zombies",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Sol Ring": {
+      "oracle": {
+        "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+        "name": "Sol Ring",
+        "oracle_text": "{T}: Add {C}{C}.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api"
+      },
+      "registry": {
+        "csvid": 230,
+        "iid": 8968,
+        "name": "Sol Ring",
+        "handler": "manalinkeh_card_sol_ring",
+        "kind": "card"
+      }
+    },
+    "Soldier": {
+      "oracle": {
+        "oracle_id": "eac25f12-6459-438c-a09e-93e23d2cf80d",
+        "name": "Soldier",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfrc/3/soldier?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18822,
+        "iid": 8976,
+        "name": "Soldier",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Spined Wurm": {
+      "oracle": {
+        "oracle_id": "05425f2f-7228-4bf5-8fe1-6fe99107e8e0",
+        "name": "Spined Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/198/spined-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1156,
+        "iid": 9179,
+        "name": "Spined Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Steel Wall": {
+      "oracle": {
+        "oracle_id": "5ccb57e1-ca94-4b5a-8e5f-b8b5e692cfb9",
+        "name": "Steel Wall",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Wall",
+        "power": "0",
+        "toughness": "4",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/3/steel-wall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1300,
+        "iid": 9342,
+        "name": "Steel Wall",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Tundra": {
+      "oracle": {
+        "oracle_id": "02418479-9455-417f-a6a1-004356faff37",
+        "name": "Tundra",
+        "oracle_text": "({T}: Add {W} or {U}.)",
+        "mana_cost": "",
+        "type_line": "Land — Plains Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/322/tundra?utm_source=api"
+      },
+      "registry": {
+        "csvid": 254,
+        "iid": 12,
+        "name": "Tundra",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Vampire Hexmage": {
+      "oracle": {
+        "oracle_id": "fcb2a95b-cef0-4b29-8b2b-538f380aff2b",
+        "name": "Vampire Hexmage",
+        "oracle_text": "First strike\nSacrifice this creature: Remove all counters from target permanent.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Vampire Shaman",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "First strike"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/112/vampire-hexmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10701,
+        "iid": 10453,
+        "name": "Vampire Hexmage",
+        "handler": "manalinkeh_card_vampire_hexmage",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Whitesun's Passage": {
+      "oracle": {
+        "oracle_id": "df702285-3577-47cc-aa1e-868921cdf6f2",
+        "name": "Whitesun's Passage",
+        "oracle_text": "You gain 5 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/27/whitesuns-passage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11410,
+        "iid": 10946,
+        "name": "Whitesun's Passage",
+        "handler": "manalinkeh_card_whitesuns_passage",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wolf": {
+      "oracle": {
+        "oracle_id": "b2224843-8274-4872-a7ca-2adf69cc066b",
+        "name": "Wolf",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Wolf",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/thob/9/wolf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18856,
+        "iid": 11056,
+        "name": "Wolf",
+        "handler": "manalinkeh_card_wolf_token",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  }
+}

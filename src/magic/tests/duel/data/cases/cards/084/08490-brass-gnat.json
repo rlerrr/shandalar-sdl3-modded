@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Brass Gnat",
+  "csvid": 8490,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 8490,
+        "printed_mana": "{1}",
+        "rules": "Flying\nThis creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {1}. If you do, untap this creature."
+      },
+      "oracle_text": "Flying\nThis creature doesn't untap during your untap step.\nAt the beginning of your upkeep, you may pay {1}. If you do, untap this creature.",
+      "variants": [
+        "pay_flying_0",
+        "pay_flying_1",
+        "unfunded_0",
+        "unfunded_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

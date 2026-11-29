@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 6331,
+  "card": "Words of Worship",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 6331,
+        "printed_cost": "{2}{W}",
+        "kind": "life_rider_6331"
+      },
+      "oracle_text": "{1}: The next time you would draw a card this turn, you gain 5 life instead.",
+      "variants": [
+        "prearm_0",
+        "unarmed_draw_0",
+        "foe_turn_0",
+        "replay_0",
+        "prearm_1",
+        "unarmed_draw_1",
+        "foe_turn_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

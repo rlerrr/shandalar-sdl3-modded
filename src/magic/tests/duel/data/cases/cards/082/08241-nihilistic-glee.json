@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 8241,
+  "card": "Nihilistic Glee",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8241,
+        "printed_cost": "{2}{B}{B}",
+        "kind": "life_rider_8241"
+      },
+      "oracle_text": "{2}{B}, Discard a card: Target opponent loses 1 life and you gain 1 life.\nHellbent — {1}, Pay 2 life: Draw a card. Activate only if you have no cards in hand.",
+      "variants": [
+        "drain_0",
+        "hellbent_0",
+        "not_empty_0",
+        "short_0",
+        "drain_1",
+        "hellbent_1",
+        "not_empty_1",
+        "short_1"
+      ]
+    }
+  ]
+}

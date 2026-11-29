@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Silverclad Ferocidons",
+  "csvid": 18288,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18288,
+        "mana_cost": "{5}{R}{R}",
+        "printed_type": "Creature — Dinosaur",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, each opponent sacrifices a permanent of their choice.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "artifact_0",
+        "artifact_1",
+        "land_0",
+        "land_1",
+        "enchantment_0",
+        "enchantment_1",
+        "indestructible_0",
+        "indestructible_1",
+        "empty_0",
+        "empty_1",
+        "own_scope_0",
+        "own_scope_1",
+        "repeat_0",
+        "repeat_1",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

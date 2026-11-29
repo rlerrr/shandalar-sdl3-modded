@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Sylvan Yeti",
+  "csvid": 3647,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 3647,
+        "mana_cost": "{2}{G}{G}"
+      },
+      "oracle_text": "Sylvan Yeti's power is equal to the number of cards in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "zero_power_0",
+        "zero_power_1",
+        "pump_layer_0",
+        "pump_layer_1",
+        "counter_layer_0",
+        "counter_layer_1"
+      ]
+    }
+  ]
+}

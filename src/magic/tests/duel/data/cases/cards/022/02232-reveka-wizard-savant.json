@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Reveka, Wizard Savant",
+  "csvid": 2232,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2232,
+        "mana_cost": "{2}{U}{U}"
+      },
+      "oracle_text": "{T}: Reveka deals 2 damage to any target and doesn't untap during your next untap step.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "own_0",
+        "own_1",
+        "next_untap_0",
+        "next_untap_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

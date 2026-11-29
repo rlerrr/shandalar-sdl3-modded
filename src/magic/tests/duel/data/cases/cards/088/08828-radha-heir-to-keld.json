@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Radha, Heir to Keld",
+  "csvid": 8828,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 8828,
+        "mana_cost": "{R}{G}",
+        "mechanism": "attack_and_tap_mana"
+      },
+      "oracle_text": "Whenever Radha attacks, you may add {R}{R}.\n{T}: Add {G}.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "attack_spend_0",
+        "attack_spend_1",
+        "tap_green_0",
+        "tap_green_1",
+        "fresh_tap_0",
+        "fresh_tap_1",
+        "other_attack_0",
+        "other_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

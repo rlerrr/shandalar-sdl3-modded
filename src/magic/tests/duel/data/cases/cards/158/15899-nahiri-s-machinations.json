@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Nahiri's Machinations",
+  "csvid": 15899,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 15899
+      },
+      "oracle_text": "At the beginning of combat on your turn, target creature you control gains indestructible until end of turn.\n{1}{R}: This enchantment deals 1 damage to target blocking creature.",
+      "variants": [
+        "fresh_shield_0",
+        "fresh_shield_1",
+        "cleanup_0",
+        "cleanup_1",
+        "foreign_combat_0",
+        "foreign_combat_1",
+        "blocking_damage_0",
+        "blocking_damage_1"
+      ]
+    }
+  ]
+}

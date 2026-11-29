@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Bonds of Faith",
+  "csvid": 11889,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 11889,
+        "printed_cost": "{1}{W}",
+        "model": "Human_boost_else_no_combat"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "human_attack_0",
+        "human_block_0",
+        "nonhuman_attack_0",
+        "nonhuman_block_0",
+        "foreign_nonhuman_0",
+        "removed_restriction_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "human_attack_1",
+        "human_block_1",
+        "nonhuman_attack_1",
+        "nonhuman_block_1",
+        "foreign_nonhuman_1",
+        "removed_restriction_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's a Human. Otherwise, it can't attack or block."
+    }
+  ]
+}

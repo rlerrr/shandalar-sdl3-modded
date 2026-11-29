@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Pariah",
+  "csvid": 3847,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 3847,
+        "printed_cost": "{2}{W}",
+        "model": "foreign_host_and_life_loss"
+      },
+      "variants": [
+        "foreign_host_and_life_loss_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_0",
+        "host_removed_1",
+        "replay_0",
+        "replay_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "player_damage_0",
+        "player_damage_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "other_player_0",
+        "other_player_1",
+        "other_creature_0",
+        "other_creature_1",
+        "life_loss_0",
+        "life_loss_1",
+        "lethal_redirect_0",
+        "lethal_redirect_1",
+        "indestructible_host_0",
+        "indestructible_host_1",
+        "combat_0",
+        "combat_1",
+        "combat_foreign_0",
+        "combat_foreign_1"
+      ],
+      "oracle_text": "Enchant creature\nAll damage that would be dealt to you is dealt to enchanted creature instead."
+    }
+  ]
+}

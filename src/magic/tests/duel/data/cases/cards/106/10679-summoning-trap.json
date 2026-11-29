@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 10679,
+  "card": "Summoning Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10679,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "If a creature spell you cast this turn was countered by a spell or ability an opponent controlled, you may pay {0} rather than pay this spell's mana cost.\nLook at the top seven cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+        "keywords": []
+      },
+      "oracle_text": "If a creature spell you cast this turn was countered by a spell or ability an opponent controlled, you may pay {0} rather than pay this spell's mana cost.\nLook at the top seven cards of your library. You may put a creature card from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "decline_0",
+        "no_creature_0",
+        "no_creature_1",
+        "short_library_0",
+        "short_library_1",
+        "own_counter_0",
+        "own_counter_1"
+      ]
+    }
+  ]
+}

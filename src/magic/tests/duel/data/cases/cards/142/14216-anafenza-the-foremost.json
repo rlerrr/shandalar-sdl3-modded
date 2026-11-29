@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Anafenza, the Foremost",
+  "csvid": 14216,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14216,
+        "mana_cost": "{W}{B}{G}",
+        "mechanism": "tapped_ally_counter_owner_creature_exile_replacement"
+      },
+      "oracle_text": "Whenever Anafenza attacks, put a +1/+1 counter on another target tapped creature you control.\nIf a nontoken creature an opponent owns would die or a creature card not on the battlefield would be put into an opponent's graveyard, exile that card instead.",
+      "variants": [
+        "attack_tapped_0",
+        "attack_tapped_1",
+        "no_other_tapped_0",
+        "no_other_tapped_1",
+        "opposing_death_0",
+        "opposing_death_1",
+        "own_death_0",
+        "own_death_1",
+        "borrowed_death_0",
+        "borrowed_death_1",
+        "mill_creature_0",
+        "mill_creature_1",
+        "mill_noncreature_0",
+        "mill_noncreature_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

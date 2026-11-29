@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Valorous Stance",
+  "csvid": 14648,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14648,
+        "source_cost": "{1}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+          "• Destroy target creature with toughness 4 or greater."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Target creature gains indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)\n• Destroy target creature with toughness 4 or greater.",
+      "variants": [
+        "indestructible_0",
+        "indestructible_1",
+        "expiry_0",
+        "expiry_1",
+        "kill_three_0",
+        "kill_three_1",
+        "kill_four_0",
+        "kill_four_1",
+        "grown_four_0",
+        "grown_four_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

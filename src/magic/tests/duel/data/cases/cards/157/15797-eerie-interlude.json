@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Eerie Interlude",
+  "csvid": 15797,
+  "recipes": [
+    {
+      "family": "next_end_step_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15797,
+        "kind": "any_creatures",
+        "printed_cost": "{2}{W}",
+        "instant": true,
+        "targeted": true,
+        "target_controller": "own",
+        "minimum": 0,
+        "maximum": null,
+        "return_control": "owner",
+        "return_when": "beginning_of_next_end_step",
+        "return_counter": 0,
+        "clauses": [
+          "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Exile any number of target creatures you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "borrowed_0",
+        "reset_0",
+        "zero_empty_0",
+        "zero_1",
+        "one_0",
+        "three_1",
+        "partial_0",
+        "all_illegal_0",
+        "simultaneous_0",
+        "reverse_1",
+        "offturn_1",
+        "tokens_0",
+        "fresh_0",
+        "removed_0"
+      ]
+    }
+  ]
+}

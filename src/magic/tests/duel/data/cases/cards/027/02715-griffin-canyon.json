@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Griffin Canyon",
+  "csvid": 2715,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2715,
+        "oracle_cost": "",
+        "clauses": [
+          "{T}: Add {C}.",
+          "{T}: Untap target Griffin. If it's a creature, it gets +1/+1 until end of turn."
+        ],
+        "model": "griffin_untap_temporary_pump"
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}: Untap target Griffin. If it's a creature, it gets +1/+1 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "target_lost_0",
+        "target_lost_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

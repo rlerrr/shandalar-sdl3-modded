@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "card": "Beacon of Destruction",
+  "csvid": 7014,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7014,
+        "kind": "source_shuffle",
+        "printed_cost": "{3}{R}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              3,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 5.0,
+        "amount": 5,
+        "target_type": "any",
+        "clauses": [
+          "Beacon of Destruction deals 5 damage to any target. Shuffle Beacon of Destruction into its owner's library."
+        ]
+      },
+      "oracle_text": "Beacon of Destruction deals 5 damage to any target. Shuffle Beacon of Destruction into its owner's library.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "player_0",
+        "walker_0",
+        "own_target_0",
+        "foreign_lethal_0",
+        "indestructible_0",
+        "cleanup_0",
+        "empty_library_0"
+      ]
+    }
+  ]
+}

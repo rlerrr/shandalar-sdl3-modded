@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Kuldotha Phoenix",
+  "csvid": 11292,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 11292,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "oracle_text": "Flying, haste\nMetalcraft — {4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.",
+      "variants": [
+        "normal_flying_haste_0",
+        "normal_flying_haste_1",
+        "metalcraft_0",
+        "metalcraft_1",
+        "two_artifacts_0",
+        "two_artifacts_1",
+        "main_denied_0",
+        "main_denied_1"
+      ]
+    }
+  ]
+}

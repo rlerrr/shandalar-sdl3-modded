@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Acolyte's Reward",
+  "csvid": 13656,
+  "recipes": [
+    {
+      "family": "receiver_damage_prevention_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13656,
+        "printed_cost": "{1}{W}",
+        "whole_clauses": [
+          "Prevent the next X damage that would be dealt to target creature this turn, where X is your devotion to white. If damage is prevented this way, Acolyte's Reward deals that much damage to any target. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)"
+        ],
+        "model": "paid_receiver_prevention_riders"
+      },
+      "oracle_text": "Prevent the next X damage that would be dealt to target creature this turn, where X is your devotion to white. If damage is prevented this way, Acolyte's Reward deals that much damage to any target. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)",
+      "variants": [
+        "devotion_redirect_0",
+        "route_0",
+        "route_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "zero_devotion_0",
+        "zero_devotion_1",
+        "decreased_devotion_0",
+        "decreased_devotion_1",
+        "increased_devotion_0",
+        "increased_devotion_1",
+        "foreign_creature_0",
+        "foreign_creature_1",
+        "finite_shield_0",
+        "finite_shield_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

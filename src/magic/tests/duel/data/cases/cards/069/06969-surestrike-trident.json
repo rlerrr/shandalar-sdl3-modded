@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Surestrike Trident",
+  "csvid": 6969,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 6969,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "Equipped creature has first strike and \"{T}, Unattach Surestrike Trident: This creature deals damage equal to its power to target player or planeswalker.\"\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "player_0",
+        "player_1",
+        "walker_0",
+        "walker_1",
+        "power_changes_0",
+        "power_changes_1",
+        "host_removed_0",
+        "host_removed_1",
+        "first_strike_0",
+        "first_strike_1",
+        "fresh_host_0",
+        "fresh_host_1",
+        "offturn_equip_0",
+        "offturn_equip_1"
+      ]
+    }
+  ]
+}

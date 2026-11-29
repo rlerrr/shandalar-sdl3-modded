@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Steady Progress",
+  "csvid": 11368,
+  "recipes": [
+    {
+      "family": "proliferate_counter_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11368,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+          "Draw a card."
+        ],
+        "model": "paid_proliferate_each_existing_kind_real_counter_creation"
+      },
+      "oracle_text": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nDraw a card.",
+      "variants": [
+        "loyalty_0",
+        "subset_0",
+        "multikind_0",
+        "shroud_0",
+        "none_0",
+        "offturn_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "none_1",
+        "offturn_none_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

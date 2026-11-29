@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 9907,
+  "card": "Worm Harvest",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 9907,
+        "printed_cost": "{2}{B/G}{B/G}{B/G}",
+        "payment": [
+          2,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "oracle_text": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "keywords": [
+          "Retrace"
+        ]
+      },
+      "oracle_text": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_green_0",
+        "hand_green_1",
+        "hand_black_0",
+        "hand_black_1",
+        "repeat_0",
+        "repeat_1",
+        "no_starting_lands_0",
+        "no_starting_lands_1",
+        "foreign_lands_0",
+        "foreign_lands_1",
+        "nonland_cost_0",
+        "nonland_cost_1"
+      ]
+    }
+  ]
+}

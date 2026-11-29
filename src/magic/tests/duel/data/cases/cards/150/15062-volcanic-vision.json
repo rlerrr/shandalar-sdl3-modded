@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Volcanic Vision",
+  "csvid": 15062,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15062,
+        "kind": "spell_sweep",
+        "printed_cost": "{5}{R}{R}",
+        "normal_mana": [
+          5,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "clauses": [
+          "Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision."
+        ]
+      },
+      "oracle_text": "Return target instant or sorcery card from your graveyard to your hand. Volcanic Vision deals damage equal to that card's mana value to each creature your opponents control. Exile Volcanic Vision.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "low_0",
+        "sorcery_0",
+        "x_grave_0",
+        "grave_removed_0",
+        "expiry_0"
+      ]
+    }
+  ]
+}

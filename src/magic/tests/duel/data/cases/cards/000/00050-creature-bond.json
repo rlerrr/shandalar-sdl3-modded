@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Creature Bond",
+  "csvid": 50,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 50,
+        "printed_cost": "{1}{U}",
+        "model": "dies_last_known_toughness_damage_controller"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "dies_0",
+        "toughness_large_0",
+        "growth_lki_0",
+        "combat_death_0",
+        "bounce_not_death_0",
+        "exile_not_death_0",
+        "removed_before_death_0",
+        "prevented_player_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "dies_1",
+        "toughness_large_1",
+        "growth_lki_1",
+        "combat_death_1",
+        "bounce_not_death_1",
+        "exile_not_death_1",
+        "removed_before_death_1",
+        "prevented_player_1"
+      ],
+      "oracle_text": "Enchant creature\nWhen enchanted creature dies, this Aura deals damage equal to that creature's toughness to the creature's controller."
+    }
+  ]
+}

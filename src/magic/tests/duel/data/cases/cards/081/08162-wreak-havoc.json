@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Wreak Havoc",
+  "csvid": 8162,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8162,
+        "printed_cost": "{2}{R}{G}",
+        "whole_clauses": [
+          "This spell can't be countered.",
+          "Destroy target artifact or land."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "This spell can't be countered.\nDestroy target artifact or land.",
+      "variants": [
+        "artifact_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "short_generic_0",
+        "land_0",
+        "protected_0",
+        "artifact_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "short_generic_1",
+        "land_1",
+        "protected_1",
+        "uncounterable_1",
+        "regen_ordinary_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Bloodfire Kavu",
+  "csvid": 5338,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 5338,
+        "printed_mana": "{2}{R}{R}",
+        "rules": "{R}, Sacrifice this creature: It deals 2 damage to each creature."
+      },
+      "oracle_text": "{R}, Sacrifice this creature: It deals 2 damage to each creature.",
+      "variants": [
+        "global_0",
+        "global_1",
+        "protection_0",
+        "protection_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

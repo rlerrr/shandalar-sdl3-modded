@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Ideas Unbound",
+  "csvid": 7659,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 7659,
+        "mana_cost": "{U}{U}"
+      },
+      "oracle_text": "Draw three cards. Discard three cards at the beginning of the next end step.",
+      "variants": [
+        "discard_at_end_0",
+        "discard_at_end_1",
+        "new_cards_0",
+        "new_cards_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "once_only_0",
+        "once_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

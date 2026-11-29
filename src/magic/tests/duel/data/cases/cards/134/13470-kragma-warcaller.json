@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Kragma Warcaller",
+  "csvid": 13470,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13470,
+        "mana_cost": "{3}{B}{R}",
+        "keywords": [],
+        "mechanism": "tribal_haste_attack_pump"
+      },
+      "oracle_text": "Minotaur creatures you control have haste.\nWhenever a Minotaur you control attacks, it gets +2/+0 until end of turn.",
+      "variants": [
+        "fresh_source_0",
+        "fresh_source_1",
+        "fresh_ally_0",
+        "fresh_ally_1",
+        "non_minotaur_0",
+        "non_minotaur_1",
+        "foreign_minotaur_0",
+        "foreign_minotaur_1",
+        "mixed_0",
+        "mixed_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

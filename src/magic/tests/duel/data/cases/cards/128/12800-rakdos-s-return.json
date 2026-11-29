@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Rakdos's Return",
+  "csvid": 12800,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12800,
+        "mana_cost": "{X}{B}{R}"
+      },
+      "oracle_text": "Rakdos's Return deals X damage to target opponent or planeswalker. That player or that planeswalker's controller discards X cards.",
+      "variants": [
+        "x_two_0",
+        "x_two_1",
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "x_three_0",
+        "x_three_1",
+        "one_card_0",
+        "one_card_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "own_planeswalker_0",
+        "own_planeswalker_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Vedalken Mastermind",
+  "csvid": 7146,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7146,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{U}, {T}: Return target permanent you control to its owner's hand.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "artifact_0",
+        "artifact_1",
+        "land_0",
+        "land_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "response_0",
+        "response_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

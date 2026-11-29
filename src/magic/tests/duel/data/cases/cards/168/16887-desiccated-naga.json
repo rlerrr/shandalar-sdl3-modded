@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 16887,
+  "card": "Desiccated Naga",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16887,
+        "printed_cost": "{2}{B}",
+        "kind": "life_rider_16887"
+      },
+      "oracle_text": "{3}{B}: Target opponent loses 2 life and you gain 2 life. Activate only if you control a Liliana planeswalker.",
+      "variants": [
+        "own_liliana_0",
+        "foe_liliana_0",
+        "none_0",
+        "short_0",
+        "own_liliana_1",
+        "foe_liliana_1",
+        "none_1",
+        "short_1"
+      ]
+    }
+  ]
+}

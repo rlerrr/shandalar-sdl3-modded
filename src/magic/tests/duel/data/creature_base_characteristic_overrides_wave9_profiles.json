@@ -1,0 +1,981 @@
+{
+  "sources": {
+    "Humility": {
+      "oracle": {
+        "oracle_id": "ed7bdb3e-5c51-4547-9266-76a791e0b2b0",
+        "name": "Humility",
+        "oracle_text": "All creatures lose all abilities and have base power and toughness 1/1.",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/16/humility?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3173,
+        "iid": 4697,
+        "name": "Humility",
+        "handler": "manalinkeh_card_humility",
+        "kind": "card"
+      }
+    },
+    "Humble": {
+      "oracle": {
+        "oracle_id": "d2d41f12-18d8-473b-9308-3f02d7d791f0",
+        "name": "Humble",
+        "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/14/humble?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3808,
+        "iid": 4694,
+        "name": "Humble",
+        "handler": "manalinkeh_card_humble",
+        "kind": "card"
+      }
+    },
+    "Omnibian": {
+      "oracle": {
+        "oracle_id": "590a4c09-2d19-40db-8d0d-7765f3b63e38",
+        "name": "Omnibian",
+        "oracle_text": "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.",
+        "mana_cost": "{1}{G}{G}{U}",
+        "type_line": "Creature \u2014 Frog",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/119/omnibian?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8247,
+        "iid": 6811,
+        "name": "Omnibian",
+        "handler": "manalinkeh_card_omnibian",
+        "kind": "card"
+      }
+    },
+    "Mirror Entity": {
+      "oracle": {
+        "oracle_id": "17e905ca-c0bd-473d-95a7-e180ba5fea43",
+        "name": "Mirror Entity",
+        "oracle_text": "Changeling (This card is every creature type.)\n{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/83/mirror-entity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9212,
+        "iid": 6195,
+        "name": "Mirror Entity",
+        "handler": "manalinkeh_card_mirror_entity",
+        "kind": "card"
+      }
+    },
+    "Gigantomancer": {
+      "oracle": {
+        "oracle_id": "c4b5567a-f195-4638-94b5-0b933dba1850",
+        "name": "Gigantomancer",
+        "oracle_text": "{1}: Target creature you control has base power and toughness 7/7 until end of turn.",
+        "mana_cost": "{7}{G}",
+        "type_line": "Creature \u2014 Human Shaman",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/roe/184/gigantomancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10935,
+        "iid": 3891,
+        "name": "Gigantomancer",
+        "handler": "manalinkeh_card_gigantomancer",
+        "kind": "card"
+      }
+    },
+    "Turn to Frog": {
+      "oracle": {
+        "oracle_id": "74c4c1e2-c50d-4c8f-889a-0d5674dc6d67",
+        "name": "Turn to Frog",
+        "oracle_text": "Until end of turn, target creature loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/103/turn-to-frog?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11862,
+        "iid": 10271,
+        "name": "Turn to Frog",
+        "handler": "manalinkeh_card_turn_into_frog",
+        "kind": "card"
+      }
+    },
+    "Polymorphist's Jest": {
+      "oracle": {
+        "oracle_id": "5bc66b2d-a93c-449d-a090-b61e1613aa15",
+        "name": "Polymorphist's Jest",
+        "oracle_text": "Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/90/polymorphists-jest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14155,
+        "iid": 7291,
+        "name": "Polymorphist's Jest",
+        "handler": "manalinkeh_card_polymorphists_jest",
+        "kind": "card"
+      }
+    },
+    "Dance of the Skywise": {
+      "oracle": {
+        "oracle_id": "5ab0ab9b-c143-4315-8983-f645fb21f8b3",
+        "name": "Dance of the Skywise",
+        "oracle_text": "Until end of turn, target creature you control becomes a blue Dragon Illusion with base power and toughness 4/4, loses all abilities, and gains flying.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/50/dance-of-the-skywise?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14878,
+        "iid": 12172,
+        "name": "Dance of the Skywise",
+        "handler": "manalinkeh_card_dance_of_the_skywise",
+        "kind": "card"
+      }
+    },
+    "Ovinize": {
+      "oracle": {
+        "oracle_id": "98799336-a61e-4e35-ac30-51edb81301f6",
+        "name": "Ovinize",
+        "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/63/ovinize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8818,
+        "iid": 6954,
+        "name": "Ovinize",
+        "handler": "manalinkeh_card_ovinize",
+        "kind": "card"
+      }
+    },
+    "Serendib Sorcerer": {
+      "oracle": {
+        "oracle_id": "73a59b03-168e-472e-bbb1-cabd782ea014",
+        "name": "Serendib Sorcerer",
+        "oracle_text": "{T}: Target creature other than this creature has base power and toughness 0/2 until end of turn.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Creature \u2014 Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/93/serendib-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8844,
+        "iid": 8507,
+        "name": "Serendib Sorcerer",
+        "handler": "manalinkeh_card_sorceress_queen",
+        "kind": "card"
+      }
+    },
+    "Godhead of Awe": {
+      "oracle": {
+        "oracle_id": "1ed5751a-4b45-4cd2-b19c-ac84508de4f8",
+        "name": "Godhead of Awe",
+        "oracle_text": "Flying\nOther creatures have base power and toughness 1/1.",
+        "mana_cost": "{W/U}{W/U}{W/U}{W/U}{W/U}",
+        "type_line": "Creature \u2014 Spirit Avatar",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/142/godhead-of-awe?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9551,
+        "iid": 4073,
+        "name": "Godhead of Awe",
+        "handler": "manalinkeh_card_godhead_of_awe",
+        "kind": "card"
+      }
+    },
+    "Biomass Mutation": {
+      "oracle": {
+        "oracle_id": "2dbe8aaa-2e34-4552-8da7-cf8ecbbaa7b6",
+        "name": "Biomass Mutation",
+        "oracle_text": "Creatures you control have base power and toughness X/X until end of turn.",
+        "mana_cost": "{X}{G/U}{G/U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/297/biomass-mutation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12892,
+        "iid": 1001,
+        "name": "Biomass Mutation",
+        "handler": "manalinkeh_card_biomass_mutation",
+        "kind": "card"
+      }
+    },
+    "Gift of Tusks": {
+      "oracle": {
+        "oracle_id": "c0307f8d-b39a-4180-8a45-ddc019ee39f6",
+        "name": "Gift of Tusks",
+        "oracle_text": "Until end of turn, target creature loses all abilities and becomes a green Elephant with base power and toughness 3/3.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/55/gift-of-tusks?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15603,
+        "iid": 15678,
+        "name": "Gift of Tusks",
+        "handler": "manalinkeh_card_gift_of_tusks",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Arcbound Worker": {
+      "oracle": {
+        "oracle_id": "6d9af084-cd5d-4242-b0f0-24a36d0a75d4",
+        "name": "Arcbound Worker",
+        "oracle_text": "Modular 1 (This creature enters with a +1/+1 counter on it. When it dies, you may put its +1/+1 counters on target artifact creature.)",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Modular"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/201/arcbound-worker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6854,
+        "iid": 546,
+        "name": "Arcbound Worker",
+        "handler": "manalinkeh_card_arcbound_worker",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature \u2014 Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature \u2014 Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Wind Drake": {
+      "oracle": {
+        "oracle_id": "d6ffdaf0-ac08-4de9-bbce-2eab2f86bcca",
+        "name": "Wind Drake",
+        "oracle_text": "Flying",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Drake",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/70/wind-drake?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1197,
+        "iid": 10989,
+        "name": "Wind Drake",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wirewood Guardian": {
+      "oracle": {
+        "oracle_id": "61ade140-5b11-4882-82e5-a075fc80b260",
+        "name": "Wirewood Guardian",
+        "oracle_text": "Forestcycling {2} ({2}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)",
+        "mana_cost": "{5}{G}{G}",
+        "type_line": "Creature \u2014 Elf Mutant",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Landcycling",
+          "Forestcycling",
+          "Typecycling",
+          "Cycling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/scg/132/wirewood-guardian?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6604,
+        "iid": 11024,
+        "name": "Wirewood Guardian",
+        "handler": "manalinkeh_card_wirewood_guardian",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Turtleshell Changeling": {
+      "oracle": {
+        "oracle_id": "87f8b403-765c-4a2a-8b21-edaaaa889234",
+        "name": "Turtleshell Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)\n{1}{U}: Switch this creature's power and toughness until end of turn.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature \u2014 Shapeshifter",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/94/turtleshell-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9294,
+        "iid": 10278,
+        "name": "Turtleshell Changeling",
+        "handler": "manalinkeh_card_turtleshell_changeling",
+        "kind": "card"
+      }
+    },
+    "Typhoid Rats": {
+      "oracle": {
+        "oracle_id": "d6ee6cc1-902d-4f56-afa5-6fa4813bfbbc",
+        "name": "Typhoid Rats",
+        "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+        "mana_cost": "{B}",
+        "type_line": "Creature \u2014 Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Deathtouch"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frf/89/typhoid-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12106,
+        "iid": 10299,
+        "name": "Typhoid Rats",
+        "handler": "manalinkeh_card_deadly_recluse",
+        "kind": "card"
+      }
+    },
+    "Unholy Strength": {
+      "oracle": {
+        "oracle_id": "090d88a9-7f2d-4bd1-a30a-7c48d05068be",
+        "name": "Unholy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/47/unholy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 259,
+        "iid": 10368,
+        "name": "Unholy Strength",
+        "handler": "manalinkeh_card_unholy_strenght",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "3808": "Selected creature0/1 and loses all abilities EOT; subtype/color stay unchanged.",
+    "11862": "Selected creature loses abilities, blue Frog base1/1 EOT.",
+    "14878": "Target OWN creature becomes blue Dragon Illusion base4/4, loses all original abilities and gains Flying EOT.",
+    "14155": "Target PLAYER current creatures lose abilities and become blue Frogs base1/1 EOT.",
+    "8247": "Selected creature becomes Frog and base3/3 EOT; abilities and color remain.",
+    "10935": "Target OWN creature base7/7 EOT without type/color/ability change.",
+    "9212": "Intrinsic Changeling; X activation snapshots own current creatures baseX/X and all types EOT.",
+    "3173": "Continuous all-creature1/1 and loses-all-abilities; own/foe, later real entries, paid source removal restores abilities/basePT.",
+    "8818": "Selected creature0/1 and loses all abilities EOT; same semantic effect as Humble with real blue cost.",
+    "8844": "Other target creature0/2 EOT, no type/color/ability removal.",
+    "9551": "Flying4/4 Source; all OTHER creatures continuously have base1/1.",
+    "12892": "Own current creatures baseX/X EOT, no type/color/ability changes.",
+    "15603": "Selected creature loses abilities, becomes green Elephant base3/3 EOT."
+  },
+  "actor_variant_holds": [
+    "Only human0 early paid controls. Mirrored actual target/X paths and AI raw policy remain later actual calibration; no forced unoffered choices."
+  ],
+  "capability_holds": {
+    "scope": "Sparse8 paid effect controls only; full matrix follows exact root capture. Five followers remain held.",
+    "layers": "Actual paid Modular Worker earns plus1 before base overrides. No characteristic/counter setters; physical P/T, actual source-specific activation and complete combat/cleanup.",
+    "color_types": "Actual live named aliases and physical color masks only; no hidden/pending/grave generic subtype or raw Aura legality probes. Ability loss does not by itself erase printed creature subtypes or card color.",
+    "roles": "Real target creature/player selector and allowed source-controller restrictions; each control source has real printed fee, Source entry when permanent and actual resolution.",
+    "X": "Mirror Entity supplies existing numeric X2 activation intent only; actual capture must qualify payment. HumanX0 and native AI strategic zero refusal remain later independent boundaries.",
+    "abilities": "Funded real Furnace Whelp and mature Prodigal queries before/after loss are source-specific. Actual Flying retained by Omnibian and replaced by Dance is proved through completed combat; arbitrary all-abilities enumeration is not claimed.",
+    "continuous": "Humility is a real paid Enchantment, earning Worker counter first; paid Disenchant removes actual source and independently restores printed P/T plus actual tap activation. No manual humiliation bit or generic raw source admission."
+  },
+  "pilot_matrix_notes": {
+    "early8": "Actual eight paid controls all NativePASS; BODY/FULL and original profile fields exact. New full matrix is mirrored except explicitly held AIzero.",
+    "scope": "Base/ability/color/type replacement; actual earned counters/asymmetric Aura remain additional. Source-specific tap activation, passive Flying/Deathtouch consequences, actual source/target departure, current-creature snapshot versus later entry and continuous stat sources.",
+    "X": "Existing engine.c2111 scripted-X-ready branch consumes declared numeric intent before normal AI payment. Funded AI positive X supported; printed legal human0 exercised separately. Mirror explicitly refuses AI0 strategically, so that unoffered AI branch remains held, never legality Known.",
+    "targets": "Only source-backed real target/player selectors. Unsupported generic Aura/controller legality probes are absent. Lost activation targets/providers use real paid Seal ordinary activate above pending activation.",
+    "layers": "Characteristic CDA applies in creature-type layer before later ability loss; Humble/Humility alone do not erase its creature types. Explicit Frog/Dragon Illusion replacement does replace prior creature subtypes. Independent correct expectations are not native-normalized.",
+    "future": "Five exact followers remain held until root calibration."
+  },
+  "follower_capability_holds": {
+    "scope": "Early5 diagnostic follower controls only. Complete follower matrix follows actual protocol qualification; all161 certified pilot BODY/FULL and old profiles/homes stay exact.",
+    "hybrid": "Godhead allBlue5 and Biomass hybridBlue2 are unique actual payment vectors, so shadowmoor charge_mana_hybrid has no multiple-vector human dialog.",
+    "X": "Biomass cc[1]=0 in actual carddata; core put_card_on_stack variable-X branch is absent. Actual callback hybrid_casting then charge_mana(C,-1) has one source-supported numericX2 intent and correct printed fee2+UU2. No inferred extra fee or repeated guessed X inputs.",
+    "source": "Real Serendib printed1UU cast despite Sorceress Queen native alias. Actual ordinary subtype/color/ability retention, mature tap cost, and paid effect versus current physical stats.",
+    "rules": "Ovinize and Tusks keep whole printed ability/type/color/base-stat clauses and actual cleanup. No generic target eligibility probe or card-behavior normalization."
+  },
+  "follower_matrix_notes": {
+    "scope": "Full13/266, all161 certified pilot and five actual follower controls exact; new100 complementary bodies. Historical early-control annotations remain unchanged.",
+    "hybrid": "Actual unique U/W/G/mixed vectors and human-only multiple-vector menu choices. Godhead AI does not offer multi-vector dialog: no forced mixed choice there. Biomass hybrid picker precedes its one manual-X callback; actual early1-intent path confirmed.",
+    "payment": "All printed costs and actual remaining pools observed before surplus-only fixture clear required by advance_turn; no reduced funding, hidden cost normalization or invented menu. Negative hybrid colored-pip shortages account all legal alternatives.",
+    "zero": "Biomass humanX0 is a real paid spell and actual0T death with earned counter survival. AIzero and arbitrary unoffered AI payment decisions remain holds, not rules Known. X>available cannot be scripted as an ordinary impossible choice; no over-limit chooser harness is claimed as cost illegality.",
+    "targets": "Actual mature Serendib alone/no-other-creature query is a clean printed target-availability board with no unused target plan. Real paid Seal targets before activation resolution; no generic raw targeting probe.",
+    "layers": "Godhead static other-only base1/1 keeps all abilities; retained Flying and actual tap activation are independent. Tusks actual Deathtouch removal uses real completed combat; type/color/base/PT and expiry preserve independent Oracle expectations."
+  }
+}

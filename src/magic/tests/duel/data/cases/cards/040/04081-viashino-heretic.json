@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Viashino Heretic",
+  "csvid": 4081,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 4081,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "{1}{R}, {T}: Destroy target artifact. This creature deals damage to that artifact's controller equal to the artifact's mana value.",
+      "variants": [
+        "zero_value_0",
+        "zero_value_1",
+        "large_value_0",
+        "large_value_1",
+        "indestructible_0",
+        "indestructible_1",
+        "nonartifact_0",
+        "nonartifact_1",
+        "target_removed_0",
+        "target_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

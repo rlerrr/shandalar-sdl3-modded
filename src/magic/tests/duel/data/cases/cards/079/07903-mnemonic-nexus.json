@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Mnemonic Nexus",
+  "csvid": 7903,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7903,
+        "kind": "both",
+        "printed_cost": "{3}{U}",
+        "normal_mana": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Each player shuffles their graveyard into their library."
+        ]
+      },
+      "oracle_text": "Each player shuffles their graveyard into their library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "empty_0",
+        "owner_empty_1",
+        "duplicates_0",
+        "offturn_0"
+      ]
+    }
+  ]
+}

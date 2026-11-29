@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Skirsdag High Priest",
+  "csvid": 12076,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12076,
+        "mana_cost": "{1}{B}",
+        "gate": "morbid",
+        "printed_type": "Creature — Human Cleric"
+      },
+      "oracle_text": "Morbid — {T}, Tap two untapped creatures you control: Create a 5/5 black Demon creature token with flying. Activate only if a creature died this turn.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "one_helper_0",
+        "one_helper_1",
+        "tapped_helper_0",
+        "tapped_helper_1",
+        "fresh_source_0",
+        "fresh_source_1",
+        "fresh_helpers_0",
+        "fresh_helpers_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

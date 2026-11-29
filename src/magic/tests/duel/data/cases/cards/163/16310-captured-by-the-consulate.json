@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Captured by the Consulate",
+  "csvid": 16310,
+  "recipes": [
+    {
+      "family": "aura_controller_role_rules",
+      "version": 2,
+      "params": {
+        "csvid": 16310,
+        "printed_cost": "{3}{W}",
+        "whole_clauses": [
+          "Enchant creature you don't control",
+          "Enchanted creature can't attack.",
+          "Whenever an opponent casts a spell, if it has a single target, change the target to enchanted creature if able."
+        ],
+        "control_model": "paid_aura_controller_roles"
+      },
+      "oracle_text": "Enchant creature you don't control\nEnchanted creature can't attack.\nWhenever an opponent casts a spell, if it has a single target, change the target to enchanted creature if able.",
+      "variants": [
+        "paid_role_0",
+        "retarget_shock_0",
+        "short_generic_0",
+        "short_color_0",
+        "buffer_0",
+        "shroud_rejected_0",
+        "hexproof_rejected_0",
+        "host_bounced_0",
+        "host_killed_0",
+        "cleanup_0",
+        "aura_control_change_0",
+        "own_host_0",
+        "aura_lifecycle_0",
+        "countered_0",
+        "lost_target_0",
+        "entry_replay_0",
+        "retarget_player_0",
+        "own_spell_unchanged_0",
+        "untargeted_0",
+        "two_targets_0",
+        "illegal_new_target_0",
+        "removed_before_spell_0",
+        "ability_unchanged_0",
+        "retarget_aura_0",
+        "retarget_pump_0"
+      ]
+    }
+  ]
+}

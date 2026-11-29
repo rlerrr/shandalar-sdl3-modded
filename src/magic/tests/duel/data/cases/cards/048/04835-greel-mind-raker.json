@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Greel, Mind Raker",
+  "csvid": 4835,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4835,
+        "printed_mana": "{3}{B}{B}",
+        "rules": "{X}{B}, {T}, Discard two cards: Target player discards X cards at random."
+      },
+      "oracle_text": "{X}{B}, {T}, Discard two cards: Target player discards X cards at random.",
+      "variants": [
+        "two_random_0",
+        "two_random_1",
+        "zero_0",
+        "zero_1",
+        "one_cost_guard_0",
+        "one_cost_guard_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Sound the Call",
+  "csvid": 8446,
+  "recipes": [
+    {
+      "family": "graveyard_count_creature_stat_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8446,
+        "printed_cost": "{2}{G}",
+        "whole_clauses": [
+          "Create a 1/1 green Wolf creature token. It has \"This token gets +1/+1 for each card named Sound the Call in each graveyard.\""
+        ],
+        "control_model": "paid_graveyard_census_and_creature_stats"
+      },
+      "oracle_text": "Create a 1/1 green Wolf creature token. It has \"This token gets +1/+1 for each card named Sound the Call in each graveyard.\"",
+      "variants": [
+        "real_wolf_continuous_0",
+        "zero_count_0",
+        "own_only_0",
+        "foe_only_0",
+        "wrong_zones_0",
+        "buffer_0",
+        "short_color_0",
+        "countered_0",
+        "replay_0",
+        "count_before_0",
+        "count_after_0",
+        "repeat_0",
+        "token_destroyed_0",
+        "elixir_recycle_0",
+        "foe_grave_exiled_0",
+        "short_generic_0",
+        "zero_count_1"
+      ]
+    }
+  ]
+}

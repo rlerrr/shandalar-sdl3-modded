@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Ib Halfheart, Goblin Tactician",
+  "csvid": 8578,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8578,
+        "mana_cost": "{3}{R}",
+        "token": {
+          "name": "Goblin",
+          "power": 1,
+          "toughness": 1,
+          "color": 16,
+          "artifact": false,
+          "subtype": "Goblin",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Whenever another Goblin you control becomes blocked, sacrifice it. If you do, it deals 4 damage to each creature blocking it.\nSacrifice two Mountains: Create two 1/1 red Goblin creature tokens.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "blocked_0",
+        "blocked_1",
+        "self_block_0",
+        "self_block_1",
+        "short_sacrifice_0",
+        "short_sacrifice_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

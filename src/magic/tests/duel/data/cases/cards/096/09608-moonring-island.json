@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Moonring Island",
+  "csvid": 9608,
+  "recipes": [
+    {
+      "family": "activated_target_library_inspection",
+      "version": 2,
+      "params": {
+        "csvid": 9608,
+        "mana_cost": ""
+      },
+      "oracle_text": "({T}: Add {U}.)\nThis land enters tapped.\n{U}, {T}: Look at the top card of target player's library. Activate only if you control two or more blue permanents.",
+      "variants": [
+        "blue_two_look_0",
+        "blue_two_look_1",
+        "own_target_0",
+        "own_target_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "one_card_1",
+        "repeat_0",
+        "repeat_1",
+        "off_turn_0",
+        "off_turn_1",
+        "mana_0",
+        "mana_1",
+        "one_blue_mana_0",
+        "one_blue_mana_1",
+        "opponent_blue_mana_0",
+        "opponent_blue_mana_1",
+        "nonblue_mana_0",
+        "nonblue_mana_1",
+        "enters_tapped_0",
+        "enters_tapped_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Runes of the Deus",
+  "csvid": 9658,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 9658,
+        "printed_cost": "{4}{R/G}",
+        "model": "red_double_strike_green_trample"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "pay_other_0",
+        "green_0",
+        "both_0",
+        "neither_0",
+        "unblocked_double_0",
+        "blocked_double_0",
+        "green_trample_0",
+        "both_trample_0",
+        "recolor_0",
+        "removed_double_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "pay_other_1",
+        "green_1",
+        "both_1",
+        "neither_1",
+        "unblocked_double_1",
+        "blocked_double_1",
+        "green_trample_1",
+        "both_trample_1",
+        "recolor_1",
+        "removed_double_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is red, it gets +1/+1 and has double strike. (It deals both first-strike and regular combat damage.)\nAs long as enchanted creature is green, it gets +1/+1 and has trample."
+    }
+  ]
+}

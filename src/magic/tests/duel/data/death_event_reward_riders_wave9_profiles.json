@@ -1,0 +1,2607 @@
+{
+  "sources": {
+    "Axelrod Gunnarson": {
+      "oracle": {
+        "oracle_id": "c640350b-16a5-4227-87fa-8b24fdb367c7",
+        "name": "Axelrod Gunnarson",
+        "oracle_text": "Trample\nWhenever a creature dealt damage by Axelrod Gunnarson this turn dies, you gain 1 life and Axelrod Gunnarson deals 1 damage to target player or planeswalker.",
+        "mana_cost": "{4}{B}{B}{R}{R}",
+        "type_line": "Legendary Creature — Giant",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/143/axelrod-gunnarson?utm_source=api"
+      },
+      "registry": {
+        "csvid": 571,
+        "iid": 776,
+        "name": "Axelrod Gunnarson",
+        "handler": "manalinkeh_card_axelrod_gunnarson",
+        "kind": "card"
+      }
+    },
+    "Dauthi Ghoul": {
+      "oracle": {
+        "oracle_id": "5bf39f9e-4f06-4637-b0fc-5d21b926f6f4",
+        "name": "Dauthi Ghoul",
+        "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever a creature with shadow dies, put a +1/+1 counter on this creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Dauthi Zombie",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Shadow"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmp/121/dauthi-ghoul?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3116,
+        "iid": 2273,
+        "name": "Dauthi Ghoul",
+        "handler": "manalinkeh_card_dauthi_ghoul",
+        "kind": "card"
+      }
+    },
+    "Sadistic Glee": {
+      "oracle": {
+        "oracle_id": "2af22962-8f66-4868-a175-ad5d7f4c9d58",
+        "name": "Sadistic Glee",
+        "oracle_text": "Enchant creature\nWhenever a creature dies, put a +1/+1 counter on enchanted creature.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmp/153/sadistic-glee?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3258,
+        "iid": 8165,
+        "name": "Sadistic Glee",
+        "handler": "manalinkeh_card_sadistic_glee",
+        "kind": "card"
+      }
+    },
+    "Burning Sands": {
+      "oracle": {
+        "oracle_id": "262dd956-d90d-4782-91b6-6d183ec08b6c",
+        "name": "Burning Sands",
+        "oracle_text": "Whenever a creature dies, that creature's controller sacrifices a land of their choice.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/180/burning-sands?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5496,
+        "iid": 11848,
+        "name": "Burning Sands",
+        "handler": "manalinkeh_card_burning_sands",
+        "kind": "card"
+      }
+    },
+    "Last Laugh": {
+      "oracle": {
+        "oracle_id": "5facb256-b993-43f8-b971-b3a59a7434bf",
+        "name": "Last Laugh",
+        "oracle_text": "Whenever a permanent other than this enchantment is put into a graveyard from the battlefield, this enchantment deals 1 damage to each creature and each player.\nWhen no creatures are on the battlefield, sacrifice this enchantment.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tor/68/last-laugh?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5832,
+        "iid": 5475,
+        "name": "Last Laugh",
+        "handler": "manalinkeh_card_last_laugh",
+        "kind": "card"
+      }
+    },
+    "Dross Harvester": {
+      "oracle": {
+        "oracle_id": "5520ada0-f173-4b5e-a0b8-a5938a1c0a4b",
+        "name": "Dross Harvester",
+        "oracle_text": "Protection from white\nAt the beginning of your end step, you lose 4 life.\nWhenever a creature dies, you gain 2 life.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Horror",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Protection"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/750/dross-harvester?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6652,
+        "iid": 2770,
+        "name": "Dross Harvester",
+        "handler": "manalinkeh_card_dross_harvester",
+        "kind": "card"
+      }
+    },
+    "Dross Scorpion": {
+      "oracle": {
+        "oracle_id": "132786bb-157c-4e2c-8f82-13df6a667448",
+        "name": "Dross Scorpion",
+        "oracle_text": "Whenever this creature or another artifact creature dies, you may untap target artifact.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact Creature — Scorpion",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/164/dross-scorpion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6654,
+        "iid": 2773,
+        "name": "Dross Scorpion",
+        "handler": "manalinkeh_card_dross_scorpion",
+        "kind": "card"
+      }
+    },
+    "Skullclamp": {
+      "oracle": {
+        "oracle_id": "65986c1b-8e51-4604-b685-d82fa7d1263a",
+        "name": "Skullclamp",
+        "oracle_text": "Equipped creature gets +1/-1.\nWhenever equipped creature dies, draw two cards.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/210/skullclamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6957,
+        "iid": 8847,
+        "name": "Skullclamp",
+        "handler": "manalinkeh_card_skullclamp",
+        "kind": "card"
+      }
+    },
+    "Indebted Samurai": {
+      "oracle": {
+        "oracle_id": "fee392d9-a961-4f41-81ba-ab1b87c931fa",
+        "name": "Indebted Samurai",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever a Samurai you control dies, you may put a +1/+1 counter on this creature.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Samurai",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/9/indebted-samurai?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7492,
+        "iid": 4841,
+        "name": "Indebted Samurai",
+        "handler": "manalinkeh_card_indebted_samurai",
+        "kind": "card"
+      }
+    },
+    "Teysa, Orzhov Scion": {
+      "oracle": {
+        "oracle_id": "8191342b-b25e-4c4d-8f69-aee662148ff4",
+        "name": "Teysa, Orzhov Scion",
+        "oracle_text": "Sacrifice three white creatures: Exile target creature.\nWhenever another black creature you control dies, create a 1/1 white Spirit creature token with flying.",
+        "mana_cost": "{1}{W}{B}",
+        "type_line": "Legendary Creature — Human Advisor",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/233/teysa-orzhov-scion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8146,
+        "iid": 9833,
+        "name": "Teysa, Orzhov Scion",
+        "handler": "manalinkeh_card_teysa_orzhov_scion",
+        "kind": "card"
+      }
+    },
+    "Proper Burial": {
+      "oracle": {
+        "oracle_id": "e5bf77c2-a9b2-4366-8412-e263160403c1",
+        "name": "Proper Burial",
+        "oracle_text": "Whenever a creature you control dies, you gain life equal to that creature's toughness.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/16/proper-burial?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8260,
+        "iid": 7416,
+        "name": "Proper Burial",
+        "handler": "manalinkeh_card_proper_burial",
+        "kind": "card"
+      }
+    },
+    "Stalking Vengeance": {
+      "oracle": {
+        "oracle_id": "5f4ff27f-ebc1-4a86-8b0b-eeea470a25fb",
+        "name": "Stalking Vengeance",
+        "oracle_text": "Haste\nWhenever another creature you control dies, it deals damage equal to its power to target player or planeswalker.",
+        "mana_cost": "{5}{R}{R}",
+        "type_line": "Creature — Avatar",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/126/stalking-vengeance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8295,
+        "iid": 9300,
+        "name": "Stalking Vengeance",
+        "handler": "manalinkeh_card_stalking_vengeance",
+        "kind": "card"
+      }
+    },
+    "Garza Zol, Plague Queen": {
+      "oracle": {
+        "oracle_id": "5b48e926-fc0e-403c-a47b-1f1d96e2eaf7",
+        "name": "Garza Zol, Plague Queen",
+        "oracle_text": "Flying, haste\nWhenever a creature dealt damage by Garza Zol this turn dies, put a +1/+1 counter on Garza Zol.\nWhenever Garza Zol deals combat damage to a player, you may draw a card.",
+        "mana_cost": "{4}{U}{B}{R}",
+        "type_line": "Legendary Creature — Vampire Noble",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying",
+          "Haste"
+        ],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/csp/129/garza-zol-plague-queen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8371,
+        "iid": 3747,
+        "name": "Garza Zol, Plague Queen",
+        "handler": "manalinkeh_card_garza_zol_plague_queen",
+        "kind": "card"
+      }
+    },
+    "Blowfly Infestation": {
+      "oracle": {
+        "oracle_id": "3859873f-2a0f-463b-8ed9-7f2ab5ed393a",
+        "name": "Blowfly Infestation",
+        "oracle_text": "Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/46/blowfly-infestation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9485,
+        "iid": 1165,
+        "name": "Blowfly Infestation",
+        "handler": "manalinkeh_card_blowfly_infestation",
+        "kind": "card"
+      }
+    },
+    "Kresh the Bloodbraided": {
+      "oracle": {
+        "oracle_id": "6343cf6f-b1e3-49ce-8933-8fe6c9dc83f3",
+        "name": "Kresh the Bloodbraided",
+        "oracle_text": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
+        "mana_cost": "{2}{B}{R}{G}",
+        "type_line": "Legendary Creature — Human Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "G",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ncc/345/kresh-the-bloodbraided?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10003,
+        "iid": 5393,
+        "name": "Kresh the Bloodbraided",
+        "handler": "manalinkeh_card_kresh_the_bloodbraided",
+        "kind": "card"
+      }
+    },
+    "Vicious Shadows": {
+      "oracle": {
+        "oracle_id": "9707ac4f-6493-47fe-9c31-4daf469b5c6e",
+        "name": "Vicious Shadows",
+        "oracle_text": "Whenever a creature dies, you may have this enchantment deal damage to target player equal to the number of cards in that player's hand.",
+        "mana_cost": "{6}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/119/vicious-shadows?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10095,
+        "iid": 10578,
+        "name": "Vicious Shadows",
+        "handler": "manalinkeh_card_vicious_shadows",
+        "kind": "card"
+      }
+    },
+    "Unscythe, Killer of Kings": {
+      "oracle": {
+        "oracle_id": "d16976b8-4eda-4415-bc16-c20d958b6f59",
+        "name": "Unscythe, Killer of Kings",
+        "oracle_text": "Equipped creature gets +3/+3 and has first strike.\nWhenever a creature dealt damage by equipped creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.\nEquip {2}",
+        "mana_cost": "{U}{B}{B}{R}",
+        "type_line": "Legendary Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/arb/114/unscythe-killer-of-kings?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10364,
+        "iid": 10381,
+        "name": "Unscythe, Killer of Kings",
+        "handler": "manalinkeh_card_unscythe_killer_of_kings",
+        "kind": "card"
+      }
+    },
+    "Blade of the Bloodchief": {
+      "oracle": {
+        "oracle_id": "8985e545-07c3-45f9-9058-fe3c1f50de04",
+        "name": "Blade of the Bloodchief",
+        "oracle_text": "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/300/blade-of-the-bloodchief?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10505,
+        "iid": 1031,
+        "name": "Blade of the Bloodchief",
+        "handler": "manalinkeh_card_blade_of_the_bloodchief",
+        "kind": "card"
+      }
+    },
+    "Quest for the Gravelord": {
+      "oracle": {
+        "oracle_id": "c5f92560-dc82-4bd2-ae6b-4c3942d458b7",
+        "name": "Quest for the Gravelord",
+        "oracle_text": "Whenever a creature dies, you may put a quest counter on this enchantment.\nRemove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/156/quest-for-the-gravelord?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10642,
+        "iid": 7542,
+        "name": "Quest for the Gravelord",
+        "handler": "manalinkeh_card_quest_for_the_gravelord",
+        "kind": "card"
+      }
+    },
+    "Molder Beast": {
+      "oracle": {
+        "oracle_id": "2b732c6a-f09c-4ac0-ae3a-1d8820b69aba",
+        "name": "Molder Beast",
+        "oracle_text": "Trample\nWhenever an artifact is put into a graveyard from the battlefield, this creature gets +2/+0 until end of turn.",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Beast",
+        "power": "5",
+        "toughness": "3",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/243/molder-beast?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11306,
+        "iid": 6261,
+        "name": "Molder Beast",
+        "handler": "manalinkeh_card_molder_beast",
+        "kind": "card"
+      }
+    },
+    "Sylvok Lifestaff": {
+      "oracle": {
+        "oracle_id": "e69b8388-1311-427f-9300-42badd5338ff",
+        "name": "Sylvok Lifestaff",
+        "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature dies, you gain 3 life.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/209/sylvok-lifestaff?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11376,
+        "iid": 9637,
+        "name": "Sylvok Lifestaff",
+        "handler": "manalinkeh_card_sylvok_lifestaff",
+        "kind": "card"
+      }
+    },
+    "Vigil for the Lost": {
+      "oracle": {
+        "oracle_id": "87a4caa4-cb08-4a0c-b57a-d6d8474b1f5e",
+        "name": "Vigil for the Lost",
+        "oracle_text": "Whenever a creature you control dies, you may pay {X}. If you do, you gain X life.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/26/vigil-for-the-lost?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11404,
+        "iid": 10586,
+        "name": "Vigil for the Lost",
+        "handler": "manalinkeh_card_vigil_for_the_lost",
+        "kind": "card"
+      }
+    },
+    "Sangromancer": {
+      "oracle": {
+        "oracle_id": "920445ab-0ac2-4de7-bc1c-f5e58eb4424c",
+        "name": "Sangromancer",
+        "oracle_text": "Flying\nWhenever a creature an opponent controls dies, you may gain 3 life.\nWhenever an opponent discards a card, you may gain 3 life.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Vampire Shaman",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/152/sangromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11518,
+        "iid": 8223,
+        "name": "Sangromancer",
+        "handler": "manalinkeh_card_sangromancer",
+        "kind": "card"
+      }
+    },
+    "Martyr's Bond": {
+      "oracle": {
+        "oracle_id": "7de8ffa5-f6e5-4987-b3f8-6d6fc83f8fa8",
+        "name": "Martyr's Bond",
+        "oracle_text": "Whenever this enchantment or another nonland permanent you control is put into a graveyard from the battlefield, each opponent sacrifices a permanent of their choice that shares a card type with it.",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmd/19/martyrs-bond?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11724,
+        "iid": 5937,
+        "name": "Martyr's Bond",
+        "handler": "manalinkeh_card_martyrs_bond",
+        "kind": "card"
+      }
+    },
+    "Abattoir Ghoul": {
+      "oracle": {
+        "oracle_id": "2b211adb-de44-4468-b65d-907a09aa7e9d",
+        "name": "Abattoir Ghoul",
+        "oracle_text": "First strike\nWhenever a creature dealt damage by this creature this turn dies, you gain life equal to that creature's toughness.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "First strike"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddq/50/abattoir-ghoul?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11869,
+        "iid": 166,
+        "name": "Abattoir Ghoul",
+        "handler": "manalinkeh_card_abattoir_ghoul",
+        "kind": "card"
+      }
+    },
+    "Gutter Grime": {
+      "oracle": {
+        "oracle_id": "0b8adb9e-97a5-43d9-87d6-993f22edaf3b",
+        "name": "Gutter Grime",
+        "oracle_text": "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\"",
+        "mana_cost": "{4}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/186/gutter-grime?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11978,
+        "iid": 4320,
+        "name": "Gutter Grime",
+        "handler": "manalinkeh_card_gutter_grime",
+        "kind": "card"
+      }
+    },
+    "Lumberknot": {
+      "oracle": {
+        "oracle_id": "6a9d6f32-c4a6-41ea-8188-235ea064dc53",
+        "name": "Lumberknot",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever a creature dies, put a +1/+1 counter on this creature.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Treefolk",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Hexproof"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/206/lumberknot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12008,
+        "iid": 5732,
+        "name": "Lumberknot",
+        "handler": "manalinkeh_card_lumberknot",
+        "kind": "card"
+      }
+    },
+    "Murder of Crows": {
+      "oracle": {
+        "oracle_id": "babab2f5-fd1f-4e0a-a692-6c2ce35df708",
+        "name": "Murder of Crows",
+        "oracle_text": "Flying\nWhenever another creature dies, you may draw a card. If you do, discard a card.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Bird",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/106/murder-of-crows?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12032,
+        "iid": 6384,
+        "name": "Murder of Crows",
+        "handler": "manalinkeh_card_murder_of_crows",
+        "kind": "card"
+      }
+    },
+    "Avacyn's Collar": {
+      "oracle": {
+        "oracle_id": "842e3835-fff3-4684-bfd1-e7064a1fd2e6",
+        "name": "Avacyn's Collar",
+        "oracle_text": "Equipped creature gets +1/+0 and has vigilance.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {2}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dka/145/avacyns-collar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12136,
+        "iid": 736,
+        "name": "Avacyn's Collar",
+        "handler": "manalinkeh_card_avacyns_collar",
+        "kind": "card"
+      }
+    },
+    "Diregraf Captain": {
+      "oracle": {
+        "oracle_id": "70de24d9-c585-4bf6-ac2c-c5b4b7aa298c",
+        "name": "Diregraf Captain",
+        "oracle_text": "Deathtouch\nOther Zombie creatures you control get +1/+1.\nWhenever another Zombie you control dies, target opponent loses 1 life.",
+        "mana_cost": "{1}{U}{B}",
+        "type_line": "Creature — Zombie Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Deathtouch"
+        ],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mic/148/diregraf-captain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12165,
+        "iid": 2555,
+        "name": "Diregraf Captain",
+        "handler": "manalinkeh_card_diregraf_captain",
+        "kind": "card"
+      }
+    },
+    "Jar of Eyeballs": {
+      "oracle": {
+        "oracle_id": "3075dadd-240f-4455-9286-9f1d48f53a3f",
+        "name": "Jar of Eyeballs",
+        "oracle_text": "Whenever a creature you control dies, put two eyeball counters on this artifact.\n{3}, {T}, Remove all eyeball counters from this artifact: Look at the top X cards of your library, where X is the number of eyeball counters removed this way. Put one of them into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/244/jar-of-eyeballs?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12221,
+        "iid": 5023,
+        "name": "Jar of Eyeballs",
+        "handler": "manalinkeh_card_jar_of_eyeballs",
+        "kind": "card"
+      }
+    },
+    "Havengul Vampire": {
+      "oracle": {
+        "oracle_id": "616b3ee0-4678-4562-a21a-5f2d31b9964c",
+        "name": "Havengul Vampire",
+        "oracle_text": "Whenever this creature deals combat damage to a player, put a +1/+1 counter on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Vampire",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/164/havengul-vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12394,
+        "iid": 4414,
+        "name": "Havengul Vampire",
+        "handler": "manalinkeh_card_havengul_vampire",
+        "kind": "card"
+      }
+    },
+    "Death's Presence": {
+      "oracle": {
+        "oracle_id": "d0db5996-f749-48d2-8fb3-a69104113828",
+        "name": "Death's Presence",
+        "oracle_text": "Whenever a creature you control dies, put X +1/+1 counters on target creature you control, where X is the power of the creature that died.",
+        "mana_cost": "{5}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mic/137/deaths-presence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12701,
+        "iid": 2338,
+        "name": "Death's Presence",
+        "handler": "manalinkeh_card_deaths_presence",
+        "kind": "card"
+      }
+    },
+    "Ogre Slumlord": {
+      "oracle": {
+        "oracle_id": "0a5e3748-2e58-4e53-9653-8af4e21cf223",
+        "name": "Ogre Slumlord",
+        "oracle_text": "Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.\nRats you control have deathtouch.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Ogre Rogue",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/145/ogre-slumlord?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13020,
+        "iid": 6797,
+        "name": "Ogre Slumlord",
+        "handler": "manalinkeh_card_ogre_slumlord",
+        "kind": "card"
+      }
+    },
+    "Voice of Resurgence": {
+      "oracle": {
+        "oracle_id": "5cbbb3f3-63a4-4983-81ea-8c405b10e63f",
+        "name": "Voice of Resurgence",
+        "oracle_text": "Whenever an opponent casts a spell during your turn and when this creature dies, create a green and white Elemental creature token with \"This token's power and toughness are each equal to the number of creatures you control.\"",
+        "mana_cost": "{G}{W}",
+        "type_line": "Creature — Elemental",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/227/voice-of-resurgence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13243,
+        "iid": 10662,
+        "name": "Voice of Resurgence",
+        "handler": "manalinkeh_card_voice_of_resurgence",
+        "kind": "card"
+      }
+    },
+    "Fleshmad Steed": {
+      "oracle": {
+        "oracle_id": "5acf1424-6886-4777-be9c-a845502e08bd",
+        "name": "Fleshmad Steed",
+        "oracle_text": "Whenever another creature dies, tap this creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Horse",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ths/88/fleshmad-steed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13447,
+        "iid": 3515,
+        "name": "Fleshmad Steed",
+        "handler": "manalinkeh_card_fleshmad_steed",
+        "kind": "card"
+      }
+    },
+    "Altac Bloodseeker": {
+      "oracle": {
+        "oracle_id": "7f9d5219-0306-4c39-8640-dcb4314042de",
+        "name": "Altac Bloodseeker",
+        "oracle_text": "Whenever a creature an opponent controls dies, this creature gets +2/+0 and gains first strike and haste until end of turn. (It deals combat damage before creatures without first strike, and it can attack and {T} as soon as it comes under your control.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Berserker",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/128/altac-bloodseeker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14069,
+        "iid": 377,
+        "name": "Altac Bloodseeker",
+        "handler": "manalinkeh_card_altac_bloodseeker",
+        "kind": "card"
+      }
+    },
+    "Ob Nixilis, Unshackled": {
+      "oracle": {
+        "oracle_id": "73021bd2-3b60-4fe4-8858-6eb525be1422",
+        "name": "Ob Nixilis, Unshackled",
+        "oracle_text": "Flying, trample\nWhenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.\nWhenever another creature dies, put a +1/+1 counter on Ob Nixilis.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Legendary Creature — Demon",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/84/ob-nixilis-unshackled?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14145,
+        "iid": 6757,
+        "name": "Ob Nixilis, Unshackled",
+        "handler": "manalinkeh_card_ob_nixilis_unshackled",
+        "kind": "card"
+      }
+    },
+    "Swarm of Bloodflies": {
+      "oracle": {
+        "oracle_id": "767e4aa9-527f-425f-bffb-6d842e1fbb74",
+        "name": "Swarm of Bloodflies",
+        "oracle_text": "Flying\nThis creature enters with two +1/+1 counters on it.\nWhenever another creature dies, put a +1/+1 counter on this creature.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Insect",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/282/swarm-of-bloodflies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14397,
+        "iid": 9593,
+        "name": "Swarm of Bloodflies",
+        "handler": "manalinkeh_card_swarm_of_bloodflies",
+        "kind": "card"
+      }
+    },
+    "Zurgo Helmsmasher": {
+      "oracle": {
+        "oracle_id": "6c48d888-9f5d-43f4-adbd-61dbdba09260",
+        "name": "Zurgo Helmsmasher",
+        "oracle_text": "Haste\nZurgo attacks each combat if able.\nDuring your turn, Zurgo has indestructible.\nWhenever a creature dealt damage by Zurgo this turn dies, put a +1/+1 counter on Zurgo.",
+        "mana_cost": "{2}{R}{W}{B}",
+        "type_line": "Legendary Creature — Orc Warrior",
+        "power": "7",
+        "toughness": "2",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "B",
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/214/zurgo-helmsmasher?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14437,
+        "iid": 11238,
+        "name": "Zurgo Helmsmasher",
+        "handler": "manalinkeh_card_zurgo_helmsmasher",
+        "kind": "card"
+      }
+    },
+    "Stone Haven Outfitter": {
+      "oracle": {
+        "oracle_id": "8e646a6b-77ba-4f7d-8ee9-b0b084453f77",
+        "name": "Stone Haven Outfitter",
+        "oracle_text": "Equipped creatures you control get +1/+1.\nWhenever an equipped creature you control dies, draw a card.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Kor Artificer Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/37/stone-haven-outfitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15689,
+        "iid": 15764,
+        "name": "Stone Haven Outfitter",
+        "handler": "manalinkeh_card_stone_haven_outfitter",
+        "kind": "card"
+      }
+    },
+    "Slayer's Plate": {
+      "oracle": {
+        "oracle_id": "05004b4a-2e2c-4a88-a994-8576684fb64a",
+        "name": "Slayer's Plate",
+        "oracle_text": "Equipped creature gets +4/+2.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {3}",
+        "mana_cost": "{3}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/264/slayers-plate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15959,
+        "iid": 16035,
+        "name": "Slayer's Plate",
+        "handler": "manalinkeh_card_slayers_plate",
+        "kind": "card"
+      }
+    },
+    "Midnight Entourage": {
+      "oracle": {
+        "oracle_id": "02d6b7f6-1fe0-4a93-8385-69ab160ab732",
+        "name": "Midnight Entourage",
+        "oracle_text": "Other Aetherborn you control get +1/+1.\nWhenever this creature or another Aetherborn you control dies, you draw a card and you lose 1 life.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Aetherborn Rogue",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/66/midnight-entourage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16753,
+        "iid": 16846,
+        "name": "Midnight Entourage",
+        "handler": "manalinkeh_card_midnight_entourage",
+        "kind": "card"
+      }
+    },
+    "Sly Requisitioner": {
+      "oracle": {
+        "oracle_id": "15ea4698-86b4-47c5-a9a7-60af16063a61",
+        "name": "Sly Requisitioner",
+        "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWhenever a nontoken artifact you control is put into a graveyard from the battlefield, create a 1/1 colorless Servo artifact creature token.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Human Artificer",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Improvise"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/72/sly-requisitioner?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16800,
+        "iid": 16894,
+        "name": "Sly Requisitioner",
+        "handler": "manalinkeh_card_sly_requisitioner",
+        "kind": "card"
+      }
+    },
+    "Yahenni, Undying Partisan": {
+      "oracle": {
+        "oracle_id": "fdba89eb-1cf5-46e6-9d09-1adb9bc40fcd",
+        "name": "Yahenni, Undying Partisan",
+        "oracle_text": "Haste\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.\nSacrifice another creature: Yahenni gains indestructible until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Legendary Creature — Aetherborn Vampire",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/232/yahenni-undying-partisan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16831,
+        "iid": 16925,
+        "name": "Yahenni, Undying Partisan",
+        "handler": "manalinkeh_card_yahenni_undying_partisan",
+        "kind": "card"
+      }
+    },
+    "Elenda, the Dusk Rose": {
+      "oracle": {
+        "oracle_id": "ce35f262-b93f-4409-8b33-26a7ed7abac8",
+        "name": "Elenda, the Dusk Rose",
+        "oracle_text": "Lifelink\nWhenever another creature dies, put a +1/+1 counter on Elenda.\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+        "mana_cost": "{2}{W}{B}",
+        "type_line": "Legendary Creature — Vampire Knight",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Lifelink"
+        ],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/268/elenda-the-dusk-rose?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18194,
+        "iid": 18301,
+        "name": "Elenda, the Dusk Rose",
+        "handler": "manalinkeh_card_elenda_the_dusk_rose",
+        "kind": "card"
+      }
+    },
+    "Midnight Reaper": {
+      "oracle": {
+        "oracle_id": "e8c7566d-7cc0-48af-a986-83223ec7e06c",
+        "name": "Midnight Reaper",
+        "oracle_text": "Whenever a nontoken creature you control dies, this creature deals 1 damage to you and you draw a card.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie Knight",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/609/midnight-reaper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19433,
+        "iid": 19366,
+        "name": "Midnight Reaper",
+        "handler": "manalinkeh_card_midnight_reaper",
+        "kind": "card"
+      }
+    },
+    "Pelt Collector": {
+      "oracle": {
+        "oracle_id": "2348f3d4-02cc-4611-a7e0-b77604d5f2e8",
+        "name": "Pelt Collector",
+        "oracle_text": "Whenever another creature you control enters or dies, if that creature's power is greater than this creature's, put a +1/+1 counter on this creature.\nAs long as this creature has three or more +1/+1 counters on it, it has trample.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/grn/141/pelt-collector?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19454,
+        "iid": 19387,
+        "name": "Pelt Collector",
+        "handler": "manalinkeh_card_pelt_collector",
+        "kind": "card"
+      }
+    },
+    "Judith, the Scourge Diva": {
+      "oracle": {
+        "oracle_id": "c01516e0-eec3-4370-b935-7674982e8850",
+        "name": "Judith, the Scourge Diva",
+        "oracle_text": "Other creatures you control get +1/+0.\nWhenever a nontoken creature you control dies, Judith deals 1 damage to any target.",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Legendary Creature — Human Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/341/judith-the-scourge-diva?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19664,
+        "iid": 19598,
+        "name": "Judith, the Scourge Diva",
+        "handler": "manalinkeh_card_judith_the_scourge_diva",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Alabaster Mage": {
+      "oracle": {
+        "oracle_id": "ea7a8acb-f01f-4a69-9b3c-954d8f0d3155",
+        "name": "Alabaster Mage",
+        "oracle_text": "{1}{W}: Target creature you control gains lifelink until end of turn. (Damage dealt by the creature also causes its controller to gain that much life.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/2/alabaster-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11773,
+        "iid": 338,
+        "name": "Alabaster Mage",
+        "handler": "manalinkeh_card_alabaster_mage",
+        "kind": "card"
+      }
+    },
+    "Bloodthrone Vampire": {
+      "oracle": {
+        "oracle_id": "aa76cc50-5be0-4844-b3a4-fb33fca3cdd3",
+        "name": "Bloodthrone Vampire",
+        "oracle_text": "Sacrifice a creature: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Vampire",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddp/46/bloodthrone-vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10880,
+        "iid": 1161,
+        "name": "Bloodthrone Vampire",
+        "handler": "manalinkeh_card_nantuko_husk",
+        "kind": "card"
+      }
+    },
+    "Bone Saw": {
+      "oracle": {
+        "oracle_id": "16e555f2-5aa8-4100-a036-eed48db0e84a",
+        "name": "Bone Saw",
+        "oracle_text": "Equipped creature gets +1/+0.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/161/bone-saw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10117,
+        "iid": 1217,
+        "name": "Bone Saw",
+        "handler": "manalinkeh_card_bone_saw",
+        "kind": "card"
+      }
+    },
+    "Contagion Clasp": {
+      "oracle": {
+        "oracle_id": "43f2d81e-aa01-4fa9-9046-6a27a05dbd2d",
+        "name": "Contagion Clasp",
+        "oracle_text": "When this artifact enters, put a -1/-1 counter on target creature.\n{4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Proliferate"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/140/contagion-clasp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11225,
+        "iid": 1929,
+        "name": "Contagion Clasp",
+        "handler": "manalinkeh_card_contagion_clasp",
+        "kind": "card"
+      }
+    },
+    "Dauthi Slayer": {
+      "oracle": {
+        "oracle_id": "c1d0537b-954f-4d3b-b9fe-1dd7ffaa1197",
+        "name": "Dauthi Slayer",
+        "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nThis creature attacks each combat if able.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Creature — Dauthi Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Shadow"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/97/dauthi-slayer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3121,
+        "iid": 2279,
+        "name": "Dauthi Slayer",
+        "handler": "manalinkeh_card_dauthi_slayer",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Devoted Retainer": {
+      "oracle": {
+        "oracle_id": "54970935-b3d3-4f65-a262-c4975f2787e5",
+        "name": "Devoted Retainer",
+        "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Samurai",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Bushido"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/7/devoted-retainer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7194,
+        "iid": 2497,
+        "name": "Devoted Retainer",
+        "handler": "manalinkeh_card_devoted_retainer",
+        "kind": "card"
+      }
+    },
+    "Dhund Operative": {
+      "oracle": {
+        "oracle_id": "e025c802-9862-4dee-8c2a-b875eb001714",
+        "name": "Dhund Operative",
+        "oracle_text": "As long as you control an artifact, this creature gets +1/+0 and has deathtouch.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Rogue",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/119/dhund-operative?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16345,
+        "iid": 16433,
+        "name": "Dhund Operative",
+        "handler": "manalinkeh_card_dhund_operative",
+        "kind": "card"
+      }
+    },
+    "Dragon Fodder": {
+      "oracle": {
+        "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+        "name": "Dragon Fodder",
+        "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/535/dragon-fodder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1448,
+        "iid": 2677,
+        "name": "Dragon Fodder",
+        "handler": "manalinkeh_card_dragon_fodder",
+        "kind": "card"
+      }
+    },
+    "Dregscape Zombie": {
+      "oracle": {
+        "oracle_id": "be9d1346-4416-4ade-ae84-7a4121e0bd12",
+        "name": "Dregscape Zombie",
+        "oracle_text": "Unearth {B} ({B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Unearth"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/67/dregscape-zombie?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9952,
+        "iid": 2751,
+        "name": "Dregscape Zombie",
+        "handler": "manalinkeh_card_dregscape_zombie",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Jump": {
+      "oracle": {
+        "oracle_id": "f7518456-45ed-41d4-bd3c-5aacea28eb35",
+        "name": "Jump",
+        "oracle_text": "Target creature gains flying until end of turn.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/59/jump?utm_source=api"
+      },
+      "registry": {
+        "csvid": 133,
+        "iid": 5097,
+        "name": "Jump",
+        "handler": "manalinkeh_card_jump",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Pacifism": {
+      "oracle": {
+        "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "name": "Pacifism",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+      },
+      "registry": {
+        "csvid": 968,
+        "iid": 6961,
+        "name": "Pacifism",
+        "handler": "manalinkeh_card_pacifism",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Rampant Growth": {
+      "oracle": {
+        "oracle_id": "8539f295-5d58-4436-a73a-b9277c4c7795",
+        "name": "Rampant Growth",
+        "oracle_text": "Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/265/rampant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1124,
+        "iid": 7659,
+        "name": "Rampant Growth",
+        "handler": "manalinkeh_card_rampant_growth",
+        "kind": "card"
+      }
+    },
+    "Ravenous Rats": {
+      "oracle": {
+        "oracle_id": "2fa1bbfd-92b5-482c-b32d-4cdc286474c4",
+        "name": "Ravenous Rats",
+        "oracle_text": "When this creature enters, target opponent discards a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/37/ravenous-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1125,
+        "iid": 7695,
+        "name": "Ravenous Rats",
+        "handler": "manalinkeh_card_ravenous_rats",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Silver Myr": {
+      "oracle": {
+        "oracle_id": "66e8f7f8-3a6d-46ba-837c-b9713ddf7f40",
+        "name": "Silver Myr",
+        "oracle_text": "{T}: Add {U}.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nec/158/silver-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1210,
+        "iid": 8746,
+        "name": "Silver Myr",
+        "handler": "manalinkeh_card_generic_noncombat_1_mana_producing_creature",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    },
+    "Wirewood Elf": {
+      "oracle": {
+        "oracle_id": "4aab6794-506f-413c-91e0-d886e0019dce",
+        "name": "Wirewood Elf",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/301/wirewood-elf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6321,
+        "iid": 15519,
+        "name": "Wirewood Elf",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    }
+  },
+  "tokens": {
+    "Goblin": {
+      "registry": {
+        "csvid": 18746,
+        "iid": 3975,
+        "name": "Goblin",
+        "handler": "manalinkeh_card_goblin_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "d0d2c45b-b6e3-4999-bdab-976e8f0d6617",
+        "name": "Dragon Fodder",
+        "oracle_text": "Create two 1/1 red Goblin creature tokens.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/535/dragon-fodder?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Dragon Fodder",
+        "count": 2,
+        "power": 1,
+        "toughness": 1,
+        "color": 16,
+        "artifact": false,
+        "token": true,
+        "subtypes": [
+          "Goblin"
+        ]
+      },
+      "generic_token_name_oracle_used": false
+    },
+    "Rat": {
+      "registry": {
+        "csvid": 18806,
+        "iid": 7674,
+        "name": "Rat",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "0a5e3748-2e58-4e53-9653-8af4e21cf223",
+        "name": "Ogre Slumlord",
+        "oracle_text": "Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.\nRats you control have deathtouch.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Ogre Rogue",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/otc/145/ogre-slumlord?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Ogre Slumlord",
+        "count": 1,
+        "power": 1,
+        "toughness": 1,
+        "color": 2,
+        "artifact": false,
+        "token": true,
+        "subtypes": [
+          "Rat"
+        ]
+      },
+      "generic_token_name_oracle_used": false
+    },
+    "Zombie Giant": {
+      "registry": {
+        "csvid": 18861,
+        "iid": 11223,
+        "name": "Zombie Giant",
+        "handler": "manalinkeh_card_zombie",
+        "kind": "card"
+      },
+      "creator_oracle": {
+        "oracle_id": "c5f92560-dc82-4bd2-ae6b-4c3942d458b7",
+        "name": "Quest for the Gravelord",
+        "oracle_text": "Whenever a creature dies, you may put a quest counter on this enchantment.\nRemove three quest counters from this enchantment and sacrifice it: Create a 5/5 black Zombie Giant creature token.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/156/quest-for-the-gravelord?utm_source=api"
+      },
+      "characteristics": {
+        "creator": "Quest for the Gravelord",
+        "count": 1,
+        "power": 5,
+        "toughness": 5,
+        "color": 2,
+        "artifact": false,
+        "token": true,
+        "subtypes": [
+          "Zombie",
+          "Giant"
+        ]
+      },
+      "generic_token_name_oracle_used": false
+    },
+    "Spirit": {
+      "registry": {
+        "csvid": 18829,
+        "iid": 9193,
+        "name": "Spirit",
+        "handler": "manalinkeh_card_spirit2",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Teysa, Orzhov Scion": {
+          "oracle_id": "8191342b-b25e-4c4d-8f69-aee662148ff4",
+          "name": "Teysa, Orzhov Scion",
+          "oracle_text": "Sacrifice three white creatures: Exile target creature.\nWhenever another black creature you control dies, create a 1/1 white Spirit creature token with flying.",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Legendary Creature — Human Advisor",
+          "power": "2",
+          "toughness": "3",
+          "keywords": [],
+          "colors": [
+            "B",
+            "W"
+          ],
+          "color_identity": [
+            "B",
+            "W"
+          ],
+          "cmc": 3.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/rvr/233/teysa-orzhov-scion?utm_source=api"
+        },
+        "Avacyn's Collar": {
+          "oracle_id": "842e3835-fff3-4684-bfd1-e7064a1fd2e6",
+          "name": "Avacyn's Collar",
+          "oracle_text": "Equipped creature gets +1/+0 and has vigilance.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {2}",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "keywords": [
+            "Equip"
+          ],
+          "colors": [],
+          "color_identity": [],
+          "cmc": 1.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/dka/145/avacyns-collar?utm_source=api"
+        },
+        "Slayer's Plate": {
+          "oracle_id": "05004b4a-2e2c-4a88-a994-8576684fb64a",
+          "name": "Slayer's Plate",
+          "oracle_text": "Equipped creature gets +4/+2.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {3}",
+          "mana_cost": "{3}",
+          "type_line": "Artifact — Equipment",
+          "keywords": [
+            "Equip"
+          ],
+          "colors": [],
+          "color_identity": [],
+          "cmc": 3.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/soi/264/slayers-plate?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    },
+    "Zombie": {
+      "registry": {
+        "csvid": 18860,
+        "iid": 11220,
+        "name": "Zombie",
+        "handler": "manalinkeh_card_zombie",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Unscythe, Killer of Kings": {
+          "oracle_id": "d16976b8-4eda-4415-bc16-c20d958b6f59",
+          "name": "Unscythe, Killer of Kings",
+          "oracle_text": "Equipped creature gets +3/+3 and has first strike.\nWhenever a creature dealt damage by equipped creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.\nEquip {2}",
+          "mana_cost": "{U}{B}{B}{R}",
+          "type_line": "Legendary Artifact — Equipment",
+          "keywords": [
+            "Equip"
+          ],
+          "colors": [
+            "B",
+            "R",
+            "U"
+          ],
+          "color_identity": [
+            "B",
+            "R",
+            "U"
+          ],
+          "cmc": 4.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/arb/114/unscythe-killer-of-kings?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    },
+    "Ooze": {
+      "registry": {
+        "csvid": 18796,
+        "iid": 6826,
+        "name": "Ooze",
+        "handler": "manalinkeh_card_ooze",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Gutter Grime": {
+          "oracle_id": "0b8adb9e-97a5-43d9-87d6-993f22edaf3b",
+          "name": "Gutter Grime",
+          "oracle_text": "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\"",
+          "mana_cost": "{4}{G}",
+          "type_line": "Enchantment",
+          "keywords": [],
+          "colors": [
+            "G"
+          ],
+          "color_identity": [
+            "G"
+          ],
+          "cmc": 5.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/isd/186/gutter-grime?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    },
+    "Elemental": {
+      "registry": {
+        "csvid": 18726,
+        "iid": 2926,
+        "name": "Elemental",
+        "handler": "manalinkeh_card_elemental_token",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Voice of Resurgence": {
+          "oracle_id": "5cbbb3f3-63a4-4983-81ea-8c405b10e63f",
+          "name": "Voice of Resurgence",
+          "oracle_text": "Whenever an opponent casts a spell during your turn and when this creature dies, create a green and white Elemental creature token with \"This token's power and toughness are each equal to the number of creatures you control.\"",
+          "mana_cost": "{G}{W}",
+          "type_line": "Creature — Elemental",
+          "power": "2",
+          "toughness": "2",
+          "keywords": [],
+          "colors": [
+            "G",
+            "W"
+          ],
+          "color_identity": [
+            "G",
+            "W"
+          ],
+          "cmc": 2.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/2xm/227/voice-of-resurgence?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    },
+    "Servo": {
+      "registry": {
+        "csvid": 18816,
+        "iid": 16669,
+        "name": "Servo",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Sly Requisitioner": {
+          "oracle_id": "15ea4698-86b4-47c5-a9a7-60af16063a61",
+          "name": "Sly Requisitioner",
+          "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWhenever a nontoken artifact you control is put into a graveyard from the battlefield, create a 1/1 colorless Servo artifact creature token.",
+          "mana_cost": "{4}{B}",
+          "type_line": "Creature — Human Artificer",
+          "power": "2",
+          "toughness": "2",
+          "keywords": [
+            "Improvise"
+          ],
+          "colors": [
+            "B"
+          ],
+          "color_identity": [
+            "B"
+          ],
+          "cmc": 5.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/aer/72/sly-requisitioner?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    },
+    "Vampire": {
+      "registry": {
+        "csvid": 18848,
+        "iid": 10450,
+        "name": "Vampire",
+        "handler": "manalinkeh_card_vampire",
+        "kind": "card"
+      },
+      "creator_oracles": {
+        "Elenda, the Dusk Rose": {
+          "oracle_id": "ce35f262-b93f-4409-8b33-26a7ed7abac8",
+          "name": "Elenda, the Dusk Rose",
+          "oracle_text": "Lifelink\nWhenever another creature dies, put a +1/+1 counter on Elenda.\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+          "mana_cost": "{2}{W}{B}",
+          "type_line": "Legendary Creature — Vampire Knight",
+          "power": "1",
+          "toughness": "1",
+          "keywords": [
+            "Lifelink"
+          ],
+          "colors": [
+            "B",
+            "W"
+          ],
+          "color_identity": [
+            "B",
+            "W"
+          ],
+          "cmc": 4.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/lcc/268/elenda-the-dusk-rose?utm_source=api"
+        }
+      },
+      "characteristics_source": "Complete creator clauses and live model counts; generic token-name Oracle is not used",
+      "generic_token_name_oracle_used": false
+    }
+  }
+}

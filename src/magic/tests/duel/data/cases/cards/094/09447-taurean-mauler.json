@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Taurean Mauler",
+  "csvid": 9447,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "mauler",
+        "csvid": 9447,
+        "printed": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nWhenever an opponent casts a spell, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "changeling_0",
+        "changeling_1",
+        "repeated_0",
+        "repeated_1"
+      ]
+    }
+  ]
+}

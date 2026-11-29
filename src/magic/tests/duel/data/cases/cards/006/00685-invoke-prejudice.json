@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Invoke Prejudice",
+  "csvid": 685,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 685,
+        "role": "invoke",
+        "printed_mana_cost": "{U}{U}{U}{U}"
+      },
+      "oracle_text": "Whenever an opponent casts a creature spell that doesn't share a color with a creature you control, counter that spell unless that player pays {X}, where X is its mana value.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "shared_0",
+        "shared_1",
+        "colorless_0",
+        "colorless_1",
+        "own_spell_0",
+        "own_spell_1",
+        "noncreature_0",
+        "noncreature_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

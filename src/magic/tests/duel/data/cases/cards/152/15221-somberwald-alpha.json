@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Somberwald Alpha",
+  "csvid": 15221,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15221,
+        "mana_cost": "{3}{G}",
+        "mechanism": "blocked_team_stats_paid_trample"
+      },
+      "oracle_text": "Whenever a creature you control becomes blocked, it gets +1/+1 until end of turn.\n{1}{G}: Target creature you control gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "own_blocked_0",
+        "own_blocked_1",
+        "two_blockers_0",
+        "two_blockers_1",
+        "foe_blocked_0",
+        "foe_blocked_1",
+        "grant_trample_0",
+        "grant_trample_1",
+        "scope_0",
+        "scope_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

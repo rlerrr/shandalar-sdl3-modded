@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 6481,
+  "card": "Bladewing the Risen",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 6481,
+        "printed_cost": "{3}{B}{B}{R}{R}",
+        "keywords": [
+          "Flying"
+        ],
+        "activated_lines": [
+          "{B}{R}: Dragon creatures get +1/+1 until end of turn."
+        ]
+      },
+      "oracle_text": "Flying\nWhen Bladewing enters, you may return target Dragon permanent card from your graveyard to the battlefield.\n{B}{R}: Dragon creatures get +1/+1 until end of turn.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "decline_0",
+        "wrong_type_0",
+        "wrong_type_1",
+        "foe_grave_0",
+        "foe_grave_1",
+        "dragons_0",
+        "dragons_1",
+        "flying_0",
+        "flying_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

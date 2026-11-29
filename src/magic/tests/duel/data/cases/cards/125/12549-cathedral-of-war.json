@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Cathedral of War",
+  "csvid": 12549,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12549,
+        "mana_cost": "",
+        "mechanism": "land_mana_exalted"
+      },
+      "oracle_text": "This land enters tapped.\nExalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Add {C}.",
+      "variants": [
+        "solo_0",
+        "solo_1",
+        "two_0",
+        "two_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "mana_0",
+        "mana_1",
+        "land_slot_0",
+        "land_slot_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

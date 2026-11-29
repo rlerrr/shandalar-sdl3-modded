@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Lupine Prototype",
+  "csvid": 16150,
+  "recipes": [
+    {
+      "family": "conditional_attack_block_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16150,
+        "mana_cost": "{2}",
+        "printed_type": "Artifact Creature — Wolf Construct",
+        "power": 5,
+        "toughness": 5,
+        "condition": "either_player_empty_hand",
+        "paid_pump_and_keywords": false
+      },
+      "oracle_text": "This creature can't attack or block unless a player has no cards in hand.",
+      "variants": [
+        "own_empty_1",
+        "own_empty_0",
+        "baseline_0",
+        "baseline_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "block_qualified_0",
+        "block_qualified_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "condition_removed_0",
+        "condition_removed_1",
+        "block_after_loss_0",
+        "block_after_loss_1",
+        "removed_after_attack_0",
+        "removed_after_attack_1",
+        "removed_after_block_0",
+        "removed_after_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "foe_empty_0",
+        "foe_empty_1",
+        "both_empty_0",
+        "both_empty_1",
+        "ordinary_draw_0",
+        "ordinary_draw_1",
+        "last_land_0",
+        "last_land_1",
+        "last_spell_0",
+        "last_spell_1"
+      ]
+    }
+  ]
+}

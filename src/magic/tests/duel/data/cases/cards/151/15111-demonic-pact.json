@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Demonic Pact",
+  "csvid": 15111,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 15111,
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, choose one that hasn't been chosen —\n• This enchantment deals 4 damage to any target and you gain 4 life.\n• Target opponent discards two cards.\n• Draw two cards.\n• You lose the game.",
+      "variants": [
+        "drain_player_0",
+        "drain_player_1",
+        "drain_creature_0",
+        "drain_creature_1",
+        "discard_0",
+        "discard_1",
+        "draw_0",
+        "draw_1",
+        "four_modes_0",
+        "four_modes_1"
+      ]
+    }
+  ]
+}

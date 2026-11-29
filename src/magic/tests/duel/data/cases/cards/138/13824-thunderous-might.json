@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Thunderous Might",
+  "csvid": 13824,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13824,
+        "mana_cost": "{1}{R}",
+        "keywords": [
+          "Enchant"
+        ],
+        "mechanism": "audited_13824"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, it gets +X/+0 until end of turn, where X is your devotion to red. (Each {R} in the mana costs of permanents you control counts toward your devotion to red.)",
+      "variants": [
+        "devotion_one_0",
+        "devotion_one_1",
+        "devotion_three_0",
+        "devotion_three_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "host_blocks_0",
+        "host_blocks_1",
+        "remove_support_0",
+        "remove_support_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

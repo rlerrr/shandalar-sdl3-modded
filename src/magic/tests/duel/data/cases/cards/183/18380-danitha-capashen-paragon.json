@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 18380,
+  "card": "Danitha Capashen, Paragon",
+  "recipes": [
+    {
+      "family": "qualified_spell_cost_reducer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18380,
+        "model": "own_Aura_or_Equipment_minus1_with_combat_riders",
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "First strike, vigilance, lifelink\nAura and Equipment spells you cast cost {1} less to cast.",
+        "keywords": [
+          "Lifelink",
+          "Vigilance",
+          "First strike"
+        ],
+        "type_line": "Legendary Creature — Human Knight",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "First strike, vigilance, lifelink\nAura and Equipment spells you cast cost {1} less to cast.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "opponent_0",
+        "opponent_1",
+        "unrelated_0",
+        "unrelated_1",
+        "removed_0",
+        "removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "non_aura_0",
+        "non_aura_1",
+        "floor_0",
+        "floor_1",
+        "unblocked_0",
+        "unblocked_1",
+        "equip_short_0",
+        "combined_0"
+      ]
+    }
+  ]
+}

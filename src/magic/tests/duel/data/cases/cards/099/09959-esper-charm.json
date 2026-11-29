@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Esper Charm",
+  "csvid": 9959,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9959,
+        "source_cost": "{W}{U}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target enchantment.",
+          "• Draw two cards.",
+          "• Target player discards two cards."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target enchantment.\n• Draw two cards.\n• Target player discards two cards.",
+      "variants": [
+        "enchantment_0",
+        "enchantment_1",
+        "draw_0",
+        "draw_1",
+        "discard_foe_0",
+        "discard_foe_1",
+        "discard_self_0",
+        "discard_self_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

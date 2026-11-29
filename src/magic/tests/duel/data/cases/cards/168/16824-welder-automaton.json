@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Welder Automaton",
+  "csvid": 16824,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 16824
+      },
+      "oracle_text": "{3}{R}: This creature deals 1 damage to each opponent.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

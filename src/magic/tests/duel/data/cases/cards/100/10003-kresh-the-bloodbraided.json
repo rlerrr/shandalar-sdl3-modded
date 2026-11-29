@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Kresh the Bloodbraided",
+  "csvid": 10003,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10003,
+        "source_cost": "{2}{B}{R}{G}",
+        "whole_clauses": [
+          "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power."
+        ],
+        "model": "whole_death_reward_10003"
+      },
+      "oracle_text": "Whenever another creature dies, you may put X +1/+1 counters on Kresh, where X is that creature's power.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "power_lki_0",
+        "power_lki_1",
+        "zero_power_0",
+        "zero_power_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

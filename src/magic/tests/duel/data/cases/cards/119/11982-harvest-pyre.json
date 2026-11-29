@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 11982,
+  "card": "Harvest Pyre",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11982,
+        "printed_cost": "{1}{R}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, exile X cards from your graveyard.\nHarvest Pyre deals X damage to target creature.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, exile X cards from your graveyard.\nHarvest Pyre deals X damage to target creature.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1",
+        "no_target_0",
+        "no_target_1"
+      ]
+    }
+  ]
+}

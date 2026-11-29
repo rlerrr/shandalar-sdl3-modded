@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Tendo Ice Bridge",
+  "csvid": 7574,
+  "recipes": [
+    {
+      "family": "finite_land_resource_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7574,
+        "printed_cost": "",
+        "whole_clauses": [
+          "This land enters with a charge counter on it.",
+          "{T}: Add {C}.",
+          "{T}, Remove a charge counter from this land: Add one mana of any color."
+        ],
+        "effect": "charge",
+        "printed_keywords": []
+      },
+      "oracle_text": "This land enters with a charge counter on it.\n{T}: Add {C}.\n{T}, Remove a charge counter from this land: Add one mana of any color.",
+      "variants": [
+        "play_mana_0",
+        "play_mana_1",
+        "entry_0",
+        "entry_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "no_use_untap_0",
+        "no_use_untap_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "colorless_preserves_0",
+        "colorless_preserves_1",
+        "colorless_then_colored_0",
+        "colorless_then_colored_1",
+        "depleted_fallback_0",
+        "depleted_fallback_1",
+        "black_0",
+        "black_1",
+        "blue_0",
+        "blue_1",
+        "green_0",
+        "green_1",
+        "white_0",
+        "white_1"
+      ]
+    }
+  ]
+}

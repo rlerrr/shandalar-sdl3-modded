@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Ageless Sentinels",
+  "csvid": 1742,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 1742,
+        "mana_cost": "{3}{W}",
+        "mechanism": "blocking_permanent_type_ability"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nFlying\nWhen this creature blocks, it becomes a Bird Giant, and it loses defender. (It's no longer a Wall. This effect lasts indefinitely.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "coat_subtypes_0",
+        "coat_subtypes_1",
+        "flying_block_0",
+        "flying_block_1",
+        "other_block_0",
+        "other_block_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

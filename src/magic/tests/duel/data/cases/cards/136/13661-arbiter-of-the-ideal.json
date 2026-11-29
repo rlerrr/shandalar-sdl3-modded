@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Arbiter of the Ideal",
+  "csvid": 13661,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13661,
+        "mana_cost": "{4}{U}{U}",
+        "printed_type": "Creature — Sphinx",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Flying\nInspired — Whenever this creature becomes untapped, reveal the top card of your library. If it's an artifact, creature, or land card, you may put it onto the battlefield with a manifestation counter on it. That permanent is an enchantment in addition to its other types.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "artifact_0",
+        "artifact_1",
+        "land_0",
+        "land_1",
+        "instant_0",
+        "instant_1",
+        "enchantment_0",
+        "enchantment_1",
+        "empty_0",
+        "empty_1",
+        "decline_0",
+        "decline_1",
+        "enchantment_removal_0",
+        "enchantment_removal_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "next_untap_0",
+        "next_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

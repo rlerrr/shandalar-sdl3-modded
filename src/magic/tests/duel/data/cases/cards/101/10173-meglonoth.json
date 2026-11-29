@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Meglonoth",
+  "csvid": 10173,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10173,
+        "mana_cost": "{3}{R}{G}{W}",
+        "mechanism": "blocking_controller_power_damage_vigilance_trample"
+      },
+      "oracle_text": "Vigilance, trample\nWhenever this creature blocks a creature, this creature deals damage to that creature's controller equal to this creature's power.",
+      "variants": [
+        "blocking_0",
+        "blocking_1",
+        "power_changed_0",
+        "power_changed_1",
+        "other_block_0",
+        "other_block_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_attack_0",
+        "source_attack_1",
+        "trample_0",
+        "trample_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

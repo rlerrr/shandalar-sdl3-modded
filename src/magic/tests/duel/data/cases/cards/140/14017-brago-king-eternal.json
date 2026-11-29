@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Brago, King Eternal",
+  "csvid": 14017,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14017,
+        "cost": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Brago deals combat damage to a player, exile any number of target nonland permanents you control, then return those cards to the battlefield under their owner's control.",
+      "variants": [
+        "two_targets_0",
+        "two_targets_1",
+        "zero_targets_0",
+        "zero_targets_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "self_blink_0",
+        "self_blink_1"
+      ]
+    }
+  ]
+}

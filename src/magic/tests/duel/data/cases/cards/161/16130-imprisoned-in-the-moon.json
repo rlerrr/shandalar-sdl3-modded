@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Imprisoned in the Moon",
+  "csvid": 16130,
+  "recipes": [
+    {
+      "family": "permanent_land_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16130,
+        "printed_cost": "{2}{U}",
+        "model": "colorless_land_spell"
+      },
+      "variants": [
+        "colorless_land_spell_0",
+        "colorless_land_spell_1",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "source_removed_0",
+        "source_removed_1",
+        "recipient_leaves_0",
+        "recipient_leaves_1",
+        "replay_0",
+        "replay_1",
+        "foreign_controller_0",
+        "foreign_controller_1",
+        "target_lost_0",
+        "target_lost_1",
+        "artifact_loss_0",
+        "artifact_loss_1",
+        "noncreature_0",
+        "noncreature_1",
+        "planeswalker_0",
+        "planeswalker_1"
+      ],
+      "oracle_text": "Enchant creature, land, or planeswalker\nEnchanted permanent is a colorless land with \"{T}: Add {C}\" and loses all other card types and abilities."
+    }
+  ]
+}

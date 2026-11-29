@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 9818,
+  "card": "Light from Within",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 9818,
+        "model": "own_creature_individual_W_symbols_anthem",
+        "printed_cost": "{2}{W}{W}",
+        "base": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "Chroma — Each creature you control gets +1/+1 for each white mana symbol in its mana cost.",
+        "keywords": [
+          "Chroma"
+        ],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Chroma — Each creature you control gets +1/+1 for each white mana symbol in its mana cost.",
+      "variants": [
+        "own_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "nonwhite_0",
+        "pips_0",
+        "added_creature_0",
+        "removed_source_0",
+        "double_source_0",
+        "color_change_0",
+        "foreign_control_0"
+      ]
+    }
+  ]
+}

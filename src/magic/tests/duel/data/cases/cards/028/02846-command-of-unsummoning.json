@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Command of Unsummoning",
+  "csvid": 2846,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2846,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Cast this spell only during the declare attackers step and only if you've been attacked this step.",
+          "Return one or two target attacking creatures to their owner's hand."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Cast this spell only during the declare attackers step and only if you've been attacked this step.\nReturn one or two target attacking creatures to their owner's hand.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "one_of_two_0",
+        "one_of_two_1",
+        "lost_first_0",
+        "lost_first_1",
+        "own_turn_0",
+        "own_turn_1",
+        "wrong_phase_0",
+        "wrong_phase_1",
+        "no_attack_0",
+        "no_attack_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

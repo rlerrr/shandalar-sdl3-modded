@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "card": "Jor Kadeen, the Prevailer",
+  "csvid": 11624,
+  "recipes": [
+    {
+      "family": "conditional_team_and_lone_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 11624,
+        "printed_cost": "{3}{R}{W}",
+        "whole_clauses": [
+          "First strike",
+          "Metalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts."
+        ],
+        "effect": "metalcraft_team",
+        "printed_keywords": [
+          "Metalcraft",
+          "First strike"
+        ]
+      },
+      "oracle_text": "First strike\nMetalcraft — Creatures you control get +3/+0 as long as you control three or more artifacts.",
+      "variants": [
+        "condition_0",
+        "condition_1",
+        "combat_0",
+        "combat_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_replayed_0",
+        "source_replayed_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_countered_0",
+        "source_countered_1",
+        "source_control_return_0",
+        "source_control_return_1",
+        "short_color_0",
+        "short_color_1",
+        "short_generic_0",
+        "short_generic_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "zero_0",
+        "zero_1",
+        "count_below_0",
+        "count_below_1",
+        "count_above_0",
+        "count_above_1",
+        "many_0",
+        "many_1",
+        "resources_hand_0",
+        "resources_hand_1",
+        "resources_grave_0",
+        "resources_grave_1",
+        "resources_tapped_0",
+        "resources_tapped_1",
+        "foreign_resources_0",
+        "foreign_resources_1",
+        "resource_bounced_0",
+        "resource_bounced_1",
+        "resource_replayed_0",
+        "resource_replayed_1",
+        "resource_destroyed_0",
+        "resource_destroyed_1",
+        "pending_resource_0",
+        "pending_resource_1",
+        "humility_0",
+        "humility_1",
+        "artifact_added_0",
+        "artifact_added_1",
+        "self_artifact_0",
+        "self_artifact_1",
+        "keyword_disabled_0",
+        "keyword_disabled_1"
+      ]
+    }
+  ]
+}

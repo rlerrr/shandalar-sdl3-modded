@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Necra Sanctuary",
+  "csvid": 5407,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 5407
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control a green or white permanent, target player loses 1 life. If you control a green permanent and a white permanent, that player loses 3 life instead.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "both_0",
+        "both_1",
+        "foreign_only_0",
+        "foreign_only_1"
+      ]
+    }
+  ]
+}

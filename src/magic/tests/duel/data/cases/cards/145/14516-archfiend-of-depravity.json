@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 14516,
+  "card": "Archfiend of Depravity",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 14516,
+        "printed_cost": "{3}{B}{B}",
+        "payment": [
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "Flying\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "two_0",
+        "two_1",
+        "one_0",
+        "one_1",
+        "choose_none_0",
+        "choose_none_1",
+        "own_scope_0",
+        "own_scope_1",
+        "flight_0",
+        "flight_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

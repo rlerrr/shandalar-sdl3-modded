@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Acorn Catapult",
+  "csvid": 11767,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11767,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{1}, {T}: This artifact deals 1 damage to any target. That permanent's controller or that player creates a 1/1 green Squirrel creature token.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "player_0",
+        "player_1",
+        "walker_0",
+        "walker_1",
+        "target_removed_0",
+        "target_removed_1",
+        "tapped_0",
+        "tapped_1",
+        "short_mana_0",
+        "short_mana_1",
+        "source_removed_0",
+        "source_removed_1",
+        "cleanup_replay_0",
+        "cleanup_replay_1"
+      ]
+    }
+  ]
+}

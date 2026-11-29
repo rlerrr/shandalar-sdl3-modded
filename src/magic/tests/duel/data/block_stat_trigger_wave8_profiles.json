@@ -111,7 +111,7 @@
         "path": "src/manalinkeh/cards/mirage.c",
         "line": 5393,
         "symbol": "card_teekas_dragon",
-        "sha256": "15f69bb5fb7dcd3cd3bbee2524763d661130f8389df4c125a6195066f368a023"
+        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
       },
       "params": {
         "basis": "beyond_first",
@@ -187,7 +187,7 @@
         "path": "src/manalinkeh/cards/mirage.c",
         "line": 3458,
         "symbol": "card_jungle_wurm",
-        "sha256": "15f69bb5fb7dcd3cd3bbee2524763d661130f8389df4c125a6195066f368a023"
+        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
       },
       "params": {
         "basis": "beyond_first",
@@ -532,7 +532,7 @@
         "path": "src/manalinkeh/cards/mirage.c",
         "line": 2670,
         "symbol": "card_goblin_elite_infantry",
-        "sha256": "15f69bb5fb7dcd3cd3bbee2524763d661130f8389df4c125a6195066f368a023"
+        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
       },
       "params": {
         "mechanism": "fixed_predicate",

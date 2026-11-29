@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Evolutionary Escalation",
+  "csvid": 16604,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 16604,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put three +1/+1 counters on target creature you control and three +1/+1 counters on target creature an opponent controls.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "missing_own_0",
+        "missing_own_1",
+        "missing_opponent_0",
+        "missing_opponent_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Sunbond",
+  "csvid": 13817,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 13817,
+        "printed_cost": "{3}{W}",
+        "model": "recipient_controller_life_gain_to_permanent_plus1_counters"
+      },
+      "variants": [
+        "gain_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "foreign_gain_0",
+        "aura_owner_gain_0",
+        "other_gain_0",
+        "second_gain_0",
+        "life_loss_0",
+        "damage_only_0",
+        "remove_keeps_0",
+        "combat_0",
+        "countered_heal_0",
+        "scope_denied_0",
+        "gain_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "foreign_gain_1",
+        "aura_owner_gain_1",
+        "other_gain_1",
+        "second_gain_1",
+        "life_loss_1",
+        "damage_only_1",
+        "remove_keeps_1",
+        "combat_1",
+        "countered_heal_1",
+        "scope_denied_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"Whenever you gain life, put that many +1/+1 counters on this creature.\""
+    }
+  ]
+}

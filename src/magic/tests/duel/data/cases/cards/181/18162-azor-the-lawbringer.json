@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Azor, the Lawbringer",
+  "csvid": 18162,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 18162,
+        "printed_cost": "{2}{W}{W}{U}{U}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "next_turn_lock_0",
+        "lock_expires_0",
+        "own_spell_0",
+        "attack_paid_0",
+        "attack_zero_0",
+        "attack_decline_0",
+        "flying_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "next_turn_lock_1",
+        "lock_expires_1",
+        "own_spell_1",
+        "attack_paid_1",
+        "flying_1"
+      ],
+      "oracle_text": "Flying\nWhen Azor enters, each opponent can't cast instant or sorcery spells during that player's next turn.\nWhenever Azor attacks, you may pay {X}{W}{U}{U}. If you do, you gain X life and draw X cards."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Reviving Vapors",
+  "csvid": 5089,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5089,
+        "cost": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Reveal the top three cards of your library and put one of them into your hand. You gain life equal to that card's mana value. Put all other cards revealed this way into your graveyard.",
+      "variants": [
+        "chosen_value_0",
+        "chosen_value_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_0",
+        "short_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Freyalise's Charm",
+  "csvid": 1936,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 1936,
+        "cost": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever an opponent casts a black spell, you may pay {G}{G}. If you do, you draw a card.\n{G}{G}: Return this enchantment to its owner's hand.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "short_fee_0",
+        "short_fee_1",
+        "black_paid_0",
+        "black_paid_1",
+        "black_declined_0",
+        "black_declined_1",
+        "own_black_0",
+        "own_black_1",
+        "nonblack_0",
+        "nonblack_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

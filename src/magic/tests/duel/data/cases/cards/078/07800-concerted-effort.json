@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Concerted Effort",
+  "csvid": 7800,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 7800,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "At the beginning of each upkeep, creatures you control gain flying until end of turn if a creature you control has flying. The same is true for fear, first strike, double strike, landwalk, protection, trample, and vigilance.",
+      "variants": [
+        "flying_0",
+        "flying_1",
+        "fear_0",
+        "fear_1",
+        "first_strike_0",
+        "first_strike_1",
+        "double_strike_0",
+        "double_strike_1",
+        "landwalk_0",
+        "landwalk_1",
+        "protection_0",
+        "protection_1",
+        "trample_0",
+        "trample_1",
+        "vigilance_0",
+        "vigilance_1",
+        "expired_0",
+        "expired_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1",
+        "enemy_scope_0",
+        "enemy_scope_1"
+      ]
+    }
+  ]
+}

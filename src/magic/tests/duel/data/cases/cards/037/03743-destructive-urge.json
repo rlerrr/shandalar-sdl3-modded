@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Destructive Urge",
+  "csvid": 3743,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3743,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals combat damage to a player, that player sacrifices a land of their choice.",
+      "variants": [
+        "own_host_0",
+        "own_host_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Wirewood Lodge",
+  "csvid": 6323,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 6323,
+        "oracle_cost": "",
+        "clauses": [
+          "{T}: Add {C}.",
+          "{G}, {T}: Untap target Elf."
+        ],
+        "model": "green_tap_elf_target"
+      },
+      "oracle_text": "{T}: Add {C}.\n{G}, {T}: Untap target Elf.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_0",
+        "own_1",
+        "foreign_eligibility_0",
+        "foreign_eligibility_1",
+        "target_lost_0",
+        "target_lost_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

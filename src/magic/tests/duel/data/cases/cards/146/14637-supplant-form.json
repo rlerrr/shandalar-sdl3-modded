@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Supplant Form",
+  "csvid": 14637,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 14637,
+        "source_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Return target creature to its owner's hand. You create a token that's a copy of that creature."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target creature to its owner's hand. You create a token that's a copy of that creature.",
+      "variants": [
+        "enemy_0",
+        "enemy_1",
+        "own_0",
+        "own_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "grown_0",
+        "grown_1",
+        "real_token_0",
+        "real_token_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

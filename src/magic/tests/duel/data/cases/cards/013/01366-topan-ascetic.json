@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Topan Ascetic",
+  "csvid": 1366,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 1366,
+        "printed_mana": "{2}{G}",
+        "rules": "Tap an untapped creature you control: This creature gets +1/+1 until end of turn."
+      },
+      "oracle_text": "Tap an untapped creature you control: This creature gets +1/+1 until end of turn.",
+      "variants": [
+        "self_tap_0",
+        "self_tap_1",
+        "other_tap_0",
+        "other_tap_1",
+        "tapped_only_0",
+        "tapped_only_1"
+      ]
+    }
+  ]
+}

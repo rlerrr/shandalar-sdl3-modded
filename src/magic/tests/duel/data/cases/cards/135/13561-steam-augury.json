@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Steam Augury",
+  "csvid": 13561,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 13561,
+        "source_cost": "{2}{U}{R}",
+        "whole_clauses": [
+          "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the top five cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.",
+      "variants": [
+        "balanced_0",
+        "full_five_0",
+        "full_five_1",
+        "empty_0",
+        "empty_1",
+        "one_pile0_1",
+        "one_pile1_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

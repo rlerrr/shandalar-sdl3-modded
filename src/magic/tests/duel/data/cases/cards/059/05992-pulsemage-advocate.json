@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Pulsemage Advocate",
+  "csvid": 5992,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 5992,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your graveyard to the battlefield.",
+      "variants": [
+        "three_cards_0",
+        "three_cards_1",
+        "short_foe_grave_0",
+        "short_foe_grave_1",
+        "foe_noncreatures_0",
+        "foe_noncreatures_1",
+        "sick_0",
+        "sick_1"
+      ]
+    }
+  ]
+}

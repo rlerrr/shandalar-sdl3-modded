@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Jarad's Orders",
+  "csvid": 12759,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 12759,
+        "mana_cost": "{2}{B}{G}"
+      },
+      "oracle_text": "Search your library for up to two creature cards and reveal them. Put one into your hand and the other into your graveyard. Then shuffle.",
+      "variants": [
+        "two_creatures_0",
+        "two_creatures_1",
+        "one_creature_0",
+        "one_creature_1",
+        "decline_0",
+        "decline_1",
+        "one_then_decline_0",
+        "one_then_decline_1",
+        "no_match_0",
+        "no_match_1",
+        "empty_library_0",
+        "empty_library_1",
+        "same_name_0",
+        "same_name_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

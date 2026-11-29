@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Master the Way",
+  "csvid": 14325,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 14325,
+        "source_cost": "{3}{U}{R}",
+        "whole_clauses": [
+          "Draw a card. Master the Way deals damage to any target equal to the number of cards in your hand."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Draw a card. Master the Way deals damage to any target equal to the number of cards in your hand.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "large_hand_0",
+        "large_hand_1",
+        "response_hand_change_0",
+        "response_hand_change_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

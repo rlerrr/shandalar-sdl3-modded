@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 7535,
+  "card": "Patron of the Kitsune",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7535,
+        "model": "offering",
+        "printed_cost": "{4}{W}{W}",
+        "base": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "emerge_cost": null,
+        "emerge_payment": null,
+        "offering_subtype": "Fox",
+        "oracle_text": "Fox offering (You may cast this spell any time you could cast an instant by sacrificing a Fox and paying the difference in mana costs between this and the sacrificed Fox. Mana cost includes color.)\nWhenever a creature attacks, you may gain 1 life.",
+        "power": 5,
+        "toughness": 6,
+        "keywords": [
+          "Offering"
+        ]
+      },
+      "oracle_text": "Fox offering (You may cast this spell any time you could cast an instant by sacrificing a Fox and paying the difference in mana costs between this and the sacrificed Fox. Mana cost includes color.)\nWhenever a creature attacks, you may gain 1 life.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "short_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "own_attack_0",
+        "foe_attack_0",
+        "source_removed_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 3188,
+  "card": "Legacy's Allure",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 3188,
+        "printed_cost": "{U}{U}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a treasure counter on this enchantment.\nSacrifice this enchantment: Gain control of target creature with power less than or equal to the number of treasure counters on this enchantment. (This effect lasts indefinitely.)",
+      "variants": [
+        "one_0",
+        "two_0",
+        "own_probe_0",
+        "loss_0",
+        "one_1",
+        "two_1",
+        "own_probe_1",
+        "loss_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Primordial Hydra",
+  "csvid": 11838,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11838,
+        "mana_cost": "{X}{G}{G}"
+      },
+      "oracle_text": "This creature enters with X +1/+1 counters on it.\nAt the beginning of your upkeep, double the number of +1/+1 counters on this creature.\nThis creature has trample as long as it has ten or more +1/+1 counters on it.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "five_0",
+        "five_1",
+        "zero_0",
+        "zero_1"
+      ]
+    }
+  ]
+}

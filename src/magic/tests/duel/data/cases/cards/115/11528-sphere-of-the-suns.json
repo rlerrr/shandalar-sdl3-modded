@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Sphere of the Suns",
+  "csvid": 11528,
+  "recipes": [
+    {
+      "family": "finite_counter_resource_activations",
+      "version": 2,
+      "params": {
+        "csvid": 11528,
+        "printed_cost": "{2}",
+        "whole_clauses": [
+          "This artifact enters tapped and with three charge counters on it.",
+          "{T}, Remove a charge counter from this artifact: Add one mana of any color."
+        ],
+        "effect": "charge_mana",
+        "printed_keywords": []
+      },
+      "oracle_text": "This artifact enters tapped and with three charge counters on it.\n{T}, Remove a charge counter from this artifact: Add one mana of any color.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "deplete_0",
+        "deplete_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "black_0",
+        "black_1",
+        "blue_0",
+        "blue_1",
+        "green_0",
+        "green_1",
+        "white_0",
+        "white_1",
+        "tapped_denied_0",
+        "tapped_denied_1"
+      ]
+    }
+  ]
+}

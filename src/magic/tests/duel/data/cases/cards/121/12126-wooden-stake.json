@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Wooden Stake",
+  "csvid": 12126,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12126,
+        "mana_cost": "{2}",
+        "mechanism": "equip_vampire_bury"
+      },
+      "oracle_text": "Equipped creature gets +1/+0.\nWhenever equipped creature blocks or becomes blocked by a Vampire, destroy that creature. It can't be regenerated.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+      "variants": [
+        "attacking_vampire_0",
+        "attacking_vampire_1",
+        "blocking_vampire_0",
+        "blocking_vampire_1",
+        "regeneration_0",
+        "regeneration_1",
+        "nonvampire_0",
+        "nonvampire_1",
+        "unequipped_0",
+        "unequipped_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

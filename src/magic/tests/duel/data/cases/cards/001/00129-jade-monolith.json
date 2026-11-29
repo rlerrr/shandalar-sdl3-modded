@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 129,
+  "card": "Jade Monolith",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 129,
+        "printed_cost": "{4}",
+        "kind": "creature_to_you"
+      },
+      "oracle_text": "{1}: The next time a source of your choice would deal damage to target creature this turn, that source deals that damage to you instead.",
+      "variants": [
+        "own_creature_0",
+        "foreign_creature_0",
+        "combat_0",
+        "repeat_0",
+        "player_unchanged_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "own_creature_1",
+        "foreign_creature_1",
+        "combat_1",
+        "repeat_1",
+        "player_unchanged_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

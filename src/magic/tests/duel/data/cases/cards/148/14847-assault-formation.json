@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 14847,
+  "card": "Assault Formation",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 14847,
+        "printed_cost": "{1}{G}",
+        "keywords": [],
+        "activated_lines": [
+          "{G}: Target creature with defender can attack this turn as though it didn't have defender.",
+          "{2}{G}: Creatures you control get +0/+1 until end of turn."
+        ]
+      },
+      "oracle_text": "Each creature you control assigns combat damage equal to its toughness rather than its power.\n{G}: Target creature with defender can attack this turn as though it didn't have defender.\n{2}{G}: Creatures you control get +0/+1 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "defender_attack_0",
+        "defender_attack_1",
+        "foe_defender_0",
+        "foe_defender_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

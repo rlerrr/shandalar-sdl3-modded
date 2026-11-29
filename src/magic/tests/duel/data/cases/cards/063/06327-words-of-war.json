@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Words of War",
+  "csvid": 6327,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 6327
+      },
+      "oracle_text": "{1}: The next time you would draw a card this turn, this enchantment deals 2 damage to any target instead.",
+      "variants": [
+        "next_draw_0",
+        "next_draw_1",
+        "foreign_draw_0",
+        "foreign_draw_1",
+        "expiry_0",
+        "expiry_1",
+        "twice_0",
+        "twice_1",
+        "replay_0",
+        "replay_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

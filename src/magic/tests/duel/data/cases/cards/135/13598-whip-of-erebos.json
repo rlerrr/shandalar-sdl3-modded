@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Whip of Erebos",
+  "csvid": 13598,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 13598,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Creatures you control have lifelink.\n{2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.",
+      "variants": [
+        "return_haste_lifelink_0",
+        "return_haste_lifelink_1",
+        "bounce_exile_0",
+        "bounce_exile_1",
+        "team_lifelink_0",
+        "team_lifelink_1",
+        "sorcery_denied_0",
+        "sorcery_denied_1"
+      ]
+    }
+  ]
+}

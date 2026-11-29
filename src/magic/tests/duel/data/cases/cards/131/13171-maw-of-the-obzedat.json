@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Maw of the Obzedat",
+  "csvid": 13171,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 13171,
+        "printed_mana": "{3}{W}{B}",
+        "rules": "Sacrifice a creature: Creatures you control get +1/+1 until end of turn."
+      },
+      "oracle_text": "Sacrifice a creature: Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "self_cost_late_team_0",
+        "self_cost_late_team_1",
+        "self_only_0",
+        "self_only_1",
+        "other_cost_team_0",
+        "tapped_cost_team_0"
+      ]
+    }
+  ]
+}

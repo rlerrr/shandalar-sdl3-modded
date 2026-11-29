@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 13071,
+  "card": "Spark Trooper",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 13071,
+        "printed_cost": "{1}{R}{R}{W}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        "ability": "Trample, lifelink, haste\nAt the beginning of the end step, sacrifice this creature.",
+        "keywords": [
+          "Lifelink",
+          "Haste",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Trample, lifelink, haste\nAt the beginning of the end step, sacrifice this creature.",
+      "variants": [
+        "idle_0",
+        "idle_1",
+        "attack_0",
+        "attack_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "trample_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

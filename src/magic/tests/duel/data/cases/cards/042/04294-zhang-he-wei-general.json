@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Zhang He, Wei General",
+  "csvid": 4294,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 4294,
+        "mana_cost": "{3}{B}{B}",
+        "mechanism": "horsemanship_other_team_pump"
+      },
+      "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Zhang He attacks, each other creature you control gets +1/+0 until end of turn.",
+      "variants": [
+        "alone_0",
+        "alone_1",
+        "group_0",
+        "group_1",
+        "other_attack_0",
+        "other_attack_1",
+        "horsemanship_0",
+        "horsemanship_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

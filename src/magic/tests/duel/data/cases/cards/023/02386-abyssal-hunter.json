@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Abyssal Hunter",
+  "csvid": 2386,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 2386,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "{B}, {T}: Tap target creature. This creature deals damage equal to its power to that creature.",
+      "variants": [
+        "own_base_0",
+        "own_base_1",
+        "foreign_grown_0",
+        "foreign_grown_1",
+        "power_changes_0",
+        "power_changes_1",
+        "source_removed_0",
+        "source_removed_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

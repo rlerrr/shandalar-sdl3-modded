@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "card": "Vertigo",
+  "csvid": 2145,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2145,
+        "kind": "flying_loss_expiry",
+        "printed_cost": "{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 1.0,
+        "amount": 2,
+        "control_damage": 2,
+        "target_type": "flying_creature",
+        "resolution_self_damage": 0,
+        "clauses": [
+          "Vertigo deals 2 damage to target creature with flying. That creature loses flying until end of turn."
+        ]
+      },
+      "oracle_text": "Vertigo deals 2 damage to target creature with flying. That creature loses flying until end of turn.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "ground_block_prevented_0",
+        "no_flying_guard_0",
+        "cleanup_0",
+        "own_target_0",
+        "foreign_lethal_0"
+      ]
+    }
+  ]
+}

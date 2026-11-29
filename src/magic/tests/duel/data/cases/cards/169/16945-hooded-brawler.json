@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Hooded Brawler",
+  "csvid": 16945,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16945,
+        "mana_cost": "{2}{G}",
+        "mechanism": "exert_two_two"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, it gets +2/+2 until end of turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

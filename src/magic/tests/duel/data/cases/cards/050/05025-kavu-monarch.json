@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Kavu Monarch",
+  "csvid": 5025,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 5025,
+        "printed_cost": "{2}{R}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "countered_entry_0",
+        "unfunded_0",
+        "replay_0",
+        "trample_own_0",
+        "trample_opponent_0",
+        "trample_after_removal_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "countered_entry_1",
+        "unfunded_1",
+        "replay_1",
+        "trample_own_1",
+        "trample_opponent_1",
+        "trample_after_removal_1"
+      ],
+      "oracle_text": "Kavu creatures have trample.\nWhenever another Kavu enters, put a +1/+1 counter on this creature."
+    }
+  ]
+}

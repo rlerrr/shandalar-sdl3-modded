@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Wake the Dead",
+  "csvid": 14497,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14497,
+        "kind": "combat_sacrifice",
+        "printed_cost": "{X}{B}{B}",
+        "control_payment": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Cast this spell only during combat on an opponent's turn.\nReturn X target creature cards from your graveyard to the battlefield. Sacrifice those creatures at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Cast this spell only during combat on an opponent's turn.\nReturn X target creature cards from your graveyard to the battlefield. Sacrifice those creatures at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "effect_1",
+        "empty_0"
+      ]
+    }
+  ]
+}

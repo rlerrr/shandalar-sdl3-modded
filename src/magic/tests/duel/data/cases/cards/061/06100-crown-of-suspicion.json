@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Crown of Suspicion",
+  "csvid": 6100,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 6100,
+        "printed_cost": "{1}{B}",
+        "model": "sacrifice_shared_stats"
+      },
+      "variants": [
+        "sacrifice_shared_stats_0",
+        "sacrifice_shared_stats_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "combat_shared_0",
+        "combat_shared_1",
+        "late_match_0",
+        "late_match_1",
+        "foreign_host_0",
+        "foreign_host_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/-1.\nSacrifice this Aura: Enchanted creature and other creatures that share a creature type with it get +2/-1 until end of turn."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Wordmail",
+  "csvid": 17894,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 17894,
+        "printed_cost": "{W}",
+        "model": "three_word_name"
+      },
+      "variants": [
+        "three_word_name_0",
+        "three_word_name_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "word_one_0",
+        "word_one_1",
+        "word_two_0",
+        "word_two_1",
+        "word_five_0",
+        "word_five_1",
+        "target_lost_0",
+        "target_lost_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each word in its name."
+    }
+  ]
+}

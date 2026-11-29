@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Extirpate",
+  "csvid": 8778,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8778,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nChoose target card in a graveyard other than a basic land card. Search its owner's graveyard, hand, and library for all cards with the same name as that card and exile them. Then that player shuffles.",
+      "variants": [
+        "all_zones_0",
+        "all_zones_1",
+        "own_grave_0",
+        "own_grave_1",
+        "both_graves_0",
+        "both_graves_1",
+        "nonbasic_land_0",
+        "nonbasic_land_1",
+        "only_target_0",
+        "only_target_1",
+        "basic_only_0",
+        "basic_only_1",
+        "no_target_0",
+        "no_target_1",
+        "shroud_0",
+        "shroud_1",
+        "spell_block_0",
+        "spell_block_1",
+        "activation_block_0",
+        "activation_block_1",
+        "mana_allowed_0",
+        "mana_allowed_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Domineering Will",
+  "csvid": 14455,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14455,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.",
+      "variants": [
+        "forced_flying_block_0",
+        "recipient_enemy_0",
+        "own_creatures_0",
+        "zero_creatures_0",
+        "target_bounced_0",
+        "countered_0",
+        "short_generic_0",
+        "short_blue_0",
+        "replay_0",
+        "recipient_enemy_1",
+        "own_creatures_1",
+        "zero_creatures_1",
+        "target_bounced_1",
+        "countered_1",
+        "short_generic_1",
+        "short_blue_1",
+        "replay_1",
+        "forced_flying_block_1"
+      ]
+    }
+  ]
+}

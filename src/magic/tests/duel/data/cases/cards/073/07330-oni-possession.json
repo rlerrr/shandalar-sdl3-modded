@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 7330,
+  "card": "Oni Possession",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7330,
+        "printed_cost": "{2}{B}",
+        "keywords": [
+          "Enchant"
+        ]
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of your upkeep, sacrifice a creature.\nEnchanted creature gets +3/+3 and has trample.\nEnchanted creature is a Demon Spirit.",
+      "variants": [
+        "own_host_0",
+        "own_host_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

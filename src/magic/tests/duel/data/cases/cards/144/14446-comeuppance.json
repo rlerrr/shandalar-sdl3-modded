@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Comeuppance",
+  "csvid": 14446,
+  "recipes": [
+    {
+      "family": "receiver_damage_prevention_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14446,
+        "printed_cost": "{3}{W}",
+        "whole_clauses": [
+          "Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller."
+        ],
+        "model": "paid_receiver_prevention_riders"
+      },
+      "oracle_text": "Prevent all damage that would be dealt to you and planeswalkers you control this turn by sources you don't control. If damage from a creature source is prevented this way, Comeuppance deals that much damage to that creature. If damage from a noncreature source is prevented this way, Comeuppance deals that much damage to the source's controller.",
+      "variants": [
+        "two_source_types_0",
+        "route_0",
+        "route_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "own_source_0",
+        "own_source_1",
+        "creature_excluded_0",
+        "creature_excluded_1"
+      ]
+    }
+  ]
+}

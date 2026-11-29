@@ -1,0 +1,1283 @@
+{
+  "sources": {
+    "Cabal Therapy": {
+      "oracle": {
+        "oracle_id": "018107d1-ebf7-4657-bc91-c8374af55cc5",
+        "name": "Cabal Therapy",
+        "oracle_text": "Choose a nonland card name. Target player reveals their hand and discards all cards with that name.\nFlashback—Sacrifice a creature. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/83/cabal-therapy?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5919,
+        "iid": 1431,
+        "name": "Cabal Therapy",
+        "handler": "manalinkeh_card_cabal_therapy",
+        "kind": "card"
+      }
+    },
+    "Conflagrate": {
+      "oracle": {
+        "oracle_id": "0de0bc10-9699-47f9-bb98-b5bac2063756",
+        "name": "Conflagrate",
+        "oracle_text": "Conflagrate deals X damage divided as you choose among any number of targets.\nFlashback—{R}{R}, Discard X cards. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{X}{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/160/conflagrate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8508,
+        "iid": 1903,
+        "name": "Conflagrate",
+        "handler": "manalinkeh_card_conflagrate",
+        "kind": "card"
+      }
+    },
+    "Devil's Play": {
+      "oracle": {
+        "oracle_id": "ee9f0b29-8a54-4cb8-8e2c-7bd67c2184ba",
+        "name": "Devil's Play",
+        "oracle_text": "Devil's Play deals X damage to any target.\nFlashback {X}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/138/devils-play?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11930,
+        "iid": 2493,
+        "name": "Devil's Play",
+        "handler": "manalinkeh_card_devils_play",
+        "kind": "card"
+      }
+    },
+    "Firecat Blitz": {
+      "oracle": {
+        "oracle_id": "8f262a8b-2553-45c9-b37f-218a5547fcff",
+        "name": "Firecat Blitz",
+        "oracle_text": "Create X 1/1 red Elemental Cat creature tokens with haste. Exile them at the beginning of the next end step.\nFlashback—{R}{R}, Sacrifice X Mountains. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{X}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jud/88/firecat-blitz?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5941,
+        "iid": 3426,
+        "name": "Firecat Blitz",
+        "handler": "manalinkeh_card_firecat_blitz",
+        "kind": "card"
+      }
+    },
+    "Flaming Gambit": {
+      "oracle": {
+        "oracle_id": "fab8c985-d7a9-41eb-9884-01128b97af5c",
+        "name": "Flaming Gambit",
+        "oracle_text": "Flaming Gambit deals X damage to target player or planeswalker. That player or that planeswalker's controller may choose a creature they control and have Flaming Gambit deal that damage to it instead.\nFlashback {X}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{X}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tor/98/flaming-gambit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5809,
+        "iid": 3483,
+        "name": "Flaming Gambit",
+        "handler": "manalinkeh_card_flaming_gambit",
+        "kind": "card"
+      }
+    },
+    "Flash of Insight": {
+      "oracle": {
+        "oracle_id": "9196c8dc-bca6-4c35-949e-8c14a699a41d",
+        "name": "Flash of Insight",
+        "oracle_text": "Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.\nFlashback—{1}{U}, Exile X blue cards from your graveyard. (You may cast this card from your graveyard for its flashback cost, then exile it. You can't exile Flash of Insight to pay for its own flashback cost.)",
+        "mana_cost": "{X}{1}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jud/40/flash-of-insight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5943,
+        "iid": 3490,
+        "name": "Flash of Insight",
+        "handler": "manalinkeh_card_flash_of_insight",
+        "kind": "card"
+      }
+    },
+    "Past in Flames": {
+      "oracle": {
+        "oracle_id": "37a18736-5fe2-4897-809b-013497bdd890",
+        "name": "Past in Flames",
+        "oracle_text": "Each instant and sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{3}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/105/past-in-flames?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12043,
+        "iid": 7024,
+        "name": "Past in Flames",
+        "handler": "manalinkeh_card_past_in_flames",
+        "kind": "card"
+      }
+    },
+    "Prismatic Strands": {
+      "oracle": {
+        "oracle_id": "8e414ad6-ba19-44a1-a291-2e420734a6dd",
+        "name": "Prismatic Strands",
+        "oracle_text": "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an untapped white creature you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/69/prismatic-strands?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5991,
+        "iid": 7393,
+        "name": "Prismatic Strands",
+        "handler": "manalinkeh_card_prismatic_strands",
+        "kind": "card"
+      }
+    },
+    "Recoup": {
+      "oracle": {
+        "oracle_id": "f80d151c-7489-4189-8c5b-6d2a730d238e",
+        "name": "Recoup",
+        "oracle_text": "Target sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (Mana cost includes color.)\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddk/63/recoup?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5670,
+        "iid": 7766,
+        "name": "Recoup",
+        "handler": "manalinkeh_card_recoup",
+        "kind": "card"
+      }
+    },
+    "Volley of Boulders": {
+      "oracle": {
+        "oracle_id": "47860e92-e86a-49f2-80e3-fd144de08b4d",
+        "name": "Volley of Boulders",
+        "oracle_text": "Volley of Boulders deals 6 damage divided as you choose among any number of targets.\nFlashback {R}{R}{R}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{8}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 9.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddi/73/volley-of-boulders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5750,
+        "iid": 10690,
+        "name": "Volley of Boulders",
+        "handler": "manalinkeh_card_volley_of_boulders",
+        "kind": "card"
+      }
+    },
+    "Call the Skybreaker": {
+      "oracle": {
+        "oracle_id": "a7213bef-0e9c-44e1-97cb-d1da0ef370bf",
+        "name": "Call the Skybreaker",
+        "oracle_text": "Create a 5/5 blue and red Elemental creature token with flying.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "mana_cost": "{5}{U/R}{U/R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Retrace"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ncc/333/call-the-skybreaker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9746,
+        "iid": 1449,
+        "name": "Call the Skybreaker",
+        "handler": "manalinkeh_card_card_call_the_skybreaker",
+        "kind": "card"
+      }
+    },
+    "Oona's Grace": {
+      "oracle": {
+        "oracle_id": "380e9992-b5d2-4fbe-a8c3-c37220846e0a",
+        "name": "Oona's Grace",
+        "oracle_text": "Target player draws a card.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Retrace"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/91/oonas-grace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9843,
+        "iid": 6825,
+        "name": "Oona's Grace",
+        "handler": "manalinkeh_card_oonas_grace",
+        "kind": "card"
+      }
+    },
+    "Spitting Image": {
+      "oracle": {
+        "oracle_id": "a30dee74-86e3-4888-980e-b22437fbbb66",
+        "name": "Spitting Image",
+        "oracle_text": "Create a token that's a copy of target creature.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "mana_cost": "{4}{G/U}{G/U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Retrace"
+        ],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/229/spitting-image?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9878,
+        "iid": 9226,
+        "name": "Spitting Image",
+        "handler": "manalinkeh_card_spitting_image",
+        "kind": "card"
+      }
+    },
+    "Worm Harvest": {
+      "oracle": {
+        "oracle_id": "b2223f1c-e607-43e0-86dd-5e3225330066",
+        "name": "Worm Harvest",
+        "oracle_text": "Create a 1/1 black and green Worm creature token for each land card in your graveyard.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "mana_cost": "{2}{B/G}{B/G}{B/G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Retrace"
+        ],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/194/worm-harvest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9907,
+        "iid": 11110,
+        "name": "Worm Harvest",
+        "handler": "manalinkeh_card_worm_harvest",
+        "kind": "card"
+      }
+    },
+    "Beacon Bolt": {
+      "oracle": {
+        "oracle_id": "884686dd-515c-4484-a324-e7d126903a42",
+        "name": "Beacon Bolt",
+        "oracle_text": "Beacon Bolt deals damage to target creature equal to the total number of instant and sorcery cards you own in exile and in your graveyard.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "mana_cost": "{1}{U}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/grn/154/beacon-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19291,
+        "iid": 19224,
+        "name": "Beacon Bolt",
+        "handler": "manalinkeh_card_beacon_bolt",
+        "kind": "card"
+      }
+    },
+    "Quasiduplicate": {
+      "oracle": {
+        "oracle_id": "76b709ae-5765-4b7a-99c9-89eade7c8cb8",
+        "name": "Quasiduplicate",
+        "oracle_text": "Create a token that's a copy of target creature you control.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/55/quasiduplicate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19462,
+        "iid": 19395,
+        "name": "Quasiduplicate",
+        "handler": "manalinkeh_card_quasiduplicate",
+        "kind": "card"
+      }
+    },
+    "Risk Factor": {
+      "oracle": {
+        "oracle_id": "7f61a2a6-2fe2-48ec-8e2e-74d147be0a0a",
+        "name": "Risk Factor",
+        "oracle_text": "Target opponent may have Risk Factor deal 4 damage to them. If that player doesn't, you draw three cards.\nJump-start (You may cast this card from your graveyard by discarding a card in addition to paying its other costs. Then exile this card.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Jump",
+          "Jump-start"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/grn/113/risk-factor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19474,
+        "iid": 19407,
+        "name": "Risk Factor",
+        "handler": "manalinkeh_card_risk_factor",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Alhammarret's Archive": {
+      "oracle": {
+        "oracle_id": "d5c4d36c-54b3-4149-906b-a57a670260fc",
+        "name": "Alhammarret's Archive",
+        "oracle_text": "If you would gain life, you gain twice that much life instead.\nIf you would draw a card except the first one you draw in each of your draw steps, draw two cards instead.",
+        "mana_cost": "{5}",
+        "type_line": "Legendary Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/233/alhammarrets-archive?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15075,
+        "iid": 11484,
+        "name": "Alhammarret's Archive",
+        "handler": "manalinkeh_card_alhammarrets_archive",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Dovescape": {
+      "oracle": {
+        "oracle_id": "d9f4af37-c85e-44ab-9fea-3c67e2f3cf27",
+        "name": "Dovescape",
+        "oracle_text": "({W/U} can be paid with either {W} or {U}.)\nWhenever a player casts a noncreature spell, counter that spell. That player creates X 1/1 white and blue Bird creature tokens with flying, where X is the spell's mana value.",
+        "mana_cost": "{3}{W/U}{W/U}{W/U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/143/dovescape?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8198,
+        "iid": 2659,
+        "name": "Dovescape",
+        "handler": "manalinkeh_card_dovescape",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Lava Dart": {
+      "oracle": {
+        "oracle_id": "e48891e3-30a2-4fc8-a858-cec33c6e4ab5",
+        "name": "Lava Dart",
+        "oracle_text": "Lava Dart deals 1 damage to any target.\nFlashback—Sacrifice a Mountain. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh1/134/lava-dart?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5967,
+        "iid": 5489,
+        "name": "Lava Dart",
+        "handler": "manalinkeh_card_lava_dart",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Squire": {
+      "oracle": {
+        "oracle_id": "aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1",
+        "name": "Squire",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/15/squire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 948,
+        "iid": 9275,
+        "name": "Squire",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Urza's Armor": {
+      "oracle": {
+        "oracle_id": "e5fa232a-c8f2-4532-88bf-60d1223181b0",
+        "name": "Urza's Armor",
+        "oracle_text": "If a source would deal damage to you, prevent 1 of that damage.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/318/urzas-armor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1179,
+        "iid": 10419,
+        "name": "Urza's Armor",
+        "handler": "manalinkeh_card_urzas_armor",
+        "kind": "card"
+      }
+    },
+    "Volcanic Island": {
+      "oracle": {
+        "oracle_id": "c718911c-c955-4eb9-9e16-be4bd49a4e4e",
+        "name": "Volcanic Island",
+        "oracle_text": "({T}: Add {U} or {R}.)",
+        "mana_cost": "",
+        "type_line": "Land — Island Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/324/volcanic-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 266,
+        "iid": 14,
+        "name": "Volcanic Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "runtime_tokens": {
+    "Bird": {
+      "registry": {
+        "csvid": 18696,
+        "iid": 1006,
+        "name": "Bird",
+        "handler": "manalinkeh_card_bird_token",
+        "kind": "card"
+      },
+      "pinned_oracle_record_present": true,
+      "expectations_from_primary_Oracle": true
+    },
+    "Elemental": {
+      "registry": {
+        "csvid": 18726,
+        "iid": 2926,
+        "name": "Elemental",
+        "handler": "manalinkeh_card_elemental_token",
+        "kind": "card"
+      },
+      "pinned_oracle_record_present": true,
+      "expectations_from_primary_Oracle": true
+    },
+    "Elemental Cat": {
+      "registry": {
+        "csvid": 18727,
+        "iid": 2929,
+        "name": "Elemental Cat",
+        "handler": "manalinkeh_card_elemental_cat",
+        "kind": "card"
+      },
+      "pinned_oracle_record_present": false,
+      "expectations_from_primary_Oracle": true
+    },
+    "Worm": {
+      "registry": {
+        "csvid": 18858,
+        "iid": 11109,
+        "name": "Worm",
+        "handler": "card_dummy",
+        "kind": "card"
+      },
+      "pinned_oracle_record_present": true,
+      "expectations_from_primary_Oracle": true
+    }
+  },
+  "runtime_effects": {
+    "rules": {
+      "csvid": 24922,
+      "iid": 8107,
+      "name": "#24922",
+      "handler": "manalinkeh_card_rules_engine",
+      "kind": "internal"
+    },
+    "permission": {
+      "csvid": 902,
+      "iid": 24873,
+      "name": "#902",
+      "handler": "manalinkeh_legacy_effect_activated",
+      "kind": "internal"
+    }
+  },
+  "held_branches": {
+    "Behavior.GraveyardAlternativeSpellPaymentsRecipe_5941_hand_0": {
+      "status": "held_driver_boundary",
+      "oracle_id": "8f262a8b-2553-45c9-b37f-218a5547fcff",
+      "oracle_expectation_preserved": true,
+      "expected_chosen_X": 1,
+      "expected_total_payment": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expected_tokens": 1,
+      "reason": "Native Firecat cc[1]=0 omits the required hand-X menu; callback only copies global x_value. Existing choose_x cannot perform a nonexistent request. No X0 substitution, prepayment or state injection is used.",
+      "original_decoded_body_sha256": "3fef092c8ef751e8f2a29e326cfb1a1803125e34096240e6c0c4ebebc0706df3",
+      "original_FULL_row_sha256": "33b944860730ab7fa5ab775e0be012cc36439b34bb6107751d28697891f3071a",
+      "original_canonical_scope": "out/wave9/batch011/authors/alternate-costs/pilot-pack/generated",
+      "original_capture": "out/wave9/batch011/preinstall/alt-pilot8-complement/native-001/Behavior.GraveyardAlternativeSpellPaymentsRecipe_5941_hand_0.json",
+      "original_capture_sha256": "3d66aa18de08018ac6420133ec5fba0bef4672bf0be4e18f2cbc84f908463bcd",
+      "source_pins": {
+        "src/magic/src/carddata.c": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
+        "src/manalinkeh/cards/judgement.c": "1b67fc18e8fbc506911d9c68d12ec51980aad0560c5b4edde84a7fc48b4e3b69",
+        "src/manalinkeh/functions/engine.c": "79787dd451911f461cf2ed1c1d022662a1c863064762447a76120c3252c9c9dc",
+        "src/manalinkeh/functions/functions.c": "eccbff443c0fbb181dbca4a0d7b1245eab3f72c62f52ffd798a2a6a19e835d0d",
+        "src/magic/tests/duel/duel_test_api.c": "a50924bb69a448209fa25b22357ba2cc414c7a08ab96a99504af8c0cd9ab75f8"
+      }
+    },
+    "Behavior.GraveyardAlternativeSpellPaymentsRecipe_5941_hand_1": {
+      "status": "held_driver_boundary",
+      "oracle_id": "8f262a8b-2553-45c9-b37f-218a5547fcff",
+      "oracle_expectation_preserved": true,
+      "expected_chosen_X": 1,
+      "expected_total_payment": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expected_tokens": 1,
+      "reason": "Native Firecat cc[1]=0 omits the required hand-X menu; callback only copies global x_value. Existing choose_x cannot perform a nonexistent request. No X0 substitution, prepayment or state injection is used.",
+      "original_decoded_body_sha256": "9e95cf70599c845bc3ab2502c61af256acea549286c6510c113f622fa173665a",
+      "original_FULL_row_sha256": "472aa2bf04ca664453485a1bfc83cab004c94b77bca17bcdec3f93159003a82c",
+      "original_canonical_scope": "out/wave9/batch011/authors/alternate-costs/pilot-pack/generated",
+      "original_capture": "out/wave9/batch011/preinstall/alt-pilot8-complement/native-001/Behavior.GraveyardAlternativeSpellPaymentsRecipe_5941_hand_1.json",
+      "original_capture_sha256": "b474739ca07300d35246e039f419ea666b439a357bd284f55fa3cf26015b182d",
+      "source_pins": {
+        "src/magic/src/carddata.c": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
+        "src/manalinkeh/cards/judgement.c": "1b67fc18e8fbc506911d9c68d12ec51980aad0560c5b4edde84a7fc48b4e3b69",
+        "src/manalinkeh/functions/engine.c": "79787dd451911f461cf2ed1c1d022662a1c863064762447a76120c3252c9c9dc",
+        "src/manalinkeh/functions/functions.c": "eccbff443c0fbb181dbca4a0d7b1245eab3f72c62f52ffd798a2a6a19e835d0d",
+        "src/magic/tests/duel/duel_test_api.c": "a50924bb69a448209fa25b22357ba2cc414c7a08ab96a99504af8c0cd9ab75f8"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 12945,
+  "card": "Forced Adaptation",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 12945,
+        "printed_cost": "{G}"
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of your upkeep, put a +1/+1 counter on enchanted creature.",
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "host_dies_0",
+        "aura_gone_0",
+        "combat_0",
+        "countered_0",
+        "own_1",
+        "foreign_1",
+        "host_dies_1",
+        "aura_gone_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

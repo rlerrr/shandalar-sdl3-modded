@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Corrosive Gale",
+  "csvid": 11584,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 11584,
+        "printed_cost": "{X}{G/P}",
+        "whole_clauses": [
+          "({G/P} can be paid with either {G} or 2 life.)",
+          "Corrosive Gale deals X damage to each creature with flying."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nCorrosive Gale deals X damage to each creature with flying.",
+      "variants": [
+        "paid_x_0",
+        "life_payment_0",
+        "paid_x_1",
+        "life_payment_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "life_unavailable_0",
+        "life_unavailable_1"
+      ]
+    }
+  ]
+}

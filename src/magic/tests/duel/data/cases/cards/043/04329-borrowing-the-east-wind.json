@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Borrowing the East Wind",
+  "csvid": 4329,
+  "recipes": [
+    {
+      "family": "global_x_damage_scope",
+      "version": 2,
+      "params": {
+        "csvid": 4329,
+        "scope": "horsemanship_and_players",
+        "printed_cost": "{X}{G}{G}",
+        "whole_clauses": [
+          "Borrowing the East Wind deals X damage to each creature with horsemanship and each player."
+        ]
+      },
+      "oracle_text": "Borrowing the East Wind deals X damage to each creature with horsemanship and each player.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "zero_0",
+        "zero_1",
+        "countered_0",
+        "countered_1",
+        "short_color_0",
+        "short_color_1",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

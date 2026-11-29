@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Mortuary",
+  "csvid": 3401,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3401,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Whenever a creature is put into your graveyard from the battlefield, put that card on top of your library.",
+      "variants": [
+        "actual_death_top_0",
+        "mirror_1",
+        "borrowed_owner_0",
+        "borrowed_owner_1",
+        "foreign_owned_0",
+        "foreign_owned_1",
+        "noncreature_0",
+        "noncreature_1",
+        "from_library_0",
+        "from_library_1",
+        "source_lost_0",
+        "source_lost_1",
+        "multiple_deaths_0",
+        "simultaneous_0",
+        "simultaneous_1",
+        "sacrifice_0",
+        "sacrifice_1"
+      ]
+    }
+  ]
+}

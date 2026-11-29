@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 17874,
+  "card": "Temp of the Damned",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 17874,
+        "printed_cost": "{2}{B}"
+      },
+      "oracle_text": "As this creature enters, roll a six-sided die. This creature enters with a number of funk counters on it equal to the result.\nAt the beginning of your upkeep, remove a funk counter from this creature. If you can't, sacrifice it.",
+      "variants": [
+        "roll_low_0",
+        "roll_high_0",
+        "opposing_upkeep_0",
+        "countered_0",
+        "opposing_upkeep_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

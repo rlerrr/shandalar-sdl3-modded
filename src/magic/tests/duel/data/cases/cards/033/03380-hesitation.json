@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Hesitation",
+  "csvid": 3380,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 3380,
+        "role": "hesitation",
+        "printed_mana_cost": "{1}{U}"
+      },
+      "oracle_text": "When a player casts a spell, sacrifice this enchantment and counter that spell.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "no_repeat_0",
+        "no_repeat_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

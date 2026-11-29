@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Dreamspoiler Witches",
+  "csvid": 9113,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "witches",
+        "csvid": 9113,
+        "printed": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever you cast a spell during an opponent's turn, you may have target creature get -1/-1 until end of turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "own_turn_0",
+        "own_turn_1",
+        "flying_0",
+        "flying_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

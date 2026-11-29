@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Prossh, Skyraider of Kher",
+  "csvid": 13634,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 13634,
+        "printed_mana": "{3}{B}{R}{G}",
+        "rules": "When you cast this spell, create X 0/1 red Kobold creature tokens named Kobolds of Kher Keep, where X is the amount of mana spent to cast it.\nFlying\nSacrifice another creature: Prossh gets +1/+0 until end of turn."
+      },
+      "oracle_text": "When you cast this spell, create X 0/1 red Kobold creature tokens named Kobolds of Kher Keep, where X is the amount of mana spent to cast it.\nFlying\nSacrifice another creature: Prossh gets +1/+0 until end of turn.",
+      "variants": [
+        "cast_six_0",
+        "cast_six_1",
+        "sacrifice_combat_0",
+        "sacrifice_combat_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

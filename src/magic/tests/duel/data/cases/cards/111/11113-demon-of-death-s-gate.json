@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 11113,
+  "card": "Demon of Death's Gate",
+  "recipes": [
+    {
+      "family": "hand_nonmana_creature_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 11113,
+        "model": "pay_six_life_and_sacrifice_three_black_creatures",
+        "printed_cost": "{6}{B}{B}{B}",
+        "base": [
+          6,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alternative_mana": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 6,
+        "power": "9",
+        "toughness": "9",
+        "keywords": [
+          "Flying",
+          "Trample"
+        ],
+        "oracle_text": "You may pay 6 life and sacrifice three black creatures rather than pay this spell's mana cost.\nFlying, trample"
+      },
+      "oracle_text": "You may pay 6 life and sacrifice three black creatures rather than pay this spell's mana cost.\nFlying, trample",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "counter_0",
+        "replay_0",
+        "fresh_attack_0",
+        "two_payers_0",
+        "wrong_payer_0",
+        "noncreature_payer_0",
+        "foe_payers_0",
+        "foreign_payers_0",
+        "trample_0",
+        "flight_ground_0"
+      ]
+    }
+  ]
+}

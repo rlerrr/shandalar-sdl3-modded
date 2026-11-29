@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Thornbite Staff",
+  "csvid": 9449,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 9449,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Equipped creature has \"{2}, {T}: This creature deals 1 damage to any target\" and \"Whenever a creature dies, untap this creature.\"\nWhenever a Shaman creature enters, you may attach this Equipment to it.\nEquip {4}",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "death_untap_0",
+        "death_untap_1",
+        "enemy_death_0",
+        "enemy_death_1",
+        "auto_own_0",
+        "auto_own_1",
+        "auto_enemy_0",
+        "auto_enemy_1",
+        "auto_decline_0",
+        "non_shaman_0",
+        "non_shaman_1",
+        "host_lifelink_0",
+        "host_lifelink_1"
+      ]
+    }
+  ]
+}

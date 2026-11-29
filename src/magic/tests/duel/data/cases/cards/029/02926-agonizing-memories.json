@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Agonizing Memories",
+  "csvid": 2926,
+  "recipes": [
+    {
+      "family": "hand_to_library_transition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2926,
+        "whole_clauses": [
+          "Look at target player's hand and choose two cards from it. Put them on top of that player's library in any order."
+        ],
+        "model": "actual_paid_hand_to_library_transition"
+      },
+      "oracle_text": "Look at target player's hand and choose two cards from it. Put them on top of that player's library in any order.",
+      "variants": [
+        "choose_two_0",
+        "choose_other_0",
+        "self_0",
+        "reverse_0",
+        "three_hand_0",
+        "one_0",
+        "empty_0",
+        "short_generic_0",
+        "wrong_color_0",
+        "countered_0",
+        "protected_0",
+        "late_shroud_0",
+        "replay_0",
+        "choose_two_1",
+        "choose_other_1",
+        "self_1",
+        "reverse_1",
+        "three_hand_1",
+        "one_1",
+        "empty_1",
+        "short_generic_1",
+        "wrong_color_1",
+        "countered_1",
+        "protected_1",
+        "late_shroud_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Gutter Grime",
+  "csvid": 11978,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11978,
+        "source_cost": "{4}{G}",
+        "whole_clauses": [
+          "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\""
+        ],
+        "model": "whole_death_reward_11978"
+      },
+      "oracle_text": "Whenever a nontoken creature you control dies, put a slime counter on this enchantment, then create a green Ooze creature token with \"This token's power and toughness are each equal to the number of slime counters on Gutter Grime.\"",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

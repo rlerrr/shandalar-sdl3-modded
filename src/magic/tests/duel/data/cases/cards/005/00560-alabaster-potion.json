@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Alabaster Potion",
+  "csvid": 560,
+  "recipes": [
+    {
+      "family": "modal_single_effect_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 560,
+        "source_cost": "{X}{W}{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target player gains X life.",
+          "• Prevent the next X damage that would be dealt to any target this turn."
+        ],
+        "model": "one_mode_actual_typed_cost_target_and_effect_boundary"
+      },
+      "oracle_text": "Choose one —\n• Target player gains X life.\n• Prevent the next X damage that would be dealt to any target this turn.",
+      "variants": [
+        "gain_own_0",
+        "gain_own_1",
+        "gain_foe_0",
+        "gain_foe_1",
+        "xzero_0",
+        "xzero_1",
+        "prevent_player_0",
+        "prevent_player_1",
+        "prevent_creature_0",
+        "prevent_creature_1",
+        "prevent_walker_0",
+        "prevent_walker_1",
+        "carry_0",
+        "carry_1",
+        "expiry_0",
+        "expiry_1",
+        "proactive_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 10495,
+  "card": "Archmage Ascension",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 10495,
+        "printed_cost": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "At the beginning of each end step, if you drew two or more cards this turn, you may put a quest counter on this enchantment.\nAs long as this enchantment has six or more quest counters on it, if you would draw a card, you may instead search your library for a card, put that card into your hand, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each end step, if you drew two or more cards this turn, you may put a quest counter on this enchantment.\nAs long as this enchantment has six or more quest counters on it, if you would draw a card, you may instead search your library for a card, put that card into your hand, then shuffle.",
+      "variants": [
+        "two_draws_0",
+        "two_draws_1",
+        "one_draw_0",
+        "one_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "offturn_two_0",
+        "offturn_two_1",
+        "quest5_0",
+        "quest5_1",
+        "replace_0",
+        "replace_1",
+        "decline_replacement_0",
+        "remove_quests_0",
+        "remove_quests_1",
+        "decline_counter_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

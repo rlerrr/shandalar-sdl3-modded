@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10498,
+  "card": "Arrow Volley Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10498,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "If four or more creatures are attacking, you may pay {1}{W} rather than pay this spell's mana cost.\nArrow Volley Trap deals 5 damage divided as you choose among any number of target attacking creatures.",
+        "keywords": []
+      },
+      "oracle_text": "If four or more creatures are attacking, you may pay {1}{W} rather than pay this spell's mana cost.\nArrow Volley Trap deals 5 damage divided as you choose among any number of target attacking creatures.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "three_attackers_0",
+        "three_attackers_1",
+        "own_attackers_0",
+        "own_attackers_1",
+        "split_0",
+        "split_1"
+      ]
+    }
+  ]
+}

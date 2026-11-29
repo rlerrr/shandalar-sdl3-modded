@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Aetherplasm",
+  "csvid": 8021,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8021,
+        "mana_cost": "{2}{U}{U}",
+        "mechanism": "block_owner_return_hand_replacement"
+      },
+      "oracle_text": "Whenever this creature blocks a creature, you may return this creature to its owner's hand. If you do, you may put a creature card from your hand onto the battlefield blocking that creature.",
+      "variants": [
+        "replace_0",
+        "replace_1",
+        "return_only_0",
+        "return_only_1",
+        "decline_0",
+        "decline_1",
+        "unblocked_0",
+        "unblocked_1",
+        "other_block_0",
+        "other_block_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

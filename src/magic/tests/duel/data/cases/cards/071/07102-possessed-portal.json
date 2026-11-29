@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 7102,
+  "card": "Possessed Portal",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 7102,
+        "printed_cost": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If a player would draw a card, that player skips that draw instead.\nAt the beginning of each end step, each player sacrifices a permanent of their choice unless they discard a card.",
+        "keywords": []
+      },
+      "oracle_text": "If a player would draw a card, that player skips that draw instead.\nAt the beginning of each end step, each player sacrifices a permanent of their choice unless they discard a card.",
+      "variants": [
+        "discard_both_0",
+        "discard_both_1",
+        "sacrifice_both_0",
+        "sacrifice_both_1",
+        "draw_own_0",
+        "draw_own_1",
+        "draw_foe_0",
+        "draw_foe_1",
+        "removed_0",
+        "removed_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

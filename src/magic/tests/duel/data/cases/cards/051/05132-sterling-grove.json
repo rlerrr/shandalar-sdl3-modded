@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 5132,
+  "card": "Sterling Grove",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 5132,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "oracle_text": "Other enchantments you control have shroud. (They can't be the targets of spells or abilities.)\n{1}, Sacrifice this enchantment: Search your library for an enchantment card, reveal it, then shuffle and put that card on top.",
+        "keywords": []
+      },
+      "oracle_text": "Other enchantments you control have shroud. (They can't be the targets of spells or abilities.)\n{1}, Sacrifice this enchantment: Search your library for an enchantment card, reveal it, then shuffle and put that card on top.",
+      "variants": [
+        "search_top_0",
+        "search_top_1",
+        "decline_0",
+        "decline_1",
+        "shroud_0",
+        "shroud_1",
+        "self_target_0",
+        "self_target_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

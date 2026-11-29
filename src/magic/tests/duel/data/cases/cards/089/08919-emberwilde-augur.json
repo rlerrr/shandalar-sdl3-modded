@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Emberwilde Augur",
+  "csvid": 8919,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 8919,
+        "printed_mana": "{1}{R}",
+        "rules": "Sacrifice this creature: It deals 3 damage to target player or planeswalker. Activate only during your upkeep."
+      },
+      "oracle_text": "Sacrifice this creature: It deals 3 damage to target player or planeswalker. Activate only during your upkeep.",
+      "variants": [
+        "opponent_player_0",
+        "opponent_player_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "main_guard_0",
+        "main_guard_1",
+        "opposing_upkeep_0",
+        "opposing_upkeep_1",
+        "creature_guard_0",
+        "creature_guard_1",
+        "tapped_upkeep_0",
+        "tapped_upkeep_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Cao Cao, Lord of Wei",
+  "csvid": 4269,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4269,
+        "printed_mana": "{3}{B}{B}",
+        "rules": "{T}: Target opponent discards two cards. Activate only during your turn, before attackers are declared."
+      },
+      "oracle_text": "{T}: Target opponent discards two cards. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "two_cards_0",
+        "two_cards_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_0",
+        "empty_1",
+        "fresh_guard_0",
+        "fresh_guard_1",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "after_attackers_0",
+        "after_attackers_1"
+      ]
+    }
+  ]
+}

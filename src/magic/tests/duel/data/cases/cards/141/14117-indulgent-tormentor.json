@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Indulgent Tormentor",
+  "csvid": 14117,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 14117,
+        "printed_mana": "{3}{B}{B}",
+        "rules": "Flying\nAt the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of their choice or pays 3 life."
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, draw a card unless target opponent sacrifices a creature of their choice or pays 3 life.",
+      "variants": [
+        "draw_flying_0",
+        "draw_flying_1",
+        "opponent_life_0",
+        "opponent_life_1",
+        "opponent_creature_0",
+        "opponent_creature_1"
+      ]
+    }
+  ]
+}

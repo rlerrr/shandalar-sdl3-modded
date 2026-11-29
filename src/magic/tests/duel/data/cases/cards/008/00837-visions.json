@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Visions",
+  "csvid": 837,
+  "recipes": [
+    {
+      "family": "library_prefix_ordering_spells",
+      "version": 2,
+      "params": {
+        "csvid": 837,
+        "source_cost": "{W}",
+        "whole_clauses": [
+          "Look at the top five cards of target player's library. You may then have that player shuffle that library."
+        ],
+        "model": "real_bounded_library_prefix_order_selection_and_printed_riders"
+      },
+      "oracle_text": "Look at the top five cards of target player's library. You may then have that player shuffle that library.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "enemy_0",
+        "enemy_1",
+        "shuffle_0",
+        "shuffle_1",
+        "enemy_shuffle_0",
+        "enemy_shuffle_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

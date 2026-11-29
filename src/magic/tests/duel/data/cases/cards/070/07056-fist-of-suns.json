@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 7056,
+  "card": "Fist of Suns",
+  "recipes": [
+    {
+      "family": "global_spell_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7056,
+        "model": "controller_WUBRG",
+        "printed_cost": "{3}",
+        "base": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+        "keywords": []
+      },
+      "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay the mana cost for spells you cast.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "normal_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "empty_0",
+        "wrong_color_0",
+        "wrong_color_1",
+        "opponent_0",
+        "land_only_0",
+        "target_0",
+        "no_target_0",
+        "offturn_instant_0"
+      ]
+    }
+  ]
+}

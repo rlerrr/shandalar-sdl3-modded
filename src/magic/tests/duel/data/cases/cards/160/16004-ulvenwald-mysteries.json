@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ulvenwald Mysteries",
+  "csvid": 16004,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 16004,
+        "printed_mana": "{2}{G}",
+        "rules": "Whenever a nontoken creature you control dies, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, create a 1/1 white Human Soldier creature token."
+      },
+      "oracle_text": "Whenever a nontoken creature you control dies, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, create a 1/1 white Human Soldier creature token.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "enemy_death_0",
+        "enemy_death_1",
+        "foreign_death_0",
+        "foreign_death_1",
+        "token_second_0",
+        "token_second_1"
+      ]
+    }
+  ]
+}

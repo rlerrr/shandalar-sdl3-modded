@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Isolation Cell",
+  "csvid": 11622,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 11622,
+        "role": "isolation",
+        "printed_mana_cost": "{4}"
+      },
+      "oracle_text": "Whenever an opponent casts a creature spell, that player loses 2 life unless they pay {2}.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "own_spell_0",
+        "own_spell_1",
+        "noncreature_0",
+        "noncreature_1",
+        "damage_guard_0",
+        "damage_guard_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

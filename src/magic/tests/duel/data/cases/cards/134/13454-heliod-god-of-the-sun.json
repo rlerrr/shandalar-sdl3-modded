@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Heliod, God of the Sun",
+  "csvid": 13454,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 13454,
+        "mana_cost": "{3}{W}",
+        "token": {
+          "name": "Cleric",
+          "power": 2,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Cleric",
+          "enchantment": true,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to white is less than five, Heliod isn't a creature. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nOther creatures you control have vigilance.\n{2}{W}{W}: Create a 2/1 white Cleric enchantment creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "vigilance_0",
+        "vigilance_1",
+        "high_devotion_0",
+        "high_devotion_1",
+        "indestructible_0",
+        "indestructible_1",
+        "token_enchantment_0",
+        "token_enchantment_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

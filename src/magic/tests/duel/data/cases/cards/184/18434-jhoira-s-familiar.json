@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 18434,
+  "card": "Jhoira's Familiar",
+  "recipes": [
+    {
+      "family": "qualified_spell_cost_reducer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18434,
+        "model": "own_historic_union_minus1_with_Flying",
+        "cost": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Flying\nHistoric spells you cast cost {1} less to cast. (Artifacts, legendaries, and Sagas are historic.)",
+        "keywords": [
+          "Flying"
+        ],
+        "type_line": "Artifact Creature — Bird",
+        "power": "2",
+        "toughness": "2"
+      },
+      "oracle_text": "Flying\nHistoric spells you cast cost {1} less to cast. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "opponent_0",
+        "opponent_1",
+        "unrelated_0",
+        "unrelated_1",
+        "removed_0",
+        "removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "legend_0",
+        "legend_1",
+        "saga_0",
+        "saga_1",
+        "both_historic_0",
+        "both_historic_1",
+        "floor_0",
+        "floor_1",
+        "stacked_0",
+        "activation_0"
+      ]
+    }
+  ]
+}

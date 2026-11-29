@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Task Force",
+  "csvid": 4628,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 4628,
+        "mana_cost": "{2}{W}",
+        "printed_type": "Creature — Human Rebel",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Whenever this creature becomes the target of a spell or ability, it gets +0/+3 until end of turn.",
+      "variants": [
+        "own_first_0",
+        "own_first_1",
+        "foe_first_0",
+        "foe_first_1",
+        "ability_0",
+        "ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "other_creature_0",
+        "other_creature_1",
+        "repeat_0",
+        "repeat_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

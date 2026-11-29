@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Cauldron Dance",
+  "csvid": 4960,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 4960,
+        "kind": "combat_dual",
+        "printed_cost": "{4}{B}{R}",
+        "control_payment": [
+          4,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "clauses": [
+          "Cast this spell only during combat.\nReturn target creature card from your graveyard to the battlefield. That creature gains haste. Return it to your hand at the beginning of the next end step.\nYou may put a creature card from your hand onto the battlefield. That creature gains haste. Its controller sacrifices it at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Cast this spell only during combat.\nReturn target creature card from your graveyard to the battlefield. That creature gains haste. Return it to your hand at the beginning of the next end step.\nYou may put a creature card from your hand onto the battlefield. That creature gains haste. Its controller sacrifices it at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "decline_hand_0",
+        "no_hand_0",
+        "no_hand_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Grim Poppet",
+  "csvid": 9557,
+  "recipes": [
+    {
+      "family": "negative_counter_entry_activations",
+      "version": 2,
+      "params": {
+        "csvid": 9557,
+        "printed_cost": "{7}",
+        "whole_clauses": [
+          "This creature enters with three -1/-1 counters on it.",
+          "Remove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature."
+        ],
+        "effect": "move_minus",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature enters with three -1/-1 counters on it.\nRemove a -1/-1 counter from this creature: Put a -1/-1 counter on another target creature.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "source_removed_pending_0",
+        "source_removed_pending_1",
+        "deplete_0",
+        "deplete_1",
+        "own_target_0",
+        "own_target_1",
+        "self_target_illegal_0",
+        "self_target_illegal_1",
+        "probe_artifact_0",
+        "probe_artifact_1",
+        "probe_shroud_0",
+        "probe_shroud_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

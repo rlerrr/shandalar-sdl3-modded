@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Karn, Silver Golem",
+  "csvid": 3813,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 3813,
+        "mana_cost": "{5}",
+        "mechanism": "contact_stats_artifact_animation"
+      },
+      "oracle_text": "Whenever Karn blocks or becomes blocked, it gets -4/+4 until end of turn.\n{1}: Target noncreature artifact becomes an artifact creature with power and toughness each equal to its mana value until end of turn.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "blocking_0",
+        "blocking_1",
+        "unblocked_0",
+        "unblocked_1",
+        "animate_own_0",
+        "animate_own_1",
+        "animate_foreign_0",
+        "animate_foreign_1",
+        "animate_zero_0",
+        "animate_zero_1",
+        "scope_0",
+        "scope_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

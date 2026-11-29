@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Wanderlust",
+  "csvid": 276,
+  "recipes": [
+    {
+      "family": "aura_upkeep_and_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 276,
+        "printed_cost": "{2}{G}",
+        "model": "creature_controller_upkeep_damage"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "first_upkeep_0",
+        "foreign_upkeep_0",
+        "opposing_upkeep_0",
+        "two_upkeeps_0",
+        "prevented_upkeep_0",
+        "tapped_not_upkeep_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "first_upkeep_1",
+        "foreign_upkeep_1",
+        "opposing_upkeep_1",
+        "two_upkeeps_1",
+        "prevented_upkeep_1",
+        "tapped_not_upkeep_1"
+      ],
+      "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, this Aura deals 1 damage to that player."
+    }
+  ]
+}

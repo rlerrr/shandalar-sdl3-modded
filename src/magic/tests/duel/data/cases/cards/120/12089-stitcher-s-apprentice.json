@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Stitcher's Apprentice",
+  "csvid": 12089,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 12089,
+        "mana_cost": "{1}{U}",
+        "token": {
+          "name": "Homunculus",
+          "power": 2,
+          "toughness": 2,
+          "color": 4,
+          "artifact": false,
+          "subtype": "Homunculus"
+        }
+      },
+      "oracle_text": "{1}{U}, {T}: Create a 2/2 blue Homunculus creature token, then sacrifice a creature.",
+      "variants": [
+        "keep_token_0",
+        "keep_token_1",
+        "sac_token_0",
+        "sac_token_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

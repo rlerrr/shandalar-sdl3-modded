@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Demonic Collusion",
+  "csvid": 8519,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 8519,
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Buyback—Discard two cards. (You may discard two cards in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nSearch your library for a card, put that card into your hand, then shuffle.",
+      "variants": [
+        "normal_creature_0",
+        "normal_creature_1",
+        "normal_noncreature_0",
+        "normal_noncreature_1",
+        "buyback_0",
+        "buyback_1",
+        "buyback_noncreature_0",
+        "buyback_noncreature_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_normal_0",
+        "countered_normal_1",
+        "countered_buyback_0",
+        "countered_buyback_1"
+      ]
+    }
+  ]
+}

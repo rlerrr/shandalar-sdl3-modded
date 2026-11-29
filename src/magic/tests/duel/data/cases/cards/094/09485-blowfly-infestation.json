@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Blowfly Infestation",
+  "csvid": 9485,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9485,
+        "source_cost": "{2}{B}",
+        "whole_clauses": [
+          "Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature."
+        ],
+        "model": "whole_death_reward_9485"
+      },
+      "oracle_text": "Whenever a creature dies, if it had a -1/-1 counter on it, put a -1/-1 counter on target creature.",
+      "variants": [
+        "countered_0",
+        "countered_1",
+        "uncountered_0",
+        "uncountered_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

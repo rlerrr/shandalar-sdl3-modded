@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Bullwhip",
+  "csvid": 3343,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3343,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{2}, {T}: This artifact deals 1 damage to target creature. That creature attacks this turn if able.",
+      "variants": [
+        "own_required_0",
+        "own_required_1",
+        "enemy_required_0",
+        "enemy_required_1",
+        "tapped_target_0",
+        "tapped_target_1",
+        "fresh_target_0",
+        "fresh_target_1",
+        "expires_0",
+        "expires_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

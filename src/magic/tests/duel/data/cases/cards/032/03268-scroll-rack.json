@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Scroll Rack",
+  "csvid": 3268,
+  "recipes": [
+    {
+      "family": "hand_exile_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3268,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.",
+      "variants": [
+        "exchange_0",
+        "exchange_1",
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "put_not_draw_0",
+        "put_not_draw_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

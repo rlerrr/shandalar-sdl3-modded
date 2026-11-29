@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Wild Research",
+  "csvid": 5456,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 5456,
+        "printed_mana": "{2}{R}",
+        "rules": "{1}{W}: Search your library for an enchantment card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.\n{1}{U}: Search your library for an instant card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle."
+      },
+      "oracle_text": "{1}{W}: Search your library for an enchantment card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.\n{1}{U}: Search your library for an instant card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.",
+      "variants": [
+        "enchantment_0",
+        "enchantment_1",
+        "instant_0",
+        "instant_1",
+        "wrong_resource_0",
+        "wrong_resource_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Nebuchadnezzar",
+  "csvid": 731,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 731,
+        "printed_mana": "{3}{U}{B}",
+        "rules": "{X}, {T}: Choose a card name. Target opponent reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way. Activate only during your turn."
+      },
+      "oracle_text": "{X}, {T}: Choose a card name. Target opponent reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way. Activate only during your turn.",
+      "variants": [
+        "named_match_0",
+        "named_miss_0",
+        "zero_0",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "fresh_guard_0",
+        "fresh_guard_1",
+        "replay_0"
+      ]
+    }
+  ]
+}

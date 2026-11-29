@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Psionic Sliver",
+  "csvid": 8641,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 8641,
+        "cost": [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "All Sliver creatures have \"{T}: This creature deals 2 damage to any target and 3 damage to itself.\"",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "survive_self_0",
+        "survive_self_1",
+        "enemy_grant_0",
+        "enemy_grant_1",
+        "sick_0",
+        "sick_1",
+        "tapped_0",
+        "tapped_1",
+        "provider_removed_0",
+        "provider_removed_1"
+      ]
+    }
+  ]
+}

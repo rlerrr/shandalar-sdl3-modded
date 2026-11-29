@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 8508,
+  "card": "Conflagrate",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8508,
+        "printed_cost": "{X}{X}{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Conflagrate deals X damage divided as you choose among any number of targets.\nFlashback—{R}{R}, Discard X cards. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Conflagrate deals X damage divided as you choose among any number of targets.\nFlashback—{R}{R}, Discard X cards. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "split_0",
+        "split_1",
+        "zero_hand_0",
+        "zero_hand_1",
+        "zero_grave_0",
+        "zero_grave_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "walker_0",
+        "walker_1",
+        "hand_countered_0",
+        "hand_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Doublecast",
+  "csvid": 18908,
+  "recipes": [
+    {
+      "family": "instant_sorcery_copy_effects",
+      "version": 2,
+      "params": {
+        "csvid": 18908,
+        "source_cost": "{R}{R}",
+        "whole_clauses": [
+          "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy."
+        ],
+        "model": "real_paid_parent_copy_roles_and_effects"
+      },
+      "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+      "variants": [
+        "next_only_0",
+        "sorcery_first_0",
+        "foreign_first_0",
+        "nonqualifying_0",
+        "expiry_0",
+        "layered_0",
+        "source_countered_0",
+        "short_color_0",
+        "replay_0",
+        "sorcery_first_1",
+        "foreign_first_1",
+        "nonqualifying_1",
+        "expiry_1",
+        "layered_1",
+        "source_countered_1",
+        "short_color_1",
+        "replay_1",
+        "next_only_1"
+      ]
+    }
+  ]
+}

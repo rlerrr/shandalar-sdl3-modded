@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Windreader Sphinx",
+  "csvid": 13360,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13360,
+        "mana_cost": "{5}{U}{U}",
+        "keywords": [
+          "Flying"
+        ],
+        "mechanism": "audited_13360"
+      },
+      "oracle_text": "Flying\nWhenever a creature with flying attacks, you may draw a card.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "source_flying_0",
+        "source_flying_1",
+        "foe_0",
+        "foe_1",
+        "two_flyers_0",
+        "two_flyers_1",
+        "ground_0",
+        "ground_1",
+        "decline_0",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

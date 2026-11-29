@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Borborygmos",
+  "csvid": 8029,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8029,
+        "cost": [
+          3,
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Trample\nWhenever Borborygmos deals combat damage to a player, put a +1/+1 counter on each creature you control.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "trample_0",
+        "trample_1",
+        "fully_blocked_0",
+        "fully_blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

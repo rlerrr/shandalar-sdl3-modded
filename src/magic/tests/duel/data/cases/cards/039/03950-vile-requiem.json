@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 3950,
+  "card": "Vile Requiem",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3950,
+        "printed_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{1}{B}, Sacrifice this enchantment: Destroy up to X target nonblack creatures, where X is the number of verse counters on this enchantment. They can't be regenerated.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_split_0",
+        "one_of_two_0",
+        "regeneration_0",
+        "no_mana_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_split_1",
+        "one_of_two_1",
+        "regeneration_1",
+        "no_mana_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Nature's Chosen",
+  "csvid": 2322,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2322,
+        "oracle_cost": "{G}",
+        "clauses": [
+          "Enchant creature you control",
+          "{0}: Untap enchanted creature. Activate only during your turn and only once each turn.",
+          "Tap enchanted creature: Untap target artifact, creature, or land. Activate only if enchanted creature is white and untapped and only once each turn."
+        ],
+        "model": "white_host_and_independent_once_limits"
+      },
+      "oracle_text": "Enchant creature you control\n{0}: Untap enchanted creature. Activate only during your turn and only once each turn.\nTap enchanted creature: Untap target artifact, creature, or land. Activate only if enchanted creature is white and untapped and only once each turn.",
+      "variants": [
+        "host_untap_0",
+        "host_untap_1",
+        "host_once_0",
+        "host_once_1",
+        "host_reset_0",
+        "host_reset_1",
+        "tap_white_0",
+        "tap_white_1",
+        "tap_tapped_0",
+        "tap_tapped_1",
+        "offturn_nonwhite_0",
+        "offturn_nonwhite_1",
+        "host_lost_0",
+        "host_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

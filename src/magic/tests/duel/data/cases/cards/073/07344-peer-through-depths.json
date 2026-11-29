@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Peer Through Depths",
+  "csvid": 7344,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 7344,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Look at the top five cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "instant_0",
+        "instant_1",
+        "sorcery_0",
+        "sorcery_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "short_0",
+        "short_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

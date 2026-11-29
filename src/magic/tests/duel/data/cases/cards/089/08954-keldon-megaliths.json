@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Keldon Megaliths",
+  "csvid": 8954,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 8954
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {R}.\nHellbent — {1}{R}, {T}: This land deals 1 damage to any target. Activate only if you have no cards in hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "hand_nonempty_0",
+        "hand_nonempty_1",
+        "entry_tapped_0",
+        "entry_tapped_1"
+      ]
+    }
+  ]
+}

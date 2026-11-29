@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Haunting Echoes",
+  "csvid": 5577,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5577,
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Exile all cards from target player's graveyard other than basic land cards. For each card exiled this way, search that player's library for all cards with the same name as that card and exile them. Then that player shuffles.",
+      "variants": [
+        "manual_matching_0",
+        "manual_decline_0",
+        "manual_multiple_names_0",
+        "automatic_no_matches_0",
+        "automatic_no_matches_1",
+        "automatic_basic_only_0",
+        "automatic_basic_only_1",
+        "automatic_multiple_names_0",
+        "automatic_multiple_names_1",
+        "own_target_0",
+        "own_target_1",
+        "nonbasic_land_0",
+        "nonbasic_land_1",
+        "countered_0",
+        "countered_1",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1",
+        "short_fee_0",
+        "short_fee_1",
+        "grave_empty_0",
+        "grave_empty_1",
+        "empty_library_0",
+        "empty_library_1"
+      ]
+    }
+  ]
+}

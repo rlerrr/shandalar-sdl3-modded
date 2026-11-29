@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Idle Thoughts",
+  "csvid": 9808,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9808,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "{2}: Draw a card if you have no cards in hand.",
+      "variants": [
+        "empty_hand_0",
+        "empty_hand_1",
+        "nonempty_hand_0",
+        "nonempty_hand_1",
+        "pending_draw_0",
+        "pending_draw_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

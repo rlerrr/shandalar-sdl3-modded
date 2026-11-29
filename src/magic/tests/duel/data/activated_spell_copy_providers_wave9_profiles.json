@@ -1,0 +1,619 @@
+{
+  "sources": {
+    "Izzet Guildmage": {
+      "oracle": {
+        "oracle_id": "34778e85-cd02-40c8-855c-4f4529aa458b",
+        "name": "Izzet Guildmage",
+        "oracle_text": "({U/R} can be paid with either {U} or {R}.)\n{2}{U}: Copy target instant spell you control with mana value 2 or less. You may choose new targets for the copy.\n{2}{R}: Copy target sorcery spell you control with mana value 2 or less. You may choose new targets for the copy.",
+        "mana_cost": "{U/R}{U/R}",
+        "type_line": "Creature \u2014 Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/191/izzet-guildmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8078,
+        "iid": 4991,
+        "name": "Izzet Guildmage",
+        "handler": "manalinkeh_card_izzet_guildmage",
+        "kind": "card"
+      }
+    },
+    "Mirror Sheen": {
+      "oracle": {
+        "oracle_id": "d6494704-54b2-4c80-acb4-184c9815c5f3",
+        "name": "Mirror Sheen",
+        "oracle_text": "{1}{U/R}{U/R}: Copy target instant or sorcery spell that targets you. You may choose new targets for the copy.",
+        "mana_cost": "{1}{U/R}{U/R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/105/mirror-sheen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9825,
+        "iid": 6198,
+        "name": "Mirror Sheen",
+        "handler": "manalinkeh_card_mirror_sheen",
+        "kind": "card"
+      }
+    },
+    "Dual Casting": {
+      "oracle": {
+        "oracle_id": "4d22b01b-63dd-4698-a221-0acaefb2000b",
+        "name": "Dual Casting",
+        "oracle_text": "Enchant creature\nEnchanted creature has \"{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\"",
+        "mana_cost": "{1}{R}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/133/dual-casting?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12358,
+        "iid": 2797,
+        "name": "Dual Casting",
+        "handler": "manalinkeh_card_dual_casting",
+        "kind": "card"
+      }
+    },
+    "Meletis Charlatan": {
+      "oracle": {
+        "oracle_id": "11dfe74c-bc8e-4d58-b526-41ea5b409135",
+        "name": "Meletis Charlatan",
+        "oracle_text": "{2}{U}, {T}: The controller of target instant or sorcery spell copies it. That player may choose new targets for the copy.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Human Wizard",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ths/54/meletis-charlatan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13483,
+        "iid": 6013,
+        "name": "Meletis Charlatan",
+        "handler": "manalinkeh_card_meletis_charlatan",
+        "kind": "card"
+      }
+    },
+    "Sigil Tracer": {
+      "oracle": {
+        "oracle_id": "532ff38d-bf52-4e99-bf1c-254074e4d625",
+        "name": "Sigil Tracer",
+        "oracle_text": "{1}{U}, Tap two untapped Wizards you control: Copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Creature \u2014 Merfolk Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/49/sigil-tracer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9432,
+        "iid": 8725,
+        "name": "Sigil Tracer",
+        "handler": "manalinkeh_card_sigil_tracer",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Fugitive Wizard": {
+      "oracle": {
+        "oracle_id": "381fa2a9-69fc-4558-a0ac-fb99c6f8d77f",
+        "name": "Fugitive Wizard",
+        "oracle_text": "",
+        "mana_cost": "{U}",
+        "type_line": "Creature \u2014 Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/56/fugitive-wizard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1040,
+        "iid": 3669,
+        "name": "Fugitive Wizard",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Disintegrate": {
+      "oracle": {
+        "oracle_id": "92d6af2f-728e-4e41-87cb-5c90878a2f2f",
+        "name": "Disintegrate",
+        "oracle_text": "Disintegrate deals X damage to any target. If it's a creature, it can't be regenerated this turn, and if it would die this turn, exile it instead.",
+        "mana_cost": "{X}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/58/disintegrate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 65,
+        "iid": 2578,
+        "name": "Disintegrate",
+        "handler": "manalinkeh_card_disintegrate",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Lava Spike": {
+      "oracle": {
+        "oracle_id": "2837888c-bfa8-4955-9334-0605ad409f7e",
+        "name": "Lava Spike",
+        "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker.",
+        "mana_cost": "{R}",
+        "type_line": "Sorcery \u2014 Arcane",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/136/lava-spike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1290,
+        "iid": 5491,
+        "name": "Lava Spike",
+        "handler": "manalinkeh_card_lava_spike",
+        "kind": "card"
+      }
+    },
+    "Lightning Strike": {
+      "oracle": {
+        "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+        "name": "Lightning Strike",
+        "oracle_text": "Lightning Strike deals 3 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/142/lightning-strike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13477,
+        "iid": 5610,
+        "name": "Lightning Strike",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Night's Whisper": {
+      "oracle": {
+        "oracle_id": "7ffae8f8-3006-4969-a339-6d30678f87ea",
+        "name": "Night's Whisper",
+        "oracle_text": "You draw two cards and lose 2 life.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/189/nights-whisper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1589,
+        "iid": 6602,
+        "name": "Night's Whisper",
+        "handler": "manalinkeh_card_nights_whispers",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "8078": {
+      "clauses": [
+        "Actual paid hybridUU,RR and mixedUR source cast. Source is2/2 Human Wizard, with two independently printed activated modes. No tap symbol: fresh source may activate.",
+        "Own Instant MV<=2 costs2U; own Sorcery MV<=2 costs2R. Real Lightning Strike(MV2)/Sign in Blood(MV2) give exact boundary; Shock/Lava Spike give simple controls; Divination(MV3), opposing spell, wrong type and wrong-colored/short generic pools give genuine actual admission negatives. Source uses explicit counterspell definitions and CMC_LESSER_OR_EQUAL2.",
+        "Copy for source controller, choose actual new target, unchanged free-copy mana, physical original/source owners, same-target and retarget, target-left native priority, source removal, cleanup and replay."
+      ],
+      "positive_control": "ActualRR source cast on own main; actual paid own Shock parent announced; activate_response source pays2U, offered copied Shock chooses opponent; resolve_response original+activation yields two hits, source remains untapped. Sorcery mode is a separate legal-main scene.",
+      "protocol_limits": [
+        "Hybrid menus are offered-only. Keep exact printed costs and independent leftover pools; no generic offturn-Sorcery negative."
+      ]
+    },
+    "9825": {
+      "clauses": [
+        "Actual hybrid permanent cast1UU/1RR/mixed, and hybrid activation1UU/1RR/mixed; printed no tap/sickness requirement.",
+        "Real pending own or opposing Instant/Sorcery must target source controller. Opposing Shock->you is positive; Shock->opponent/creature and untargeted Divination are negatives. Actual five-argument target_is_targeting_mirror_sheen_player predicate is already ABI-compatible; source calls activate_twincast and real hybrid charge.",
+        "Copy controller is source controller independent of original caster. Copied retarget/life and source/parent owner zones are independent, with source departure and replay where clean."
+      ],
+      "positive_control": "Pay source1UU; genuine opposing Shock targets source controller; pay activation1UU, copy targets original caster, original hits source controller. Exact two independent life receipts.",
+      "protocol_limits": [
+        "No transient copied-spell reference. Same/mixed hybrid choices must be genuinely offered. Five-arg predicate audit is source support, not a preclassified runtime outcome."
+      ]
+    },
+    "12358": {
+      "clauses": [
+        "Whole Aura says enchant creature, with no own-controller attachment restriction. Actual paid1R attachment to own and opposing physical creature must preserve printed legality; native td.allowed_controller=player is a substantive prospective mismatch, not a driver hold or Known without capture.",
+        "Actual granted host action isR plus tapping enchanted creature; must copy only Instant/Sorcery controlled by host controller. Observe real physical attachment, tapped host, exact actor wallet, original caster and correct copy controller separately. Fresh sick host/tapped host and unrelated Aura-controller wallet are appropriate printed boundaries; mature positive avoids guessed denial.",
+        "Production Aura callback dispatches through real damage_target_player/card and generic_activated_ability on actual host, and resolves with host stored target. Use actual Aura callback as existing granted-ability headless transport; no fabricated legacy or host authorization claim. Host/source destruction/bounce and copy target loss retain owner/zone receipts."
+      ],
+      "positive_control": "Real mature own Grizzly Bears; paid own Dual Casting targets it; own paid Shock pending; actual activate_response(Aura) paysR and taps host, copy targets opponent. Verify physical attachment, host tapped, source owner and both hits.",
+      "protocol_limits": [
+        "A separate UI/controller-authorization claim is not exposed by headless who_activates. Cross-controlled gameplay/cost/target contract stays Oracle-correct and is captured only through actual offered source/host path; no forced unoffered attachment selector."
+      ]
+    },
+    "13483": {
+      "clauses": [
+        "Actual source2U and native2/3 Human Wizard. Printed2U plus tap requires mature untapped source, independently separate from the parent mana.",
+        "Target Instant/Sorcery can belong to either player. The TARGET SPELL controller copies it and chooses new targets; this differs from source controller. Native source passes stored target.player as copy controller, with GAA_UNTAPPED|GAA_NONSICK|GAA_SPELL_ON_STACK.",
+        "Correct own/opposing parent, copied untargeted draw ownership, typed permanent denial, paid source removal with activation pending, fresh/tapped/short-color and repeat after real untap, physical copy outcomes and replay."
+      ],
+      "positive_control": "Paid source then legitimate turn advancement to mature; own paid Shock pending;2U tap via activate_response, copied Shock chooses actual opponent; exact tap/payment/two-hit receipts.",
+      "protocol_limits": [
+        "Offturn Instant parent is supported; Sorcery parent must be actually cast on its own controller legal main. Do not assign arbitrary AI optional retarget willingness."
+      ]
+    },
+    "9432": {
+      "clauses": [
+        "Actual source1UU, native2/2 Merfolk Wizard. Activation1U plus tap TWO distinct untapped Wizards you control; source may be one, freshly cast Wizards may pay this non-tap-symbol cost.",
+        "Native tapsubtype_ability asks sequential actual untapped-Wizard cost selections, temporarily marks them unavailable then taps both only when total2. Observe each tapped and exact1U fee. Own tapped/non-Wizard and enemy Wizard exclusions are independent printed guards, not random AI choices.",
+        "Copy target Instant/Sorcery from either controller, for Sigil controller. Native td2 TYPE_SPELL is broader than printed; actual Creature parent admission negative retains Oracle and needs actual capture. Real counterspell parent binding occurs after two Wizard picks, then copy target selected on resolution. Source removal, paid taps/ownership, independent copied result and replay."
+      ],
+      "positive_control": "Pay Sigil1UU; actual fresh Fugitive Wizard witness and source supply two own untapped Wizards. Own paid Shock pending; activation1U queues source then witness cost picks, copied Shock chooses opponent. Verify BOTH taps and life/mana.",
+      "protocol_limits": [
+        "No two-use of one cost witness or forced unoffered target. Initial positive is Human0; actor1 only after chooser path is actually established, or homogeneous legal Wizard costs yield identical multiset/taps."
+      ]
+    }
+  },
+  "capability_holds": [
+    {
+      "scope": "Arbitrary non-top spell target, optional AI retarget policy, direct transient copy characteristics",
+      "reason": "Existing bridge exposes actual top pending spell context and real offered chooser; no fabricated pending copy ref or forced AI willingness. Initial controls qualify actual per-provider offers before broad matrix."
+    },
+    {
+      "scope": "Dual Casting UI/controller authorization",
+      "reason": "Headless activation executes actual Aura/native host callback and meaningful costs/results; separate graphical controller authorization is not claimed. Printed any-creature enchant and host-controller gameplay remain correct expectations."
+    },
+    {
+      "scope": "Mischievous Quanar6553 adjacent morph-trigger copy",
+      "reason": "Not an activated-copy primary of selected grammar. Whole printed paid turn-face-down plus real Morph query/flip while parent pending needs separate protocol calibration; no stub claim, reservation or partial-card acceptance."
+    },
+    {
+      "scope": "Mirrorpool15643 adjacent dual-mode land",
+      "reason": "Whole land requires actual tapped entry/colorless mana and independent paid creature-copy mode in addition to spell copy. Keep as separate coherent land/token follow-on rather than padding provider controls; no stub or hard-API-gap claim."
+    },
+    {
+      "scope": "Repeated triggered effect layering",
+      "reason": "This selected activation cohort does not enroll more copies of batch026 Bonus/Double layered engine-abort scenes. Actual finite paid activation repetition/replay is meaningful; unbounded recursive drafts are not new source scope."
+    }
+  ],
+  "scope": "Five positive Human0 controls only; no matrix before root calibration. Exact paid hybrid vector single-funded, actual pending spell response transport, native source/host/subtype tap costs.",
+  "pilot_matrix_notes": {
+    "scope": "Complete five-card100-case matrix preserving exact5 measured BODY/FULL and original source/profile fields. No followers.",
+    "boundaries": "Own/opposing spell and copy controllers; actual hybrid, type/MV, no tap-symbol fresh Wizard versus source/host tap-symbol freshness; distinct Wizard costs, retained fees, copiedDisintegrateX1, physical source/host loss and replay.",
+    "input_holds": "Native exact conditional wrong-type Sigil cost menus and opposing-host Aura admission are preserved as explicit source/input holds; no generic preliminary probe, forced unoffered target or inferred Known. Source-removal untargeted draw scenes avoid unused resolution choices when ability fails."
+  }
+}

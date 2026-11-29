@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Jumbo Imp",
+  "csvid": 17789,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 17789,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Flying\nAs this creature enters, roll a six-sided die. This creature enters with a number of +1/+1 counters on it equal to the result.\nAt the beginning of your upkeep, roll a six-sided die and put a number of +1/+1 counters on this creature equal to the result.\nAt the beginning of your end step, roll a six-sided die and remove a number of +1/+1 counters from this creature equal to the result.",
+      "variants": [
+        "upkeep_and_end_0",
+        "upkeep_and_end_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

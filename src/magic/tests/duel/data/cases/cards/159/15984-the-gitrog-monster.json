@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 15984,
+  "card": "The Gitrog Monster",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 15984,
+        "printed_cost": "{3}{B}{G}",
+        "keywords": [
+          "Deathtouch"
+        ]
+      },
+      "oracle_text": "Deathtouch\nAt the beginning of your upkeep, sacrifice The Gitrog Monster unless you sacrifice a land.\nYou may play an additional land on each of your turns.\nWhenever one or more land cards are put into your graveyard from anywhere, draw a card.",
+      "variants": [
+        "upkeep_pay_0",
+        "upkeep_pay_1",
+        "no_land_0",
+        "no_land_1",
+        "mill_own_0",
+        "mill_own_1",
+        "mill_foe_0",
+        "mill_foe_1",
+        "extra_lands_0",
+        "extra_lands_1",
+        "deathtouch_0",
+        "deathtouch_1"
+      ]
+    }
+  ]
+}

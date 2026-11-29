@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Calming Verse",
+  "csvid": 4806,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 4806,
+        "kind": "untapped_land",
+        "mana": [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all enchantments you don't control. Then if you control an untapped land, destroy all enchantments you control."
+        ]
+      },
+      "oracle_text": "Destroy all enchantments you don't control. Then if you control an untapped land, destroy all enchantments you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "untapped_0",
+        "untapped_1",
+        "enemy_untapped_0",
+        "enemy_untapped_1",
+        "land_bounced_0",
+        "land_bounced_1"
+      ]
+    }
+  ]
+}

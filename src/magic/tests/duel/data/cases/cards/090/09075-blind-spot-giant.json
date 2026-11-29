@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "card": "Blind-Spot Giant",
+  "csvid": 9075,
+  "recipes": [
+    {
+      "family": "conditional_attack_block_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9075,
+        "mana_cost": "{2}{R}",
+        "printed_type": "Creature — Giant Warrior",
+        "power": 4,
+        "toughness": 3,
+        "condition": "another_owned_giant",
+        "paid_pump_and_keywords": false
+      },
+      "oracle_text": "This creature can't attack or block unless you control another Giant.",
+      "variants": [
+        "other_giant_0",
+        "other_giant_1",
+        "baseline_0",
+        "baseline_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "block_qualified_0",
+        "block_qualified_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "condition_removed_0",
+        "condition_removed_1",
+        "block_after_loss_0",
+        "block_after_loss_1",
+        "removed_after_attack_0",
+        "removed_after_attack_1",
+        "removed_after_block_0",
+        "removed_after_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "foe_giant_0",
+        "foe_giant_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "giant_reentry_0",
+        "giant_reentry_1"
+      ]
+    }
+  ]
+}

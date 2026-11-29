@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 13223,
+  "card": "Sire of Insanity",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 13223,
+        "printed_cost": "{4}{B}{R}",
+        "payment": [
+          4,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each end step, each player discards their hand.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each end step, each player discards their hand.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "empty_0",
+        "empty_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

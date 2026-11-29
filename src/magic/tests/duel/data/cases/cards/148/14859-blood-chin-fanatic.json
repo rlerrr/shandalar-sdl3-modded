@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 14859,
+  "card": "Blood-Chin Fanatic",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14859,
+        "printed_cost": "{1}{B}{B}",
+        "kind": "life_rider_14859"
+      },
+      "oracle_text": "{1}{B}, Sacrifice another Warrior creature: Target player loses X life and you gain X life, where X is the sacrificed creature's power.",
+      "variants": [
+        "foreign_0",
+        "own_0",
+        "short_0",
+        "no_warrior_0",
+        "foreign_1",
+        "own_1",
+        "short_1",
+        "no_warrior_1"
+      ]
+    }
+  ]
+}

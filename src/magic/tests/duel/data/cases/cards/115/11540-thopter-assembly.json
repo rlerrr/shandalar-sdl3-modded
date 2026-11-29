@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Thopter Assembly",
+  "csvid": 11540,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 11540,
+        "cost": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, if you control no Thopters other than this creature, return this creature to its owner's hand and create five 1/1 colorless Thopter artifact creature tokens with flying.",
+      "variants": [
+        "five_tokens_0",
+        "five_tokens_1",
+        "foe_thopter_0",
+        "foe_thopter_1",
+        "own_thopter_0",
+        "own_thopter_1",
+        "source_flying_0",
+        "source_flying_1",
+        "tokens_flying_0",
+        "tokens_flying_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

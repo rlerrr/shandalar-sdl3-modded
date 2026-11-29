@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Sulfuric Vortex",
+  "csvid": 6586,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 6586
+      },
+      "oracle_text": "At the beginning of each player's upkeep, this enchantment deals 2 damage to that player.\nIf a player would gain life, that player gains no life instead.",
+      "variants": [
+        "each_upkeep_0",
+        "each_upkeep_1",
+        "deny_gain_0",
+        "deny_gain_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

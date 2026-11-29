@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Quicksmith Genius",
+  "csvid": 16486,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 16486,
+        "printed_cost": "{2}{R}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "decline_0",
+        "no_hand_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "no_hand_1"
+      ],
+      "oracle_text": "Whenever an artifact you control enters, you may discard a card. If you do, draw a card."
+    }
+  ]
+}

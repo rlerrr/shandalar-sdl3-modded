@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Ghastly Demise",
+  "csvid": 5571,
+  "recipes": [
+    {
+      "family": "conditional_creature_destruction_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5571,
+        "kind": "nonblack_grave_count",
+        "printed_cost": "{B}",
+        "normal_mana": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Destroy target nonblack creature if its toughness is less than or equal to the number of cards in your graveyard."
+        ]
+      },
+      "oracle_text": "Destroy target nonblack creature if its toughness is less than or equal to the number of cards in your graveyard.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "foreign_0",
+        "replay_0",
+        "indestructible_0",
+        "grave_zero_0",
+        "grave_one_0",
+        "grave_three_0",
+        "opposing_graves_0",
+        "grave_up_response_0",
+        "toughness_up_response_0",
+        "large_toughness_0"
+      ]
+    }
+  ]
+}

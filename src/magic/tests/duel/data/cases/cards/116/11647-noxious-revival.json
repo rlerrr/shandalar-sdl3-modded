@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Noxious Revival",
+  "csvid": 11647,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11647,
+        "mana_cost": "{G/P}"
+      },
+      "oracle_text": "({G/P} can be paid with either {G} or 2 life.)\nPut target card from a graveyard on top of its owner's library.",
+      "variants": [
+        "green_and_life_owners_0",
+        "mirror_1",
+        "land_own_0",
+        "artifact_creature_other_0",
+        "empty_owner_library_0",
+        "life_only_0",
+        "target_lost_0",
+        "countered_0",
+        "off_turn_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "card": "Stormscape Apprentice",
+  "csvid": 1350,
+  "recipes": [
+    {
+      "family": "tap_activation_composed_effects",
+      "version": 2,
+      "params": {
+        "csvid": 1350,
+        "printed_cost": "{U}",
+        "whole_clauses": [
+          "{W}, {T}: Tap target creature.",
+          "{B}, {T}: Target player loses 1 life."
+        ],
+        "activation_cost": "{W}",
+        "target_witness": "Grizzly Bears",
+        "mode_label": "Tap target creature"
+      },
+      "oracle_text": "{W}, {T}: Tap target creature.\n{B}, {T}: Target player loses 1 life.",
+      "variants": [
+        "tap_0",
+        "tap_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tax_0",
+        "tax_1",
+        "friendly_0",
+        "friendly_1",
+        "source_bounced_pending_0",
+        "source_bounced_pending_1",
+        "target_bounced_pending_0",
+        "target_bounced_pending_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "repeat_0",
+        "repeat_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "loss_0",
+        "loss_1",
+        "loss_self_0",
+        "loss_self_1",
+        "loss_repeat_0",
+        "loss_repeat_1",
+        "loss_wrong_color_0",
+        "loss_wrong_color_1",
+        "tap_already_tapped_0",
+        "tap_already_tapped_1",
+        "loss_ability_countered_0",
+        "loss_ability_countered_1"
+      ]
+    }
+  ]
+}

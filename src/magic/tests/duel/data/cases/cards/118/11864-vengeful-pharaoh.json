@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Vengeful Pharaoh",
+  "csvid": 11864,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11864,
+        "mana_cost": "{2}{B}{B}{B}"
+      },
+      "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever combat damage is dealt to you or a planeswalker you control, if this card is in your graveyard, destroy target attacking creature, then put this card on top of your library.",
+      "variants": [
+        "walker_damage_top_0",
+        "mirror_1",
+        "player_damage_0",
+        "player_damage_1",
+        "indestructible_0",
+        "indestructible_1",
+        "noncombat_damage_0",
+        "noncombat_damage_1",
+        "deathtouch_body_0",
+        "deathtouch_body_1",
+        "grave_removed_0",
+        "grave_removed_1"
+      ]
+    }
+  ]
+}

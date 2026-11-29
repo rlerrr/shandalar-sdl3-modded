@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 6781,
+  "card": "Skeleton Shard",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 6781,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "{3}, {T} or {B}, {T}: Return target artifact creature card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{3}, {T} or {B}, {T}: Return target artifact creature card from your graveyard to your hand.",
+      "variants": [
+        "black_0",
+        "black_1",
+        "generic_0",
+        "generic_1",
+        "short_0",
+        "short_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ]
+    }
+  ]
+}

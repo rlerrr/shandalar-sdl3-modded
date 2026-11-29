@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Blinking Spirit",
+  "csvid": 1499,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 1499,
+        "cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "{0}: Return this creature to its owner's hand.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "tapped_0",
+        "tapped_1",
+        "foreign_source_0",
+        "foreign_source_1",
+        "recast_0",
+        "recast_1"
+      ]
+    }
+  ]
+}

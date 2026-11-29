@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Piety Charm",
+  "csvid": 6224,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 6224,
+        "source_cost": "{W}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target Aura attached to a creature.",
+          "• Target Soldier creature gets +2/+2 until end of turn.",
+          "• Creatures you control gain vigilance until end of turn."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target Aura attached to a creature.\n• Target Soldier creature gets +2/+2 until end of turn.\n• Creatures you control gain vigilance until end of turn.",
+      "variants": [
+        "aura_0",
+        "aura_1",
+        "soldier_0",
+        "soldier_1",
+        "not_soldier_0",
+        "not_soldier_1",
+        "vigilance_0",
+        "vigilance_1",
+        "expiry_0",
+        "expiry_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

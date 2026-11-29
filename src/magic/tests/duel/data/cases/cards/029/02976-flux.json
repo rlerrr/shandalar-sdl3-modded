@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Flux",
+  "csvid": 2976,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2976,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Each player discards any number of cards, then draws that many cards.\nDraw a card.",
+      "variants": [
+        "decline_all_0",
+        "decline_all_1",
+        "one_each_0",
+        "one_each_1",
+        "unequal_0",
+        "unequal_1",
+        "empty_foe_0",
+        "empty_foe_1",
+        "foe_only_0",
+        "foe_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

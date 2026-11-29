@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Shattering Blow",
+  "csvid": 13053,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13053,
+        "printed_cost": "{1}{R/W}",
+        "whole_clauses": [
+          "Exile target artifact."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "Exile target artifact.",
+      "variants": [
+        "hybrid_red_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "short_generic_0",
+        "hybrid_white_0",
+        "protected_red_0",
+        "protected_white_0",
+        "offturn_0",
+        "artifact_creature_0",
+        "countered_0",
+        "hybrid_red_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "short_generic_1",
+        "hybrid_white_1",
+        "protected_red_1",
+        "protected_white_1",
+        "offturn_1",
+        "artifact_creature_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

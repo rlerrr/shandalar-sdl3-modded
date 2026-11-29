@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Spiritual Sanctuary",
+  "csvid": 796,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 796
+      },
+      "oracle_text": "At the beginning of each player's upkeep, if that player controls a Plains, they gain 1 life.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "dual_land_0",
+        "dual_land_1"
+      ]
+    }
+  ]
+}

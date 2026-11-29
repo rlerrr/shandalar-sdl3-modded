@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Pentad Prism",
+  "csvid": 7099,
+  "recipes": [
+    {
+      "family": "spent_color_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7099,
+        "mana_cost": "{2}",
+        "printed_type": "Artifact",
+        "mechanism": "actual_colors_spent_entry_counters"
+      },
+      "oracle_text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\nRemove a charge counter from this artifact: Add one mana of any color.",
+      "variants": [
+        "mana_green_0",
+        "mana_green_1",
+        "one_color_0",
+        "one_color_1",
+        "colorless_0",
+        "colorless_1",
+        "mana_black_0",
+        "mana_black_1",
+        "mana_blue_0",
+        "mana_blue_1",
+        "mana_red_0",
+        "mana_red_1",
+        "mana_white_0",
+        "mana_white_1",
+        "exhaust_0",
+        "exhaust_1",
+        "zero_charge_0",
+        "zero_charge_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cao Ren, Wei Commander",
+  "csvid": 4270,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 4270,
+        "printed_cost": "{2}{B}{B}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "horsemanship_ground_0",
+        "horsemanship_blocker_0",
+        "loss_unprevented_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "horsemanship_ground_1",
+        "horsemanship_blocker_1",
+        "loss_unprevented_1"
+      ],
+      "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhen Cao Ren enters, you lose 3 life."
+    }
+  ]
+}

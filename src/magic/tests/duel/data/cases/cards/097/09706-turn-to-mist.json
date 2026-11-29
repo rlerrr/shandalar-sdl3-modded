@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Turn to Mist",
+  "csvid": 9706,
+  "recipes": [
+    {
+      "family": "next_end_step_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9706,
+        "kind": "single_hybrid",
+        "printed_cost": "{1}{W/U}",
+        "instant": true,
+        "targeted": true,
+        "target_controller": "any",
+        "minimum": 1,
+        "maximum": 1,
+        "return_control": "owner",
+        "return_when": "beginning_of_next_end_step",
+        "return_counter": 0,
+        "clauses": [
+          "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step."
+        ]
+      },
+      "oracle_text": "Exile target creature. Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "borrowed_0",
+        "reset_0",
+        "removed_0",
+        "offturn_1",
+        "blue_0",
+        "white_1",
+        "opponent_0",
+        "tokens_0",
+        "attachments_1",
+        "fresh_0",
+        "exile_removed_0"
+      ]
+    }
+  ]
+}

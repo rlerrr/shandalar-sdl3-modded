@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 16715,
+  "card": "Gremlin Infestation",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 16715,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Enchant artifact\nAt the beginning of your end step, this Aura deals 2 damage to enchanted artifact's controller.\nWhen enchanted artifact is put into a graveyard, create a 2/2 red Gremlin creature token.",
+        "keywords": [
+          "Enchant"
+        ]
+      },
+      "oracle_text": "Enchant artifact\nAt the beginning of your end step, this Aura deals 2 damage to enchanted artifact's controller.\nWhen enchanted artifact is put into a graveyard, create a 2/2 red Gremlin creature token.",
+      "variants": [
+        "foe_target_0",
+        "foe_target_1",
+        "own_target_0",
+        "own_target_1",
+        "artifact_death_0",
+        "artifact_death_1",
+        "creature_artifact_death_0",
+        "creature_artifact_death_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

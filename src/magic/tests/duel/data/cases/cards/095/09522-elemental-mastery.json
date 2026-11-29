@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Elemental Mastery",
+  "csvid": 9522,
+  "recipes": [
+    {
+      "family": "aura_token_and_delayed_lifecycle_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9522,
+        "printed_cost": "{3}{R}",
+        "model": "two_hasty_Elementals_exile"
+      },
+      "variants": [
+        "two_hasty_Elementals_exile_0",
+        "three_power_0",
+        "zero_power_0",
+        "power_at_resolution_0",
+        "host_removed_pending_0",
+        "source_removed_pending_0",
+        "tapped_denial_0",
+        "offturn_tokens_0",
+        "replay_tokens_0",
+        "exile_not_dies_0",
+        "countered_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has \"{T}: Create X 1/1 red Elemental creature tokens with haste, where X is this creature's power. Exile them at the beginning of the next end step.\""
+    }
+  ]
+}

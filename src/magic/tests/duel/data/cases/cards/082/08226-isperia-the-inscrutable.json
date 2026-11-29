@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Isperia the Inscrutable",
+  "csvid": 8226,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8226,
+        "cost": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Isperia deals combat damage to a player, choose a card name. That player reveals their hand. If a card with the chosen name is revealed this way, search your library for a creature card with flying, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "name_match_0",
+        "name_miss_0",
+        "empty_hand_0",
+        "empty_hand_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

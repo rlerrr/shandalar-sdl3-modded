@@ -200,6 +200,18 @@ def child_launch(args, output):
 def process_outcome(code, xml, text):
     if re.search(r"^DUEL_HARNESS_ERROR: execution budget exhausted during [^\r\n]+$", text, re.M):
         return "budget", 0
+    # The production allocator reports through the same abort hook as scripted
+    # input errors. Its exact capacity diagnostic is an engine failure. Keep
+    # every other/mixed harness diagnostic ineligible for a known crash.
+    capacity_error = "DUEL_HARNESS_ERROR: AddCard error: No more room in cd to add a card"
+    harness_lines = re.findall(r"^DUEL_HARNESS_ERROR: [^\r\n]+", text, re.M)
+    if code != 0 and harness_lines == [capacity_error] and text.count("DUEL_HARNESS_ERROR:") == 1:
+        prior_assertions = re.findall(
+            r"(?m)^[^\r\n]*duel_card_tests\.cpp(?::\d+: Failure|\(\d+\): error:)[^\r\n]*$", text)
+        count = len(prior_assertions)
+        if xml.exists():
+            count = max(count, len(ET.parse(xml).findall(".//failure")))
+        return ("assertion", count + 1) if count else ("crash", 0)
     if "DUEL_HARNESS_ERROR:" in text:
         return "harness", 0
     if xml.exists():

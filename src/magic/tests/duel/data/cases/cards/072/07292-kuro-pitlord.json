@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Kuro, Pitlord",
+  "csvid": 7292,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 7292,
+        "printed_mana": "{6}{B}{B}{B}",
+        "rules": "At the beginning of your upkeep, sacrifice Kuro unless you pay {B}{B}{B}{B}.\nPay 1 life: Target creature gets -1/-1 until end of turn."
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice Kuro unless you pay {B}{B}{B}{B}.\nPay 1 life: Target creature gets -1/-1 until end of turn.",
+      "variants": [
+        "paid_life_ability_0",
+        "paid_life_ability_1",
+        "short_black_0",
+        "short_black_1",
+        "decline_0",
+        "decline_1"
+      ]
+    }
+  ]
+}

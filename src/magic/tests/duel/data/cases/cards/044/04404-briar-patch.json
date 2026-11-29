@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Briar Patch",
+  "csvid": 4404,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4404,
+        "mana_cost": "{1}{G}{G}",
+        "keywords": [],
+        "mechanism": "audited_4404"
+      },
+      "oracle_text": "Whenever a creature attacks you, it gets -1/-0 until end of turn.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "own_attack_0",
+        "own_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

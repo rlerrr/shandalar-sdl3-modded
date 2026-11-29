@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Intet, the Dreamer",
+  "csvid": 8794,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8794,
+        "cost": [
+          3,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Intet deals combat damage to a player, you may pay {2}{U}. If you do, exile the top card of your library face down. You may look at that card for as long as it remains exiled. You may play that card without paying its mana cost for as long as Intet remains on the battlefield.",
+      "variants": [
+        "free_spell_0",
+        "free_spell_1",
+        "free_creature_0",
+        "free_creature_1",
+        "look_0",
+        "source_left_0",
+        "source_left_1",
+        "unaffordable_0",
+        "unaffordable_1",
+        "declined_0",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

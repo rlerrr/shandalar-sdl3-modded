@@ -1,0 +1,935 @@
+{
+  "sources": {
+    "Dominate": {
+      "oracle": {
+        "oracle_id": "77db8db4-9fe4-478e-b919-5348b0b87b0d",
+        "name": "Dominate",
+        "oracle_text": "Gain control of target creature with mana value X or less.",
+        "mana_cost": "{X}{1}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c15/92/dominate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4685,
+        "iid": 2631,
+        "name": "Dominate",
+        "handler": "manalinkeh_card_dominate",
+        "kind": "card"
+      }
+    },
+    "Entrancing Melody": {
+      "oracle": {
+        "oracle_id": "f9f82958-a7c6-4161-b0d8-fdbf7a3dd911",
+        "name": "Entrancing Melody",
+        "oracle_text": "Gain control of target creature with mana value X.",
+        "mana_cost": "{X}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/196/entrancing-melody?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17408,
+        "iid": 17504,
+        "name": "Entrancing Melody",
+        "handler": "manalinkeh_card_dominate",
+        "kind": "card"
+      }
+    },
+    "Mass Manipulation": {
+      "oracle": {
+        "oracle_id": "68e87559-7cae-4dcf-b7cd-a61f19bcd840",
+        "name": "Mass Manipulation",
+        "oracle_text": "Gain control of X target creatures and/or planeswalkers.",
+        "mana_cost": "{X}{X}{U}{U}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rna/42/mass-manipulation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19675,
+        "iid": 19609,
+        "name": "Mass Manipulation",
+        "handler": "manalinkeh_card_mass_manipulation",
+        "kind": "card"
+      }
+    },
+    "Exert Influence": {
+      "oracle": {
+        "oracle_id": "feb9cce1-6c3c-4e04-93ee-d646a888bc29",
+        "name": "Exert Influence",
+        "oracle_text": "Converge \u2014 Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Converge"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/77/exert-influence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15321,
+        "iid": 12521,
+        "name": "Exert Influence",
+        "handler": "manalinkeh_card_exert_influence",
+        "kind": "card"
+      }
+    },
+    "Confiscation Coup": {
+      "oracle": {
+        "oracle_id": "c246cdb4-2fd8-487e-944e-3e52fbd1bbaa",
+        "name": "Confiscation Coup",
+        "oracle_text": "Choose target artifact or creature. You get {E}{E}{E}{E} (four energy counters), then you may pay an amount of {E} equal to that permanent's mana value. If you do, gain control of it.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/41/confiscation-coup?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16323,
+        "iid": 16411,
+        "name": "Confiscation Coup",
+        "handler": "manalinkeh_card_confiscation_coup",
+        "kind": "card"
+      }
+    },
+    "Grip of Phyresis": {
+      "oracle": {
+        "oracle_id": "4c95b2fe-d107-44f9-b877-8bd4799f5a65",
+        "name": "Grip of Phyresis",
+        "oracle_text": "Gain control of target Equipment, then create a 0/0 black Phyrexian Germ creature token and attach that Equipment to it.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/43/grip-of-phyresis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16609,
+        "iid": 16700,
+        "name": "Grip of Phyresis",
+        "handler": "manalinkeh_card_grip_of_phyresis",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Germ": {
+      "oracle": null,
+      "registry": {
+        "csvid": 18741,
+        "iid": 3807,
+        "name": "Phyrexian Germ",
+        "handler": "manalinkeh_card_saproling",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Vulshok Morningstar": {
+      "oracle": {
+        "oracle_id": "12a8adc4-927f-4314-b2ef-9c647ace68d5",
+        "name": "Vulshok Morningstar",
+        "oracle_text": "Equipped creature gets +2/+2.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact \u2014 Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddi/66/vulshok-morningstar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6992,
+        "iid": 10729,
+        "name": "Vulshok Morningstar",
+        "handler": "manalinkeh_card_vulshok_morningstar",
+        "kind": "card"
+      }
+    },
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature \u2014 Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact \u2014 Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Durkwood Baloth": {
+      "oracle": {
+        "oracle_id": "1732cd31-1393-426f-a2fe-9b6b3f27136b",
+        "name": "Durkwood Baloth",
+        "oracle_text": "Suspend 5\u2014{G} (Rather than cast this card from your hand, you may pay {G} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature \u2014 Beast",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Suspend"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/200/durkwood-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8529,
+        "iid": 2813,
+        "name": "Durkwood Baloth",
+        "handler": "manalinkeh_card_durkwood_baloth",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Evacuation": {
+      "oracle": {
+        "oracle_id": "fdd94383-b573-439a-8e1c-925af887c5a6",
+        "name": "Evacuation",
+        "oracle_text": "Return all creatures to their owners' hands.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/156/evacuation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1031,
+        "iid": 3154,
+        "name": "Evacuation",
+        "handler": "manalinkeh_card_evacuation",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Gladecover Scout": {
+      "oracle": {
+        "oracle_id": "385c1208-bfea-44e2-b236-4f38bc90db9f",
+        "name": "Gladecover Scout",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Scout",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Hexproof"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/176/gladecover-scout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11810,
+        "iid": 3912,
+        "name": "Gladecover Scout",
+        "handler": "manalinkeh_card_aven_fleetwing",
+        "kind": "card"
+      }
+    },
+    "Humble": {
+      "oracle": {
+        "oracle_id": "d2d41f12-18d8-473b-9308-3f02d7d791f0",
+        "name": "Humble",
+        "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/14/humble?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3808,
+        "iid": 4694,
+        "name": "Humble",
+        "handler": "manalinkeh_card_humble",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n\u22121: Target player draws a card.\n\u221210: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker \u2014 Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature \u2014 Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Thriving Turtle": {
+      "oracle": {
+        "oracle_id": "85dda096-48b2-414e-8c4d-4ffa6e5dac11",
+        "name": "Thriving Turtle",
+        "oracle_text": "When this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, put a +1/+1 counter on it.",
+        "mana_cost": "{U}",
+        "type_line": "Creature \u2014 Turtle",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/66/thriving-turtle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16552,
+        "iid": 16638,
+        "name": "Thriving Turtle",
+        "handler": "manalinkeh_card_thriving_ibex",
+        "kind": "card"
+      }
+    },
+    "Voice of Reason": {
+      "oracle": {
+        "oracle_id": "372e2d6e-427c-4152-b936-27dcf536ca84",
+        "name": "Voice of Reason",
+        "oracle_text": "Flying, protection from blue",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Angel",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uds/24/voice-of-reason?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1660,
+        "iid": 10661,
+        "name": "Voice of Reason",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "4685": {
+      "branch": "Paid X1UU Instant, creature mana value AT MOST chosenX. The native callback additionally charges target mana value after generic_spell; correct printed fee/residual are retained, never normalized to source charges.",
+      "clauses": [
+        "Real X0/MV0 and positive X2/MV2, then lower-MV creature under a larger explicitly supported chosenX.",
+        "Actual own/opponent controlled creature, card-type exclusion, source/recipient protection, real target loss/counter, changed controller then owner bounce.",
+        "Instant response/offturn compared with Melody Sorcery own-main; cost and late target legality exact; real cleanup/replay."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    },
+    "17408": {
+      "branch": "Actual registry maps Entrancing Melody to card_dominate, not its separately compiled named ixalan callback. Whole Oracle XUU Sorcery and EQUAL mana value remain independent expectations.",
+      "clauses": [
+        "Real MV0/X0 and exact positive equalX/MV2 at printedXUU, distinct from Dominate extra1 generic.",
+        "Exact chosen-X mismatch target boundary only if the existing payment/target API actually exposes independent chosenX; otherwise original mismatch intent is a named capability hold.",
+        "Real own/opponent creature, stack target loss, countered/short cost and persistent owner/controller/replay; generic offturn-Sorcery query is held."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    },
+    "19675": {
+      "branch": "Paid XXUUUU Sorcery: exactly X distinct creatures and/or planeswalkers, each still-legal target independently gains control. Native human double-X helper and AI automatic X calculation are different input paths.",
+      "clauses": [
+        "Human real double-X1 single creature then X2 mixed creature/planeswalker, zeroX/no selectors, exact2X+4U fee and any genuine residual.",
+        "Actual paid Jace entry gives a real planeswalker; one target lost before resolution leaves the other changed, both lost none; own targets/distinct identities.",
+        "Untargetable creatures/PW not selected, counter/indispensableU shortage, persistent control/real owner move and replay. AI unoffered amount/maximum selection is not an Oracle outcome."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    },
+    "15321": {
+      "branch": "Paid4U Sorcery: actual number of distinct colors SPENT compared with current target power on resolution. Converge records real payment in info_slot; it is not a fixture-set count.",
+      "clauses": [
+        "One-color5U vs five-colorWUBRG actual paid vectors, same total mana, boundary power equal and just above the actual color count.",
+        "Colorless generic contribution adds no color; repeated same-color mana counts once. Existing observed human pool-click payment patterns are reused only when offered.",
+        "Real Giant Growth/Humble response changes target power before comparison, counter/target loss, own creature, control persistence/owner bounce/replay; no power/color/history injection."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    },
+    "16323": {
+      "branch": "Paid3UU Sorcery targets artifact or creature, adds4 real energy then optionally spends EXACT mana value to gain control. Human NUMBER selector and native AI payment strategy differ; current AI predicate is already correctly five-argument typed.",
+      "clauses": [
+        "Human targetMV2: actual receive4/spend2/gain versus explicitly chosen0/retain4/no gain; target artifact and creature boundaries.",
+        "Real paid Thriving Turtle supplies2 prior energy for a genuine MV5 full payment; no set_energy. Target loss/counter gives no energy because spell has no legal target.",
+        "Source cannot let an arbitrary lower partial payment stand in for Oracle full-cost/decline. MV0 accept/decline observational ambiguity and unoffered AI optional decisions remain explicit holds.",
+        "Physical rebinding/controller/owner, actual protection and cleanup/replay; source predicts no platform ABI failure."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    },
+    "16609": {
+      "branch": "Paid2U Instant targets Equipment, gains control, then genuinely generates black0/0 Phyrexian Germ and attaches the real Equipment. Native token/equip callback is used, not a spawned substitute.",
+      "clauses": [
+        "Real Vulshok Morningstar positive: new Germ becomes2/2 with actual transferred Equipment attached; prior host loses the Equipment bonus.",
+        "Bonesplitter gives+2/+0, so actually generated Germ has zero toughness and dies by state-based action. Retain settled token absence rather than a fake survivor.",
+        "Own Equipment valid; non-Equipment artifact is not. Lost target/counter no Germ; already-controlled Equipment still produces/attaches Germ.",
+        "Equipment departure leaves0/0 token to die; later paid equip and owner-zone movement where inherited actual protocols support it. Instant response/actual cleanup/replay."
+      ],
+      "controls": [
+        "Actual paid primary spell with real supported numeric/target/energy/color inputs; strict consumption, printed fee and independently expected residual.",
+        "Real unique-identity control rebind; owner stays unchanged and genuine bounce/death returns to owner, not necessarily current controller.",
+        "Cost/target/counter/no-effect negatives only from legal game inputs; no source callback injection, synthetic counter/legacy or fake history."
+      ],
+      "limits": [
+        "Source-only proposal: no new runtime observations or inferred Known signatures.",
+        "Control protocol calibration precedes matrix; unoffered choices/automatic AI strategies cannot be normalized into Oracle mandates."
+      ]
+    }
+  },
+  "actor_variant_holds": [
+    "Six human0 actual paid controls only; no broader matrix or alias follower before root calibration."
+  ],
+  "capability_holds": {
+    "scope": "Six positive source controls plus actor1 Exert/Grip mirrors only; no full matrix before root calibration.",
+    "numeric": "Dominate/Melody human chosenX2 onMV2 with generic12 buffer preserve correct fee3/2 and residual9/10. Mass human core/helper numeric intents2 are separate opt-in declarations; printedXXfee4/residual8 remain correct. Actual UI counts not claimed before capture.",
+    "roles": "Coup human fullNUMBER2 is queued only after successful cast and hand/stack guards. No AI optional payment/X maximum outcome asserted. Exert uses fixedC4/U1 on actual power1 target; no mixed-color chooser guessed. Grip actual native Germ/equip effect only, with no seeded token.",
+    "ownership": "Actual controller transfer/rebind preserves physical original owner and tapped state. Full actual owner-return/control duration/target-response/keyword/payment matrix is held for calibration.",
+    "pins": "Frozen proposal/pilot plan/contract/current sources only; Entrancing active handler is Dominate, and current Coup predicate is already5-arg typed. No inferred source or ABI Known."
+  },
+  "pilot_matrix_notes": {
+    "scope": "Six-pilot complete meaningful matrix, preserving all8 calibrated BODY/FULL/profile fields.",
+    "numeric": "Dominate/Melody X is implied by actual selected targetMV at minimum/equal values, no unoffered core numeric. Mass has one actual human double-X helper intent, including0. Original independent-X and AI automatic-amount drafts remain held.",
+    "riders": "Real paid Jace/mixed targets/partial and all-target loss; Converge exact spent-color vectors and real Growth/Humble live-power responses; human full/declined energy including real Turtle2-energy battery; actual Germ/equipment attachment, paid equip moves and settled death.",
+    "holds": "No independent Dominate X greater than targetMV or Melody mismatch input; no guessed variable-generic cancellation, unoffered Mass AI amount/selector, Coup AI optional outcome or MV0 accept/decline claim. Generic offturn Sorcery negatives stay held; actual Dominate Instant response and ordinary own-main Sorceries retained.",
+    "scope_notes": "Old FULL gap strings are preserved historical control transport notes; corrected source-input-proof is pinned separately. No inferred ordinary/platform knowns."
+  }
+}

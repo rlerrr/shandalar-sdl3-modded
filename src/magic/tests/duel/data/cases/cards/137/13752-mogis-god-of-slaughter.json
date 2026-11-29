@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 13752,
+  "card": "Mogis, God of Slaughter",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 13752,
+        "printed_cost": "{2}{B}{R}",
+        "keywords": [
+          "Indestructible"
+        ]
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to black and red is less than seven, Mogis isn't a creature.\nAt the beginning of each opponent's upkeep, Mogis deals 2 damage to that player unless they sacrifice a creature of their choice.",
+      "variants": [
+        "pay_0",
+        "pay_1",
+        "damage_0",
+        "damage_1",
+        "empty_0",
+        "empty_1",
+        "low_0",
+        "low_1",
+        "threshold_0",
+        "threshold_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

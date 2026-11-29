@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 16806,
+  "card": "Sweatworks Brawler",
+  "recipes": [
+    {
+      "family": "improvise_paid_creature_and_grant_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16806,
+        "model": "intrinsic_improvise",
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Improvise",
+          "Menace"
+        ],
+        "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nMenace"
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nMenace",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "tapped_artifacts_0",
+        "foe_artifacts_0",
+        "nonartifacts_0",
+        "counter_0",
+        "fresh_artifact_0",
+        "floor_0",
+        "menace_single_0",
+        "menace_two_0"
+      ]
+    }
+  ]
+}

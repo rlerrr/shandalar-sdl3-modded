@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Liege of the Tangle",
+  "csvid": 11295,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11295,
+        "cost": [
+          6,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, you may choose any number of target lands you control and put an awakening counter on each of them. Each of those lands is an 8/8 green Elemental creature for as long as it has an awakening counter on it. They're still lands.",
+      "variants": [
+        "animate_land_0",
+        "animate_land_1",
+        "manual_zero_0",
+        "land_ownership_0",
+        "land_ownership_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

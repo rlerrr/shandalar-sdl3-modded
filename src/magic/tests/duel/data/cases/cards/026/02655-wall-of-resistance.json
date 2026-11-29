@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 2655,
+  "card": "Wall of Resistance",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 2655,
+        "printed_cost": "{1}{W}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "ability": "Defender (This creature can't attack.)\nFlying\nAt the beginning of each end step, if this creature was dealt damage this turn, put a +0/+1 counter on it.",
+        "keywords": [
+          "Flying",
+          "Defender"
+        ]
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nFlying\nAt the beginning of each end step, if this creature was dealt damage this turn, put a +0/+1 counter on it.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "undamaged_0",
+        "undamaged_1",
+        "twice_0",
+        "twice_1",
+        "remove_counters_0",
+        "remove_counters_1",
+        "defender_0",
+        "defender_1",
+        "air_block_0",
+        "air_block_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

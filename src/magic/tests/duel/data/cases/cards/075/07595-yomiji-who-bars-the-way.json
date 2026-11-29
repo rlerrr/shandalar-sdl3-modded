@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Yomiji, Who Bars the Way",
+  "csvid": 7595,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7595,
+        "source_cost": "{5}{W}{W}",
+        "whole_clauses": [
+          "Whenever a legendary permanent other than Yomiji is put into a graveyard from the battlefield, return that card to its owner's hand."
+        ],
+        "model": "whole_pinned_return_death_zone_lifecycle"
+      },
+      "oracle_text": "Whenever a legendary permanent other than Yomiji is put into a graveyard from the battlefield, return that card to its owner's hand.",
+      "variants": [
+        "legend_creature_0",
+        "legend_creature_1",
+        "legend_artifact_0",
+        "legend_artifact_1",
+        "nonlegend_0",
+        "nonlegend_1",
+        "self_death_0",
+        "self_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

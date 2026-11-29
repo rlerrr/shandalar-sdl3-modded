@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Stuffy Doll",
+  "csvid": 8685,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8685,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Indestructible\nAs this creature enters, choose a player.\nWhenever this creature is dealt damage, it deals that much damage to the chosen player.\n{T}: This creature deals 1 damage to itself.",
+      "variants": [
+        "self_ping_0",
+        "self_ping_1",
+        "chosen_self_0",
+        "chosen_self_1",
+        "external_damage_0",
+        "external_damage_1",
+        "destroy_0",
+        "destroy_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

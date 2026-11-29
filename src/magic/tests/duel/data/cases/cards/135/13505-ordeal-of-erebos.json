@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ordeal of Erebos",
+  "csvid": 13505,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13505,
+        "mana_cost": "{1}{B}",
+        "mechanism": "audited_combat_13505"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, target player discards two cards.",
+      "variants": [
+        "one_attack_0",
+        "one_attack_1",
+        "threshold_0",
+        "threshold_1",
+        "sacrifice_early_0",
+        "sacrifice_early_1",
+        "destroyed_0",
+        "destroyed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

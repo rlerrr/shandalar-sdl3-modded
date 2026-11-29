@@ -63,6 +63,7 @@ extern void manalinkeh_finish_blocker_selection(void);
 extern int manalinkeh_dispatch_trigger2(int, trigger_t, const char *, int, int, int);
 extern int turn_count, stack_phase[32];
 extern int unknown62BCEC, tapped_for_mana_color;
+extern int cant_be_responded_to;
 extern void duel_rules_initialize_headless(void), manalinkeh_recalculate_rules_engine_and_deadbox(void);
 extern void manalinkeh_recalculate_all_cards_in_play(void);
 extern void manalinkeh_remove_from_combat(int player, int card);
@@ -70,19 +71,35 @@ extern int manalinkeh_raw_put_iid_on_top_of_graveyard(int, int);
 extern int manalinkeh_add_card_to_hand(int, int);
 extern int get_card_response_action_type(int, int);
 extern char global_base_directory[0x105];
+extern char base_dir[MAX_PATH + 1];
+extern int read_cfg(void);
+extern const Rarities *get_rarity(int csvid);
+extern const Watermark *get_watermarks(void);
+
+int duel_test_watermark_matches(int csvid, const char *name)
+{
+  const Rarities *rarity = get_rarity(csvid);
+  if (!rarity || rarity->watermark == WMARK_NONE) return 0;
+  const Watermark *mark = get_watermarks() + rarity->watermark;
+  return name && mark->name && mark->saturation && !strcmp(mark->name, name);
+}
 
 typedef struct { void *address; size_t size; } Global;
 #define DUEL_GLOBAL(name) { &name, sizeof(name) },
 static Global globals[] = {
 #include "duel_snapshot_globals.inc"
+/* Network packet declarations live outside the generated two-header inventory. */
+DUEL_GLOBAL(g_network_result_packet)
+DUEL_GLOBAL(cant_be_responded_to)
 };
 #undef DUEL_GLOBAL
 
 typedef struct {
   DuelChoiceKind kind;
   int player, value, card, damage_recipient, regeneration_window;
-  int source_trigger, optional_target;
+  int source_trigger, optional_target, target_by_csvid;
   uint32_t source_stamp;
+  char linked_zone_prompt[128], linked_empty_notice[128];
 } Decision;
 typedef struct {
   int active, in_activation, completed, player, source_card, source_csvid;
@@ -94,6 +111,15 @@ typedef struct {
   char label[128];
 } ModeIntent;
 static ModeIntent mode_intent;
+typedef struct {
+  int active, sealed, selected, root, end, csvid, answer_index;
+  int x_value, x_action, x_action_complete;
+  DuelTestRef target;
+  uint32_t stamp;
+  char prompt[128], label[128];
+} ConditionalIntent;
+static ConditionalIntent conditional_intent;
+static int choose_conditional_root(const DuelChoiceRequest*,DuelChoiceAnswer*);
 static Decision decisions[128];
 static int decision_count, decision_cursor;
 static int offered_count, offered_csvids[512], offered_legal[512], offered_selection_required;
@@ -121,6 +147,7 @@ struct DuelTestSnapshot {
   int forced_zone_choices;
   int forced_target_choices;
   ModeIntent mode_intent;
+  ConditionalIntent conditional_intent;
   int discard_policy, discard_choice_count;
   int untap_prepared_player, untap_prepared_turn;
   int upkeep_prepared_player, upkeep_prepared_turn, upkeep_prepared_phase;
@@ -158,7 +185,7 @@ DuelTestSnapshot *duel_test_capture(void)
   s->offered_selection_required = offered_selection_required;
   s->forced_zone_choices = forced_zone_choices;
   s->forced_target_choices = forced_target_choices;
-  s->mode_intent = mode_intent;
+  s->mode_intent = mode_intent; s->conditional_intent=conditional_intent;
   s->discard_policy = discard_policy; s->discard_choice_count = discard_choice_count;
   s->untap_prepared_player = untap_prepared_player; s->untap_prepared_turn = untap_prepared_turn;
   s->upkeep_prepared_player = upkeep_prepared_player; s->upkeep_prepared_turn = upkeep_prepared_turn;
@@ -191,7 +218,7 @@ void duel_test_restore(const DuelTestSnapshot *s)
   offered_selection_required = s->offered_selection_required;
   forced_zone_choices = s->forced_zone_choices;
   forced_target_choices = s->forced_target_choices;
-  mode_intent = s->mode_intent;
+  mode_intent = s->mode_intent; conditional_intent=s->conditional_intent;
   discard_policy = s->discard_policy; discard_choice_count = s->discard_choice_count;
   untap_prepared_player = s->untap_prepared_player; untap_prepared_turn = s->untap_prepared_turn;
   upkeep_prepared_player = s->upkeep_prepared_player; upkeep_prepared_turn = s->upkeep_prepared_turn;
@@ -390,18 +417,31 @@ int duel_test_finish_activation_mode(void)
   mode_intent=(ModeIntent){0};
   return result;
 }
+static int linked_exile_choice(const Decision *d) {
+  return d->kind==DUEL_CHOICE_ZONE && d->value==-6 &&
+    d->linked_zone_prompt[0] && d->linked_empty_notice[0];
+}
 static int choice_ready(void *context, DuelChoiceKind kind, int player)
 {
   (void)context;
   if (flashback_menu_label && kind==DUEL_CHOICE_DIALOG && player==flashback_menu_player) return 1;
   if (mode_intent.active && mode_intent.in_activation && mode_intent.player==player &&
       (kind==DUEL_CHOICE_DIALOG || kind==DUEL_CHOICE_COLOR)) return 1;
+  if (decision_cursor<decision_count && linked_exile_choice(&decisions[decision_cursor]) &&
+      decisions[decision_cursor].player==player &&
+      (kind==DUEL_CHOICE_ZONE || kind==DUEL_CHOICE_DIALOG)) return 1;
   return decision_cursor<decision_count && decisions[decision_cursor].kind==kind &&
     (decisions[decision_cursor].player==-1 || decisions[decision_cursor].player==player);
 }
 static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAnswer *answer)
 {
   (void)context;
+  if (conditional_intent.active && !conditional_intent.sealed)
+    duel_host_fail("conditional input demanded before its frame was sealed");
+  /* A selected root delegates declared followups to the existing FIFO. Same
+     prompt/kind (including a different displayed CSVID) is a valid child.
+     Without a declared matching child, normal strict input handling fails. */
+  if (choose_conditional_root(request,answer)) return 1;
   if (flashback_menu_label && request->kind == DUEL_CHOICE_DIALOG) {
     if (request->player != flashback_menu_player || !request->prompt)
       duel_host_fail("unexpected dialog before Flashback menu");
@@ -480,6 +520,21 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
   { answer->value = -2; answer->card = -1; return 1; }
   if (decision_cursor >= decision_count) return 0;
   Decision *d = &decisions[decision_cursor];
+  if (linked_exile_choice(d)) {
+    if (d->player!=request->player) return 0;
+    if (request->kind==DUEL_CHOICE_ZONE && request->prompt &&
+        !strcmp(request->prompt,d->linked_zone_prompt) && request->count==1 &&
+        offered_count==1 && offered_csvids[0]==d->card &&
+        (!request->zone_legal || request->zone_legal[0])) {
+      ++decision_cursor; answer->value=0; answer->card=-1; return 1;
+    }
+    if (request->kind==DUEL_CHOICE_DIALOG && request->prompt &&
+        request->count==0 && !request->cards &&
+        !strcmp(request->prompt,d->linked_empty_notice)) {
+      ++decision_cursor; answer->value=0; answer->card=-1; return 1;
+    }
+    return 0; /* Never consume a different prompt, actor, card or kind. */
+  }
   if (d->kind != request->kind || (d->player != -1 && d->player != request->player)) return 0;
   if (request->kind == DUEL_CHOICE_PRIORITY && d->regeneration_window) {
     /* A destruction window can still exclude this particular creature (for
@@ -531,6 +586,21 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
     ++decision_cursor; answer->value = found; answer->card = -1; return 1;
   }
   ++decision_cursor; answer->value = d->value; answer->card = d->card;
+  if (request->kind == DUEL_CHOICE_TARGET && d->target_by_csvid) {
+    int found = -1;
+    /* Resolve identity only when the real selector asks. Native validation
+       still decides whether this actual live permanent is a legal choice. */
+    for (int c=0;c<g_active_cards_count[d->value];++c) {
+      card_instance_t *instance=&global_card_instances[d->value][c];
+      if (instance->internal_card_id>=0 && manalinkeh_in_play(d->value,c) &&
+          global_cards_data[instance->internal_card_id].id==d->card) {
+        if (found>=0) duel_host_fail("ambiguous deferred live-card target");
+        found=c;
+      }
+    }
+    if (found<0) duel_host_fail("deferred live-card target is not available");
+    answer->value=d->value; answer->card=found;
+  }
   if (request->kind == DUEL_CHOICE_TARGET && d->optional_target) {
     if (request->target_allow_cancel<0) duel_host_fail("optional target decision lacks cancellation policy");
     if (request->target_allow_cancel & 3) { answer->value=-1; answer->card=-1; }
@@ -616,6 +686,10 @@ int duel_test_initialize(const char *assets)
   duel_rules_initialize_headless();
   shandalar_initialize_modded_card_database();
   snprintf(global_base_directory, sizeof(global_base_directory), "%s", assets);
+  /* The normal configuration loader supplies the real watermark names and
+     saturation flags used by native card legality; no graphics are loaded. */
+  snprintf(base_dir, sizeof(base_dir), "%s", assets);
+  if (!read_cfg()) return 0;
   strcpy(global_ui_strings_filename, "uistrings.txt");
   load_global_ui_strings(global_ui_strings_filename);
   InitializeCriticalSection(&g_duel_render_lock);
@@ -646,7 +720,7 @@ void duel_test_reset(uint32_t seed)
   DuelHost host = {NULL, choose, choice_ready};
   if (!initialized) duel_host_fail("engine not initialized");
   duel_test_restore(baseline); decision_count = decision_cursor = forced_zone_choices = forced_target_choices = 0;
-  mode_intent=(ModeIntent){0};
+  mode_intent=(ModeIntent){0}; conditional_intent=(ConditionalIntent){0};
   duel_host_install(&host, seed, 200000);
 }
 void duel_test_set_budget(uint32_t steps)
@@ -745,7 +819,30 @@ void duel_test_set_turn(int p, int combat) {
   manalinkeh_recalculate_all_cards_in_play();
 }
 void duel_test_decision(DuelChoiceKind kind, int p, int value, int card)
-{ if (decision_count == 128) duel_host_fail("too many scripted choices"); decisions[decision_count++] = (Decision){kind,p,value,card,0,0,0,0,0}; }
+{ if (conditional_intent.active && conditional_intent.sealed) duel_host_fail("cannot append input inside a sealed conditional action");
+  if (decision_count == 128) duel_host_fail("too many scripted choices"); decisions[decision_count++] = (Decision){.kind=kind,.player=p,.value=value,.card=card}; }
+void duel_test_exiled_card_or_notice_decision(int player, int csvid,
+                                            const char *zone_prompt, const char *empty_notice) {
+  static const char prefix[]="No Card cards have been exiled by ";
+  if (player<0 || player>1 || !zone_prompt || !*zone_prompt || !empty_notice ||
+      strlen(zone_prompt)>=128 || strlen(empty_notice)>=128 ||
+      strchr(zone_prompt,'\n') || strchr(zone_prompt,'\r') ||
+      strchr(empty_notice,'\n') || strchr(empty_notice,'\r') ||
+      strncmp(empty_notice,prefix,sizeof(prefix)-1) ||
+      strlen(empty_notice)<=sizeof(prefix) || empty_notice[strlen(empty_notice)-1]!='.')
+    duel_host_fail("linked exile input requires an actor, exact selector and exact information notice");
+  (void)iid(csvid);
+  duel_test_decision(DUEL_CHOICE_ZONE,player,-6,csvid);
+  Decision *d=&decisions[decision_count-1];
+  strcpy(d->linked_zone_prompt,zone_prompt); strcpy(d->linked_empty_notice,empty_notice);
+}
+void duel_test_target_csvid_decision(int chooser, int target_player, int csvid) {
+  if (chooser<0 || chooser>1 || target_player<0 || target_player>1)
+    duel_host_fail("deferred target requires actual player seats");
+  (void)iid(csvid);
+  duel_test_decision(DUEL_CHOICE_TARGET,chooser,target_player,csvid);
+  decisions[decision_count-1].target_by_csvid=1;
+}
 void duel_test_source_trigger_decision(int player, DuelTestRef source) {
   if (player<0 || player>1 || source.player!=player || source.card<0 || source.card>=150 ||
       global_card_instances[player][source.card].internal_card_id<0 || !manalinkeh_in_play(player,source.card))
@@ -789,10 +886,12 @@ int duel_test_offered_csvid(int index) {
   return offered_csvids[index];
 }
 void duel_test_finish_decisions(void) {
+  if (conditional_intent.active) duel_host_fail("conditional frame requires its explicit finish");
   if (mode_intent.active) duel_host_fail("unfinished activation mode intent");
   if (decision_cursor != decision_count) duel_host_fail("unused scripted choices");
 }
 int duel_test_finish_target_plan(void) {
+  if (conditional_intent.active) duel_host_fail("conditional frame requires its explicit finish");
   int unused = decision_count - decision_cursor;
   for (int i = decision_cursor; i < decision_count; ++i)
     if (decisions[i].kind != DUEL_CHOICE_TARGET)
@@ -801,11 +900,13 @@ int duel_test_finish_target_plan(void) {
   return unused;
 }
 int duel_test_finish_choice_plan(void) {
+  if (conditional_intent.active) duel_host_fail("conditional frame requires its explicit finish");
   int unused = 0;
   for (int i=decision_cursor;i<decision_count;++i) {
     /* An explicit optional decline also permits a skipped optional trigger.
        The test still asserts unchanged zones and no forced recovery. */
-    if (!(decisions[i].kind==DUEL_CHOICE_ZONE && decisions[i].value==-5)) ++unused;
+    if (!(decisions[i].kind==DUEL_CHOICE_ZONE && decisions[i].value==-5) &&
+        !linked_exile_choice(&decisions[i])) ++unused;
   }
   decision_cursor = decision_count;
   return unused;
@@ -919,6 +1020,64 @@ int duel_test_activate_granted_legacy(DuelTestRef host, int source_csvid) {
   return effect.card >= 0 && duel_test_activate(effect);
 }
 
+/* Native global activated effects may keep a provider reference in a reserved
+ * targets[] slot without being attached to a recipient. Re-resolve only an
+ * actual, visible, same-actor legacy with the copied creating-card identity.
+ * The caller supplies the documented native provider-link slot; it is not
+ * bounded by number_of_targets, which counts selectable game targets only. */
+static DuelTestRef linked_activated_legacy(DuelTestRef provider, int actor, int link_slot) {
+  DuelTestRef effect = {actor, -1};
+  if (actor < 0 || actor > 1 || provider.player < 0 || provider.player > 1 ||
+      provider.card < 0 || provider.card >= g_active_cards_count[provider.player] ||
+      link_slot < 0 || link_slot >= (int)(sizeof(global_card_instances[0][0].targets) / sizeof(target_t)))
+    return effect;
+  card_instance_t *source = manalinkeh_in_play(provider.player, provider.card);
+  if (!source) return effect;
+  int source_csvid = (int)global_cards_data[source->internal_card_id].id;
+  if (source_csvid < 0 || source_csvid > UINT16_MAX) return effect;
+  for (int card = 0; card < g_active_cards_count[actor]; ++card) {
+    card_instance_t *candidate = &global_card_instances[actor][card];
+    if (candidate->internal_card_id != LEGACY_EFFECT_ACTIVATED ||
+        global_cards_data[candidate->internal_card_id].code_pointer != manalinkeh_legacy_effect_activated ||
+        !candidate->info_slot_fn || !manalinkeh_in_play(actor, card) ||
+        (candidate->token_status & STATUS_INVISIBLE_FX) ||
+        candidate->damage_target_player != -1 || candidate->damage_target_card != -1 ||
+        candidate->display_pic_csv_id != source_csvid ||
+        candidate->targets[link_slot].player != provider.player ||
+        candidate->targets[link_slot].card != provider.card) continue;
+    if (effect.card >= 0) duel_host_fail("ambiguous activated legacy for live provider link and actor");
+    effect.card = card;
+  }
+  return effect;
+}
+
+int duel_test_can_activate_linked_legacy(DuelTestRef provider, int actor, int link_slot) {
+  DuelTestRef effect = linked_activated_legacy(provider, actor, link_slot);
+  return effect.card >= 0 && duel_test_can_activate(effect);
+}
+
+int duel_test_activate_linked_legacy(DuelTestRef provider, int actor, int link_slot) {
+  DuelTestRef effect = linked_activated_legacy(provider, actor, link_slot);
+  return effect.card >= 0 && duel_test_activate(effect);
+}
+
+/* Bind only an actual, uniquely identified native effect that already exists.
+ * Dedicated emblem callbacks can then use the ordinary activation bridge.
+ * No effect is created and no parent/source identity is inferred here. */
+DuelTestRef duel_test_internal_effect(int player, int csvid) {
+  DuelTestRef found = {player, -1};
+  if (player < 0 || player > 1 || csvid < 0 || csvid > UINT16_MAX) return found;
+  for (int card = 0; card < g_active_cards_count[player]; ++card) {
+    card_instance_t *instance = manalinkeh_in_play(player, card);
+    if (!instance || instance->internal_card_id < 0) continue;
+    const card_data_t *data = &global_cards_data[instance->internal_card_id];
+    if (!(data->type & TYPE_EFFECT) || !data->code_pointer || (int)data->id != csvid) continue;
+    if (found.card >= 0) duel_host_fail("ambiguous native internal effect identity");
+    found.card = card;
+  }
+  return found;
+}
+
 static DuelTestRef exiled_play_permission(int player, int owner, int csvid) {
   DuelTestRef permission = {player, -1};
   if (player < 0 || player > 1 || owner < 0 || owner > 1) return permission;
@@ -1018,7 +1177,7 @@ static int graveyard_ability_iid(DuelTestRef source) {
         global_cards_data[id].id == CARD_ID_VISCERA_DRAGGER)) return -1;
   return id;
 }
-static const int graveyard_activation_modes = GA_BASIC | GA_UNEARTH | GA_RETURN_TO_HAND;
+static const int graveyard_activation_modes = GA_BASIC | GA_UNEARTH | GA_RETURN_TO_HAND | GA_RETURN_TO_PLAY | GA_PUT_ON_TOP_OF_DECK;
 
 static int graveyard_ability_modes(DuelTestRef source) {
   int id = graveyard_ability_iid(source);
@@ -1043,6 +1202,9 @@ static int graveyard_ability_modes(DuelTestRef source) {
       (!(global_cards_data[id].type & TYPE_CREATURE) ||
        grafdiggers_cages(source.player, TYPE_CREATURE, TUTOR_FROM_GRAVE)))
     modes &= ~GA_UNEARTH;
+  if ((modes & GA_RETURN_TO_PLAY) &&
+      grafdiggers_cages(source.player, global_cards_data[id].type, TUTOR_FROM_GRAVE))
+    modes &= ~GA_RETURN_TO_PLAY;
   if ((modes & GA_PLAYABLE_FROM_GRAVE) &&
       grafdiggers_cages(source.player, global_cards_data[id].type, TUTOR_FROM_GRAVE))
     modes &= ~GA_PLAYABLE_FROM_GRAVE;
@@ -1068,7 +1230,9 @@ int duel_test_activate_graveyard(DuelTestRef source) {
   card_instance_t* activation = &global_card_instances[top.player][top.card];
   if (activation->parent_controller != proxy.player || activation->parent_card != proxy.card ||
       !(activation->targets[2].player & modes) || activation->targets[2].card != id)
-    duel_host_fail("graveyard ability menu selected a different source or mode");
+    return -1; /* Reject the post-payment inconsistency before resolution.
+                  The caller records an ordinary fatal receipt, permitting
+                  source review of a native fault versus a wrong menu plan. */
   return result;
 }
 int duel_test_can_cast_graveyard(DuelTestRef source) {
@@ -1106,10 +1270,41 @@ static void prune_announced_spells(void) {
   }
 }
 int duel_test_cast(DuelTestRef s) {
+  int x_frame=conditional_intent.active && decisions[conditional_intent.root].kind==DUEL_CHOICE_X;
+  if (x_frame) {
+    DuelTestRef bound=conditional_intent.target;
+    if (!conditional_intent.sealed || conditional_intent.x_action || conditional_intent.x_action_complete ||
+        s.player!=bound.player || s.card!=bound.card || !manalinkeh_in_hand(s.player,s.card))
+      duel_host_fail("conditional X requires one ordinary cast of its bound hand card");
+    card_instance_t *i=&global_card_instances[s.player][s.card];
+    if (i->internal_card_id<0 || i->timestamp!=conditional_intent.stamp ||
+        (int)global_cards_data[i->internal_card_id].id!=conditional_intent.csvid)
+      duel_host_fail("conditional X source lost its live identity");
+    conditional_intent.x_action=1;
+  }
   prune_announced_spells();
-  if (!put_card_on_stack(s.player,s.card,0)) return 0;
-  invalidate_phase_preparation();
-  return put_card_on_stack(s.player,s.card,1);
+  int result=put_card_on_stack(s.player,s.card,0);
+  if (result) {
+    invalidate_phase_preparation();
+    result=put_card_on_stack(s.player,s.card,1);
+  }
+  if (x_frame) { conditional_intent.x_action=0; conditional_intent.x_action_complete=1; }
+  return result;
+}
+int duel_test_spell_target_count(DuelTestRef source) {
+  if (source.player<0 || source.player>1 || source.card<0 || source.card>=150)
+    duel_host_fail("spell target observation requires a live pending spell");
+  for (int n=0;n<g_stack_size;++n) {
+    if (global_stack_cards[n].player==source.player && global_stack_cards[n].card==source.card &&
+        (((unsigned)g_stack_data[n]>>16)&255)==EVENT_RESOLVE_SPELL) {
+      card_instance_t *i=&global_card_instances[source.player][source.card];
+      if (i->internal_card_id<0 || i->number_of_targets<0 || i->number_of_targets>19)
+        duel_host_fail("pending spell has an invalid target count");
+      return i->number_of_targets;
+    }
+  }
+  duel_host_fail("spell target observation requires a live pending spell");
+  return -1;
 }
 int duel_test_play_land(DuelTestRef source) {
   if (source.player < 0 || source.player > 1 || source.card < 0 || source.card >= 150 ||
@@ -1581,7 +1776,9 @@ int duel_test_counter(DuelTestRef r, const char *kind)
     {"gold",COUNTER_GOLD}, {"study",COUNTER_STUDY}, {"growth",COUNTER_GROWTH},
     {"ki",COUNTER_KI}, {"lore",COUNTER_LORE},
     {"age",COUNTER_AGE}, {"fade",COUNTER_FADE}, {"time",COUNTER_TIME},
-    {"depletion",COUNTER_DEPLETION}, {"storage",COUNTER_STORAGE}, {"velocity",COUNTER_VELOCITY}
+    {"depletion",COUNTER_DEPLETION}, {"storage",COUNTER_STORAGE}, {"velocity",COUNTER_VELOCITY},
+    {"javelin",COUNTER_JAVELIN}, {"blaze",COUNTER_BLAZE}, {"pain",COUNTER_PAIN},
+    {"pressure",COUNTER_PRESSURE}
   };
   for (unsigned n=0; n<sizeof(kinds)/sizeof(kinds[0]); ++n)
     if (!strcmp(kind,kinds[n].name)) return manalinkeh_count_counters(r.player,r.card,kinds[n].code);
@@ -1695,4 +1892,152 @@ const char *duel_test_payment_prompt(void) {
   int cost[8] = {2, 0, 0, 0, 0, 0, 0, 0};
   manalinkeh_format_manacost_into_global_allpurpose_buffer(0, cost, 0, -1);
   return global_all_purpose_buffer;
+}
+
+/* Opt-in caller input only: no game state, targeting policy or AI policy override. */
+/* Mirrors WM_SETTEXT in duel_engine_bigcardchoice_wndproc.c:501-576.
+   Header lines end at the first line beginning with space or '>'; after that,
+   skip spaces, one '>' marker and newline separators in exactly that order.
+   Disabled '_' items still occupy native indexes but cannot be selected.
+   No whitespace normalization or physical-line indexing is permitted. */
+static int conditional_dialog_answer_index(const char *prompt, const char *label) {
+  const char *p=prompt;
+  while (*p && *p!=' ' && *p!='>') {
+    while (*p && *p!='\n') ++p;
+    if (*p) ++p;
+  }
+  int index=0, found=-1, matches=0;
+  size_t wanted=strlen(label);
+  while (*p) {
+    while (*p==' ') ++p;
+    if (*p=='>') ++p;
+    while (*p=='\n') ++p;
+    const char *start=p;
+    while (*p && *p!='\n') ++p;
+    size_t length=(size_t)(p-start);
+    if (*start!='_' && length==wanted && !memcmp(start,label,length)) {
+      found=index; ++matches;
+    }
+    if (*p) ++p;
+    ++index;
+  }
+  return matches==1 ? found : -1;
+}
+static void conditional_begin(DuelChoiceKind kind, int player, DuelTestRef target,
+                              int csvid, const char *prompt, const char *label, int index) {
+  if (conditional_intent.active || mode_intent.active || player<0 || player>1 ||
+      !prompt || !*prompt || strlen(prompt)>=sizeof(conditional_intent.prompt) ||
+      (kind!=DUEL_CHOICE_DIALOG && kind!=DUEL_CHOICE_ZONE && kind!=DUEL_CHOICE_TARGET && kind!=DUEL_CHOICE_X))
+    duel_host_fail("conditional choice requires a fresh bounded exact input");
+  (void)iid(csvid);
+  if (kind==DUEL_CHOICE_DIALOG && (!label || !*label || strchr(label,'\n') ||
+      strchr(label,'\r') || strlen(label)>=sizeof(conditional_intent.label) || index<0 || index>127 ||
+      conditional_dialog_answer_index(prompt,label)!=index))
+    duel_host_fail("conditional dialog requires an exact answer and index");
+  uint32_t stamp=0;
+  if (kind==DUEL_CHOICE_TARGET || kind==DUEL_CHOICE_X) {
+    if (target.player<0 || target.player>1 || target.card<0 || target.card>=150 ||
+        !(kind==DUEL_CHOICE_X ? !!manalinkeh_in_hand(target.player,target.card) : !!manalinkeh_in_play(target.player,target.card)))
+      duel_host_fail(kind==DUEL_CHOICE_X ? "conditional X requires a live named hand card" : "conditional target requires a live named permanent");
+    card_instance_t *i=&global_card_instances[target.player][target.card];
+    if (i->internal_card_id<0 || (int)global_cards_data[i->internal_card_id].id!=csvid)
+      duel_host_fail("conditional target identity does not match");
+    stamp=i->timestamp;
+  }
+  int root=decision_count;
+  duel_test_decision(kind,player,target.player,target.card);
+  conditional_intent=(ConditionalIntent){0};
+  conditional_intent.active=1; conditional_intent.root=root;
+  conditional_intent.csvid=csvid; conditional_intent.answer_index=index;
+  conditional_intent.target=target; conditional_intent.stamp=stamp;
+  strcpy(conditional_intent.prompt,prompt);
+  if (label) strcpy(conditional_intent.label,label);
+}
+void duel_test_dialog_if_offered(int player, int source_csvid, const char *prompt,
+                                const char *answer, int index) {
+  conditional_begin(DUEL_CHOICE_DIALOG,player,(DuelTestRef){-1,-1},source_csvid,prompt,answer,index);
+}
+void duel_test_zone_if_offered(int player, int csvid, const char *prompt) {
+  conditional_begin(DUEL_CHOICE_ZONE,player,(DuelTestRef){-1,-1},csvid,prompt,NULL,0);
+}
+void duel_test_target_if_offered(int player, DuelTestRef target, int csvid, const char *prompt) {
+  conditional_begin(DUEL_CHOICE_TARGET,player,target,csvid,prompt,NULL,0);
+}
+void duel_test_x_if_offered(int player, DuelTestRef source, int csvid, int value, const char *prompt) {
+  if (source.player!=player || value<0 || value>200000 || !prompt || strcmp(prompt,"Choose X"))
+    duel_host_fail("conditional X requires an exact actor, prompt and bounded nonnegative value");
+  conditional_begin(DUEL_CHOICE_X,player,source,csvid,prompt,NULL,0);
+  conditional_intent.x_value=value;
+}
+void duel_test_seal_conditional_choice(void) {
+  if (!conditional_intent.active || conditional_intent.sealed ||
+      decision_cursor>conditional_intent.root)
+    duel_host_fail("conditional frame has no fresh unconsumed root");
+  conditional_intent.end=decision_count;
+  conditional_intent.sealed=1;
+}
+int duel_test_finish_conditional_choice(void) {
+  if (!conditional_intent.active || !conditional_intent.sealed ||
+      decision_count!=conditional_intent.end)
+    duel_host_fail("conditional frame was not sealed or changed");
+  int selected=conditional_intent.selected;
+  if (decisions[conditional_intent.root].kind==DUEL_CHOICE_X && !conditional_intent.x_action_complete)
+    duel_host_fail("conditional X requires one completed ordinary cast");
+  if (!selected) {
+    if (decision_cursor!=conditional_intent.root)
+      duel_host_fail("ordinary choices precede an absent conditional root");
+    /* Only this explicitly declared no-request branch may retire. */
+    decision_cursor=conditional_intent.end;
+  } else if (decision_cursor!=conditional_intent.end)
+    duel_host_fail("selected conditional root has unused required followups");
+  conditional_intent=(ConditionalIntent){0};
+  return selected;
+}
+static int choose_conditional_root(const DuelChoiceRequest *request, DuelChoiceAnswer *answer) {
+  if (!conditional_intent.active || !conditional_intent.sealed ||
+      decision_cursor!=conditional_intent.root || conditional_intent.selected) return 0;
+  /* Existing real priority passes are not demanded card selectors. */
+  if (request->kind==DUEL_CHOICE_PRIORITY) return 0;
+  Decision *d=&decisions[decision_cursor];
+  if (request->kind!=d->kind || request->player!=d->player || !request->prompt ||
+      strcmp(request->prompt,conditional_intent.prompt))
+    duel_host_fail("conditional choice request fingerprint does not match");
+  if (request->kind==DUEL_CHOICE_DIALOG) {
+    if (request->source_csvid!=conditional_intent.csvid)
+      duel_host_fail("conditional dialog source identity does not match");
+    int found=conditional_dialog_answer_index(request->prompt,conditional_intent.label);
+    if (found<0 || found!=conditional_intent.answer_index)
+      duel_host_fail("conditional dialog answer is not uniquely offered at its expected index");
+    answer->value=found; answer->card=-1;
+  } else if (request->kind==DUEL_CHOICE_ZONE) {
+    if (request->count<0 || request->count>512 || (request->count && !request->cards))
+      duel_host_fail("invalid conditional zone card list");
+    int found=-1; offered_count=0; offered_selection_required=request->zone_must_select;
+    for (int c=0;c<request->count && request->cards[c]!=-1;++c) {
+      int id=request->cards[c];
+      if (id<0 || id>=g_card_count+16) duel_host_fail("invalid conditional offered card id");
+      int csv=global_cards_data[id].id;
+      offered_csvids[offered_count]=csv;
+      offered_legal[offered_count++]=request->zone_legal ? !!request->zone_legal[c] : -1;
+      if (found<0 && csv==conditional_intent.csvid && (!request->zone_legal || request->zone_legal[c])) found=c;
+    }
+    if (found<0) duel_host_fail("conditional mandatory card is not legally offered");
+    answer->value=found; answer->card=-1; /* Never Cancel, even for an optional native picker. */
+  } else if (request->kind==DUEL_CHOICE_X) {
+    if (!conditional_intent.x_action || conditional_intent.x_value<0 ||
+        conditional_intent.x_value>200000 || (request->count>=0 && conditional_intent.x_value>request->count))
+      duel_host_fail("conditional X is outside its cast or native payment maximum");
+    answer->value=conditional_intent.x_value; answer->card=-1;
+  } else {
+    DuelTestRef target=conditional_intent.target;
+    card_instance_t *i=&global_card_instances[target.player][target.card];
+    if (!manalinkeh_in_play(target.player,target.card) || i->internal_card_id<0 ||
+        i->timestamp!=conditional_intent.stamp ||
+        (int)global_cards_data[i->internal_card_id].id!=conditional_intent.csvid)
+      duel_host_fail("conditional target lost its live identity");
+    answer->value=target.player; answer->card=target.card;
+    /* targets.c still runs its ordinary validate_target_impl after this return. */
+  }
+  ++decision_cursor; conditional_intent.selected=1;
+  return 1;
 }

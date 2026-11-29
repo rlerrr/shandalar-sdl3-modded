@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Thought Dissector",
+  "csvid": 6981,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6981,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{X}, {T}: Target opponent reveals cards from the top of their library until an artifact card or X cards are revealed, whichever comes first. If an artifact card is revealed this way, put it onto the battlefield under your control and sacrifice this artifact. Put the rest of the revealed cards into that player's graveyard.",
+      "variants": [
+        "artifact_first_0",
+        "artifact_first_1",
+        "artifact_at_limit_0",
+        "artifact_at_limit_1",
+        "artifact_beyond_0",
+        "artifact_beyond_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "artifact_creature_0",
+        "artifact_creature_1",
+        "owner_hand_0",
+        "owner_hand_1",
+        "limited_budget_0",
+        "limited_budget_1",
+        "tapped_0",
+        "tapped_1",
+        "zero_budget_availability_0",
+        "zero_budget_availability_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

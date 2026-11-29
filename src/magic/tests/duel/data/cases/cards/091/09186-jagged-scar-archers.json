@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Jagged-Scar Archers",
+  "csvid": 9186,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 9186,
+        "mana_cost": "{1}{G}{G}"
+      },
+      "oracle_text": "Jagged-Scar Archers's power and toughness are each equal to the number of Elves you control.\n{T}: This creature deals damage equal to its power to target creature with flying.",
+      "variants": [
+        "self_only_0",
+        "self_only_1",
+        "own_elves_0",
+        "own_elves_1",
+        "foreign_elves_0",
+        "foreign_elves_1",
+        "nonflying_0",
+        "nonflying_1",
+        "power_changes_0",
+        "power_changes_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

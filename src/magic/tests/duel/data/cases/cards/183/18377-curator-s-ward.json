@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Curator's Ward",
+  "csvid": 18377,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 18377,
+        "printed_cost": "{2}{U}",
+        "model": "permanent_hexproof_historic_leave_Aura_owner_draw2"
+      },
+      "variants": [
+        "artifact_leave_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "legendary_leave_0",
+        "saga_leave_0",
+        "nonhistoric_leave_0",
+        "foreign_leave_0",
+        "hexproof_0",
+        "own_target_0",
+        "removed_hexproof_0",
+        "historic_destroy_0",
+        "historic_exile_0",
+        "no_permanent_0",
+        "artifact_leave_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "legendary_leave_1",
+        "saga_leave_1",
+        "nonhistoric_leave_1",
+        "foreign_leave_1",
+        "hexproof_1",
+        "own_target_1",
+        "removed_hexproof_1",
+        "historic_destroy_1",
+        "historic_exile_1",
+        "no_permanent_1"
+      ],
+      "oracle_text": "Enchant permanent\nEnchanted permanent has hexproof.\nWhen enchanted permanent leaves the battlefield, if it was historic, draw two cards. (Artifacts, legendaries, and Sagas are historic.)"
+    }
+  ]
+}

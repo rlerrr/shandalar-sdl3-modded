@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Mogg Raider",
+  "csvid": 3209,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3209,
+        "printed_mana": "{R}",
+        "rules": "Sacrifice a Goblin: Target creature gets +1/+1 until end of turn."
+      },
+      "oracle_text": "Sacrifice a Goblin: Target creature gets +1/+1 until end of turn.",
+      "variants": [
+        "self_cost_cleanup_0",
+        "self_cost_cleanup_1",
+        "target_removed_0",
+        "target_removed_1",
+        "other_cost_0",
+        "kindred_cost_0"
+      ]
+    }
+  ]
+}

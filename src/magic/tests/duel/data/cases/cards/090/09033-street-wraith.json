@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "csvid": 9033,
+  "card": "Street Wraith",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 9033,
+        "cost": [
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cycling_cost": null,
+        "cycling_payment": null,
+        "life_fee": 2,
+        "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nCycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)",
+        "keywords": [
+          "Landwalk",
+          "Swampwalk",
+          "Cycling"
+        ],
+        "power": "3",
+        "toughness": "4"
+      },
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nCycling—Pay 2 life. (Pay 2 life, Discard this card: Draw a card.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "cancel_0",
+        "repeat_0",
+        "offturn_0",
+        "plain_discard_0",
+        "reducer_0",
+        "no_swamp_0",
+        "nonbasic_swamp_0",
+        "tax_0",
+        "tax_short_0",
+        "insufficient_life_0"
+      ]
+    }
+  ]
+}

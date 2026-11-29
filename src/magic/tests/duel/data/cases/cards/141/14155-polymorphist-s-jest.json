@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Polymorphist's Jest",
+  "csvid": 14155,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 14155,
+        "source_cost": "{1}{U}{U}",
+        "whole_clauses": [
+          "Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Until end of turn, each creature target player controls loses all abilities and becomes a blue Frog with base power and toughness 1/1.",
+      "variants": [
+        "opposing_team_0",
+        "own_team_0",
+        "empty_team_0",
+        "late_entry_0",
+        "real_counter_0",
+        "deathtouch_loss_0",
+        "changeling_types_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "opposing_team_1",
+        "own_team_1",
+        "empty_team_1",
+        "late_entry_1",
+        "real_counter_1",
+        "deathtouch_loss_1",
+        "changeling_types_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

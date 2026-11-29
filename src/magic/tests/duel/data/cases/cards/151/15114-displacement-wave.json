@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Displacement Wave",
+  "csvid": 15114,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15114,
+        "kind": "x_value",
+        "printed_cost": "{X}{U}{U}",
+        "normal_mana": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Return all nonland permanents with mana value X or less to their owners' hands."
+        ]
+      },
+      "oracle_text": "Return all nonland permanents with mana value X or less to their owners' hands.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "x0_0",
+        "x1_0",
+        "x4_0",
+        "short_blue_1",
+        "counters_0",
+        "foreign_0"
+      ]
+    }
+  ]
+}

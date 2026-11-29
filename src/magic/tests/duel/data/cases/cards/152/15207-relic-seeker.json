@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Relic Seeker",
+  "csvid": 15207,
+  "recipes": [
+    {
+      "family": "combat_damage_counter_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15207,
+        "mana_cost": "{1}{W}",
+        "printed_type": "Creature — Human Soldier",
+        "mechanism": "actual_damage_history_and_first_combat_hit_counters"
+      },
+      "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nWhen this creature becomes renowned, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "equipment_search_0",
+        "equipment_search_1",
+        "decline_0",
+        "no_equipment_0",
+        "no_equipment_1",
+        "empty_0",
+        "empty_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "repeat_0",
+        "repeat_1",
+        "recast_0",
+        "recast_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

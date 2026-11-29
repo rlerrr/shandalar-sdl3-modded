@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 12343,
+  "card": "Demonic Rising",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 12343,
+        "printed_cost": "{3}{B}{B}",
+        "payment": [
+          3,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon creature token with flying.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, if you control exactly one creature, create a 5/5 black Demon creature token with flying.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "two_0",
+        "two_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "flight_0",
+        "flight_1",
+        "repeat_0",
+        "repeat_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

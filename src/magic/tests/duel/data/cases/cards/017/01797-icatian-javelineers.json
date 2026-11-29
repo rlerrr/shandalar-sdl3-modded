@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 1797,
+  "card": "Icatian Javelineers",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 1797,
+        "printed_cost": "{W}"
+      },
+      "oracle_text": "This creature enters with a javelin counter on it.\n{T}, Remove a javelin counter from this creature: It deals 1 damage to any target.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "sick_0",
+        "spent_0",
+        "target_gone_0",
+        "replay_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "sick_1",
+        "spent_1",
+        "target_gone_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

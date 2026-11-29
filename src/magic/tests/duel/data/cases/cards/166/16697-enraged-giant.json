@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 16697,
+  "card": "Enraged Giant",
+  "recipes": [
+    {
+      "family": "improvise_paid_creature_and_grant_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16697,
+        "model": "intrinsic_improvise",
+        "printed_cost": "{5}{R}",
+        "payment": [
+          5,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Improvise",
+          "Haste",
+          "Trample"
+        ],
+        "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nTrample, haste"
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nTrample, haste",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "tapped_artifacts_0",
+        "foe_artifacts_0",
+        "nonartifacts_0",
+        "counter_0",
+        "fresh_artifact_0",
+        "floor_0",
+        "fresh_combat_0",
+        "trample_0"
+      ]
+    }
+  ]
+}

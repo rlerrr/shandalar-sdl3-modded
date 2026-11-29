@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Konda's Banner",
+  "csvid": 7288,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 7288,
+        "printed_cost": "{2}",
+        "model": "shared_color_type"
+      },
+      "variants": [
+        "shared_color_type_1",
+        "shared_color_type_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "legend_boundary_0",
+        "legend_boundary_1",
+        "foreign_legend_0",
+        "foreign_legend_1",
+        "move_equipment_0",
+        "move_equipment_1",
+        "short_equip_0",
+        "short_equip_1"
+      ],
+      "oracle_text": "Konda's Banner can be attached only to a legendary creature.\nCreatures that share a color with equipped creature get +1/+1.\nCreatures that share a creature type with equipped creature get +1/+1.\nEquip {2}"
+    }
+  ]
+}

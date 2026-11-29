@@ -1,0 +1,701 @@
+{
+  "version": 1,
+  "sources": {
+    "Zoologist": {
+      "oracle": {
+        "oracle_id": "878e4e3b-c546-4174-906e-6fe8e64d9d41",
+        "name": "Zoologist",
+        "oracle_text": "{3}{G}, {T}: Reveal the top card of your library. If it's a creature card, put it onto the battlefield. Otherwise, put it into your graveyard.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Human Druid",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/285/zoologist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5761,
+        "iid": 11231,
+        "name": "Zoologist",
+        "handler": "manalinkeh_card_zoologist",
+        "kind": "card"
+      }
+    },
+    "Impromptu Raid": {
+      "oracle": {
+        "oracle_id": "f46fe37f-c552-44e6-9657-ff63dbbd0ccf",
+        "name": "Impromptu Raid",
+        "oracle_text": "{2}{R/G}: Reveal the top card of your library. If it isn't a creature card, put it into your graveyard. Otherwise, put that card onto the battlefield. That creature gains haste. Sacrifice it at the beginning of the next end step.",
+        "mana_cost": "{3}{R/G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/209/impromptu-raid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9568,
+        "iid": 4820,
+        "name": "Impromptu Raid",
+        "handler": "manalinkeh_card_improptu_raid",
+        "kind": "card"
+      }
+    },
+    "Mayael the Anima": {
+      "oracle": {
+        "oracle_id": "7f546d54-584d-4bec-8fbb-1ea2f8ab277e",
+        "name": "Mayael the Anima",
+        "oracle_text": "{3}{R}{G}{W}, {T}: Look at the top five cards of your library. You may put a creature card with power 5 or greater from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{R}{G}{W}",
+        "type_line": "Legendary Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "R",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/199/mayael-the-anima?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10011,
+        "iid": 5985,
+        "name": "Mayael the Anima",
+        "handler": "manalinkeh_card_mayael_the_anima",
+        "kind": "card"
+      }
+    },
+    "Muzzio, Visionary Architect": {
+      "oracle": {
+        "oracle_id": "fc2768a5-621b-48de-9160-4dbaeddb3de1",
+        "name": "Muzzio, Visionary Architect",
+        "oracle_text": "{3}{U}, {T}: Look at the top X cards of your library, where X is the greatest mana value among artifacts you control. You may put an artifact card from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Creature — Human Artificer",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/82/muzzio-visionary-architect?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14047,
+        "iid": 6402,
+        "name": "Muzzio, Visionary Architect",
+        "handler": "manalinkeh_card_muzzio_visionary_architect",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Fire Elemental": {
+      "oracle": {
+        "oracle_id": "3912d21e-1ebc-4a81-9dc9-f404248d564a",
+        "name": "Fire Elemental",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Creature — Elemental",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/538/fire-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 83,
+        "iid": 3415,
+        "name": "Fire Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Seal of Primordium": {
+      "oracle": {
+        "oracle_id": "f14dbb39-c9f9-4f64-b22a-38dba28f5b1e",
+        "name": "Seal of Primordium",
+        "oracle_text": "Sacrifice this enchantment: Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/228/seal-of-primordium?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8843,
+        "iid": 8396,
+        "name": "Seal of Primordium",
+        "handler": "manalinkeh_card_seal_of_primordium",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Scepter of Dominance": {
+      "oracle": {
+        "oracle_id": "60bf80f9-78b1-4869-afd9-e769b1b0f5ea",
+        "name": "Scepter of Dominance",
+        "oracle_text": "{W}, {T}: Tap target permanent.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/17/scepter-of-dominance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10199,
+        "iid": 8316,
+        "name": "Scepter of Dominance",
+        "handler": "manalinkeh_card_scepter_of_dominance",
+        "kind": "card"
+      }
+    },
+    "Mind Stone": {
+      "oracle": {
+        "oracle_id": "c97361b5-af16-4a7b-af85-a429dbaf4ad2",
+        "name": "Mind Stone",
+        "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mbc/76/mind-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3009,
+        "iid": 6137,
+        "name": "Mind Stone",
+        "handler": "manalinkeh_card_mind_stone",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole pinned Oracle/registry and substantive primary/delegated callbacks reused from frozen batch029 proposal. Four controls first; expanded matrix after actual root calibration.",
+    "Every source is cast in real legal controller main with actual printed mana. Impromptu Raid uses actual Red-only source3R and Green-only activation2G, each unique legal hybrid payment; no unoffered dialog or generic raw cast callback is asserted.",
+    "Native activated effects move selected actual library card to battlefield, not hand or cast. Bind only the unique actually entered CSVID after real resolution, verify base P/T and controller/other-player zones, exact untouched library suffix and mandatory chosen bottom order.",
+    "Raid whole haste uses actual fresh combat; next-end sacrifice uses cleanup calling production end_turn_phase and normal resolution, never direct destroy. Its normal nontoken Craw Wurm remains in owner grave after sacrifice.",
+    "One source-qualified Human0 singleton Zoologist information Done is a control calibration target; no speculative repeated ACK or private renderer visibility. Raid has no invented display input. Mandatory shrinking bottom selection has no final Done.",
+    "Four positive controls only; supported zero/short/decline/typed/current-library/real fee/source/counter/reuse/seat boundaries and exact unsupported originals are retained for later calibrated expansion. No source-only rule/AI/protocol/sentinel Known.",
+    "Sparse unchanged production generate_cases.build with process-local overlay; ordinary self-contained unittest discovery and fresh five-process seeded/unforced BODY/FULL/archive determinism. No engine/runtime/live/baseline edits."
+  ],
+  "matrix_contracts": {
+    "5761": [
+      "Whole pinned source/witness Oracle and substantive native callbacks. Actual legal-main source cast, printed mana/hybrid/T costs, current bounded library, typed optional selection, owner/controller destinations, live entered object and independent P/T, exact remainder and snapshot replay. No fabricated history/counter/threshold/X/readiness/ETB/callback or source-only Known.",
+      "All four calibrated controls retain exact BODY/FULL and original gaps. Expanded lower native zone selectors and direct singleton show_deck support actual actor-stamped requests for either seat; positive choices must be consumed, not inferred from AI preference or a mandatory hidden find. No mask-1/unused/protocol Known.",
+      "Mandatory bottom uses actual shrinking selections while remaining>1 and automatic last-card movement; no final Done. No arbitrary AI order or private renderer visibility claim. Empty/short/current-resolution library and source departure are independent.",
+      "Human0 complex ordinary response/source-return/current-library/tap/bounce combat scenes use existing qualified native actions. Unqualified actor1 priority/menu versions remain original held intents rather than guessed inputs or weaker observations. Terminal draw/life, generic offturn source-cast denial and ability-counter transport remain explicit holds.",
+      "One native show_deck notice is queued only when a real top card exists, followed by mandatory creature entry or noncreature grave movement. It is never a quality optional cancel. Repeat uses real source untap and distinct entered creature IDs, and normal creatures persist through real end turn."
+    ],
+    "9568": [
+      "Whole pinned source/witness Oracle and substantive native callbacks. Actual legal-main source cast, printed mana/hybrid/T costs, current bounded library, typed optional selection, owner/controller destinations, live entered object and independent P/T, exact remainder and snapshot replay. No fabricated history/counter/threshold/X/readiness/ETB/callback or source-only Known.",
+      "All four calibrated controls retain exact BODY/FULL and original gaps. Expanded lower native zone selectors and direct singleton show_deck support actual actor-stamped requests for either seat; positive choices must be consumed, not inferred from AI preference or a mandatory hidden find. No mask-1/unused/protocol Known.",
+      "Mandatory bottom uses actual shrinking selections while remaining>1 and automatic last-card movement; no final Done. No arbitrary AI order or private renderer visibility claim. Empty/short/current-resolution library and source departure are independent.",
+      "Human0 complex ordinary response/source-return/current-library/tap/bounce combat scenes use existing qualified native actions. Unqualified actor1 priority/menu versions remain original held intents rather than guessed inputs or weaker observations. Terminal draw/life, generic offturn source-cast denial and ability-counter transport remain explicit holds.",
+      "Actual source3R or3G and activation2G or2R are funded separately as one legal hybrid option. Both-color ambiguous payment-menu original remains held pending an observed input contract, without changing either printed alternative.",
+      "Successful creature entry has actual immediate haste combat and normal nontoken grave sacrifice at next end step; blocked CW survives2 marked damage then sacrifices, opposing blocker dies normally. Offturn entry sacrifices at that next opposing end step without an illegal offturn attack. A real returned creature stays in owner hand through expiry, and source departure does not cancel the paid effect or delayed rider.",
+      "Native branch lacks an explicit reveal display call; full printed reveal intention remains recorded. No fabricated display input, renderer receipt, direct destroy or sickness/attack setter. Unknown post-beginning-of-end-step priority remains held."
+    ],
+    "10011": [
+      "Whole pinned source/witness Oracle and substantive native callbacks. Actual legal-main source cast, printed mana/hybrid/T costs, current bounded library, typed optional selection, owner/controller destinations, live entered object and independent P/T, exact remainder and snapshot replay. No fabricated history/counter/threshold/X/readiness/ETB/callback or source-only Known.",
+      "All four calibrated controls retain exact BODY/FULL and original gaps. Expanded lower native zone selectors and direct singleton show_deck support actual actor-stamped requests for either seat; positive choices must be consumed, not inferred from AI preference or a mandatory hidden find. No mask-1/unused/protocol Known.",
+      "Mandatory bottom uses actual shrinking selections while remaining>1 and automatic last-card movement; no final Done. No arbitrary AI order or private renderer visibility claim. Empty/short/current-resolution library and source departure are independent.",
+      "Human0 complex ordinary response/source-return/current-library/tap/bounce combat scenes use existing qualified native actions. Unqualified actor1 priority/menu versions remain original held intents rather than guessed inputs or weaker observations. Terminal draw/life, generic offturn source-cast denial and ability-counter transport remain explicit holds.",
+      "Independent printed creature power>=5, not mana value/toughness: Fire Elemental5/4 qualifies, Air Elemental4/4 and Wall of Stone0/8 are foils. Optional decline/no match bottoms all five. Existing live binder observes actual native battlefield reward and never substitutes hand/free cast."
+    ],
+    "14047": [
+      "Whole pinned source/witness Oracle and substantive native callbacks. Actual legal-main source cast, printed mana/hybrid/T costs, current bounded library, typed optional selection, owner/controller destinations, live entered object and independent P/T, exact remainder and snapshot replay. No fabricated history/counter/threshold/X/readiness/ETB/callback or source-only Known.",
+      "All four calibrated controls retain exact BODY/FULL and original gaps. Expanded lower native zone selectors and direct singleton show_deck support actual actor-stamped requests for either seat; positive choices must be consumed, not inferred from AI preference or a mandatory hidden find. No mask-1/unused/protocol Known.",
+      "Mandatory bottom uses actual shrinking selections while remaining>1 and automatic last-card movement; no final Done. No arbitrary AI order or private renderer visibility claim. Empty/short/current-resolution library and source departure are independent.",
+      "Human0 complex ordinary response/source-return/current-library/tap/bounce combat scenes use existing qualified native actions. Unqualified actor1 priority/menu versions remain original held intents rather than guessed inputs or weaker observations. Terminal draw/life, generic offturn source-cast denial and ability-counter transport remain explicit holds.",
+      "Look X is maximum mana value of currently controlled artifacts, not count/sum/source creature/opposing artifact. Real own highest artifact destruction above the pending ability changes X4Ã¢â€ â€™1; no own artifacts gives0. Selected Artifact Creature and noncreature artifact both enter, and helper temporary-hand transport is not the final reward.",
+      "Decline/no-match intended Oracle remains no reward and full ordered bottom, even if the substantive callback mishandles helper negative returns. Any actual ordinary/crash result requires exact clean capture and source/platform review; no inferred signatures, invalid input or synthetic fallback."
+    ]
+  }
+}

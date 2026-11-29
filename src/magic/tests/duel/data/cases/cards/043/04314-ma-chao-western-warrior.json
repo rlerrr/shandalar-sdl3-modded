@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ma Chao, Western Warrior",
+  "csvid": 4314,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 4314,
+        "mana_cost": "{3}{R}{R}",
+        "mechanism": "horsemanship_alone_unblockable"
+      },
+      "oracle_text": "Horsemanship (This creature can't be blocked except by creatures with horsemanship.)\nWhenever Ma Chao attacks alone, it can't be blocked this combat.",
+      "variants": [
+        "alone_0",
+        "alone_1",
+        "group_horse_0",
+        "group_horse_1",
+        "group_ground_0",
+        "group_ground_1",
+        "other_attack_0",
+        "other_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

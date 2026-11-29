@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 14611,
+  "card": "Renowned Weaponsmith",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 14611,
+        "printed_cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.\n{U}, {T}: Search your library for a card named Heart-Piercer Bow or Vial of Dragonfire, reveal it, put it into your hand, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}{C}. Spend this mana only to cast artifact spells or activate abilities of artifacts.\n{U}, {T}: Search your library for a card named Heart-Piercer Bow or Vial of Dragonfire, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "bow_0",
+        "bow_1",
+        "vial_0",
+        "vial_1",
+        "mana_artifact_0",
+        "mana_artifact_1",
+        "mana_nonartifact_0",
+        "mana_nonartifact_1",
+        "mana_ability_0",
+        "mana_ability_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

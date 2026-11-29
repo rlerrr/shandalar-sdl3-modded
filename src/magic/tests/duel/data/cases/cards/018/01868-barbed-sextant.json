@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Barbed Sextant",
+  "csvid": 1868,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 1868,
+        "printed_mana": "{1}",
+        "rules": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card at the beginning of the next turn's upkeep."
+      },
+      "oracle_text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "green_delay_0",
+        "green_delay_1",
+        "blue_offturn_0",
+        "blue_offturn_1",
+        "unfunded_0",
+        "unfunded_1",
+        "tapped_guard_0",
+        "tapped_guard_1"
+      ]
+    }
+  ]
+}

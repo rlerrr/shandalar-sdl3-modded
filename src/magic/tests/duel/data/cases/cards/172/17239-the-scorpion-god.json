@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "The Scorpion God",
+  "csvid": 17239,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 17239,
+        "source_cost": "{3}{B}{R}",
+        "whole_clauses": [
+          "Whenever a creature with a -1/-1 counter on it dies, draw a card.",
+          "{1}{B}{R}: Put a -1/-1 counter on another target creature.",
+          "When The Scorpion God dies, return it to its owner's hand at the beginning of the next end step."
+        ],
+        "model": "whole_pinned_counter_death_zone_lifecycle"
+      },
+      "oracle_text": "Whenever a creature with a -1/-1 counter on it dies, draw a card.\n{1}{B}{R}: Put a -1/-1 counter on another target creature.\nWhen The Scorpion God dies, return it to its owner's hand at the beginning of the next end step.",
+      "variants": [
+        "own_counter_0",
+        "own_counter_1",
+        "foreign_counter_0",
+        "foreign_counter_1",
+        "unmarked_0",
+        "unmarked_1",
+        "self_target_denied_0",
+        "self_target_denied_1",
+        "source_death_0",
+        "source_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

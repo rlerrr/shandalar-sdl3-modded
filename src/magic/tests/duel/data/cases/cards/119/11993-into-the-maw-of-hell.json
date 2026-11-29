@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Into the Maw of Hell",
+  "csvid": 11993,
+  "recipes": [
+    {
+      "family": "targeted_removal_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11993,
+        "kind": "land_and_creature",
+        "printed_cost": "{4}{R}{R}",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "clauses": [
+          "Destroy target land. Into the Maw of Hell deals 13 damage to target creature."
+        ]
+      },
+      "oracle_text": "Destroy target land. Into the Maw of Hell deals 13 damage to target creature.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "prevention_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "cleanup_0",
+        "second_removed_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "csvid": 14187,
+  "card": "Sunblade Elf",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 14187,
+        "printed_cost": "{G}",
+        "keywords": [],
+        "activated_lines": [
+          "{4}{W}: Creatures you control get +1/+1 until end of turn."
+        ]
+      },
+      "oracle_text": "This creature gets +1/+1 as long as you control a Plains.\n{4}{W}: Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "no_plains_0",
+        "no_plains_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "foe_plains_0",
+        "foe_plains_1",
+        "remove_plains_0",
+        "remove_plains_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

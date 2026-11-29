@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Tel-Jilad Defiance",
+  "csvid": 11380,
+  "recipes": [
+    {
+      "family": "targeted_creature_cantrip_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11380,
+        "kind": "protection",
+        "printed_cost": "{1}{G}",
+        "target": "one_required_creature",
+        "target_controller": "either",
+        "draw": 1,
+        "clauses": [
+          "Target creature gains protection from artifacts until end of turn.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Target creature gains protection from artifacts until end of turn.\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "hexproof_0",
+        "foreign_1",
+        "cleanup_0",
+        "replay_0",
+        "one_card_0",
+        "opponent_target_0",
+        "artifact_block_0",
+        "artifact_block_1",
+        "colored_artifact_block_0",
+        "artifact_damage_0",
+        "nonartifact_damage_0",
+        "artifact_target_0",
+        "detach_0",
+        "expiry_0"
+      ]
+    }
+  ]
+}

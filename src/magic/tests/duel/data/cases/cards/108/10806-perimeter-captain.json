@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Perimeter Captain",
+  "csvid": 10806,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10806,
+        "mana_cost": "{W}",
+        "keywords": [
+          "Defender"
+        ],
+        "mechanism": "audited_10806"
+      },
+      "oracle_text": "Defender\nWhenever a creature you control with defender blocks, you may gain 2 life.",
+      "variants": [
+        "self_block_0",
+        "self_block_1",
+        "ally_defender_0",
+        "ally_defender_1",
+        "ordinary_block_0",
+        "ordinary_block_1",
+        "foe_defender_0",
+        "foe_defender_1",
+        "decline_0",
+        "attack_illegal_0",
+        "attack_illegal_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

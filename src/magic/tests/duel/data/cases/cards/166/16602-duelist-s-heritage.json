@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Duelist's Heritage",
+  "csvid": 16602,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16602,
+        "mana_cost": "{2}{W}",
+        "keywords": [],
+        "mechanism": "audited_16602"
+      },
+      "oracle_text": "Whenever one or more creatures attack, you may have target attacking creature gain double strike until end of turn.",
+      "variants": [
+        "own_target_0",
+        "own_target_1",
+        "foe_target_0",
+        "decline_0",
+        "two_0",
+        "two_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

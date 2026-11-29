@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "General's Kabuto",
+  "csvid": 7213,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7213,
+        "printed_cost": "{4}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "incoming_combat_0",
+        "outgoing_blocked_0",
+        "noncombat_0",
+        "removed_combat_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "incoming_combat_1",
+        "outgoing_blocked_1",
+        "noncombat_1",
+        "removed_combat_1"
+      ],
+      "oracle_text": "Equipped creature has shroud. (It can't be the target of spells or abilities.)\nPrevent all combat damage that would be dealt to equipped creature.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

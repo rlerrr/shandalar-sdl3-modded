@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Hundred-Handed One",
+  "csvid": 13463,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13463,
+        "mana_cost": "{2}{W}{W}",
+        "printed_type": "Creature — Giant",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "Vigilance\n{3}{W}{W}{W}: Monstrosity 3. (If this creature isn't monstrous, put three +1/+1 counters on it and it becomes monstrous.)\nAs long as this creature is monstrous, it has reach and can block an additional ninety-nine creatures each combat.",
+      "variants": [
+        "reach_after_0",
+        "reach_after_1",
+        "reach_before_0",
+        "reach_before_1",
+        "multi_two_0",
+        "multi_two_1",
+        "multi_three_0",
+        "multi_three_1",
+        "vigilance_0",
+        "vigilance_1",
+        "counters_removed_0",
+        "counters_removed_1",
+        "cleanup_0",
+        "cleanup_1",
+        "repeat_action_0",
+        "repeat_action_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

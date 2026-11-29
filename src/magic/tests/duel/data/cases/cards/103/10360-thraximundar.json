@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Thraximundar",
+  "csvid": 10360,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 10360,
+        "mana_cost": "{4}{U}{B}{R}",
+        "mechanism": "audited_combat_10360"
+      },
+      "oracle_text": "Haste\nWhenever Thraximundar attacks, defending player sacrifices a creature of their choice.\nWhenever a player sacrifices a creature, you may put a +1/+1 counter on Thraximundar.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "fresh_0",
+        "fresh_1",
+        "sacrifice_other_0",
+        "sacrifice_other_1",
+        "death_not_sacrifice_0",
+        "death_not_sacrifice_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

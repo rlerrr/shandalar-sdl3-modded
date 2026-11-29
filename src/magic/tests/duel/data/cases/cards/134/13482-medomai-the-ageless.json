@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Medomai the Ageless",
+  "csvid": 13482,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13482,
+        "cost": [
+          4,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Flying\nWhenever Medomai deals combat damage to a player, take an extra turn after this one.\nMedomai can't attack during extra turns.",
+      "variants": [
+        "extra_turn_0",
+        "extra_turn_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

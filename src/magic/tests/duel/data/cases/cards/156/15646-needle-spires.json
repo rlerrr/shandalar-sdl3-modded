@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Needle Spires",
+  "csvid": 15646,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 15646,
+        "fee": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "mana_colors": [
+          4,
+          5
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 2,
+        "toughness": 1,
+        "color": 48,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": true,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {R} or {W}.\n{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
+      "variants": [
+        "mana_red_0",
+        "mana_red_1",
+        "mana_white_0",
+        "mana_white_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "combat_0",
+        "combat_1",
+        "blocked_0",
+        "blocked_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

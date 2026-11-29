@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Ghost Council of Orzhova",
+  "csvid": 8057,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 8057,
+        "printed_cost": "{W}{W}{B}{B}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "blink_0",
+        "activation_short_0",
+        "self_sacrifice_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "blink_1",
+        "activation_short_1"
+      ],
+      "oracle_text": "When Ghost Council of Orzhova enters, target opponent loses 1 life and you gain 1 life.\n{1}, Sacrifice a creature: Exile Ghost Council of Orzhova. Return it to the battlefield under its owner's control at the beginning of the next end step."
+    }
+  ]
+}

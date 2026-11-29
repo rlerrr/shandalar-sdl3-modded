@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Unstoppable Ash",
+  "csvid": 9451,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9451,
+        "mana_cost": "{3}{G}",
+        "mechanism": "champion_blocked_toughness_trample"
+      },
+      "oracle_text": "Trample\nChampion a Treefolk or Warrior (When this enters, sacrifice it unless you exile another Treefolk or Warrior you control. When this leaves the battlefield, that card returns to the battlefield.)\nWhenever a creature you control becomes blocked, it gets +0/+5 until end of turn.",
+      "variants": [
+        "no_support_0",
+        "no_support_1",
+        "source_return_0",
+        "source_return_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

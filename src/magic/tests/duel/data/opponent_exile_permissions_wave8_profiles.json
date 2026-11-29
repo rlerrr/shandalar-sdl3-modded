@@ -95,7 +95,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/avacyn_restored.c",
-        "sha256": "fcc36418a2f02d6ebf5e4f80a58dc4f071586b4749fda830d4e9a1456dc8afac",
+        "sha256": "687e809a1c0a137b55210360fff23178082e267d6f4970499655ef6ea4d44bce",
         "symbol": "card_stolen_goods",
         "line": 2356
       }

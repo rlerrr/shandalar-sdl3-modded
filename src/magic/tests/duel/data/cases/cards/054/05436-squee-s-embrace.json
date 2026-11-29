@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Squee's Embrace",
+  "csvid": 5436,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 5436,
+        "source_cost": "{R}{W}",
+        "whole_clauses": [
+          "Enchant creature",
+          "Enchanted creature gets +2/+2.",
+          "When enchanted creature dies, return that card to its owner's hand."
+        ],
+        "model": "whole_pinned_aura_death_zone_lifecycle"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+2.\nWhen enchanted creature dies, return that card to its owner's hand.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "removed_0",
+        "removed_1",
+        "unbound_0",
+        "unbound_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

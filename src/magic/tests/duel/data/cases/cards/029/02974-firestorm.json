@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 2974,
+  "card": "Firestorm",
+  "recipes": [
+    {
+      "family": "discard_x_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 2974,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nFirestorm deals X damage to each of X targets.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nFirestorm deals X damage to each of X targets.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "walker_0",
+        "walker_1",
+        "both_players_0",
+        "both_players_1",
+        "countered_0",
+        "countered_1",
+        "partial_invalid_0",
+        "partial_invalid_1",
+        "stop_one_0"
+      ]
+    }
+  ]
+}

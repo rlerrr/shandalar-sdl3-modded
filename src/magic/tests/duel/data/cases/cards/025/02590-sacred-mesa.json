@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 2590,
+  "card": "Sacred Mesa",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 2590,
+        "printed_cost": "{2}{W}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a Pegasus.\n{1}{W}: Create a 1/1 white Pegasus creature token with flying.",
+      "variants": [
+        "no_pegasus_0",
+        "no_pegasus_1",
+        "token_paid_0",
+        "token_paid_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

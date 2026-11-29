@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Fell the Mighty",
+  "csvid": 14459,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14459,
+        "kind": "power_threshold",
+        "mana": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all creatures with power greater than target creature's power."
+        ]
+      },
+      "oracle_text": "Destroy all creatures with power greater than target creature's power.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "power_up_0",
+        "power_up_1",
+        "target_bounced_0",
+        "target_bounced_1",
+        "target_hexproof_0",
+        "target_hexproof_1",
+        "strict_equal_0",
+        "strict_equal_1"
+      ]
+    }
+  ]
+}

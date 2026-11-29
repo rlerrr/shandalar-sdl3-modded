@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Ever-Watching Threshold",
+  "csvid": 19092,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19092,
+        "mana_cost": "{2}{U}",
+        "mechanism": "once_per_opponent_attack_draw"
+      },
+      "oracle_text": "Whenever an opponent attacks, if they attacked you and/or a planeswalker you control, draw a card.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "own_attack_0",
+        "own_attack_1",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

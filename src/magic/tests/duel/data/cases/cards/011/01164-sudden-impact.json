@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Sudden Impact",
+  "csvid": 1164,
+  "recipes": [
+    {
+      "family": "public_count_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1164,
+        "kind": "target_hand",
+        "printed_cost": "{3}{R}",
+        "mana": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_scope": "player",
+        "clauses": [
+          "Sudden Impact deals damage to target player equal to the number of cards in that player's hand."
+        ]
+      },
+      "oracle_text": "Sudden Impact deals damage to target player equal to the number of cards in that player's hand.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "count_down_0",
+        "prevention_0",
+        "own_target_0",
+        "count_up_0"
+      ]
+    }
+  ]
+}

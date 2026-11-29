@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "card": "Agent of Masks",
+  "csvid": 8020,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 8020
+      },
+      "oracle_text": "At the beginning of your upkeep, each opponent loses 1 life. You gain life equal to the life lost this way.",
+      "variants": [
+        "repeat_0",
+        "repeat_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

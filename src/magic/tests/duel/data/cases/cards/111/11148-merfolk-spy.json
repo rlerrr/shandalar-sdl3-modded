@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Merfolk Spy",
+  "csvid": 11148,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11148,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nWhenever this creature deals combat damage to a player, that player reveals a card at random from their hand.",
+      "variants": [
+        "empty_hand_0",
+        "empty_hand_1",
+        "islandwalk_0",
+        "islandwalk_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Dragon Mage",
+  "csvid": 6512,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6512,
+        "cost": [
+          5,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, each player discards their hand, then draws seven cards.",
+      "variants": [
+        "wheel_0",
+        "wheel_1",
+        "empty_hands_0",
+        "empty_hands_1",
+        "unequal_hands_0",
+        "unequal_hands_1",
+        "blocked_0",
+        "blocked_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "other_attacker_0",
+        "other_attacker_1"
+      ]
+    }
+  ]
+}

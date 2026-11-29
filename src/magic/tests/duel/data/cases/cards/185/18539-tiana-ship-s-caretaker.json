@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Tiana, Ship's Caretaker",
+  "csvid": 18539,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 18539,
+        "source_cost": "{3}{R}{W}",
+        "whole_clauses": [
+          "Flying, first strike",
+          "Whenever an Aura or Equipment you control is put into a graveyard from the battlefield, you may return that card to its owner's hand at the beginning of the next end step."
+        ],
+        "model": "whole_pinned_return_death_zone_lifecycle"
+      },
+      "oracle_text": "Flying, first strike\nWhenever an Aura or Equipment you control is put into a graveyard from the battlefield, you may return that card to its owner's hand at the beginning of the next end step.",
+      "variants": [
+        "aura_0",
+        "aura_1",
+        "equipment_0",
+        "equipment_1",
+        "foreign_0",
+        "foreign_1",
+        "nonmatching_0",
+        "nonmatching_1",
+        "source_removed_0",
+        "source_removed_1",
+        "flying_first_strike_0",
+        "flying_first_strike_1",
+        "first_strike_0",
+        "first_strike_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

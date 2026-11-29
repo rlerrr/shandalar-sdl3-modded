@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Ghoulsteed",
+  "csvid": 15833,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 15833,
+        "cost": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped.",
+      "variants": [
+        "discard_return_0",
+        "discard_return_1",
+        "short_discard_0",
+        "short_discard_1",
+        "normal_0",
+        "normal_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

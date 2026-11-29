@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10522,
+  "card": "Cobra Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10522,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay {G} rather than pay this spell's mana cost.\nCreate four 1/1 green Snake creature tokens.",
+        "keywords": []
+      },
+      "oracle_text": "If a noncreature permanent under your control was destroyed this turn by a spell or ability an opponent controlled, you may pay {G} rather than pay this spell's mana cost.\nCreate four 1/1 green Snake creature tokens.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "own_destroy_0",
+        "own_destroy_1",
+        "creature_destroy_0",
+        "creature_destroy_1",
+        "bounce_0",
+        "bounce_1"
+      ]
+    }
+  ]
+}

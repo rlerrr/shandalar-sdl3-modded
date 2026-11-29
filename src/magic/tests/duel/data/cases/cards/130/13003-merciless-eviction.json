@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Merciless Eviction",
+  "csvid": 13003,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13003,
+        "source_cost": "{4}{W}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Exile all artifacts.",
+          "• Exile all creatures.",
+          "• Exile all enchantments.",
+          "• Exile all planeswalkers."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Exile all artifacts.\n• Exile all creatures.\n• Exile all enchantments.\n• Exile all planeswalkers.",
+      "variants": [
+        "artifacts_0",
+        "artifacts_1",
+        "creatures_0",
+        "creatures_1",
+        "enchantments_0",
+        "enchantments_1",
+        "planeswalkers_0",
+        "planeswalkers_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

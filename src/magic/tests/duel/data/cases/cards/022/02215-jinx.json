@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Jinx",
+  "csvid": 2215,
+  "recipes": [
+    {
+      "family": "delayed_upkeep_draw_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2215,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Target land becomes the basic land type of your choice until end of turn.\nDraw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "type_mana_0",
+        "type_mana_1",
+        "foreign_land_0",
+        "foreign_land_1",
+        "type_expiry_0",
+        "type_expiry_1",
+        "color_black_0",
+        "color_green_0",
+        "color_red_0",
+        "color_white_0",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "no_land_0",
+        "no_land_1"
+      ]
+    }
+  ]
+}

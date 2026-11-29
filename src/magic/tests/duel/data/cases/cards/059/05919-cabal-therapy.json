@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 5919,
+  "card": "Cabal Therapy",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5919,
+        "printed_cost": "{B}",
+        "payment": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Choose a nonland card name. Target player reveals their hand and discards all cards with that name.\nFlashback—Sacrifice a creature. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Choose a nonland card name. Target player reveals their hand and discards all cards with that name.\nFlashback—Sacrifice a creature. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "no_match_0",
+        "no_match_1",
+        "self_target_0",
+        "self_target_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "no_fodder_0",
+        "no_fodder_1",
+        "hand_countered_0",
+        "hand_countered_1",
+        "grave_countered_0",
+        "grave_countered_1"
+      ]
+    }
+  ]
+}

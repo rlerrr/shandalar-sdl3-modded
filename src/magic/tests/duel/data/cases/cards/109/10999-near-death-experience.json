@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Near-Death Experience",
+  "csvid": 10999,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 10999
+      },
+      "oracle_text": "At the beginning of your upkeep, if you have exactly 1 life, you win the game.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "lowered_to_one_0",
+        "lowered_to_one_1"
+      ]
+    }
+  ]
+}

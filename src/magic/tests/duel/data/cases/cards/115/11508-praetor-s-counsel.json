@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Praetor's Counsel",
+  "csvid": 11508,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11508,
+        "kind": "counsel",
+        "printed_cost": "{5}{G}{G}{G}",
+        "normal_mana": [
+          5,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Return all cards from your graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand size for the rest of the game."
+        ]
+      },
+      "oracle_text": "Return all cards from your graveyard to your hand. Exile Praetor's Counsel. You have no maximum hand size for the rest of the game.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "normal_1",
+        "empty_grave_1",
+        "no_max_0",
+        "no_max_1",
+        "opponent_limit_0",
+        "recast_0"
+      ]
+    }
+  ]
+}

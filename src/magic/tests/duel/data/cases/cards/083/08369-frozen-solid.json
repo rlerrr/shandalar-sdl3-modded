@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Frozen Solid",
+  "csvid": 8369,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8369,
+        "printed_cost": "{1}{U}{U}",
+        "model": "skip_controller_untap_damage_destroys"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "skip_untap_0",
+        "foreign_untap_0",
+        "external_untap_0",
+        "removed_untap_0",
+        "noncombat_0",
+        "combat_damage_0",
+        "prevented_received_0",
+        "indestructible_0",
+        "other_damage_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "skip_untap_1",
+        "foreign_untap_1",
+        "external_untap_1",
+        "removed_untap_1",
+        "noncombat_1",
+        "combat_damage_1",
+        "prevented_received_1",
+        "indestructible_1",
+        "other_damage_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature is dealt damage, destroy it."
+    }
+  ]
+}

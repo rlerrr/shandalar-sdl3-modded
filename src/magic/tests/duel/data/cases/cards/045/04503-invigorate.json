@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 4503,
+  "card": "Invigorate",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4503,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life.\nTarget creature gets +4/+4 until end of turn.",
+        "keywords": []
+      },
+      "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have an opponent gain 3 life.\nTarget creature gets +4/+4 until end of turn.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "dual_forest_0",
+        "dual_forest_1",
+        "no_forest_0",
+        "no_forest_1",
+        "foe_forest_0",
+        "foe_forest_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

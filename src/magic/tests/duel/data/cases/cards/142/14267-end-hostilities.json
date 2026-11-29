@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "End Hostilities",
+  "csvid": 14267,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14267,
+        "kind": "attachments",
+        "mana": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all creatures and all permanents attached to creatures."
+        ]
+      },
+      "oracle_text": "Destroy all creatures and all permanents attached to creatures.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "attached_0",
+        "attached_1",
+        "host_indestructible_0",
+        "host_indestructible_1",
+        "land_aura_0",
+        "land_aura_1",
+        "unattached_0",
+        "unattached_1"
+      ]
+    }
+  ]
+}

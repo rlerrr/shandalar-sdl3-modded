@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Tomb of Urami",
+  "csvid": 7759,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 7759
+      },
+      "oracle_text": "{T}: Add {B}. Tomb of Urami deals 1 damage to you if you don't control an Ogre.\n{2}{B}{B}, {T}, Sacrifice all lands you control: Create Urami, a legendary 5/5 black Demon Spirit creature token with flying.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "ogre_mana_0",
+        "ogre_mana_1",
+        "token_0",
+        "token_1",
+        "foreign_land_0",
+        "foreign_land_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

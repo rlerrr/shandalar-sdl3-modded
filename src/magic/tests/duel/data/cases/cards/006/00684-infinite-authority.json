@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Infinite Authority",
+  "csvid": 684,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 684,
+        "mana_cost": "{W}{W}{W}",
+        "mechanism": "audited_combat_684"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature blocks or becomes blocked by a creature with toughness 3 or less, destroy the other creature at end of combat. At the beginning of the next end step, if that creature was destroyed this way, put a +1/+1 counter on the first creature.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "indestructible_0",
+        "indestructible_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

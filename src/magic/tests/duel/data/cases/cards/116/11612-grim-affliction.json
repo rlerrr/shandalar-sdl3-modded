@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Grim Affliction",
+  "csvid": 11612,
+  "recipes": [
+    {
+      "family": "proliferate_counter_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11612,
+        "source_cost": "{2}{B}",
+        "whole_clauses": [
+          "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+        ],
+        "model": "paid_proliferate_each_existing_kind_real_counter_creation"
+      },
+      "oracle_text": "Put a -1/-1 counter on target creature, then proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "variants": [
+        "minus_target_0",
+        "decline_0",
+        "multikind_0",
+        "lost_target_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "lost_target_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

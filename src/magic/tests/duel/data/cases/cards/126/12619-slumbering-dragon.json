@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Slumbering Dragon",
+  "csvid": 12619,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12619,
+        "mana_cost": "{R}",
+        "mechanism": "flying_five_earned_counters_attack_block_gate"
+      },
+      "oracle_text": "Flying\nThis creature can't attack or block unless it has five or more +1/+1 counters on it.\nWhenever a creature attacks you or a planeswalker you control, put a +1/+1 counter on this creature.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "four_then_five_0",
+        "four_then_five_1",
+        "two_then_five_0",
+        "two_then_five_1",
+        "own_attack_0",
+        "own_attack_1",
+        "flying_0",
+        "flying_1",
+        "counter_removed_0",
+        "counter_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

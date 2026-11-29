@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Saheeli's Artistry",
+  "csvid": 16504,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16504,
+        "source_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Choose one or both —",
+          "• Create a token that's a copy of target artifact.",
+          "• Create a token that's a copy of target creature, except it's an artifact in addition to its other types."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Choose one or both —\n• Create a token that's a copy of target artifact.\n• Create a token that's a copy of target creature, except it's an artifact in addition to its other types.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "creature_0",
+        "creature_1",
+        "both_0",
+        "both_1",
+        "same_0",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

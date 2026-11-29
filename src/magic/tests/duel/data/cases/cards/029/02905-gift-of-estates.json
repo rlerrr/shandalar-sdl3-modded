@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Gift of Estates",
+  "csvid": 2905,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 2905,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "If an opponent controls more lands than you, search your library for up to three Plains cards, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "three_plains_0",
+        "three_plains_1",
+        "one_plains_0",
+        "one_plains_1",
+        "decline_0",
+        "decline_1",
+        "equal_lands_0",
+        "equal_lands_1",
+        "fewer_foe_lands_0",
+        "fewer_foe_lands_1",
+        "nonbasic_plains_0",
+        "nonbasic_plains_1",
+        "no_match_0",
+        "no_match_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

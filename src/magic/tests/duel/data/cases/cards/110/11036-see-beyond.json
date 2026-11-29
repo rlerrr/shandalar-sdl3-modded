@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "See Beyond",
+  "csvid": 11036,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 11036,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Draw two cards, then shuffle a card from your hand into your library.",
+      "variants": [
+        "old_shuffle_0",
+        "old_shuffle_1",
+        "new_shuffle_0",
+        "new_shuffle_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

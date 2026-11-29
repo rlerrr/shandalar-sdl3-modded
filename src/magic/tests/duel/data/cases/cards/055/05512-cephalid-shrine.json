@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Cephalid Shrine",
+  "csvid": 5512,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 5512,
+        "role": "tax_shrine",
+        "printed_mana_cost": "{1}{U}{U}"
+      },
+      "oracle_text": "Whenever a player casts a spell, counter that spell unless that player pays {X}, where X is the number of cards in all graveyards with the same name as the spell.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "own_one_0",
+        "own_one_1",
+        "opponent_two_0",
+        "opponent_two_1",
+        "pay_0",
+        "pay_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

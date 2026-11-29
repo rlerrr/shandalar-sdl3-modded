@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "csvid": 14988,
+  "card": "Reckless Imp",
+  "recipes": [
+    {
+      "family": "dash_creature_payment_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14988,
+        "printed_cost": "{2}{B}",
+        "payment": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dash_cost": "{1}{B}",
+        "dash_payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Dash"
+        ],
+        "oracle_text": "Flying\nThis creature can't block.\nDash {1}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+      },
+      "oracle_text": "Flying\nThis creature can't block.\nDash {1}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "dash_0",
+        "dash_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "bounce_0",
+        "destroy_0",
+        "owner_return_0",
+        "recast_0",
+        "snapshot_0",
+        "ground_block_0",
+        "air_block_0",
+        "cannot_block_0"
+      ]
+    }
+  ]
+}

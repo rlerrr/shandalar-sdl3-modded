@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cry of Contrition",
+  "csvid": 8037,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 8037,
+        "source_cost": "{B}",
+        "whole_clauses": [
+          "Target player discards a card.",
+          "Haunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)",
+          "When the creature this card haunts dies, target player discards a card."
+        ],
+        "model": "whole_pinned_cast_death_zone_lifecycle"
+      },
+      "oracle_text": "Target player discards a card.\nHaunt (When this spell card is put into a graveyard after resolving, exile it haunting target creature.)\nWhen the creature this card haunts dies, target player discards a card.",
+      "variants": [
+        "initial_0",
+        "initial_1",
+        "haunt_death_0",
+        "haunt_death_1",
+        "haunt_bounced_0",
+        "haunt_bounced_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

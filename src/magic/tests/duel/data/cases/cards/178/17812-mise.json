@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Mise",
+  "csvid": 17812,
+  "recipes": [
+    {
+      "family": "named_and_typed_library_reveal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 17812,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Choose a nonland card name, then reveal the top card of your library. If that card has the chosen name, you draw three cards.",
+      "variants": [
+        "matched_draw_three_0",
+        "named_miss_0",
+        "artifact_name_0",
+        "top_land_0",
+        "exact_three_0",
+        "empty_library_0",
+        "short_cast_0",
+        "countered_0",
+        "current_library_0",
+        "off_turn_0",
+        "draw_not_put_0"
+      ]
+    }
+  ]
+}

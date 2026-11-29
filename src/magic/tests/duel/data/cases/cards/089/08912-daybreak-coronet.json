@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Daybreak Coronet",
+  "csvid": 8912,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 8912,
+        "printed_cost": "{W}{W}",
+        "model": "other_attached_Aura_and_three_keywords"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "unqualified_0",
+        "support_removed_0",
+        "two_supports_0",
+        "first_strike_0",
+        "vigilance_0",
+        "lifelink_0",
+        "foreign_lifelink_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "unqualified_1",
+        "support_removed_1",
+        "two_supports_1",
+        "first_strike_1",
+        "vigilance_1",
+        "lifelink_1",
+        "foreign_lifelink_1"
+      ],
+      "oracle_text": "Enchant creature with another Aura attached to it\nEnchanted creature gets +3/+3 and has first strike, vigilance, and lifelink. (Damage dealt by the creature also causes its controller to gain that much life.)"
+    }
+  ]
+}

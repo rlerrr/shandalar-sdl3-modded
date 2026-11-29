@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "card": "Mox Opal",
+  "csvid": 11311,
+  "recipes": [
+    {
+      "family": "permanent_threshold_resources",
+      "version": 2,
+      "params": {
+        "csvid": 11311,
+        "printed_cost": "{0}",
+        "whole_clauses": [
+          "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts."
+        ],
+        "effect": "metalcraft",
+        "printed_keywords": [
+          "Metalcraft"
+        ]
+      },
+      "oracle_text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+      "variants": [
+        "threshold_0",
+        "threshold_1",
+        "entry_0",
+        "entry_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "zero_support_0",
+        "zero_support_1",
+        "one_support_0",
+        "one_support_1",
+        "foreign_support_0",
+        "foreign_support_1",
+        "wrong_support_type_0",
+        "wrong_support_type_1",
+        "above_threshold_0",
+        "above_threshold_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "qualifier_added_0",
+        "qualifier_added_1",
+        "restore_threshold_0",
+        "restore_threshold_1",
+        "black_0",
+        "black_1",
+        "blue_0",
+        "blue_1",
+        "green_0",
+        "green_1",
+        "white_0",
+        "white_1",
+        "repeat_0",
+        "repeat_1",
+        "countered_0",
+        "countered_1",
+        "legendary_0"
+      ]
+    }
+  ]
+}

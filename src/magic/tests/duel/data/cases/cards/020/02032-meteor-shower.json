@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Meteor Shower",
+  "csvid": 2032,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 2032,
+        "printed_cost": "{X}{X}{R}",
+        "whole_clauses": [
+          "Meteor Shower deals X plus 1 damage divided as you choose among any number of targets."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Meteor Shower deals X plus 1 damage divided as you choose among any number of targets.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "partial_allocation_0",
+        "partial_allocation_1",
+        "target_type_0",
+        "target_type_1"
+      ]
+    }
+  ]
+}

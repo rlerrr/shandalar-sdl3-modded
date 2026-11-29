@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Ordeal of Nylea",
+  "csvid": 13507,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13507,
+        "mana_cost": "{1}{G}",
+        "mechanism": "audited_combat_13507"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, put a +1/+1 counter on it. Then if it has three or more +1/+1 counters on it, sacrifice this Aura.\nWhen you sacrifice this Aura, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "one_attack_0",
+        "one_attack_1",
+        "threshold_0",
+        "threshold_1",
+        "sacrifice_early_0",
+        "sacrifice_early_1",
+        "decline_search_0",
+        "decline_search_1",
+        "destroyed_0",
+        "destroyed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

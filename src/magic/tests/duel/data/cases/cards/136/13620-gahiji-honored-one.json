@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Gahiji, Honored One",
+  "csvid": 13620,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13620,
+        "mana_cost": "{2}{R}{G}{W}",
+        "mechanism": "opponent_recipient_attacking_power"
+      },
+      "oracle_text": "Whenever a creature attacks one of your opponents or a planeswalker an opponent controls, that creature gets +2/+0 until end of turn.",
+      "variants": [
+        "source_attack_0",
+        "source_attack_1",
+        "ally_attack_0",
+        "ally_attack_1",
+        "group_0",
+        "group_1",
+        "opposing_attack_0",
+        "opposing_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

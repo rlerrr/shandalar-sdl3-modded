@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Ruthless Sniper",
+  "csvid": 17009,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17009,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, put a -1/-1 counter on target creature.",
+      "variants": [
+        "cycle_counter_0",
+        "cycle_counter_1",
+        "discard_counter_0",
+        "discard_counter_1",
+        "own_target_0",
+        "own_target_1",
+        "two_events_0",
+        "two_events_1",
+        "no_budget_0",
+        "no_budget_1",
+        "opponent_cycle_0",
+        "opponent_cycle_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Liliana's Influence",
+  "csvid": 16959,
+  "recipes": [
+    {
+      "family": "named_planeswalker_companion_search_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16959,
+        "printed_cost": "{4}{B}{B}",
+        "whole_clauses": [
+          "Put a -1/-1 counter on each creature you don't control. You may search your library and/or graveyard for a card named Liliana, Death Wielder, reveal it, and put it into your hand. If you search your library this way, shuffle."
+        ],
+        "companion": "Liliana, Death Wielder",
+        "control_model": "paid_primary_and_named_library_hand_search"
+      },
+      "oracle_text": "Put a -1/-1 counter on each creature you don't control. You may search your library and/or graveyard for a card named Liliana, Death Wielder, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+      "variants": [
+        "foe_counter_library_0",
+        "named_filter_0",
+        "named_absent_0",
+        "search_none_0",
+        "buffer_0",
+        "replay_0",
+        "grave_after_library_0",
+        "both_zones_0",
+        "multiple_foes_0",
+        "no_foes_0",
+        "zero_toughness_0",
+        "shroud_foe_0",
+        "borrowed_creature_0",
+        "short_color_0",
+        "short_generic_0",
+        "countered_0",
+        "short_color_1",
+        "short_generic_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

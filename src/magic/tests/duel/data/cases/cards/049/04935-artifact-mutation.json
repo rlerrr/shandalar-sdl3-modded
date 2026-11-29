@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Artifact Mutation",
+  "csvid": 4935,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 4935,
+        "kind": "mutation_artifact",
+        "printed_cost": "{R}{G}",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "target_types": [
+          "Artifact"
+        ],
+        "no_regeneration": true,
+        "clauses": [
+          "Destroy target artifact. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that artifact's mana value."
+        ]
+      },
+      "oracle_text": "Destroy target artifact. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that artifact's mana value.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "zero_MV_0",
+        "regeneration_boundary_0"
+      ]
+    }
+  ]
+}

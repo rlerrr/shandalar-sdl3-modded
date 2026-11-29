@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "csvid": 11930,
+  "card": "Devil's Play",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 11930,
+        "printed_cost": "{X}{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Devil's Play deals X damage to any target.\nFlashback {X}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Devil's Play deals X damage to any target.\nFlashback {X}{R}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "zero_0",
+        "zero_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "hand_countered_0",
+        "hand_countered_1",
+        "hand_fizzle_0",
+        "hand_fizzle_1"
+      ]
+    }
+  ]
+}

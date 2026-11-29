@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "csvid": 7583,
+  "card": "Torrent of Stone",
+  "recipes": [
+    {
+      "family": "splice_arcane_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7583,
+        "printed_cost": "{3}{R}",
+        "normal_payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "splice_kind": "sacrifice_Mountain2",
+        "splice_payment": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "splice_clause": "Splice onto Arcane—Sacrifice two Mountains. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "oracle_text": "Torrent of Stone deals 4 damage to target creature.\nSplice onto Arcane—Sacrifice two Mountains. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ]
+      },
+      "oracle_text": "Torrent of Stone deals 4 damage to target creature.\nSplice onto Arcane—Sacrifice two Mountains. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "splice_0",
+        "decline_0",
+        "counter_0",
+        "nonbasic_0",
+        "short_cost_0"
+      ]
+    }
+  ]
+}

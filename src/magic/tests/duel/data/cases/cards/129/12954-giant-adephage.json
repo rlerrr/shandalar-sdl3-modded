@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Giant Adephage",
+  "csvid": 12954,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12954,
+        "cost": [
+          5,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Trample\nWhenever this creature deals combat damage to a player, create a token that's a copy of this creature.",
+      "variants": [
+        "copy_hit_0",
+        "copy_hit_1",
+        "trample_hit_0",
+        "trample_hit_1",
+        "noncombat_0",
+        "noncombat_1",
+        "other_attacker_0",
+        "other_attacker_1"
+      ]
+    }
+  ]
+}

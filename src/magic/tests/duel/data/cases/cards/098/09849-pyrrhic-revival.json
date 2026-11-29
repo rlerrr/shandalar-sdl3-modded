@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Pyrrhic Revival",
+  "csvid": 9849,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9849,
+        "kind": "minus_mass",
+        "printed_cost": "{3}{W/B}{W/B}{W/B}",
+        "control_payment": [
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_X": null,
+        "clauses": [
+          "Each player returns each creature card from their graveyard to the battlefield with an additional -1/-1 counter on it."
+        ]
+      },
+      "oracle_text": "Each player returns each creature card from their graveyard to the battlefield with an additional -1/-1 counter on it.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "white_0",
+        "sba_0"
+      ]
+    }
+  ]
+}

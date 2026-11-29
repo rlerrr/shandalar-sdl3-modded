@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 4665,
+  "card": "Arc Mage",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4665,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{2}{R}, {T}, Discard a card: This creature deals 2 damage divided as you choose among one or two targets.",
+      "variants": [
+        "together_0",
+        "split_0",
+        "sick_0",
+        "no_hand_0",
+        "countered_0",
+        "together_1",
+        "split_1",
+        "sick_1",
+        "no_hand_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

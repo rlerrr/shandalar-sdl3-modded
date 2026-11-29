@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 151,
+  "card": "Lord of the Pit",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 151,
+        "printed_cost": "{4}{B}{B}{B}",
+        "keywords": [
+          "Flying",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Flying, trample\nAt the beginning of your upkeep, sacrifice a creature other than this creature. If you can't, this creature deals 7 damage to you.",
+      "variants": [
+        "other_0",
+        "other_1",
+        "alone_0",
+        "alone_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

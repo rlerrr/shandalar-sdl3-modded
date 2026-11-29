@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Worldpurge",
+  "csvid": 9727,
+  "recipes": [
+    {
+      "family": "mass_owner_hand_return",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9727,
+        "kind": "world",
+        "printed_cost": "{4}{W/U}{W/U}{W/U}{W/U}",
+        "normal_mana": [
+          4,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Return all permanents to their owners' hands. Each player chooses up to seven cards in their hand, then shuffles the rest into their library. Each player loses all unspent mana."
+        ]
+      },
+      "oracle_text": "Return all permanents to their owners' hands. Each player chooses up to seven cards in their hand, then shuffles the rest into their library. Each player loses all unspent mana.",
+      "variants": [
+        "normal_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "keep1_0",
+        "keep7_0",
+        "white_payment_0",
+        "excess_mana_0",
+        "opponent_tokens_0"
+      ]
+    }
+  ]
+}

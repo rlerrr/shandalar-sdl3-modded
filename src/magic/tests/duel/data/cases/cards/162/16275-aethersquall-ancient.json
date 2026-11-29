@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Aethersquall Ancient",
+  "csvid": 16275,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 16275,
+        "mana_cost": "{5}{U}{U}"
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, you get {E}{E}{E} (three energy counters).\nPay eight {E}: Return all other creatures to their owners' hands. Activate only as a sorcery.",
+      "variants": [
+        "three_energy_0",
+        "three_energy_1",
+        "pay_eight_0",
+        "pay_eight_1",
+        "opponent_timing_0",
+        "opponent_timing_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

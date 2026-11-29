@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Mind Bomb",
+  "csvid": 346,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 346,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Each player may discard up to three cards. Mind Bomb deals damage to each player equal to 3 minus the number of cards they discarded this way.",
+      "variants": [
+        "three_cards_0",
+        "three_cards_1",
+        "one_card_0",
+        "one_card_1",
+        "decline_0",
+        "decline_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "prevention_0",
+        "prevention_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

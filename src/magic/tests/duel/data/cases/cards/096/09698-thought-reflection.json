@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Thought Reflection",
+  "csvid": 9698,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9698,
+        "mana_cost": "{4}{U}{U}{U}"
+      },
+      "oracle_text": "If you would draw a card, draw two cards instead.",
+      "variants": [
+        "double_draw_0",
+        "double_draw_1",
+        "multiple_0",
+        "multiple_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

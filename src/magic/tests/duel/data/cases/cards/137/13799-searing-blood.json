@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "Searing Blood",
+  "csvid": 13799,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13799,
+        "kind": "delayed_death_damage",
+        "printed_cost": "{R}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 2.0,
+        "amount": 2,
+        "target_type": "creature",
+        "clauses": [
+          "Searing Blood deals 2 damage to target creature. When that creature dies this turn, Searing Blood deals 3 damage to the creature's controller."
+        ]
+      },
+      "oracle_text": "Searing Blood deals 2 damage to target creature. When that creature dies this turn, Searing Blood deals 3 damage to the creature's controller.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "later_death_1",
+        "immediate_lethal_0",
+        "foreign_lethal_0",
+        "death_bounce_0",
+        "death_exile_0",
+        "expiry_0"
+      ]
+    }
+  ]
+}

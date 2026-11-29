@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Aetherflux Reservoir",
+  "csvid": 16274,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 16274
+      },
+      "oracle_text": "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn.\nPay 50 life: This artifact deals 50 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "forty_nine_0",
+        "forty_nine_1",
+        "fifty_one_0",
+        "fifty_one_1",
+        "spells_0",
+        "spells_1"
+      ]
+    }
+  ]
+}

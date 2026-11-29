@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Rescue from the Underworld",
+  "csvid": 13534,
+  "recipes": [
+    {
+      "family": "temporary_reanimation_timing_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13534,
+        "kind": "upkeep_return",
+        "printed_cost": "{4}{B}",
+        "control_payment": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "As an additional cost to cast this spell, sacrifice a creature.\nChoose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld."
+        ]
+      },
+      "oracle_text": "As an additional cost to cast this spell, sacrifice a creature.\nChoose target creature card in your graveyard. Return that card and the sacrificed card to the battlefield under your control at the beginning of your next upkeep. Exile Rescue from the Underworld.",
+      "variants": [
+        "effect_0",
+        "countered_0",
+        "grave_removed_0",
+        "replay_0",
+        "early_death_0",
+        "early_bounce_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "effect_1",
+        "borrowed_cost_0",
+        "reset_cost_0",
+        "token_cost_0"
+      ]
+    }
+  ]
+}

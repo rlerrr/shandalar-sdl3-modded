@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Grab the Reins",
+  "csvid": 6679,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6679,
+        "source_cost": "{3}{R}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{2}{R}",
+          "vector": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Until end of turn, you gain control of target creature and it gains haste.",
+          "• Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.",
+          "Entwine {2}{R} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Until end of turn, you gain control of target creature and it gains haste.\n• Sacrifice a creature. Grab the Reins deals damage equal to that creature's power to any target.\nEntwine {2}{R} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "steal_0",
+        "steal_1",
+        "haste_0",
+        "haste_1",
+        "tapped_0",
+        "tapped_1",
+        "expiry_0",
+        "expiry_1",
+        "damage_1",
+        "both_0",
+        "both_1",
+        "grown_0",
+        "grown_1",
+        "countered_0",
+        "countered_1",
+        "extra_short_0",
+        "extra_short_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

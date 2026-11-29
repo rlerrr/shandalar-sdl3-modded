@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "csvid": 9847,
+  "card": "Primalcrux",
+  "recipes": [
+    {
+      "family": "devotion_chroma_public_scaling",
+      "version": 2,
+      "params": {
+        "csvid": 9847,
+        "model": "own_BF_G_symbols_characteristic_PT_Trample",
+        "printed_cost": "{G}{G}{G}{G}{G}{G}",
+        "base": [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        "oracle_text": "Trample\nChroma — This creature's power and toughness are each equal to the number of green mana symbols in the mana costs of permanents you control.",
+        "keywords": [
+          "Trample",
+          "Chroma"
+        ],
+        "power": "*",
+        "toughness": "*"
+      },
+      "oracle_text": "Trample\nChroma — This creature's power and toughness are each equal to the number of green mana symbols in the mana costs of permanents you control.",
+      "variants": [
+        "trample_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "replay_0",
+        "many_pips_0",
+        "foe_only_0",
+        "grave_only_0",
+        "added_pips_0",
+        "removed_pips_0",
+        "color_change_0",
+        "double_source_0",
+        "put_not_cast_0"
+      ]
+    }
+  ]
+}

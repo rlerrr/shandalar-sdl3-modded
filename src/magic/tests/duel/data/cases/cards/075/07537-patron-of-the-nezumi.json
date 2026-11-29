@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 7537,
+  "card": "Patron of the Nezumi",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7537,
+        "model": "offering",
+        "printed_cost": "{5}{B}{B}",
+        "base": [
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": null,
+        "emerge_payment": null,
+        "offering_subtype": "Rat",
+        "oracle_text": "Rat offering (You may cast this spell any time you could cast an instant by sacrificing a Rat and paying the difference in mana costs between this and the sacrificed Rat. Mana cost includes color.)\nWhenever a permanent is put into an opponent's graveyard, that player loses 1 life.",
+        "power": 6,
+        "toughness": 6,
+        "keywords": [
+          "Offering"
+        ]
+      },
+      "oracle_text": "Rat offering (You may cast this spell any time you could cast an instant by sacrificing a Rat and paying the difference in mana costs between this and the sacrificed Rat. Mana cost includes color.)\nWhenever a permanent is put into an opponent's graveyard, that player loses 1 life.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "foe_death_0",
+        "two_deaths_0",
+        "artifact_death_0",
+        "land_death_0",
+        "regeneration_0",
+        "own_death_0",
+        "foreign_owner_0",
+        "foe_controls_own_0",
+        "bounce_0",
+        "exile_0",
+        "source_removed_0"
+      ]
+    }
+  ]
+}

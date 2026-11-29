@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Godhead of Awe",
+  "csvid": 9551,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 9551,
+        "source_cost": "{W/U}{W/U}{W/U}{W/U}{W/U}",
+        "whole_clauses": [
+          "Flying",
+          "Other creatures have base power and toughness 1/1."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Flying\nOther creatures have base power and toughness 1/1.",
+      "variants": [
+        "other_layers_0",
+        "white_payment_0",
+        "mixed_payment_0",
+        "later_entry_0",
+        "real_aura_0",
+        "abilities_retained_0",
+        "flying_retained_0",
+        "countered_0",
+        "short_0",
+        "wrong_color_0",
+        "replay_0",
+        "multiple_vectors_0",
+        "other_layers_1",
+        "white_payment_1",
+        "mixed_payment_1",
+        "later_entry_1",
+        "real_aura_1",
+        "abilities_retained_1",
+        "flying_retained_1",
+        "countered_1",
+        "short_1",
+        "wrong_color_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

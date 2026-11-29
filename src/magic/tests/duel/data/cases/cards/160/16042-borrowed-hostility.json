@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Borrowed Hostility",
+  "csvid": 16042,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16042,
+        "source_cost": "{R}",
+        "whole_clauses": [
+          "Escalate {3} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or both —",
+          "• Target creature gets +3/+0 until end of turn.",
+          "• Target creature gains first strike until end of turn."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {3} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Target creature gets +3/+0 until end of turn.\n• Target creature gains first strike until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "strike_0",
+        "strike_1",
+        "both_0",
+        "both_1",
+        "different_0",
+        "different_1",
+        "enemy_target_0",
+        "enemy_target_1",
+        "lost_pump_0",
+        "lost_pump_1",
+        "expiry_0",
+        "expiry_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

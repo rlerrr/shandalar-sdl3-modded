@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Descendant of Soramaro",
+  "csvid": 7626,
+  "recipes": [
+    {
+      "family": "activated_top_library_reordering",
+      "version": 2,
+      "params": {
+        "csvid": 7626,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "{1}{U}: Look at the top X cards of your library, where X is the number of cards in your hand, then put them back in any order.",
+      "variants": [
+        "hand_three_0",
+        "hand_three_1",
+        "hand_zero_0",
+        "hand_zero_1",
+        "hand_one_0",
+        "hand_one_1",
+        "hand_four_0",
+        "hand_four_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "repeat_0",
+        "repeat_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "hand_changes_0",
+        "hand_changes_1",
+        "tapped_usable_0",
+        "tapped_usable_1"
+      ]
+    }
+  ]
+}

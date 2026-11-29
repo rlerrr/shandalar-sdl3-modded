@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Gwendlyn Di Corci",
+  "csvid": 663,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 663,
+        "printed_mana": "{U}{B}{B}{R}",
+        "rules": "{T}: Target player discards a card at random. Activate only during your turn."
+      },
+      "oracle_text": "{T}: Target player discards a card at random. Activate only during your turn.",
+      "variants": [
+        "opponent_three_0",
+        "opponent_three_1",
+        "self_three_0",
+        "self_three_1",
+        "empty_0",
+        "empty_1",
+        "fresh_guard_0",
+        "fresh_guard_1",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

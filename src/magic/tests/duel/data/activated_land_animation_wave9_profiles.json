@@ -1,0 +1,1092 @@
+{
+  "sources": {
+    "Celestial Colonnade": {
+      "oracle": {
+        "oracle_id": "876ac6f6-74de-4666-84c6-83d81f054723",
+        "name": "Celestial Colonnade",
+        "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/238/celestial-colonnade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10740,
+        "iid": 1575,
+        "name": "Celestial Colonnade",
+        "handler": "manalinkeh_card_celestial_colonnade",
+        "kind": "card"
+      }
+    },
+    "Creeping Tar Pit": {
+      "oracle": {
+        "oracle_id": "250cb58b-2924-4dff-92fe-ac0ebbbeb218",
+        "name": "Creeping Tar Pit",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {B}.\n{1}{U}{B}: Until end of turn, this land becomes a 3/2 blue and black Elemental creature. It's still a land. It can't be blocked this turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/888/creeping-tar-pit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10747,
+        "iid": 2043,
+        "name": "Creeping Tar Pit",
+        "handler": "manalinkeh_card_creeping_tar_pit",
+        "kind": "card"
+      }
+    },
+    "Dread Statuary": {
+      "oracle": {
+        "oracle_id": "a9789ce4-69cf-435c-b99a-78a21609830c",
+        "name": "Dread Statuary",
+        "oracle_text": "{T}: Add {C}.\n{4}: This land becomes a 4/2 Golem artifact creature until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/217/dread-statuary?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10756,
+        "iid": 2724,
+        "name": "Dread Statuary",
+        "handler": "manalinkeh_card_dread_statuary",
+        "kind": "card"
+      }
+    },
+    "Faerie Conclave": {
+      "oracle": {
+        "oracle_id": "0c25f6b1-8fb3-4406-9605-0282d2dbbcec",
+        "name": "Faerie Conclave",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/248/faerie-conclave?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3991,
+        "iid": 3236,
+        "name": "Faerie Conclave",
+        "handler": "manalinkeh_card_faerie_conclave",
+        "kind": "card"
+      }
+    },
+    "Forbidding Watchtower": {
+      "oracle": {
+        "oracle_id": "cabf7953-0fac-4dbb-b3ae-05e85e02b3fc",
+        "name": "Forbidding Watchtower",
+        "oracle_text": "This land enters tapped.\n{T}: Add {W}.\n{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/39/forbidding-watchtower?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3994,
+        "iid": 3584,
+        "name": "Forbidding Watchtower",
+        "handler": "manalinkeh_card_forbidding_watchtower",
+        "kind": "card"
+      }
+    },
+    "Ghitu Encampment": {
+      "oracle": {
+        "oracle_id": "9cc02c16-8cf9-4ac7-9475-231c27121968",
+        "name": "Ghitu Encampment",
+        "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land. (It deals combat damage before creatures without first strike.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddn/33/ghitu-encampment?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3997,
+        "iid": 3824,
+        "name": "Ghitu Encampment",
+        "handler": "manalinkeh_card_ghitu_encampment",
+        "kind": "card"
+      }
+    },
+    "Inkmoth Nexus": {
+      "oracle": {
+        "oracle_id": "675281ff-b81f-4e5e-9f85-9f8cd202b50b",
+        "name": "Inkmoth Nexus",
+        "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mbs/145/inkmoth-nexus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11463,
+        "iid": 4884,
+        "name": "Inkmoth Nexus",
+        "handler": "manalinkeh_card_inkmoth_nexus",
+        "kind": "card"
+      }
+    },
+    "Stalking Stones": {
+      "oracle": {
+        "oracle_id": "f3658894-3d3d-4cd4-b0ac-c53e1d08747c",
+        "name": "Stalking Stones",
+        "oracle_text": "{T}: Add {C}.\n{6}: This land becomes a 3/3 Elemental artifact creature that's still a land. (This effect lasts indefinitely.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/245/stalking-stones?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3299,
+        "iid": 9297,
+        "name": "Stalking Stones",
+        "handler": "manalinkeh_card_stalking_stones",
+        "kind": "card"
+      }
+    },
+    "Stirring Wildwood": {
+      "oracle": {
+        "oracle_id": "e900f211-dc8b-40f7-a217-1b1462b15c26",
+        "name": "Stirring Wildwood",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.\n{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/251/stirring-wildwood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10838,
+        "iid": 9364,
+        "name": "Stirring Wildwood",
+        "handler": "manalinkeh_card_stirring_wildwood",
+        "kind": "card"
+      }
+    },
+    "Svogthos, the Restless Tomb": {
+      "oracle": {
+        "oracle_id": "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf",
+        "name": "Svogthos, the Restless Tomb",
+        "oracle_text": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/270/svogthos-the-restless-tomb?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7978,
+        "iid": 9587,
+        "name": "Svogthos, the Restless Tomb",
+        "handler": "manalinkeh_card_svoghtos_the_restless_tomb",
+        "kind": "card"
+      }
+    },
+    "Treetop Village": {
+      "oracle": {
+        "oracle_id": "b53f216d-1592-4eee-b204-502a805fbc8c",
+        "name": "Treetop Village",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddu/30/treetop-village?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4076,
+        "iid": 10188,
+        "name": "Treetop Village",
+        "handler": "manalinkeh_card_treetop_village",
+        "kind": "card"
+      }
+    },
+    "Lumbering Falls": {
+      "oracle": {
+        "oracle_id": "c2878f4e-3044-4d60-8ec1-b325edfca397",
+        "name": "Lumbering Falls",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G} or {U}.\n{2}{G}{U}: Until end of turn, this land becomes a 3/3 green and blue Elemental creature with hexproof. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/247/lumbering-falls?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15369,
+        "iid": 13468,
+        "name": "Lumbering Falls",
+        "handler": "manalinkeh_card_lumbering_falls",
+        "kind": "card"
+      }
+    },
+    "Shambling Vent": {
+      "oracle": {
+        "oracle_id": "4725abd4-06bc-464a-bc5b-c9e0f71ec079",
+        "name": "Shambling Vent",
+        "oracle_text": "This land enters tapped.\n{T}: Add {W} or {B}.\n{1}{W}{B}: Until end of turn, this land becomes a 2/3 white and black Elemental creature with lifelink. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/914/shambling-vent?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15435,
+        "iid": 14541,
+        "name": "Shambling Vent",
+        "handler": "manalinkeh_card_shambling_vent",
+        "kind": "card"
+      }
+    },
+    "Hissing Quagmire": {
+      "oracle": {
+        "oracle_id": "7fff5224-c002-4a32-86fe-9a4b18d78b50",
+        "name": "Hissing Quagmire",
+        "oracle_text": "This land enters tapped.\n{T}: Add {B} or {G}.\n{1}{B}{G}: Until end of turn, this land becomes a 2/2 black and green Elemental creature with deathtouch. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/171/hissing-quagmire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15613,
+        "iid": 15688,
+        "name": "Hissing Quagmire",
+        "handler": "manalinkeh_card_hissing_quagmire",
+        "kind": "card"
+      }
+    },
+    "Needle Spires": {
+      "oracle": {
+        "oracle_id": "e7bb8160-0a4b-4e46-b196-7a19fb388d8e",
+        "name": "Needle Spires",
+        "oracle_text": "This land enters tapped.\n{T}: Add {R} or {W}.\n{2}{R}{W}: Until end of turn, this land becomes a 2/1 red and white Elemental creature with double strike. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/278/needle-spires?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15646,
+        "iid": 15721,
+        "name": "Needle Spires",
+        "handler": "manalinkeh_card_needles_spires",
+        "kind": "card"
+      }
+    },
+    "Wandering Fumarole": {
+      "oracle": {
+        "oracle_id": "741c51f1-cfbe-4c29-ac8f-ca6bcd2652f9",
+        "name": "Wandering Fumarole",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.\n{2}{U}{R}: Until end of turn, this land becomes a 1/4 blue and red Elemental creature with \"{0}: Switch this creature's power and toughness until end of turn.\" It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/928/wandering-fumarole?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15716,
+        "iid": 15791,
+        "name": "Wandering Fumarole",
+        "handler": "manalinkeh_card_wandering_fumarole",
+        "kind": "card"
+      }
+    },
+    "Hostile Desert": {
+      "oracle": {
+        "oracle_id": "41459587-7509-404e-bd7d-fb8831dee789",
+        "name": "Hostile Desert",
+        "oracle_text": "{T}: Add {C}.\n{2}, Exile a land card from your graveyard: This land becomes a 3/4 Elemental creature until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land — Desert",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/266/hostile-desert?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17152,
+        "iid": 17246,
+        "name": "Hostile Desert",
+        "handler": "manalinkeh_card_hostile_desert",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Furnace Whelp": {
+      "oracle": {
+        "oracle_id": "8422f1e0-00ca-4ffb-a6b2-e2c9f96d7f23",
+        "name": "Furnace Whelp",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/323/furnace-whelp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7059,
+        "iid": 3688,
+        "name": "Furnace Whelp",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Serra Angel": {
+      "oracle": {
+        "oracle_id": "4b7ac066-e5c7-43e6-9e7e-2739b24a905d",
+        "name": "Serra Angel",
+        "oracle_text": "Flying\nVigilance (Attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Vigilance"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/740/serra-angel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 221,
+        "iid": 8519,
+        "name": "Serra Angel",
+        "handler": "manalinkeh_card_serra_angel",
+        "kind": "card"
+      }
+    },
+    "Stone Rain": {
+      "oracle": {
+        "oracle_id": "6e880df6-fc00-43d2-a9c8-f575f40b78c6",
+        "name": "Stone Rain",
+        "oracle_text": "Destroy target land.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/221/stone-rain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 236,
+        "iid": 9381,
+        "name": "Stone Rain",
+        "handler": "manalinkeh_card_ice_storm",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    }
+  },
+  "forms": {
+    "Celestial Colonnade Animated": {
+      "registry": {
+        "csvid": 10741,
+        "iid": 1576,
+        "name": "Celestial Colonnade Animated",
+        "handler": "manalinkeh_card_celestial_colonnade_animated",
+        "kind": "card"
+      },
+      "original": "Celestial Colonnade",
+      "oracle": {
+        "oracle_id": "876ac6f6-74de-4666-84c6-83d81f054723",
+        "name": "Celestial Colonnade",
+        "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/238/celestial-colonnade?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/worldwake.c",
+        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
+        "line": 803,
+        "body": "int card_celestial_colonnade_animated(int player, int card, event_t event){\n\tvigilance(player, card, event);\n\treturn manland_animated(player, card, event, MANACOST_XUW(3, 1, 1));\n}",
+        "body_sha256": "4ad8bb4a63ce25b766235a8234a228fb174858d92f9c8ac0a9b17f26c3e0a664"
+      }
+    },
+    "Creeping Tar Pit Animated": {
+      "registry": {
+        "csvid": 10748,
+        "iid": 2044,
+        "name": "Creeping Tar Pit Animated",
+        "handler": "manalinkeh_card_creeping_tar_pit_animated",
+        "kind": "card"
+      },
+      "original": "Creeping Tar Pit",
+      "oracle": {
+        "oracle_id": "250cb58b-2924-4dff-92fe-ac0ebbbeb218",
+        "name": "Creeping Tar Pit",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {B}.\n{1}{U}{B}: Until end of turn, this land becomes a 3/2 blue and black Elemental creature. It's still a land. It can't be blocked this turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/888/creeping-tar-pit?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/worldwake.c",
+        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
+        "line": 991,
+        "body": "int card_creeping_tar_pit_animated(int player, int card, event_t event){\n\tunblockable(player, card, event);\n\treturn manland_animated(player, card, event, MANACOST_XUB(1, 1, 1));\n}",
+        "body_sha256": "d827571c14c6b7b0f1ab4fbff30ad15b52edf1604add8661a0c19825e9698eed"
+      }
+    },
+    "Dread Statuary Animated": {
+      "registry": {
+        "csvid": 10757,
+        "iid": 2725,
+        "name": "Dread Statuary Animated",
+        "handler": "manalinkeh_card_dread_statuary_animated",
+        "kind": "card"
+      },
+      "original": "Dread Statuary",
+      "oracle": {
+        "oracle_id": "a9789ce4-69cf-435c-b99a-78a21609830c",
+        "name": "Dread Statuary",
+        "oracle_text": "{T}: Add {C}.\n{4}: This land becomes a 4/2 Golem artifact creature until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cn2/217/dread-statuary?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/worldwake.c",
+        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
+        "line": 1067,
+        "body": "int card_dread_statuary_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_X(4));\n}",
+        "body_sha256": "8ad6af77d0140ac3296f9572a354efc4676f5e18f3aa4392eea7ad66786c71d8"
+      }
+    },
+    "Faerie Conclave Animated": {
+      "registry": {
+        "csvid": 3992,
+        "iid": 3237,
+        "name": "Faerie Conclave Animated",
+        "handler": "manalinkeh_card_faerie_conclave_animated",
+        "kind": "card"
+      },
+      "original": "Faerie Conclave",
+      "oracle": {
+        "oracle_id": "0c25f6b1-8fb3-4406-9605-0282d2dbbcec",
+        "name": "Faerie Conclave",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/248/faerie-conclave?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/urza_legacy.c",
+        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
+        "line": 562,
+        "body": "int card_faerie_conclave_animated(int player, int card, event_t event){\n/*CARD_ID_FAERIE_CONCLAVE_ANIMATED\t3992\nFaerie Conclave Animated\t\"\"\nLand Creature - Faerie 2/1\nFlying\nFaerie Conclave becomes a 2/1 |Sblue Faerie creature until end of turn. It's still a land.\n|T: Add |U to your mana pool.*/\n\n\treturn manland_animated(player, card, event, MANACOST_XU(1, 1));\n}",
+        "body_sha256": "015868cfcb97e1a64922520f2064a8d38565b56f9f79934ed2069b0a6a29cb97"
+      }
+    },
+    "Forbidding Watchtower Animated": {
+      "registry": {
+        "csvid": 3995,
+        "iid": 3585,
+        "name": "Forbidding Watchtower Animated",
+        "handler": "manalinkeh_card_forbidding_watchtower_animated",
+        "kind": "card"
+      },
+      "original": "Forbidding Watchtower",
+      "oracle": {
+        "oracle_id": "cabf7953-0fac-4dbb-b3ae-05e85e02b3fc",
+        "name": "Forbidding Watchtower",
+        "oracle_text": "This land enters tapped.\n{T}: Add {W}.\n{1}{W}: This land becomes a 1/5 white Soldier creature until end of turn. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/39/forbidding-watchtower?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/urza_legacy.c",
+        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
+        "line": 603,
+        "body": "int card_forbidding_watchtower_animated(int player, int card, event_t event){\n/*CARD_ID_FORBIDDING_WATCHTOWER_ANIMATED\t3995\nForbidding Watchtower Animated\t\"\"\nLand Creature - Soldier 1/5\nForbidding Watchtower becomes a 1/5 |Swhite Soldier creature until end of turn. It's still a land.\n|T: Add |W to your mana pool.*/\n\n\treturn manland_animated(player, card, event, MANACOST_XW(1, 1));\n}",
+        "body_sha256": "615fc9c5de85ad701204879b456c1e0984a63acf776df733359bfa07a07a4e4e"
+      }
+    },
+    "Ghitu Encampment Animated": {
+      "registry": {
+        "csvid": 3998,
+        "iid": 3825,
+        "name": "Ghitu Encampment Animated",
+        "handler": "manalinkeh_card_ghitu_encampment_animated",
+        "kind": "card"
+      },
+      "original": "Ghitu Encampment",
+      "oracle": {
+        "oracle_id": "9cc02c16-8cf9-4ac7-9475-231c27121968",
+        "name": "Ghitu Encampment",
+        "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}: This land becomes a 2/1 red Warrior creature with first strike until end of turn. It's still a land. (It deals combat damage before creatures without first strike.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddn/33/ghitu-encampment?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/urza_legacy.c",
+        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
+        "line": 646,
+        "body": "int card_ghitu_encampment_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_XR(1, 1));\n}",
+        "body_sha256": "89718851e102cf68186170cf46c233801a83092e3919e953b9d6d73f72642c82"
+      }
+    },
+    "Infective Blinkmoth": {
+      "registry": {
+        "csvid": 11464,
+        "iid": 4856,
+        "name": "Infective Blinkmoth",
+        "handler": "manalinkeh_card_infective_blinkmoth",
+        "kind": "card"
+      },
+      "original": "Inkmoth Nexus",
+      "oracle": {
+        "oracle_id": "675281ff-b81f-4e5e-9f85-9f8cd202b50b",
+        "name": "Inkmoth Nexus",
+        "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mbs/145/inkmoth-nexus?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/mirrodin_besieged.c",
+        "sha256": "132c14a5690f220217aef3e957abc53284433126538f6981a70065bcee98e4fe",
+        "line": 1255,
+        "body": "int card_infective_blinkmoth(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_X(1));\n}",
+        "body_sha256": "06bf61eac5ef3cb2bfe4fedd4274a403f35590f3fb86c44b88c1a581be797446"
+      }
+    },
+    "Stalking Stones Animated": {
+      "registry": {
+        "csvid": 3300,
+        "iid": 9298,
+        "name": "Stalking Stones Animated",
+        "handler": "manalinkeh_card_stalking_stones_animated",
+        "kind": "card"
+      },
+      "original": "Stalking Stones",
+      "oracle": {
+        "oracle_id": "f3658894-3d3d-4cd4-b0ac-c53e1d08747c",
+        "name": "Stalking Stones",
+        "oracle_text": "{T}: Add {C}.\n{6}: This land becomes a 3/3 Elemental artifact creature that's still a land. (This effect lasts indefinitely.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/245/stalking-stones?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/mirrodin.c",
+        "sha256": "e886dc9171a61f2d57fe76b50432d6c9a073089c64d8374dafb403c32494736c",
+        "line": 5499,
+        "body": "int card_stalking_stones_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, 6, 0, 0, 0, 0, 0);\n}",
+        "body_sha256": "9c672b406a521ffe559c58072ed4aa6487d1a9f5c17e851e16a2e66a9c9c040f"
+      }
+    },
+    "Stirring Wildwood Animated": {
+      "registry": {
+        "csvid": 10839,
+        "iid": 9365,
+        "name": "Stirring Wildwood Animated",
+        "handler": "manalinkeh_card_stirring_wildwood_animated",
+        "kind": "card"
+      },
+      "original": "Stirring Wildwood",
+      "oracle": {
+        "oracle_id": "e900f211-dc8b-40f7-a217-1b1462b15c26",
+        "name": "Stirring Wildwood",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.\n{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/251/stirring-wildwood?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/worldwake.c",
+        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
+        "line": 2686,
+        "body": "int card_stirring_wildwood_animated(int player, int card, event_t event){\n\n\treturn manland_animated(player, card, event, MANACOST_XGW(1, 1, 1));\n}",
+        "body_sha256": "2bcc6328203bf7fa990bb1eda59b307a84cd21a4378271c5fd6f4e5a1d816bf5"
+      }
+    },
+    "Svogthos Animated": {
+      "registry": {
+        "csvid": 7979,
+        "iid": 9586,
+        "name": "Svogthos Animated",
+        "handler": "manalinkeh_card_svoghtos_animated",
+        "kind": "card"
+      },
+      "original": "Svogthos, the Restless Tomb",
+      "oracle": {
+        "oracle_id": "a34a70b8-02e5-4e8c-a9e7-b21c5a11dddf",
+        "name": "Svogthos, the Restless Tomb",
+        "oracle_text": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/270/svogthos-the-restless-tomb?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/ravnica.c",
+        "sha256": "b4634ca944511e1407ed75b817f126cf060b0385890165aab83072d5c12efa69",
+        "line": 6921,
+        "body": "int card_svoghtos_animated(int player, int card, event_t event){\n\tif( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){\n\t\tset_characteristic_pt(count_graveyard_by_type(player, TYPE_CREATURE));\n\t}\n\tif (card == -1){\t// Not on bf.  Though I can't imagine how the animated version would be called in that case.\n\t\treturn 0;\n\t}\n\treturn manland_animated(player, card, event, MANACOST_XGB(3, 1, 1));\n}",
+        "body_sha256": "a1e26b6e150738291180c9c601b828003323a38ae508a771fbe7b12c2345d52b"
+      }
+    },
+    "Treetop Village Ape": {
+      "registry": {
+        "csvid": 4077,
+        "iid": 10189,
+        "name": "Treetop Village Ape",
+        "handler": "manalinkeh_card_treetop_village_ape",
+        "kind": "card"
+      },
+      "original": "Treetop Village",
+      "oracle": {
+        "oracle_id": "b53f216d-1592-4eee-b204-502a805fbc8c",
+        "name": "Treetop Village",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddu/30/treetop-village?utm_source=api"
+      },
+      "callback": {
+        "path": "src/manalinkeh/cards/urza_legacy.c",
+        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
+        "line": 2403,
+        "body": "int card_treetop_village_ape(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_XG(1, 1));\n}",
+        "body_sha256": "7c2a536f7ce0635f9c7d6a602a429d115119228143f8a2e87dac63fcef65689a"
+      }
+    }
+  }
+}

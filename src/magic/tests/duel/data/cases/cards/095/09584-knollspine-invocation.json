@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 9584,
+  "card": "Knollspine Invocation",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9584,
+        "printed_cost": "{1}{R}{R}"
+      },
+      "oracle_text": "{X}, Discard a card with mana value X: This enchantment deals X damage to any target.",
+      "variants": [
+        "mv_zero_0",
+        "mv_two_0",
+        "mv_five_0",
+        "no_hand_0",
+        "short_0",
+        "countered_0",
+        "mv_zero_1",
+        "mv_two_1",
+        "mv_five_1",
+        "no_hand_1",
+        "short_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

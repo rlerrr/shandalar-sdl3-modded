@@ -1,0 +1,549 @@
+{
+  "sources": {
+    "Cytoplast Manipulator": {
+      "oracle": {
+        "oracle_id": "026ef98e-4f0a-4a6d-b74f-d17ac8b10e37",
+        "name": "Cytoplast Manipulator",
+        "oracle_text": "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{U}, {T}: Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Creature \u2014 Human Wizard Mutant",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/23/cytoplast-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8191,
+        "iid": 2188,
+        "name": "Cytoplast Manipulator",
+        "handler": "manalinkeh_card_cytoplast_manipulator",
+        "kind": "card"
+      }
+    },
+    "Simic Basilisk": {
+      "oracle": {
+        "oracle_id": "5e0f0fd8-fdeb-44d9-b5e7-e3948f2dd10b",
+        "name": "Simic Basilisk",
+        "oracle_text": "Graft 3 (This creature enters with three +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{1}{G}: Until end of turn, target creature with a +1/+1 counter on it gains \"Whenever this creature deals combat damage to a creature, destroy that creature at end of combat.\"",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature \u2014 Basilisk Mutant",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/91/simic-basilisk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8281,
+        "iid": 8763,
+        "name": "Simic Basilisk",
+        "handler": "manalinkeh_card_simic_basilisk",
+        "kind": "card"
+      }
+    },
+    "Simic Initiate": {
+      "oracle": {
+        "oracle_id": "c7c37369-47f8-4027-a016-a2055307dd24",
+        "name": "Simic Initiate",
+        "oracle_text": "Graft 1 (This creature enters with a +1/+1 counter on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Human Mutant",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm2/162/simic-initiate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8283,
+        "iid": 8770,
+        "name": "Simic Initiate",
+        "handler": "manalinkeh_card_simic_initiate",
+        "kind": "card"
+      }
+    },
+    "Vigean Hydropon": {
+      "oracle": {
+        "oracle_id": "3eab4c00-a8ae-4912-bee1-68376de700a3",
+        "name": "Vigean Hydropon",
+        "oracle_text": "Graft 5 (This creature enters with five +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\nThis creature can't attack or block.",
+        "mana_cost": "{1}{G}{U}",
+        "type_line": "Creature \u2014 Plant Mutant",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [
+          "G",
+          "U"
+        ],
+        "color_identity": [
+          "G",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/135/vigean-hydropon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8316,
+        "iid": 10585,
+        "name": "Vigean Hydropon",
+        "handler": "manalinkeh_card_vigean_hydropon",
+        "kind": "card"
+      }
+    },
+    "Llanowar Reborn": {
+      "oracle": {
+        "oracle_id": "92acb789-0e42-465c-ac16-40fefec48805",
+        "name": "Llanowar Reborn",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Graft"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/341/llanowar-reborn?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8962,
+        "iid": 5659,
+        "name": "Llanowar Reborn",
+        "handler": "manalinkeh_card_llanowar_reborn",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Soul's Fire": {
+      "oracle": {
+        "oracle_id": "62d7ed6e-c386-477e-b155-982c3790f842",
+        "name": "Soul's Fire",
+        "oracle_text": "Target creature you control deals damage equal to its power to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/200/souls-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10071,
+        "iid": 9051,
+        "name": "Soul's Fire",
+        "handler": "manalinkeh_card_souls_fire",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Squire": {
+      "oracle": {
+        "oracle_id": "aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1",
+        "name": "Squire",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature \u2014 Human Soldier",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/15/squire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 948,
+        "iid": 9275,
+        "name": "Squire",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Wall of Stone": {
+      "oracle": {
+        "oracle_id": "cd4cadb4-3156-49bd-b36e-12ba5c85938b",
+        "name": "Wall of Stone",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Creature \u2014 Wall",
+        "power": "0",
+        "toughness": "8",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/232/wall-of-stone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 272,
+        "iid": 10783,
+        "name": "Wall of Stone",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "capability_holds": {
+    "8191": [
+      "Pilot of the shared Graft entry and optional one-counter transfer clauses only; complete pinned Oracle retained. Whole-card coverage remains provisional until each independent activation, combat or land rider is qualified in the later matrix.",
+      "Actual paid source cast or actual legal land play, then actual paid Grizzly Bears entry. Native source counters/PT, physical source/entrant zones, owner mana, one-counter movement and recipient3/3 are independent expectations. No counter, PT, token or effect setter.",
+      "Only the actual Human0 optional source trigger is selected through choose_trigger_source; no invented dialog is queued. Opposing/AI optional choices, counter replacement, response priority, Humble/source lifecycle, repeated entries and replay remain unclaimed until calibrated.",
+      "Cytoplast control gain/reversion, Basilisk delayed combat destruction, Hydropon attack/block restrictions and Llanowar green mana activation remain explicit pilot gaps; Simic Initiate death after its last counter transfers is observed now."
+    ],
+    "8281": [
+      "Pilot of the shared Graft entry and optional one-counter transfer clauses only; complete pinned Oracle retained. Whole-card coverage remains provisional until each independent activation, combat or land rider is qualified in the later matrix.",
+      "Actual paid source cast or actual legal land play, then actual paid Grizzly Bears entry. Native source counters/PT, physical source/entrant zones, owner mana, one-counter movement and recipient3/3 are independent expectations. No counter, PT, token or effect setter.",
+      "Only the actual Human0 optional source trigger is selected through choose_trigger_source; no invented dialog is queued. Opposing/AI optional choices, counter replacement, response priority, Humble/source lifecycle, repeated entries and replay remain unclaimed until calibrated.",
+      "Cytoplast control gain/reversion, Basilisk delayed combat destruction, Hydropon attack/block restrictions and Llanowar green mana activation remain explicit pilot gaps; Simic Initiate death after its last counter transfers is observed now."
+    ],
+    "8283": [
+      "Pilot of the shared Graft entry and optional one-counter transfer clauses only; complete pinned Oracle retained. Whole-card coverage remains provisional until each independent activation, combat or land rider is qualified in the later matrix.",
+      "Actual paid source cast or actual legal land play, then actual paid Grizzly Bears entry. Native source counters/PT, physical source/entrant zones, owner mana, one-counter movement and recipient3/3 are independent expectations. No counter, PT, token or effect setter.",
+      "Only the actual Human0 optional source trigger is selected through choose_trigger_source; no invented dialog is queued. Opposing/AI optional choices, counter replacement, response priority, Humble/source lifecycle, repeated entries and replay remain unclaimed until calibrated.",
+      "Cytoplast control gain/reversion, Basilisk delayed combat destruction, Hydropon attack/block restrictions and Llanowar green mana activation remain explicit pilot gaps; Simic Initiate death after its last counter transfers is observed now."
+    ],
+    "8316": [
+      "Pilot of the shared Graft entry and optional one-counter transfer clauses only; complete pinned Oracle retained. Whole-card coverage remains provisional until each independent activation, combat or land rider is qualified in the later matrix.",
+      "Actual paid source cast or actual legal land play, then actual paid Grizzly Bears entry. Native source counters/PT, physical source/entrant zones, owner mana, one-counter movement and recipient3/3 are independent expectations. No counter, PT, token or effect setter.",
+      "Only the actual Human0 optional source trigger is selected through choose_trigger_source; no invented dialog is queued. Opposing/AI optional choices, counter replacement, response priority, Humble/source lifecycle, repeated entries and replay remain unclaimed until calibrated.",
+      "Cytoplast control gain/reversion, Basilisk delayed combat destruction, Hydropon attack/block restrictions and Llanowar green mana activation remain explicit pilot gaps; Simic Initiate death after its last counter transfers is observed now."
+    ],
+    "8962": [
+      "Pilot of the shared Graft entry and optional one-counter transfer clauses only; complete pinned Oracle retained. Whole-card coverage remains provisional until each independent activation, combat or land rider is qualified in the later matrix.",
+      "Actual paid source cast or actual legal land play, then actual paid Grizzly Bears entry. Native source counters/PT, physical source/entrant zones, owner mana, one-counter movement and recipient3/3 are independent expectations. No counter, PT, token or effect setter.",
+      "Only the actual Human0 optional source trigger is selected through choose_trigger_source; no invented dialog is queued. Opposing/AI optional choices, counter replacement, response priority, Humble/source lifecycle, repeated entries and replay remain unclaimed until calibrated.",
+      "Cytoplast control gain/reversion, Basilisk delayed combat destruction, Hydropon attack/block restrictions and Llanowar green mana activation remain explicit pilot gaps; Simic Initiate death after its last counter transfers is observed now."
+    ]
+  },
+  "scope": "Whole printed Graft family matrix; nine calibrated cases preserved and independent riders included."
+}

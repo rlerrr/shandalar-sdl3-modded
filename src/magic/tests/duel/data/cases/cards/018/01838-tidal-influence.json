@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 1838,
+  "card": "Tidal Influence",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 1838,
+        "printed_cost": "{2}{U}"
+      },
+      "oracle_text": "Cast this spell only if no permanents named Tidal Influence are on the battlefield.\nThis enchantment enters with a tide counter on it.\nAt the beginning of your upkeep, put a tide counter on this enchantment.\nAs long as there is exactly one tide counter on this enchantment, all blue creatures get -2/-0.\nAs long as there are exactly three tide counters on this enchantment, all blue creatures get +2/+0.\nWhenever there are four or more tide counters on this enchantment, remove all tide counters from it.",
+      "variants": [
+        "cycle_0",
+        "other_controller_0",
+        "countered_0",
+        "cycle_1",
+        "other_controller_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

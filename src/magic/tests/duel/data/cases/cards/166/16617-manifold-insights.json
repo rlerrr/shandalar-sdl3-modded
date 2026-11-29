@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Manifold Insights",
+  "csvid": 16617,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 16617,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Reveal the top ten cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the top ten cards of your library. Starting with the next opponent in turn order, each opponent chooses a different nonland card from among them. Put the chosen cards into your hand and the rest on the bottom of your library in a random order.",
+      "variants": [
+        "nonland_0",
+        "nonland_1",
+        "late_choice_0",
+        "late_choice_1",
+        "all_lands_0",
+        "all_lands_1",
+        "one_nonland_0",
+        "one_nonland_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

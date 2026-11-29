@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 9184,
+  "card": "Inner-Flame Igniter",
+  "recipes": [
+    {
+      "family": "activated_pump_target_and_team",
+      "version": 2,
+      "params": {
+        "csvid": 9184,
+        "printed_cost": "{2}{R}",
+        "keywords": [],
+        "activated_lines": [
+          "{2}{R}: Creatures you control get +1/+0 until end of turn. If this is the third time this ability has resolved this turn, creatures you control gain first strike until end of turn."
+        ]
+      },
+      "oracle_text": "{2}{R}: Creatures you control get +1/+0 until end of turn. If this is the third time this ability has resolved this turn, creatures you control gain first strike until end of turn.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_combat_0",
+        "two_combat_1",
+        "third_combat_0",
+        "third_combat_1",
+        "reset_0",
+        "reset_1",
+        "late_entrant_0",
+        "late_entrant_1",
+        "fourth_late_0",
+        "fourth_late_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

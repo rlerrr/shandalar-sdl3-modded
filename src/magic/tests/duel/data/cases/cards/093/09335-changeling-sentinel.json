@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Changeling Sentinel",
+  "csvid": 9335,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9335,
+        "source_cost": "{3}{W}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Vigilance"
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nVigilance",
+      "variants": [
+        "vigilance_attack_0",
+        "ground_block_0",
+        "block_after_attack_0",
+        "fresh_sick_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "vigilance_attack_1",
+        "ground_block_1",
+        "block_after_attack_1",
+        "fresh_sick_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

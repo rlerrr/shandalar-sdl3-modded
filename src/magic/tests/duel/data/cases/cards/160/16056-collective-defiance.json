@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Collective Defiance",
+  "csvid": 16056,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16056,
+        "source_cost": "{1}{R}{R}",
+        "whole_clauses": [
+          "Escalate {1} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or more —",
+          "• Target player discards all the cards in their hand, then draws that many cards.",
+          "• Collective Defiance deals 4 damage to target creature.",
+          "• Collective Defiance deals 3 damage to target opponent or planeswalker."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player discards all the cards in their hand, then draws that many cards.\n• Collective Defiance deals 4 damage to target creature.\n• Collective Defiance deals 3 damage to target opponent or planeswalker.",
+      "variants": [
+        "wheel_0",
+        "wheel_1",
+        "creature_0",
+        "creature_1",
+        "opponent_0",
+        "opponent_1",
+        "all_0",
+        "all_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

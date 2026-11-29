@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Burden of Guilt",
+  "csvid": 12144,
+  "recipes": [
+    {
+      "family": "aura_activated_recipient_changes",
+      "version": 2,
+      "params": {
+        "csvid": 12144,
+        "printed_cost": "{W}",
+        "model": "paid_tap_and_natural_untap"
+      },
+      "variants": [
+        "paid_tap_and_natural_untap_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "short_ability_0",
+        "foreign_funds_0",
+        "already_tapped_0",
+        "overpay_0",
+        "own_host_0",
+        "shroud_recipient_0"
+      ],
+      "oracle_text": "Enchant creature\n{1}: Tap enchanted creature."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Priest of Forgotten Gods",
+  "csvid": 19691,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 19691,
+        "printed_mana": "{1}{B}",
+        "rules": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)"
+      },
+      "oracle_text": "{T}, Sacrifice two other creatures: Any number of target players each lose 2 life and sacrifice a creature of their choice. You add {B}{B} and draw a card. (Activate only as an instant.)",
+      "variants": [
+        "foe_0",
+        "foe_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "source_only_0",
+        "source_only_1",
+        "one_other_0",
+        "one_other_1",
+        "fresh_guard_0",
+        "fresh_guard_1",
+        "offturn_0",
+        "offturn_1",
+        "both_players_0"
+      ]
+    }
+  ]
+}

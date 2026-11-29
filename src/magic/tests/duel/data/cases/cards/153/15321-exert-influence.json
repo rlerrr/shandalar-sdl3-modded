@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Exert Influence",
+  "csvid": 15321,
+  "recipes": [
+    {
+      "family": "permanent_control_acquisition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 15321,
+        "source_cost": "{4}{U}",
+        "whole_clauses": [
+          "Converge \u2014 Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell."
+        ],
+        "model": "paid_control_acquisition_typed_cost_and_rider"
+      },
+      "oracle_text": "Converge \u2014 Gain control of target creature if its power is less than or equal to the number of colors of mana spent to cast this spell.",
+      "variants": [
+        "one_color_0",
+        "five_colors_0",
+        "four_colors_0",
+        "repeated_blue_0",
+        "power_grown_0",
+        "power_reduced_0",
+        "target_bounced_0",
+        "protected_blue_0",
+        "countered_0",
+        "short_blue_0",
+        "short_generic_0",
+        "cleanup_0",
+        "replay_0",
+        "own_target_0",
+        "one_color_1",
+        "five_colors_1",
+        "four_colors_1",
+        "repeated_blue_1",
+        "power_grown_1",
+        "power_reduced_1",
+        "target_bounced_1",
+        "protected_blue_1",
+        "countered_1",
+        "short_blue_1",
+        "short_generic_1",
+        "cleanup_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

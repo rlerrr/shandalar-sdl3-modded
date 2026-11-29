@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Charisma",
+  "csvid": 4422,
+  "recipes": [
+    {
+      "family": "aura_damage_keyword_and_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4422,
+        "printed_cost": "{U}{U}{U}",
+        "model": "damage_control_and_Aura_lifetime"
+      },
+      "variants": [
+        "damage_control_and_Aura_lifetime_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "host_loss_0",
+        "creature_capture_0",
+        "player_hit_0",
+        "life_loss_0",
+        "foreign_host_0",
+        "combat_capture_0",
+        "no_damage_0"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage to a creature, gain control of the other creature for as long as this Aura remains on the battlefield."
+    }
+  ]
+}

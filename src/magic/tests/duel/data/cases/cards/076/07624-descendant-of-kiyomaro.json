@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Descendant of Kiyomaro",
+  "csvid": 7624,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7624,
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "As long as you have more cards in hand than each opponent, this creature gets +1/+2 and has \"Whenever this creature deals combat damage, you gain 3 life.\"",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "equal_hand_0",
+        "equal_hand_1",
+        "greater_hand_0",
+        "greater_hand_1",
+        "combat_equal_0",
+        "combat_equal_1",
+        "combat_greater_0",
+        "combat_greater_1",
+        "noncombat_foil_0",
+        "noncombat_foil_1"
+      ]
+    }
+  ]
+}

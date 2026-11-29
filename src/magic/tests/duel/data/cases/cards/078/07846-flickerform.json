@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Flickerform",
+  "csvid": 7846,
+  "recipes": [
+    {
+      "family": "aura_token_and_delayed_lifecycle_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7846,
+        "printed_cost": "{1}{W}",
+        "model": "linked_host_and_Auras_return"
+      },
+      "variants": [
+        "linked_host_and_Auras_return_0",
+        "only_self_and_host_0",
+        "short_generic_0",
+        "short_white_0",
+        "foreign_owner_return_0",
+        "token_host_no_return_0",
+        "repeat_blink_0",
+        "source_removed_pending_0",
+        "offturn_return_0",
+        "countered_0"
+      ],
+      "oracle_text": "Enchant creature\n{2}{W}{W}: Exile enchanted creature and all Auras attached to it. At the beginning of the next end step, return that card to the battlefield under its owner's control. If you do, return the other cards exiled this way to the battlefield under their owners' control attached to that creature."
+    }
+  ]
+}

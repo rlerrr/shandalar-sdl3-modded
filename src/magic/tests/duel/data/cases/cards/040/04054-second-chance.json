@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "csvid": 4054,
+  "card": "Second Chance",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 4054,
+        "printed_cost": "{2}{U}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, if you have 5 or less life, sacrifice this enchantment and take an extra turn after this one.",
+      "variants": [
+        "five_0",
+        "five_1",
+        "six_0",
+        "six_1"
+      ]
+    }
+  ]
+}

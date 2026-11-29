@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Aether Membrane",
+  "csvid": 8741,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 8741,
+        "mana_cost": "{1}{R}{R}",
+        "mechanism": "audited_combat_8741"
+      },
+      "oracle_text": "Defender; reach (This creature can block creatures with flying.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat.",
+      "variants": [
+        "flying_0",
+        "flying_1",
+        "ground_0",
+        "ground_1",
+        "other_block_0",
+        "other_block_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

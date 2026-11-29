@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Glimpse of Nature",
+  "csvid": 7218,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "glimpse",
+        "csvid": 7218,
+        "printed": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever you cast a creature spell this turn, draw a card.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "expiry_0",
+        "expiry_1",
+        "repeated_0",
+        "repeated_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Bringer of the Red Dawn",
+  "csvid": 7023,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 7023,
+        "cost": [
+          7,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "You may pay {W}{U}{B}{R}{G} rather than pay this spell's mana cost.\nTrample\nAt the beginning of your upkeep, you may untap target creature and gain control of it until end of turn. That creature gains haste until end of turn.",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "rainbow_0",
+        "rainbow_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_0",
+        "trample_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

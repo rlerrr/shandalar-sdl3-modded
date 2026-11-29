@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Varchild, Betrayer of Kjeldor",
+  "csvid": 19127,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19127,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Whenever Varchild deals combat damage to a player, that player creates that many 1/1 red Survivor creature tokens.\nSurvivors your opponents control can't block, and they can't attack you or planeswalkers you control.\nWhen Varchild leaves the battlefield, gain control of all Survivors.",
+      "variants": [
+        "created_three_0",
+        "created_three_1",
+        "restriction_and_control_0",
+        "restriction_and_control_1",
+        "control_only_0",
+        "control_only_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

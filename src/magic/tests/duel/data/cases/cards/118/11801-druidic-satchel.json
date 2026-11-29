@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 11801,
+  "card": "Druidic Satchel",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11801,
+        "printed_cost": "{3}",
+        "kind": "life_rider_11801"
+      },
+      "oracle_text": "{2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life.",
+      "variants": [
+        "creature_0",
+        "land_0",
+        "spell_0",
+        "replay_0",
+        "creature_1",
+        "land_1",
+        "spell_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

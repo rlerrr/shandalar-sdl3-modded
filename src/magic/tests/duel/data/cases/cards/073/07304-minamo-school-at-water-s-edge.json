@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Minamo, School at Water's Edge",
+  "csvid": 7304,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7304,
+        "oracle_cost": "",
+        "clauses": [
+          "{T}: Add {U}.",
+          "{U}, {T}: Untap target legendary permanent."
+        ],
+        "model": "blue_tap_legend_target"
+      },
+      "oracle_text": "{T}: Add {U}.\n{U}, {T}: Untap target legendary permanent.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "self_target_0",
+        "self_target_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Hearth Charm",
+  "csvid": 2717,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2717,
+        "source_cost": "{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target artifact creature.",
+          "• Attacking creatures get +1/+0 until end of turn.",
+          "• Target creature with power 2 or less can't be blocked this turn."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target artifact creature.\n• Attacking creatures get +1/+0 until end of turn.\n• Target creature with power 2 or less can't be blocked this turn.",
+      "variants": [
+        "artifact_creature_0",
+        "artifact_creature_1",
+        "attackers_0",
+        "attackers_1",
+        "foe_attackers_0",
+        "foe_attackers_1",
+        "unblockable_0",
+        "unblockable_1",
+        "power_boundary_0",
+        "power_boundary_1",
+        "expiry_0",
+        "expiry_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

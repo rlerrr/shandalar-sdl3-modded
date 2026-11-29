@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Savage Alliance",
+  "csvid": 16177,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16177,
+        "source_cost": "{2}{R}",
+        "whole_clauses": [
+          "Escalate {1} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or more —",
+          "• Creatures target player controls gain trample until end of turn.",
+          "• Savage Alliance deals 2 damage to target creature.",
+          "• Savage Alliance deals 1 damage to each creature target opponent controls."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Creatures target player controls gain trample until end of turn.\n• Savage Alliance deals 2 damage to target creature.\n• Savage Alliance deals 1 damage to each creature target opponent controls.",
+      "variants": [
+        "trample_0",
+        "trample_1",
+        "creature_0",
+        "creature_1",
+        "team_0",
+        "team_1",
+        "all_0",
+        "all_1",
+        "lost_creature_0",
+        "lost_creature_1",
+        "trample_combat_0",
+        "trample_expiry_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

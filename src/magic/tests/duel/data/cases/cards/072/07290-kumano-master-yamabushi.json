@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Kumano, Master Yamabushi",
+  "csvid": 7290,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 7290
+      },
+      "oracle_text": "{1}{R}: Kumano deals 1 damage to any target.\nIf a creature dealt damage by Kumano this turn would die, exile it instead.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "marked_exile_0",
+        "marked_exile_1",
+        "marker_expiry_0",
+        "marker_expiry_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

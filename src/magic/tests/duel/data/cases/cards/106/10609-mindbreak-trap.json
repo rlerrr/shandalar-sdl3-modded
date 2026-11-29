@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10609,
+  "card": "Mindbreak Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10609,
+        "printed_cost": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.\nExile any number of target spells.",
+        "keywords": []
+      },
+      "oracle_text": "If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.\nExile any number of target spells.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "zero_spells_0",
+        "zero_spells_1",
+        "own_casts_0",
+        "own_casts_1"
+      ]
+    }
+  ]
+}

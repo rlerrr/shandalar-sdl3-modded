@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Lost in the Woods",
+  "csvid": 12226,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12226,
+        "mana_cost": "{3}{G}{G}",
+        "mechanism": "attacked_reveal_forest_remove_bottom"
+      },
+      "oracle_text": "Whenever a creature attacks you or a planeswalker you control, reveal the top card of your library. If it's a Forest card, remove that creature from combat. Then put the revealed card on the bottom of your library.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "nonforest_0",
+        "nonforest_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "empty_0",
+        "empty_1",
+        "own_attack_0",
+        "own_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

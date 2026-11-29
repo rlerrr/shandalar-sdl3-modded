@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Furtive Homunculus",
+  "csvid": 15824,
+  "recipes": [
+    {
+      "family": "skulk_combat_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15824,
+        "mana_cost": "{1}{U}",
+        "printed_type": "Creature — Homunculus",
+        "power": 2,
+        "toughness": 1,
+        "skulk": true,
+        "lifelink": false,
+        "deathtouch": false
+      },
+      "oracle_text": "Skulk (This creature can't be blocked by creatures with greater power.)",
+      "variants": [
+        "greater_power_0",
+        "greater_power_1",
+        "equal_power_0",
+        "equal_power_1",
+        "source_growth_0",
+        "source_growth_1",
+        "blocker_growth_0",
+        "blocker_growth_1",
+        "blocker_growth_after_0",
+        "blocker_growth_after_1",
+        "prevented_0",
+        "prevented_1",
+        "noncombat_0",
+        "noncombat_1",
+        "bite_target_bounced_0",
+        "bite_target_bounced_1",
+        "bite_source_bounced_0",
+        "bite_source_bounced_1",
+        "source_defends_0",
+        "source_defends_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "lower_power_0",
+        "lower_power_1"
+      ]
+    }
+  ]
+}

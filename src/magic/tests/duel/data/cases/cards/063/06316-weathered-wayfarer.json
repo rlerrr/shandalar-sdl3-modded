@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 6316,
+  "card": "Weathered Wayfarer",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 6316,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.",
+        "keywords": []
+      },
+      "oracle_text": "{W}, {T}: Search your library for a land card, reveal it, put it into your hand, then shuffle. Activate only if an opponent controls more lands than you.",
+      "variants": [
+        "nonbasic_0",
+        "nonbasic_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "fresh_0",
+        "fresh_1",
+        "equal_0",
+        "equal_1",
+        "own_more_0",
+        "own_more_1",
+        "short_0",
+        "short_1",
+        "offturn_0",
+        "offturn_1",
+        "condition_lost_0",
+        "condition_lost_1"
+      ]
+    }
+  ]
+}

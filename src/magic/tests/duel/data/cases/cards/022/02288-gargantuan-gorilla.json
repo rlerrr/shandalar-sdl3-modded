@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Gargantuan Gorilla",
+  "csvid": 2288,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 2288,
+        "printed_mana": "{4}{G}{G}{G}",
+        "rules": "At the beginning of your upkeep, you may sacrifice a Forest. If you sacrifice a snow Forest this way, this creature gains trample until end of turn. If you don't sacrifice a Forest, sacrifice this creature and it deals 7 damage to you.\n{T}: This creature deals damage equal to its power to another target creature. That creature deals damage equal to its power to this creature."
+      },
+      "oracle_text": "At the beginning of your upkeep, you may sacrifice a Forest. If you sacrifice a snow Forest this way, this creature gains trample until end of turn. If you don't sacrifice a Forest, sacrifice this creature and it deals 7 damage to you.\n{T}: This creature deals damage equal to its power to another target creature. That creature deals damage equal to its power to this creature.",
+      "variants": [
+        "snow_forest_combat_0",
+        "snow_forest_combat_1",
+        "forest_damage_0",
+        "forest_damage_1",
+        "wrong_controller_0",
+        "wrong_controller_1"
+      ]
+    }
+  ]
+}

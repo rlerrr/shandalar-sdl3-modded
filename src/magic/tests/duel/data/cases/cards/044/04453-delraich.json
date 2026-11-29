@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 4453,
+  "card": "Delraich",
+  "recipes": [
+    {
+      "family": "hand_nonmana_creature_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 4453,
+        "model": "sacrifice_three_black_creatures",
+        "printed_cost": "{6}{B}",
+        "base": [
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "alternative_mana": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Trample"
+        ],
+        "oracle_text": "You may sacrifice three black creatures rather than pay this spell's mana cost.\nTrample"
+      },
+      "oracle_text": "You may sacrifice three black creatures rather than pay this spell's mana cost.\nTrample",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "counter_0",
+        "replay_0",
+        "fresh_attack_0",
+        "two_payers_0",
+        "wrong_payer_0",
+        "noncreature_payer_0",
+        "foe_payers_0",
+        "foreign_payers_0",
+        "trample_0"
+      ]
+    }
+  ]
+}

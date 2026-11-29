@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Elven Warhounds",
+  "csvid": 3131,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 3131,
+        "mana_cost": "{3}{G}",
+        "mechanism": "audited_combat_3131"
+      },
+      "oracle_text": "Whenever this creature becomes blocked by a creature, put that creature on top of its owner's library.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "unblocked_0",
+        "unblocked_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "card": "Sulfurous Blast",
+  "csvid": 8690,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 8690,
+        "kind": "main_phase",
+        "mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Sulfurous Blast deals 2 damage to each creature and each player. If you cast this spell during your main phase, Sulfurous Blast deals 3 damage to each creature and each player instead."
+        ]
+      },
+      "oracle_text": "Sulfurous Blast deals 2 damage to each creature and each player. If you cast this spell during your main phase, Sulfurous Blast deals 3 damage to each creature and each player instead.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "offturn_0",
+        "offturn_1",
+        "combat_0",
+        "combat_1",
+        "second_main_0",
+        "second_main_1"
+      ]
+    }
+  ]
+}

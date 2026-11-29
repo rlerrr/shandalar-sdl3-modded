@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 18607,
+  "card": "Krav, the Unredeemed",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 18607,
+        "printed_cost": "{4}{B}",
+        "kind": "life_rider_18607"
+      },
+      "oracle_text": "Partner with Regna, the Redeemer (When this creature enters, target player may put Regna into their hand from their library, then shuffle.)\n{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav.",
+      "variants": [
+        "one_0",
+        "two_0",
+        "zero_0",
+        "partner_own_0",
+        "partner_foreign_0",
+        "one_1",
+        "two_1",
+        "zero_1",
+        "partner_own_1"
+      ]
+    }
+  ]
+}

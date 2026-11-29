@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Combat Celebrant",
+  "csvid": 16869,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16869,
+        "mana_cost": "{2}{R}",
+        "mechanism": "once_per_turn_exert_extra_combat"
+      },
+      "oracle_text": "If this creature hasn't been exerted this turn, you may exert it as it attacks. When you do, untap all other creatures you control and after this phase, there is an additional combat phase. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "second_no_reward_0",
+        "second_no_reward_1",
+        "next_turn_0",
+        "next_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Balefire Dragon",
+  "csvid": 11881,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11881,
+        "cost": [
+          5,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, it deals that much damage to each creature that player controls.",
+      "variants": [
+        "sweep_0",
+        "sweep_1",
+        "empty_board_0",
+        "empty_board_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 6612,
+  "card": "Arc-Slogger",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6612,
+        "printed_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{R}, Exile the top ten cards of your library: This creature deals 2 damage to any target.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "short_library_0",
+        "foe_only_0",
+        "replay_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "short_library_1",
+        "foe_only_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

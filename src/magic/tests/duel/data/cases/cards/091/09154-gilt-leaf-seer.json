@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Gilt-Leaf Seer",
+  "csvid": 9154,
+  "recipes": [
+    {
+      "family": "activated_top_library_reordering",
+      "version": 2,
+      "params": {
+        "csvid": 9154,
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "{G}, {T}: Look at the top two cards of your library, then put them back in any order.",
+      "variants": [
+        "reorder_0",
+        "reorder_1",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "one_card_1",
+        "repeat_0",
+        "repeat_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

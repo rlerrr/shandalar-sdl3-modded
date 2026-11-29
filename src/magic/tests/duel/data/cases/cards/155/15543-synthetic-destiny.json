@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Synthetic Destiny",
+  "csvid": 15543,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 15543,
+        "source_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Exile all creatures you control. At the beginning of the next end step, reveal cards from the top of your library until you reveal that many creature cards, put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Exile all creatures you control. At the beginning of the next end step, reveal cards from the top of your library until you reveal that many creature cards, put all creature cards revealed this way onto the battlefield, then shuffle the rest of the revealed cards into your library.",
+      "variants": [
+        "own_end_0",
+        "own_end_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "zero_0",
+        "zero_1",
+        "count_snapshot_0",
+        "count_snapshot_1",
+        "short_library_0",
+        "short_library_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

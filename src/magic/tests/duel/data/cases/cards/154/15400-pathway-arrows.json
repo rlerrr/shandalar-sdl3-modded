@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Pathway Arrows",
+  "csvid": 15400,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 15400,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Equipped creature has \"{2}, {T}: This creature deals 1 damage to target creature. If a colorless creature is dealt damage this way, tap it.\"\nEquip {2}",
+      "variants": [
+        "colorless_0",
+        "colorless_1",
+        "colored_0",
+        "colored_1",
+        "prevented_0",
+        "prevented_1",
+        "sick_0",
+        "sick_1",
+        "short_fee_0",
+        "short_fee_1",
+        "foreign_host_0",
+        "foreign_host_1"
+      ]
+    }
+  ]
+}

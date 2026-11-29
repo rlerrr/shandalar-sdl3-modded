@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Shape Anew",
+  "csvid": 11359,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 11359,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "The controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card. That player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "The controller of target artifact sacrifices it, then reveals cards from the top of their library until they reveal an artifact card. That player puts that card onto the battlefield, then shuffles all other cards revealed this way into their library.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "enemy_0",
+        "enemy_1",
+        "creature_artifact_0",
+        "creature_artifact_1",
+        "indestructible_0",
+        "indestructible_1",
+        "foreign_controller_0",
+        "foreign_controller_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

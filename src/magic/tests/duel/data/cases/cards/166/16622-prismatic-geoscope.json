@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Prismatic Geoscope",
+  "csvid": 16622,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16622,
+        "source_cost": "{5}",
+        "whole_clauses": [
+          "This artifact enters tapped.",
+          "Domain \u2014 {T}: Add X mana in any combination of colors, where X is the number of basic land types among lands you control."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "This artifact enters tapped.\nDomain \u2014 {T}: Add X mana in any combination of colors, where X is the number of basic land types among lands you control.",
+      "variants": [
+        "mixed_0",
+        "five_0",
+        "zero_0",
+        "duplicate_0",
+        "opposing_only_0",
+        "repeat_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "entry_tapped_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

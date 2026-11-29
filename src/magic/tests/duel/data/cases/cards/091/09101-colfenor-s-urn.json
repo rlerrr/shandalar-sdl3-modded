@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 9101,
+  "card": "Colfenor's Urn",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 9101,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Whenever a creature with toughness 4 or greater is put into your graveyard from the battlefield, you may exile it.\nAt the beginning of the end step, if three or more cards have been exiled with this artifact, sacrifice it. If you do, return those cards to the battlefield under their owner's control.",
+        "keywords": []
+      },
+      "oracle_text": "Whenever a creature with toughness 4 or greater is put into your graveyard from the battlefield, you may exile it.\nAt the beginning of the end step, if three or more cards have been exiled with this artifact, sacrifice it. If you do, return those cards to the battlefield under their owner's control.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "low_toughness_0",
+        "low_toughness_1",
+        "pumped_toughness_0",
+        "pumped_toughness_1",
+        "decline_0",
+        "opponent_end_0",
+        "opponent_end_1",
+        "foreign_controller_0",
+        "foreign_controller_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

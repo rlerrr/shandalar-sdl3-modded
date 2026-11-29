@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Feast of Blood",
+  "csvid": 10539,
+  "recipes": [
+    {
+      "family": "conditional_creature_destruction_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 10539,
+        "kind": "two_Vampires",
+        "printed_cost": "{1}{B}",
+        "normal_mana": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Cast this spell only if you control two or more Vampires.\nDestroy target creature. You gain 4 life."
+        ]
+      },
+      "oracle_text": "Cast this spell only if you control two or more Vampires.\nDestroy target creature. You gain 4 life.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "foreign_0",
+        "replay_0",
+        "indestructible_0",
+        "gate_zero_0",
+        "gate_one_0",
+        "gate_opposing_0",
+        "gate_three_0",
+        "gate_removed_0",
+        "regeneration_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Shared Animosity",
+  "csvid": 9430,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9430,
+        "mana_cost": "{2}{R}",
+        "keywords": [],
+        "mechanism": "audited_9430"
+      },
+      "oracle_text": "Whenever a creature you control attacks, it gets +1/+0 until end of turn for each other attacking creature that shares a creature type with it.",
+      "variants": [
+        "matching_0",
+        "matching_1",
+        "mixed_0",
+        "mixed_1",
+        "changeling_0",
+        "changeling_1",
+        "resting_0",
+        "resting_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

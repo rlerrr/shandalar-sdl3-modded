@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 11972,
+  "card": "Graveyard Shovel",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11972,
+        "printed_cost": "{2}",
+        "kind": "life_rider_11972"
+      },
+      "oracle_text": "{2}, {T}: Target player exiles a card from their graveyard. If it's a creature card, you gain 2 life.",
+      "variants": [
+        "creature_0",
+        "spell_0",
+        "empty_0",
+        "foreign_0",
+        "creature_1",
+        "spell_1",
+        "empty_1",
+        "foreign_1"
+      ]
+    }
+  ]
+}

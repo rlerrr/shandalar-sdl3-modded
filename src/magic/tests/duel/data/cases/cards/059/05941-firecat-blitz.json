@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 5941,
+  "card": "Firecat Blitz",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5941,
+        "printed_cost": "{X}{R}{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "Create X 1/1 red Elemental Cat creature tokens with haste. Exile them at the beginning of the next end step.\nFlashback—{R}{R}, Sacrifice X Mountains. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Create X 1/1 red Elemental Cat creature tokens with haste. Exile them at the beginning of the next end step.\nFlashback—{R}{R}, Sacrifice X Mountains. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "two_mountains_0",
+        "two_mountains_1",
+        "typed_mountain_0",
+        "typed_mountain_1",
+        "haste_0",
+        "haste_1",
+        "expiry_0",
+        "expiry_1",
+        "zero_grave_0",
+        "zero_grave_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

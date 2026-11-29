@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Unifying Theory",
+  "csvid": 5745,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "theory",
+        "csvid": 5745,
+        "printed": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever a player casts a spell, that player may pay {2}. If the player does, they draw a card.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "unfunded_0",
+        "unfunded_1",
+        "payment_cancel_0"
+      ]
+    }
+  ]
+}

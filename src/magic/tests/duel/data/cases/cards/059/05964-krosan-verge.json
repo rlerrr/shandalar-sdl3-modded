@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "csvid": 5964,
+  "card": "Krosan Verge",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 5964,
+        "printed_cost": null,
+        "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for a Forest card and a Plains card, put them onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "basic_0",
+        "basic_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "forest_only_0",
+        "forest_only_1",
+        "plains_only_0",
+        "plains_only_1",
+        "no_match_0",
+        "no_match_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "mana_0",
+        "mana_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

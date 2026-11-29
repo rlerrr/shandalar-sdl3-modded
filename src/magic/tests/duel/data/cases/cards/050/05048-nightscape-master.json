@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Nightscape Master",
+  "csvid": 5048,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5048,
+        "mana_cost": "{2}{B}{B}"
+      },
+      "oracle_text": "{U}{U}, {T}: Return target creature to its owner's hand.\n{R}{R}, {T}: This creature deals 2 damage to target creature.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "own_damage_0",
+        "own_damage_1",
+        "bounce_own_0",
+        "bounce_own_1",
+        "bounce_foreign_0",
+        "bounce_foreign_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

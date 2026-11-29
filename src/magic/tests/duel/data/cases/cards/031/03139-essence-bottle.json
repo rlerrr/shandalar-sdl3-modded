@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 3139,
+  "card": "Essence Bottle",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 3139,
+        "printed_cost": "{2}",
+        "kind": "life_rider_3139"
+      },
+      "oracle_text": "{3}, {T}: Put an elixir counter on this artifact.\n{T}, Remove all elixir counters from this artifact: You gain 2 life for each elixir counter removed this way.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "replay_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

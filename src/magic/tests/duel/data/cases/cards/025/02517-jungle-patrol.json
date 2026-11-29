@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Jungle Patrol",
+  "csvid": 2517,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 2517,
+        "mana_cost": "{3}{G}",
+        "token": {
+          "name": "Wood",
+          "power": 0,
+          "toughness": 1,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Wall",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{1}{G}, {T}: Create a 0/1 green Wall creature token with defender named Wood.\nSacrifice a token named Wood: Add {R}.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "wood_mana_0",
+        "wood_mana_1",
+        "defender_0",
+        "defender_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

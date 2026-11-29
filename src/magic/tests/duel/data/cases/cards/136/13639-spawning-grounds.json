@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Spawning Grounds",
+  "csvid": 13639,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 13639,
+        "mana_cost": "{6}{G}{G}",
+        "token": {
+          "name": "Beast",
+          "power": 5,
+          "toughness": 5,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Beast",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}: Create a 5/5 green Beast creature token with trample.\"",
+      "variants": [
+        "create_0",
+        "create_1",
+        "trample_0",
+        "trample_1",
+        "foreign_land_legal_0",
+        "foreign_land_legal_1",
+        "host_tapped_0",
+        "host_tapped_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

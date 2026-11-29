@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "csvid": 18469,
+  "card": "Multani, Yavimaya's Avatar",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 18469,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "ability": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+        "keywords": [
+          "Reach",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Reach, trample\nMultani gets +1/+1 for each land you control and each land card in your graveyard.\n{1}{G}, Return two lands you control to their owner's hand: Return this card from your graveyard to your hand.",
+      "variants": [
+        "stats_0",
+        "stats_1",
+        "trample_0",
+        "trample_1",
+        "reach_0",
+        "reach_1",
+        "return_0",
+        "return_1",
+        "return_tapped_0",
+        "return_tapped_1",
+        "return_short_0",
+        "return_short_1",
+        "one_land_0",
+        "one_land_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

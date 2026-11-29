@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Phelddagrif",
+  "csvid": 2328,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2328,
+        "cost": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: Phelddagrif gains flying until end of turn. Target opponent gains 2 life.\n{U}: Return Phelddagrif to its owner's hand. Target opponent may draw a card.",
+      "variants": [
+        "trample_0",
+        "trample_1",
+        "flying_0",
+        "flying_1",
+        "bounce_draw_0",
+        "bounce_declined_0",
+        "expiry_0",
+        "expiry_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

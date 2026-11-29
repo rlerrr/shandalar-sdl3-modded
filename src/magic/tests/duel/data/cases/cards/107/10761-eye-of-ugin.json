@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "csvid": 10761,
+  "card": "Eye of Ugin",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 10761,
+        "printed_cost": null,
+        "oracle_text": "Colorless Eldrazi spells you cast cost {2} less to cast.\n{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "Colorless Eldrazi spells you cast cost {2} less to cast.\n{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "short_0",
+        "short_1",
+        "eldrazi_discount_0",
+        "eldrazi_discount_1",
+        "floor_0",
+        "floor_1",
+        "noneldrazi_0",
+        "noneldrazi_1",
+        "colored_0",
+        "colored_1",
+        "opponent_0",
+        "opponent_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Flagstones of Trokair",
+  "csvid": 8545,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 8545,
+        "source_cost": "",
+        "whole_clauses": [
+          "{T}: Add {W}.",
+          "When Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle."
+        ],
+        "model": "whole_pinned_land_death_zone_lifecycle"
+      },
+      "oracle_text": "{T}: Add {W}.\nWhen Flagstones of Trokair is put into a graveyard from the battlefield, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "search_0",
+        "search_1",
+        "decline_0",
+        "decline_1",
+        "wrong_subtype_0",
+        "wrong_subtype_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

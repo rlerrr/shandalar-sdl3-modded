@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 14097,
+  "card": "Feast on the Fallen",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 14097,
+        "printed_cost": "{2}{B}"
+      },
+      "oracle_text": "At the beginning of each upkeep, if an opponent lost life last turn, put a +1/+1 counter on target creature you control.",
+      "variants": [
+        "foe_upkeep_0",
+        "owner_upkeep_0",
+        "life_payment_0",
+        "no_loss_0",
+        "own_loss_0",
+        "no_creature_0",
+        "countered_0",
+        "foe_upkeep_1",
+        "owner_upkeep_1",
+        "life_payment_1",
+        "no_loss_1",
+        "own_loss_1",
+        "no_creature_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

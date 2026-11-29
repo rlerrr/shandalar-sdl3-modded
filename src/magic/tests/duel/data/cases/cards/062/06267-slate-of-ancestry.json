@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Slate of Ancestry",
+  "csvid": 6267,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6267,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{4}, {T}, Discard your hand: Draw a card for each creature you control.",
+      "variants": [
+        "own_two_0",
+        "own_two_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "zero_creatures_0",
+        "zero_creatures_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "count_changed_0",
+        "count_changed_1",
+        "source_lost_0",
+        "source_lost_1",
+        "short_fee_0",
+        "short_fee_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

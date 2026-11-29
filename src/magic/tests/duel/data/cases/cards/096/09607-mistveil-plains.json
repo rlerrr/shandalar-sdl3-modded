@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Mistveil Plains",
+  "csvid": 9607,
+  "recipes": [
+    {
+      "family": "graveyard_library_position_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9607,
+        "mana_cost": ""
+      },
+      "oracle_text": "({T}: Add {W}.)\nThis land enters tapped.\n{W}, {T}: Put target card from your graveyard on the bottom of your library. Activate only if you control two or more white permanents.",
+      "variants": [
+        "white_condition_mana_bottom_0",
+        "mirror_1",
+        "white_two_0",
+        "white_two_1",
+        "creature_bottom_0",
+        "creature_bottom_1",
+        "land_bottom_0",
+        "land_bottom_1",
+        "empty_library_0",
+        "empty_library_1",
+        "repeat_0",
+        "repeat_1",
+        "etb_tapped_0",
+        "etb_tapped_1",
+        "source_lost_0",
+        "source_lost_1"
+      ]
+    }
+  ]
+}

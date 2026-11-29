@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Thought Hemorrhage",
+  "csvid": 10359,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 10359,
+        "mana_cost": "{2}{B}{R}"
+      },
+      "oracle_text": "Choose a nonland card name. Target player reveals their hand. Thought Hemorrhage deals 3 damage to that player for each card with the chosen name revealed this way. Search that player's graveyard, hand, and library for all cards with that name and exile them. Then that player shuffles.",
+      "variants": [
+        "all_zones_0",
+        "all_zones_1",
+        "own_target_0",
+        "own_target_1",
+        "artifact_name_0",
+        "only_hand_0",
+        "only_grave_0",
+        "only_library_0",
+        "only_library_1",
+        "no_matches_0",
+        "empty_zones_0",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

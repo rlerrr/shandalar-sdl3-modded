@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 6133,
+  "card": "Entrails Feaster",
+  "recipes": [
+    {
+      "family": "upkeep_followup_counters",
+      "version": 2,
+      "params": {
+        "csvid": 6133,
+        "printed_cost": "{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may exile a creature card from a graveyard. If you do, put a +1/+1 counter on this creature. If you don't, tap this creature.",
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "decline_0",
+        "empty_0",
+        "noncreature_0",
+        "repeat_0",
+        "countered_0",
+        "own_1",
+        "foreign_1",
+        "decline_1",
+        "empty_1",
+        "noncreature_1",
+        "repeat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 10904,
+  "card": "Devastating Summons",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10904,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, sacrifice X lands.\nCreate two X/X red Elemental creature tokens.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, sacrifice X lands.\nCreate two X/X red Elemental creature tokens.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "zero_with_land_0",
+        "no_land_0",
+        "no_land_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "countered_0",
+        "countered_1",
+        "combat_0",
+        "combat_1"
+      ]
+    }
+  ]
+}

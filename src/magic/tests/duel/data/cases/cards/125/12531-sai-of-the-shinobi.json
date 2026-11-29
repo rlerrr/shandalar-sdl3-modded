@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Sai of the Shinobi",
+  "csvid": 12531,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 12531,
+        "printed_cost": "{1}"
+      },
+      "variants": [
+        "entry_0",
+        "opposing_entry_0",
+        "two_entries_0",
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "decline_0",
+        "entry_1",
+        "opposing_entry_1",
+        "two_entries_1",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Equipped creature gets +1/+1.\nWhenever a creature you control enters, you may attach this Equipment to it.\nEquip {2}"
+    }
+  ]
+}

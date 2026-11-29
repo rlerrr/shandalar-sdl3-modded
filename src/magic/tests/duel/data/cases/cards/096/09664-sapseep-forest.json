@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 9664,
+  "card": "Sapseep Forest",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9664,
+        "printed_cost": "",
+        "kind": "life_rider_9664"
+      },
+      "oracle_text": "({T}: Add {G}.)\nThis land enters tapped.\n{G}, {T}: You gain 1 life. Activate only if you control two or more green permanents.",
+      "variants": [
+        "mana_0",
+        "life_0",
+        "one_green_0",
+        "foe_green_0",
+        "mana_1",
+        "life_1",
+        "one_green_1",
+        "foe_green_1"
+      ]
+    }
+  ]
+}

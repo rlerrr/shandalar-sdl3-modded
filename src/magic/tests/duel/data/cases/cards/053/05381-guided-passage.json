@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Guided Passage",
+  "csvid": 5381,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 5381,
+        "source_cost": "{G}{U}{R}",
+        "whole_clauses": [
+          "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the cards in your library. An opponent chooses from among them a creature card, a land card, and a noncreature, nonland card. You put the chosen cards into your hand. Then shuffle.",
+      "variants": [
+        "triplet_0",
+        "triplet_1",
+        "missing_creature_0",
+        "missing_creature_1",
+        "missing_land_0",
+        "missing_land_1",
+        "missing_other_0",
+        "missing_other_1",
+        "overlap_0",
+        "overlap_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

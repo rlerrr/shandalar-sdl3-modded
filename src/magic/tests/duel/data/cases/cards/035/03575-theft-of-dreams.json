@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Theft of Dreams",
+  "csvid": 3575,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 3575,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Draw a card for each tapped creature target opponent controls.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "typed_foils_0",
+        "typed_foils_1",
+        "opponent_hexproof_0",
+        "opponent_hexproof_1",
+        "target_removed_0",
+        "target_removed_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

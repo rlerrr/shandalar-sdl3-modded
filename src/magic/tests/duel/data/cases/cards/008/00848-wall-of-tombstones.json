@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Wall of Tombstones",
+  "csvid": 848,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 848,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nAt the beginning of your upkeep, this creature's base toughness becomes equal to 1 plus the number of creature cards in your graveyard. (This effect lasts indefinitely.)",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "foe_only_0",
+        "foe_only_1",
+        "recount_0",
+        "recount_1",
+        "defender_0",
+        "defender_1"
+      ]
+    }
+  ]
+}

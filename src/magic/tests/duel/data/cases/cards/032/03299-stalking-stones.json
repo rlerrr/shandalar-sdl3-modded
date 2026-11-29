@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Stalking Stones",
+  "csvid": 3299,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3299,
+        "fee": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mana_colors": [
+          0
+        ],
+        "entry_tapped": false,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 3,
+        "toughness": 3,
+        "color": 0,
+        "artifact": true,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "{T}: Add {C}.\n{6}: This land becomes a 3/3 Elemental artifact creature that's still a land. (This effect lasts indefinitely.)",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_0",
+        "animate_1",
+        "short_0",
+        "short_1",
+        "fresh_0",
+        "fresh_1",
+        "artifact_0",
+        "artifact_1",
+        "persistent_0",
+        "persistent_1",
+        "still_land_0",
+        "still_land_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

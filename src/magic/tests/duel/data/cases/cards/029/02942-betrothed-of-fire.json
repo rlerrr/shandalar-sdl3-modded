@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Betrothed of Fire",
+  "csvid": 2942,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 2942,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature\nSacrifice an untapped creature: Enchanted creature gets +2/+0 until end of turn.\nSacrifice enchanted creature: Creatures you control get +2/+0 until end of turn.",
+      "variants": [
+        "other_cost_0",
+        "other_cost_1",
+        "host_cost_0",
+        "host_cost_1",
+        "whole_team_0",
+        "whole_team_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "tapped_cost_foil_0",
+        "tapped_cost_foil_1"
+      ]
+    }
+  ]
+}

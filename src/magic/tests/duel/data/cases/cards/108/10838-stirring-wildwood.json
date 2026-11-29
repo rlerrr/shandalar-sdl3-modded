@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Stirring Wildwood",
+  "csvid": 10838,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 10838,
+        "fee": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "mana_colors": [
+          3,
+          5
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 3,
+        "toughness": 4,
+        "color": 40,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {G} or {W}.\n{1}{G}{W}: Until end of turn, this land becomes a 3/4 green and white Elemental creature with reach. It's still a land.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "mana_other_0",
+        "mana_other_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "reach_0",
+        "reach_1",
+        "combat_0",
+        "combat_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Skull Rend",
+  "csvid": 12821,
+  "recipes": [
+    {
+      "family": "discard_cost_and_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12821,
+        "mana_cost": "{3}{B}{R}"
+      },
+      "oracle_text": "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random.",
+      "variants": [
+        "random_two_0",
+        "random_two_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "prevention_0",
+        "prevention_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

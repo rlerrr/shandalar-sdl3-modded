@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Cloudshift",
+  "csvid": 12330,
+  "recipes": [
+    {
+      "family": "immediate_targeted_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12330,
+        "kind": "single_controller",
+        "printed_cost": "{W}",
+        "instant": true,
+        "maximum": 1,
+        "minimum": 1,
+        "return_control": "caster",
+        "draw": 0,
+        "clauses": [
+          "Exile target creature you control, then return that card to the battlefield under your control."
+        ]
+      },
+      "oracle_text": "Exile target creature you control, then return that card to the battlefield under your control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "borrowed_0",
+        "borrowed_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "reset_0",
+        "fresh_0",
+        "replay_0",
+        "cleanup_1",
+        "borrowed_death_1",
+        "offturn_1",
+        "attachments_0",
+        "tokens_0",
+        "foe_only_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Fiery Cannonade",
+  "csvid": 17414,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 17414,
+        "kind": "non_pirate",
+        "mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Fiery Cannonade deals 2 damage to each non-Pirate creature."
+        ]
+      },
+      "oracle_text": "Fiery Cannonade deals 2 damage to each non-Pirate creature.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "pirates_only_0",
+        "pirates_only_1"
+      ]
+    }
+  ]
+}

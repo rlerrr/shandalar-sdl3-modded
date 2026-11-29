@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "Rift Elemental": {
+      "oracle": {
+        "oracle_id": "e9602731-2e8e-44ea-96a1-6b38e1efbbd9",
+        "name": "Rift Elemental",
+        "oracle_text": "{1}{R}, Remove a time counter from a permanent you control or suspended card you own: This creature gets +2/+0 until end of turn.",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Elemental",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/185/rift-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9002,
+        "iid": 7936,
+        "name": "Rift Elemental",
+        "handler": "manalinkeh_card_rift_elemental",
+        "kind": "card"
+      },
+      "compiled_source": [
+        {
+          "file": "src/manalinkeh/cards/future_sight.c",
+          "line": 2802,
+          "sha256": "d76adbe700ed52b79d6b19a03d34710d346496fe19f6a104c906fa1293762fc6"
+        }
+      ]
+    }
+  },
+  "witnesses": {
+    "Chronozoa": {
+      "oracle": {
+        "oracle_id": "29ccf76e-dfa3-4144-8ec2-6d56ae0bfa9e",
+        "name": "Chronozoa",
+        "oracle_text": "Flying\nVanishing 3 (This creature enters with three time counters on it. At the beginning of your upkeep, remove a time counter from it. When the last is removed, sacrifice it.)\nWhen this creature dies, if it had no time counters on it, create two tokens that are copies of it.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Creature — Illusion",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Vanishing"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/plc/37/chronozoa?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8755,
+        "iid": 1741,
+        "name": "Chronozoa",
+        "handler": "manalinkeh_card_chronozoa",
+        "kind": "card"
+      },
+      "compiled_source": [
+        {
+          "file": "src/manalinkeh/cards/planar_chaos.c",
+          "line": 799,
+          "sha256": "b46148715eccb4425c09bdadf91c71dcb1569910d21fa6758f4988c72778c62c"
+        }
+      ]
+    },
+    "Durkwood Baloth": {
+      "oracle": {
+        "oracle_id": "1732cd31-1393-426f-a2fe-9b6b3f27136b",
+        "name": "Durkwood Baloth",
+        "oracle_text": "Suspend 5—{G} (Rather than cast this card from your hand, you may pay {G} and exile it with five time counters on it. At the beginning of your upkeep, remove a time counter. When the last is removed, you may cast it without paying its mana cost. It has haste.)",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Suspend"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/200/durkwood-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8529,
+        "iid": 2813,
+        "name": "Durkwood Baloth",
+        "handler": "manalinkeh_card_durkwood_baloth",
+        "kind": "card"
+      },
+      "compiled_source": [
+        {
+          "file": "src/manalinkeh/cards/time_spiral.c",
+          "line": 1979,
+          "sha256": "c16649db59add837dc6a3b382999a70690a831fc4d582582db2d9a30102bb845"
+        }
+      ]
+    }
+  }
+}

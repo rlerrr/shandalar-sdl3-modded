@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Shackles",
+  "csvid": 3556,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3556,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\n{W}: Return this Aura to its owner's hand.",
+      "variants": [
+        "held_tapped_0",
+        "held_tapped_1",
+        "return_untap_0",
+        "return_untap_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

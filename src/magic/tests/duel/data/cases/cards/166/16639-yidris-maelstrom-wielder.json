@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Yidris, Maelstrom Wielder",
+  "csvid": 16639,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16639,
+        "cost": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Trample\nWhenever Yidris deals combat damage to a player, as you cast spells from your hand this turn, they gain cascade. (When you cast the spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+      "variants": [
+        "cascade_spell_0",
+        "cascade_spell_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_hit_0",
+        "trample_hit_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

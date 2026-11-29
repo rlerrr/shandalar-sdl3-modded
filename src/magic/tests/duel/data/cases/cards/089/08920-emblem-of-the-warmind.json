@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Emblem of the Warmind",
+  "csvid": 8920,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 8920,
+        "printed_cost": "{1}{R}",
+        "model": "fresh_team_haste"
+      },
+      "variants": [
+        "fresh_team_haste_1",
+        "fresh_team_haste_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "removed_haste_0",
+        "removed_haste_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "foreign_fresh_0",
+        "foreign_fresh_1"
+      ],
+      "oracle_text": "Enchant creature you control\nCreatures you control have haste."
+    }
+  ]
+}

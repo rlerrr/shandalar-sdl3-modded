@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 18158,
+  "card": "Atzocan Seer",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 18158,
+        "printed_cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "ability": "{T}: Add one mana of any color.\nSacrifice this creature: Return target Dinosaur card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add one mana of any color.\nSacrifice this creature: Return target Dinosaur card from your graveyard to your hand.",
+      "variants": [
+        "mana_green_0",
+        "mana_green_1",
+        "mana_white_0",
+        "mana_blue_0",
+        "mana_black_0",
+        "mana_red_0",
+        "return_fresh_0",
+        "return_fresh_1",
+        "return_tapped_0",
+        "return_tapped_1"
+      ]
+    }
+  ]
+}

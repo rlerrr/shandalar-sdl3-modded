@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 1163,
+  "card": "Story Circle",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 1163,
+        "printed_cost": "{1}{W}{W}",
+        "kind": "color_prevent"
+      },
+      "oracle_text": "As this enchantment enters, choose a color.\n{W}: The next time a source of your choice of the chosen color would deal damage to you this turn, prevent that damage.",
+      "variants": [
+        "red_0",
+        "blue_choice_0",
+        "wrong_color_0",
+        "creature_source_0",
+        "repeat_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "red_1",
+        "blue_choice_1",
+        "wrong_color_1",
+        "creature_source_1",
+        "repeat_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

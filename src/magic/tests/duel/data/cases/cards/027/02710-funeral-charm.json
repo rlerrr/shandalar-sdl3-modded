@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Funeral Charm",
+  "csvid": 2710,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2710,
+        "source_cost": "{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target player discards a card.",
+          "• Target creature gets +2/-1 until end of turn.",
+          "• Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)"
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Target player discards a card.\n• Target creature gets +2/-1 until end of turn.\n• Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "shrink_lethal_0",
+        "shrink_lethal_1",
+        "discard_foe_0",
+        "discard_foe_1",
+        "discard_self_0",
+        "discard_self_1",
+        "walk_0",
+        "walk_1",
+        "no_land_0",
+        "no_land_1",
+        "expiry_0",
+        "expiry_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

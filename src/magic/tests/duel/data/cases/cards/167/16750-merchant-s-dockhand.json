@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Merchant's Dockhand",
+  "csvid": 16750,
+  "recipes": [
+    {
+      "family": "activated_library_hand_selection",
+      "version": 2,
+      "params": {
+        "csvid": 16750,
+        "mana_cost": "{1}"
+      },
+      "oracle_text": "{3}{U}, {T}, Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "three_artifacts_0",
+        "one_artifact_0",
+        "zero_artifacts_0",
+        "no_artifacts_0",
+        "no_artifacts_1",
+        "tapped_payer_0",
+        "foreign_artifact_0",
+        "one_card_0",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "source_lost_0",
+        "current_library_0",
+        "repeat_0",
+        "tapped_again_0"
+      ]
+    }
+  ]
+}

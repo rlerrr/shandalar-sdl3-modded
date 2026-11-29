@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Collapsing Borders",
+  "csvid": 4965,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4965,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Domain \u2014 At the beginning of each player's upkeep, that player gains 1 life for each basic land type among lands they control. Then this enchantment deals 3 damage to that player."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "Domain \u2014 At the beginning of each player's upkeep, that player gains 1 life for each basic land type among lands they control. Then this enchantment deals 3 damage to that player.",
+      "variants": [
+        "both_upkeeps_0",
+        "zero_0",
+        "five_0",
+        "duplicate_0",
+        "repeat_0",
+        "source_removed_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "both_upkeeps_1",
+        "zero_1",
+        "five_1",
+        "duplicate_1",
+        "repeat_1",
+        "source_removed_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

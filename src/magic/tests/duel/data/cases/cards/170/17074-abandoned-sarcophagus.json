@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 17074,
+  "card": "Abandoned Sarcophagus",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 17074,
+        "cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cycling_cost": null,
+        "cycling_payment": null,
+        "life_fee": 0,
+        "oracle_text": "You may cast spells that have a cycling ability from your graveyard.\nIf a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "You may cast spells that have a cycling ability from your graveyard.\nIf a card that has a cycling ability would be put into your graveyard from anywhere and it wasn't cycled, exile it instead.",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "grave_1",
+        "plain_discard_0",
+        "death_0",
+        "mill_0",
+        "spell_resolve_0",
+        "foreign_card_0",
+        "noncycling_0",
+        "provider_removed_0",
+        "wrong_fee_0"
+      ]
+    }
+  ]
+}

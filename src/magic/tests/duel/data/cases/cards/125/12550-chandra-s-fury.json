@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "card": "Chandra's Fury",
+  "csvid": 12550,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12550,
+        "kind": "target_team",
+        "mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "instant": true,
+        "clauses": [
+          "Chandra's Fury deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls."
+        ]
+      },
+      "oracle_text": "Chandra's Fury deals 4 damage to target player or planeswalker and 1 damage to each creature that player or that planeswalker's controller controls.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "own_player_0",
+        "own_player_1",
+        "walker_0",
+        "walker_1",
+        "own_walker_0",
+        "own_walker_1",
+        "walker_bounced_0",
+        "walker_bounced_1",
+        "player_shroud_0",
+        "player_shroud_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Scute Mob",
+  "csvid": 10655,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10655,
+        "mana_cost": "{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, if you control five or more lands, put four +1/+1 counters on this creature.",
+      "variants": [
+        "four_0",
+        "four_1",
+        "five_0",
+        "five_1",
+        "foreign_five_0",
+        "foreign_five_1"
+      ]
+    }
+  ]
+}

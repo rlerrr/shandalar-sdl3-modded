@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Jace's Scrutiny",
+  "csvid": 15870,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15870,
+        "printed_mana": "{1}{U}",
+        "rules": "Target creature gets -4/-0 until end of turn.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+      },
+      "oracle_text": "Target creature gets -4/-0 until end of turn.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+      "variants": [
+        "enemy_creature_0",
+        "enemy_creature_1",
+        "own_creature_0",
+        "own_creature_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

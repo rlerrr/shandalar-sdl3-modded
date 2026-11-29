@@ -1,0 +1,1500 @@
+{
+  "sources": {
+    "Akoum Battlesinger": {
+      "oracle": {
+        "oracle_id": "eb448589-28e1-49d4-ba3e-7ddb4341fdc5",
+        "name": "Akoum Battlesinger",
+        "oracle_text": "Haste\nWhenever this creature or another Ally you control enters, you may have Ally creatures you control get +1/+0 until end of turn.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Berserker Ally",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wwk/71/akoum-battlesinger?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10719,
+        "iid": 315,
+        "name": "Akoum Battlesinger",
+        "handler": "manalinkeh_card_akoum_battlesinger",
+        "kind": "card"
+      }
+    },
+    "Bronzebeak Moa": {
+      "oracle": {
+        "oracle_id": "16f03175-9c57-4058-9c9d-9c4936e4c324",
+        "name": "Bronzebeak Moa",
+        "oracle_text": "Whenever another creature you control enters, this creature gets +3/+3 until end of turn.",
+        "mana_cost": "{2}{G}{W}",
+        "type_line": "Creature — Bird",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/152/bronzebeak-moa?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13132,
+        "iid": 1362,
+        "name": "Bronzebeak Moa",
+        "handler": "manalinkeh_card_bronzebeak_moa",
+        "kind": "card"
+      }
+    },
+    "Cathars' Crusade": {
+      "oracle": {
+        "oracle_id": "cc65ac73-5bef-4ecb-ad8e-39199084c027",
+        "name": "Cathars' Crusade",
+        "oracle_text": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/17/cathars-crusade?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12326,
+        "iid": 1551,
+        "name": "Cathars' Crusade",
+        "handler": "manalinkeh_card_cathars_crusade",
+        "kind": "card"
+      }
+    },
+    "Champion of Lambholt": {
+      "oracle": {
+        "oracle_id": "c549b0fd-1e08-4873-952e-a14dc45a0fd2",
+        "name": "Champion of Lambholt",
+        "oracle_text": "Creatures with power less than this creature's power can't block creatures you control.\nWhenever another creature you control enters, put a +1/+1 counter on this creature.",
+        "mana_cost": "{1}{G}{G}",
+        "type_line": "Creature — Human Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/293/champion-of-lambholt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12329,
+        "iid": 1634,
+        "name": "Champion of Lambholt",
+        "handler": "manalinkeh_card_champion_of_lambholt",
+        "kind": "card"
+      }
+    },
+    "Champion of the Parish": {
+      "oracle": {
+        "oracle_id": "faeaa3eb-6eb8-4621-98c7-0c6f58bbff85",
+        "name": "Champion of the Parish",
+        "oracle_text": "Whenever another Human you control enters, put a +1/+1 counter on this creature.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddq/4/champion-of-the-parish?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11900,
+        "iid": 1636,
+        "name": "Champion of the Parish",
+        "handler": "manalinkeh_card_champion_of_the_parish",
+        "kind": "card"
+      }
+    },
+    "Elvish Vanguard": {
+      "oracle": {
+        "oracle_id": "4163aa30-7e3d-424f-b003-f4a300f0071e",
+        "name": "Elvish Vanguard",
+        "oracle_text": "Whenever another Elf enters, put a +1/+1 counter on this creature.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddu/8/elvish-vanguard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6129,
+        "iid": 2991,
+        "name": "Elvish Vanguard",
+        "handler": "manalinkeh_card_elvish_vanguard",
+        "kind": "card"
+      }
+    },
+    "Foundry Street Denizen": {
+      "oracle": {
+        "oracle_id": "e8148616-9f0b-4d4e-8d6d-18251a84e5e8",
+        "name": "Foundry Street Denizen",
+        "oracle_text": "Whenever another red creature you control enters, this creature gets +1/+0 until end of turn.",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddt/38/foundry-street-denizen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12948,
+        "iid": 3625,
+        "name": "Foundry Street Denizen",
+        "handler": "manalinkeh_card_foundry_street_denizen",
+        "kind": "card"
+      }
+    },
+    "Glaze Fiend": {
+      "oracle": {
+        "oracle_id": "6860cde7-ee8e-4a4d-baed-9dc4a1220e36",
+        "name": "Glaze Fiend",
+        "oracle_text": "Flying\nWhenever another artifact you control enters, this creature gets +2/+2 until end of turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Artifact Creature — Illusion",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/95/glaze-fiend?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9975,
+        "iid": 3917,
+        "name": "Glaze Fiend",
+        "handler": "manalinkeh_card_glaze_fiend",
+        "kind": "card"
+      }
+    },
+    "Goldnight Commander": {
+      "oracle": {
+        "oracle_id": "3dc51dfc-7a60-41bf-b944-6afad6b06c22",
+        "name": "Goldnight Commander",
+        "oracle_text": "Whenever another creature you control enters, creatures you control get +1/+1 until end of turn.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Cleric Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/117/goldnight-commander?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12383,
+        "iid": 4092,
+        "name": "Goldnight Commander",
+        "handler": "manalinkeh_card_goldnight_commander",
+        "kind": "card"
+      }
+    },
+    "Griffin Protector": {
+      "oracle": {
+        "oracle_id": "2d91cf05-fc39-4d76-8c95-62738b57e0a0",
+        "name": "Griffin Protector",
+        "oracle_text": "Flying\nWhenever another creature you control enters, this creature gets +1/+1 until end of turn.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Griffin",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmu/18/griffin-protector?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12575,
+        "iid": 4220,
+        "name": "Griffin Protector",
+        "handler": "manalinkeh_card_griffin_protector",
+        "kind": "card"
+      }
+    },
+    "Hamletback Goliath": {
+      "oracle": {
+        "oracle_id": "ae45b04e-c52d-45e1-a752-0b76f64d7c8d",
+        "name": "Hamletback Goliath",
+        "oracle_text": "Whenever another creature enters, you may put X +1/+1 counters on this creature, where X is that creature's power.",
+        "mana_cost": "{6}{R}",
+        "type_line": "Creature — Giant Warrior",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/332/hamletback-goliath?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9162,
+        "iid": 4354,
+        "name": "Hamletback Goliath",
+        "handler": "manalinkeh_card_hamletback_goliath",
+        "kind": "card"
+      }
+    },
+    "Herd Gnarr": {
+      "oracle": {
+        "oracle_id": "89cf4d99-64e9-4e5c-9edc-ea077a193332",
+        "name": "Herd Gnarr",
+        "oracle_text": "Whenever another creature you control enters, this creature gets +2/+2 until end of turn.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Beast",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/200/herd-gnarr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8575,
+        "iid": 4514,
+        "name": "Herd Gnarr",
+        "handler": "manalinkeh_card_herd_gnarr",
+        "kind": "card"
+      }
+    },
+    "In the Web of War": {
+      "oracle": {
+        "oracle_id": "9629e6b7-75e1-4447-bf20-4d4a43d6f60a",
+        "name": "In the Web of War",
+        "oracle_text": "Whenever a creature you control enters, it gets +2/+0 and gains haste until end of turn.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/108/in-the-web-of-war?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7491,
+        "iid": 4824,
+        "name": "In the Web of War",
+        "handler": "manalinkeh_card_in_the_web_of_war",
+        "kind": "card"
+      }
+    },
+    "Ivy Lane Denizen": {
+      "oracle": {
+        "oracle_id": "a5da5ad6-4ed2-4041-a983-76a8c87fa109",
+        "name": "Ivy Lane Denizen",
+        "oracle_text": "Whenever another green creature you control enters, put a +1/+1 counter on target creature.",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Elf Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/166/ivy-lane-denizen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12985,
+        "iid": 4981,
+        "name": "Ivy Lane Denizen",
+        "handler": "manalinkeh_card_ivy_lane_denizen",
+        "kind": "card"
+      }
+    },
+    "Juniper Order Ranger": {
+      "oracle": {
+        "oracle_id": "18ca77c9-e7d2-4afc-a72b-98772578fad7",
+        "name": "Juniper Order Ranger",
+        "oracle_text": "Whenever another creature you control enters, put a +1/+1 counter on that creature and a +1/+1 counter on this creature.",
+        "mana_cost": "{3}{G}{W}",
+        "type_line": "Creature — Human Knight Ranger",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/330/juniper-order-ranger?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8392,
+        "iid": 5110,
+        "name": "Juniper Order Ranger",
+        "handler": "manalinkeh_card_juniper_order_ranger",
+        "kind": "card"
+      }
+    },
+    "Karstoderm": {
+      "oracle": {
+        "oracle_id": "6025ce2f-d527-457c-866c-cb5c119d0bf4",
+        "name": "Karstoderm",
+        "oracle_text": "This creature enters with five +1/+1 counters on it.\nWhenever an artifact enters, remove a +1/+1 counter from this creature.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/77/karstoderm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6905,
+        "iid": 5170,
+        "name": "Karstoderm",
+        "handler": "manalinkeh_card_karstoderm",
+        "kind": "card"
+      }
+    },
+    "Kavu Monarch": {
+      "oracle": {
+        "oracle_id": "98cc734d-16d5-4c3c-98ca-a45efad27127",
+        "name": "Kavu Monarch",
+        "oracle_text": "Kavu creatures have trample.\nWhenever another Kavu enters, put a +1/+1 counter on this creature.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Kavu",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/149/kavu-monarch?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5025,
+        "iid": 5182,
+        "name": "Kavu Monarch",
+        "handler": "manalinkeh_card_kavu_monarch",
+        "kind": "card"
+      }
+    },
+    "Kruin Striker": {
+      "oracle": {
+        "oracle_id": "3e261fa8-1256-4525-8115-5880758338fe",
+        "name": "Kruin Striker",
+        "oracle_text": "Whenever another creature you control enters, this creature gets +1/+0 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/114/kruin-striker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12408,
+        "iid": 5414,
+        "name": "Kruin Striker",
+        "handler": "manalinkeh_card_kruin_striker",
+        "kind": "card"
+      }
+    },
+    "Mighty Emergence": {
+      "oracle": {
+        "oracle_id": "e7f038af-977a-42ff-bebb-718b7490188a",
+        "name": "Mighty Emergence",
+        "oracle_text": "Whenever a creature you control with power 5 or greater enters, you may put two +1/+1 counters on it.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/137/mighty-emergence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10014,
+        "iid": 6106,
+        "name": "Mighty Emergence",
+        "handler": "manalinkeh_card_mighty_emergence",
+        "kind": "card"
+      }
+    },
+    "Noxious Ghoul": {
+      "oracle": {
+        "oracle_id": "602e421e-afab-4488-8a52-af66b4fdce4b",
+        "name": "Noxious Ghoul",
+        "oracle_text": "Whenever this creature or another Zombie enters, all non-Zombie creatures get -1/-1 until end of turn.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hop/35/noxious-ghoul?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6420,
+        "iid": 6702,
+        "name": "Noxious Ghoul",
+        "handler": "manalinkeh_card_noxious_ghoul",
+        "kind": "card"
+      }
+    },
+    "Oath of the Ancient Wood": {
+      "oracle": {
+        "oracle_id": "385d70ed-07ab-4e01-a473-4408f4bcf6d0",
+        "name": "Oath of the Ancient Wood",
+        "oracle_text": "Whenever this enchantment or another enchantment you control enters, you may put a +1/+1 counter on target creature.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/187/oath-of-the-ancient-wood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13319,
+        "iid": 6752,
+        "name": "Oath of the Ancient Wood",
+        "handler": "manalinkeh_card_oath_of_the_ancient_wood",
+        "kind": "card"
+      }
+    },
+    "Ogre Battledriver": {
+      "oracle": {
+        "oracle_id": "c834c4b5-c122-4c63-81c7-884ca4c0dc3b",
+        "name": "Ogre Battledriver",
+        "oracle_text": "Whenever another creature you control enters, that creature gets +2/+0 and gains haste until end of turn. (It can attack and {T} this turn.)",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Ogre Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/227/ogre-battledriver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13320,
+        "iid": 6790,
+        "name": "Ogre Battledriver",
+        "handler": "manalinkeh_card_ogre_battledriver",
+        "kind": "card"
+      }
+    },
+    "Primal Forcemage": {
+      "oracle": {
+        "oracle_id": "0daed54c-ced9-4910-b62f-693f25190607",
+        "name": "Primal Forcemage",
+        "oracle_text": "Whenever another creature you control enters, that creature gets +3/+3 until end of turn.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/225/primal-forcemage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8639,
+        "iid": 7366,
+        "name": "Primal Forcemage",
+        "handler": "manalinkeh_card_primal_forcemage",
+        "kind": "card"
+      }
+    },
+    "Sigil Captain": {
+      "oracle": {
+        "oracle_id": "7182e6f4-6caf-474a-8759-13c56f391bef",
+        "name": "Sigil Captain",
+        "oracle_text": "Whenever a creature you control enters, if that creature is 1/1, put two +1/+1 counters on it.",
+        "mana_cost": "{1}{G}{W}{W}",
+        "type_line": "Creature — Rhino Soldier",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmd/225/sigil-captain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10342,
+        "iid": 8720,
+        "name": "Sigil Captain",
+        "handler": "manalinkeh_card_sigil_captain",
+        "kind": "card"
+      }
+    },
+    "Vermiculos": {
+      "oracle": {
+        "oracle_id": "88cadf97-4b24-481a-9136-96c017fd96e9",
+        "name": "Vermiculos",
+        "oracle_text": "Whenever an artifact enters, this creature gets +4/+4 until end of turn.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Horror",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/80/vermiculos?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6824,
+        "iid": 10543,
+        "name": "Vermiculos",
+        "handler": "manalinkeh_card_vermiculos",
+        "kind": "card"
+      }
+    },
+    "Orc Sureshot": {
+      "oracle": {
+        "oracle_id": "c56726a6-d424-46a0-b3b3-2b44fbcbc63a",
+        "name": "Orc Sureshot",
+        "oracle_text": "Whenever another creature you control enters, target creature an opponent controls gets -1/-1 until end of turn.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Orc Archer",
+        "power": "4",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frf/78/orc-sureshot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14599,
+        "iid": 11334,
+        "name": "Orc Sureshot",
+        "handler": "manalinkeh_card_orc_sureshot",
+        "kind": "card"
+      }
+    },
+    "Anafenza, Kin-Tree Spirit": {
+      "oracle": {
+        "oracle_id": "f7fa6ac0-70db-4586-b881-5a19db644dfb",
+        "name": "Anafenza, Kin-Tree Spirit",
+        "oracle_text": "Whenever another nontoken creature you control enters, bolster 1. (Choose a creature with the least toughness among creatures you control and put a +1/+1 counter on it.)",
+        "mana_cost": "{W}{W}",
+        "type_line": "Legendary Creature — Spirit Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Bolster"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/11/anafenza-kin-tree-spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14668,
+        "iid": 11507,
+        "name": "Anafenza, Kin-Tree Spirit",
+        "handler": "manalinkeh_card_anafenza_kin_tree_spirit",
+        "kind": "card"
+      }
+    },
+    "Boltwing Marauder": {
+      "oracle": {
+        "oracle_id": "1a0162b9-7a7a-4ed9-9a70-189433932449",
+        "name": "Boltwing Marauder",
+        "oracle_text": "Flying\nWhenever another creature you control enters, target creature gets +2/+0 until end of turn.",
+        "mana_cost": "{3}{B}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/214/boltwing-marauder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14861,
+        "iid": 11786,
+        "name": "Boltwing Marauder",
+        "handler": "manalinkeh_card_boltwing_marauder",
+        "kind": "card"
+      }
+    },
+    "Valor in Akros": {
+      "oracle": {
+        "oracle_id": "56a60fcb-f9b7-438f-9221-eaca8fb2649b",
+        "name": "Valor in Akros",
+        "oracle_text": "Whenever a creature you control enters, creatures you control get +1/+1 until end of turn.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/37/valor-in-akros?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15245,
+        "iid": 15273,
+        "name": "Valor in Akros",
+        "handler": "manalinkeh_card_valor_in_akros",
+        "kind": "card"
+      }
+    },
+    "Eldrazi Mimic": {
+      "oracle": {
+        "oracle_id": "cddb3ec4-01a2-4f4d-a690-3486c73c3df8",
+        "name": "Eldrazi Mimic",
+        "oracle_text": "Whenever another colorless creature you control enters, you may have this creature's base power and toughness become equal to that creature's power and toughness until end of turn.",
+        "mana_cost": "{2}",
+        "type_line": "Creature — Eldrazi",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/2/eldrazi-mimic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15590,
+        "iid": 15665,
+        "name": "Eldrazi Mimic",
+        "handler": "manalinkeh_card_eldrazi_mimic",
+        "kind": "card"
+      }
+    },
+    "Salivating Gremlins": {
+      "oracle": {
+        "oracle_id": "4766f232-8275-4256-b756-8dd5c5e825a3",
+        "name": "Salivating Gremlins",
+        "oracle_text": "Whenever an artifact you control enters, this creature gets +2/+0 and gains trample until end of turn.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Gremlin",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/143/salivating-gremlins?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16505,
+        "iid": 16591,
+        "name": "Salivating Gremlins",
+        "handler": "manalinkeh_card_salivating_gremlins",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Bloodfire Kavu": {
+      "oracle": {
+        "oracle_id": "a12880c4-1987-42af-8595-0b88981e1091",
+        "name": "Bloodfire Kavu",
+        "oracle_text": "{R}, Sacrifice this creature: It deals 2 damage to each creature.",
+        "mana_cost": "{2}{R}{R}",
+        "type_line": "Creature — Kavu",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddi/54/bloodfire-kavu?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5338,
+        "iid": 1137,
+        "name": "Bloodfire Kavu",
+        "handler": "manalinkeh_card_bloodfire_kavu",
+        "kind": "card"
+      }
+    },
+    "Chatter of the Squirrel": {
+      "oracle": {
+        "oracle_id": "b0aaa4b1-5188-43a6-997d-7a9b2ad452bc",
+        "name": "Chatter of the Squirrel",
+        "oracle_text": "Create a 1/1 green Squirrel creature token.\nFlashback {1}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/157/chatter-of-the-squirrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5517,
+        "iid": 1686,
+        "name": "Chatter of the Squirrel",
+        "handler": "manalinkeh_card_chatter_of_squirrel",
+        "kind": "card"
+      }
+    },
+    "Cliffside Lookout": {
+      "oracle": {
+        "oracle_id": "97671aac-7322-44ae-8908-d573734db3af",
+        "name": "Cliffside Lookout",
+        "oracle_text": "{4}{W}: Creatures you control get +1/+1 until end of turn.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Kor Scout Ally",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bfz/20/cliffside-lookout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15294,
+        "iid": 12000,
+        "name": "Cliffside Lookout",
+        "handler": "manalinkeh_card_cliffside_lookout",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Glorious Anthem": {
+      "oracle": {
+        "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+        "name": "Glorious Anthem",
+        "oracle_text": "Creatures you control get +1/+1.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/21/glorious-anthem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 966,
+        "iid": 3948,
+        "name": "Glorious Anthem",
+        "handler": "manalinkeh_card_gaeas_anthem",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mons's Goblin Raiders": {
+      "oracle": {
+        "oracle_id": "a37159df-f6d7-4db6-85de-0ea77f425993",
+        "name": "Mons's Goblin Raiders",
+        "oracle_text": "",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/s00/32/monss-goblin-raiders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 163,
+        "iid": 6293,
+        "name": "Mons's Goblin Raiders",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Obsianus Golem": {
+      "oracle": {
+        "oracle_id": "ac41171e-c454-49e9-9004-c082ae099630",
+        "name": "Obsianus Golem",
+        "oracle_text": "",
+        "mana_cost": "{6}",
+        "type_line": "Artifact Creature — Golem",
+        "power": "4",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/218/obsianus-golem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 176,
+        "iid": 6775,
+        "name": "Obsianus Golem",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Savannah Lions": {
+      "oracle": {
+        "oracle_id": "60ba93eb-39e6-4af2-9c66-cd38f72daff2",
+        "name": "Savannah Lions",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Cat",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/146/savannah-lions?utm_source=api"
+      },
+      "registry": {
+        "csvid": 213,
+        "iid": 8272,
+        "name": "Savannah Lions",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spined Wurm": {
+      "oracle": {
+        "oracle_id": "05425f2f-7228-4bf5-8fe1-6fe99107e8e0",
+        "name": "Spined Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "5",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/198/spined-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1156,
+        "iid": 9179,
+        "name": "Spined Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Squire": {
+      "oracle": {
+        "oracle_id": "aa6cdcc7-f5ea-47bf-9448-1c63e36b18d1",
+        "name": "Squire",
+        "oracle_text": "",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/15/squire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 948,
+        "iid": 9275,
+        "name": "Squire",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Squirrel": {
+      "oracle": {
+        "oracle_id": "67f21c0c-2083-4eda-9dc3-cc8aee42289f",
+        "name": "Squirrel",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Squirrel",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tblb/23/squirrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18833,
+        "iid": 9276,
+        "name": "Squirrel",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ulamog's Crusher": {
+      "oracle": {
+        "oracle_id": "597bce51-af89-4d13-9a97-667b4f4f4694",
+        "name": "Ulamog's Crusher",
+        "oracle_text": "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)\nThis creature attacks each combat if able.",
+        "mana_cost": "{8}",
+        "type_line": "Creature — Eldrazi",
+        "power": "8",
+        "toughness": "8",
+        "keywords": [
+          "Annihilator"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/6/ulamogs-crusher?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11069,
+        "iid": 10314,
+        "name": "Ulamog's Crusher",
+        "handler": "manalinkeh_card_ulamogs_crusher",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  }
+}

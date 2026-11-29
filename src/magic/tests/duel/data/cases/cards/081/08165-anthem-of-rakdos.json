@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Anthem of Rakdos",
+  "csvid": 8165,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8165,
+        "mana_cost": "{2}{B}{R}{R}",
+        "mechanism": "own_attack_pump_self_damage_hellbent"
+      },
+      "oracle_text": "Whenever a creature you control attacks, it gets +2/+0 until end of turn and this enchantment deals 1 damage to you.\nHellbent — As long as you have no cards in hand, if a source you control would deal damage to a permanent or player, it deals double that damage to that permanent or player instead.",
+      "variants": [
+        "nonempty_0",
+        "nonempty_1",
+        "hellbent_0",
+        "hellbent_1",
+        "group_0",
+        "group_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "burn_0",
+        "burn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

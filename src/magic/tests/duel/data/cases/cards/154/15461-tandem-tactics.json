@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Tandem Tactics",
+  "csvid": 15461,
+  "recipes": [
+    {
+      "family": "two_creature_temporary_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "kind": "targeted_pair",
+        "csvid": 15461,
+        "printed_cost": "{1}{W}",
+        "instant": true,
+        "minimum": 0,
+        "maximum": 2,
+        "power": 1,
+        "toughness": 2,
+        "grants": [],
+        "target_controller": "either",
+        "life_gain": 2,
+        "clauses": [
+          "Up to two target creatures each get +1/+2 until end of turn. You gain 2 life."
+        ]
+      },
+      "oracle_text": "Up to two target creatures each get +1/+2 until end of turn. You gain 2 life.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "all_removed_0",
+        "cleanup_0",
+        "replay_0",
+        "foreign_1",
+        "late_entry_0",
+        "return_recast_0",
+        "zero_0",
+        "one_0",
+        "no_creatures_0",
+        "hexproof_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sigil of Sleep",
+  "csvid": 4190,
+  "recipes": [
+    {
+      "family": "aura_damage_keyword_and_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 4190,
+        "printed_cost": "{U}",
+        "model": "damaged_player_bounce"
+      },
+      "variants": [
+        "damaged_player_bounce_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "player0_0",
+        "foreign_host_0",
+        "no_target_0",
+        "life_loss_0",
+        "creature_only_0",
+        "twice_0",
+        "owner_not_controller_0"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand."
+    }
+  ]
+}

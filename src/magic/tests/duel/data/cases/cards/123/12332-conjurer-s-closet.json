@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 12332,
+  "card": "Conjurer's Closet",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 12332,
+        "printed_cost": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "At the beginning of your end step, you may exile target creature you control, then return that card to the battlefield under your control.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, you may exile target creature you control, then return that card to the battlefield under your control.",
+      "variants": [
+        "blink_entry_0",
+        "blink_entry_1",
+        "reset_0",
+        "reset_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "decline_0",
+        "no_creature_0",
+        "no_creature_1",
+        "foe_only_0",
+        "foe_only_1",
+        "extra_activation_0",
+        "extra_activation_1",
+        "repeat_0",
+        "repeat_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Kaijin of the Vanishing Touch",
+  "csvid": 7499,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 7499,
+        "mana_cost": "{1}{U}",
+        "mechanism": "audited_combat_7499"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature blocks a creature, return that creature to its owner's hand at end of combat. (Return it only if it's on the battlefield.)",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "other_block_0",
+        "other_block_1",
+        "source_removed_0",
+        "source_removed_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

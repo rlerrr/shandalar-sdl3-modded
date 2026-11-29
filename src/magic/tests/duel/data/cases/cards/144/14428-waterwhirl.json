@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Waterwhirl",
+  "csvid": 14428,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 14428,
+        "source_cost": "{4}{U}{U}",
+        "whole_clauses": [
+          "Return up to two target creatures to their owners' hands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return up to two target creatures to their owners' hands.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "own_0",
+        "own_1",
+        "lost_first_0",
+        "lost_first_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

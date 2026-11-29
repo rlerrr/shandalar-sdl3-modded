@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Faerie Conclave",
+  "csvid": 3991,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 3991,
+        "fee": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "mana_colors": [
+          2
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 2,
+        "toughness": 1,
+        "color": 4,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": true,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {U}.\n{1}{U}: This land becomes a 2/1 blue Faerie creature with flying until end of turn. It's still a land.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_tapped_0",
+        "animate_tapped_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "flying_0",
+        "flying_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

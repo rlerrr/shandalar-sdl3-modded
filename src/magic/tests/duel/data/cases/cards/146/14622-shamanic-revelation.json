@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Shamanic Revelation",
+  "csvid": 14622,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 14622,
+        "mana_cost": "{3}{G}{G}"
+      },
+      "oracle_text": "Draw a card for each creature you control.\nFerocious — You gain 4 life for each creature you control with power 4 or greater.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "one_small_0",
+        "one_small_1",
+        "ferocious_one_0",
+        "ferocious_one_1",
+        "ferocious_two_0",
+        "ferocious_two_1",
+        "pump_boundary_0",
+        "pump_boundary_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

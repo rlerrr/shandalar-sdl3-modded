@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Archetype of Finality",
+  "csvid": 13665,
+  "recipes": [
+    {
+      "family": "team_keyword_exclusion_archetypes",
+      "version": 2,
+      "params": {
+        "csvid": 13665,
+        "mana_cost": "{4}{B}{B}",
+        "printed_type": "Enchantment Creature — Gorgon",
+        "power": 2,
+        "toughness": 3,
+        "keyword": "deathtouch",
+        "scope": "owned_creatures_gain_opposing_creatures_lose_and_cannot_gain"
+      },
+      "oracle_text": "Creatures you control have deathtouch.\nCreatures your opponents control lose deathtouch and can't have or gain deathtouch.",
+      "variants": [
+        "deathtouch_and_opposing_loss_0",
+        "deathtouch_and_opposing_loss_1",
+        "without_source_0",
+        "without_source_1",
+        "source_removed_0",
+        "source_removed_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "later_gain_0",
+        "later_gain_1",
+        "grant_before_source_0",
+        "grant_before_source_1",
+        "friendly_gain_0",
+        "friendly_gain_1",
+        "source_blank_0",
+        "source_blank_1",
+        "blank_expiry_0",
+        "blank_expiry_1",
+        "late_recipient_0",
+        "late_recipient_1",
+        "recipient_reentry_0",
+        "recipient_reentry_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "countered_source_0",
+        "countered_source_1",
+        "short_fee_0",
+        "short_fee_1",
+        "replay_0",
+        "replay_1",
+        "source_control_0",
+        "source_control_1"
+      ]
+    }
+  ]
+}

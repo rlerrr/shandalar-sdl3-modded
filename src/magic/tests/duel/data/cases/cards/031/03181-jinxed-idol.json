@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Jinxed Idol",
+  "csvid": 3181,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 3181
+      },
+      "oracle_text": "At the beginning of your upkeep, this artifact deals 2 damage to you.\nSacrifice a creature: Target opponent gains control of this artifact.",
+      "variants": [
+        "retained_0",
+        "retained_1",
+        "transfer_0",
+        "transfer_1",
+        "no_sacrifice_0",
+        "no_sacrifice_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

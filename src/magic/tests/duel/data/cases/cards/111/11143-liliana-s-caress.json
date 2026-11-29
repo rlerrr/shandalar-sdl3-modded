@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Liliana's Caress",
+  "csvid": 11143,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11143,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "Whenever an opponent discards a card, that player loses 2 life.",
+      "variants": [
+        "loss_0",
+        "loss_1",
+        "prevention_0",
+        "prevention_1",
+        "two_cards_0",
+        "two_cards_1",
+        "own_discard_0",
+        "own_discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

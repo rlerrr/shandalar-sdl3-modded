@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Goreclaw, Terror of Qal Sisma",
+  "csvid": 18932,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18932,
+        "mana_cost": "{3}{G}",
+        "mechanism": "power_cost_reduction_attack_trample_team"
+      },
+      "oracle_text": "Creature spells you cast with power 4 or greater cost {2} less to cast.\nWhenever Goreclaw attacks, each creature you control with power 4 or greater gets +1/+1 and gains trample until end of turn.",
+      "variants": [
+        "power_four_cost_0",
+        "power_four_cost_1",
+        "low_power_cost_0",
+        "low_power_cost_1",
+        "opponent_cost_0",
+        "opponent_cost_1",
+        "colored_floor_0",
+        "colored_floor_1",
+        "trample_0",
+        "trample_1",
+        "team_0",
+        "team_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

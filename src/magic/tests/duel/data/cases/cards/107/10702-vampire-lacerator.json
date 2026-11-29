@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Vampire Lacerator",
+  "csvid": 10702,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 10702
+      },
+      "oracle_text": "At the beginning of your upkeep, you lose 1 life unless an opponent has 10 or less life.",
+      "variants": [
+        "ten_0",
+        "ten_1",
+        "eleven_0",
+        "eleven_1",
+        "cross_to_ten_0",
+        "cross_to_ten_1"
+      ]
+    }
+  ]
+}

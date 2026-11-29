@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Information Dealer",
+  "csvid": 6183,
+  "recipes": [
+    {
+      "family": "activated_top_library_reordering",
+      "version": 2,
+      "params": {
+        "csvid": 6183,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "{T}: Look at the top X cards of your library, where X is the number of Wizards on the battlefield, then put them back in any order.",
+      "variants": [
+        "global_wizards_0",
+        "global_wizards_1",
+        "own_wizards_0",
+        "own_wizards_1",
+        "opponent_wizards_0",
+        "opponent_wizards_1",
+        "nonwizard_foils_0",
+        "nonwizard_foils_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "repeat_0",
+        "repeat_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "count_shrinks_0",
+        "count_shrinks_1",
+        "source_lost_0",
+        "source_lost_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1"
+      ]
+    }
+  ]
+}

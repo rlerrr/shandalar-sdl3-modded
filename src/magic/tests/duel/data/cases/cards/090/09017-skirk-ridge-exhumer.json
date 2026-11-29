@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Skirk Ridge Exhumer",
+  "csvid": 9017,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 9017,
+        "mana_cost": "{1}{B}",
+        "token": {
+          "name": "Festering Goblin",
+          "power": 1,
+          "toughness": 1,
+          "color": 2,
+          "artifact": false,
+          "subtype": "Zombie Goblin",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{B}, {T}, Discard a card: Create a 1/1 black Zombie Goblin creature token named Festering Goblin. It has \"When this token dies, target creature gets -1/-1 until end of turn.\"",
+      "variants": [
+        "create_0",
+        "create_1",
+        "dies_0",
+        "dies_1",
+        "fresh_0",
+        "fresh_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Kapsho Kitefins",
+  "csvid": 14124,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 14124,
+        "printed_cost": "{4}{U}{U}"
+      },
+      "variants": [
+        "entry_0",
+        "another_entry_0",
+        "opposing_entry_0",
+        "noncreature_0",
+        "no_target_0",
+        "flying_0",
+        "reach_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "entry_1",
+        "another_entry_1",
+        "opposing_entry_1",
+        "noncreature_1",
+        "no_target_1",
+        "flying_1",
+        "reach_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Flying\nWhenever this creature or another creature you control enters, tap target creature an opponent controls."
+    }
+  ]
+}

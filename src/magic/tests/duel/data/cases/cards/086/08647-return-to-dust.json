@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Return to Dust",
+  "csvid": 8647,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8647,
+        "printed_cost": "{2}{W}{W}",
+        "whole_clauses": [
+          "Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile up to one other target artifact or enchantment."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "Exile target artifact or enchantment. If you cast this spell during your main phase, you may exile up to one other target artifact or enchantment.",
+      "variants": [
+        "own_main_two_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "short_generic_0",
+        "offturn_0",
+        "decline_second_0",
+        "lost_one_0",
+        "indestructible_0",
+        "protection_contrast_0",
+        "countered_0",
+        "own_main_two_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "short_generic_1",
+        "offturn_1",
+        "decline_second_1",
+        "lost_one_1",
+        "indestructible_1",
+        "protection_contrast_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Blood Bairn",
+  "csvid": 13265,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 13265,
+        "printed_mana": "{2}{B}",
+        "rules": "Sacrifice another creature: This creature gets +2/+2 until end of turn."
+      },
+      "oracle_text": "Sacrifice another creature: This creature gets +2/+2 until end of turn.",
+      "variants": [
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "source_only_0",
+        "source_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "noncreature_guard_0",
+        "noncreature_guard_1",
+        "repeat_cleanup_0",
+        "repeat_cleanup_1"
+      ]
+    }
+  ]
+}

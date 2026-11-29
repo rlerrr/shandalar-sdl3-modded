@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Molder",
+  "csvid": 8609,
+  "recipes": [
+    {
+      "family": "artifact_enchantment_removal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8609,
+        "printed_cost": "{X}{G}",
+        "whole_clauses": [
+          "Destroy target artifact or enchantment with mana value X. It can't be regenerated. You gain X life."
+        ],
+        "control_model": "paid_artifact_enchantment_removal_rider"
+      },
+      "oracle_text": "Destroy target artifact or enchantment with mana value X. It can't be regenerated. You gain X life.",
+      "variants": [
+        "artifact_life_x2_0",
+        "own_0",
+        "buffer_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "protected_response_0",
+        "replay_0",
+        "zero_0",
+        "mv3_0",
+        "indestructible_0",
+        "protected_0",
+        "no_regen_0",
+        "countered_0",
+        "artifact_life_x2_1",
+        "own_1",
+        "buffer_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "protected_response_1",
+        "replay_1",
+        "zero_1",
+        "mv3_1",
+        "indestructible_1",
+        "protected_1",
+        "no_regen_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Gabriel Angelfire",
+  "csvid": 644,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 644,
+        "cost": [
+          3,
+          0,
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, choose flying, first strike, trample, or rampage 3. Gabriel Angelfire gains that ability until your next upkeep. (Whenever a creature with rampage 3 becomes blocked, it gets +3/+3 until end of turn for each creature blocking it beyond the first.)",
+      "variants": [
+        "flying_0",
+        "flying_1",
+        "first_strike_0",
+        "first_strike_1",
+        "trample_0",
+        "trample_1",
+        "rampage_0",
+        "rampage_1",
+        "change_choice_0",
+        "change_choice_1"
+      ]
+    }
+  ]
+}

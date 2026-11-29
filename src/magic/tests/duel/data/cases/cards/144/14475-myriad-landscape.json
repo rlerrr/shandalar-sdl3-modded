@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 14475,
+  "card": "Myriad Landscape",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 14475,
+        "printed_cost": null,
+        "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {C}.\n{2}, {T}, Sacrifice this land: Search your library for up to two basic land cards that share a land type, put them onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "two_same_0",
+        "two_same_1",
+        "one_0",
+        "one_1",
+        "decline_0",
+        "decline_1",
+        "mana_0",
+        "mana_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

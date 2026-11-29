@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Hero's Blade",
+  "csvid": 14567,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 14567,
+        "printed_cost": "{2}"
+      },
+      "variants": [
+        "entry_0",
+        "nonmatching_0",
+        "opposing_entry_0",
+        "equip_0",
+        "short_equip_0",
+        "offturn_equip_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "decline_0",
+        "entry_1",
+        "nonmatching_1",
+        "opposing_entry_1",
+        "equip_1",
+        "short_equip_1",
+        "offturn_equip_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Equipped creature gets +3/+2.\nWhenever a legendary creature you control enters, you may attach this Equipment to it.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Aether Burst",
+  "csvid": 5470,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5470,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Return up to X target creatures to their owners' hands, where X is one plus the number of cards named Aether Burst in all graveyards as you cast this spell."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return up to X target creatures to their owners' hands, where X is one plus the number of cards named Aether Burst in all graveyards as you cast this spell.",
+      "variants": [
+        "grave_zero_0",
+        "grave_zero_1",
+        "grave_three_0",
+        "grave_three_1",
+        "one_of_three_0",
+        "one_of_three_1",
+        "two_of_three_0",
+        "two_of_three_1",
+        "zero_0",
+        "zero_1",
+        "fixed_on_cast_0",
+        "fixed_on_cast_1",
+        "lost_first_0",
+        "lost_first_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Primevals' Glorious Rebirth",
+  "csvid": 18483,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 18483,
+        "kind": "legend_mass",
+        "printed_cost": "{5}{W}{B}",
+        "control_payment": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "control_X": null,
+        "clauses": [
+          "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nReturn all legendary permanent cards from your graveyard to the battlefield."
+        ]
+      },
+      "oracle_text": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nReturn all legendary permanent cards from your graveyard to the battlefield.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "no_permission_0",
+        "opponent_legend_0",
+        "borrowed_legend_0",
+        "planeswalker_permission_0",
+        "enchantment_0",
+        "opponent_grave_0"
+      ]
+    }
+  ]
+}

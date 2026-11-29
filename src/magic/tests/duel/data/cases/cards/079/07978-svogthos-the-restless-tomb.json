@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Svogthos, the Restless Tomb",
+  "csvid": 7978,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 7978,
+        "fee": [
+          3,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "mana_colors": [
+          0
+        ],
+        "entry_tapped": false,
+        "exile_land": false,
+        "dynamic": true,
+        "power": null,
+        "toughness": null,
+        "color": 10,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}{B}{G}: Until end of turn, this land becomes a black and green Plant Zombie creature with \"This creature's power and toughness are each equal to the number of creature cards in your graveyard.\" It's still a land.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_0",
+        "animate_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "zero_0",
+        "zero_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "live_count_0",
+        "live_count_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

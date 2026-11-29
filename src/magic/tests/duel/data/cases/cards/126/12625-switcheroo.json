@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Switcheroo",
+  "csvid": 12625,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12625,
+        "source_cost": "{4}{U}",
+        "whole_clauses": [
+          "Exchange control of two target creatures."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Exchange control of two target creatures.",
+      "variants": [
+        "creature_pair_0",
+        "same_controller_0",
+        "foreign_pair_0",
+        "target_bounced_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Parasitic Implant",
+  "csvid": 11651,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 11651,
+        "mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "indestructible_0",
+        "indestructible_1",
+        "target_bounced_0",
+        "target_bounced_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Legion Loyalist",
+  "csvid": 12993,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12993,
+        "mana_cost": "{R}",
+        "mechanism": "haste_battalion_team_keywords_token_block"
+      },
+      "oracle_text": "Haste\nBattalion — Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "three_0",
+        "three_1",
+        "fresh_0",
+        "fresh_1",
+        "token_block_0",
+        "token_block_1",
+        "nontoken_block_0",
+        "nontoken_block_1",
+        "first_strike_0",
+        "first_strike_1",
+        "trample_0",
+        "trample_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

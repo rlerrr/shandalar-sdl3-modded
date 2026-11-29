@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Padeem, Consul of Innovation",
+  "csvid": 16471,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 16471,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Artifacts you control have hexproof. (They can't be the targets of spells or abilities your opponents control.)\nAt the beginning of your upkeep, if you control the artifact with the greatest mana value or tied for the greatest mana value, draw a card.",
+      "variants": [
+        "higher_0",
+        "higher_1",
+        "tie_0",
+        "tie_1",
+        "lower_0",
+        "lower_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "own_hexproof_0",
+        "own_hexproof_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Basalt Golem",
+  "csvid": 2405,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 2405,
+        "mana_cost": "{5}",
+        "mechanism": "end_combat_sacrifice_wall"
+      },
+      "oracle_text": "This creature can't be blocked by artifact creatures.\nWhenever this creature becomes blocked by a creature, that creature's controller sacrifices it at end of combat. If the player does, they create a 0/2 colorless Wall artifact creature token with defender.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "artifact_illegal_0",
+        "artifact_illegal_1",
+        "blocker_bounced_0",
+        "blocker_bounced_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

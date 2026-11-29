@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 4008,
+  "card": "Impending Disaster",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 4008,
+        "printed_cost": "{1}{R}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, if there are seven or more lands on the battlefield, sacrifice this enchantment and destroy all lands.",
+      "variants": [
+        "six_0",
+        "six_1",
+        "seven_0",
+        "seven_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

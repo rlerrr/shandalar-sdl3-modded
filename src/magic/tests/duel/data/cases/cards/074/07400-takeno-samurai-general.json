@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Takeno, Samurai General",
+  "csvid": 7400,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7400,
+        "mana_cost": "{5}{W}",
+        "mechanism": "bushido_other_own_samurai_magnitude"
+      },
+      "oracle_text": "Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)\nEach other Samurai creature you control gets +1/+1 for each point of bushido it has.",
+      "variants": [
+        "bushido_one_0",
+        "bushido_one_1",
+        "bushido_five_0",
+        "bushido_five_1",
+        "enemy_samurai_0",
+        "enemy_samurai_1",
+        "other_type_0",
+        "other_type_1",
+        "source_excluded_0",
+        "source_excluded_1",
+        "combat_0",
+        "combat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

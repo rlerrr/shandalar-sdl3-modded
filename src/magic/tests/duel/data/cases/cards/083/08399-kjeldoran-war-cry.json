@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Kjeldoran War Cry",
+  "csvid": 8399,
+  "recipes": [
+    {
+      "family": "graveyard_count_creature_stat_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8399,
+        "printed_cost": "{1}{W}",
+        "whole_clauses": [
+          "Creatures you control get +X/+X until end of turn, where X is 1 plus the number of cards named Kjeldoran War Cry in all graveyards."
+        ],
+        "control_model": "paid_graveyard_census_and_creature_stats"
+      },
+      "oracle_text": "Creatures you control get +X/+X until end of turn, where X is 1 plus the number of cards named Kjeldoran War Cry in all graveyards.",
+      "variants": [
+        "own_team_snapshot_0",
+        "zero_count_0",
+        "own_only_0",
+        "foe_only_0",
+        "wrong_zones_0",
+        "buffer_0",
+        "short_color_0",
+        "countered_0",
+        "replay_0",
+        "count_before_0",
+        "count_after_0",
+        "empty_team_0",
+        "shroud_team_0",
+        "late_creature_0",
+        "short_generic_0",
+        "zero_count_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Shefet Dunes",
+  "csvid": 17220,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 17220,
+        "printed_mana": "",
+        "rules": "{T}: Add {C}.\n{T}, Pay 1 life: Add {W}.\n{2}{W}{W}, {T}, Sacrifice a Desert: Creatures you control get +1/+1 until end of turn. Activate only as a sorcery."
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add {W}.\n{2}{W}{W}, {T}, Sacrifice a Desert: Creatures you control get +1/+1 until end of turn. Activate only as a sorcery.",
+      "variants": [
+        "colorless_0",
+        "colorless_1",
+        "colored_0",
+        "colored_1",
+        "exact_sac_0",
+        "exact_sac_1"
+      ]
+    }
+  ]
+}

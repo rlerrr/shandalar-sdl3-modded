@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Black Carriage",
+  "csvid": 2185,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2185,
+        "oracle_cost": "{3}{B}{B}",
+        "clauses": [
+          "Trample",
+          "This creature doesn't untap during your untap step.",
+          "Sacrifice a creature: Untap this creature. Activate only during your upkeep."
+        ],
+        "model": "own_upkeep_sacrifice_no_natural_untap_trample"
+      },
+      "oracle_text": "Trample\nThis creature doesn't untap during your untap step.\nSacrifice a creature: Untap this creature. Activate only during your upkeep.",
+      "variants": [
+        "upkeep_pay_0",
+        "upkeep_pay_1",
+        "own_main_denied_0",
+        "own_main_denied_1",
+        "opponent_upkeep_denied_0",
+        "opponent_upkeep_denied_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "self_cost_0",
+        "self_cost_1",
+        "trample_0",
+        "trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

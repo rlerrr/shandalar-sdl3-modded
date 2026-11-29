@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 8330,
+  "card": "Allosaurus Rider",
+  "recipes": [
+    {
+      "family": "hand_nonmana_creature_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8330,
+        "model": "exile_two_green_hand_cards",
+        "printed_cost": "{5}{G}{G}",
+        "base": [
+          5,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "alternative_mana": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "power": "1+*",
+        "toughness": "1+*",
+        "keywords": [],
+        "oracle_text": "You may exile two green cards from your hand rather than pay this spell's mana cost.\nAllosaurus Rider's power and toughness are each equal to 1 plus the number of lands you control."
+      },
+      "oracle_text": "You may exile two green cards from your hand rather than pay this spell's mana cost.\nAllosaurus Rider's power and toughness are each equal to 1 plus the number of lands you control.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "counter_0",
+        "replay_0",
+        "fresh_attack_0",
+        "one_pitch_0",
+        "wrong_pitch_0",
+        "foe_pitch_0",
+        "multicolor_0",
+        "own_land_0",
+        "foe_land_0",
+        "remove_land_0",
+        "foreign_land_0",
+        "control_change_0",
+        "ground_block_0"
+      ]
+    }
+  ]
+}

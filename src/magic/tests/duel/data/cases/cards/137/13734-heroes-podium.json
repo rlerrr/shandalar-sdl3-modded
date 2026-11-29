@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Heroes' Podium",
+  "csvid": 13734,
+  "recipes": [
+    {
+      "family": "activated_library_hand_selection",
+      "version": 2,
+      "params": {
+        "csvid": 13734,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "Each legendary creature you control gets +1/+1 for each other legendary creature you control.\n{X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+      "variants": [
+        "legend_team_x_three_0",
+        "legend_team_x_three_1",
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "decline_0",
+        "decline_1",
+        "ordinary_creature_0",
+        "ordinary_creature_1",
+        "legend_noncreature_0",
+        "legend_noncreature_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "source_lost_0",
+        "source_lost_1",
+        "legend_lost_0",
+        "legend_lost_1",
+        "repeat_0",
+        "repeat_1"
+      ]
+    }
+  ]
+}

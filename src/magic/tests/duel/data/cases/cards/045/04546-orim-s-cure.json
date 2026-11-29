@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 4546,
+  "card": "Orim's Cure",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4546,
+        "printed_cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nPrevent the next 4 damage that would be dealt to any target this turn.",
+        "keywords": []
+      },
+      "oracle_text": "If you control a Plains, you may tap an untapped creature you control rather than pay this spell's mana cost.\nPrevent the next 4 damage that would be dealt to any target this turn.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "creature_0",
+        "creature_1",
+        "multi_packet_0",
+        "multi_packet_1",
+        "preemptive_0",
+        "preemptive_1"
+      ]
+    }
+  ]
+}

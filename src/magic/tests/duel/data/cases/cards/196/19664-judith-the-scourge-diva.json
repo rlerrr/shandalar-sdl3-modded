@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Judith, the Scourge Diva",
+  "csvid": 19664,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19664,
+        "source_cost": "{1}{B}{R}",
+        "whole_clauses": [
+          "Other creatures you control get +1/+0.",
+          "Whenever a nontoken creature you control dies, Judith deals 1 damage to any target."
+        ],
+        "model": "other_own_power_lord_and_nontoken_any_target_damage"
+      },
+      "oracle_text": "Other creatures you control get +1/+0.\nWhenever a nontoken creature you control dies, Judith deals 1 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "token_death_0",
+        "token_death_1",
+        "source_death_0",
+        "source_death_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

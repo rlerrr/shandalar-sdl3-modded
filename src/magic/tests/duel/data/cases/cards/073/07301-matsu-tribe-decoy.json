@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Matsu-Tribe Decoy",
+  "csvid": 7301,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7301,
+        "cost": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{2}{G}: Target creature blocks this creature this turn if able.\nWhenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.",
+      "variants": [
+        "contact_freeze_0",
+        "contact_freeze_1",
+        "forced_contact_0",
+        "forced_contact_1",
+        "unblocked_0",
+        "unblocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

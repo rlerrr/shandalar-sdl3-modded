@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Eldrazi Conscription",
+  "csvid": 10916,
+  "recipes": [
+    {
+      "family": "aura_host_event_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 10916,
+        "printed_cost": "{8}",
+        "model": "boost_and_actual_annihilator_two"
+      },
+      "variants": [
+        "boost_and_actual_annihilator_two_0",
+        "countered_0",
+        "source_removed_0",
+        "target_left_0",
+        "short_payment_0",
+        "empty_defender_0",
+        "one_defender_0",
+        "blocks_not_attacks_0",
+        "growth_stacks_0",
+        "trample_sacrifice_protected_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +10/+10 and has trample and annihilator 2. (Whenever it attacks, defending player sacrifices two permanents of their choice.)"
+    }
+  ]
+}

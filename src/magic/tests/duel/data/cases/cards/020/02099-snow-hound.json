@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Snow Hound",
+  "csvid": 2099,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2099,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "{1}, {T}: Return this creature and target green or blue creature you control to their owner's hand.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "blue_0",
+        "blue_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "sick_0",
+        "sick_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

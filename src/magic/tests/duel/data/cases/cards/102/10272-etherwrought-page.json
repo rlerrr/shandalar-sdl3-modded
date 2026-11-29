@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Etherwrought Page",
+  "csvid": 10272,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 10272,
+        "cost": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, choose one —\n• You gain 2 life.\n• Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\n• Each opponent loses 1 life.",
+      "variants": [
+        "life_0",
+        "life_1",
+        "mill_0",
+        "mill_1",
+        "keep_0",
+        "keep_1",
+        "drain_0",
+        "drain_1",
+        "empty_scan_0",
+        "empty_scan_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

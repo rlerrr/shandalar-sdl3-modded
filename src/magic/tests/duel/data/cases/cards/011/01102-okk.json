@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Okk",
+  "csvid": 1102,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1102,
+        "mana_cost": "{1}{R}",
+        "printed_type": "Creature — Goblin",
+        "power": 4,
+        "toughness": 4,
+        "mechanism": "greater_power_actual_declarant"
+      },
+      "oracle_text": "This creature can't attack unless a creature with greater power also attacks.\nThis creature can't block unless a creature with greater power also blocks.",
+      "variants": [
+        "greater_attacker_0",
+        "greater_attacker_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "equal_power_0",
+        "equal_power_1",
+        "lower_power_0",
+        "lower_power_1",
+        "greater_stays_0",
+        "greater_stays_1"
+      ]
+    }
+  ]
+}

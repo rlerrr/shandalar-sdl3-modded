@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Haunted Crossroads",
+  "csvid": 4484,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 4484,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "{B}: Put target creature card from your graveyard on top of your library.",
+      "variants": [
+        "creature_top_repeat_0",
+        "mirror_1",
+        "typed_filters_0",
+        "empty_library_0",
+        "tapped_usable_0",
+        "short_fee_0",
+        "countered_0",
+        "target_lost_0",
+        "grave_shift_0",
+        "source_lost_0",
+        "return_then_draw_0"
+      ]
+    }
+  ]
+}

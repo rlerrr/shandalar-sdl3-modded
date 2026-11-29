@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Pontiff of Blight",
+  "csvid": 13193,
+  "recipes": [
+    {
+      "family": "extort_payment_and_permanent_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13193,
+        "kind": "granted_instances",
+        "printed_cost": "{4}{B}{B}",
+        "mana": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fee": "{W/B}",
+        "clauses": [
+          "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nOther creatures you control have extort. (If a creature has multiple instances of extort, each triggers separately.)"
+        ]
+      },
+      "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nOther creatures you control have extort. (If a creature has multiple instances of extort, each triggers separately.)",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "white_0",
+        "both_colors_0",
+        "decline_0",
+        "unaffordable_0",
+        "wrong_fee_0",
+        "foe_cast_0",
+        "countered_0",
+        "replay_0",
+        "source_removed_0",
+        "source_unfunded_0",
+        "source_wrong_color_1",
+        "alone_0",
+        "new_team_0",
+        "intrinsic_0",
+        "two_pontiffs_0",
+        "one_fee_0"
+      ]
+    }
+  ]
+}

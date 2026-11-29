@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Board the Weatherlight",
+  "csvid": 18361,
+  "recipes": [
+    {
+      "family": "hand_and_library_choice_spells",
+      "version": 2,
+      "params": {
+        "csvid": 18361,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (Artifacts, legendaries, and Sagas are historic.)",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "legendary_0",
+        "legendary_1",
+        "saga_0",
+        "saga_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "short_0",
+        "short_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "sources": {
+    "Act of Aggression": {
+      "oracle": {
+        "oracle_id": "9d7624ea-ffff-470b-928b-bbac66ddbd1c",
+        "name": "Act of Aggression",
+        "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nGain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+        "mana_cost": "{3}{R/P}{R/P}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c15/141/act-of-aggression?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11557,
+        "iid": 222,
+        "name": "Act of Aggression",
+        "handler": "manalinkeh_card_act_of_aggression",
+        "kind": "card"
+      }
+    },
+    "Disharmony": {
+      "oracle": {
+        "oracle_id": "fc4f1aa1-e252-4454-9ad9-d41682dff13b",
+        "name": "Disharmony",
+        "oracle_text": "Cast this spell only during combat before blockers are declared.\nUntap target attacking creature and remove it from combat. Gain control of that creature until end of turn.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/95/disharmony?utm_source=api"
+      },
+      "registry": {
+        "csvid": 613,
+        "iid": 2577,
+        "name": "Disharmony",
+        "handler": "manalinkeh_card_disharmony",
+        "kind": "card"
+      }
+    },
+    "Slave of Bolas": {
+      "oracle": {
+        "oracle_id": "07190a8b-2a59-45b3-9fbf-505161698a9c",
+        "name": "Slave of Bolas",
+        "oracle_text": "Gain control of target creature. Untap that creature. It gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+        "mana_cost": "{3}{U/R}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/e01/86/slave-of-bolas?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10347,
+        "iid": 8899,
+        "name": "Slave of Bolas",
+        "handler": "manalinkeh_card_slave_of_bolas",
+        "kind": "card"
+      }
+    },
+    "Word of Seizing": {
+      "oracle": {
+        "oracle_id": "b80d2841-03b0-42d3-ac9b-51e793b1dc24",
+        "name": "Word of Seizing",
+        "oracle_text": "Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)\nUntap target permanent and gain control of it until end of turn. It gains haste until end of turn.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Split second"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/420/word-of-seizing?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8732,
+        "iid": 11091,
+        "name": "Word of Seizing",
+        "handler": "manalinkeh_card_word_of_seizing",
+        "kind": "card"
+      }
+    },
+    "Kari Zev's Expertise": {
+      "oracle": {
+        "oracle_id": "e0de0121-6185-45c5-9d88-a415b07347e0",
+        "name": "Kari Zev's Expertise",
+        "oracle_text": "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn.\nYou may cast a spell with mana value 2 or less from your hand without paying its mana cost.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/88/kari-zevs-expertise?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16738,
+        "iid": 16831,
+        "name": "Kari Zev's Expertise",
+        "handler": "manalinkeh_card_kari_zevs_expertise",
+        "kind": "card"
+      }
+    },
+    "Hammer Helper": {
+      "oracle": {
+        "oracle_id": "fb9d7439-2108-4407-9c85-943efe71b106",
+        "name": "Hammer Helper",
+        "oracle_text": "Gain control of target creature until end of turn. Untap that creature and roll a six-sided die. Until end of turn, it gains haste and gets +X/+0, where X is the result.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ust/85/hammer-helper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17991,
+        "iid": 18091,
+        "name": "Hammer Helper",
+        "handler": "manalinkeh_card_hammer_helper",
+        "kind": "card"
+      }
+    },
+    "Domineering Will": {
+      "oracle": {
+        "oracle_id": "2c438ecb-b127-4450-9395-2d1eea294f30",
+        "name": "Domineering Will",
+        "oracle_text": "Target player gains control of up to three target nonattacking creatures until end of turn. Untap those creatures. They block this turn if able.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/719/domineering-will?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14455,
+        "iid": 2633,
+        "name": "Domineering Will",
+        "handler": "manalinkeh_card_domineering_will",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature \u2014 Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Dark Ritual": {
+      "oracle": {
+        "oracle_id": "53f7c868-b03e-4fc2-8dcf-a75bbfa3272b",
+        "name": "Dark Ritual",
+        "oracle_text": "Add {B}{B}{B}.",
+        "mana_cost": "{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/793/dark-ritual?utm_source=api"
+      },
+      "registry": {
+        "csvid": 55,
+        "iid": 2232,
+        "name": "Dark Ritual",
+        "handler": "manalinkeh_card_dark_ritual",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature \u2014 Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Centaur Courser": {
+      "oracle": {
+        "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e",
+        "name": "Centaur Courser",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature \u2014 Centaur Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/168/centaur-courser?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10397,
+        "iid": 1596,
+        "name": "Centaur Courser",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Gladecover Scout": {
+      "oracle": {
+        "oracle_id": "385c1208-bfea-44e2-b236-4f38bc90db9f",
+        "name": "Gladecover Scout",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature \u2014 Elf Scout",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Hexproof"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/176/gladecover-scout?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11810,
+        "iid": 3912,
+        "name": "Gladecover Scout",
+        "handler": "manalinkeh_card_aven_fleetwing",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    },
+    "Sky Skiff": {
+      "oracle": {
+        "oracle_id": "f2c43b85-8c42-4b23-84c2-bec8d6230039",
+        "name": "Sky Skiff",
+        "oracle_text": "Flying\nCrew 1 (Tap any number of creatures you control with total power 1 or more: This Vehicle becomes an artifact creature until end of turn.)",
+        "mana_cost": "{2}",
+        "type_line": "Artifact \u2014 Vehicle",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Crew"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/233/sky-skiff?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16518,
+        "iid": 16604,
+        "name": "Sky Skiff",
+        "handler": "manalinkeh_card_sky_stiff",
+        "kind": "card"
+      }
+    },
+    "Sol Ring": {
+      "oracle": {
+        "oracle_id": "6ad8011d-3471-4369-9d68-b264cc027487",
+        "name": "Sol Ring",
+        "oracle_text": "{T}: Add {C}{C}.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/frc/21/sol-ring?utm_source=api"
+      },
+      "registry": {
+        "csvid": 230,
+        "iid": 8968,
+        "name": "Sol Ring",
+        "handler": "manalinkeh_card_sol_ring",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Voice of Law": {
+      "oracle": {
+        "oracle_id": "535007c5-03a8-495f-a132-37960f179f96",
+        "name": "Voice of Law",
+        "oracle_text": "Flying, protection from red",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Angel",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/55/voice-of-law?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1659,
+        "iid": 10660,
+        "name": "Voice of Law",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "11557": {
+      "clauses": [
+        "Paid3RR,3R+2life,3+4life through actual Phyrexian payment; preserve full generic3 regardless of life alternative. Real opponent-only creature boundary.",
+        "Untap, real fresh-attack Haste, physical control/rebind; cleanup returns previous controller, while bounce/death always uses physical owner. Actual short generic/insufficient-life, target loss and replay."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "613": {
+      "clauses": [
+        "Actual declared attacking creature in the real before-blockers window, paid2R; untap/remove from combat/control until cleanup. No printed Haste is invented.",
+        "Real removed attacker deals no combat damage; later legal block by stolen creature, original owner versus previous controller, own attacking target, target loss/counter, paid admission outside the printed window only when driver preserves real phase."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "10347": {
+      "clauses": [
+        "Actual Sorcery3(U/R)B payment via native arb-hybrid helper, both legal color vectors with mandatory black and exact remaining mana.",
+        "Real untap/Haste/control; actual next begin-end-step sacrifice, not cleanup-only expiration. Real early death/bounce, counter/lost target, previous-controller and owner ledgers, paid replay; sacrifice must follow current controller rules."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "8732": {
+      "clauses": [
+        "Paid3RR Instant on creature and noncreature permanent; untap/control/Haste EOT and authentic owner/previous-controller restoration.",
+        "Split second uses accepted actual cast_response/activate_response prohibition plus real mana-ability exception while source remains on stack. Observe unchanged control before resolution and resolved control afterward: source currently invokes the transfer in EVENT_CAST_SPELL; this is a source lead, never a pre-capture Known.",
+        "No hypothetical counterspell response is forced through split second. Source removal/target late legality only through actually legal actions; real cleanup/replay."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "16738": {
+      "clauses": [
+        "Actual1RR Sorcery on creature and real noncreature Vehicle, untap/Haste/controlEOT. Predicate is currently five-argument typed; no prospective ABI classification.",
+        "Human optional free hand spell MV2 accept/decline through actual zone selector and free-cast path; own normal payment remains1RR, nested spell costs0 and has independently checked printed effect. MV3 excluded, no eligible hand spell, target loss/counter gives no free spell.",
+        "AI optional free-cast willingness is not mandated. Human positive/decline and AI no-eligible-hand deterministic scenes preserve whole optional Oracle contract without asserting native strategy."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "17991": {
+      "clauses": [
+        "Actual3R Sorcery, target creature, real native d6 and seeded RNG; independently derived die result gives +X/+0, untap/Haste/controlEOT. No die setter or chosen die outcome.",
+        "Native roll_xdy invokes raw_do_dialog with player-dependent acknowledgment; calibrate actual ACK once. Preserve printed die/P/T/combat result and cleanup even if source differs. Real both-seat seeded-stream, counter/lost target/no roll, previous controller/owner and replay."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    },
+    "14455": {
+      "clauses": [
+        "Paid3U Instant, actual recipient-player then up-to3 distinct nonattacking creature targets; untap/controlEOT, partial late target loss and recipient protection. Exact3 positive avoids guessing early Done availability; smaller/zero scopes require actual offered chooser evidence.",
+        "Printed mandatory blocks exercised at real advance_combat EVENT_DECLARE_BLOCKERS: block_if_able invokes select_blocker and actual legal block. One legal attacker yields deterministic real mandatory block; Flying/unable-block contrast, attacking-creature exclusion, no synthetic must-block flag.",
+        "Recipient and caster may differ, with real physical rebinding and previous controller/owner restoration. Do not convert unoffered AI recipient/subset choices into required strategy."
+      ],
+      "common_controls": [
+        "Actual printed payment/life/residual and real legal turn, target/cost/counter boundaries; no injected history/legacy/counter.",
+        "Assert physical owner separately from current controller using live unique-identity rebinding. Cleanup and actual departure exercise printed duration; source pending stack must not count as a resolved permanent.",
+        "Control-first actual inputs; strict unused/forced choices never Known. Preserve independent mandatory effects and optional choice scope."
+      ]
+    }
+  },
+  "actor_variant_holds": [
+    "All primary positive choices human0; Hammer real die additionally actor1. No broader matrix before root calibration."
+  ],
+  "capability_holds": {
+    "scope": "Seven whole-card positive contracts, eight controls only; full matrix not yet certified.",
+    "optional": "Kari human explicit free-MV2 hand selection only; unoffered AI optional action and Domineering smaller early-Done subsets remain held.",
+    "inputs": "Act actual NUMBER1 life payment, Slave single-payable blue hybrid vector/no menu, Word actual blocked response, mandatory-block real EVENT_DECLARE_BLOCKERS picker. Dice direct raw_do_dialog auto-returns in headless mode and queues no ACK.",
+    "dice": "Expected die comes from independently computed first xorshift sample at fixture seed, both actors. No setter or guessed outcome; actual capture qualifies cadence.",
+    "ownership": "Physical owner separate from current controller; real untap, Haste combat or removed-attacker/mandatory-block actions, cleanup rebind and actual next-end-step sacrifice are independent Oracle expectations."
+  },
+  "pilot_matrix_notes": {
+    "scope": "Seven-pilot full meaningful matrix preserving all8 calibrated BODY/FULL and existing source/profile fields.",
+    "payments": "Both-seat exact Phyrexian colored/mixed/life choices, generic shortage accounting life alternative; both supported Slave hybrid vectors and indispensable black.",
+    "riders": "Real untap/Haste combat, actual combat-only Disharmony, temporary control expiration and owner bounce, next-end-step Slave sacrifice, explicit split-second mana/nonmana actions, true seeded d6 and snapshot replay, human optional free-MV0/MV2/decline versus no-offer controls, real Sky Skiff Crew/Haste, mandatory Flying blocks for each recipient.",
+    "holds": "No forced optional AI acceptance, unmeasured early Done, arbitrary subset/die/recipient choice, generic offturn Sorcery admission, fabricated response prohibited by split second, or new inferred Known. Initial Word suffix remains unexecuted and unclaimed; distinct resolved scenes independently exercise it.",
+    "metadata": "Original eight FULL gap strings retained literally; new variants use their own MATRIX_GAPS. The historical source annotations are not silently rewritten."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Jackalope Herd",
+  "csvid": 3500,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 3500,
+        "role": "herd",
+        "printed_mana_cost": "{3}{G}"
+      },
+      "oracle_text": "When you cast a spell, return this creature to its owner's hand.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "noncreature_0",
+        "noncreature_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

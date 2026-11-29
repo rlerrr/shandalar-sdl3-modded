@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Madcap Experiment",
+  "csvid": 16439,
+  "recipes": [
+    {
+      "family": "revealed_library_permanent_entry",
+      "version": 2,
+      "params": {
+        "csvid": 16439,
+        "source_cost": "{3}{R}",
+        "whole_clauses": [
+          "Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Madcap Experiment deals damage to you equal to the number of cards revealed this way."
+        ],
+        "model": "real_reveal_library_permanent_entry_with_independent_cost_and_owner_ledger"
+      },
+      "oracle_text": "Reveal cards from the top of your library until you reveal an artifact card. Put that card onto the battlefield and the rest on the bottom of your library in a random order. Madcap Experiment deals damage to you equal to the number of cards revealed this way.",
+      "variants": [
+        "deep_0",
+        "deep_1",
+        "first_0",
+        "first_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

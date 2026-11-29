@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 16315,
+  "card": "Chandra, Pyrogenius",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 16315,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "starting_loyalty": 5,
+        "keywords": [],
+        "activated_lines": [
+          "+2: Chandra deals 2 damage to each opponent.",
+          "−3: Chandra deals 4 damage to target creature.",
+          "−10: Chandra deals 6 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls."
+        ]
+      },
+      "oracle_text": "+2: Chandra deals 2 damage to each opponent.\n−3: Chandra deals 4 damage to target creature.\n−10: Chandra deals 6 damage to target player or planeswalker and each creature that player or that planeswalker's controller controls.",
+      "variants": [
+        "damage_player_0",
+        "damage_player_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "ultimate_player_0",
+        "ultimate_player_1",
+        "ultimate_walker_0",
+        "ultimate_walker_1"
+      ]
+    }
+  ]
+}

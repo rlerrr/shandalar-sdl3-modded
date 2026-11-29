@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Aether Mutation",
+  "csvid": 5333,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5333,
+        "source_cost": "{3}{G}{U}",
+        "whole_clauses": [
+          "Return target creature to its owner's hand. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target creature to its owner's hand. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value.",
+      "variants": [
+        "enemy_0",
+        "enemy_1",
+        "own_0",
+        "own_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "token_zero_0",
+        "token_zero_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

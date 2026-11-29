@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 1012,
+  "card": "Defense Grid",
+  "recipes": [
+    {
+      "family": "conditional_global_spell_cost_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 1012,
+        "model": "symmetric_offturn_generic_plus_three",
+        "printed_cost": "{2}",
+        "base": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Each spell costs {3} more to cast except during its controller's turn.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Each spell costs {3} more to cast except during its controller's turn.",
+      "variants": [
+        "taxed_0",
+        "taxed_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "foe_turn_0",
+        "land_0",
+        "target_creature_0",
+        "opponent_normal_0",
+        "short_1",
+        "wrong_color_1",
+        "counter_probe_0"
+      ]
+    }
+  ]
+}

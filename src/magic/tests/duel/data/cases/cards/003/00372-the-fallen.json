@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "The Fallen",
+  "csvid": 372,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 372
+      },
+      "oracle_text": "At the beginning of your upkeep, this creature deals 1 damage to each opponent and planeswalker it has dealt damage to this game.",
+      "variants": [
+        "unhit_0",
+        "unhit_1",
+        "combat_hit_0",
+        "combat_hit_1",
+        "blocked_0",
+        "blocked_1",
+        "bounce_return_0",
+        "bounce_return_1",
+        "noncombat_player_0",
+        "noncombat_player_1",
+        "walker_0",
+        "walker_1"
+      ]
+    }
+  ]
+}

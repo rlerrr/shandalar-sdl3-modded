@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Welding Sparks",
+  "csvid": 16573,
+  "recipes": [
+    {
+      "family": "public_count_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16573,
+        "kind": "own_artifact",
+        "printed_cost": "{2}{R}",
+        "mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_scope": "creature",
+        "clauses": [
+          "Welding Sparks deals X damage to target creature, where X is 3 plus the number of artifacts you control."
+        ]
+      },
+      "oracle_text": "Welding Sparks deals X damage to target creature, where X is 3 plus the number of artifacts you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "count_down_0",
+        "prevention_0",
+        "own_target_0",
+        "artifact_creature_only_0",
+        "noncreature_only_0",
+        "borrowed_artifact_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "lethal_0"
+      ]
+    }
+  ]
+}

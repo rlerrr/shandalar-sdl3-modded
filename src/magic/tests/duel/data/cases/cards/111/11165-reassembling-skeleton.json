@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Reassembling Skeleton",
+  "csvid": 11165,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 11165,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{1}{B}: Return this card from your graveyard to the battlefield tapped.",
+      "variants": [
+        "paid_return_0",
+        "paid_return_1",
+        "normal_cast_0",
+        "normal_cast_1",
+        "real_death_0",
+        "real_death_1",
+        "repeat_0",
+        "repeat_1",
+        "short_fee_0",
+        "short_fee_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "anytime_0",
+        "anytime_1",
+        "shroud_nontarget_0",
+        "shroud_nontarget_1",
+        "cage_0",
+        "cage_1"
+      ]
+    }
+  ]
+}

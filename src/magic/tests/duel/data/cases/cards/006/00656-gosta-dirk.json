@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "card": "Gosta Dirk",
+  "csvid": 656,
+  "recipes": [
+    {
+      "family": "landwalk_suppression_combat_riders",
+      "version": 2,
+      "params": {
+        "csvid": 656,
+        "mana_cost": "{3}{W}{W}{U}{U}",
+        "printed_type": "Legendary Creature — Human Warrior",
+        "walk_types": [
+          "islandwalk"
+        ],
+        "first_strike": true
+      },
+      "oracle_text": "First strike\nCreatures with islandwalk can be blocked as though they didn't have islandwalk.",
+      "variants": [
+        "matching_land_0",
+        "matching_land_1",
+        "baseline_no_source_0",
+        "baseline_no_source_1",
+        "source_opposes_0",
+        "source_opposes_1",
+        "attacker_land_0",
+        "attacker_land_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "flying_0",
+        "flying_1",
+        "source_removed_0",
+        "source_removed_1",
+        "removed_after_block_0",
+        "removed_after_block_1",
+        "source_blank_0",
+        "source_blank_1",
+        "next_turn_0",
+        "next_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "multiple_walks_0",
+        "multiple_walks_1",
+        "wrong_walk_0",
+        "wrong_walk_1",
+        "source_attack_0",
+        "source_attack_1",
+        "source_block_0",
+        "source_block_1",
+        "source_tapped_0",
+        "source_tapped_1"
+      ]
+    }
+  ]
+}

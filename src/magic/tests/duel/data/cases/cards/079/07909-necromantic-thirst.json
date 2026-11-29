@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Necromantic Thirst",
+  "csvid": 7909,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7909,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals combat damage to a player, you may return target creature card from your graveyard to your hand.",
+      "variants": [
+        "own_host_0",
+        "own_host_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "declined_0",
+        "wrong_grave_0",
+        "wrong_grave_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

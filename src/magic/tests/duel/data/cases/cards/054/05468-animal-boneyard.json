@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 5468,
+  "card": "Animal Boneyard",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 5468,
+        "printed_cost": "{2}{W}",
+        "kind": "life_rider_5468"
+      },
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness.\"",
+      "variants": [
+        "own_land_0",
+        "foreign_land_0",
+        "tapped_0",
+        "no_creature_0",
+        "own_land_1",
+        "foreign_land_1",
+        "tapped_1",
+        "no_creature_1"
+      ]
+    }
+  ]
+}

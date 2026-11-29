@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 16696,
+  "card": "Embraal Gear-Smasher",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 16696,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{T}, Sacrifice an artifact: This creature deals 2 damage to each opponent.",
+      "variants": [
+        "damage_0",
+        "no_resource_0",
+        "wrong_type_0",
+        "foe_only_0",
+        "sick_0",
+        "countered_0",
+        "damage_1",
+        "no_resource_1",
+        "wrong_type_1",
+        "foe_only_1",
+        "sick_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

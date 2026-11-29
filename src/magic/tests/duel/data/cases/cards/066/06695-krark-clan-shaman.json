@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 6695,
+  "card": "Krark-Clan Shaman",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6695,
+        "printed_cost": "{R}"
+      },
+      "oracle_text": "Sacrifice an artifact: This creature deals 1 damage to each creature without flying.",
+      "variants": [
+        "sweep_0",
+        "no_resource_0",
+        "wrong_type_0",
+        "foe_only_0",
+        "countered_0",
+        "sweep_1",
+        "no_resource_1",
+        "wrong_type_1",
+        "foe_only_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

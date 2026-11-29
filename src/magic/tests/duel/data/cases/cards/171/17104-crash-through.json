@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Crash Through",
+  "csvid": 17104,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 17104,
+        "kind": "trample_draw",
+        "printed_cost": "{R}",
+        "instant": false,
+        "clauses": [
+          "Creatures you control gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nDraw a card."
+        ]
+      },
+      "oracle_text": "Creatures you control gain trample until end of turn. (Each of those creatures can deal excess combat damage to the player or planeswalker it's attacking.)\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "trample_0",
+        "trample_1",
+        "empty_board_0",
+        "one_card_0",
+        "late_haste_0",
+        "cleanup_trample_0"
+      ]
+    }
+  ]
+}

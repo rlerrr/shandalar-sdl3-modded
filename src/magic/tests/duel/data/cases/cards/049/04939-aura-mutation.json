@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Aura Mutation",
+  "csvid": 4939,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 4939,
+        "kind": "mutation_enchantment",
+        "printed_cost": "{G}{W}",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "target_types": [
+          "Enchantment"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value."
+        ]
+      },
+      "oracle_text": "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "MV_three_0",
+        "invalid_type_0"
+      ]
+    }
+  ]
+}

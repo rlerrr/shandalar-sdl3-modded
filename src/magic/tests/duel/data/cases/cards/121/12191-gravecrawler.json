@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 12191,
+  "card": "Gravecrawler",
+  "recipes": [
+    {
+      "family": "self_zone_creature_cast_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12191,
+        "model": "grave_controlled_Zombie_B",
+        "printed_cost": "{B}",
+        "base": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "grave_fee": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "oracle_text": "This creature can't block.\nYou may cast this card from your graveyard as long as you control a Zombie."
+      },
+      "oracle_text": "This creature can't block.\nYou may cast this card from your graveyard as long as you control a Zombie.",
+      "variants": [
+        "grave_0",
+        "hand_0",
+        "hand_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "foreign_only_0",
+        "replay_0",
+        "no_qualifier_0",
+        "foe_qualifier_0",
+        "hand_qualifier_0",
+        "wrong_subtype_0",
+        "removed_qualifier_0",
+        "cannot_block_0"
+      ]
+    }
+  ]
+}

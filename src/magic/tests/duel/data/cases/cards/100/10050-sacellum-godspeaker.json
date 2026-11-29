@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Sacellum Godspeaker",
+  "csvid": 10050,
+  "recipes": [
+    {
+      "family": "hand_reveal_counted_effects",
+      "version": 2,
+      "params": {
+        "csvid": 10050,
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "{T}: Reveal any number of creature cards with power 5 or greater from your hand. Add {G} for each card revealed this way.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "three_0",
+        "three_1",
+        "mixed_0",
+        "mixed_1",
+        "manual_subset_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "spend_0",
+        "spend_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

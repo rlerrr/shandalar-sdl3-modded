@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Burn from Within",
+  "csvid": 15759,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15759,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Burn from Within deals X damage to any target. If a creature is dealt damage this way, it loses indestructible until end of turn. If that creature would die this turn, exile it instead."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Burn from Within deals X damage to any target. If a creature is dealt damage this way, it loses indestructible until end of turn. If that creature would die this turn, exile it instead.",
+      "variants": [
+        "paid_x_0",
+        "prevented_indestructible_0",
+        "paid_x_1",
+        "prevented_indestructible_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "lost_target_0",
+        "lost_target_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "rider_expired_0",
+        "rider_expired_1",
+        "indestructible_expired_0",
+        "indestructible_expired_1",
+        "player_damage_0",
+        "player_damage_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Murderer's Axe",
+  "csvid": 15896,
+  "recipes": [
+    {
+      "family": "equipment_alternative_attachment_costs",
+      "version": 2,
+      "params": {
+        "csvid": 15896,
+        "printed_cost": "{4}",
+        "model": "discard1_equip_plus2_plus2"
+      },
+      "variants": [
+        "discard_equip_0",
+        "countered_0",
+        "unfunded_0",
+        "remove_0",
+        "move_0",
+        "target_lost_0",
+        "source_lost_0",
+        "replay_0",
+        "offturn_equip_0",
+        "stack_equip_0",
+        "combat_0",
+        "foreign_only_0",
+        "no_hand_0",
+        "foreign_hand_0",
+        "creature_discard_0",
+        "discard_equip_1",
+        "countered_1",
+        "unfunded_1",
+        "remove_1",
+        "move_1",
+        "target_lost_1",
+        "source_lost_1",
+        "replay_1",
+        "offturn_equip_1",
+        "stack_equip_1",
+        "combat_1",
+        "foreign_only_1",
+        "no_hand_1",
+        "foreign_hand_1",
+        "creature_discard_1"
+      ],
+      "oracle_text": "Equipped creature gets +2/+2.\nEquip—Discard a card."
+    }
+  ]
+}

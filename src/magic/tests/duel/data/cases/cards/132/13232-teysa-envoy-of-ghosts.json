@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Teysa, Envoy of Ghosts",
+  "csvid": 13232,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13232,
+        "cost": [
+          5,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Vigilance, protection from creatures\nWhenever a creature deals combat damage to you, destroy that creature. Create a 1/1 white and black Spirit creature token with flying.",
+      "variants": [
+        "retaliation_0",
+        "retaliation_1",
+        "spirit_flying_0",
+        "spirit_flying_1",
+        "vigilance_protection_0",
+        "vigilance_protection_1",
+        "protection_damage_0",
+        "protection_damage_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

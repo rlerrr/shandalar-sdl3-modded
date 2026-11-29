@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Malfegor",
+  "csvid": 10168,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 10168,
+        "printed_cost": "{2}{B}{B}{R}{R}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "empty_hand_0",
+        "two_cards_0",
+        "few_creatures_0",
+        "flying_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "empty_hand_1",
+        "two_cards_1",
+        "few_creatures_1",
+        "flying_1"
+      ],
+      "oracle_text": "Flying\nWhen Malfegor enters, discard your hand. Each opponent sacrifices a creature of their choice for each card discarded this way."
+    }
+  ]
+}

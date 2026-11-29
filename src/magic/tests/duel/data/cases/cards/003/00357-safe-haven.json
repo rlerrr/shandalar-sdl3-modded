@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Safe Haven",
+  "csvid": 357,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 357,
+        "printed_mana": "",
+        "rules": "{2}, {T}: Exile target creature you control.\nAt the beginning of your upkeep, you may sacrifice this land. If you do, return each card exiled with this land to the battlefield under its owner's control."
+      },
+      "oracle_text": "{2}, {T}: Exile target creature you control.\nAt the beginning of your upkeep, you may sacrifice this land. If you do, return each card exiled with this land to the battlefield under its owner's control.",
+      "variants": [
+        "rescue_return_0",
+        "rescue_return_1",
+        "borrowed_return_0",
+        "borrowed_return_1",
+        "normal_permission_0",
+        "normal_permission_1",
+        "decline_return_0"
+      ]
+    }
+  ]
+}

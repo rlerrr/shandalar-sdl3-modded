@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "card": "Fiery Impulse",
+  "csvid": 15129,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15129,
+        "kind": "spell_mastery",
+        "printed_cost": "{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 1.0,
+        "amount": 2,
+        "control_damage": 3,
+        "target_type": "creature",
+        "resolution_self_damage": 0,
+        "clauses": [
+          "Fiery Impulse deals 2 damage to target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Fiery Impulse deals 3 damage instead."
+        ]
+      },
+      "oracle_text": "Fiery Impulse deals 2 damage to target creature.\nSpell mastery — If there are two or more instant and/or sorcery cards in your graveyard, Fiery Impulse deals 3 damage instead.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "zero_grave_0",
+        "one_grave_0",
+        "foe_grave_0",
+        "duplicate_instants_0",
+        "threshold_response_0",
+        "indestructible_0",
+        "cleanup_0",
+        "own_target_0",
+        "foreign_lethal_0"
+      ]
+    }
+  ]
+}

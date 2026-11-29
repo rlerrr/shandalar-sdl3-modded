@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Jareth, Leonine Titan",
+  "csvid": 6190,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 6190,
+        "mana_cost": "{3}{W}{W}{W}",
+        "mechanism": "blocking_stats_paid_protection"
+      },
+      "oracle_text": "Whenever Jareth blocks, it gets +7/+7 until end of turn.\n{W}: Jareth gains protection from the color of your choice until end of turn.",
+      "variants": [
+        "block_0",
+        "block_1",
+        "source_attack_0",
+        "source_attack_1",
+        "other_block_0",
+        "other_block_1",
+        "protection_black_0",
+        "protection_black_1",
+        "protection_blue_0",
+        "protection_blue_1",
+        "protection_green_0",
+        "protection_green_1",
+        "protection_red_0",
+        "protection_red_1",
+        "protection_white_0",
+        "protection_white_1",
+        "multiple_0",
+        "multiple_1",
+        "short_activation_0",
+        "short_activation_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Greater Good",
+  "csvid": 3788,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 3788,
+        "printed_mana": "{2}{G}{G}",
+        "rules": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards."
+      },
+      "oracle_text": "Sacrifice a creature: Draw cards equal to the sacrificed creature's power, then discard three cards.",
+      "variants": [
+        "two_power_0",
+        "two_power_1",
+        "six_power_0",
+        "six_power_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "no_creature_0",
+        "no_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

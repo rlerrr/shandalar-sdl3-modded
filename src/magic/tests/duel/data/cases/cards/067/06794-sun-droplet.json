@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 6794,
+  "card": "Sun Droplet",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 6794,
+        "printed_cost": "{2}"
+      },
+      "oracle_text": "Whenever you're dealt damage, put that many charge counters on this artifact.\nAt the beginning of each upkeep, you may remove a charge counter from this artifact. If you do, you gain 1 life.",
+      "variants": [
+        "own_damage_0",
+        "foreign_damage_0",
+        "countered_0",
+        "own_damage_1",
+        "foreign_damage_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

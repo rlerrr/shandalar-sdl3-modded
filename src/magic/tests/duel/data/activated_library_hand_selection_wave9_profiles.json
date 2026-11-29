@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "sources": {
+    "Browse": {
+      "oracle": {
+        "oracle_id": "49491601-e272-4603-9348-185a2953bd4b",
+        "name": "Browse",
+        "oracle_text": "{2}{U}{U}: Look at the top five cards of your library, put one of them into your hand, and exile the rest.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/43/browse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2264,
+        "iid": 1373,
+        "name": "Browse",
+        "handler": "manalinkeh_card_browse",
+        "kind": "card"
+      }
+    },
+    "Shrine of Piercing Vision": {
+      "oracle": {
+        "oracle_id": "9017da9a-2cd5-42fe-a82d-63c34e952344",
+        "name": "Shrine of Piercing Vision",
+        "oracle_text": "At the beginning of your upkeep and whenever you cast a blue spell, put a charge counter on this artifact.\n{T}, Sacrifice this artifact: Look at the top X cards of your library, where X is the number of charge counters on this artifact. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/156/shrine-of-piercing-vision?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11683,
+        "iid": 8686,
+        "name": "Shrine of Piercing Vision",
+        "handler": "manalinkeh_card_shrine_of_piercing_vision",
+        "kind": "card"
+      }
+    },
+    "Heroes' Podium": {
+      "oracle": {
+        "oracle_id": "85292bfb-32d7-449e-9ebb-5be828e8ecf6",
+        "name": "Heroes' Podium",
+        "oracle_text": "Each legendary creature you control gets +1/+1 for each other legendary creature you control.\n{X}, {T}: Look at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+        "mana_cost": "{5}",
+        "type_line": "Legendary Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmc/185/heroes-podium?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13734,
+        "iid": 4526,
+        "name": "Heroes' Podium",
+        "handler": "manalinkeh_card_heroes_podium",
+        "kind": "card"
+      }
+    },
+    "Stoneforge Acolyte": {
+      "oracle": {
+        "oracle_id": "c3c40f93-7e10-4139-b9e0-b6dfff8b8038",
+        "name": "Stoneforge Acolyte",
+        "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Look at the top four cards of your library. You may reveal an Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Kor Artificer Ally",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [
+          "Cohort"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/38/stoneforge-acolyte?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15690,
+        "iid": 15765,
+        "name": "Stoneforge Acolyte",
+        "handler": "manalinkeh_card_stoneforger_acolyte",
+        "kind": "card"
+      }
+    },
+    "Vessel of Nascency": {
+      "oracle": {
+        "oracle_id": "e33dec01-c114-436a-befc-dab4e806c10b",
+        "name": "Vessel of Nascency",
+        "oracle_text": "{1}{G}, Sacrifice this enchantment: Reveal the top four cards of your library. You may put an artifact, creature, enchantment, land, or planeswalker card from among them into your hand. Put the rest into your graveyard.",
+        "mana_cost": "{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/193/vessel-of-nascency?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16011,
+        "iid": 16084,
+        "name": "Vessel of Nascency",
+        "handler": "manalinkeh_card_vessel_of_nascency",
+        "kind": "card"
+      }
+    },
+    "Merchant's Dockhand": {
+      "oracle": {
+        "oracle_id": "7cd95b92-8828-4b84-be58-4ce3e948dc8c",
+        "name": "Merchant's Dockhand",
+        "oracle_text": "{3}{U}, {T}, Tap X untapped artifacts you control: Look at the top X cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/163/merchants-dockhand?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16750,
+        "iid": 16843,
+        "name": "Merchant's Dockhand",
+        "handler": "manalinkeh_card_merchants_dockhand",
+        "kind": "card"
+      }
+    },
+    "Memorial to Unity": {
+      "oracle": {
+        "oracle_id": "a74494ef-aa35-4830-9b4c-47bff5270efc",
+        "name": "Memorial to Unity",
+        "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{2}{G}, {T}, Sacrifice this land: Look at the top five cards of your library. You may reveal a creature card from among them and put it into your hand. Then put the rest on the bottom of your library in a random order.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/245/memorial-to-unity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18462,
+        "iid": 18569,
+        "name": "Memorial to Unity",
+        "handler": "manalinkeh_card_memorial_to_unity",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Seal of Primordium": {
+      "oracle": {
+        "oracle_id": "f14dbb39-c9f9-4f64-b22a-38dba28f5b1e",
+        "name": "Seal of Primordium",
+        "oracle_text": "Sacrifice this enchantment: Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/228/seal-of-primordium?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8843,
+        "iid": 8396,
+        "name": "Seal of Primordium",
+        "handler": "manalinkeh_card_seal_of_primordium",
+        "kind": "card"
+      }
+    },
+    "Jayemdae Tome": {
+      "oracle": {
+        "oracle_id": "39ee576a-0803-4063-9c84-f2b537e4d44c",
+        "name": "Jayemdae Tome",
+        "oracle_text": "{4}, {T}: Draw a card.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/231/jayemdae-tome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 131,
+        "iid": 5032,
+        "name": "Jayemdae Tome",
+        "handler": "manalinkeh_card_jayemdae_tome",
+        "kind": "card"
+      }
+    },
+    "Scepter of Dominance": {
+      "oracle": {
+        "oracle_id": "60bf80f9-78b1-4869-afd9-e769b1b0f5ea",
+        "name": "Scepter of Dominance",
+        "oracle_text": "{W}, {T}: Tap target permanent.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/17/scepter-of-dominance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10199,
+        "iid": 8316,
+        "name": "Scepter of Dominance",
+        "handler": "manalinkeh_card_scepter_of_dominance",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Jasmine Boreal": {
+      "oracle": {
+        "oracle_id": "942407bf-862a-4a0b-b19d-b9f8ee833026",
+        "name": "Jasmine Boreal",
+        "oracle_text": "",
+        "mana_cost": "{3}{G}{W}",
+        "type_line": "Legendary Creature — Human",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsb/93/jasmine-boreal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 688,
+        "iid": 5028,
+        "name": "Jasmine Boreal",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Mirri, Cat Warrior": {
+      "oracle": {
+        "oracle_id": "f01efb04-ad2b-46fb-852c-dfb7e523e1b7",
+        "name": "Mirri, Cat Warrior",
+        "oracle_text": "First strike, forestwalk, vigilance (This creature deals combat damage before creatures without first strike, it can't be blocked as long as defending player controls a Forest, and attacking doesn't cause this creature to tap.)",
+        "mana_cost": "{1}{G}{G}",
+        "type_line": "Legendary Creature — Cat Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Landwalk",
+          "Vigilance",
+          "First strike",
+          "Forestwalk"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/180/mirri-cat-warrior?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1376,
+        "iid": 6192,
+        "name": "Mirri, Cat Warrior",
+        "handler": "manalinkeh_card_mirri_cat_warrior",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Bonesplitter": {
+      "oracle": {
+        "oracle_id": "452e3f5f-ce17-4682-966b-5cc100210aee",
+        "name": "Bonesplitter",
+        "oracle_text": "Equipped creature gets +2/+0.\nEquip {1}",
+        "mana_cost": "{1}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/458/bonesplitter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6627,
+        "iid": 1226,
+        "name": "Bonesplitter",
+        "handler": "manalinkeh_card_bonesplitter",
+        "kind": "card"
+      }
+    },
+    "Stonework Puma": {
+      "oracle": {
+        "oracle_id": "841b1010-a7d3-415e-b76d-7b50fea909cb",
+        "name": "Stonework Puma",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Cat Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddp/30/stonework-puma?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10677,
+        "iid": 9397,
+        "name": "Stonework Puma",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Pacifism": {
+      "oracle": {
+        "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "name": "Pacifism",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+      },
+      "registry": {
+        "csvid": 968,
+        "iid": 6961,
+        "name": "Pacifism",
+        "handler": "manalinkeh_card_pacifism",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole pinned source/witness Oracle and registry; substantive primary/delegated audits reused from frozen seven-card proposal.",
+    "Six paid positive Human0 controls only before actual calibration; complete printed cost/count/optional/typed/short/empty/ownership/source/replay matrices and Memorial18462 follower are held.",
+    "Shrine actual own upkeep and paid/announced own blue cast accrue two live observed charges before realT/sacrifice. Podium actual own legend team plus1 and real mana-X3/T are independent. Cohort selects another real Ally and taps both; Dockhand taps three actual artifacts plus source, with a fourth eligible payer ensuring the real Done target exists.",
+    "Actual typed selected card goes to hand; rest is exile/grave/ordered/random bottom as printed. Shrinking mandatory bottom pickers have no final Done; only Podium selected-reveal Human0 notice is explicitly queued. reveal_top_cards_of_library headless suppression is respected.",
+    "No fake counters/history/X flags/providers, source-only Known, unconsumed/illegal/AI policy baseline, private renderer visibility claim, unsupported counter sentinel or terminal empty draw. All source casts use real paid legal main actions.",
+    "Sparse production overlay, self-contained ordinary discovery and five fresh seeded/unforced BODY/FULL/archive determinism checks. No runtime or live edits."
+  ],
+  "matrix_contracts": {
+    "2264": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known."
+    ],
+    "11683": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known.",
+      "Actual own upkeep/own blue cast, opposing blue and own nonblue contrasts, zero/one/two counters and blue spell countering are separate public histories. Charge is only read while source lives, and stored count determines resolution after realT/sacrifice. Countered source never accrues invented counters."
+    ],
+    "13734": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known.",
+      "Full own legendary creature team bonus, nonlegend/opposing legend foils, and actual departure of one legend are independent from X retrieval. Exact reveal notice is queued only for Human0; actor1 uses existing measured reveals auto-ACK. X0, optional decline and wrong-type prefixes preserve printed remainder."
+    ],
+    "15690": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known.",
+      "Cohort selects a real other own untapped Ally before sourceT. Sick source, absent/foreign/nonAlly and actually tapped Ally deny, while a genuinely freshly cast sick Ally can pay this non-symbol cost. Exact positive payer choices and bottom-order matrices are Human0; no AI payer identity baseline."
+    ],
+    "16011": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known.",
+      "Optional decline/no-match must still put all four revealed cards into graveyard under Oracle, even though native code wrongly nests mill under selected>=0. Real typed artifact/creature/enchantment/land/planeswalker selections and physical owner zones are independent. No inferred signature before actual capture."
+    ],
+    "16750": [
+      "Whole pinned Oracle/registry and substantive callbacks; real paid source, activation, current library, destination, fee/tap/sacrifice, owner and replay receipts. No forged counter/history/provider, raw Creature/Artifact cast preflight or unsupported terminal result.",
+      "Native scripted lower zone selectors support both actors, but arbitrary AI payer/preferences and private renderer visibility remain unclaimed. Actual native choices are consumed and strict; no incorrect-actor/unconsumed input or sentinel Known.",
+      "Mandatory ordered bottom uses one real choice per remaining>1 and an automatic last card, never final Done. Podium random remainder uses equivalent cards; mixed random-order distribution remains held. Ability-counter stack transport, terminal draw/life and independent hidden-display privacy remain unexecuted drafts.",
+      "Memorial18462 follower remains held pending six-pilot certificate. All six calibrated controls retain original BODY/FULL and original gaps literally; no source-only Known.",
+      "X derives actual additional untapped own artifact selections, with Done(-2) only while another legal candidate exists. Source is already tapped and cannot pay again. No-artifact case has no picker or invented Done; zero with available artifacts uses actual Done. Foreign/tapped artifacts remain untouched. AI exact arbitrary tap-payer selection held; neutral no-artifact/empty and fees tested separately."
+    ],
+    "18462": [
+      "Whole pinned normal Oracle and substantive dominaria_memorial_impl/memorial_to_unity_impl callbacks. Real land play/ETBT, actual scheduled untap, immediate G mana and independently named2G/T/sacrifice effect; no fabricated mana/history/readiness or raw mode preflight.",
+      "Human0 native Dig for a creature label is selected through the existing exact source-bound activation-mode intent. Budget has3C+G, observes printed2C+G charged and1C left; the native availability gate reserves an additional generic unit for the source. This is a positive paid-mode receipt, not an exact-budget admission claim or source-as-own-T-payer double use.",
+      "One actual creature among top5 is consumed to hand, followed by the actual Human0 selected-card reveal notice. The other four equivalent Forests go to random bottom behind the untouched two-card suffix, so no arbitrary random-order expectation.",
+      "Only one meaningful positive follower control before root calibration. Exact-budget/short/empty/decline/type/owner/AI/current-library/repetition/counter/source timing and hidden renderer originals remain held, not source-only Known or weaker substitutes. Existing157 pilot BODY/FULL and four actual reviews are preserved literally."
+    ]
+  },
+  "follower_matrix_contracts": [
+    "Whole pinned Oracle/source and actual land play/ETBT/G mana, printed2G/T/sacrifice, typed optional top5 hand, selected reveal, random-bottom destinations and unchanged opposite zones. Every action uses actual live source/controller and real paid history, never fake counters or a source-as-own-T-payer substitution.",
+    "Actual source-bound named Dig for a creature intent tests exact2C+G admission independently from the calibrated3C+G budget/printed2G charge. require_activation_mode1 is a fatal causal receipt before any conditional zone/reveal input is queued. If native availability rejects the printed budget, only the reached actual named-mode admission prefix is claimable; no raw mana can_activate inference or unexecuted tail.",
+    "Human0 and actor1 scripted native typed choices are legal consumed lower selectors, not AI identity preferences. Human0 selected reveal has exactly one measured dialog; actor1 uses existing measured reveals notice handling. No unknown conditional informational acknowledgements, opponent renderer visibility or optional-zone misuse.",
+    "Random remainder uses equivalent cards; all typed chosen identity/multiset and untouched suffix/owner destinations remain exact without an arbitrary random permutation. Empty/short/decline/creature-beyond bound are independent. Current library is changed by a real paid Jayemdae Tome activation above the already paid sacrifice ability.",
+    "T mana is separately paid and observed. Genuine source return/replay uses paid Boomerang, real owner hand receipts, existing live hand binding and scheduled land allowance/untaps. No nonexistent post-sacrifice source-target removal or fabricated ability-counter transport. Terminal draw/life, unknown hidden visibility and arbitrary mixed random-order distribution remain original explicit holds. All158 calibrated BODY/FULL pairs and review4 remain literal."
+  ]
+}

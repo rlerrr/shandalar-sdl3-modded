@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10501,
+  "card": "Baloth Cage Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10501,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "If an opponent had an artifact enter the battlefield under their control this turn, you may pay {1}{G} rather than pay this spell's mana cost.\nCreate a 4/4 green Beast creature token.",
+        "keywords": []
+      },
+      "oracle_text": "If an opponent had an artifact enter the battlefield under their control this turn, you may pay {1}{G} rather than pay this spell's mana cost.\nCreate a 4/4 green Beast creature token.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "two_artifacts_0",
+        "two_artifacts_1",
+        "own_artifact_0",
+        "own_artifact_1",
+        "prior_turn_0",
+        "prior_turn_1"
+      ]
+    }
+  ]
+}

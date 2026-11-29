@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "High Alert",
+  "csvid": 19653,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 19653,
+        "oracle_cost": "{1}{W}{U}",
+        "clauses": [
+          "Each creature you control assigns combat damage equal to its toughness rather than its power.",
+          "Creatures you control can attack as though they didn't have defender.",
+          "{2}{W}{U}: Untap target creature."
+        ],
+        "model": "toughness_damage_defender_permission_and_target_untap"
+      },
+      "oracle_text": "Each creature you control assigns combat damage equal to its toughness rather than its power.\nCreatures you control can attack as though they didn't have defender.\n{2}{W}{U}: Untap target creature.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "defender_attack_0",
+        "defender_attack_1",
+        "foreign_defender_0",
+        "foreign_defender_1",
+        "toughness_damage_0",
+        "toughness_damage_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

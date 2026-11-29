@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "card": "First Volley",
+  "csvid": 7463,
+  "recipes": [
+    {
+      "family": "fixed_multi_recipient_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7463,
+        "kind": "creature1_controller1",
+        "printed_cost": "{1}{R}",
+        "printed_type": "Instant — Arcane",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "amounts": [
+          1,
+          1
+        ],
+        "recipient_roles": [
+          "creature",
+          "derived_controller_not_target"
+        ],
+        "mandatory_target_count": 1,
+        "distinct_targets": false,
+        "clauses": [
+          "First Volley deals 1 damage to target creature and 1 damage to that creature's controller."
+        ]
+      },
+      "oracle_text": "First Volley deals 1 damage to target creature and 1 damage to that creature's controller.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "creature_removed_0",
+        "creature_hexproof_0",
+        "player_shroud_0",
+        "prevention_0",
+        "own_creature_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "combat_0",
+        "replay_0",
+        "lethal_0",
+        "foreign_lethal_0",
+        "lifelink_recipient_0"
+      ]
+    }
+  ]
+}

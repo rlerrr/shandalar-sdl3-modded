@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Curse of Exhaustion",
+  "csvid": 12158,
+  "recipes": [
+    {
+      "family": "player_aura_static_rule_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12158,
+        "printed_cost": "{2}{W}{W}",
+        "model": "enchanted_player_one_actual_cast_per_turn"
+      },
+      "variants": [
+        "second_cast_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_aura_0",
+        "replay_0",
+        "self_player_0",
+        "first_allowed_0",
+        "other_player_0",
+        "countered_first_0",
+        "next_turn_0",
+        "before_entry_0",
+        "land_not_spell_0",
+        "failed_not_cast_0",
+        "second_cast_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "remove_aura_1",
+        "replay_1",
+        "self_player_1",
+        "first_allowed_1",
+        "other_player_1",
+        "countered_first_1",
+        "next_turn_1",
+        "before_entry_1",
+        "land_not_spell_1",
+        "failed_not_cast_1"
+      ],
+      "oracle_text": "Enchant player\nEnchanted player can't cast more than one spell each turn."
+    }
+  ]
+}

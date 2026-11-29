@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "card": "Words of Wilding",
+  "csvid": 6329,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 6329,
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "{1}: The next time you would draw a card this turn, create a 2/2 green Bear creature token instead.",
+      "variants": [
+        "armed_bear_0",
+        "armed_bear_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Leshrac's Rite",
+  "csvid": 2017,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 2017,
+        "printed_cost": "{B}",
+        "model": "defender_Swampwalk_without_stats"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "matching_land_0",
+        "wrong_land_0",
+        "attacker_only_land_0",
+        "typed_dual_0",
+        "removed_land_0",
+        "remove_then_block_0",
+        "other_attacker_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "matching_land_1",
+        "wrong_land_1",
+        "attacker_only_land_1",
+        "typed_dual_1",
+        "removed_land_1",
+        "remove_then_block_1",
+        "other_attacker_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has swampwalk. (It can't be blocked as long as defending player controls a Swamp.)"
+    }
+  ]
+}

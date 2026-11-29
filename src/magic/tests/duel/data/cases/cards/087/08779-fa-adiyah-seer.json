@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Fa'adiyah Seer",
+  "csvid": 8779,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8779,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "{T}: Draw a card and reveal it. If it isn't a land card, discard it.",
+      "variants": [
+        "land_0",
+        "land_1",
+        "nonland_0",
+        "nonland_1",
+        "older_draw_foil_0",
+        "older_draw_foil_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "repeat_0",
+        "repeat_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

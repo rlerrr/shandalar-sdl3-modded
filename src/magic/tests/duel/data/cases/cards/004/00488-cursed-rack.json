@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Cursed Rack",
+  "csvid": 488,
+  "recipes": [
+    {
+      "family": "maximum_hand_size_static_riders",
+      "version": 2,
+      "params": {
+        "csvid": 488,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "As this artifact enters, choose an opponent.\nThe chosen player's maximum hand size is four.",
+      "variants": [
+        "limit_0",
+        "at_limit_0",
+        "below_limit_0",
+        "opponent_scope_1",
+        "source_lost_0",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

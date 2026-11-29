@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 4887,
+  "card": "Shield Dancer",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 4887,
+        "printed_cost": "{2}{W}",
+        "kind": "attacker_reflect"
+      },
+      "oracle_text": "{2}{W}: The next time target attacking creature would deal combat damage to this creature this turn, that creature deals that damage to itself instead.",
+      "variants": [
+        "blocked_0",
+        "unblocked_0",
+        "other_attacker_0",
+        "noncombat_0",
+        "expiry_0",
+        "no_attacker_0",
+        "replay_0",
+        "countered_0",
+        "blocked_1",
+        "unblocked_1",
+        "other_attacker_1",
+        "noncombat_1",
+        "expiry_1",
+        "no_attacker_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

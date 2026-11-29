@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Crush Contraband",
+  "csvid": 19325,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 19325,
+        "source_cost": "{3}{W}",
+        "whole_clauses": [
+          "Choose one or both —",
+          "• Exile target artifact.",
+          "• Exile target enchantment."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one or both —\n• Exile target artifact.\n• Exile target enchantment.",
+      "variants": [
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "both_0",
+        "both_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "lost_enchantment_0",
+        "lost_enchantment_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

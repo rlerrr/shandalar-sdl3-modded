@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Halfdane",
+  "csvid": 664,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 664,
+        "cost": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, Halfdane's base power and toughness become equal to the power and toughness of target creature other than Halfdane until the end of your next upkeep.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "pumped_0",
+        "pumped_1",
+        "next_upkeep_0",
+        "next_upkeep_1"
+      ]
+    }
+  ]
+}

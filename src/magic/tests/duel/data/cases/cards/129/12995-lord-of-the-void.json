@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Lord of the Void",
+  "csvid": 12995,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12995,
+        "cost": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying\nWhenever this creature deals combat damage to a player, exile the top seven cards of that player's library, then put a creature card from among them onto the battlefield under your control.",
+      "variants": [
+        "creature_reveal_0",
+        "creature_reveal_1",
+        "land_reveal_0",
+        "land_reveal_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

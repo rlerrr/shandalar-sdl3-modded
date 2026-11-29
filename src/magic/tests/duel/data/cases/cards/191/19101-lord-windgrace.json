@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Lord Windgrace",
+  "csvid": 19101,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 19101,
+        "cost": [
+          2,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "+2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional card.\n−3: Return up to two target land cards from your graveyard to the battlefield.\n−11: Destroy up to six target nonland permanents, then create six 2/2 green Cat Warrior creature tokens with forestwalk.\nLord Windgrace can be your commander.",
+      "variants": [
+        "plus_land_0",
+        "plus_land_1",
+        "plus_nonland_0",
+        "plus_empty_0",
+        "plus_empty_1",
+        "minus_zero_0",
+        "minus_zero_1",
+        "minus_two_0",
+        "minus_two_1",
+        "ultimate_zero_0",
+        "ultimate_zero_1",
+        "ultimate_targets_0",
+        "ultimate_targets_1"
+      ]
+    }
+  ]
+}

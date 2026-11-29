@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Empyrial Armor",
+  "csvid": 2967,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 2967,
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each card in your hand.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "pump_layer_0",
+        "pump_layer_1",
+        "counter_layer_0",
+        "counter_layer_1",
+        "aura_removed_0",
+        "aura_removed_1"
+      ]
+    }
+  ]
+}

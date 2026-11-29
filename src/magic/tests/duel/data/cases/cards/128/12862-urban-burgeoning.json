@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Urban Burgeoning",
+  "csvid": 12862,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12862,
+        "printed_cost": "{G}",
+        "model": "other_untap_mana"
+      },
+      "variants": [
+        "other_untap_mana_1",
+        "other_untap_mana_0",
+        "foreign_host_0",
+        "foreign_host_1",
+        "repeat_mana_0",
+        "repeat_mana_1",
+        "already_untapped_0",
+        "already_untapped_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_0",
+        "short_1",
+        "host_removed_0",
+        "host_removed_1",
+        "target_lost_0",
+        "target_lost_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ],
+      "oracle_text": "Enchant land\nEnchanted land has \"Untap this land during each other player's untap step.\""
+    }
+  ]
+}

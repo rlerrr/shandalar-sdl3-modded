@@ -1,0 +1,1073 @@
+{
+  "sources": {
+    "Wand of Ith": {
+      "oracle": {
+        "oracle_id": "3ec1ccd7-4970-4032-be7a-9e76ca6a139e",
+        "name": "Wand of Ith",
+        "oracle_text": "{3}, {T}: Target player reveals a card at random from their hand. If it's a land card, that player discards it unless they pay 1 life. If it isn't a land card, the player discards it unless they pay life equal to its mana value. Activate only during your turn.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/drk/114/wand-of-ith?utm_source=api"
+      },
+      "registry": {
+        "csvid": 384,
+        "iid": 10795,
+        "name": "Wand of Ith",
+        "handler": "manalinkeh_card_wand_of_ith",
+        "kind": "card"
+      }
+    },
+    "Gwendlyn Di Corci": {
+      "oracle": {
+        "oracle_id": "de44e7c8-01f9-44f9-9716-9e8a5b82b1ff",
+        "name": "Gwendlyn Di Corci",
+        "oracle_text": "{T}: Target player discards a card at random. Activate only during your turn.",
+        "mana_cost": "{U}{B}{B}{R}",
+        "type_line": "Legendary Creature — Human Rogue",
+        "power": "3",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/149/gwendlyn-di-corci?utm_source=api"
+      },
+      "registry": {
+        "csvid": 663,
+        "iid": 4327,
+        "name": "Gwendlyn Di Corci",
+        "handler": "manalinkeh_card_gwendlyn_di_corci",
+        "kind": "card"
+      }
+    },
+    "Nebuchadnezzar": {
+      "oracle": {
+        "oracle_id": "7c48448e-4e13-4cda-999e-e06ae0f7dcea",
+        "name": "Nebuchadnezzar",
+        "oracle_text": "{X}, {T}: Choose a card name. Target opponent reveals X cards at random from their hand. Then that player discards all cards with that name revealed this way. Activate only during your turn.",
+        "mana_cost": "{3}{U}{B}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/162/nebuchadnezzar?utm_source=api"
+      },
+      "registry": {
+        "csvid": 731,
+        "iid": 6505,
+        "name": "Nebuchadnezzar",
+        "handler": "manalinkeh_card_nebuchadnezzar",
+        "kind": "card"
+      }
+    },
+    "Rag Man": {
+      "oracle": {
+        "oracle_id": "8132c521-44e2-4fc0-b3de-e5b92d04463a",
+        "name": "Rag Man",
+        "oracle_text": "{B}{B}{B}, {T}: Target opponent reveals their hand and discards a creature card at random. Activate only during your turn.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Creature — Human Minion",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/7ed/156/rag-man?utm_source=api"
+      },
+      "registry": {
+        "csvid": 943,
+        "iid": 7580,
+        "name": "Rag Man",
+        "handler": "manalinkeh_card_rag_man",
+        "kind": "card"
+      }
+    },
+    "Mindwhip Sliver": {
+      "oracle": {
+        "oracle_id": "e9e43839-7cc1-40ff-a8ec-a47316de6440",
+        "name": "Mindwhip Sliver",
+        "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: Target player discards a card at random. Activate only as a sorcery.\"",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmp/145/mindwhip-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3202,
+        "iid": 6163,
+        "name": "Mindwhip Sliver",
+        "handler": "manalinkeh_card_mindwhip_sliver",
+        "kind": "card"
+      }
+    },
+    "Thrull Surgeon": {
+      "oracle": {
+        "oracle_id": "ead5a2bf-f48a-43a2-89bb-df3cc587c843",
+        "name": "Thrull Surgeon",
+        "oracle_text": "{1}{B}, Sacrifice this creature: Look at target player's hand and choose a card from it. That player discards that card. Activate only as a sorcery.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Thrull",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/121/thrull-surgeon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3577,
+        "iid": 9969,
+        "name": "Thrull Surgeon",
+        "handler": "manalinkeh_card_thrull_surgeon",
+        "kind": "card"
+      }
+    },
+    "Cao Cao, Lord of Wei": {
+      "oracle": {
+        "oracle_id": "81a98b14-e827-4241-a401-64890def51af",
+        "name": "Cao Cao, Lord of Wei",
+        "oracle_text": "{T}: Target opponent discards two cards. Activate only during your turn, before attackers are declared.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Creature — Human Soldier",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ptk/68/cao-cao-lord-of-wei?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4269,
+        "iid": 1480,
+        "name": "Cao Cao, Lord of Wei",
+        "handler": "manalinkeh_card_cao_cao",
+        "kind": "card"
+      }
+    },
+    "Greel, Mind Raker": {
+      "oracle": {
+        "oracle_id": "2b84a10e-4c5c-407f-8b5b-a23d402f0529",
+        "name": "Greel, Mind Raker",
+        "oracle_text": "{X}{B}, {T}, Discard two cards: Target player discards X cards at random.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Creature — Horror Spellshaper",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/66/greel-mind-raker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4835,
+        "iid": 4198,
+        "name": "Greel, Mind Raker",
+        "handler": "manalinkeh_card_greel_mind_raker",
+        "kind": "card"
+      }
+    },
+    "Wild Research": {
+      "oracle": {
+        "oracle_id": "d4721c7e-1a55-42cf-99c9-9118e386f48b",
+        "name": "Wild Research",
+        "oracle_text": "{1}{W}: Search your library for an enchantment card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.\n{1}{U}: Search your library for an instant card and reveal that card. Put it into your hand, then discard a card at random. Then shuffle.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R",
+          "U",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/apc/72/wild-research?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5456,
+        "iid": 10970,
+        "name": "Wild Research",
+        "handler": "manalinkeh_card_wild_research",
+        "kind": "card"
+      }
+    },
+    "Words of Waste": {
+      "oracle": {
+        "oracle_id": "3fe5cfcd-b25f-49d8-9f60-8b4c388a9c68",
+        "name": "Words of Waste",
+        "oracle_text": "{1}: The next time you would draw a card this turn, each opponent discards a card instead.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/182/words-of-waste?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6328,
+        "iid": 11094,
+        "name": "Words of Waste",
+        "handler": "manalinkeh_card_words_of_waste",
+        "kind": "card"
+      }
+    },
+    "Cabal Interrogator": {
+      "oracle": {
+        "oracle_id": "769ae101-73cc-4ac5-8f46-8af8e7de6581",
+        "name": "Cabal Interrogator",
+        "oracle_text": "{X}{B}, {T}: Target player reveals X cards from their hand and you choose one of them. That player discards that card. Activate only as a sorcery.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/scg/57/cabal-interrogator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6487,
+        "iid": 1426,
+        "name": "Cabal Interrogator",
+        "handler": "manalinkeh_card_cabal_interrogator",
+        "kind": "card"
+      }
+    },
+    "He Who Hungers": {
+      "oracle": {
+        "oracle_id": "5449bf36-e26c-4f76-bcae-944c70d184f8",
+        "name": "He Who Hungers",
+        "oracle_text": "Flying\n{1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.\nSoulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)",
+        "mana_cost": "{4}{B}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Soulshift"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/114/he-who-hungers?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7229,
+        "iid": 4423,
+        "name": "He Who Hungers",
+        "handler": "manalinkeh_card_he_who_hungers",
+        "kind": "card"
+      }
+    },
+    "Dimir Guildmage": {
+      "oracle": {
+        "oracle_id": "1b6c67e5-5913-4db9-85d9-8dae57da02ee",
+        "name": "Dimir Guildmage",
+        "oracle_text": "({U/B} can be paid with either {U} or {B}.)\n{3}{U}: Target player draws a card. Activate only as a sorcery.\n{3}{B}: Target player discards a card. Activate only as a sorcery.",
+        "mana_cost": "{U/B}{U/B}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/186/dimir-guildmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7816,
+        "iid": 2542,
+        "name": "Dimir Guildmage",
+        "handler": "manalinkeh_card_dimir_guildmage",
+        "kind": "card"
+      }
+    },
+    "Mindlash Sliver": {
+      "oracle": {
+        "oracle_id": "7a08b371-1353-476d-ae72-379594f801da",
+        "name": "Mindlash Sliver",
+        "oracle_text": "All Slivers have \"{1}, Sacrifice this permanent: Each player discards a card.\"",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Sliver",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/118/mindlash-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8605,
+        "iid": 6148,
+        "name": "Mindlash Sliver",
+        "handler": "manalinkeh_card_mindlash_sliver",
+        "kind": "card"
+      }
+    },
+    "Grixis Battlemage": {
+      "oracle": {
+        "oracle_id": "89838d28-6026-417d-9ec3-0081911291fb",
+        "name": "Grixis Battlemage",
+        "oracle_text": "{U}, {T}: Draw a card, then discard a card.\n{R}, {T}: Target creature can't block this turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/78/grixis-battlemage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9980,
+        "iid": 4251,
+        "name": "Grixis Battlemage",
+        "handler": "manalinkeh_card_grixis_battlemage",
+        "kind": "card"
+      }
+    },
+    "Shrine of Limitless Power": {
+      "oracle": {
+        "oracle_id": "587461ee-d104-4eef-a4d8-49b1abd56393",
+        "name": "Shrine of Limitless Power",
+        "oracle_text": "At the beginning of your upkeep and whenever you cast a black spell, put a charge counter on this artifact.\n{4}, {T}, Sacrifice this artifact: Target player discards a card for each charge counter on this artifact.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/154/shrine-of-limitless-power?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11681,
+        "iid": 8684,
+        "name": "Shrine of Limitless Power",
+        "handler": "manalinkeh_card_shrine_of_limitless_power",
+        "kind": "card"
+      }
+    },
+    "Corpse Traders": {
+      "oracle": {
+        "oracle_id": "e94297af-1236-4c9a-860f-2ee6a0d12e5e",
+        "name": "Corpse Traders",
+        "oracle_text": "{2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Human Rogue",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/220/corpse-traders?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12333,
+        "iid": 1974,
+        "name": "Corpse Traders",
+        "handler": "manalinkeh_card_corpse_traders",
+        "kind": "card"
+      }
+    },
+    "Scroll of Griselbrand": {
+      "oracle": {
+        "oracle_id": "c961373a-be0e-467c-92e0-33a0c953736a",
+        "name": "Scroll of Griselbrand",
+        "oracle_text": "{1}, Sacrifice this artifact: Target opponent discards a card. If you control a Demon, that player loses 3 life.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/221/scroll-of-griselbrand?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12459,
+        "iid": 8368,
+        "name": "Scroll of Griselbrand",
+        "handler": "manalinkeh_card_scroll_of_griselbrand",
+        "kind": "card"
+      }
+    },
+    "Nivix Guildmage": {
+      "oracle": {
+        "oracle_id": "d04356f1-0e1a-4689-8e54-f88c4c6dd936",
+        "name": "Nivix Guildmage",
+        "oracle_text": "{1}{U}{R}: Draw a card, then discard a card.\n{2}{U}{R}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.",
+        "mana_cost": "{U}{R}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/186/nivix-guildmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12778,
+        "iid": 6660,
+        "name": "Nivix Guildmage",
+        "handler": "manalinkeh_card_nivix_guildmage",
+        "kind": "card"
+      }
+    },
+    "The Locust God": {
+      "oracle": {
+        "oracle_id": "e025a714-02da-4b0c-8021-cf3e8dc9b19e",
+        "name": "The Locust God",
+        "oracle_text": "Flying\nWhenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.\n{2}{U}{R}: Draw a card, then discard a card.\nWhen The Locust God dies, return it to its owner's hand at the beginning of the next end step.",
+        "mana_cost": "{4}{U}{R}",
+        "type_line": "Legendary Creature — God",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/335/the-locust-god?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17237,
+        "iid": 17331,
+        "name": "The Locust God",
+        "handler": "manalinkeh_card_the_locust_god",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Ego Erasure": {
+      "oracle": {
+        "oracle_id": "a7a47969-b29a-4f99-9500-29c59af43c48",
+        "name": "Ego Erasure",
+        "oracle_text": "Changeling (This card is every creature type.)\nCreatures target player controls get -2/-0 and lose all creature types until end of turn.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Kindred Instant — Shapeshifter",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/59/ego-erasure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9115,
+        "iid": 2896,
+        "name": "Ego Erasure",
+        "handler": "manalinkeh_card_ego_erasure",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lantern Kami": {
+      "oracle": {
+        "oracle_id": "bddb6b9b-5120-48d2-a57f-eb5d46d38cec",
+        "name": "Lantern Kami",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/chk/32/lantern-kami?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7294,
+        "iid": 5462,
+        "name": "Lantern Kami",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Memnite": {
+      "oracle": {
+        "oracle_id": "7663ac7c-1de3-4250-b96a-fae9dbd66a27",
+        "name": "Memnite",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/td2/2/memnite?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11303,
+        "iid": 6020,
+        "name": "Memnite",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Muck Rats": {
+      "oracle": {
+        "oracle_id": "bca13a12-6723-4a5e-8f1b-21646a8b3e7e",
+        "name": "Muck Rats",
+        "oracle_text": "",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/s99/84/muck-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2829,
+        "iid": 13708,
+        "name": "Muck Rats",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Pacifism": {
+      "oracle": {
+        "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "name": "Pacifism",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+      },
+      "registry": {
+        "csvid": 968,
+        "iid": 6961,
+        "name": "Pacifism",
+        "handler": "manalinkeh_card_pacifism",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Rakshasa Deathdealer": {
+      "oracle": {
+        "oracle_id": "acdc17cf-8f8c-42ee-bede-481ce00cf4bf",
+        "name": "Rakshasa Deathdealer",
+        "oracle_text": "{B}{G}: This creature gets +2/+2 until end of turn.\n{B}{G}: Regenerate this creature.",
+        "mana_cost": "{B}{G}",
+        "type_line": "Creature — Demon",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/192/rakshasa-deathdealer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14345,
+        "iid": 7643,
+        "name": "Rakshasa Deathdealer",
+        "handler": "manalinkeh_card_rakshasa_deathdealer",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Sliver Construct": {
+      "oracle": {
+        "oracle_id": "7d592d5b-95cf-4416-9ade-1c23a8ba01d1",
+        "name": "Sliver Construct",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Sliver Construct",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/218/sliver-construct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13337,
+        "iid": 8922,
+        "name": "Sliver Construct",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    }
+  },
+  "tokens": {
+    "Insect": {
+      "oracle": {
+        "oracle_id": "ff591c1f-732b-432d-b458-4f19c8f707c5",
+        "name": "Insect",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Creature — Insect",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tfdn/21/insect?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18770,
+        "iid": 4896,
+        "name": "Insect",
+        "handler": "manalinkeh_card_insect",
+        "kind": "card"
+      }
+    }
+  }
+}

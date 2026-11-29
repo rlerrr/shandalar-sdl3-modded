@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 12322,
+  "card": "Burn at the Stake",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 12322,
+        "printed_cost": "{2}{R}{R}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, tap any number of untapped creatures you control.\nBurn at the Stake deals damage to any target equal to three times the number of creatures tapped this way.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, tap any number of untapped creatures you control.\nBurn at the Stake deals damage to any target equal to three times the number of creatures tapped this way.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "countered_0",
+        "countered_1",
+        "walker_0",
+        "walker_1"
+      ]
+    }
+  ]
+}

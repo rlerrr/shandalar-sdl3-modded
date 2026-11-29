@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Saprazzan Heir",
+  "csvid": 4594,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4594,
+        "mana_cost": "{1}{U}",
+        "keywords": [],
+        "mechanism": "audited_4594"
+      },
+      "oracle_text": "Whenever this creature becomes blocked, you may draw three cards.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "unblocked_0",
+        "unblocked_1",
+        "other_block_0",
+        "other_block_1",
+        "decline_0",
+        "decline_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

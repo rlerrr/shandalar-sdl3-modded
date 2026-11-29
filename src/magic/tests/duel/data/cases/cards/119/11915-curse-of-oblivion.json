@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Curse of Oblivion",
+  "csvid": 11915,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11915,
+        "printed_cost": "{3}{B}",
+        "model": "exile_two"
+      },
+      "variants": [
+        "exile_two_1",
+        "exile_two_0",
+        "grave_zero_0",
+        "grave_zero_1",
+        "grave_one_0",
+        "grave_one_1",
+        "grave_three_0",
+        "grave_three_1",
+        "self_player_0",
+        "self_player_1",
+        "repeat_0",
+        "repeat_1",
+        "opposing_grave_0",
+        "opposing_grave_1",
+        "grave_from_death_0",
+        "grave_from_death_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "short_0",
+        "short_1"
+      ],
+      "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, that player exiles two cards from their graveyard."
+    }
+  ]
+}

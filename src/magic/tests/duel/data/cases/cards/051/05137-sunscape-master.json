@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Sunscape Master",
+  "csvid": 5137,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5137,
+        "mana_cost": "{2}{W}{W}"
+      },
+      "oracle_text": "{G}{G}, {T}: Creatures you control get +2/+2 until end of turn.\n{U}{U}, {T}: Return target creature to its owner's hand.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "bounce_own_0",
+        "bounce_own_1",
+        "bounce_foreign_0",
+        "bounce_foreign_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

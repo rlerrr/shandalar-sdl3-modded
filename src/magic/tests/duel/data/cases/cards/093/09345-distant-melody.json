@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Distant Melody",
+  "csvid": 9345,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9345,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Choose a creature type. Draw a card for each permanent you control of that type.",
+      "variants": [
+        "faerie_0",
+        "faerie_1",
+        "both_permanent_types_0",
+        "both_permanent_types_1",
+        "opponent_only_0",
+        "opponent_only_1",
+        "other_type_0",
+        "other_type_1",
+        "hand_witness_0",
+        "hand_witness_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

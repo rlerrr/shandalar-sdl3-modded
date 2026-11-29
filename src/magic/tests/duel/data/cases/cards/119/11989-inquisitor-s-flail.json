@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Inquisitor's Flail",
+  "csvid": 11989,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11989,
+        "printed_cost": "{2}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "player_hit_0",
+        "outgoing_blocked_0",
+        "incoming_combat_0",
+        "noncombat_0",
+        "source_noncombat_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "player_hit_1",
+        "outgoing_blocked_1",
+        "incoming_combat_1",
+        "noncombat_1",
+        "source_noncombat_1"
+      ],
+      "oracle_text": "If equipped creature would deal combat damage, it deals double that damage instead.\nIf another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead.\nEquip {2}"
+    }
+  ]
+}

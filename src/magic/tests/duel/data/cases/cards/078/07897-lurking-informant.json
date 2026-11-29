@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Lurking Informant",
+  "csvid": 7897,
+  "recipes": [
+    {
+      "family": "activated_target_library_inspection",
+      "version": 2,
+      "params": {
+        "csvid": 7897,
+        "mana_cost": "{1}{U/B}"
+      },
+      "oracle_text": "({U/B} can be paid with either {U} or {B}.)\n{2}, {T}: Look at the top card of target player's library. You may put that card into that player's graveyard.",
+      "variants": [
+        "mill_nonland_0",
+        "mill_land_0",
+        "decline_0",
+        "own_target_0",
+        "black_payment_0",
+        "empty_library_0",
+        "empty_library_1",
+        "one_card_0",
+        "repeat_0",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "source_lost_0",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0"
+      ]
+    }
+  ]
+}

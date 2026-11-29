@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Mogg Toady",
+  "csvid": 4719,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4719,
+        "mana_cost": "{1}{R}",
+        "printed_type": "Creature — Goblin",
+        "power": 2,
+        "toughness": 2,
+        "mechanism": "strict_creature_count"
+      },
+      "oracle_text": "This creature can't attack unless you control more creatures than defending player.\nThis creature can't block unless you control more creatures than attacking player.",
+      "variants": [
+        "own_more_0",
+        "own_more_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "equal_count_0",
+        "equal_count_1",
+        "foe_more_0",
+        "foe_more_1",
+        "noncreature_0",
+        "noncreature_1",
+        "tapped_qualifier_0",
+        "tapped_qualifier_1"
+      ]
+    }
+  ]
+}

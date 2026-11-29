@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Healer's Headdress",
+  "csvid": 7067,
+  "recipes": [
+    {
+      "family": "equipment_granted_tap_ability_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7067,
+        "printed_cost": "{2}",
+        "model": "plus0_plus2_actual_damage_window_prevent1_WW_attach"
+      },
+      "variants": [
+        "real_damage_window_0",
+        "real_damage_window_1",
+        "normal_equip_0",
+        "normal_equip_1",
+        "unattached_0",
+        "unattached_1",
+        "short_equip_0",
+        "short_equip_1",
+        "tapped_recipient_0",
+        "tapped_recipient_1",
+        "sick_recipient_0",
+        "sick_recipient_1",
+        "remove_equipment_0",
+        "remove_equipment_1",
+        "leave_recipient_0",
+        "leave_recipient_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "instant_WW_0",
+        "instant_WW_1",
+        "offturn_WW_0",
+        "offturn_WW_1",
+        "WW_only_0",
+        "WW_only_1",
+        "wrong_color_WW_0",
+        "wrong_color_WW_1",
+        "creature_packet_0",
+        "creature_packet_1",
+        "second_packet_0",
+        "second_packet_1"
+      ],
+      "oracle_text": "Equipped creature gets +0/+2 and has \"{T}: Prevent the next 1 damage that would be dealt to any target this turn.\"\n{W}{W}: Attach this Equipment to target creature you control.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+    }
+  ]
+}

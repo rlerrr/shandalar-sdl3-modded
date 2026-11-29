@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Titania, Protector of Argoth",
+  "csvid": 14493,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 14493,
+        "source_cost": "{3}{G}{G}",
+        "whole_clauses": [
+          "When Titania enters, return target land card from your graveyard to the battlefield.",
+          "Whenever a land you control is put into a graveyard from the battlefield, create a 5/3 green Elemental creature token."
+        ],
+        "model": "whole_pinned_land_death_zone_lifecycle"
+      },
+      "oracle_text": "When Titania enters, return target land card from your graveyard to the battlefield.\nWhenever a land you control is put into a graveyard from the battlefield, create a 5/3 green Elemental creature token.",
+      "variants": [
+        "entry_land_0",
+        "entry_land_1",
+        "land_death_0",
+        "land_death_1",
+        "foreign_land_0",
+        "foreign_land_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

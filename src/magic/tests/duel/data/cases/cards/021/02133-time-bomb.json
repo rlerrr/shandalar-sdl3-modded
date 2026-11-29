@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 2133,
+  "card": "Time Bomb",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 2133,
+        "printed_cost": "{4}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a time counter on this artifact.\n{1}, {T}, Sacrifice this artifact: This artifact deals damage equal to the number of time counters on it to each creature and each player.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Mwonvuli Acid-Moss",
+  "csvid": 8613,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 8613,
+        "kind": "Forest_search",
+        "printed_cost": "{2}{G}{G}",
+        "normal_mana": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "target_types": [
+          "Land"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target land. Search your library for a Forest card, put that card onto the battlefield tapped, then shuffle."
+        ]
+      },
+      "oracle_text": "Destroy target land. Search your library for a Forest card, put that card onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "basic_0",
+        "nonforest_guard_0",
+        "no_match_0",
+        "decline_0",
+        "mana_spend_0"
+      ]
+    }
+  ]
+}

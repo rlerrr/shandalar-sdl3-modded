@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Harsh Sustenance",
+  "csvid": 14566,
+  "recipes": [
+    {
+      "family": "counted_damage_life_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14566,
+        "kind": "own_creatures",
+        "printed_cost": "{1}{W}{B}",
+        "mana": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "gain_basis": "computed_X",
+        "target_scope": "any",
+        "clauses": [
+          "Harsh Sustenance deals X damage to any target and you gain X life, where X is the number of creatures you control."
+        ]
+      },
+      "oracle_text": "Harsh Sustenance deals X damage to any target and you gain X life, where X is the number of creatures you control.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "lethal_0",
+        "prevention_0",
+        "count_down_0",
+        "zero_0",
+        "artifact_only_0",
+        "token_up_0",
+        "player_0",
+        "walker_0",
+        "prevention_player_0"
+      ]
+    }
+  ]
+}

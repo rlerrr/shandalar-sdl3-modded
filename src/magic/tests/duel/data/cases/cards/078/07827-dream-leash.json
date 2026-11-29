@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Dream Leash",
+  "csvid": 7827,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7827,
+        "printed_cost": "{3}{U}{U}",
+        "model": "tapped_as_cast_choice_then_continuous_control"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "untapped_rejected_0",
+        "untapped_response_0",
+        "later_untap_0",
+        "artifact_subject_0",
+        "land_subject_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "untapped_rejected_1",
+        "untapped_response_1",
+        "later_untap_1",
+        "artifact_subject_1",
+        "land_subject_1"
+      ],
+      "oracle_text": "Enchant permanent\nYou can't choose an untapped permanent as this spell's target as you cast it.\nYou control enchanted permanent."
+    }
+  ]
+}

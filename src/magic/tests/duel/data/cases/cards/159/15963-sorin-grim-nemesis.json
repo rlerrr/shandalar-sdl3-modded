@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 15963,
+  "card": "Sorin, Grim Nemesis",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 15963,
+        "printed_cost": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "starting_loyalty": 6,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.",
+          "−X: Sorin deals X damage to target creature or planeswalker and you gain X life.",
+          "−9: Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players."
+        ]
+      },
+      "oracle_text": "+1: Reveal the top card of your library and put that card into your hand. Each opponent loses life equal to its mana value.\n−X: Sorin deals X damage to target creature or planeswalker and you gain X life.\n−9: Create a number of 1/1 black Vampire Knight creature tokens with lifelink equal to the highest life total among all players.",
+      "variants": [
+        "reveal_land_0",
+        "reveal_land_1",
+        "reveal_spell_0",
+        "reveal_spell_1",
+        "reveal_x_0",
+        "reveal_x_1",
+        "x_creature_0",
+        "x_walker_0",
+        "x_zero_0",
+        "tokens_own_high_0",
+        "tokens_own_high_1",
+        "tokens_foe_high_0",
+        "tokens_foe_high_1"
+      ]
+    }
+  ]
+}

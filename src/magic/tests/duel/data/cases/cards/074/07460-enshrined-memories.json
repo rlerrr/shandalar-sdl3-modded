@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Enshrined Memories",
+  "csvid": 7460,
+  "recipes": [
+    {
+      "family": "library_prefix_ordering_spells",
+      "version": 2,
+      "params": {
+        "csvid": 7460,
+        "source_cost": "{X}{G}",
+        "whole_clauses": [
+          "Reveal the top X cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order."
+        ],
+        "model": "real_bounded_library_prefix_order_selection_and_printed_riders"
+      },
+      "oracle_text": "Reveal the top X cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "mixed_late_0",
+        "mixed_late_1",
+        "all_creatures_0",
+        "all_creatures_1",
+        "none_creatures_0",
+        "none_creatures_1",
+        "x0_0",
+        "x0_1",
+        "short_library_0",
+        "short_library_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 344,
+  "card": "Mana Vortex",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 344,
+        "printed_cost": "{1}{U}{U}",
+        "keywords": []
+      },
+      "oracle_text": "When you cast this spell, counter it unless you sacrifice a land.\nAt the beginning of each player's upkeep, that player sacrifices a land of their choice.\nWhen there are no lands on the battlefield, sacrifice this enchantment.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "no_land_0",
+        "no_land_1",
+        "deplete_0",
+        "deplete_1"
+      ]
+    }
+  ]
+}

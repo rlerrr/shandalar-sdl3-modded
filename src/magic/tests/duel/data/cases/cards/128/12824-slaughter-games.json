@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Slaughter Games",
+  "csvid": 12824,
+  "recipes": [
+    {
+      "family": "named_zone_exile_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12824,
+        "mana_cost": "{2}{B}{R}"
+      },
+      "oracle_text": "This spell can't be countered.\nChoose a nonland card name. Search target opponent's graveyard, hand, and library for any number of cards with that name and exile them. Then that player shuffles.",
+      "variants": [
+        "all_zones_0",
+        "all_zones_1",
+        "artifact_name_0",
+        "artifact_name_1",
+        "decline_all_0",
+        "decline_all_1",
+        "only_hand_0",
+        "only_grave_0",
+        "only_library_0",
+        "only_library_1",
+        "no_matches_0",
+        "empty_zones_0",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1",
+        "short_fee_0",
+        "short_fee_1",
+        "counter_attempt_0",
+        "counter_attempt_1"
+      ]
+    }
+  ]
+}

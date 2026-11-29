@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Empyreal Voyager",
+  "csvid": 16363,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16363,
+        "cost": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying, trample\nWhenever this creature deals combat damage to a player, you get that many {E} (energy counters).",
+      "variants": [
+        "energy_0",
+        "energy_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "blocked_0",
+        "blocked_1",
+        "trample_0",
+        "trample_1",
+        "noncombat_0",
+        "noncombat_1",
+        "repeat_0",
+        "repeat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 10076,
+  "card": "Sphinx Sovereign",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 10076,
+        "printed_cost": "{4}{W}{U}{U}{B}",
+        "payment": [
+          4,
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        "ability": "Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your end step, you gain 3 life if this creature is untapped. Otherwise, each opponent loses 3 life.",
+      "variants": [
+        "untapped_0",
+        "untapped_1",
+        "tapped_0",
+        "tapped_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "flight_0",
+        "flight_1",
+        "source_removed_0",
+        "source_removed_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

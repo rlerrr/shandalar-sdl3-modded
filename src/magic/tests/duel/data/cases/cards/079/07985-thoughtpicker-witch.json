@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Thoughtpicker Witch",
+  "csvid": 7985,
+  "recipes": [
+    {
+      "family": "activated_target_library_inspection",
+      "version": 2,
+      "params": {
+        "csvid": 7985,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "{1}, Sacrifice a creature: Look at the top two cards of target opponent's library, then exile one of them.",
+      "variants": [
+        "exile_second_0",
+        "exile_first_0",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "sac_self_0",
+        "sac_self_1",
+        "repeat_0",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "sac_tapped_0",
+        "sac_shroud_0",
+        "foreign_payer_foil_0",
+        "noncreature_foil_0",
+        "not_search_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Lightning Crafter",
+  "csvid": 9378,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9378,
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "Champion a Goblin or Shaman (When this enters, sacrifice it unless you exile another Goblin or Shaman you control. When this leaves the battlefield, that card returns to the battlefield.)\n{T}: This creature deals 3 damage to any target.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "source_leaves_0",
+        "source_leaves_1",
+        "shaman_return_0",
+        "shaman_return_1",
+        "no_support_0",
+        "no_support_1",
+        "fresh_0",
+        "fresh_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

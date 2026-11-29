@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Flickering Ward",
+  "csvid": 3147,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3147,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Enchant creature\nAs this Aura enters, choose a color.\nEnchanted creature has protection from the chosen color. This effect doesn't remove this Aura.\n{W}: Return this Aura to its owner's hand.",
+      "variants": [
+        "blue_0",
+        "blue_1",
+        "white_0",
+        "white_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "return_0",
+        "return_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

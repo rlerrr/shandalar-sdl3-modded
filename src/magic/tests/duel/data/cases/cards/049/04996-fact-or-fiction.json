@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Fact or Fiction",
+  "csvid": 4996,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 4996,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the top five cards of your library. An opponent separates those cards into two piles. Put one pile into your hand and the other into your graveyard.",
+      "variants": [
+        "balanced_1",
+        "full_five_0",
+        "full_five_1",
+        "empty_0",
+        "empty_1",
+        "one_pile0_0",
+        "one_pile1_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

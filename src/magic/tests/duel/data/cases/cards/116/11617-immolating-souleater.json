@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Immolating Souleater",
+  "csvid": 11617,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 11617,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R/P}"
+        }
+      },
+      "oracle_text": "{R/P}: This creature gets +1/+0 until end of turn. ({R/P} can be paid with either {R} or 2 life.)",
+      "variants": [
+        "red_0",
+        "red_1",
+        "life_0",
+        "life_1",
+        "repeat_life_0",
+        "repeat_life_1",
+        "one_life_denied_0",
+        "one_life_denied_1",
+        "red_one_life_0",
+        "red_one_life_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

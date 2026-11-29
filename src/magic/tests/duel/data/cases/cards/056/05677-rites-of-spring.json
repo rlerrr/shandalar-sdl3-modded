@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Rites of Spring",
+  "csvid": 5677,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 5677,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "Discard any number of cards. Search your library for up to that many basic land cards, reveal them, put them into your hand, then shuffle.",
+      "variants": [
+        "discard_one_0",
+        "discard_one_1",
+        "discard_two_empty_0",
+        "discard_two_empty_1",
+        "zero_0",
+        "zero_1",
+        "no_hand_0",
+        "no_hand_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 15507,
+  "card": "Dawnbreak Reclaimer",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 15507,
+        "printed_cost": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "Flying\nAt the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your end step, choose a creature card in an opponent's graveyard, then that player chooses a creature card in your graveyard. You may return those cards to the battlefield under their owners' control.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "own_empty_0",
+        "own_empty_1",
+        "foe_empty_0",
+        "foe_empty_1",
+        "decline_0",
+        "flight_0",
+        "flight_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

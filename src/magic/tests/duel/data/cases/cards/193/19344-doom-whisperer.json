@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Doom Whisperer",
+  "csvid": 19344,
+  "recipes": [
+    {
+      "family": "surveil_selection_and_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19344,
+        "mana_cost": "{3}{B}{B}"
+      },
+      "oracle_text": "Flying, trample\nPay 2 life: Surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "paid_life_flying_trample_0",
+        "mirror_1",
+        "repeat_0",
+        "repeat_1",
+        "keep_both_0",
+        "keep_both_1",
+        "keep_one_0",
+        "keep_reordered_0",
+        "short_one_0",
+        "short_one_1",
+        "empty_library_0",
+        "empty_library_1",
+        "tapped_usable_0",
+        "tapped_usable_1",
+        "off_turn_0",
+        "off_turn_1",
+        "source_lost_0",
+        "source_lost_1",
+        "life_is_cost_0",
+        "life_is_cost_1",
+        "countered_0",
+        "countered_1",
+        "short_cast_0",
+        "short_cast_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

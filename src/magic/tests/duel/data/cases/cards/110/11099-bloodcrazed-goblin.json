@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Bloodcrazed Goblin",
+  "csvid": 11099,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11099,
+        "mana_cost": "{R}",
+        "printed_type": "Creature — Goblin Berserker",
+        "power": 2,
+        "toughness": 2,
+        "mechanism": "opponent_damage_this_turn"
+      },
+      "oracle_text": "This creature can't attack unless an opponent has been dealt damage this turn.",
+      "variants": [
+        "opponent_damage_0",
+        "opponent_damage_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "life_loss_0",
+        "life_loss_1",
+        "own_damage_0",
+        "own_damage_1",
+        "creature_damage_0",
+        "creature_damage_1",
+        "prevented_0",
+        "prevented_1"
+      ]
+    }
+  ]
+}

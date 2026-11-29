@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Sages of the Anima",
+  "csvid": 10335,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10335,
+        "mana_cost": "{3}{G}{U}"
+      },
+      "oracle_text": "If you would draw a card, instead reveal the top three cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "all_creatures_0",
+        "all_creatures_1",
+        "no_creatures_0",
+        "no_creatures_1",
+        "short_two_0",
+        "short_two_1",
+        "empty_library_0",
+        "empty_library_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

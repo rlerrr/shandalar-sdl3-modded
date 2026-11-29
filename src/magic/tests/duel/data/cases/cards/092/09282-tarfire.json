@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "card": "Tarfire",
+  "csvid": 9282,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9282,
+        "kind": "Kindred_Goblin_any",
+        "printed_cost": "{R}",
+        "printed_type": "Kindred Instant — Goblin",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 1.0,
+        "amount": 2,
+        "control_damage": 2,
+        "target_type": "any",
+        "resolution_self_damage": 0,
+        "clauses": [
+          "Tarfire deals 2 damage to any target."
+        ]
+      },
+      "oracle_text": "Tarfire deals 2 damage to any target.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "player_0",
+        "walker_0",
+        "own_target_0",
+        "foreign_lethal_0",
+        "indestructible_0",
+        "cleanup_0",
+        "additional_type_0"
+      ]
+    }
+  ]
+}

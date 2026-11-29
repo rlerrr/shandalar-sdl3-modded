@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Quicksand",
+  "csvid": 2760,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2760,
+        "printed_mana": "",
+        "rules": "{T}: Add {C}.\n{T}, Sacrifice this land: Target attacking creature without flying gets -1/-2 until end of turn."
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Target attacking creature without flying gets -1/-2 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "trap_0",
+        "trap_1",
+        "flying_guard_0",
+        "flying_guard_1"
+      ]
+    }
+  ]
+}

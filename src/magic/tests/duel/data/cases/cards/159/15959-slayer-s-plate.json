@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Slayer's Plate",
+  "csvid": 15959,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15959,
+        "source_cost": "{3}",
+        "whole_clauses": [
+          "Equipped creature gets +4/+2.",
+          "Whenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.",
+          "Equip {3}"
+        ],
+        "model": "whole_death_reward_15959"
+      },
+      "oracle_text": "Equipped creature gets +4/+2.\nWhenever equipped creature dies, if it was a Human, create a 1/1 white Spirit creature token with flying.\nEquip {3}",
+      "variants": [
+        "human_0",
+        "human_1",
+        "nonhuman_0",
+        "nonhuman_1",
+        "unattached_0",
+        "unattached_1",
+        "spirit_flying_0",
+        "spirit_flying_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Obsidian Fireheart",
+  "csvid": 10624,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 10624,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      "oracle_text": "{1}{R}{R}: Put a blaze counter on target land without a blaze counter on it. For as long as that land has a blaze counter on it, it has \"At the beginning of your upkeep, this land deals 1 damage to you.\" (The land continues to burn after this creature has left the battlefield.)",
+      "variants": [
+        "own_land_0",
+        "own_land_1",
+        "enemy_land_0",
+        "enemy_land_1",
+        "provider_removed_0",
+        "provider_removed_1",
+        "already_blazing_0",
+        "already_blazing_1",
+        "two_lands_0",
+        "two_lands_1",
+        "short_fee_0",
+        "short_fee_1",
+        "repeat_upkeep_0",
+        "repeat_upkeep_1",
+        "counter_removed_0",
+        "counter_removed_1"
+      ]
+    }
+  ]
+}

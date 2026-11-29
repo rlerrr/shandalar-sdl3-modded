@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Library of Leng",
+  "csvid": 140,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 140,
+        "printed_cost": "{1}",
+        "whole_clauses": [
+          "You have no maximum hand size.",
+          "If an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "You have no maximum hand size.\nIf an effect causes you to discard a card, discard it, but you may put it on top of your library instead of into your graveyard.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "decline_effect_0",
+        "own_effect_0",
+        "discard_cost_0",
+        "no_maximum_1",
+        "hand_scope_0",
+        "source_lost_0",
+        "hand_source_lost_1"
+      ]
+    }
+  ]
+}

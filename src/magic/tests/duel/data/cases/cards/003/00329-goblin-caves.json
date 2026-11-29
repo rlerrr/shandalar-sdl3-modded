@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Goblin Caves",
+  "csvid": 329,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 329,
+        "printed_cost": "{1}{R}{R}",
+        "model": "basic_mountain_team"
+      },
+      "variants": [
+        "basic_mountain_team_0",
+        "basic_mountain_team_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "foreign_mountain_0",
+        "foreign_mountain_1",
+        "not_mountain_0",
+        "nonbasic_mountain_0"
+      ],
+      "oracle_text": "Enchant land\nAs long as enchanted land is a basic Mountain, Goblin creatures get +0/+2."
+    }
+  ]
+}

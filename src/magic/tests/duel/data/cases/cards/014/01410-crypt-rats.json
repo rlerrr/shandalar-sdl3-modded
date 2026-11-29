@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Crypt Rats",
+  "csvid": 1410,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 1410
+      },
+      "oracle_text": "{X}: This creature deals X damage to each creature and each player. Spend only black mana on X.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "mixed_pool_0",
+        "mixed_pool_1",
+        "removed_pending_0",
+        "removed_pending_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

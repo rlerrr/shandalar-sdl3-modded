@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Consecrate Land",
+  "csvid": 41,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 41,
+        "printed_cost": "{W}",
+        "model": "land_survival_and_existing_Aura"
+      },
+      "variants": [
+        "land_survival_and_existing_Aura_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_0",
+        "host_removed_1",
+        "replay_0",
+        "replay_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "destroy_land_0",
+        "destroy_land_1",
+        "existing_aura_0",
+        "existing_aura_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "other_land_0",
+        "other_land_1",
+        "mana_retained_0",
+        "mana_retained_1"
+      ],
+      "oracle_text": "Enchant land\nEnchanted land has indestructible and can't be enchanted by other Auras."
+    }
+  ]
+}

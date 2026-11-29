@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Omnibian",
+  "csvid": 8247,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 8247,
+        "source_cost": "{1}{G}{G}{U}",
+        "whole_clauses": [
+          "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "{T}: Target creature becomes a Frog with base power and toughness 3/3 until end of turn.",
+      "variants": [
+        "retains_flying_0",
+        "enemy_target_0",
+        "self_target_0",
+        "counter_layer_0",
+        "ability_retained_0",
+        "fresh_denial_0",
+        "tapped_denial_0",
+        "lost_target_0",
+        "offturn_0",
+        "replay_0",
+        "retains_flying_1",
+        "enemy_target_1",
+        "self_target_1",
+        "counter_layer_1",
+        "ability_retained_1",
+        "fresh_denial_1",
+        "tapped_denial_1",
+        "lost_target_1",
+        "offturn_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

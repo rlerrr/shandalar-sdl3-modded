@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 227,
+  "card": "Siren's Call",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 227,
+        "printed_cost": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+        "keywords": []
+      },
+      "oracle_text": "Cast this spell only during an opponent's turn, before attackers are declared.\nCreatures the active player controls attack this turn if able.\nAt the beginning of the next end step, destroy all non-Wall creatures that player controls that didn't attack this turn. Ignore this effect for each creature the player didn't control continuously since the beginning of the turn.",
+      "variants": [
+        "attack_and_destroy_0",
+        "attack_and_destroy_1",
+        "own_turn_0",
+        "own_turn_1",
+        "too_late_0",
+        "too_late_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1012 @@
+{
+  "sources": {
+    "Archetype of Aggression": {
+      "oracle": {
+        "oracle_id": "263408e6-b315-4af5-8cb8-3fd1aa88e48c",
+        "name": "Archetype of Aggression",
+        "oracle_text": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Enchantment Creature — Human Warrior",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/88/archetype-of-aggression?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13662,
+        "iid": 554,
+        "name": "Archetype of Aggression",
+        "handler": "manalinkeh_card_archetype_of_aggression",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 13662,
+        "name": "Archetype of Aggression",
+        "oracle": {
+          "oracle_id": "263408e6-b315-4af5-8cb8-3fd1aa88e48c",
+          "name": "Archetype of Aggression",
+          "oracle_text": "Creatures you control have trample.\nCreatures your opponents control lose trample and can't have or gain trample.",
+          "mana_cost": "{1}{R}{R}",
+          "type_line": "Enchantment Creature — Human Warrior",
+          "power": "3",
+          "toughness": "2",
+          "keywords": [],
+          "colors": [
+            "R"
+          ],
+          "color_identity": [
+            "R"
+          ],
+          "cmc": 3.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/bng/88/archetype-of-aggression?utm_source=api"
+        },
+        "registry": {
+          "csvid": 13662,
+          "iid": 554,
+          "name": "Archetype of Aggression",
+          "handler": "manalinkeh_card_archetype_of_aggression",
+          "kind": "card"
+        },
+        "whole_clauses": [
+          "Creatures you control have trample.",
+          "Creatures your opponents control lose trample and can't have or gain trample."
+        ],
+        "primary": {
+          "line": 2294,
+          "body": "int card_archetype_of_aggression(int player, int card, event_t event)\n{\n  /* Archetype of Aggression |1|R|R\n   * Enchantment Creature - Human Warrior (3/2)\n   * Creatures you control have trample.\n   * Creatures your opponents control lose trample and can't have or gain trample. */\n\n  if (event == EVENT_CAN_CAST)\n\treturn basic_spell(player, card, event);\n\n  return archetype(player, event, KEYWORD_TRAMPLE, 0, PB_CANT_HAVE_OR_GAIN_TRAMPLE);\n}",
+          "callback_sha256": "7c5718d49ea2d0c0abbcbcee3c0036783664d329763b20b819cf2023a0573a4b",
+          "callback": "card_archetype_of_aggression",
+          "path": "src/manalinkeh/cards/born_of_the_gods.c",
+          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+          "actual_primary_stub": false,
+          "active_CMake_source": {
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "shared_helper": "8eaaaff491489315a9ef5483df157f954cd4a5218c88a621c8486b900b1cbc95",
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15502,
+          "row": "  { 0, \"Archetype of Aggression\", 13662, 6, -1, 16, { 2, 1, 0 }, 3, 2, 0, 0, manalinkeh_card_archetype_of_aggression, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 554: Archetype of Aggression */"
+        },
+        "plan": {
+          "keyword": "trample",
+          "parameters": [
+            "KEYWORD_TRAMPLE",
+            "0",
+            "PB_CANT_HAVE_OR_GAIN_TRAMPLE"
+          ],
+          "control": "Pay1RR Archetype and1G own Bears on own main. Age through actual scheduled turns, declare Bears attack into a real sole opposing Bears block, complete blocked1, then payU Unsummon returning that blocker. Rebind its actual original-owner hand object; attacker remains blocked but has no remaining blockers, so real Trample assigns all2 damage to defending player. This forced no-blocker assignment avoids a prescribed optional spill/AI preference.",
+          "natural_opposing_witness": "Garruk's Companion",
+          "grant_spell": "Predator's Strike",
+          "matrix": [
+            "Own source and own other creatures gain Trample; source-controller and team scope, enemy natural Trample loses it.",
+            "Opponent printed Companion is blocked then the blocker actually returned; suppression leaves it blocked without Trample and player takes0. Independent source-absent contrast restores forced3 Trample damage.",
+            "Actual paid Predator Strike gives independent3/3 PT while attempted Trample gain stays prohibited; do not normalize its real PT bonus.",
+            "While blockers remain, any optional overassignment/spill preference is not an Oracle failure. Use actual human offered allocation or hold that exact intention, never require arbitrary AI spill."
+          ]
+        }
+      }
+    },
+    "Archetype of Courage": {
+      "oracle": {
+        "oracle_id": "79b48704-480d-4905-b87a-40b127894670",
+        "name": "Archetype of Courage",
+        "oracle_text": "Creatures you control have first strike.\nCreatures your opponents control lose first strike and can't have or gain first strike.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment Creature — Human Soldier",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/4/archetype-of-courage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13663,
+        "iid": 555,
+        "name": "Archetype of Courage",
+        "handler": "manalinkeh_card_archetype_of_courage",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 13663,
+        "name": "Archetype of Courage",
+        "oracle": {
+          "oracle_id": "79b48704-480d-4905-b87a-40b127894670",
+          "name": "Archetype of Courage",
+          "oracle_text": "Creatures you control have first strike.\nCreatures your opponents control lose first strike and can't have or gain first strike.",
+          "mana_cost": "{1}{W}{W}",
+          "type_line": "Enchantment Creature — Human Soldier",
+          "power": "2",
+          "toughness": "2",
+          "keywords": [],
+          "colors": [
+            "W"
+          ],
+          "color_identity": [
+            "W"
+          ],
+          "cmc": 3.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/bng/4/archetype-of-courage?utm_source=api"
+        },
+        "registry": {
+          "csvid": 13663,
+          "iid": 555,
+          "name": "Archetype of Courage",
+          "handler": "manalinkeh_card_archetype_of_courage",
+          "kind": "card"
+        },
+        "whole_clauses": [
+          "Creatures you control have first strike.",
+          "Creatures your opponents control lose first strike and can't have or gain first strike."
+        ],
+        "primary": {
+          "line": 242,
+          "body": "int card_archetype_of_courage(int player, int card, event_t event)\n{\n  /* Archetype of Courage |1|W|W\n   * Enchantment Creature - Human Soldier (2/2)\n   * Creatures you control have first strike.\n   * Creatures your opponents control lose first strike and can't have or gain first strike. */\n\n  if (event == EVENT_CAN_CAST)\n\treturn 1;\n\n  return archetype(player, event, KEYWORD_FIRST_STRIKE, 0, PB_CANT_HAVE_OR_GAIN_FIRST_STRIKE);\n}",
+          "callback_sha256": "049106e4deb78803d2a9ef551355cf7df8c8fefd07e42c21643953544e8fc3ec",
+          "callback": "card_archetype_of_courage",
+          "path": "src/manalinkeh/cards/born_of_the_gods.c",
+          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+          "actual_primary_stub": false,
+          "active_CMake_source": {
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "shared_helper": "8eaaaff491489315a9ef5483df157f954cd4a5218c88a621c8486b900b1cbc95",
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15503,
+          "row": "  { 0, \"Archetype of Courage\", 13663, 6, -1, 32, { 2, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_archetype_of_courage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 555: Archetype of Courage */"
+        },
+        "plan": {
+          "keyword": "first strike",
+          "parameters": [
+            "KEYWORD_FIRST_STRIKE",
+            "0",
+            "PB_CANT_HAVE_OR_GAIN_FIRST_STRIKE"
+          ],
+          "control": "Pay1WW source and1G own Bears on own main; opponent pays1W Youthful Knight on their actual main. Return to own mature turn and attack Bears into Knight. Own Bears gains First strike and opposing Knight loses it: Bears kills2/1 Knight before normal damage and survives with0 damage. Both grant and opposing loss are required for this outcome.",
+          "natural_opposing_witness": "Youthful Knight",
+          "grant_spell": "Kindled Fury",
+          "matrix": [
+            "Source itself and other owned creatures; opposing natural First strike, ownership versus actual controller, wrong-side contrasts.",
+            "Real opponent Kindled Fury gives1/0 but cannot grant First strike while the source remains. Model its independent power exactly.",
+            "Actual source bounce/destruction/control/ability loss, complete first-strike and normal-damage results, source reentry/cleanup/replay. No unsupported pause inside first-strike damage."
+          ]
+        }
+      }
+    },
+    "Archetype of Endurance": {
+      "oracle": {
+        "oracle_id": "79254223-3fa6-4b7c-8163-1e48bf5cb708",
+        "name": "Archetype of Endurance",
+        "oracle_text": "Creatures you control have hexproof.\nCreatures your opponents control lose hexproof and can't have or gain hexproof.",
+        "mana_cost": "{6}{G}{G}",
+        "type_line": "Enchantment Creature — Boar",
+        "power": "6",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/116/archetype-of-endurance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13664,
+        "iid": 556,
+        "name": "Archetype of Endurance",
+        "handler": "manalinkeh_card_archetype_of_endurance",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 13664,
+        "name": "Archetype of Endurance",
+        "oracle": {
+          "oracle_id": "79254223-3fa6-4b7c-8163-1e48bf5cb708",
+          "name": "Archetype of Endurance",
+          "oracle_text": "Creatures you control have hexproof.\nCreatures your opponents control lose hexproof and can't have or gain hexproof.",
+          "mana_cost": "{6}{G}{G}",
+          "type_line": "Enchantment Creature — Boar",
+          "power": "6",
+          "toughness": "5",
+          "keywords": [],
+          "colors": [
+            "G"
+          ],
+          "color_identity": [
+            "G"
+          ],
+          "cmc": 8.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/bng/116/archetype-of-endurance?utm_source=api"
+        },
+        "registry": {
+          "csvid": 13664,
+          "iid": 556,
+          "name": "Archetype of Endurance",
+          "handler": "manalinkeh_card_archetype_of_endurance",
+          "kind": "card"
+        },
+        "whole_clauses": [
+          "Creatures you control have hexproof.",
+          "Creatures your opponents control lose hexproof and can't have or gain hexproof."
+        ],
+        "primary": {
+          "line": 3188,
+          "body": "int card_archetype_of_endurance(int player, int card, event_t event)\n{\n  /* Archetype of Endurance |6|G|G\n   * Enchantment Creature - Boar (6/5)\n   * Creatures you control have hexproof.\n   * Creatures your opponents control lose hexproof and can't have or gain hexproof. */\n\n  if (event == EVENT_CAN_CAST)\n\treturn basic_spell(player, card, event);\n\n  return archetype(player, event, 0, SP_KEYWORD_HEXPROOF, PB_CANT_HAVE_OR_GAIN_HEXPROOF);\n}",
+          "callback_sha256": "8272191b3be79a7e99117f460ccf71c8b4e044fec9c73391fbcedd281e27b7e5",
+          "callback": "card_archetype_of_endurance",
+          "path": "src/manalinkeh/cards/born_of_the_gods.c",
+          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+          "actual_primary_stub": false,
+          "active_CMake_source": {
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "shared_helper": "8eaaaff491489315a9ef5483df157f954cd4a5218c88a621c8486b900b1cbc95",
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15504,
+          "row": "  { 0, \"Archetype of Endurance\", 13664, 6, -1, 8, { 2, 6, 0 }, 6, 5, 0, 0, manalinkeh_card_archetype_of_endurance, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 556: Archetype of Endurance */"
+        },
+        "plan": {
+          "keyword": "hexproof",
+          "parameters": [
+            "0",
+            "SP_KEYWORD_HEXPROOF",
+            "PB_CANT_HAVE_OR_GAIN_HEXPROOF"
+          ],
+          "control": "Pay6GG source plus1G own Bears, and opponent pays2G Sacred Wolf on their own main. Use plain Giant Growth generic target-creature legality from actual owned/opposing spell refs: enemy cannot target owned Bears, owner can, and owner can target the now-unprotected opposing Wolf. Actual paidG Giant Growth targeting that opposing Wolf confirms a legal targeted effect, with its independent3/3 recorded. No illegal selector is queued.",
+          "natural_opposing_witness": "Sacred Wolf",
+          "grant_spell": "Ranger's Guile",
+          "matrix": [
+            "Owner Hexproof excludes only opposing controllers, unlike Shroud; self and other owned creatures. Generic can_target_creature matches plain Giant Growth target text, not arbitrary card-specific restrictions.",
+            "Opponent pays own Ranger Guile on own vanilla Bears; its1/1 applies but Hexproof cannot be gained. Use actual legal probes and positive paid spells, not an illegal scripted opposing target or bare CAN_CAST.",
+            "Actual source-owner Disenchant legally removes own enchantment even with granted Hexproof, restoring opponent natural Hexproof and removing own grant; control/reentry and both seats."
+          ]
+        }
+      }
+    },
+    "Archetype of Finality": {
+      "oracle": {
+        "oracle_id": "eb4e9ce9-1917-46b1-b01c-645f5920ef9c",
+        "name": "Archetype of Finality",
+        "oracle_text": "Creatures you control have deathtouch.\nCreatures your opponents control lose deathtouch and can't have or gain deathtouch.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Enchantment Creature — Gorgon",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/58/archetype-of-finality?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13665,
+        "iid": 557,
+        "name": "Archetype of Finality",
+        "handler": "manalinkeh_card_archetype_of_finality",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 13665,
+        "name": "Archetype of Finality",
+        "oracle": {
+          "oracle_id": "eb4e9ce9-1917-46b1-b01c-645f5920ef9c",
+          "name": "Archetype of Finality",
+          "oracle_text": "Creatures you control have deathtouch.\nCreatures your opponents control lose deathtouch and can't have or gain deathtouch.",
+          "mana_cost": "{4}{B}{B}",
+          "type_line": "Enchantment Creature — Gorgon",
+          "power": "2",
+          "toughness": "3",
+          "keywords": [],
+          "colors": [
+            "B"
+          ],
+          "color_identity": [
+            "B"
+          ],
+          "cmc": 6.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/bng/58/archetype-of-finality?utm_source=api"
+        },
+        "registry": {
+          "csvid": 13665,
+          "iid": 557,
+          "name": "Archetype of Finality",
+          "handler": "manalinkeh_card_archetype_of_finality",
+          "kind": "card"
+        },
+        "whole_clauses": [
+          "Creatures you control have deathtouch.",
+          "Creatures your opponents control lose deathtouch and can't have or gain deathtouch."
+        ],
+        "primary": {
+          "line": 1555,
+          "body": "int card_archetype_of_finality(int player, int card, event_t event)\n{\n  /* Archetype of Finality |4|B|B\n   * Enchantment Creature - Gorgon (2/3)\n   * Creatures you control have deathtouch.\n   * Creatures your opponents control lose deathtouch and can't have or gain deathtouch. */\n\n  if (event == EVENT_CAN_CAST)\n\treturn basic_spell(player, card, event);\n\n  return archetype(player, event, 0, SP_KEYWORD_DEATHTOUCH, PB_CANT_HAVE_OR_GAIN_DEATHTOUCH);\n}",
+          "callback_sha256": "fef173d61150da4e5d9f89f7775d03dca6bec9e85189b4877f1d1304136b386b",
+          "callback": "card_archetype_of_finality",
+          "path": "src/manalinkeh/cards/born_of_the_gods.c",
+          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+          "actual_primary_stub": false,
+          "active_CMake_source": {
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "shared_helper": "8eaaaff491489315a9ef5483df157f954cd4a5218c88a621c8486b900b1cbc95",
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15505,
+          "row": "  { 0, \"Archetype of Finality\", 13665, 6, -1, 2, { 2, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_archetype_of_finality, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 557: Archetype of Finality */"
+        },
+        "plan": {
+          "keyword": "deathtouch",
+          "parameters": [
+            "0",
+            "SP_KEYWORD_DEATHTOUCH",
+            "PB_CANT_HAVE_OR_GAIN_DEATHTOUCH"
+          ],
+          "control": "Pay4BB source on own main and opponent pays2B Giant Scorpion on their main. Mature source2/3 attacks and Scorpion1/3 blocks. Source gains Deathtouch, so its2 damage kills toughness3 Scorpion; Scorpion loses Deathtouch, so its1 damage leaves source alive with1 damage. One actual combat distinguishes both clauses without damage allocation policy.",
+          "natural_opposing_witness": "Giant Scorpion",
+          "grant_spell": "Touch of Moonglove",
+          "matrix": [
+            "Self/other own creatures gain Deathtouch; opposing natural sources lose it; actual controller changes and source lifetime.",
+            "Opponent paysB Touch of Moonglove on own Bears: independent1/0 applies but Deathtouch is prohibited. Against own2/5 Cancrix,1 added power still cannot kill by ordinary damage; if Cancrix survives, Touch death/life rider has no event. Preserve its full conditional rider, never weaken witness life receipts.",
+            "Damage0 does not kill by Deathtouch; use real prevention/no-damage outcome. Indestructibility and lethal ordinary-damage contrasts distinguish the keyword from a generic destroy rule."
+          ]
+        }
+      }
+    },
+    "Archetype of Imagination": {
+      "oracle": {
+        "oracle_id": "a5458de0-0f61-49a3-a013-d90f92559809",
+        "name": "Archetype of Imagination",
+        "oracle_text": "Creatures you control have flying.\nCreatures your opponents control lose flying and can't have or gain flying.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment Creature — Human Wizard",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/111/archetype-of-imagination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13666,
+        "iid": 558,
+        "name": "Archetype of Imagination",
+        "handler": "manalinkeh_card_archetype_of_imagination",
+        "kind": "card"
+      },
+      "source_audit": {
+        "csvid": 13666,
+        "name": "Archetype of Imagination",
+        "oracle": {
+          "oracle_id": "a5458de0-0f61-49a3-a013-d90f92559809",
+          "name": "Archetype of Imagination",
+          "oracle_text": "Creatures you control have flying.\nCreatures your opponents control lose flying and can't have or gain flying.",
+          "mana_cost": "{4}{U}{U}",
+          "type_line": "Enchantment Creature — Human Wizard",
+          "power": "3",
+          "toughness": "2",
+          "keywords": [],
+          "colors": [
+            "U"
+          ],
+          "color_identity": [
+            "U"
+          ],
+          "cmc": 6.0,
+          "layout": "normal",
+          "scryfall_uri": "https://scryfall.com/card/dsc/111/archetype-of-imagination?utm_source=api"
+        },
+        "registry": {
+          "csvid": 13666,
+          "iid": 558,
+          "name": "Archetype of Imagination",
+          "handler": "manalinkeh_card_archetype_of_imagination",
+          "kind": "card"
+        },
+        "whole_clauses": [
+          "Creatures you control have flying.",
+          "Creatures your opponents control lose flying and can't have or gain flying."
+        ],
+        "primary": {
+          "line": 828,
+          "body": "int card_archetype_of_imagination(int player, int card, event_t event)\n{\n  /* Archetype of Imagination |4|U|U\n   * Enchantment Creature - Human Wizard (3/2)\n   * Creatures you control have flying.\n   * Creatures your opponents control lose flying and can't have or gain flying. */\n\n  if (event == EVENT_CAN_CAST)\n\treturn basic_spell(player, card, event);\n\n  return archetype(player, event, KEYWORD_FLYING, 0, PB_CANT_HAVE_OR_GAIN_FLYING);\n}",
+          "callback_sha256": "c17005088ac6929469a824c9f68c1e157d2a129571d87715261656f9724b3622",
+          "callback": "card_archetype_of_imagination",
+          "path": "src/manalinkeh/cards/born_of_the_gods.c",
+          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+          "actual_primary_stub": false,
+          "active_CMake_source": {
+            "glob": "cards/*.c",
+            "in_deferred_source_list": false
+          }
+        },
+        "shared_helper": "8eaaaff491489315a9ef5483df157f954cd4a5218c88a621c8486b900b1cbc95",
+        "native_characteristic_evidence": {
+          "path": "src/magic/src/carddata.c",
+          "line": 15506,
+          "row": "  { 0, \"Archetype of Imagination\", 13666, 6, -1, 4, { 2, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_archetype_of_imagination, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 558: Archetype of Imagination */"
+        },
+        "plan": {
+          "keyword": "flying",
+          "parameters": [
+            "KEYWORD_FLYING",
+            "0",
+            "PB_CANT_HAVE_OR_GAIN_FLYING"
+          ],
+          "control": "Pay4UU source and1G own Bears on own main, then opponent paysG Scryb Sprites on their own main. Mature Bears attacks. Bears has Flying while opposing Sprite loses it, so that now-ground Sprite cannot block and defending player takes2. The blocker would be legal if either own grant or opponent loss failed.",
+          "natural_opposing_witness": "Scryb Sprites",
+          "grant_spell": "Jump",
+          "matrix": [
+            "Own source/other creatures and opposing natural Flying; Reach remains an independent legal blocker and is not removed by losing Flying.",
+            "Opponent actualU Jump on own plain creature cannot give it Flying while the Archetype is active. Existing sources and later entrants, both controllers and both seats.",
+            "Actual source removal before or after completed block, actual paid removal in response to pending Jump so the grant resolves with no prohibition, source blanking/control/reentry and cleanup/replay."
+          ]
+        }
+      }
+    }
+  },
+  "witnesses": {
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Garruk's Companion": {
+      "oracle": {
+        "oracle_id": "32fc8fa7-7e0a-4d4e-85cf-2f98b3fc6ecf",
+        "name": "Garruk's Companion",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/175/garruks-companion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11125,
+        "iid": 3743,
+        "name": "Garruk's Companion",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Youthful Knight": {
+      "oracle": {
+        "oracle_id": "ef2a24f5-ce5e-4054-843a-2cae0c66318a",
+        "name": "Youthful Knight",
+        "oracle_text": "First strike",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "First strike"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eld/37/youthful-knight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3459,
+        "iid": 15574,
+        "name": "Youthful Knight",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Sacred Wolf": {
+      "oracle": {
+        "oracle_id": "ccb64a70-cbdd-4991-a28d-b137032a4f4d",
+        "name": "Sacred Wolf",
+        "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Wolf",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [
+          "Hexproof"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/194/sacred-wolf?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11170,
+        "iid": 8163,
+        "name": "Sacred Wolf",
+        "handler": "manalinkeh_card_aven_fleetwing",
+        "kind": "card"
+      }
+    },
+    "Giant Scorpion": {
+      "oracle": {
+        "oracle_id": "557485d9-7537-4297-a589-c29d0f1ecd98",
+        "name": "Giant Scorpion",
+        "oracle_text": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Scorpion",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [
+          "Deathtouch"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddr/50/giant-scorpion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10544,
+        "iid": 3864,
+        "name": "Giant Scorpion",
+        "handler": "manalinkeh_card_deadly_recluse",
+        "kind": "card"
+      }
+    },
+    "Scryb Sprites": {
+      "oracle": {
+        "oracle_id": "a1f20695-6f08-4d5c-9fba-b0018bee298e",
+        "name": "Scryb Sprites",
+        "oracle_text": "Flying",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Faerie",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/132/scryb-sprites?utm_source=api"
+      },
+      "registry": {
+        "csvid": 217,
+        "iid": 8372,
+        "name": "Scryb Sprites",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Control Magic": {
+      "oracle": {
+        "oracle_id": "cd0d7141-46d2-4aa3-bc77-6b3b4513803e",
+        "name": "Control Magic",
+        "oracle_text": "Enchant creature\nYou control enchanted creature.",
+        "mana_cost": "{2}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cma/34/control-magic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 44,
+        "iid": 1938,
+        "name": "Control Magic",
+        "handler": "manalinkeh_card_control_magic",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disenchant": {
+      "oracle": {
+        "oracle_id": "a7e97fa9-4b72-4548-b854-5be5f18a6f1a",
+        "name": "Disenchant",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/572/disenchant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 64,
+        "iid": 2574,
+        "name": "Disenchant",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Humble": {
+      "oracle": {
+        "oracle_id": "d2d41f12-18d8-473b-9308-3f02d7d791f0",
+        "name": "Humble",
+        "oracle_text": "Until end of turn, target creature loses all abilities and has base power and toughness 0/1.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/14/humble?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3808,
+        "iid": 4694,
+        "name": "Humble",
+        "handler": "manalinkeh_card_humble",
+        "kind": "card"
+      }
+    },
+    "Jump": {
+      "oracle": {
+        "oracle_id": "f7518456-45ed-41d4-bd3c-5aacea28eb35",
+        "name": "Jump",
+        "oracle_text": "Target creature gains flying until end of turn.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/59/jump?utm_source=api"
+      },
+      "registry": {
+        "csvid": 133,
+        "iid": 5097,
+        "name": "Jump",
+        "handler": "manalinkeh_card_jump",
+        "kind": "card"
+      }
+    },
+    "Kindled Fury": {
+      "oracle": {
+        "oracle_id": "ebeee06e-3345-4f02-896f-cb0b2cfa5548",
+        "name": "Kindled Fury",
+        "oracle_text": "Target creature gets +1/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/542/kindled-fury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9371,
+        "iid": 5262,
+        "name": "Kindled Fury",
+        "handler": "manalinkeh_card_kindled_fury",
+        "kind": "card"
+      }
+    },
+    "Predator's Strike": {
+      "oracle": {
+        "oracle_id": "f62e9a9f-9989-4a62-b063-cca32e21fe8b",
+        "name": "Predator's Strike",
+        "oracle_text": "Target creature gets +3/+3 and gains trample until end of turn. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/128/predators-strike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6759,
+        "iid": 7334,
+        "name": "Predator's Strike",
+        "handler": "manalinkeh_card_predators_strike",
+        "kind": "card"
+      }
+    },
+    "Ranger's Guile": {
+      "oracle": {
+        "oracle_id": "694cb93a-bcc5-44b0-a76c-19ae4a4e5e0f",
+        "name": "Ranger's Guile",
+        "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. (It can't be the target of spells or abilities your opponents control.)",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/199/rangers-guile?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12050,
+        "iid": 7665,
+        "name": "Ranger's Guile",
+        "handler": "manalinkeh_card_rangers_guile",
+        "kind": "card"
+      }
+    },
+    "Touch of Moonglove": {
+      "oracle": {
+        "oracle_id": "d3a6bff6-ea85-4e8a-b256-7427d15326b6",
+        "name": "Touch of Moonglove",
+        "oracle_text": "Target creature you control gets +1/+0 and gains deathtouch until end of turn. Whenever a creature dealt damage by that creature dies this turn, its controller loses 2 life. (Any amount of damage a creature with deathtouch deals to a creature is enough to destroy it.)",
+        "mana_cost": "{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/123/touch-of-moonglove?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15239,
+        "iid": 15148,
+        "name": "Touch of Moonglove",
+        "handler": "manalinkeh_card_touch_of_moonglove",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    }
+  }
+}

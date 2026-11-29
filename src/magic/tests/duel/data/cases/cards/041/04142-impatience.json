@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 4142,
+  "card": "Impatience",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 4142,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, if that player didn't cast a spell this turn, this enchantment deals 2 damage to that player.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, if that player didn't cast a spell this turn, this enchantment deals 2 damage to that player.",
+      "variants": [
+        "initial_cast_0",
+        "initial_cast_1",
+        "idle_0",
+        "idle_1",
+        "own_cast_0",
+        "own_cast_1",
+        "other_cast_0",
+        "other_cast_1",
+        "land_0",
+        "land_1",
+        "countered_0",
+        "countered_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

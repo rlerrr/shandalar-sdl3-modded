@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 5217,
+  "card": "Destructive Flow",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5217,
+        "printed_cost": "{B}{R}{G}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player sacrifices a nonbasic land of their choice.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "only_basics_0",
+        "only_basics_1",
+        "one_sided_0",
+        "one_sided_1"
+      ]
+    }
+  ]
+}

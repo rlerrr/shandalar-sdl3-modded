@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Coordinated Assault",
+  "csvid": 13412,
+  "recipes": [
+    {
+      "family": "two_creature_temporary_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "kind": "targeted_pair",
+        "csvid": 13412,
+        "printed_cost": "{R}",
+        "instant": true,
+        "minimum": 0,
+        "maximum": 2,
+        "power": 1,
+        "toughness": 0,
+        "grants": [
+          "First strike"
+        ],
+        "target_controller": "either",
+        "life_gain": 0,
+        "clauses": [
+          "Up to two target creatures each get +1/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)"
+        ]
+      },
+      "oracle_text": "Up to two target creatures each get +1/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)",
+      "variants": [
+        "two_0",
+        "two_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "removed_0",
+        "all_removed_0",
+        "cleanup_0",
+        "replay_0",
+        "foreign_1",
+        "late_entry_0",
+        "return_recast_0",
+        "first_strike_0",
+        "first_strike_1",
+        "expiry_keyword_0",
+        "opponent_targets_0",
+        "hexproof_0",
+        "zero_0",
+        "one_0",
+        "no_creatures_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Oath of the Ancient Wood",
+  "csvid": 13319,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 13319,
+        "printed_cost": "{2}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "countered_entry_0",
+        "unfunded_0",
+        "replay_0",
+        "opposing_target_0",
+        "decline_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "countered_entry_1",
+        "unfunded_1",
+        "replay_1",
+        "opposing_target_1",
+        "decline_1"
+      ],
+      "oracle_text": "Whenever this enchantment or another enchantment you control enters, you may put a +1/+1 counter on target creature."
+    }
+  ]
+}

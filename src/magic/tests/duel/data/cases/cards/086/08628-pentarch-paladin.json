@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Pentarch Paladin",
+  "csvid": 8628,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8628,
+        "mana_cost": "{2}{W}{W}{W}",
+        "mechanism": "flanking_chosen_color_paid_destroy"
+      },
+      "oracle_text": "Flanking (Whenever a creature without flanking blocks this creature, the blocking creature gets -1/-1 until end of turn.)\nAs this creature enters, choose a color.\n{W}{W}, {T}: Destroy target permanent of the chosen color.",
+      "variants": [
+        "destroy_creature_0",
+        "destroy_creature_1",
+        "destroy_enchantment_0",
+        "destroy_enchantment_1",
+        "wrong_color_target_0",
+        "wrong_color_target_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "flanking_0",
+        "flanking_1",
+        "enemy_flanking_0",
+        "enemy_flanking_1",
+        "defend_0",
+        "defend_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

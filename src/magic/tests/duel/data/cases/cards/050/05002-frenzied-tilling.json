@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Frenzied Tilling",
+  "csvid": 5002,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5002,
+        "kind": "basic_search",
+        "printed_cost": "{3}{R}{G}",
+        "normal_mana": [
+          3,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "target_types": [
+          "Land"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target land. Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle."
+        ]
+      },
+      "oracle_text": "Destroy target land. Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "search_0",
+        "search_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "no_match_0",
+        "decline_0",
+        "mana_spend_0"
+      ]
+    }
+  ]
+}

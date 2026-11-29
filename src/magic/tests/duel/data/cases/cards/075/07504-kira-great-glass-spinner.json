@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Kira, Great Glass-Spinner",
+  "csvid": 7504,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 7504,
+        "mana_cost": "{1}{U}{U}",
+        "printed_type": "Legendary Creature — Spirit",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Flying\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability for the first time each turn, counter that spell or ability.\"",
+      "variants": [
+        "self_first_0",
+        "self_first_1",
+        "foe_first_0",
+        "foe_first_1",
+        "ally_first_0",
+        "ally_first_1",
+        "enemy_target_0",
+        "enemy_target_1",
+        "second_0",
+        "second_1",
+        "two_creatures_0",
+        "two_creatures_1",
+        "own_ability_0",
+        "own_ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "next_turn_0",
+        "next_turn_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

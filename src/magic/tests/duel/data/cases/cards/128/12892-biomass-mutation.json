@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Biomass Mutation",
+  "csvid": 12892,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 12892,
+        "source_cost": "{X}{G/U}{G/U}",
+        "whole_clauses": [
+          "Creatures you control have base power and toughness X/X until end of turn."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Creatures you control have base power and toughness X/X until end of turn.",
+      "variants": [
+        "own_x2_0",
+        "green_payment_0",
+        "mixed_payment_0",
+        "x3_0",
+        "late_entry_0",
+        "real_aura_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "human_zero_0",
+        "multiple_vectors_0",
+        "own_x2_1",
+        "green_payment_1",
+        "mixed_payment_1",
+        "x3_1",
+        "late_entry_1",
+        "real_aura_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

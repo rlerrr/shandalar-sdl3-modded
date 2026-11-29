@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Brimaz, King of Oreskos",
+  "csvid": 13674,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13674,
+        "mana_cost": "{1}{W}{W}",
+        "mechanism": "vigilant_attack_block_tokens"
+      },
+      "oracle_text": "Vigilance\nWhenever Brimaz attacks, create a 1/1 white Cat Soldier creature token with vigilance that's attacking.\nWhenever Brimaz blocks a creature, create a 1/1 white Cat Soldier creature token with vigilance that's blocking that creature.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "other_attack_0",
+        "other_attack_1",
+        "other_block_0",
+        "other_block_1",
+        "flying_illegal_0",
+        "flying_illegal_1",
+        "token_vigilance_0",
+        "token_vigilance_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

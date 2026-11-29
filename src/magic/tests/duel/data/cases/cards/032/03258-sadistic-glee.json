@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sadistic Glee",
+  "csvid": 3258,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3258,
+        "source_cost": "{B}",
+        "whole_clauses": [
+          "Enchant creature",
+          "Whenever a creature dies, put a +1/+1 counter on enchanted creature."
+        ],
+        "model": "whole_death_reward_3258"
+      },
+      "oracle_text": "Enchant creature\nWhenever a creature dies, put a +1/+1 counter on enchanted creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

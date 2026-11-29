@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Brilliant Spectrum",
+  "csvid": 15282,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 15282,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Converge — Draw X cards, where X is the number of colors of mana spent to cast this spell. Then discard two cards.",
+      "variants": [
+        "one_color_0",
+        "one_color_1",
+        "two_colors_0",
+        "two_colors_1",
+        "three_colors_0",
+        "three_colors_1",
+        "four_colors_0",
+        "four_colors_1",
+        "old_hand_0",
+        "old_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

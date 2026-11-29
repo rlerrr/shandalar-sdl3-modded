@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Corpse Traders",
+  "csvid": 12333,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12333,
+        "printed_mana": "{3}{B}",
+        "rules": "{2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery."
+      },
+      "oracle_text": "{2}{B}, Sacrifice a creature: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.",
+      "variants": [
+        "self_cost_0",
+        "self_cost_1",
+        "foreign_cost_0",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

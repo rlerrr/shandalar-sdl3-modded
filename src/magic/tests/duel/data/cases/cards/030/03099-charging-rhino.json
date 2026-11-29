@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Charging Rhino",
+  "csvid": 3099,
+  "recipes": [
+    {
+      "family": "single_blocker_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 3099,
+        "mana_cost": "{3}{G}{G}",
+        "printed_type": "Creature — Rhino",
+        "power": 4,
+        "toughness": 4,
+        "max_blockers": 1,
+        "counter_grant": false,
+        "x_entry": false,
+        "damage_counters": false
+      },
+      "oracle_text": "This creature can't be blocked by more than one creature.",
+      "variants": [
+        "single_cap_0",
+        "single_cap_1",
+        "unblocked_0",
+        "unblocked_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "source_defends_0",
+        "source_defends_1",
+        "reentry_0",
+        "reentry_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Cruel Revival",
+  "csvid": 6103,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 6103,
+        "kind": "zombie_destroy",
+        "printed_cost": "{4}{B}",
+        "normal_mana": [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Destroy target non-Zombie creature. It can't be regenerated. Return up to one target Zombie card from your graveyard to your hand."
+        ]
+      },
+      "oracle_text": "Destroy target non-Zombie creature. It can't be regenerated. Return up to one target Zombie card from your graveyard to your hand.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "kindred_0",
+        "zero_0",
+        "no_grave_0",
+        "no_regen_0",
+        "no_regen_1",
+        "regen_control_0",
+        "target_removed_0",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

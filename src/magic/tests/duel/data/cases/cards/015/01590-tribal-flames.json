@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Tribal Flames",
+  "csvid": 1590,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1590,
+        "source_cost": "{1}{R}",
+        "whole_clauses": [
+          "Domain \u2014 Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "Domain \u2014 Tribal Flames deals X damage to any target, where X is the number of basic land types among lands you control.",
+      "variants": [
+        "creature_0",
+        "player_0",
+        "planeswalker_0",
+        "zero_0",
+        "duplicate_0",
+        "dual_0",
+        "opposing_only_0",
+        "lost_target_0",
+        "land_response_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "creature_1",
+        "player_1",
+        "planeswalker_1",
+        "zero_1",
+        "duplicate_1",
+        "dual_1",
+        "opposing_only_1",
+        "lost_target_1",
+        "land_response_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

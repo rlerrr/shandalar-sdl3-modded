@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Otherworldly Journey",
+  "csvid": 7340,
+  "recipes": [
+    {
+      "family": "next_end_step_blink_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7340,
+        "kind": "single_counter",
+        "printed_cost": "{1}{W}",
+        "instant": true,
+        "targeted": true,
+        "target_controller": "any",
+        "minimum": 1,
+        "maximum": 1,
+        "return_control": "owner",
+        "return_when": "beginning_of_next_end_step",
+        "return_counter": 1,
+        "clauses": [
+          "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it."
+        ]
+      },
+      "oracle_text": "Exile target creature. At the beginning of the next end step, return that card to the battlefield under its owner's control with a +1/+1 counter on it.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "borrowed_0",
+        "reset_0",
+        "removed_0",
+        "offturn_0",
+        "opponent_0",
+        "arcane_0",
+        "tokens_0",
+        "fresh_0"
+      ]
+    }
+  ]
+}

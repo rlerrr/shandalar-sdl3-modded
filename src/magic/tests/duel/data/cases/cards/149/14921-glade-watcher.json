@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "Glade Watcher",
+  "csvid": 14921,
+  "recipes": [
+    {
+      "family": "conditional_defender_attack_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14921,
+        "mana_cost": "{1}{G}",
+        "printed_type": "Creature — Elemental",
+        "power": 3,
+        "toughness": 3,
+        "condition": "owned_power_eight_paid_green_until_eot"
+      },
+      "oracle_text": "Defender\nFormidable — {G}: This creature can attack this turn as though it didn't have defender. Activate only if creatures you control have total power 8 or greater.",
+      "variants": [
+        "formidable_0",
+        "formidable_1",
+        "baseline_0",
+        "baseline_1",
+        "source_fresh_0",
+        "source_fresh_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "source_block_0",
+        "source_block_1",
+        "source_reentry_0",
+        "source_reentry_1",
+        "next_turn_0",
+        "next_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "power_seven_0",
+        "power_seven_1",
+        "foe_power_0",
+        "foe_power_1",
+        "threshold_no_payment_0",
+        "threshold_no_payment_1",
+        "short_activation_0",
+        "short_activation_1",
+        "paid_then_power_lost_0",
+        "paid_then_power_lost_1",
+        "growth_threshold_0",
+        "growth_threshold_1",
+        "negative_power_0",
+        "negative_power_1"
+      ]
+    }
+  ]
+}

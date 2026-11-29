@@ -1,0 +1,1522 @@
+{
+  "sources": {
+    "Trade Routes": {
+      "oracle": {
+        "oracle_id": "120fa67e-e5e0-4c23-9a78-d6171d357aee",
+        "name": "Trade Routes",
+        "oracle_text": "{1}: Return target land you control to its owner's hand.\n{1}, Discard a land card: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/108/trade-routes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1175,
+        "iid": 10132,
+        "name": "Trade Routes",
+        "handler": "manalinkeh_card_trade_routes",
+        "kind": "card"
+      }
+    },
+    "Blinking Spirit": {
+      "oracle": {
+        "oracle_id": "a26f6958-9bc8-46f8-8ca7-7f55098e1291",
+        "name": "Blinking Spirit",
+        "oracle_text": "{0}: Return this creature to its owner's hand.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Spirit",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/8/blinking-spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1499,
+        "iid": 1090,
+        "name": "Blinking Spirit",
+        "handler": "manalinkeh_card_blinking_spirit",
+        "kind": "card"
+      }
+    },
+    "Waterfront Bouncer": {
+      "oracle": {
+        "oracle_id": "b53a8cde-494c-43d0-8d08-7bdfe2e84064",
+        "name": "Waterfront Bouncer",
+        "oracle_text": "{U}, {T}, Discard a card: Return target creature to its owner's hand.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Merfolk Spellshaper",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/102/waterfront-bouncer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4655,
+        "iid": 10859,
+        "name": "Waterfront Bouncer",
+        "handler": "manalinkeh_card_waterfront_bouncer",
+        "kind": "card"
+      }
+    },
+    "Seal of Removal": {
+      "oracle": {
+        "oracle_id": "f0801029-bcf7-4bdb-84bf-e88dcaa9dc03",
+        "name": "Seal of Removal",
+        "oracle_text": "Sacrifice this enchantment: Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/269/seal-of-removal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4758,
+        "iid": 8397,
+        "name": "Seal of Removal",
+        "handler": "manalinkeh_card_seal_of_removal",
+        "kind": "card"
+      }
+    },
+    "Riptide Laboratory": {
+      "oracle": {
+        "oracle_id": "444d50dd-a44a-42db-bbf6-d0978e3bd6a3",
+        "name": "Riptide Laboratory",
+        "oracle_text": "{T}: Add {C}.\n{1}{U}, {T}: Return target Wizard you control to its owner's hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh2/303/riptide-laboratory?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6239,
+        "iid": 7975,
+        "name": "Riptide Laboratory",
+        "handler": "manalinkeh_card_riptide_laboratory",
+        "kind": "card"
+      }
+    },
+    "Crystal Shard": {
+      "oracle": {
+        "oracle_id": "cd8ccb10-a2c8-4a84-aa41-6ce6018f9bb7",
+        "name": "Crystal Shard",
+        "oracle_text": "{3}, {T} or {U}, {T}: Return target creature to its owner's hand unless its controller pays {1}.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/159/crystal-shard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6643,
+        "iid": 2125,
+        "name": "Crystal Shard",
+        "handler": "manalinkeh_card_crystal_shard",
+        "kind": "card"
+      }
+    },
+    "Karakas": {
+      "oracle": {
+        "oracle_id": "59119143-c0fa-49dd-adf0-e2fd3029c48b",
+        "name": "Karakas",
+        "oracle_text": "{T}: Add {W}.\n{T}: Return target legendary creature to its owner's hand.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/244/karakas?utm_source=api"
+      },
+      "registry": {
+        "csvid": 694,
+        "iid": 5152,
+        "name": "Karakas",
+        "handler": "manalinkeh_card_karakas",
+        "kind": "card"
+      }
+    },
+    "Time Elemental": {
+      "oracle": {
+        "oracle_id": "d89075a3-4413-4796-a055-eef51fddb7f3",
+        "name": "Time Elemental",
+        "oracle_text": "When this creature attacks or blocks, at end of combat, sacrifice it and it deals 5 damage to you.\n{2}{U}{U}, {T}: Return target permanent that isn't enchanted to its owner's hand.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me1/53/time-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 817,
+        "iid": 10023,
+        "name": "Time Elemental",
+        "handler": "manalinkeh_card_time_elemental",
+        "kind": "card"
+      }
+    },
+    "Freyalise's Charm": {
+      "oracle": {
+        "oracle_id": "e0d638d2-2c5b-415c-95e7-74bf8d88794f",
+        "name": "Freyalise's Charm",
+        "oracle_text": "Whenever an opponent casts a black spell, you may pay {G}{G}. If you do, you draw a card.\n{G}{G}: Return this enchantment to its owner's hand.",
+        "mana_cost": "{G}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ice/240/freyalises-charm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1936,
+        "iid": 12712,
+        "name": "Freyalise's Charm",
+        "handler": "manalinkeh_card_freyalises_charm",
+        "kind": "card"
+      }
+    },
+    "Snow Hound": {
+      "oracle": {
+        "oracle_id": "2fe8512f-826c-400d-ba6d-1de4f315b617",
+        "name": "Snow Hound",
+        "oracle_text": "{1}, {T}: Return this creature and target green or blue creature you control to their owner's hand.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Dog",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ice/53/snow-hound?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2099,
+        "iid": 14719,
+        "name": "Snow Hound",
+        "handler": "manalinkeh_card_snow_hound",
+        "kind": "card"
+      }
+    },
+    "Phelddagrif": {
+      "oracle": {
+        "oracle_id": "d0e99535-0ea0-4aa5-99f5-6c5255b27c38",
+        "name": "Phelddagrif",
+        "oracle_text": "{G}: Phelddagrif gains trample until end of turn. Target opponent creates a 1/1 green Hippo creature token.\n{W}: Phelddagrif gains flying until end of turn. Target opponent gains 2 life.\n{U}: Return Phelddagrif to its owner's hand. Target opponent may draw a card.",
+        "mana_cost": "{1}{G}{W}{U}",
+        "type_line": "Legendary Creature — Phelddagrif",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "U",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me1/150/phelddagrif?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2328,
+        "iid": 7136,
+        "name": "Phelddagrif",
+        "handler": "manalinkeh_card_phelddagrif",
+        "kind": "card"
+      }
+    },
+    "Flooded Shoreline": {
+      "oracle": {
+        "oracle_id": "01fd889f-1839-44b9-b936-0e62c8f8a730",
+        "name": "Flooded Shoreline",
+        "oracle_text": "{U}{U}, Return two Islands you control to their owner's hand: Return target creature to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/32/flooded-shoreline?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2707,
+        "iid": 3534,
+        "name": "Flooded Shoreline",
+        "handler": "manalinkeh_card_flooded_shoreline",
+        "kind": "card"
+      }
+    },
+    "Flickering Ward": {
+      "oracle": {
+        "oracle_id": "3e2ae59a-40a1-46ca-8f24-3231ebd4e4eb",
+        "name": "Flickering Ward",
+        "oracle_text": "Enchant creature\nAs this Aura enters, choose a color.\nEnchanted creature has protection from the chosen color. This effect doesn't remove this Aura.\n{W}: Return this Aura to its owner's hand.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soc/109/flickering-ward?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3147,
+        "iid": 3521,
+        "name": "Flickering Ward",
+        "handler": "manalinkeh_card_flickering_ward",
+        "kind": "card"
+      }
+    },
+    "Hibernation Sliver": {
+      "oracle": {
+        "oracle_id": "edb8a6d6-9e25-4048-a842-e854eece42c2",
+        "name": "Hibernation Sliver",
+        "oracle_text": "All Slivers have \"Pay 2 life: Return this permanent to its owner's hand.\"",
+        "mana_cost": "{U}{B}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/925/hibernation-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3381,
+        "iid": 4533,
+        "name": "Hibernation Sliver",
+        "handler": "manalinkeh_card_hybernating_sliver",
+        "kind": "card"
+      }
+    },
+    "Erratic Portal": {
+      "oracle": {
+        "oracle_id": "4a85cd7e-625b-4043-b7f1-999def26eb36",
+        "name": "Erratic Portal",
+        "oracle_text": "{1}, {T}: Return target creature to its owner's hand unless its controller pays {1}.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/222/erratic-portal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3488,
+        "iid": 3114,
+        "name": "Erratic Portal",
+        "handler": "manalinkeh_card_erratic_portal",
+        "kind": "card"
+      }
+    },
+    "Shackles": {
+      "oracle": {
+        "oracle_id": "05861ff2-ec85-43d1-b641-c5d2da819c03",
+        "name": "Shackles",
+        "oracle_text": "Enchant creature\nEnchanted creature doesn't untap during its controller's untap step.\n{W}: Return this Aura to its owner's hand.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/26/shackles?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3556,
+        "iid": 8554,
+        "name": "Shackles",
+        "handler": "manalinkeh_card_shackles",
+        "kind": "card"
+      }
+    },
+    "Barrin, Master Wizard": {
+      "oracle": {
+        "oracle_id": "8c6d6684-1943-4af3-98da-951604193911",
+        "name": "Barrin, Master Wizard",
+        "oracle_text": "{2}, Sacrifice a permanent: Return target creature to its owner's hand.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/63/barrin-master-wizard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3703,
+        "iid": 877,
+        "name": "Barrin, Master Wizard",
+        "handler": "manalinkeh_card_barrin_master_wizard",
+        "kind": "card"
+      }
+    },
+    "Wizard Mentor": {
+      "oracle": {
+        "oracle_id": "a1fb1b77-a49f-4447-bbe0-156407f192e2",
+        "name": "Wizard Mentor",
+        "oracle_text": "{T}: Return this creature and target creature you control to their owner's hand.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/112/wizard-mentor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3961,
+        "iid": 11050,
+        "name": "Wizard Mentor",
+        "handler": "manalinkeh_card_wizard_mentor",
+        "kind": "card"
+      }
+    },
+    "Lady Sun": {
+      "oracle": {
+        "oracle_id": "dcc363a7-652d-4d2b-9081-3e5735120f21",
+        "name": "Lady Sun",
+        "oracle_text": "{T}: Return Lady Sun and another target creature to their owners' hands. Activate only during your turn, before attackers are declared.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Creature — Human Advisor",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ptk/45/lady-sun?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4248,
+        "iid": 5446,
+        "name": "Lady Sun",
+        "handler": "manalinkeh_card_lady_sun",
+        "kind": "card"
+      }
+    },
+    "Darting Merfolk": {
+      "oracle": {
+        "oracle_id": "2f33e684-a4e4-4528-9a20-3df902bc2cde",
+        "name": "Darting Merfolk",
+        "oracle_text": "{U}: Return this creature to its owner's hand.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Merfolk",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mmq/72/darting-merfolk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4446,
+        "iid": 12188,
+        "name": "Darting Merfolk",
+        "handler": "manalinkeh_card_lantern_spirit",
+        "kind": "card"
+      }
+    },
+    "Alexi, Zephyr Mage": {
+      "oracle": {
+        "oracle_id": "3f60de36-ed63-4d08-a012-fc16e91da46d",
+        "name": "Alexi, Zephyr Mage",
+        "oracle_text": "{X}{U}, {T}, Discard two cards: Return X target creatures to their owners' hands.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Legendary Creature — Human Spellshaper",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/pcy/28/alexi-zephyr-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4794,
+        "iid": 353,
+        "name": "Alexi, Zephyr Mage",
+        "handler": "manalinkeh_card_alexi_zephyr_mage",
+        "kind": "card"
+      }
+    },
+    "Dispersing Orb": {
+      "oracle": {
+        "oracle_id": "dabc4ba1-3f90-4cea-a737-d41537cce729",
+        "name": "Dispersing Orb",
+        "oracle_text": "{3}{U}, Sacrifice a permanent: Return target permanent to its owner's hand.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/80/dispersing-orb?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6118,
+        "iid": 2592,
+        "name": "Dispersing Orb",
+        "handler": "manalinkeh_card_dispersing_orb",
+        "kind": "card"
+      }
+    },
+    "Suncrusher": {
+      "oracle": {
+        "oracle_id": "4e81ead0-df8b-4d9d-b1cb-d1d9dc503d4c",
+        "name": "Suncrusher",
+        "oracle_text": "Sunburst (This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.)\n{4}, {T}, Remove a +1/+1 counter from this creature: Destroy target creature.\n{2}, Remove a +1/+1 counter from this creature: Return this creature to its owner's hand.",
+        "mana_cost": "{9}",
+        "type_line": "Artifact Creature — Construct",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Sunburst"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 9.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5dn/159/suncrusher?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7133,
+        "iid": 9519,
+        "name": "Suncrusher",
+        "handler": "manalinkeh_card_suncrusher",
+        "kind": "card"
+      }
+    },
+    "Vedalken Mastermind": {
+      "oracle": {
+        "oracle_id": "1ba85537-6dc2-459e-8850-619b41c0a881",
+        "name": "Vedalken Mastermind",
+        "oracle_text": "{U}, {T}: Return target permanent you control to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Creature — Vedalken Wizard",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/123/vedalken-mastermind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7146,
+        "iid": 10497,
+        "name": "Vedalken Mastermind",
+        "handler": "manalinkeh_card_vedalken_mastermind",
+        "kind": "card"
+      }
+    },
+    "Oboro, Palace in the Clouds": {
+      "oracle": {
+        "oracle_id": "645fb11b-d684-4bec-8532-8fa97e8f7b28",
+        "name": "Oboro, Palace in the Clouds",
+        "oracle_text": "{T}: Add {U}.\n{1}: Return Oboro to its owner's hand.",
+        "mana_cost": "",
+        "type_line": "Legendary Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/164/oboro-palace-in-the-clouds?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7707,
+        "iid": 6771,
+        "name": "Oboro, Palace in the Clouds",
+        "handler": "manalinkeh_card_oboro_palace_in_the_clouds",
+        "kind": "card"
+      }
+    },
+    "Heidar, Rimewind Master": {
+      "oracle": {
+        "oracle_id": "58ac4cce-506e-4d6e-a19c-0e875fbfcd81",
+        "name": "Heidar, Rimewind Master",
+        "oracle_text": "{2}, {T}: Return target permanent to its owner's hand. Activate only if you control four or more snow permanents.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/csp/36/heidar-rimewind-master?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8382,
+        "iid": 4469,
+        "name": "Heidar, Rimewind Master",
+        "handler": "manalinkeh_card_heidar_rimewind_master",
+        "kind": "card"
+      }
+    },
+    "Linessa, Zephyr Mage": {
+      "oracle": {
+        "oracle_id": "64337db7-a66b-42c5-89fd-c9dfc203c0dd",
+        "name": "Linessa, Zephyr Mage",
+        "oracle_text": "{X}{U}{U}, {T}: Return target creature with mana value X to its owner's hand.\nGrandeur — Discard another card named Linessa, Zephyr Mage: Target player returns a creature they control to its owner's hand, then repeats this process for an artifact, an enchantment, and a land.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Legendary Creature — Human Wizard",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Grandeur"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fut/51/linessa-zephyr-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8958,
+        "iid": 5629,
+        "name": "Linessa, Zephyr Mage",
+        "handler": "manalinkeh_card_lynessa_zephyr_mage",
+        "kind": "card"
+      }
+    },
+    "Banishing Knack": {
+      "oracle": {
+        "oracle_id": "6f23621e-eceb-402e-a8d3-8e2b734762b3",
+        "name": "Banishing Knack",
+        "oracle_text": "Until end of turn, target creature gains \"{T}: Return target nonland permanent to its owner's hand.\"",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/17/banishing-knack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9738,
+        "iid": 844,
+        "name": "Banishing Knack",
+        "handler": "manalinkeh_card_retraction_helix",
+        "kind": "card"
+      }
+    },
+    "Neurok Replica": {
+      "oracle": {
+        "oracle_id": "de8cdbd4-d8f7-4ce8-a69b-6d2020beff63",
+        "name": "Neurok Replica",
+        "oracle_text": "{1}{U}, Sacrifice this creature: Return target creature to its owner's hand.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Wizard",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddu/59/neurok-replica?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11322,
+        "iid": 6578,
+        "name": "Neurok Replica",
+        "handler": "manalinkeh_card_neurok_replica",
+        "kind": "card"
+      }
+    },
+    "Etherium-Horn Sorcerer": {
+      "oracle": {
+        "oracle_id": "01afb7a1-6427-4bb6-935a-613e9bda9de3",
+        "name": "Etherium-Horn Sorcerer",
+        "oracle_text": "{1}{U}{R}: Return this creature to its owner's hand.\nCascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order.)",
+        "mana_cost": "{4}{U}{R}",
+        "type_line": "Artifact Creature — Minotaur Wizard Sorcerer",
+        "power": "3",
+        "toughness": "6",
+        "keywords": [
+          "Cascade"
+        ],
+        "colors": [
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/171/etherium-horn-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12522,
+        "iid": 3148,
+        "name": "Etherium-Horn Sorcerer",
+        "handler": "manalinkeh_card_etherium_horn_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Retraction Helix": {
+      "oracle": {
+        "oracle_id": "2707f9f4-2b80-47ac-af0a-99fc53af94bf",
+        "name": "Retraction Helix",
+        "oracle_text": "Until end of turn, target creature gains \"{T}: Return target nonland permanent to its owner's hand.\"",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/71/retraction-helix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13791,
+        "iid": 7878,
+        "name": "Retraction Helix",
+        "handler": "manalinkeh_card_retraction_helix",
+        "kind": "card"
+      }
+    },
+    "Decoction Module": {
+      "oracle": {
+        "oracle_id": "1daba4f6-2a7d-426a-97d1-0298a7100c45",
+        "name": "Decoction Module",
+        "oracle_text": "Whenever a creature you control enters, you get {E} (an energy counter).\n{4}, {T}: Return target creature you control to its owner's hand.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/205/decoction-module?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16340,
+        "iid": 16428,
+        "name": "Decoction Module",
+        "handler": "manalinkeh_card_decoction_module",
+        "kind": "card"
+      }
+    },
+    "Galecaster Colossus": {
+      "oracle": {
+        "oracle_id": "d8379d8f-df17-4473-938d-7ac198d17980",
+        "name": "Galecaster Colossus",
+        "oracle_text": "Tap an untapped Wizard you control: Return target nonland permanent you don't control to its owner's hand.",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Creature — Giant Wizard",
+        "power": "5",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/10/galecaster-colossus?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17298,
+        "iid": 17393,
+        "name": "Galecaster Colossus",
+        "handler": "manalinkeh_card_galecaster_colossus",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Icy Manipulator": {
+      "oracle": {
+        "oracle_id": "3608f1f7-8dc5-4dd1-ae91-c830e1de9529",
+        "name": "Icy Manipulator",
+        "oracle_text": "{1}, {T}: Tap target artifact, creature, or land.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/225/icy-manipulator?utm_source=api"
+      },
+      "registry": {
+        "csvid": 119,
+        "iid": 4775,
+        "name": "Icy Manipulator",
+        "handler": "manalinkeh_card_icy_manipulator",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature — Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Scathe Zombies": {
+      "oracle": {
+        "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+        "name": "Scathe Zombies",
+        "oracle_text": "",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/175/scathe-zombies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 214,
+        "iid": 8302,
+        "name": "Scathe Zombies",
+        "handler": "card_scathe_zombies",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Merfolk of the Pearl Trident": {
+      "oracle": {
+        "oracle_id": "218d9277-c179-4de3-9c7f-79b5a6d4fa38",
+        "name": "Merfolk of the Pearl Trident",
+        "oracle_text": "",
+        "mana_cost": "{U}",
+        "type_line": "Creature — Merfolk",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/60/merfolk-of-the-pearl-trident?utm_source=api"
+      },
+      "registry": {
+        "csvid": 160,
+        "iid": 6055,
+        "name": "Merfolk of the Pearl Trident",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hippo": {
+      "oracle": {
+        "oracle_id": "c0751938-a8c6-4b27-b8ac-88aa70516721",
+        "name": "Hippo",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Hippo",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/takh/22/hippo?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18758,
+        "iid": 4579,
+        "name": "Hippo",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Snow-Covered Island": {
+      "oracle": {
+        "oracle_id": "5b2460a5-6ae5-4cad-ba94-1a9e98e6e4c0",
+        "name": "Snow-Covered Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Snow Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/khm/278/snow-covered-island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2101,
+        "iid": 11400,
+        "name": "Snow-Covered Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Sliver Construct": {
+      "oracle": {
+        "oracle_id": "7d592d5b-95cf-4416-9ade-1c23a8ba01d1",
+        "name": "Sliver Construct",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Sliver Construct",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/218/sliver-construct?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13337,
+        "iid": 8922,
+        "name": "Sliver Construct",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Trade Routes": {
+      "oracle": {
+        "oracle_id": "120fa67e-e5e0-4c23-9a78-d6171d357aee",
+        "name": "Trade Routes",
+        "oracle_text": "{1}: Return target land you control to its owner's hand.\n{1}, Discard a land card: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/108/trade-routes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1175,
+        "iid": 10132,
+        "name": "Trade Routes",
+        "handler": "manalinkeh_card_trade_routes",
+        "kind": "card"
+      }
+    },
+    "Pacifism": {
+      "oracle": {
+        "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "name": "Pacifism",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+      },
+      "registry": {
+        "csvid": 968,
+        "iid": 6961,
+        "name": "Pacifism",
+        "handler": "manalinkeh_card_pacifism",
+        "kind": "card"
+      }
+    },
+    "Shivan Dragon": {
+      "oracle": {
+        "oracle_id": "711eea87-0fa3-46e0-a42b-fa5a86455f04",
+        "name": "Shivan Dragon",
+        "oracle_text": "Flying\n{R}: This creature gets +1/+0 until end of turn.",
+        "mana_cost": "{4}{R}{R}",
+        "type_line": "Creature — Dragon",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/763/shivan-dragon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 224,
+        "iid": 8648,
+        "name": "Shivan Dragon",
+        "handler": "manalinkeh_card_furnace_whelp",
+        "kind": "card"
+      }
+    }
+  }
+}

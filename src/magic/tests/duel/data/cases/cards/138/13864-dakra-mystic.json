@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Dakra Mystic",
+  "csvid": 13864,
+  "recipes": [
+    {
+      "family": "activated_draw_selection_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13864,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "{U}, {T}: Each player reveals the top card of their library. You may put the revealed cards into their owners' graveyards. If you don't, each player draws a card.",
+      "variants": [
+        "mill_0",
+        "mill_1",
+        "draw_0",
+        "draw_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_fee_0",
+        "short_fee_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

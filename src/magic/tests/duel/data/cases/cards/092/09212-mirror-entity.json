@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Mirror Entity",
+  "csvid": 9212,
+  "recipes": [
+    {
+      "family": "creature_base_characteristic_overrides",
+      "version": 2,
+      "params": {
+        "csvid": 9212,
+        "source_cost": "{2}{W}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types."
+        ],
+        "model": "real_paid_creature_base_characteristic_overrides"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\n{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types.",
+      "variants": [
+        "own_x2_0",
+        "x1_0",
+        "x3_0",
+        "real_counter_0",
+        "late_entry_0",
+        "repeat_x_0",
+        "source_leaves_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "human_zero_0",
+        "own_x2_1",
+        "x1_1",
+        "x3_1",
+        "real_counter_1",
+        "late_entry_1",
+        "repeat_x_1",
+        "source_leaves_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

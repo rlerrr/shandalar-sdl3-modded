@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 7017,
+  "card": "Blasting Station",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7017,
+        "printed_cost": "{3}"
+      },
+      "oracle_text": "{T}, Sacrifice a creature: This artifact deals 1 damage to any target.\nWhenever a creature enters, you may untap this artifact.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "no_resource_0",
+        "entry_own_0",
+        "entry_foe_0",
+        "decline_untap_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "no_resource_1",
+        "entry_own_1",
+        "entry_foe_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

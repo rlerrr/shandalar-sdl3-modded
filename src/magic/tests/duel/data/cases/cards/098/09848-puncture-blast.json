@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "card": "Puncture Blast",
+  "csvid": 9848,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9848,
+        "kind": "wither",
+        "printed_cost": "{2}{R}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              2,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 3.0,
+        "amount": 3,
+        "target_type": "any",
+        "clauses": [
+          "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nPuncture Blast deals 3 damage to any target."
+        ]
+      },
+      "oracle_text": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nPuncture Blast deals 3 damage to any target.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "paid_1",
+        "player_0",
+        "walker_0",
+        "indestructible_0",
+        "zero_toughness_0",
+        "plus_cancel_0",
+        "cleanup_0",
+        "foreign_lethal_0",
+        "own_target_0"
+      ]
+    }
+  ]
+}

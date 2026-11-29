@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 6898,
+  "card": "Greater Harvester",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 6898,
+        "printed_cost": "{2}{B}{B}{B}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice a permanent.\nWhenever this creature deals combat damage to a player, that player sacrifices two permanents of their choice.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "other_0",
+        "other_1",
+        "hit_0",
+        "hit_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

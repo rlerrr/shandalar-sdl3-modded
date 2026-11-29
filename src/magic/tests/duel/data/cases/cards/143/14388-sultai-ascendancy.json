@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Sultai Ascendancy",
+  "csvid": 14388,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 14388,
+        "cost": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of your upkeep, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+      "variants": [
+        "mill_both_0",
+        "mill_both_1",
+        "mill_second_0",
+        "mill_second_1",
+        "short_0",
+        "short_1",
+        "empty_0",
+        "empty_1",
+        "reverse_0",
+        "foe_upkeep_0",
+        "foe_upkeep_1"
+      ]
+    }
+  ]
+}

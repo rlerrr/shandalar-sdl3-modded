@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Chain Reaction",
+  "csvid": 10742,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 10742,
+        "kind": "creature_count",
+        "mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield."
+        ]
+      },
+      "oracle_text": "Chain Reaction deals X damage to each creature, where X is the number of creatures on the battlefield.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "gain_tokens_0",
+        "gain_tokens_1",
+        "lose_creature_0",
+        "lose_creature_1"
+      ]
+    }
+  ]
+}

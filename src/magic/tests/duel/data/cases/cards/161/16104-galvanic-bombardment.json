@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Galvanic Bombardment",
+  "csvid": 16104,
+  "recipes": [
+    {
+      "family": "public_count_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 16104,
+        "kind": "own_named",
+        "printed_cost": "{R}",
+        "mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_scope": "creature",
+        "clauses": [
+          "Galvanic Bombardment deals X damage to target creature, where X is 2 plus the number of cards named Galvanic Bombardment in your graveyard."
+        ]
+      },
+      "oracle_text": "Galvanic Bombardment deals X damage to target creature, where X is 2 plus the number of cards named Galvanic Bombardment in your graveyard.",
+      "variants": [
+        "effect_1",
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "count_down_0",
+        "prevention_0",
+        "own_target_0",
+        "opponent_only_0",
+        "repeat_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "lethal_0"
+      ]
+    }
+  ]
+}

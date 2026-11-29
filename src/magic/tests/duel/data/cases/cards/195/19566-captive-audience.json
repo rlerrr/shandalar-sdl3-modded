@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Captive Audience",
+  "csvid": 19566,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 19566,
+        "mana_cost": "{5}{B}{R}"
+      },
+      "oracle_text": "This enchantment enters under the control of an opponent of your choice.\nAt the beginning of your upkeep, choose one that hasn't been chosen —\n• Your life total becomes 4.\n• Discard your hand.\n• Each opponent creates five 2/2 black Zombie creature tokens.",
+      "variants": [
+        "life_0",
+        "life_1",
+        "discard_0",
+        "discard_1",
+        "zombies_0",
+        "zombies_1",
+        "three_modes_0",
+        "three_modes_1"
+      ]
+    }
+  ]
+}

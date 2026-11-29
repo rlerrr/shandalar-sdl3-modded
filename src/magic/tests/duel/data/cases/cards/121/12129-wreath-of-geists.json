@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Wreath of Geists",
+  "csvid": 12129,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 12129,
+        "printed_cost": "{G}",
+        "model": "own_graveyard_creatures"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "no_grave_0",
+        "two_creatures_0",
+        "foreign_grave_0",
+        "noncreature_grave_0",
+        "artifact_creature_0",
+        "creature_dies_0",
+        "foreign_creature_dies_0",
+        "player_hit_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "no_grave_1",
+        "two_creatures_1",
+        "foreign_grave_1",
+        "noncreature_grave_1",
+        "artifact_creature_1",
+        "creature_dies_1",
+        "foreign_creature_dies_1",
+        "player_hit_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +X/+X, where X is the number of creature cards in your graveyard."
+    }
+  ]
+}

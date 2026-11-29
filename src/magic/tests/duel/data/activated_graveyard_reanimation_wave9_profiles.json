@@ -1,0 +1,2133 @@
+{
+  "sources": {
+    "Apprentice Necromancer": {
+      "oracle": {
+        "oracle_id": "d1a6aa5f-2ad6-4bc7-82f0-4262f66af730",
+        "name": "Apprentice Necromancer",
+        "oracle_text": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield. That creature gains haste. At the beginning of the next end step, sacrifice it.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/84/apprentice-necromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4092,
+        "iid": 507,
+        "name": "Apprentice Necromancer",
+        "handler": "manalinkeh_card_apprentice_necromancer",
+        "kind": "card"
+      }
+    },
+    "Daretti, Scrap Savant": {
+      "oracle": {
+        "oracle_id": "ea9f4de3-fc35-435a-8dff-a5657d14a9bd",
+        "name": "Daretti, Scrap Savant",
+        "oracle_text": "+2: Discard up to two cards, then draw that many cards.\n−2: Sacrifice an artifact. If you do, return target artifact card from your graveyard to the battlefield.\n−10: You get an emblem with \"Whenever an artifact is put into your graveyard from the battlefield, return that card to the battlefield at the beginning of the next end step.\"\nDaretti, Scrap Savant can be your commander.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Legendary Planeswalker — Daretti",
+        "loyalty": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/213/daretti-scrap-savant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14451,
+        "iid": 2213,
+        "name": "Daretti, Scrap Savant",
+        "handler": "manalinkeh_card_daretti_scrap_savant",
+        "kind": "card"
+      }
+    },
+    "Proclamation of Rebirth": {
+      "oracle": {
+        "oracle_id": "e1e5592c-3605-4069-89d0-b462dec83516",
+        "name": "Proclamation of Rebirth",
+        "oracle_text": "Return up to three target creature cards with mana value 1 or less from your graveyard to the battlefield.\nForecast — {5}{W}, Reveal this card from your hand: Return target creature card with mana value 1 or less from your graveyard to the battlefield. (Activate only during your upkeep and only once each turn.)",
+        "mana_cost": "{2}{W}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Forecast"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/15/proclamation-of-rebirth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8259,
+        "iid": 7401,
+        "name": "Proclamation of Rebirth",
+        "handler": "manalinkeh_card_proclamation_of_rebirth",
+        "kind": "card"
+      }
+    },
+    "Reassembling Skeleton": {
+      "oracle": {
+        "oracle_id": "9dbc3530-b278-4c8d-b2cc-a09dfac9d5e5",
+        "name": "Reassembling Skeleton",
+        "oracle_text": "{1}{B}: Return this card from your graveyard to the battlefield tapped.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Skeleton Warrior",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/195/reassembling-skeleton?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11165,
+        "iid": 7741,
+        "name": "Reassembling Skeleton",
+        "handler": "manalinkeh_card_reassembling_skeleton",
+        "kind": "card"
+      }
+    },
+    "Recurring Nightmare": {
+      "oracle": {
+        "oracle_id": "a6708b11-1bcd-4208-a967-fe91f2e3313c",
+        "name": "Recurring Nightmare",
+        "oracle_text": "Sacrifice a creature, Return this enchantment to its owner's hand: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/113/recurring-nightmare?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3546,
+        "iid": 7768,
+        "name": "Recurring Nightmare",
+        "handler": "manalinkeh_card_recurring_nightmare",
+        "kind": "card"
+      }
+    },
+    "Sedris, the Traitor King": {
+      "oracle": {
+        "oracle_id": "48054407-b5e1-431c-ad03-c12a31d0d9a8",
+        "name": "Sedris, the Traitor King",
+        "oracle_text": "Each creature card in your graveyard has unearth {2}{B}. ({2}{B}: Return the card to the battlefield. The creature gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "mana_cost": "{3}{U}{B}{R}",
+        "type_line": "Legendary Creature — Zombie Warrior",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "R",
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/274/sedris-the-traitor-king?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10058,
+        "iid": 8434,
+        "name": "Sedris, the Traitor King",
+        "handler": "manalinkeh_card_sedris_the_traitor_king",
+        "kind": "card"
+      }
+    },
+    "Bloodsoaked Champion": {
+      "oracle": {
+        "oracle_id": "cad09970-14c8-4d80-82fe-6c855efb0191",
+        "name": "Bloodsoaked Champion",
+        "oracle_text": "This creature can't block.\nRaid — {1}{B}: Return this card from your graveyard to the battlefield. Activate only if you attacked this turn.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/740/bloodsoaked-champion?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14233,
+        "iid": 1156,
+        "name": "Bloodsoaked Champion",
+        "handler": "manalinkeh_card_bloodsoaked_champion",
+        "kind": "card"
+      }
+    },
+    "Champion of Stray Souls": {
+      "oracle": {
+        "oracle_id": "4edbaac4-dcb3-40b4-abd7-ff2683bd366d",
+        "name": "Champion of Stray Souls",
+        "oracle_text": "{3}{B}{B}, {T}, Sacrifice X other creatures: Return X target creature cards from your graveyard to the battlefield.\n{5}{B}{B}: Put this card from your graveyard on top of your library.",
+        "mana_cost": "{4}{B}{B}",
+        "type_line": "Creature — Skeleton Warrior",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c19/109/champion-of-stray-souls?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13675,
+        "iid": 1635,
+        "name": "Champion of Stray Souls",
+        "handler": "manalinkeh_card_champion_of_stray_souls",
+        "kind": "card"
+      }
+    },
+    "Chronosavant": {
+      "oracle": {
+        "oracle_id": "969c9864-f78b-46b2-b35b-c9adaf355c2d",
+        "name": "Chronosavant",
+        "oracle_text": "{1}{W}: Return this card from your graveyard to the battlefield tapped. You skip your next turn.",
+        "mana_cost": "{5}{W}",
+        "type_line": "Creature — Giant",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsp/9/chronosavant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8503,
+        "iid": 1739,
+        "name": "Chronosavant",
+        "handler": "manalinkeh_card_chronosavant",
+        "kind": "card"
+      }
+    },
+    "Doomed Necromancer": {
+      "oracle": {
+        "oracle_id": "155422a0-a0cd-4399-8ed9-fa68ac2c80a6",
+        "name": "Doomed Necromancer",
+        "oracle_text": "{B}, {T}, Sacrifice this creature: Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Human Cleric Mercenary",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/afc/98/doomed-necromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6122,
+        "iid": 2640,
+        "name": "Doomed Necromancer",
+        "handler": "manalinkeh_card_doomed_necromancer",
+        "kind": "card"
+      }
+    },
+    "Dreams of the Dead": {
+      "oracle": {
+        "oracle_id": "3b6cf935-3b99-4371-a797-6f40b89adeeb",
+        "name": "Dreams of the Dead",
+        "oracle_text": "{1}{U}: Return target white or black creature card from your graveyard to the battlefield. That creature gains \"Cumulative upkeep {2}.\" If the creature would leave the battlefield, exile it instead of putting it anywhere else. (At the beginning of its controller's upkeep, that player puts an age counter on it, then sacrifices it unless they pay its upkeep cost for each age counter on it.)",
+        "mana_cost": "{3}{U}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/46/dreams-of-the-dead?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1903,
+        "iid": 2746,
+        "name": "Dreams of the Dead",
+        "handler": "manalinkeh_card_dreams_of_the_dead",
+        "kind": "card"
+      }
+    },
+    "Evershrike": {
+      "oracle": {
+        "oracle_id": "9f148f1f-53c5-477d-ba91-a2415db65adf",
+        "name": "Evershrike",
+        "oracle_text": "Flying\nThis creature gets +2/+2 for each Aura attached to it.\n{X}{W/B}{W/B}: Return this card from your graveyard to the battlefield. You may put an Aura card with mana value X or less from your hand onto the battlefield attached to it. If you don't, exile this creature.",
+        "mana_cost": "{3}{W/B}{W/B}",
+        "type_line": "Creature — Elemental Spirit",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eve/88/evershrike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9779,
+        "iid": 3166,
+        "name": "Evershrike",
+        "handler": "manalinkeh_card_evershrike",
+        "kind": "card"
+      }
+    },
+    "Hell's Caretaker": {
+      "oracle": {
+        "oracle_id": "2f0d797e-d897-453d-92b6-a90e1a548dc5",
+        "name": "Hell's Caretaker",
+        "oracle_text": "{T}, Sacrifice a creature: Return target creature card from your graveyard to the battlefield. Activate only during your upkeep.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Horror",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/92/hells-caretaker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 670,
+        "iid": 4482,
+        "name": "Hell's Caretaker",
+        "handler": "manalinkeh_card_hells_caretaker",
+        "kind": "card"
+      }
+    },
+    "Kathari Bomber": {
+      "oracle": {
+        "oracle_id": "1ad39f85-799a-42ae-852c-9117d689fe65",
+        "name": "Kathari Bomber",
+        "oracle_text": "Flying\nWhen this creature deals combat damage to a player, create two 1/1 red Goblin creature tokens and sacrifice this creature.\nUnearth {3}{B}{R} ({3}{B}{R}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Creature — Bird Shaman",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Unearth"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/172/kathari-bomber?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10297,
+        "iid": 5176,
+        "name": "Kathari Bomber",
+        "handler": "manalinkeh_card_kathari_bomber",
+        "kind": "card"
+      }
+    },
+    "Kuldotha Phoenix": {
+      "oracle": {
+        "oracle_id": "884260cf-b3f3-43a4-82b6-4f6a0b19cc75",
+        "name": "Kuldotha Phoenix",
+        "oracle_text": "Flying, haste\nMetalcraft — {4}: Return this card from your graveyard to the battlefield. Activate only during your upkeep and only if you control three or more artifacts.",
+        "mana_cost": "{2}{R}{R}{R}",
+        "type_line": "Creature — Phoenix",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Metalcraft",
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/95/kuldotha-phoenix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11292,
+        "iid": 5424,
+        "name": "Kuldotha Phoenix",
+        "handler": "manalinkeh_card_kuldotha_phoenix",
+        "kind": "card"
+      }
+    },
+    "Loyal Retainers": {
+      "oracle": {
+        "oracle_id": "55b88d43-ec45-4435-a316-1c8aee249ff0",
+        "name": "Loyal Retainers",
+        "oracle_text": "Sacrifice this creature: Return target legendary creature card from your graveyard to the battlefield. Activate only during your turn, before attackers are declared.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Advisor",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/136/loyal-retainers?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4223,
+        "iid": 5723,
+        "name": "Loyal Retainers",
+        "handler": "manalinkeh_card_loyal_retainers",
+        "kind": "card"
+      }
+    },
+    "Necrosavant": {
+      "oracle": {
+        "oracle_id": "6732a587-e3cc-4c30-9267-f8949dd8724a",
+        "name": "Necrosavant",
+        "oracle_text": "{3}{B}{B}, Sacrifice a creature: Return this card from your graveyard to the battlefield. Activate only during your upkeep.",
+        "mana_cost": "{3}{B}{B}{B}",
+        "type_line": "Creature — Zombie Giant",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/93/necrosavant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2750,
+        "iid": 6531,
+        "name": "Necrosavant",
+        "handler": "manalinkeh_card_necrosavant",
+        "kind": "card"
+      }
+    },
+    "Nim Devourer": {
+      "oracle": {
+        "oracle_id": "89075fbe-cd8a-4054-abab-fcaa2aedddfb",
+        "name": "Nim Devourer",
+        "oracle_text": "This creature gets +1/+0 for each artifact you control.\n{B}{B}: Return this card from your graveyard to the battlefield, then sacrifice a creature. Activate only during your upkeep.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "4",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mrd/70/nim-devourer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6744,
+        "iid": 6635,
+        "name": "Nim Devourer",
+        "handler": "manalinkeh_card_nim_devourer",
+        "kind": "card"
+      }
+    },
+    "No Rest for the Wicked": {
+      "oracle": {
+        "oracle_id": "d03fd358-ff3f-45ab-9601-07dbb535cb51",
+        "name": "No Rest for the Wicked",
+        "oracle_text": "Sacrifice this enchantment: Return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/165/no-rest-for-the-wicked?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3832,
+        "iid": 6663,
+        "name": "No Rest for the Wicked",
+        "handler": "manalinkeh_card_no_rest_for_the_wicked",
+        "kind": "card"
+      }
+    },
+    "Order of Whiteclay": {
+      "oracle": {
+        "oracle_id": "16c46eaf-7a31-4957-ab7c-ff07fbbd9ddc",
+        "name": "Order of Whiteclay",
+        "oracle_text": "{1}{W}{W}, {Q}: Return target creature card with mana value 3 or less from your graveyard to the battlefield. ({Q} is the untap symbol.)",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Creature — Kithkin Cleric",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/703/order-of-whiteclay?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9621,
+        "iid": 6891,
+        "name": "Order of Whiteclay",
+        "handler": "manalinkeh_card_order_of_whiteclay",
+        "kind": "card"
+      }
+    },
+    "Pulsemage Advocate": {
+      "oracle": {
+        "oracle_id": "06e4355b-02d4-4238-a6e6-b03a5773346c",
+        "name": "Pulsemage Advocate",
+        "oracle_text": "{T}: Return three target cards from an opponent's graveyard to their hand. Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jud/19/pulsemage-advocate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5992,
+        "iid": 7469,
+        "name": "Pulsemage Advocate",
+        "handler": "manalinkeh_card_pulsemage_advocate",
+        "kind": "card"
+      }
+    },
+    "Ramosian Revivalist": {
+      "oracle": {
+        "oracle_id": "f62b38d5-0bf9-4805-814a-d15689114817",
+        "name": "Ramosian Revivalist",
+        "oracle_text": "{6}, {T}: Return target Rebel permanent card with mana value 5 or less from your graveyard to the battlefield.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Rebel Cleric",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fut/30/ramosian-revivalist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8998,
+        "iid": 7654,
+        "name": "Ramosian Revivalist",
+        "handler": "manalinkeh_card_ramosia_revivalist",
+        "kind": "card"
+      }
+    },
+    "Saffi Eriksdotter": {
+      "oracle": {
+        "oracle_id": "84ba3e2c-ea96-470b-92c6-b937dc87549b",
+        "name": "Saffi Eriksdotter",
+        "oracle_text": "Sacrifice Saffi Eriksdotter: When target creature is put into your graveyard this turn, return that card to the battlefield.",
+        "mana_cost": "{G}{W}",
+        "type_line": "Legendary Creature — Human Scout",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/260/saffi-eriksdotter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8650,
+        "iid": 8173,
+        "name": "Saffi Eriksdotter",
+        "handler": "manalinkeh_card_saffi_eriksdotter",
+        "kind": "card"
+      }
+    },
+    "Scarecrone": {
+      "oracle": {
+        "oracle_id": "f45716dc-c613-4b14-865d-419395fb02f6",
+        "name": "Scarecrone",
+        "oracle_text": "{1}, Sacrifice a Scarecrow: Draw a card.\n{4}, {T}: Return target artifact creature card from your graveyard to the battlefield.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Scarecrow",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/482/scarecrone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9864,
+        "iid": 8293,
+        "name": "Scarecrone",
+        "handler": "manalinkeh_card_scarecrone",
+        "kind": "card"
+      }
+    },
+    "Sekki, Seasons' Guide": {
+      "oracle": {
+        "oracle_id": "1b92501c-80fe-4ae7-834e-72f57ba41a6a",
+        "name": "Sekki, Seasons' Guide",
+        "oracle_text": "Sekki enters with eight +1/+1 counters on it.\nIf damage would be dealt to Sekki, prevent that damage, remove that many +1/+1 counters from Sekki, and create that many 1/1 colorless Spirit creature tokens.\nSacrifice eight Spirits: Return this card from your graveyard to the battlefield.",
+        "mana_cost": "{5}{G}{G}{G}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "0",
+        "toughness": "0",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/148/sekki-seasons-guide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7739,
+        "iid": 8466,
+        "name": "Sekki, Seasons' Guide",
+        "handler": "manalinkeh_card_sekki_seasons_guide",
+        "kind": "card"
+      }
+    },
+    "Sorin, Lord of Innistrad": {
+      "oracle": {
+        "oracle_id": "5c780dda-ee76-482a-a610-53c321c4fdec",
+        "name": "Sorin, Lord of Innistrad",
+        "oracle_text": "+1: Create a 1/1 black Vampire creature token with lifelink.\n−2: You get an emblem with \"Creatures you control get +1/+0.\"\n−6: Destroy up to three target creatures and/or other planeswalkers. Return each card put into a graveyard this way to the battlefield under your control.",
+        "mana_cost": "{2}{W}{B}",
+        "type_line": "Legendary Planeswalker — Sorin",
+        "loyalty": "3",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lcc/289/sorin-lord-of-innistrad?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12265,
+        "iid": 9020,
+        "name": "Sorin, Lord of Innistrad",
+        "handler": "manalinkeh_card_sorin_lord_of_innistrad",
+        "kind": "card"
+      }
+    },
+    "Strands of Night": {
+      "oracle": {
+        "oracle_id": "0e8ae1f7-8926-414a-8434-db0b0f877505",
+        "name": "Strands of Night",
+        "oracle_text": "{B}{B}, Pay 2 life, Sacrifice a Swamp: Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/7ed/165/strands-of-night?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3044,
+        "iid": 9426,
+        "name": "Strands of Night",
+        "handler": "manalinkeh_card_strands_of_night",
+        "kind": "card"
+      }
+    },
+    "Whip of Erebos": {
+      "oracle": {
+        "oracle_id": "53987a39-c18c-4c13-b1ea-fd1b2a369f9e",
+        "name": "Whip of Erebos",
+        "oracle_text": "Creatures you control have lifelink.\n{2}{B}{B}, {T}: Return target creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step. If it would leave the battlefield, exile it instead of putting it anywhere else. Activate only as a sorcery.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Legendary Enchantment Artifact",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/159/whip-of-erebos?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13598,
+        "iid": 10922,
+        "name": "Whip of Erebos",
+        "handler": "manalinkeh_card_whip_of_erebos",
+        "kind": "card"
+      }
+    },
+    "Drownyard Temple": {
+      "oracle": {
+        "oracle_id": "c30f9be4-c274-4ad0-b5d7-7d3421aa4277",
+        "name": "Drownyard Temple",
+        "oracle_text": "{T}: Add {C}.\n{3}: Return this card from your graveyard to the battlefield tapped.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/359/drownyard-temple?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15792,
+        "iid": 15866,
+        "name": "Drownyard Temple",
+        "handler": "manalinkeh_card_drownyard_temple",
+        "kind": "card"
+      }
+    },
+    "Geralf's Masterpiece": {
+      "oracle": {
+        "oracle_id": "dacab848-89ca-46cc-b796-21fc2c218e78",
+        "name": "Geralf's Masterpiece",
+        "oracle_text": "Flying\nThis creature gets -1/-1 for each card in your hand.\n{3}{U}, Discard three cards: Return this card from your graveyard to the battlefield tapped.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Zombie Horror",
+        "power": "7",
+        "toughness": "7",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/soi/65/geralfs-masterpiece?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15831,
+        "iid": 15903,
+        "name": "Geralf's Masterpiece",
+        "handler": "manalinkeh_card_geralfs_masterpiece",
+        "kind": "card"
+      }
+    },
+    "Ghoulsteed": {
+      "oracle": {
+        "oracle_id": "dbc34afa-16bc-41f2-b74d-29bf2bfe24a9",
+        "name": "Ghoulsteed",
+        "oracle_text": "{2}{B}, Discard two cards: Return this card from your graveyard to the battlefield tapped.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Creature — Zombie Horse",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/97/ghoulsteed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15833,
+        "iid": 15905,
+        "name": "Ghoulsteed",
+        "handler": "manalinkeh_card_ghoulsteed",
+        "kind": "card"
+      }
+    },
+    "Dread Wanderer": {
+      "oracle": {
+        "oracle_id": "88154d64-221f-4742-bccb-b1b61a2e8bf0",
+        "name": "Dread Wanderer",
+        "oracle_text": "This creature enters tapped.\n{2}{B}: Return this card from your graveyard to the battlefield. Activate only as a sorcery and only if you have one or fewer cards in hand.",
+        "mana_cost": "{B}",
+        "type_line": "Creature — Zombie Jackal",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/88/dread-wanderer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16895,
+        "iid": 16989,
+        "name": "Dread Wanderer",
+        "handler": "manalinkeh_card_dread_wanderer",
+        "kind": "card"
+      }
+    },
+    "Liliana, Death Wielder": {
+      "oracle": {
+        "oracle_id": "e1b6cc44-41b6-43d0-9fe9-722cebb1c47b",
+        "name": "Liliana, Death Wielder",
+        "oracle_text": "+2: Put a -1/-1 counter on up to one target creature.\n−3: Destroy target creature with a -1/-1 counter on it.\n−10: Return all creature cards from your graveyard to the battlefield.",
+        "mana_cost": "{5}{B}{B}",
+        "type_line": "Legendary Planeswalker — Liliana",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ecc/78/liliana-death-wielder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16961,
+        "iid": 17055,
+        "name": "Liliana, Death Wielder",
+        "handler": "manalinkeh_card_liliana_death_wielder",
+        "kind": "card"
+      }
+    },
+    "\"Rumors of My Death . . .\"": {
+      "oracle": {
+        "oracle_id": "38bcba8b-2838-4ac8-9976-f9ccaa94fdba",
+        "name": "\"Rumors of My Death . . .\"",
+        "oracle_text": "{3}{B}, Exile a permanent you control with a League of Dastardly Doom watermark: Return a permanent card with a League of Dastardly Doom watermark from your graveyard to the battlefield.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ust/65/rumors-of-my-death-?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17902,
+        "iid": 18002,
+        "name": "\"Rumors of My Death . . .\"",
+        "handler": "manalinkeh_card_rumors_of_my_death",
+        "kind": "card"
+      }
+    },
+    "Whisper, Blood Liturgist": {
+      "oracle": {
+        "oracle_id": "496ab82e-24a9-4a74-ba4b-992c7309b44a",
+        "name": "Whisper, Blood Liturgist",
+        "oracle_text": "{T}, Sacrifice two creatures: Return target creature card from your graveyard to the battlefield.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Legendary Creature — Human Cleric",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/198/whisper-blood-liturgist?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18560,
+        "iid": 18667,
+        "name": "Whisper, Blood Liturgist",
+        "handler": "manalinkeh_card_whisper_blood_liturgist",
+        "kind": "card"
+      }
+    },
+    "Lord Windgrace": {
+      "oracle": {
+        "oracle_id": "38a55562-1e2d-4240-9454-219a4a25d38d",
+        "name": "Lord Windgrace",
+        "oracle_text": "+2: Discard a card, then draw a card. If a land card is discarded this way, draw an additional card.\n−3: Return up to two target land cards from your graveyard to the battlefield.\n−11: Destroy up to six target nonland permanents, then create six 2/2 green Cat Warrior creature tokens with forestwalk.\nLord Windgrace can be your commander.",
+        "mana_cost": "{2}{B}{R}{G}",
+        "type_line": "Legendary Planeswalker — Windgrace",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "G",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/43/lord-windgrace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19101,
+        "iid": 19034,
+        "name": "Lord Windgrace",
+        "handler": "manalinkeh_card_lord_windgrace",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Silent Gravestone": {
+      "oracle": {
+        "oracle_id": "803815c5-12be-48b3-a101-f416c1ef9b7b",
+        "name": "Silent Gravestone",
+        "oracle_text": "Cards in graveyards can't be the targets of spells or abilities.\n{4}, {T}: Exile this artifact and all cards from all graveyards. Draw a card.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rix/182/silent-gravestone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18287,
+        "iid": 18392,
+        "name": "Silent Gravestone",
+        "handler": "manalinkeh_card_silent_gravestone",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Lotus Petal": {
+      "oracle": {
+        "oracle_id": "32e5339e-9e4f-46f8-b305-f9d6d3ba8bb5",
+        "name": "Lotus Petal",
+        "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/225/lotus-petal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1423,
+        "iid": 5709,
+        "name": "Lotus Petal",
+        "handler": "manalinkeh_card_lotus_petal",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Raging Goblin": {
+      "oracle": {
+        "oracle_id": "30997b43-fc13-41d3-8064-1ccc2cb6fd2b",
+        "name": "Raging Goblin",
+        "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Berserker",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/oana/43/raging-goblin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1122,
+        "iid": 7591,
+        "name": "Raging Goblin",
+        "handler": "manalinkeh_card_ambush_party",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Grafdigger's Cage": {
+      "oracle": {
+        "oracle_id": "753cb2b2-24ce-484f-a2d0-be6fd2c67ebd",
+        "name": "Grafdigger's Cage",
+        "oracle_text": "Creature cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/227/grafdiggers-cage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12190,
+        "iid": 4133,
+        "name": "Grafdigger's Cage",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Dregscape Zombie": {
+      "oracle": {
+        "oracle_id": "be9d1346-4416-4ade-ae84-7a4121e0bd12",
+        "name": "Dregscape Zombie",
+        "oracle_text": "Unearth {B} ({B}: Return this card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Unearth"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/67/dregscape-zombie?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9952,
+        "iid": 2751,
+        "name": "Dregscape Zombie",
+        "handler": "manalinkeh_card_dregscape_zombie",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Centaur Courser": {
+      "oracle": {
+        "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e",
+        "name": "Centaur Courser",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature — Centaur Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/168/centaur-courser?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10397,
+        "iid": 1596,
+        "name": "Centaur Courser",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Holy Strength": {
+      "oracle": {
+        "oracle_id": "9357de36-f8be-4f49-b2c8-9fe9eaf82b07",
+        "name": "Holy Strength",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m11/16/holy-strength?utm_source=api"
+      },
+      "registry": {
+        "csvid": 112,
+        "iid": 4610,
+        "name": "Holy Strength",
+        "handler": "manalinkeh_card_holy_strenght",
+        "kind": "card"
+      }
+    },
+    "Goblin": {
+      "oracle": {
+        "oracle_id": "fa8ea5cd-b390-41a1-9a2a-11af1bc6bfd0",
+        "name": "Goblin",
+        "oracle_text": "Haste",
+        "mana_cost": "",
+        "type_line": "Token Creature — Goblin",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/trvr/9/goblin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18746,
+        "iid": 3975,
+        "name": "Goblin",
+        "handler": "manalinkeh_card_goblin_token",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "Ravenous Rats": {
+      "oracle": {
+        "oracle_id": "2fa1bbfd-92b5-482c-b32d-4cdc286474c4",
+        "name": "Ravenous Rats",
+        "oracle_text": "When this creature enters, target opponent discards a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Rat",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gvl/37/ravenous-rats?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1125,
+        "iid": 7695,
+        "name": "Ravenous Rats",
+        "handler": "manalinkeh_card_ravenous_rats",
+        "kind": "card"
+      }
+    },
+    "Defiant Falcon": {
+      "oracle": {
+        "oracle_id": "dc206e6a-e447-48d4-a91a-7c746320e2b4",
+        "name": "Defiant Falcon",
+        "oracle_text": "Flying\n{4}, {T}: Search your library for a Rebel permanent card with mana value 3 or less, put it onto the battlefield, then shuffle.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Rebel Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nem/6/defiant-falcon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4682,
+        "iid": 2394,
+        "name": "Defiant Falcon",
+        "handler": "manalinkeh_card_defiant_falcon",
+        "kind": "card"
+      }
+    },
+    "Spirit": {
+      "oracle": {
+        "oracle_id": "f39a3005-bc92-49bf-9e32-28e99c4de5c5",
+        "name": "Spirit",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Creature — Spirit",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmoc/13/spirit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18829,
+        "iid": 9193,
+        "name": "Spirit",
+        "handler": "manalinkeh_card_spirit2",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Geistflame": {
+      "oracle": {
+        "oracle_id": "2f01c3d9-e0fc-4cdf-b4db-daeb8bb24bc3",
+        "name": "Geistflame",
+        "oracle_text": "Geistflame deals 1 damage to any target.\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddk/61/geistflame?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11964,
+        "iid": 3775,
+        "name": "Geistflame",
+        "handler": "manalinkeh_card_geistflame",
+        "kind": "card"
+      }
+    },
+    "Vampiric Fury": {
+      "oracle": {
+        "oracle_id": "1e23457f-1ed9-4597-9f73-6f5b7206f5a1",
+        "name": "Vampiric Fury",
+        "oracle_text": "Vampire creatures you control get +2/+0 and gain first strike until end of turn. (They deal combat damage before creatures without first strike.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/167/vampiric-fury?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12115,
+        "iid": 10464,
+        "name": "Vampiric Fury",
+        "handler": "manalinkeh_card_vampiric_fury",
+        "kind": "card"
+      }
+    },
+    "Vampire": {
+      "oracle": {
+        "oracle_id": "e45c5c4e-2226-4c77-9480-8cc80a47e5a3",
+        "name": "Vampire",
+        "oracle_text": "Trample, lifelink, haste",
+        "mana_cost": "",
+        "type_line": "Token Creature — Vampire",
+        "power": "3",
+        "toughness": "1",
+        "keywords": [
+          "Lifelink",
+          "Haste",
+          "Trample"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmid/14/vampire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18848,
+        "iid": 10450,
+        "name": "Vampire",
+        "handler": "manalinkeh_card_vampire",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Devastation Tide": {
+      "oracle": {
+        "oracle_id": "4245ee98-2d4c-49d1-8d07-80760cae2bf9",
+        "name": "Devastation Tide",
+        "oracle_text": "Return all nonland permanents to their owners' hands.\nMiracle {1}{U} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Miracle"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/85/devastation-tide?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12349,
+        "iid": 2491,
+        "name": "Devastation Tide",
+        "handler": "manalinkeh_card_devastation_tide",
+        "kind": "card"
+      }
+    },
+    "Cat": {
+      "oracle": {
+        "oracle_id": "f6aa9961-6d5f-4ea6-8db0-4e03ffd8d5ea",
+        "name": "Cat",
+        "oracle_text": "Haste",
+        "mana_cost": "",
+        "type_line": "Token Creature — Cat",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tsnc/9/cat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18704,
+        "iid": 1530,
+        "name": "Cat",
+        "handler": "manalinkeh_card_cat_token",
+        "kind": "card"
+      }
+    },
+    "Howling Mine": {
+      "oracle": {
+        "oracle_id": "d26b27db-a567-4631-b4b6-7294222fbdd1",
+        "name": "Howling Mine",
+        "oracle_text": "At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c16/257/howling-mine?utm_source=api"
+      },
+      "registry": {
+        "csvid": 114,
+        "iid": 4683,
+        "name": "Howling Mine",
+        "handler": "manalinkeh_card_howling_mine",
+        "kind": "card"
+      }
+    },
+    "Wall of Wood": {
+      "oracle": {
+        "oracle_id": "aa5e6894-8c97-46f8-a0fd-07c6db51e9a7",
+        "name": "Wall of Wood",
+        "oracle_text": "Defender (This creature can't attack.)",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/309/wall-of-wood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 275,
+        "iid": 10793,
+        "name": "Wall of Wood",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wastes": {
+      "oracle": {
+        "oracle_id": "05d24b0c-904a-46b6-b42a-96a4d91a0dd4",
+        "name": "Wastes",
+        "oracle_text": "{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Basic Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/191/wastes?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15719,
+        "iid": 15794,
+        "name": "Wastes",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ajani's Welcome": {
+      "oracle": {
+        "oracle_id": "4a782bf9-4051-4613-8852-33b0d85a0edd",
+        "name": "Ajani's Welcome",
+        "oracle_text": "Whenever a creature you control enters, you gain 1 life.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/6/ajanis-welcome?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18873,
+        "iid": 18806,
+        "name": "Ajani's Welcome",
+        "handler": "manalinkeh_card_ajanis_welcome",
+        "kind": "card"
+      }
+    }
+  },
+  "native_effects": {
+    "#14452": {
+      "registry": {
+        "csvid": 14452,
+        "iid": 2214,
+        "name": "#14452",
+        "handler": "manalinkeh_card_daretti_emblem",
+        "kind": "internal"
+      },
+      "native_type_value": 128
+    }
+  },
+  "printed_watermark_pins": {
+    "\"Rumors of My Death . . .\"": {
+      "printing": "UST65",
+      "watermark": "leagueofdastardlydoom",
+      "source": "https://mtg.wtf/card/ust/65/Rumors-of-My-Death",
+      "official_printing": "https://mtg-jp.com/products/card-gallery/0000069/439454/",
+      "purpose": "Source itself is a real League permanent cost and an identical second copy is the positive grave target; no synthetic watermark."
+    }
+  }
+}

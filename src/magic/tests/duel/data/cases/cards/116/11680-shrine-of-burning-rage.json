@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Shrine of Burning Rage",
+  "csvid": 11680,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 11680,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "At the beginning of your upkeep and whenever you cast a red spell, put a charge counter on this artifact.\n{3}, {T}, Sacrifice this artifact: It deals damage equal to the number of charge counters on it to any target.",
+      "variants": [
+        "zero_0",
+        "zero_1",
+        "own_upkeep_0",
+        "own_upkeep_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1",
+        "own_red_0",
+        "own_red_1",
+        "foe_red_0",
+        "foe_red_1",
+        "own_nonred_0",
+        "own_nonred_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

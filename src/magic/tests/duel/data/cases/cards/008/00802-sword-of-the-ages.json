@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Sword of the Ages",
+  "csvid": 802,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 802,
+        "printed_mana": "{6}",
+        "rules": "This artifact enters tapped.\n{T}, Sacrifice this artifact and any number of creatures you control: This artifact deals X damage to any target, where X is the total power of the creatures sacrificed this way, then exile this artifact and those creature cards."
+      },
+      "oracle_text": "This artifact enters tapped.\n{T}, Sacrifice this artifact and any number of creatures you control: This artifact deals X damage to any target, where X is the total power of the creatures sacrificed this way, then exile this artifact and those creature cards.",
+      "variants": [
+        "enters_tapped_0",
+        "enters_tapped_1",
+        "zero_0",
+        "zero_1",
+        "two_0",
+        "two_1",
+        "foreign_0",
+        "foreign_1",
+        "grown_0",
+        "grown_1",
+        "creature_target_0",
+        "creature_target_1"
+      ]
+    }
+  ]
+}

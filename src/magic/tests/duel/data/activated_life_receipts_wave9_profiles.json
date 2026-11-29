@@ -1,0 +1,1872 @@
+{
+  "sources": {
+    "Life Chisel": {
+      "oracle": {
+        "oracle_id": "2493fe65-2ecb-418f-8e4e-797f83475c73",
+        "name": "Life Chisel",
+        "oracle_text": "Sacrifice a creature: You gain life equal to the sacrificed creature's toughness. Activate only during your upkeep.",
+        "mana_cost": "{4}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/199/life-chisel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 713,
+        "iid": 5572,
+        "name": "Life Chisel",
+        "handler": "manalinkeh_card_life_chisel",
+        "kind": "card"
+      }
+    },
+    "Delif's Cone": {
+      "oracle": {
+        "oracle_id": "8af33199-d3ad-44fe-8ee0-abbe36a2278b",
+        "name": "Delif's Cone",
+        "oracle_text": "{T}, Sacrifice this artifact: This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fem/84/delifs-cone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1759,
+        "iid": 2412,
+        "name": "Delif's Cone",
+        "handler": "manalinkeh_card_delifs_cone",
+        "kind": "card"
+      }
+    },
+    "Rashida Scalebane": {
+      "oracle": {
+        "oracle_id": "4aff0f09-0607-41b7-8f60-4ef35ff6183e",
+        "name": "Rashida Scalebane",
+        "oracle_text": "{T}: Destroy target attacking or blocking Dragon. It can't be regenerated. You gain life equal to its power.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Legendary Creature — Human Soldier",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/35/rashida-scalebane?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2575,
+        "iid": 7672,
+        "name": "Rashida Scalebane",
+        "handler": "manalinkeh_card_rashida_scalebane",
+        "kind": "card"
+      }
+    },
+    "Essence Bottle": {
+      "oracle": {
+        "oracle_id": "76f839b0-1d4c-4ad9-b44f-a8a13d6d109f",
+        "name": "Essence Bottle",
+        "oracle_text": "{3}, {T}: Put an elixir counter on this artifact.\n{T}, Remove all elixir counters from this artifact: You gain 2 life for each elixir counter removed this way.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tmp/286/essence-bottle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3139,
+        "iid": 3127,
+        "name": "Essence Bottle",
+        "handler": "manalinkeh_card_essence_bottle",
+        "kind": "card"
+      }
+    },
+    "Victual Sliver": {
+      "oracle": {
+        "oracle_id": "bd803b1c-1370-40db-a6c6-abad4b3d1602",
+        "name": "Victual Sliver",
+        "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: You gain 4 life.\"",
+        "mana_cost": "{G}{W}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tpr/215/victual-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3448,
+        "iid": 10583,
+        "name": "Victual Sliver",
+        "handler": "manalinkeh_card_victual_sliver",
+        "kind": "card"
+      }
+    },
+    "Volrath's Gardens": {
+      "oracle": {
+        "oracle_id": "ff99337e-410c-43af-9475-7995d690bcef",
+        "name": "Volrath's Gardens",
+        "oracle_text": "{2}, Tap an untapped creature you control: You gain 2 life. Activate only as a sorcery.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sth/124/volraths-gardens?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3449,
+        "iid": 10693,
+        "name": "Volrath's Gardens",
+        "handler": "manalinkeh_card_volraths_gardens",
+        "kind": "card"
+      }
+    },
+    "Keeper of the Light": {
+      "oracle": {
+        "oracle_id": "62d1300f-2b76-42b9-8e6c-f920712cd547",
+        "name": "Keeper of the Light",
+        "oracle_text": "{W}, {T}: Choose target opponent who has more life than you do as you activate this ability. You gain 3 life.",
+        "mana_cost": "{W}{W}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/exo/8/keeper-of-the-light?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3504,
+        "iid": 5204,
+        "name": "Keeper of the Light",
+        "handler": "manalinkeh_card_keeper_of_the_light",
+        "kind": "card"
+      }
+    },
+    "Faith Healer": {
+      "oracle": {
+        "oracle_id": "c657e110-c204-48df-a396-9822ac48798d",
+        "name": "Faith Healer",
+        "oracle_text": "Sacrifice an enchantment: You gain life equal to the sacrificed enchantment's mana value.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/14/faith-healer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3765,
+        "iid": 3249,
+        "name": "Faith Healer",
+        "handler": "manalinkeh_card_faith_healer",
+        "kind": "card"
+      }
+    },
+    "Jasmine Seer": {
+      "oracle": {
+        "oracle_id": "d934a7f0-eb46-4a2c-b0fd-e3071e23da4a",
+        "name": "Jasmine Seer",
+        "oracle_text": "{2}{W}, {T}: Reveal any number of white cards in your hand. You gain 2 life for each card revealed this way.",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature — Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uds/10/jasmine-seer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4146,
+        "iid": 5029,
+        "name": "Jasmine Seer",
+        "handler": "manalinkeh_card_jasmine_seer",
+        "kind": "card"
+      }
+    },
+    "Avenger en-Dal": {
+      "oracle": {
+        "oracle_id": "62009b63-ca6c-4fb0-8c9a-eccdec51cb18",
+        "name": "Avenger en-Dal",
+        "oracle_text": "{2}{W}, {T}, Discard a card: Exile target attacking creature. Its controller gains life equal to its toughness.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nem/2/avenger-en-dal?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4668,
+        "iid": 763,
+        "name": "Avenger en-Dal",
+        "handler": "manalinkeh_card_avenger_en_dal",
+        "kind": "card"
+      }
+    },
+    "Animal Boneyard": {
+      "oracle": {
+        "oracle_id": "6fa9debf-c60e-432d-86c8-aed16556c532",
+        "name": "Animal Boneyard",
+        "oracle_text": "Enchant land\nEnchanted land has \"{T}, Sacrifice a creature: You gain life equal to the sacrificed creature's toughness.\"",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/4/animal-boneyard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5468,
+        "iid": 472,
+        "name": "Animal Boneyard",
+        "handler": "manalinkeh_card_animal_boneyard",
+        "kind": "card"
+      }
+    },
+    "Ancestor's Prophet": {
+      "oracle": {
+        "oracle_id": "274ce6b0-af29-4afc-873b-b4126a67bd81",
+        "name": "Ancestor's Prophet",
+        "oracle_text": "Tap five untapped Clerics you control: You gain 10 life.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/3/ancestors-prophet?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6043,
+        "iid": 416,
+        "name": "Ancestor's Prophet",
+        "handler": "manalinkeh_card_ancestors_prophet",
+        "kind": "card"
+      }
+    },
+    "Starlit Sanctum": {
+      "oracle": {
+        "oracle_id": "d16298ac-67bd-4f9d-9979-23c1b7e4b359",
+        "name": "Starlit Sanctum",
+        "oracle_text": "{T}: Add {C}.\n{W}, {T}, Sacrifice a Cleric creature: You gain life equal to the sacrificed creature's toughness.\n{B}, {T}, Sacrifice a Cleric creature: Target player loses life equal to the sacrificed creature's power.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clb/917/starlit-sanctum?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6283,
+        "iid": 9317,
+        "name": "Starlit Sanctum",
+        "handler": "manalinkeh_card_starlit_sanctum",
+        "kind": "card"
+      }
+    },
+    "Words of Worship": {
+      "oracle": {
+        "oracle_id": "f1fad5ab-d087-4912-b1b9-42733fa34707",
+        "name": "Words of Worship",
+        "oracle_text": "{1}: The next time you would draw a card this turn, you gain 5 life instead.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/61/words-of-worship?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6331,
+        "iid": 11098,
+        "name": "Words of Worship",
+        "handler": "manalinkeh_card_words_of_worship",
+        "kind": "card"
+      }
+    },
+    "Orzhov Guildmage": {
+      "oracle": {
+        "oracle_id": "877bfa3f-6e30-4cb3-831e-d56849b01334",
+        "name": "Orzhov Guildmage",
+        "oracle_text": "{2}{W}: Target player gains 1 life.\n{2}{B}: Each player loses 1 life.",
+        "mana_cost": "{W/B}{W/B}",
+        "type_line": "Creature — Human Wizard",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/201/orzhov-guildmage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8099,
+        "iid": 6918,
+        "name": "Orzhov Guildmage",
+        "handler": "manalinkeh_card_orzhov_guildmage",
+        "kind": "card"
+      }
+    },
+    "Nihilistic Glee": {
+      "oracle": {
+        "oracle_id": "a7243fd7-e30f-4b7a-a1e8-ca16366b6c49",
+        "name": "Nihilistic Glee",
+        "oracle_text": "{2}{B}, Discard a card: Target opponent loses 1 life and you gain 1 life.\nHellbent — {1}, Pay 2 life: Draw a card. Activate only if you have no cards in hand.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Enchantment",
+        "keywords": [
+          "Hellbent"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/50/nihilistic-glee?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8241,
+        "iid": 6630,
+        "name": "Nihilistic Glee",
+        "handler": "manalinkeh_card_nihilistic_glee",
+        "kind": "card"
+      }
+    },
+    "Paladin of Prahv": {
+      "oracle": {
+        "oracle_id": "cd30de8a-87ad-4870-a89f-5745d57ada0a",
+        "name": "Paladin of Prahv",
+        "oracle_text": "Whenever this creature deals damage, you gain that much life.\nForecast — {1}{W}, Reveal this card from your hand: Whenever target creature deals damage this turn, you gain that much life. (Activate only during your upkeep and only once each turn.)",
+        "mana_cost": "{4}{W}{W}",
+        "type_line": "Creature — Human Knight",
+        "power": "3",
+        "toughness": "4",
+        "keywords": [
+          "Forecast"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddg/22/paladin-of-prahv?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8250,
+        "iid": 6976,
+        "name": "Paladin of Prahv",
+        "handler": "manalinkeh_card_paladin_of_prahv",
+        "kind": "card"
+      }
+    },
+    "Martyr of Sands": {
+      "oracle": {
+        "oracle_id": "f2048140-b691-4753-8239-1aa75059e389",
+        "name": "Martyr of Sands",
+        "oracle_text": "{1}, Reveal X white cards from your hand, Sacrifice this creature: You gain three times X life.",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/25/martyr-of-sands?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8412,
+        "iid": 5935,
+        "name": "Martyr of Sands",
+        "handler": "manalinkeh_card_martyr_of_sands",
+        "kind": "card"
+      }
+    },
+    "Children of Korlis": {
+      "oracle": {
+        "oracle_id": "d44a8f89-b9c0-4e8a-9179-baa0c448a3c9",
+        "name": "Children of Korlis",
+        "oracle_text": "Sacrifice this creature: You gain life equal to the life you've lost this turn. (Damage causes loss of life.)",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Human Rebel Cleric",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/14/children-of-korlis?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8500,
+        "iid": 1697,
+        "name": "Children of Korlis",
+        "handler": "manalinkeh_card_children_of_korlis",
+        "kind": "card"
+      }
+    },
+    "Urborg Syphon-Mage": {
+      "oracle": {
+        "oracle_id": "d6608efe-b014-4b4d-a995-0be5047567c5",
+        "name": "Urborg Syphon-Mage",
+        "oracle_text": "{2}{B}, {T}, Discard a card: Each other player loses 2 life. You gain life equal to the life lost this way.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Human Spellshaper",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/106/urborg-syphon-mage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8716,
+        "iid": 10411,
+        "name": "Urborg Syphon-Mage",
+        "handler": "manalinkeh_card_urborg_syphon_mage",
+        "kind": "card"
+      }
+    },
+    "Darkheart Sliver": {
+      "oracle": {
+        "oracle_id": "88e5b905-fe52-4fd6-8cdf-b7ede5166ebc",
+        "name": "Darkheart Sliver",
+        "oracle_text": "All Slivers have \"Sacrifice this permanent: You gain 3 life.\"",
+        "mana_cost": "{B}{G}",
+        "type_line": "Creature — Sliver",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/249/darkheart-sliver?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8760,
+        "iid": 2241,
+        "name": "Darkheart Sliver",
+        "handler": "manalinkeh_card_darkheart_sliver",
+        "kind": "card"
+      }
+    },
+    "Oracle of Nectars": {
+      "oracle": {
+        "oracle_id": "f7ea8725-db0e-4ce5-ac77-7dfc2a4e9286",
+        "name": "Oracle of Nectars",
+        "oracle_text": "{X}, {T}: You gain X life.",
+        "mana_cost": "{2}{G/W}",
+        "type_line": "Creature — Elf Cleric",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/233/oracle-of-nectars?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9620,
+        "iid": 6860,
+        "name": "Oracle of Nectars",
+        "handler": "manalinkeh_card_oracle_of_nectars",
+        "kind": "card"
+      }
+    },
+    "Resplendent Mentor": {
+      "oracle": {
+        "oracle_id": "5b60a257-e4f8-412e-b146-b7983a384753",
+        "name": "Resplendent Mentor",
+        "oracle_text": "White creatures you control have \"{T}: You gain 1 life.\"",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Kithkin Cleric",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/19/resplendent-mentor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9648,
+        "iid": 7863,
+        "name": "Resplendent Mentor",
+        "handler": "manalinkeh_card_resplendant_mentor",
+        "kind": "card"
+      }
+    },
+    "Sapseep Forest": {
+      "oracle": {
+        "oracle_id": "8d4dcab0-86e5-4ff8-a90f-78a062664e16",
+        "name": "Sapseep Forest",
+        "oracle_text": "({T}: Add {G}.)\nThis land enters tapped.\n{G}, {T}: You gain 1 life. Activate only if you control two or more green permanents.",
+        "mana_cost": "",
+        "type_line": "Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/313/sapseep-forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9664,
+        "iid": 8239,
+        "name": "Sapseep Forest",
+        "handler": "manalinkeh_card_sapseep_forest",
+        "kind": "card"
+      }
+    },
+    "Springjack Pasture": {
+      "oracle": {
+        "oracle_id": "9eaadbbc-818b-4c21-9d4b-1bba48504d38",
+        "name": "Springjack Pasture",
+        "oracle_text": "{T}: Add {C}.\n{4}, {T}: Create a 0/1 white Goat creature token.\n{T}, Sacrifice X Goats: Add X mana of any one color. You gain X life.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/326/springjack-pasture?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9879,
+        "iid": 9255,
+        "name": "Springjack Pasture",
+        "handler": "manalinkeh_card_springjack_pasture",
+        "kind": "card"
+      }
+    },
+    "Tainted Sigil": {
+      "oracle": {
+        "oracle_id": "f39fd4bd-3157-42da-9a39-94e094b5f681",
+        "name": "Tainted Sigil",
+        "oracle_text": "{T}, Sacrifice this artifact: You gain life equal to the total life lost by all players this turn. (Damage causes loss of life.)",
+        "mana_cost": "{1}{W}{B}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/arb/83/tainted-sigil?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10356,
+        "iid": 9665,
+        "name": "Tainted Sigil",
+        "handler": "manalinkeh_card_tainted_sigil",
+        "kind": "card"
+      }
+    },
+    "Thopter Foundry": {
+      "oracle": {
+        "oracle_id": "88bef744-550e-4f33-b1ff-a8ee990ec754",
+        "name": "Thopter Foundry",
+        "oracle_text": "{1}, Sacrifice a nontoken artifact: Create a 1/1 blue Thopter artifact creature token with flying. You gain 1 life.",
+        "mana_cost": "{W/B}{U}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "U",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/222/thopter-foundry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10358,
+        "iid": 9896,
+        "name": "Thopter Foundry",
+        "handler": "manalinkeh_card_thopter_foundry",
+        "kind": "card"
+      }
+    },
+    "Elixir of Immortality": {
+      "oracle": {
+        "oracle_id": "204b71fc-4d5f-40dd-903d-56c733171d84",
+        "name": "Elixir of Immortality",
+        "oracle_text": "{2}, {T}: You gain 5 life. Shuffle this artifact and your graveyard into their owner's library.",
+        "mana_cost": "{1}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/243/elixir-of-immortality?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11118,
+        "iid": 2954,
+        "name": "Elixir of Immortality",
+        "handler": "manalinkeh_card_elixir_of_immortality",
+        "kind": "card"
+      }
+    },
+    "Druidic Satchel": {
+      "oracle": {
+        "oracle_id": "75a4ddf5-1b3c-4dde-a6e4-4346e46cebf1",
+        "name": "Druidic Satchel",
+        "oracle_text": "{2}, {T}: Reveal the top card of your library. If it's a creature card, create a 1/1 green Saproling creature token. If it's a land card, put that card onto the battlefield under your control. If it's a noncreature, nonland card, you gain 2 life.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/241/druidic-satchel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11801,
+        "iid": 2788,
+        "name": "Druidic Satchel",
+        "handler": "manalinkeh_card_druidic_satchel",
+        "kind": "card"
+      }
+    },
+    "Graveyard Shovel": {
+      "oracle": {
+        "oracle_id": "868b5315-da38-4918-b8e4-70762811605b",
+        "name": "Graveyard Shovel",
+        "oracle_text": "{2}, {T}: Target player exiles a card from their graveyard. If it's a creature card, you gain 2 life.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/isd/225/graveyard-shovel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11972,
+        "iid": 4173,
+        "name": "Graveyard Shovel",
+        "handler": "manalinkeh_card_graveyard_shovel",
+        "kind": "card"
+      }
+    },
+    "Deathrite Shaman": {
+      "oracle": {
+        "oracle_id": "22f1a4a4-c423-4d1c-8775-0ed604a9fa51",
+        "name": "Deathrite Shaman",
+        "oracle_text": "{T}: Exile target land card from a graveyard. Add one mana of any color. (Activate only as an instant.)\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.",
+        "mana_cost": "{B/G}",
+        "type_line": "Creature — Elf Shaman",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B",
+          "G"
+        ],
+        "color_identity": [
+          "B",
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rvr/175/deathrite-shaman?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12700,
+        "iid": 2355,
+        "name": "Deathrite Shaman",
+        "handler": "manalinkeh_card_deathrite_shaman",
+        "kind": "card"
+      }
+    },
+    "Scholar of Athreos": {
+      "oracle": {
+        "oracle_id": "18c5e7a0-4397-48bb-b993-1c3e3b08be2c",
+        "name": "Scholar of Athreos",
+        "oracle_text": "{2}{B}: Each opponent loses 1 life. You gain life equal to the life lost this way.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Cleric",
+        "power": "1",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ths/28/scholar-of-athreos?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13541,
+        "iid": 8321,
+        "name": "Scholar of Athreos",
+        "handler": "manalinkeh_card_scholar_of_athreos",
+        "kind": "card"
+      }
+    },
+    "Ephara's Radiance": {
+      "oracle": {
+        "oracle_id": "0870e9f8-9e02-4997-9554-41a4e8eec4cb",
+        "name": "Ephara's Radiance",
+        "oracle_text": "Enchant creature\nEnchanted creature has \"{1}{W}, {T}: You gain 3 life.\"",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/9/epharas-radiance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13695,
+        "iid": 3084,
+        "name": "Ephara's Radiance",
+        "handler": "manalinkeh_card_epharas_radiance",
+        "kind": "card"
+      }
+    },
+    "Selvala, Explorer Returned": {
+      "oracle": {
+        "oracle_id": "b628a39b-c923-473d-900a-1617f47ecb76",
+        "name": "Selvala, Explorer Returned",
+        "oracle_text": "Parley — {T}: Each player reveals the top card of their library. For each nonland card revealed this way, add {G} and you gain 1 life. Then each player draws a card. (Activate only as an instant.)",
+        "mana_cost": "{1}{G}{W}",
+        "type_line": "Legendary Creature — Elf Scout",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Parley"
+        ],
+        "colors": [
+          "G",
+          "W"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/218/selvala-explorer-returned?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14055,
+        "iid": 8481,
+        "name": "Selvala, Explorer Returned",
+        "handler": "manalinkeh_card_selvala_explorer_returned",
+        "kind": "card"
+      }
+    },
+    "Blood-Chin Fanatic": {
+      "oracle": {
+        "oracle_id": "b704f231-f64c-49fc-84f6-0fc53081bcd0",
+        "name": "Blood-Chin Fanatic",
+        "oracle_text": "{1}{B}, Sacrifice another Warrior creature: Target player loses X life and you gain X life, where X is the sacrificed creature's power.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Orc Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/88/blood-chin-fanatic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14859,
+        "iid": 11751,
+        "name": "Blood-Chin Fanatic",
+        "handler": "manalinkeh_card_blood_chin_fanatic",
+        "kind": "card"
+      }
+    },
+    "Ondu War Cleric": {
+      "oracle": {
+        "oracle_id": "d011153e-d12a-4eb1-b105-64729e37be12",
+        "name": "Ondu War Cleric",
+        "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: You gain 2 life.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Creature — Human Cleric Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Cohort"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ogw/31/ondu-war-cleric?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15655,
+        "iid": 15730,
+        "name": "Ondu War Cleric",
+        "handler": "manalinkeh_card_ondu_war_cleric",
+        "kind": "card"
+      }
+    },
+    "Gonti's Machinations": {
+      "oracle": {
+        "oracle_id": "4e6238d8-bd6a-4952-a7dd-9c41a78a2cba",
+        "name": "Gonti's Machinations",
+        "oracle_text": "Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)\nPay {E}{E}, Sacrifice this enchantment: Each opponent loses 3 life. You gain life equal to the life lost this way.",
+        "mana_cost": "{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/aer/63/gontis-machinations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16712,
+        "iid": 16804,
+        "name": "Gonti's Machinations",
+        "handler": "manalinkeh_card_gontis_machinations",
+        "kind": "card"
+      }
+    },
+    "Compulsory Rest": {
+      "oracle": {
+        "oracle_id": "020225db-5623-49c2-8cdf-1ec2a05b8b0a",
+        "name": "Compulsory Rest",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.\nEnchanted creature has \"{2}, Sacrifice this creature: You gain 2 life.\"",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/9/compulsory-rest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16873,
+        "iid": 16967,
+        "name": "Compulsory Rest",
+        "handler": "manalinkeh_card_compulsory_rest",
+        "kind": "card"
+      }
+    },
+    "Desiccated Naga": {
+      "oracle": {
+        "oracle_id": "ab172e3e-e71e-4627-9b9a-a9295b891533",
+        "name": "Desiccated Naga",
+        "oracle_text": "{3}{B}: Target opponent loses 2 life and you gain 2 life. Activate only if you control a Liliana planeswalker.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie Snake",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/276/desiccated-naga?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16887,
+        "iid": 16981,
+        "name": "Desiccated Naga",
+        "handler": "manalinkeh_card_desiccated_naga",
+        "kind": "card"
+      }
+    },
+    "Luxa River Shrine": {
+      "oracle": {
+        "oracle_id": "1eb64899-8865-48cc-bd58-529b1294ec99",
+        "name": "Luxa River Shrine",
+        "oracle_text": "{1}, {T}: You gain 1 life. Put a brick counter on this artifact.\n{T}: You gain 2 life. Activate only if there are three or more brick counters on this artifact.",
+        "mana_cost": "{3}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/232/luxa-river-shrine?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16965,
+        "iid": 17059,
+        "name": "Luxa River Shrine",
+        "handler": "manalinkeh_card_luxa_river_shrine",
+        "kind": "card"
+      }
+    },
+    "Krav, the Unredeemed": {
+      "oracle": {
+        "oracle_id": "316d49a0-620b-4942-a5e8-04cff15e6c01",
+        "name": "Krav, the Unredeemed",
+        "oracle_text": "Partner with Regna, the Redeemer (When this creature enters, target player may put Regna into their hand from their library, then shuffle.)\n{B}, Sacrifice X creatures: Target player draws X cards and gains X life. Put X +1/+1 counters on Krav.",
+        "mana_cost": "{4}{B}",
+        "type_line": "Legendary Creature — Demon",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [
+          "Partner with",
+          "Partner"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/4/krav-the-unredeemed?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18607,
+        "iid": 18717,
+        "name": "Krav, the Unredeemed",
+        "handler": "manalinkeh_card_krav_the_unredeemed",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Glorious Anthem": {
+      "oracle": {
+        "oracle_id": "e3886fe8-9b76-4613-8891-4ec74657c087",
+        "name": "Glorious Anthem",
+        "oracle_text": "Creatures you control get +1/+1.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/21/glorious-anthem?utm_source=api"
+      },
+      "registry": {
+        "csvid": 966,
+        "iid": 3948,
+        "name": "Glorious Anthem",
+        "handler": "manalinkeh_card_gaeas_anthem",
+        "kind": "card"
+      }
+    },
+    "Goat": {
+      "oracle": {
+        "oracle_id": "f62b776a-d4de-455a-ae5a-ca07982974db",
+        "name": "Goat",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Goat",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmsc/6/goat?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18745,
+        "iid": 3972,
+        "name": "Goat",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Healing Salve": {
+      "oracle": {
+        "oracle_id": "8da8644c-75a1-4fe9-8e94-900d948d631c",
+        "name": "Healing Salve",
+        "oracle_text": "Choose one —\n• Target player gains 3 life.\n• Prevent the next 3 damage that would be dealt to any target this turn.",
+        "mana_cost": "{W}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dvd/14/healing-salve?utm_source=api"
+      },
+      "registry": {
+        "csvid": 108,
+        "iid": 4431,
+        "name": "Healing Salve",
+        "handler": "manalinkeh_card_healing_salve",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Honor of the Pure": {
+      "oracle": {
+        "oracle_id": "eb4188bb-62df-4309-bde1-f66318fe2f05",
+        "name": "Honor of the Pure",
+        "oracle_text": "White creatures you control get +1/+1.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/23/honor-of-the-pure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10430,
+        "iid": 4628,
+        "name": "Honor of the Pure",
+        "handler": "manalinkeh_card_honor_of_the_pure",
+        "kind": "card"
+      }
+    },
+    "Liliana Vess": {
+      "oracle": {
+        "oracle_id": "a6c05941-2cfb-4dac-a7c0-ab808187eb7c",
+        "name": "Liliana Vess",
+        "oracle_text": "+1: Target player discards a card.\n−2: Search your library for a card, then shuffle and put that card on top.\n−8: Put all creature cards from all graveyards onto the battlefield under your control.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Planeswalker — Liliana",
+        "loyalty": "5",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/103/liliana-vess?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9201,
+        "iid": 5616,
+        "name": "Liliana Vess",
+        "handler": "manalinkeh_card_liliana_vess",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Regna, the Redeemer": {
+      "oracle": {
+        "oracle_id": "0e14f59f-021a-4ad3-a26b-8f79e680c426",
+        "name": "Regna, the Redeemer",
+        "oracle_text": "Partner with Krav, the Unredeemed (When this creature enters, target player may put Krav into their hand from their library, then shuffle.)\nFlying\nAt the beginning of each end step, if your team gained life this turn, create two 1/1 white Warrior creature tokens.",
+        "mana_cost": "{5}{W}",
+        "type_line": "Legendary Creature — Angel",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying",
+          "Partner with",
+          "Partner"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/3/regna-the-redeemer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18625,
+        "iid": 18735,
+        "name": "Regna, the Redeemer",
+        "handler": "manalinkeh_card_regna_the_redeemer",
+        "kind": "card"
+      }
+    },
+    "Sage of Shaila's Claim": {
+      "oracle": {
+        "oracle_id": "a0b413cc-b16f-4112-8061-2ccded7f481d",
+        "name": "Sage of Shaila's Claim",
+        "oracle_text": "When this creature enters, you get {E}{E}{E} (three energy counters).",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/168/sage-of-shailas-claim?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16502,
+        "iid": 16588,
+        "name": "Sage of Shaila's Claim",
+        "handler": "manalinkeh_card_sage_of_shailas_claim",
+        "kind": "card"
+      }
+    },
+    "Saproling": {
+      "oracle": {
+        "oracle_id": "2b7dba01-b08c-4218-9fc1-da55559d9155",
+        "name": "Saproling",
+        "oracle_text": "",
+        "mana_cost": "",
+        "type_line": "Token Creature — Saproling",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tsoc/18/saproling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18813,
+        "iid": 8235,
+        "name": "Saproling",
+        "handler": "manalinkeh_card_saproling",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Sign in Blood": {
+      "oracle": {
+        "oracle_id": "c6207f6a-a624-4754-88f5-dbe700c841ff",
+        "name": "Sign in Blood",
+        "oracle_text": "Target player draws two cards and loses 2 life.",
+        "mana_cost": "{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/156/sign-in-blood?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10465,
+        "iid": 8729,
+        "name": "Sign in Blood",
+        "handler": "manalinkeh_card_sign_in_blood",
+        "kind": "card"
+      }
+    },
+    "Soul's Fire": {
+      "oracle": {
+        "oracle_id": "62d7ed6e-c386-477e-b155-982c3790f842",
+        "name": "Soul's Fire",
+        "oracle_text": "Target creature you control deals damage equal to its power to any target.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmr/200/souls-fire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10071,
+        "iid": 9051,
+        "name": "Soul's Fire",
+        "handler": "manalinkeh_card_souls_fire",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Stonework Puma": {
+      "oracle": {
+        "oracle_id": "841b1010-a7d3-415e-b76d-7b50fea909cb",
+        "name": "Stonework Puma",
+        "oracle_text": "",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Cat Ally",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ddp/30/stonework-puma?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10677,
+        "iid": 9397,
+        "name": "Stonework Puma",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Suntail Hawk": {
+      "oracle": {
+        "oracle_id": "a8d31e2f-7b2e-4135-8074-9e6ef778bd80",
+        "name": "Suntail Hawk",
+        "oracle_text": "Flying",
+        "mana_cost": "{W}",
+        "type_line": "Creature — Bird",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/40/suntail-hawk?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1195,
+        "iid": 9548,
+        "name": "Suntail Hawk",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Thopter": {
+      "oracle": {
+        "oracle_id": "e3c8482e-ce21-43f8-ac07-c26c01941a4d",
+        "name": "Thopter",
+        "oracle_text": "Flying",
+        "mana_cost": "",
+        "type_line": "Token Artifact Creature — Thopter",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "token",
+        "scryfall_uri": "https://scryfall.com/card/tmh3/13/thopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18837,
+        "iid": 9894,
+        "name": "Thopter",
+        "handler": "manalinkeh_card_thopter2",
+        "kind": "card"
+      }
+    },
+    "Twiddle": {
+      "oracle": {
+        "oracle_id": "773ad2ef-5acc-49ea-8d85-056330e87039",
+        "name": "Twiddle",
+        "oracle_text": "You may tap or untap target artifact, creature, or land.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/111/twiddle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 256,
+        "iid": 10281,
+        "name": "Twiddle",
+        "handler": "manalinkeh_card_twiddle",
+        "kind": "card"
+      }
+    },
+    "Woodland Changeling": {
+      "oracle": {
+        "oracle_id": "338f0ab6-f744-4e5a-a358-05e71b93758d",
+        "name": "Woodland Changeling",
+        "oracle_text": "Changeling (This card is every creature type.)",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Shapeshifter",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Changeling"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/242/woodland-changeling?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9315,
+        "iid": 11079,
+        "name": "Woodland Changeling",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Wrap in Vigor": {
+      "oracle": {
+        "oracle_id": "39da2aa8-f4d9-44f6-a446-488beaec821f",
+        "name": "Wrap in Vigor",
+        "oracle_text": "Regenerate each creature you control.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [
+          "Regenerate"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/183/wrap-in-vigor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9054,
+        "iid": 11120,
+        "name": "Wrap in Vigor",
+        "handler": "manalinkeh_card_wrap_in_vigor",
+        "kind": "card"
+      }
+    },
+    "Servant of the Conduit": {
+      "oracle": {
+        "oracle_id": "df1a8846-b4da-4e9b-8cf3-ee687e4c606b",
+        "name": "Servant of the Conduit",
+        "oracle_text": "When this creature enters, you get {E}{E} (two energy counters).\n{T}, Pay {E}: Add one mana of any color.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/kld/169/servant-of-the-conduit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16513,
+        "iid": 16599,
+        "name": "Servant of the Conduit",
+        "handler": "manalinkeh_card_servant_of_the_conduit",
+        "kind": "card"
+      }
+    },
+    "Assault Suit": {
+      "oracle": {
+        "oracle_id": "c3b6e114-7bc8-4890-97d9-edbeea1f425f",
+        "name": "Assault Suit",
+        "oracle_text": "Equipped creature gets +2/+2, has haste, can't attack you or planeswalkers you control, and can't be sacrificed.\nAt the beginning of each opponent's upkeep, you may have that player gain control of equipped creature until end of turn. If you do, untap it.\nEquip {3}",
+        "mana_cost": "{4}",
+        "type_line": "Artifact — Equipment",
+        "keywords": [
+          "Equip"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/369/assault-suit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14442,
+        "iid": 679,
+        "name": "Assault Suit",
+        "handler": "manalinkeh_card_assault_suit",
+        "kind": "card"
+      }
+    }
+  }
+}

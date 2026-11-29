@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Grixis Battlemage",
+  "csvid": 9980,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9980,
+        "printed_mana": "{2}{B}",
+        "rules": "{U}, {T}: Draw a card, then discard a card.\n{R}, {T}: Target creature can't block this turn."
+      },
+      "oracle_text": "{U}, {T}: Draw a card, then discard a card.\n{R}, {T}: Target creature can't block this turn.",
+      "variants": [
+        "loot_0",
+        "loot_1",
+        "block_denial_0",
+        "block_denial_1",
+        "fresh_guard_0",
+        "fresh_guard_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

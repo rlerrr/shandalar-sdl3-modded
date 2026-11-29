@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Tajic, Blade of the Legion",
+  "csvid": 13230,
+  "recipes": [
+    {
+      "family": "combat_keyword_trigger_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13230,
+        "mana_cost": "{2}{R}{W}",
+        "mechanism": "indestructible_battalion_self_stats"
+      },
+      "oracle_text": "Indestructible\nBattalion — Whenever Tajic and at least two other creatures attack, Tajic gets +5/+5 until end of turn.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "three_0",
+        "three_1",
+        "source_not_attacking_0",
+        "source_not_attacking_1",
+        "destroy_0",
+        "destroy_1",
+        "combat_indestructible_0",
+        "combat_indestructible_1",
+        "exile_0",
+        "exile_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

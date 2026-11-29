@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 16827,
+  "card": "Wind-Kin Raiders",
+  "recipes": [
+    {
+      "family": "improvise_paid_creature_and_grant_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16827,
+        "model": "intrinsic_improvise",
+        "printed_cost": "{4}{U}{U}",
+        "payment": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "power": "4",
+        "toughness": "3",
+        "keywords": [
+          "Flying",
+          "Improvise"
+        ],
+        "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying"
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "tapped_artifacts_0",
+        "foe_artifacts_0",
+        "nonartifacts_0",
+        "counter_0",
+        "fresh_artifact_0",
+        "floor_0",
+        "ground_block_0",
+        "air_block_0"
+      ]
+    }
+  ]
+}

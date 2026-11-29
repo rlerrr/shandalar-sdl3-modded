@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 7074,
+  "card": "Ion Storm",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7074,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{1}{R}, Remove a +1/+1 counter or a charge counter from a permanent you control: This enchantment deals 2 damage to any target.",
+      "variants": [
+        "plus_0",
+        "charge_0",
+        "foreign_0",
+        "wrong_color_0",
+        "repeat_0",
+        "target_gone_0",
+        "countered_0",
+        "plus_1",
+        "charge_1",
+        "foreign_1",
+        "wrong_color_1",
+        "repeat_1",
+        "target_gone_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

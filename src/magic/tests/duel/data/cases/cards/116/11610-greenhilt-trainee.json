@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Greenhilt Trainee",
+  "csvid": 11610,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11610,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "{T}: Target creature gets +4/+4 until end of turn. Activate only if this creature's power is 4 or greater.",
+      "variants": [
+        "power_two_0",
+        "power_two_1",
+        "power_three_0",
+        "power_three_1",
+        "power_four_0",
+        "power_four_1",
+        "foreign_0",
+        "foreign_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

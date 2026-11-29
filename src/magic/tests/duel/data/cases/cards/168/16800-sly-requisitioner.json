@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Sly Requisitioner",
+  "csvid": 16800,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16800,
+        "source_cost": "{4}{B}",
+        "whole_clauses": [
+          "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)",
+          "Whenever a nontoken artifact you control is put into a graveyard from the battlefield, create a 1/1 colorless Servo artifact creature token."
+        ],
+        "model": "whole_death_reward_16800"
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWhenever a nontoken artifact you control is put into a graveyard from the battlefield, create a 1/1 colorless Servo artifact creature token.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "improvise_0",
+        "improvise_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

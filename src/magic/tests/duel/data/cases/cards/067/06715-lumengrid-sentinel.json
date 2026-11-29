@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Lumengrid Sentinel",
+  "csvid": 6715,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 6715,
+        "printed_cost": "{2}{U}"
+      },
+      "variants": [
+        "entry_0",
+        "own_target_0",
+        "land_target_0",
+        "opposing_entry_0",
+        "nonartifact_0",
+        "flying_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "decline_0",
+        "entry_1",
+        "own_target_1",
+        "land_target_1",
+        "opposing_entry_1",
+        "nonartifact_1",
+        "flying_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Flying\nWhenever an artifact you control enters, you may tap target permanent."
+    }
+  ]
+}

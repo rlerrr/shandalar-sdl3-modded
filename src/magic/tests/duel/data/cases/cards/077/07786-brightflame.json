@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Brightflame",
+  "csvid": 7786,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7786,
+        "printed_cost": "{X}{R}{R}{W}{W}",
+        "whole_clauses": [
+          "Radiance \u2014 Brightflame deals X damage to target creature and each other creature that shares a color with it. You gain life equal to the damage dealt this way."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Radiance \u2014 Brightflame deals X damage to target creature and each other creature that shares a color with it. You gain life equal to the damage dealt this way.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "scope_edge_0",
+        "scope_edge_1"
+      ]
+    }
+  ]
+}

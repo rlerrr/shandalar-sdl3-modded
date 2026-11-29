@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 2433,
+  "card": "Circle of Despair",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 2433,
+        "printed_cost": "{1}{W}{B}",
+        "kind": "sac_prevent"
+      },
+      "oracle_text": "{1}, Sacrifice a creature: The next time a source of your choice would deal damage to any target this turn, prevent that damage.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "foreign_player_0",
+        "combat_0",
+        "no_fodder_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "foreign_player_1",
+        "combat_1",
+        "no_fodder_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

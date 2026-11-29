@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Simic Charm",
+  "csvid": 13056,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13056,
+        "source_cost": "{G}{U}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Target creature gets +3/+3 until end of turn.",
+          "• Permanents you control gain hexproof until end of turn.",
+          "• Return target creature to its owner's hand."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Target creature gets +3/+3 until end of turn.\n• Permanents you control gain hexproof until end of turn.\n• Return target creature to its owner's hand.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "bounce_0",
+        "bounce_1",
+        "hexproof_creature_0",
+        "hexproof_creature_1",
+        "hexproof_artifact_0",
+        "hexproof_artifact_1",
+        "own_target_0",
+        "own_target_1",
+        "expiry_0",
+        "expiry_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

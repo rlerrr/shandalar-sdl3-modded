@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Athreos, God of Passage",
+  "csvid": 13845,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13845,
+        "source_cost": "{1}{W}{B}",
+        "whole_clauses": [
+          "Indestructible",
+          "As long as your devotion to white and black is less than seven, Athreos isn't a creature.",
+          "Whenever another creature you own dies, return it to your hand unless target opponent pays 3 life."
+        ],
+        "model": "owner_death_unless_opponent_pay3_with_devotion_and_indestructible"
+      },
+      "oracle_text": "Indestructible\nAs long as your devotion to white and black is less than seven, Athreos isn't a creature.\nWhenever another creature you own dies, return it to your hand unless target opponent pays 3 life.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "pay_0",
+        "pay_1",
+        "low_life_0",
+        "low_life_1",
+        "foreign_death_0",
+        "foreign_death_1",
+        "stolen_0",
+        "stolen_1",
+        "devotion_high_0",
+        "devotion_high_1",
+        "indestructible_0",
+        "indestructible_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

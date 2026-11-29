@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Word of Blasting",
+  "csvid": 2163,
+  "recipes": [
+    {
+      "family": "targeted_removal_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2163,
+        "kind": "Wall_MV",
+        "printed_cost": "{1}{R}",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "clauses": [
+          "Destroy target Wall. It can't be regenerated. Word of Blasting deals damage equal to that Wall's mana value to the Wall's controller."
+        ]
+      },
+      "oracle_text": "Destroy target Wall. It can't be regenerated. Word of Blasting deals damage equal to that Wall's mana value to the Wall's controller.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "prevention_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "cleanup_0",
+        "high_MV_0",
+        "zero_MV_0",
+        "regeneration_boundary_0"
+      ]
+    }
+  ]
+}

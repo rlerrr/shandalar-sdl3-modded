@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "csvid": 8125,
+  "card": "Shattering Spree",
+  "recipes": [
+    {
+      "family": "replicate_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8125,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "replicate_cost": "{R}",
+        "replicate_payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Replicate {R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nDestroy target artifact.",
+        "keywords": [
+          "Replicate"
+        ],
+        "colors": [
+          "R"
+        ]
+      },
+      "oracle_text": "Replicate {R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nDestroy target artifact.",
+      "variants": [
+        "one_0",
+        "normal_0",
+        "normal_1",
+        "one_1",
+        "two_0",
+        "stop_0",
+        "wrong_fee_0",
+        "counter_0",
+        "cast_event_0",
+        "indestructible_0",
+        "new_target_0",
+        "artifact_creature_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Stoneforge Acolyte",
+  "csvid": 15690,
+  "recipes": [
+    {
+      "family": "activated_library_hand_selection",
+      "version": 2,
+      "params": {
+        "csvid": 15690,
+        "mana_cost": "{W}"
+      },
+      "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: Look at the top four cards of your library. You may reveal an Equipment card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "cohort_equipment_0",
+        "decline_0",
+        "no_match_0",
+        "artifact_foil_0",
+        "one_card_0",
+        "empty_library_0",
+        "empty_library_1",
+        "sick_0",
+        "sick_1",
+        "no_ally_0",
+        "no_ally_1",
+        "foreign_ally_0",
+        "foreign_ally_1",
+        "nonally_0",
+        "nonally_1",
+        "tapped_ally_0",
+        "fresh_ally_0",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "source_lost_0",
+        "repeat_0"
+      ]
+    }
+  ]
+}

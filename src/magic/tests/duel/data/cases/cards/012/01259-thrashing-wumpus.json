@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Thrashing Wumpus",
+  "csvid": 1259,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 1259
+      },
+      "oracle_text": "{B}: This creature deals 1 damage to each creature and each player.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "repeat_0",
+        "repeat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

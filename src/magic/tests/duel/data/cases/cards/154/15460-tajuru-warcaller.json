@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Tajuru Warcaller",
+  "csvid": 15460,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15460,
+        "mana_cost": "{3}{G}{G}",
+        "printed_type": "Creature — Elf Warrior Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control get +2/+2 until end of turn.",
+      "variants": [
+        "team_big_pump_0",
+        "team_big_pump_1",
+        "opposing_ally_0",
+        "opposing_ally_1",
+        "combat_pump_0",
+        "combat_pump_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_late_0",
+        "nonally_late_1",
+        "source_departed_0",
+        "source_departed_1",
+        "expires_0",
+        "expires_1",
+        "repeat_0",
+        "repeat_1",
+        "source_combat_0",
+        "source_combat_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

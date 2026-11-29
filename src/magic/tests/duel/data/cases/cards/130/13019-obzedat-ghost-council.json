@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "csvid": 13019,
+  "card": "Obzedat, Ghost Council",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 13019,
+        "printed_cost": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        "oracle_text": "When Obzedat enters, target opponent loses 2 life and you gain 2 life.\nAt the beginning of your end step, you may exile Obzedat. If you do, return it to the battlefield under its owner's control at the beginning of your next upkeep. It gains haste.",
+        "keywords": []
+      },
+      "oracle_text": "When Obzedat enters, target opponent loses 2 life and you gain 2 life.\nAt the beginning of your end step, you may exile Obzedat. If you do, return it to the battlefield under its owner's control at the beginning of your next upkeep. It gains haste.",
+      "variants": [
+        "roundtrip_haste_0",
+        "roundtrip_haste_1",
+        "decline_0",
+        "foreign_owner_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

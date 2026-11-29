@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Soldevi Digger",
+  "csvid": 2349,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 2349,
+        "mana_cost": "{2}"
+      },
+      "oracle_text": "{2}: Put the top card of your graveyard on the bottom of your library.",
+      "variants": [
+        "actual_latest_to_bottom_0",
+        "mirror_1",
+        "empty_grave_0",
+        "empty_library_0",
+        "tapped_usable_0",
+        "short_fee_0",
+        "source_lost_0",
+        "top_changes_0",
+        "two_returns_0",
+        "countered_0"
+      ]
+    }
+  ]
+}

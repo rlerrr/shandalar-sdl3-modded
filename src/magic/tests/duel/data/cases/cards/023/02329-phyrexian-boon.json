@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "card": "Phyrexian Boon",
+  "csvid": 2329,
+  "recipes": [
+    {
+      "family": "aura_recipient_color_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 2329,
+        "printed_cost": "{2}{B}",
+        "model": "black_plus2plus1_otherwise_minus1minus2",
+        "mana_options": [
+          [
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "black_only_0",
+        "nonblack_0",
+        "both_colors_0",
+        "colorless_0",
+        "lethal_small_0",
+        "color_change_0",
+        "color_restore_0",
+        "combat_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "black_only_1",
+        "nonblack_1",
+        "both_colors_1",
+        "colorless_1",
+        "lethal_small_1",
+        "color_change_1",
+        "color_restore_1",
+        "combat_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+1 as long as it's black. Otherwise, it gets -1/-2."
+    }
+  ]
+}

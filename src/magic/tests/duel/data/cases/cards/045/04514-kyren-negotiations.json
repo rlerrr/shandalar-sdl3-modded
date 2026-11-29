@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Kyren Negotiations",
+  "csvid": 4514,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 4514
+      },
+      "oracle_text": "Tap an untapped creature you control: This enchantment deals 1 damage to target player or planeswalker.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "fresh_cost_0",
+        "fresh_cost_1",
+        "deplete_0",
+        "deplete_1",
+        "no_own_creature_0",
+        "no_own_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

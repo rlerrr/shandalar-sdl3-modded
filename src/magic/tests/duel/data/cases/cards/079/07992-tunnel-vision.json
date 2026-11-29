@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Tunnel Vision",
+  "csvid": 7992,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7992,
+        "mana_cost": "{5}{U}"
+      },
+      "oracle_text": "Choose a card name. Target player reveals cards from the top of their library until a card with that name is revealed. If it is, that player puts the rest of the revealed cards into their graveyard and puts the card with the chosen name on top of their library. Otherwise, the player shuffles.",
+      "variants": [
+        "found_0",
+        "first_match_0",
+        "last_match_0",
+        "own_target_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

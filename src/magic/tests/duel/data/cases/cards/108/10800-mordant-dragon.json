@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Mordant Dragon",
+  "csvid": 10800,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 10800,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{1}{R}"
+        }
+      },
+      "oracle_text": "Flying\n{1}{R}: This creature gets +1/+0 until end of turn.\nWhenever this creature deals combat damage to a player, you may have it deal that much damage to target creature that player controls.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "damage_rider_0",
+        "damage_rider_1"
+      ]
+    }
+  ]
+}

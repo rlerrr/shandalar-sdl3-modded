@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Captain Lannery Storm",
+  "csvid": 17364,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 17364,
+        "mana_cost": "{2}{R}",
+        "mechanism": "audited_combat_17364"
+      },
+      "oracle_text": "Haste\nWhenever Captain Lannery Storm attacks, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nWhenever you sacrifice a Treasure, Captain Lannery Storm gets +1/+0 until end of turn.",
+      "variants": [
+        "fresh_0",
+        "fresh_1",
+        "spend_green_0",
+        "spend_green_1",
+        "sacrifice_other_0",
+        "sacrifice_other_1",
+        "non_treasure_0",
+        "non_treasure_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 8716,
+  "card": "Urborg Syphon-Mage",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8716,
+        "printed_cost": "{2}{B}",
+        "kind": "life_rider_8716"
+      },
+      "oracle_text": "{2}{B}, {T}, Discard a card: Each other player loses 2 life. You gain life equal to the life lost this way.",
+      "variants": [
+        "paid_0",
+        "no_hand_0",
+        "sick_0",
+        "replay_0",
+        "paid_1",
+        "no_hand_1",
+        "sick_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "card": "Phyrexian Rebirth",
+  "csvid": 11500,
+  "recipes": [
+    {
+      "family": "mass_destruction_conditions",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11500,
+        "kind": "destroy_token",
+        "mana": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "instant": false,
+        "clauses": [
+          "Destroy all creatures, then create an X/X colorless Phyrexian Horror artifact creature token, where X is the number of creatures destroyed this way."
+        ],
+        "created_token": {
+          "types": [
+            "Artifact",
+            "Creature"
+          ],
+          "subtypes": [
+            "Phyrexian",
+            "Horror"
+          ],
+          "colors": [],
+          "power": "destroyed_count",
+          "toughness": "destroyed_count"
+        }
+      },
+      "oracle_text": "Destroy all creatures, then create an X/X colorless Phyrexian Horror artifact creature token, where X is the number of creatures destroyed this way.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "empty_0",
+        "empty_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "guarded_0",
+        "guarded_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "replay_0",
+        "replay_1",
+        "token_identity_0",
+        "token_identity_1",
+        "one_destroyed_0",
+        "one_destroyed_1",
+        "zero_destroyed_0",
+        "zero_destroyed_1"
+      ]
+    }
+  ]
+}

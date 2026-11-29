@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ivy Lane Denizen",
+  "csvid": 12985,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 12985,
+        "printed_cost": "{3}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "wrong_color_0",
+        "replay_0",
+        "opposing_target_0",
+        "new_target_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "wrong_color_1",
+        "replay_1",
+        "opposing_target_1",
+        "new_target_1"
+      ],
+      "oracle_text": "Whenever another green creature you control enters, put a +1/+1 counter on target creature."
+    }
+  ]
+}

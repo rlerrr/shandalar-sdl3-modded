@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Clarion Ultimatum",
+  "csvid": 9934,
+  "recipes": [
+    {
+      "family": "battlefield_name_library_entry_spells",
+      "version": 2,
+      "params": {
+        "csvid": 9934,
+        "printed_cost": "{G}{G}{W}{W}{W}{U}{U}",
+        "whole_clauses": [
+          "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle."
+        ],
+        "control_model": "paid_name_search_and_physical_entry"
+      },
+      "oracle_text": "Choose five permanents you control. For each of those permanents, you may search your library for a card with the same name as that permanent. Put those cards onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "five_tapped_0",
+        "mixed_0",
+        "duplicates_0",
+        "short_library_0",
+        "no_match_0",
+        "underfive_0",
+        "zero_permanents_0",
+        "shroud_choice_0",
+        "countered_0",
+        "short_green_0",
+        "short_white_0",
+        "short_blue_0",
+        "replay_0"
+      ]
+    }
+  ]
+}

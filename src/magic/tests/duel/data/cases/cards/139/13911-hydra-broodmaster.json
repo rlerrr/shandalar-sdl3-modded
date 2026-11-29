@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Hydra Broodmaster",
+  "csvid": 13911,
+  "recipes": [
+    {
+      "family": "monstrous_activation_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13911,
+        "mana_cost": "{4}{G}{G}",
+        "printed_type": "Creature — Hydra",
+        "mechanism": "paid_monstrous_full_rider"
+      },
+      "oracle_text": "{X}{X}{G}: Monstrosity X. (If this creature isn't monstrous, put X +1/+1 counters on it and it becomes monstrous.)\nWhen this creature becomes monstrous, create X X/X green Hydra creature tokens.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_one_0",
+        "x_one_1",
+        "x_two_0",
+        "x_two_1",
+        "x_three_0",
+        "x_three_1",
+        "counters_removed_0",
+        "counters_removed_1",
+        "cleanup_0",
+        "cleanup_1",
+        "repeat_admission_0",
+        "repeat_admission_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_ability_0",
+        "short_ability_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

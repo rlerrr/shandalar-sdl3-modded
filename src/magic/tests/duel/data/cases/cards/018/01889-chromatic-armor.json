@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Chromatic Armor",
+  "csvid": 1889,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 1889,
+        "printed_cost": "{1}{W}{U}",
+        "model": "last_color_and_growing_fee"
+      },
+      "variants": [
+        "last_color_and_growing_fee_0",
+        "cast_only_0",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "host_removed_0",
+        "replay_0",
+        "wrong_type_0",
+        "wrong_type_1",
+        "red_prevention_0",
+        "red_excluded_0",
+        "blue_prevention_0",
+        "choose_black_0",
+        "choose_green_0",
+        "choose_white_0",
+        "last_color_0",
+        "foreign_host_0",
+        "other_player_0",
+        "other_creature_0",
+        "fee_short_0",
+        "combat_red_0",
+        "combat_colorless_0"
+      ],
+      "oracle_text": "Enchant creature\nAs this Aura enters, choose a color.\nThis Aura enters with a sleight counter on it.\nPrevent all damage that would be dealt to enchanted creature by sources of the last chosen color.\n{X}: Put a sleight counter on this Aura and choose a color. X is the number of sleight counters on this Aura."
+    }
+  ]
+}

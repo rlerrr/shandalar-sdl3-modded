@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Geist of Saint Traft",
+  "csvid": 11961,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 11961,
+        "mana_cost": "{1}{W}{U}",
+        "mechanism": "audited_combat_11961"
+      },
+      "oracle_text": "Hexproof (This creature can't be the target of spells or abilities your opponents control.)\nWhenever Geist of Saint Traft attacks, create a 4/4 white Angel creature token with flying that's tapped and attacking. Exile that token at end of combat.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "angel_blocked_0",
+        "angel_blocked_1",
+        "hexproof_0",
+        "hexproof_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

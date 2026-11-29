@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 17105,
+  "card": "Crested Sunmare",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 17105,
+        "printed_cost": "{3}{W}{W}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "ability": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.",
+        "keywords": []
+      },
+      "oracle_text": "Other Horses you control have indestructible.\nAt the beginning of each end step, if you gained life this turn, create a 5/5 white Horse creature token.",
+      "variants": [
+        "gain_0",
+        "gain_1",
+        "no_gain_0",
+        "no_gain_1",
+        "foe_gain_0",
+        "foe_gain_1",
+        "own_horse_0",
+        "own_horse_1",
+        "source_unprotected_0",
+        "source_unprotected_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

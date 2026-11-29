@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Toshiro Umezawa",
+  "csvid": 7584,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 7584,
+        "source_cost": "{1}{B}{B}",
+        "whole_clauses": [
+          "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)",
+          "Whenever a creature an opponent controls dies, you may cast target instant card from your graveyard. If that spell would be put into a graveyard, exile it instead."
+        ],
+        "model": "whole_pinned_cast_death_zone_lifecycle"
+      },
+      "oracle_text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\nWhenever a creature an opponent controls dies, you may cast target instant card from your graveyard. If that spell would be put into a graveyard, exile it instead.",
+      "variants": [
+        "cast_instant_0",
+        "decline_0",
+        "own_death_0",
+        "own_death_1",
+        "bushido_0",
+        "bushido_1"
+      ]
+    }
+  ],
+  "capability_holds": [
+    {
+      "variants": [
+        "cast_instant_1",
+        "replay_0",
+        "replay_1"
+      ],
+      "reason": "Uncaptured positive grave-cast branches share the wrong live-payer-card/selected-CSVID contract actually certified in cast_instant_0. Original full477 declarations and expectations are preserved privately; no sibling failure is inferred. Five supported negative/Bushido branches remain enrolled for actual capture; actual certified cast_instant_0 is retained."
+    }
+  ]
+}

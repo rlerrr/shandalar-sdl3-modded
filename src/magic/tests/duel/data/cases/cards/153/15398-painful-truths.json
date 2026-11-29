@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Painful Truths",
+  "csvid": 15398,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 15398,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Converge — You draw X cards and lose X life, where X is the number of colors of mana spent to cast this spell.",
+      "variants": [
+        "one_color_0",
+        "one_color_1",
+        "two_colors_0",
+        "two_colors_1",
+        "three_colors_0",
+        "three_colors_1",
+        "duplicate_color_0",
+        "duplicate_color_1",
+        "colorless_generic_0",
+        "colorless_generic_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

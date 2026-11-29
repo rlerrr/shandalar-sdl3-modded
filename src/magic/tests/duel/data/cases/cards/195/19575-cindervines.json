@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cindervines",
+  "csvid": 19575,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 19575,
+        "printed_mana": "{R}{G}",
+        "rules": "Whenever an opponent casts a noncreature spell, this enchantment deals 1 damage to that player.\n{1}, Sacrifice this enchantment: Destroy target artifact or enchantment. This enchantment deals 2 damage to that permanent's controller."
+      },
+      "oracle_text": "Whenever an opponent casts a noncreature spell, this enchantment deals 1 damage to that player.\n{1}, Sacrifice this enchantment: Destroy target artifact or enchantment. This enchantment deals 2 damage to that permanent's controller.",
+      "variants": [
+        "cast_trigger_0",
+        "cast_trigger_1",
+        "artifact_0",
+        "artifact_1",
+        "indestructible_0",
+        "indestructible_1",
+        "foreign_0",
+        "foreign_1",
+        "self_target_0",
+        "self_target_1"
+      ]
+    }
+  ]
+}

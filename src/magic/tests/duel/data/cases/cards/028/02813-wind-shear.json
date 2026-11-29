@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Wind Shear",
+  "csvid": 2813,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 2813,
+        "kind": "attacking_flying",
+        "printed_cost": "{2}{G}",
+        "instant": true,
+        "clauses": [
+          "Attacking creatures with flying get -2/-2 and lose flying until end of turn."
+        ]
+      },
+      "oracle_text": "Attacking creatures with flying get -2/-2 and lose flying until end of turn.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "flying_block_0",
+        "flying_block_1",
+        "ground_attack_0",
+        "defender_cast_0",
+        "defender_cast_1",
+        "small_flyer_0",
+        "small_flyer_1",
+        "cleanup_flying_0"
+      ]
+    }
+  ]
+}

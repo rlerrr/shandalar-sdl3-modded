@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 8412,
+  "card": "Martyr of Sands",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8412,
+        "printed_cost": "{W}",
+        "kind": "life_rider_8412"
+      },
+      "oracle_text": "{1}, Reveal X white cards from your hand, Sacrifice this creature: You gain three times X life.",
+      "variants": [
+        "zero_0",
+        "two_0",
+        "foreign_only_0",
+        "short_0",
+        "zero_1",
+        "two_1",
+        "foreign_only_1",
+        "short_1"
+      ]
+    }
+  ]
+}

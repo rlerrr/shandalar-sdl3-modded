@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 8011,
+  "card": "Woebringer Demon",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 8011,
+        "printed_cost": "{3}{B}{B}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of each player's upkeep, that player sacrifices a creature of their choice. If the player can't, sacrifice this creature.",
+      "variants": [
+        "foe_pay_0",
+        "foe_pay_1",
+        "own_self_0",
+        "own_self_1",
+        "foe_empty_0",
+        "foe_empty_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

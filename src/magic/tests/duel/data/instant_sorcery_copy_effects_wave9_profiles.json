@@ -1,0 +1,594 @@
+{
+  "sources": {
+    "Fork": {
+      "oracle": {
+        "oracle_id": "50c53ae0-51ba-4046-ac74-87c65e688032",
+        "name": "Fork",
+        "oracle_text": "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy.",
+        "mana_cost": "{R}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me4/116/fork?utm_source=api"
+      },
+      "registry": {
+        "csvid": 92,
+        "iid": 3610,
+        "name": "Fork",
+        "handler": "manalinkeh_card_fork",
+        "kind": "card"
+      }
+    },
+    "Twincast": {
+      "oracle": {
+        "oracle_id": "8f878efc-850f-43d2-a6fe-5ea8d1dd5afb",
+        "name": "Twincast",
+        "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/78/twincast?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1271,
+        "iid": 10288,
+        "name": "Twincast",
+        "handler": "manalinkeh_card_twincast",
+        "kind": "card"
+      }
+    },
+    "Split Decision": {
+      "oracle": {
+        "oracle_id": "5f725d51-e133-488c-9ca9-1c7b0523b5bd",
+        "name": "Split Decision",
+        "oracle_text": "Will of the council \u2014 Choose target instant or sorcery spell. Starting with you, each player votes for denial or duplication. If denial gets more votes, counter the spell. If duplication gets more votes or the vote is tied, copy the spell. You may choose new targets for the copy.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Will of the council"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cns/25/split-decision?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14058,
+        "iid": 9236,
+        "name": "Split Decision",
+        "handler": "manalinkeh_card_split_decision",
+        "kind": "card"
+      }
+    },
+    "Bonus Round": {
+      "oracle": {
+        "oracle_id": "40ab2b22-9cf6-4a73-a05f-6ce496d10bf7",
+        "name": "Bonus Round",
+        "oracle_text": "Until end of turn, whenever a player casts an instant or sorcery spell, that player copies it and may choose new targets for the copy.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bbd/56/bonus-round?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18580,
+        "iid": 18690,
+        "name": "Bonus Round",
+        "handler": "manalinkeh_card_bonus_round",
+        "kind": "card"
+      }
+    },
+    "Doublecast": {
+      "oracle": {
+        "oracle_id": "946675f5-8998-4f1b-934b-85ffe6e2f002",
+        "name": "Doublecast",
+        "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.",
+        "mana_cost": "{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/307/doublecast?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18908,
+        "iid": 18841,
+        "name": "Doublecast",
+        "handler": "manalinkeh_card_doublecast",
+        "kind": "card"
+      }
+    },
+    "Reverberate": {
+      "oracle": {
+        "oracle_id": "a1f55890-31c5-4ed4-a2cd-7a4a9f05f8ca",
+        "name": "Reverberate",
+        "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+        "mana_cost": "{R}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/145/reverberate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11167,
+        "iid": 7895,
+        "name": "Reverberate",
+        "handler": "manalinkeh_card_twincast",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lava Spike": {
+      "oracle": {
+        "oracle_id": "2837888c-bfa8-4955-9334-0605ad409f7e",
+        "name": "Lava Spike",
+        "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker.",
+        "mana_cost": "{R}",
+        "type_line": "Sorcery \u2014 Arcane",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/136/lava-spike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1290,
+        "iid": 5491,
+        "name": "Lava Spike",
+        "handler": "manalinkeh_card_lava_spike",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Voice of Law": {
+      "oracle": {
+        "oracle_id": "535007c5-03a8-495f-a132-37960f179f96",
+        "name": "Voice of Law",
+        "oracle_text": "Flying, protection from red",
+        "mana_cost": "{3}{W}",
+        "type_line": "Creature \u2014 Angel",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying",
+          "Protection"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/usg/55/voice-of-law?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1659,
+        "iid": 10660,
+        "name": "Voice of Law",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Volcanic Eruption": {
+      "oracle": {
+        "oracle_id": "4c15889e-3172-413b-b805-a2b7ad05f636",
+        "name": "Volcanic Eruption",
+        "oracle_text": "Destroy X target Mountains. Volcanic Eruption deals damage to each creature and each player equal to the number of Mountains put into a graveyard this way.",
+        "mana_cost": "{X}{U}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/4ed/112/volcanic-eruption?utm_source=api"
+      },
+      "registry": {
+        "csvid": 265,
+        "iid": 10682,
+        "name": "Volcanic Eruption",
+        "handler": "manalinkeh_card_volcanic_eruption",
+        "kind": "card"
+      }
+    },
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "92": {
+      "clauses": [
+        "Actual paidRR Instant copying a real paid Instant/Sorcery on stack; independently observe original and copy effects, same or changed legal target, correct zero copy fee and original physical owner/grave versus transient copy ceasing.",
+        "Distinct red-copy Oracle clause has a gameplay witness: paid BLUE Volcanic Eruption265 at X2 targets exactly two ordinary tapped Mountains; Fork copy chooses those SAME two Mountains (legal regardless of red/blue copy color). Copy destroys both, so original loses all targets and contributes no further damage. Correct red copy deals global2 to players but cannot damage real2/2 protection-from-red Voice of Law1659; an incorrectly blue copy kills it. Existing native subtype/cost/copy-X paths and physical survival/grave receipts suffice; no pending-copy reference or illegal protected-creature target is scripted.",
+        "Pin real red-protection flags and actual6/6 Sphinx/Psionic alternative as audited evidence, but use the untargeted damage witness to avoid keep-old-versus-new protected target ambiguity. If pending damage needs settlement, use one accounted real paid Shock carrier before cleanup, never Damage901 existence as proof. Countered Fork/no parent effect, original target lost after copy, retained copiedX, cleanup and snapshot replay follow actual controls."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    },
+    "1271": {
+      "clauses": [
+        "ActualUU Instant copying real own/opponent Instant and Sorcery with genuine stack target selection and resolution-time copied-spell chooser; correct original/copy effects and both controllers where offered.",
+        "Human same legal target versus new target; untargeted spell copy (Dark Ritual or draw) requires no invented target picker. Actual original paid cost versus free copy, copiedX from a source-backed Volcanic Eruption path, loss of target spell/countered copier/short blue and replay.",
+        "Copy retains original spell characteristics rather than Twincast color: actual legal Green Giant Growth on protection-from-blue Voice of Reason1660 remains Green for the copy. Direct transient-copy color inspection is not claimed; legal effect/protection witness may be used only through the real offered selector. Arbitrary simultaneous/multitarget retargeting stays outside initial controls."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    },
+    "14058": {
+      "clauses": [
+        "Actual1U Instant targets a genuine Instant/Sorcery, then starting with caster performs two real will_of_the_council ballots. Existing present_ai_dialogs explicitly exposes both native DIALOG choices; queue actual chooser order caster then opponent, not assumed autonomous AI strategy.",
+        "Both denial votes produce counter without copied effect. Both duplication and each tie produce copy, not counter. Full paid source/parent cost, actual parent owner/controller and correct copied-spell retarget/unchanged-target effects; countered/lost target spell gives no ballot or copy.",
+        "Creature/permanent-spell exclusion remains printed Oracle. If generic counterspell admission is broader, qualify actual normal paid action without leaving unused/unoffered target intents; raw can_cast alone is not a Known. No multiplayer ballots or extra-vote permanents are claimed."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    },
+    "18580": {
+      "clauses": [
+        "Actual1RR own-main Sorcery creates the native until-EOT legacy, then genuine paid own and opposing Instant/Sorcery casts each produce a copy controlled by that spell caster. Explicit real announce_spell trigger dispatch; no fake legacy or direct trigger callback.",
+        "Multiple later spells in the SAME turn all copy; Creature/Artifact casts do not copy; copy itself is not cast and must not recursively copy. Two resolved Bonus Rounds produce two copies per later spell. Actual end-turn cleanup removes effect, then a legal next-turn spell is not copied.",
+        "Real copied target retention/reselection, untargeted mana/draw and owner/card-zone receipts; countered original may still have independent cast-trigger copy. Actual stack/trigger ordering must be calibrated before complex response scenes; no default-pass policy is treated as a chosen optional target."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    },
+    "18908": {
+      "clauses": [
+        "ActualRR own-main Sorcery creates the real delayed next-own-Instant/Sorcery trigger. First qualifying paid spell copies, second qualifying spell does not; an opposing Instant and own nonqualifying Creature/Artifact do not consume it.",
+        "Two Doublecasts before one qualifying spell each create one copy, then both expire. If no qualifying spell is cast, real cleanup expires the permission and next-turn spell is not copied. Correct copied target/untargeted effect and free-copy fee remain independent.",
+        "Source creates legacy via real resolution; actual next cast and announce invoke shared specific-spell-played trigger. No hand-spawned copy/helper or made-up turn history. Actual countered parent preserves an already-triggered copy where real stack response path supports it; no inaccessible priority assumptions."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    },
+    "11167": {
+      "clauses": [
+        "Exact effect follower of Twincast through the SAME active registry callback, but source printed fee isRR and source color Red. Keep whole separate Oracle/registry record and actual paid colored-pool receipts.",
+        "Reuse calibrated typed stack/real copy chooser world for both actors, same/new legal target, untargeted effect, counter/short indispensableRed and replay. Copy color follows original, with no Fork red exception."
+      ],
+      "controls": [
+        "One actual paid positive per distinct copy contract before expansion; no predicted failures.",
+        "Independently observe original effect, real copy effect/controller and true fee/residual/physical owner zones; copied spells are not manually spawned.",
+        "Only actual offered dialogs/retarget picks are scripted. Protocol errors/unused inputs and native AI strategy cannot become Known rules cases."
+      ]
+    }
+  },
+  "actor_variant_holds": [
+    "Five pilots only; Reverberate11167 follower held. Human primary controls plus actor1 untargeted copy and reversed ballot roles calibrate native paths. No matrix before root capture."
+  ],
+  "capability_holds": {
+    "scope": "Seven positive control scenes over five actual paid sources.",
+    "copy_target": "Source copier uses real counterspell parent binding with no queued stack-target choice; only actual new-copy target selection occurs during resolution. Untargeted Divination has no fake picker.",
+    "fork_color": "BLUE Volcanic EruptionX2 has the same two always-legal Mountain targets for original and red copy. Native proRed Voice of Law survives red global2; original has no targets afterward. Direct transient copy handle/color inspection stays held.",
+    "settlement": "Keep correct full damage/life/physical survival expectations. No carrier before actual need is demonstrated; damage901 existence alone proves nothing.",
+    "roles": "Real native ballots explicitly exposed for both source-caster/opponent; no assumed AI vote or optional retarget willingness. Trigger copies use actual cast then announce, no fake legacy/event.",
+    "matrix": "All broader cost/type/counter/late target/cleanup/layering/replay and unoffered AI-choice branches wait control calibration."
+  },
+  "pilot_matrix_notes": {
+    "scope": "Five-pilot full matrix preserving all7 calibrated BODY/FULL and old source/profile values; Reverberate follower held.",
+    "direct": "Real same/new targets, untargeted Sorcery copy on its legal caster turn, copiedX/blue protection contrast, countered copier, bounced original creature target above pending copier and actual parent-type/cost rejection prefixes.",
+    "delayed": "Both caster roles, both-player Bonus versus own-only Double, true next-only consumption, Creature exclusion, actual cleanup/turn expiry, countered source and snapshot replay.",
+    "layering": "A second actual Bonus Round is itself copied: first plus copied/original second yield3 effects. Doublecast first is consumed copying second: copied/original second yield2 effects. Subsequent Shock totals8/6 respectively. This supersedes simplistic source-proposal two-effects shorthand without changing pinned Oracle or original profile fields.",
+    "holds": "No arbitrary non-top stack-target override, transient copied-spell ref/color probe, unoffered AI optional target policy, fabricated damage/legacy/turn counter or arbitrary carrier. Actual invalid admission stops at its fatal hand guard before target/effect tails.",
+    "metadata": "All seven original FULL gap strings stay exact. New variants have their own explicit MATRIX_GAPS; reviewed Fork entry remains literal and current corrected controls remain exact."
+  },
+  "follower_notes": {
+    "scope": "Full6 sources: exact107 calibrated plus22 novel Reverberate cases; no duplicate pilot enrollment.",
+    "color_contrast": "Red source follows original BLUE Volcanic Eruption; actual independent Voice of Law proRed death versus correct Fork survivor. Same realX2,2UUU parent,RR copier,two tapped Mountain targets,actual global2 and original target-loss fizzle. No transient-copy observer.",
+    "holds": "All earlier holds/gap fields stay literal. Arbitrary AI willingness or non-top target choices are not asserted. Existing measured Human0 native priority route handles target-left scenes."
+  }
+}

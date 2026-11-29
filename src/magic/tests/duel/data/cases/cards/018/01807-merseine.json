@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Merseine",
+  "csvid": 1807,
+  "recipes": [
+    {
+      "family": "aura_activated_recipient_changes",
+      "version": 2,
+      "params": {
+        "csvid": 1807,
+        "printed_cost": "{2}{U}{U}",
+        "model": "three_paid_removals_then_real_untap"
+      },
+      "variants": [
+        "three_paid_removals_then_real_untap_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "freeze_entry_0",
+        "untapped_entry_0",
+        "one_payment_0",
+        "two_payments_0",
+        "printed_red_cost_0",
+        "free_cost_0",
+        "short_green_0",
+        "short_generic_0",
+        "foreign_funds_0",
+        "foreign_host_0",
+        "cleanup_keeps_freeze_0"
+      ],
+      "oracle_text": "Enchant creature\nThis Aura enters with three net counters on it.\nEnchanted creature doesn't untap during its controller's untap step if this Aura has a net counter on it.\nPay enchanted creature's mana cost: Remove a net counter from this Aura. Only the controller of the enchanted creature may activate this ability."
+    }
+  ]
+}

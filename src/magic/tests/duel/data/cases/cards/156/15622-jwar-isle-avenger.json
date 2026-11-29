@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "csvid": 15622,
+  "card": "Jwar Isle Avenger",
+  "recipes": [
+    {
+      "family": "surge_spell_history_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15622,
+        "model": "actual_cast_history_creature_Flying",
+        "printed_cost": "{4}{U}",
+        "base": [
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "surge_cost": "{2}{U}",
+        "surge_base": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "normal_x_count": 0,
+        "surge_x_count": 0,
+        "oracle_text": "Surge {2}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFlying",
+        "keywords": [
+          "Flying",
+          "Surge"
+        ],
+        "power": "3",
+        "toughness": "3"
+      },
+      "oracle_text": "Surge {2}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nFlying",
+      "variants": [
+        "surge_0",
+        "surge_1",
+        "normal_0",
+        "normal_1",
+        "choose_surge_0",
+        "choose_normal_0",
+        "wrong_color_0",
+        "wrong_color_1",
+        "foe_history_0",
+        "foe_history_1",
+        "expired_0",
+        "expired_1",
+        "countered_history_0",
+        "counter_source_0",
+        "replay_0",
+        "creature_history_0",
+        "no_history_0",
+        "no_history_1"
+      ]
+    }
+  ]
+}

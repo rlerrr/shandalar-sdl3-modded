@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Fortune's Favor",
+  "csvid": 16101,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 16101,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Target opponent looks at the top four cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Target opponent looks at the top four cards of your library and separates them into a face-down pile and a face-up pile. Put one pile into your hand and the other into your graveyard.",
+      "variants": [
+        "face_up_0",
+        "face_down_0",
+        "balanced_1",
+        "protected_opponent_0",
+        "protected_opponent_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

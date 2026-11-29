@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 3361,
+  "card": "Dream Halls",
+  "recipes": [
+    {
+      "family": "global_spell_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 3361,
+        "model": "bilateral_shared_color_discard",
+        "printed_cost": "{3}{U}{U}",
+        "base": [
+          3,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+        "keywords": []
+      },
+      "oracle_text": "Rather than pay the mana cost for a spell, its controller may discard a card that shares a color with that spell.",
+      "variants": [
+        "bilateral_0",
+        "normal_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "empty_0",
+        "bilateral_1",
+        "wrong_color_0",
+        "one_card_0",
+        "colorless_0",
+        "multicolor_0",
+        "target_0",
+        "no_target_0",
+        "offturn_instant_0"
+      ]
+    }
+  ]
+}

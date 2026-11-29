@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 1648,
+  "card": "Serrated Arrows",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 1648,
+        "printed_cost": "{4}",
+        "keywords": []
+      },
+      "oracle_text": "This artifact enters with three arrowhead counters on it.\nAt the beginning of your upkeep, if there are no arrowhead counters on this artifact, sacrifice it.\n{T}, Remove an arrowhead counter from this artifact: Put a -1/-1 counter on target creature.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "fizzle_0",
+        "fizzle_1"
+      ]
+    }
+  ]
+}

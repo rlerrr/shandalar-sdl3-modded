@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Academy Ruins",
+  "csvid": 8474,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 8474,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}{U}, {T}: Put target artifact card from your graveyard on top of your library.",
+      "variants": [
+        "artifact_top_mana_legend_0",
+        "mirror_1",
+        "artifact_creature_0",
+        "artifact_land_0",
+        "typed_filters_0",
+        "empty_library_0",
+        "exact_fee_0",
+        "tapped_again_0",
+        "mana_only_0",
+        "target_lost_0",
+        "grave_shift_0",
+        "source_lost_0"
+      ]
+    }
+  ]
+}

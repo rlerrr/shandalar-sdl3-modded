@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "card": "Favor of the Overbeing",
+  "csvid": 9782,
+  "recipes": [
+    {
+      "family": "aura_recipient_color_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 9782,
+        "printed_cost": "{1}{G/U}",
+        "model": "green_vigilance_blue_Flying_independent_plus1",
+        "mana_options": [
+          [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "pay_alternate_0",
+        "green_only_0",
+        "blue_only_0",
+        "both_colors_0",
+        "neither_color_0",
+        "colorless_0",
+        "green_attack_0",
+        "blue_block_0",
+        "both_attack_0",
+        "green_block_0",
+        "color_change_0",
+        "color_restore_0",
+        "green_color_change_0",
+        "green_color_restore_0",
+        "removed_block_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "pay_alternate_1",
+        "green_only_1",
+        "blue_only_1",
+        "both_colors_1",
+        "neither_color_1",
+        "colorless_1",
+        "green_attack_1",
+        "blue_block_1",
+        "both_attack_1",
+        "green_block_1",
+        "color_change_1",
+        "color_restore_1",
+        "green_color_change_1",
+        "green_color_restore_1",
+        "removed_block_1"
+      ],
+      "oracle_text": "Enchant creature\nAs long as enchanted creature is green, it gets +1/+1 and has vigilance.\nAs long as enchanted creature is blue, it gets +1/+1 and has flying."
+    }
+  ]
+}

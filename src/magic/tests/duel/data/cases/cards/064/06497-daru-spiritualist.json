@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Daru Spiritualist",
+  "csvid": 6497,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 6497,
+        "mana_cost": "{1}{W}",
+        "printed_type": "Creature — Human Cleric",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Whenever a Cleric creature you control becomes the target of a spell or ability, it gets +0/+2 until end of turn.",
+      "variants": [
+        "source_own_0",
+        "source_own_1",
+        "source_foe_0",
+        "source_foe_1",
+        "ally_cleric_0",
+        "ally_cleric_1",
+        "enemy_cleric_0",
+        "enemy_cleric_1",
+        "other_creature_0",
+        "other_creature_1",
+        "ability_0",
+        "ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "repeat_0",
+        "repeat_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

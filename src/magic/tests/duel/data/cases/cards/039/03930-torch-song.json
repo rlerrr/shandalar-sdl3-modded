@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 3930,
+  "card": "Torch Song",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3930,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\n{2}{R}, Sacrifice this enchantment: It deals X damage to any target, where X is the number of verse counters on this enchantment.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "player_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "player_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

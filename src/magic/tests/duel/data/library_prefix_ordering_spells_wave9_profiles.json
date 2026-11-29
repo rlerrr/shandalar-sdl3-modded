@@ -1,0 +1,852 @@
+{
+  "sources": {
+    "Ponder": {
+      "oracle": {
+        "oracle_id": "02090581-61aa-4348-ad57-451be8ee91c2",
+        "name": "Ponder",
+        "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/159/ponder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1511,
+        "iid": 7293,
+        "name": "Ponder",
+        "handler": "manalinkeh_card_ponder",
+        "kind": "card"
+      }
+    },
+    "Sealed Fate": {
+      "oracle": {
+        "oracle_id": "0b9b5856-9396-4a55-8675-58cd171df708",
+        "name": "Sealed Fate",
+        "oracle_text": "Look at the top X cards of target opponent's library. Exile one of those cards and put the rest back on top of that player's library in any order.",
+        "mana_cost": "{X}{U}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mir/282/sealed-fate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2597,
+        "iid": 8399,
+        "name": "Sealed Fate",
+        "handler": "manalinkeh_card_sealed_fate",
+        "kind": "card"
+      }
+    },
+    "Cruel Fate": {
+      "oracle": {
+        "oracle_id": "e199e183-e857-4dc7-87f4-36b32c4dac96",
+        "name": "Cruel Fate",
+        "oracle_text": "Look at the top five cards of target opponent's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/por/50/cruel-fate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2847,
+        "iid": 2089,
+        "name": "Cruel Fate",
+        "handler": "manalinkeh_card_cruel_fate",
+        "kind": "card"
+      }
+    },
+    "Ransack": {
+      "oracle": {
+        "oracle_id": "5b4a400b-435d-4140-984b-65f034c6a9fc",
+        "name": "Ransack",
+        "oracle_text": "Look at the top five cards of target player's library. Put any number of them on the bottom of that library in any order and the rest on top of the library in any order.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/s99/47/ransack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3410,
+        "iid": 7667,
+        "name": "Ransack",
+        "handler": "manalinkeh_card_ransack",
+        "kind": "card"
+      }
+    },
+    "Petals of Insight": {
+      "oracle": {
+        "oracle_id": "1eb88d87-e024-47fe-bd63-0eac69c106f6",
+        "name": "Petals of Insight",
+        "oracle_text": "Look at the top three cards of your library. You may put those cards on the bottom of your library in any order. If you do, return Petals of Insight to its owner's hand. Otherwise, draw three cards.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Sorcery \u2014 Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mma/60/petals-of-insight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7345,
+        "iid": 7106,
+        "name": "Petals of Insight",
+        "handler": "manalinkeh_card_petals_of_insight",
+        "kind": "card"
+      }
+    },
+    "Enshrined Memories": {
+      "oracle": {
+        "oracle_id": "7b77fb85-a6d8-4f3e-8493-99ec5b5a6d67",
+        "name": "Enshrined Memories",
+        "oracle_text": "Reveal the top X cards of your library. Put all creature cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{X}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bok/124/enshrined-memories?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7460,
+        "iid": 3066,
+        "name": "Enshrined Memories",
+        "handler": "manalinkeh_card_enshrined_memories",
+        "kind": "card"
+      }
+    },
+    "Advice from the Fae": {
+      "oracle": {
+        "oracle_id": "5063f015-bd1c-4e14-9888-63e202be2ac8",
+        "name": "Advice from the Fae",
+        "oracle_text": "({2/U} can be paid with any two mana or with {U}. This card's mana value is 6.)\nLook at the top five cards of your library. If you control more creatures than each other player, put two of those cards into your hand. Otherwise, put one of them into your hand. Then put the rest on the bottom of your library in any order.",
+        "mana_cost": "{2/U}{2/U}{2/U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/28/advice-from-the-fae?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9466,
+        "iid": 241,
+        "name": "Advice from the Fae",
+        "handler": "manalinkeh_card_advice_from_the_fae",
+        "kind": "card"
+      }
+    },
+    "Taigam's Scheming": {
+      "oracle": {
+        "oracle_id": "d9c57520-9827-4b8b-8f81-43cca4227c60",
+        "name": "Taigam's Scheming",
+        "oracle_text": "Surveil 5. (Look at the top five cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "mana_cost": "{1}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Surveil"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/57/taigams-scheming?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14400,
+        "iid": 9659,
+        "name": "Taigam's Scheming",
+        "handler": "manalinkeh_card_taigams_scheming",
+        "kind": "card"
+      }
+    },
+    "Natural Selection": {
+      "oracle": {
+        "oracle_id": "57f90b30-bcb0-447e-8788-5c5ded187207",
+        "name": "Natural Selection",
+        "oracle_text": "Look at the top three cards of target player's library, then put them back in any order. You may have that player shuffle.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2ed/213/natural-selection?utm_source=api"
+      },
+      "registry": {
+        "csvid": 170,
+        "iid": 6484,
+        "name": "Natural Selection",
+        "handler": "manalinkeh_card_natural_selection",
+        "kind": "card"
+      }
+    },
+    "Visions": {
+      "oracle": {
+        "oracle_id": "448fa4e3-7269-446b-8089-675bc1bff5f9",
+        "name": "Visions",
+        "oracle_text": "Look at the top five cards of target player's library. You may then have that player shuffle that library.",
+        "mana_cost": "{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/4ed/54/visions?utm_source=api"
+      },
+      "registry": {
+        "csvid": 837,
+        "iid": 10633,
+        "name": "Visions",
+        "handler": "manalinkeh_card_visions2",
+        "kind": "card"
+      }
+    },
+    "Index": {
+      "oracle": {
+        "oracle_id": "613b824e-39d1-4c6e-a19c-c915abdc860b",
+        "name": "Index",
+        "oracle_text": "Look at the top five cards of your library, then put them back in any order.",
+        "mana_cost": "{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/55/index?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1060,
+        "iid": 4844,
+        "name": "Index",
+        "handler": "manalinkeh_card_index2",
+        "kind": "card"
+      }
+    },
+    "Omen": {
+      "oracle": {
+        "oracle_id": "9b8c44a0-82ef-4beb-a762-c2a2a21380f3",
+        "name": "Omen",
+        "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/por/62/omen?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2854,
+        "iid": 6807,
+        "name": "Omen",
+        "handler": "manalinkeh_card_omen2",
+        "kind": "card"
+      }
+    },
+    "Contingency Plan": {
+      "oracle": {
+        "oracle_id": "67bc4116-539e-4748-95e1-033df78173ec",
+        "name": "Contingency Plan",
+        "oracle_text": "Surveil 5. (Look at the top five cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)",
+        "mana_cost": "{1}{U}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Surveil"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/52/contingency-plan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16060,
+        "iid": 16150,
+        "name": "Contingency Plan",
+        "handler": "manalinkeh_card_taigams_scheming",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Disinformation Campaign": {
+      "oracle": {
+        "oracle_id": "1dd336b0-9b13-4180-b80a-e8ba5d63d04f",
+        "name": "Disinformation Campaign",
+        "oracle_text": "When this enchantment enters, you draw a card and each opponent discards a card.\nWhenever you surveil, return this enchantment to its owner's hand.",
+        "mana_cost": "{1}{U}{B}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/208/disinformation-campaign?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19340,
+        "iid": 19273,
+        "name": "Disinformation Campaign",
+        "handler": "manalinkeh_card_disinformation_campaign",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature \u2014 Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact \u2014 Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "1511": {
+      "cost": "{U}",
+      "protocol": "rearrange_top_x(3) then actual do_dialog Shuffle0/Pass1 and real draw1. Scripted do_dialog asks both seats even though manual ordering is human0-only.",
+      "receipts": "Exact reorder-before-draw, untouched fourth+ suffix, chosen shuffle count with order-independent draw fixtures, own hand/library conservation and counter/no-effect.",
+      "risks_and_holds": "Empty-library draw terminal winner is held under the existing exit-only observer qualification; no result-1 baseline. Actor1 positive order fixtures are homogeneous/invariant, not an assumed AI permutation."
+    },
+    "3410": {
+      "cost": "{3}{U}",
+      "protocol": "Human0 scrylike_effect repeatedly shows bounded top5 to select bottom cards, Cancel ends bottom choices, then rearrange_top_x handles top remainder. This is not the Scry keyword.",
+      "receipts": "Any/none/all top5 to bottom in actual chosen order, remaining top order, untouched middle suffix, own/foe target and exact conservation/no draw/shuffle.",
+      "risks_and_holds": "Actor1 scrylike_effect uses strategic native branches. Only full-library homogeneous/invariant cases or no-effect negatives are asserted there; do not mandate a chosen top/bottom count or forced manual choices."
+    },
+    "2847": {
+      "cost": "{4}{U}",
+      "protocol": "Only-opponent flag assigns target without choose_player. show_deck requires one actual card index, then real reorder_top_x of remaining min(5,size)-1.",
+      "receipts": "Selected original top5 card to opponent grave, exact order of remaining viewed cards and untouched deeper suffix; empty/one-card and actual cost.",
+      "risks_and_holds": "Index requests must identify the actual current offered order. Actor1 manual reorder is unoffered; use exact grave selection with invariant remainder or hold the heterogeneous-order branch."
+    },
+    "2597": {
+      "cost": "{X}{U}{B}",
+      "protocol": "Actual numeric core X from live cc[1]=-1; only-opponent generic flag assigns target automatically. Source reveal_top_cards_of_library_and_choose selects one real offered card to exile, then rearranges X-1.",
+      "receipts": "Correct XUB fee/residual, topX membership, exactly one selected exile, top remainder order and untouched suffix, X0/short libraries/countered negatives.",
+      "risks_and_holds": "Exact helper ACK order and zero/short display cardinality need early capture. No guessed extra numeric X, unoffered opponent choice or larger reveal bound normalized to library size."
+    },
+    "7460": {
+      "cost": "{X}{G}",
+      "protocol": "Actual core X with generic_spell GS_X. Common reveal helper uses packed qty/limit then adds every creature to hand and orders noncreatures to bottom; real informational ACKs are not accepted-entry choices.",
+      "receipts": "Correct XG fee/residual, actual all-creature/noncreature/zero composition, exact original topX and suffix, bottom order and no creature entering/casting.",
+      "risks_and_holds": "Source packs X in byte fields; arbitrary X>255 and terminal/unbounded loops are held. Helper prefix/ACK cardinality must use actual cast capture; retain declared X independently of native reveal/shift calculations."
+    },
+    "9466": {
+      "cost": "{2/U}{2/U}{2/U}",
+      "protocol": "Actual monocolor_hybrid casting and new_global_tutor required top5 selections: two only if own creature count exceeds opponent, otherwise one, then actual ordered bottom helper.",
+      "receipts": "Independently paid UUU, six generic, and uniquely funded mixed2generic+UU; proper one/two selection on greater/equal/less counts, actual threshold changed by a real creature removal, full bottom/suffix receipts.",
+      "risks_and_holds": "Use only uniquely payable observed vectors before ambiguous menus are calibrated; never impose AI payment choice. Conditional count is real controlled creatures, not a setter or source-derived expectation."
+    },
+    "14400": {
+      "cost": "{1}{U}",
+      "protocol": "Actual optional grave selections from bounded min(5,size) then remaining top reorder. Whole current Oracle is Surveil5, so additionally use a real paid Disinformation Campaign witness and its real ETB draw/opponent discard.",
+      "receipts": "Any/none/all to grave, exact top order/suffix, and mandatory own Campaign owner-hand return after actual surveil even when keeping every viewed card. Opponent-only Campaign remains unaffected.",
+      "risks_and_holds": "Legacy callback performs zone movement without calling the real surveil()/EVENT_SURVEIL path. Keep modern keyword expectations using the actual implemented witness, not a weaker zone-only substitute or an inferred bug before capture. Actor1 heterogeneous reorder unoffered; use invariants."
+    },
+    "7345": {
+      "cost": "{4}{U}",
+      "protocol": "Actual Arcane wrapper delegates to card_petals_of_insight_impl. Initial show_deck Cancel selects real draw3; an actual offered card click selects bottom3/order then Source returns to owner hand.",
+      "receipts": "Both legal branches, actual paid repeated cast after real hand rebind, exact bottom order/suffix and source grave versus hand, actual draw3 and cost each time.",
+      "risks_and_holds": "AI with library<3 bypasses the branch selector and chooses a legal native return; hold prescribed opposite outcome, retaining full Oracle draft. Empty/short draw3 terminal observation remains held, not replaced by native refusal to draw."
+    },
+    "170": {
+      "cost": "{G}",
+      "protocol": "Actual target-player selection, rearrange_top_x(target,caster,3), then real Shuffle/Pass dialog. Fixed G has no separate X intent despite generic GS_X flag.",
+      "receipts": "Own/foe library top3 permutations, untouched suffix, actual shuffle count/multiset and no draw. Both owner seats; human heterogeneous order, actor1 homogeneous/order-invariant cases.",
+      "risks_and_holds": "AI rearrange_top_x omits manual ordering requests. Do not queue human ordering choices on actor1 or claim native strategic permutation is a rule."
+    },
+    "837": {
+      "cost": "{W}",
+      "protocol": "Real player target then show_deck and explicit Shuffle/Pass. Actual offered-card identities are read with assert_offered_card/count after the informational ACK.",
+      "receipts": "Target library visibility to the chooser, own/foe identity contrast and no-effect Pass versus real shuffle. All cards/counts stay in that target library.",
+      "risks_and_holds": "Source reads deck_ptr[caster] for the display even when opponent targeted and passes fixed display count5. These are prospective actual-offer/short-library defects; certify only after capture, not by assuming zone movement proves looked-at identity."
+    },
+    "1060": {
+      "cost": "{U}",
+      "protocol": "Human0 uses actual named move-to-front selections followed by Cancel in rearrange_top_x(5); size1 is a real informational ACK, size0 has no selector.",
+      "receipts": "Exact nontrivial top5 permutation and unchanged suffix; zero/short libraries, paid cost and no draw/shuffle. Actor1 legal order-invariant prefix/count contrasts.",
+      "risks_and_holds": "Actor1 native rearrangement bypasses human choices; retain heterogeneous manual actor1 drafts as unsupported, never force input or prescribe AI order."
+    },
+    "2854": {
+      "cost": "{1}{U}",
+      "protocol": "Same actual top3 ordering, scripted Shuffle/Pass and draw1 grammar as Ponder; fixed printed1U.",
+      "receipts": "Exact top3, chosen real shuffle, draw from the resulting library and original Source owner grave. Counter/short/replay are disjoint effects.",
+      "risks_and_holds": "Same actor1 ordering and terminal-draw capability holds as Ponder; native dialog choice remains explicit rather than autonomous strategy."
+    },
+    "16060": {
+      "cost": "{1}{U}",
+      "protocol": "Registry intentionally shares card_taigams_scheming; same paid selection/reorder plus actual Surveil keyword witness contract.",
+      "receipts": "Same full current Surveil5 semantics, real grave/top order, source identity/cost and correct own/foe witness scope; exact sibling callback reuse with distinct Oracle IDs.",
+      "risks_and_holds": "No reinterpretation as legacy look-and-mill text. Same real-witness and actor1 ordering qualifications as the Taigam pilot."
+    }
+  },
+  "actor_variant_holds": [
+    {
+      "csvid": 7345,
+      "mode": "short_bottom",
+      "actor": 1,
+      "reason": [
+        "Whole pinned Oracle is independent of native inputs. Actual paid casts, offered decisions and ordered zone conservation are used. No arbitrary multiplayer/priority or invisible information is claimed. Countered scenes queue no resolution-only inputs.",
+        "The real initial displayed-card click chooses bottom/return; Cancel chooses draw3. Return uses a real physical hand rebind, not a stale stack reference. Actor1 fewer-than-three bypasses the offered branch and is held; terminal overdraw and empty draw drafts retain Oracle but remain unqualified. Actual Arcane wrapper/source-return lifetime must be observed, not normalized."
+      ]
+    },
+    {
+      "csvid": 14400,
+      "mode": "keyword_foe",
+      "actor": 1,
+      "reason": [
+        "Whole pinned Oracle is independent of native inputs. Actual paid casts, offered decisions and ordered zone conservation are used. No arbitrary multiplayer/priority or invisible information is claimed. Countered scenes queue no resolution-only inputs.",
+        "Modern pinned Surveil5 is retained, including a real paid Disinformation Campaign and its actual ETB draw/opponent discard. Keeping all viewed cards must still surveil and return the own Campaign. Opponent Campaign negative is human0 so a real legal Forest discard can be selected without imposing an uncontrolled AI preference; that actor1 negative remains held. Heterogeneous actor1 top reordering is unoffered and held."
+      ]
+    }
+  ],
+  "capability_holds": {
+    "terminal": "Empty/short draw terminal drafts remain unqualified under the exit-only result observer; bounded nonterminal libraries are used.",
+    "AI": "Actor1 unoffered heterogeneous ordering is held; invariant homogeneous prefixes and actual named legal selections retain precise independent Oracle outcomes.",
+    "hybrid": "Advice uses uniquely payable UUU, C6, or C2UU; ambiguous simultaneous payment paths are explicitly held.",
+    "surveil": "Real paid Disinformation Campaign and its ETB draw/discard exercise the modern keyword without synthetic dispatch. Actor1 opponent-Campaign discard choice remains held.",
+    "packed_helper": "Enshrined early matching mixed prefixes with unqualified picker cardinality remain held; original X and printed outcomes are never changed.",
+    "petals": "Actor1 fewer-than-three return menu is unoffered and held. Real return uses physical hand binding; no forced AI choice or terminal draw inference."
+  },
+  "follower_capability_holds": {
+    "AI": "The native actor1 ordering chooser is unoffered. Heterogeneous manual ordering is held; uniquely named selections and homogeneous remainder lists retain actual legal decisions.",
+    "keyword": "Contingency Plan uses real paid Campaign and identical modern Surveil semantics. New sibling failures require actual captures, not inference from the pilot known.",
+    "target_display": "Visions actual offered identities are independently checked against the targeted library. No artificial visual observer or fake deck pointer is used.",
+    "terminal": "Pilot terminal/hybrid/early-match/short-Petals holds remain intact; followers do not add a terminal draw substitution."
+  }
+}

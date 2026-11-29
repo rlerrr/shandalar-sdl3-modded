@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Nuisance Engine",
+  "csvid": 1331,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 1331,
+        "mana_cost": "{3}",
+        "token": {
+          "name": "Pest",
+          "power": 0,
+          "toughness": 1,
+          "color": 0,
+          "artifact": true,
+          "subtype": "Pest"
+        }
+      },
+      "oracle_text": "{2}, {T}: Create a 0/1 colorless Pest artifact creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "short_mana_0",
+        "short_mana_1",
+        "tapped_0",
+        "tapped_1",
+        "offturn_0",
+        "offturn_1",
+        "source_removed_0",
+        "source_removed_1",
+        "zero_power_0",
+        "zero_power_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

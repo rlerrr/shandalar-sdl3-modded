@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Tricks of the Trade",
+  "csvid": 12633,
+  "recipes": [
+    {
+      "family": "aura_combat_keywords_and_evasion",
+      "version": 2,
+      "params": {
+        "csvid": 12633,
+        "printed_cost": "{3}{U}",
+        "model": "plus2_power_and_unblockable"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "ground_blocker_0",
+        "flying_blocker_0",
+        "artifact_blocker_0",
+        "gold_blocker_0",
+        "incoming_0",
+        "other_attacker_0",
+        "remove_then_block_0",
+        "foreign_combat_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "ground_blocker_1",
+        "flying_blocker_1",
+        "artifact_blocker_1",
+        "gold_blocker_1",
+        "incoming_1",
+        "other_attacker_1",
+        "remove_then_block_1",
+        "foreign_combat_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+0 and can't be blocked."
+    }
+  ]
+}

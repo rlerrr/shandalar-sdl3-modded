@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "csvid": 14659,
+  "card": "Will of the Naga",
+  "recipes": [
+    {
+      "family": "graveyard_and_rebound_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 14659,
+        "printed_cost": "{4}{U}{U}",
+        "payment": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+        "keywords": [
+          "Delve"
+        ]
+      },
+      "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nTap up to two target creatures. Those creatures don't untap during their controller's next untap step.",
+      "variants": [
+        "delve_0",
+        "delve_1",
+        "paid_0",
+        "paid_1",
+        "partial_0",
+        "partial_1",
+        "one_target_0",
+        "one_target_1",
+        "zero_targets_0",
+        "zero_targets_1",
+        "own_targets_0",
+        "own_targets_1",
+        "foe_targets_0",
+        "foe_targets_1",
+        "partial_invalid_0",
+        "partial_invalid_1",
+        "countered_0",
+        "countered_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

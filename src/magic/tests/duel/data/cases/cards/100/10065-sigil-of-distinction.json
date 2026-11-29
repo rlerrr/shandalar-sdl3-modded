@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Sigil of Distinction",
+  "csvid": 10065,
+  "recipes": [
+    {
+      "family": "equipment_alternative_attachment_costs",
+      "version": 2,
+      "params": {
+        "csvid": 10065,
+        "printed_cost": "{X}",
+        "model": "paidX_charge_entry_remove1_equip_remaining_count"
+      },
+      "variants": [
+        "charge_equip_0",
+        "countered_0",
+        "remove_0",
+        "move_0",
+        "target_lost_0",
+        "source_lost_0",
+        "replay_0",
+        "offturn_equip_0",
+        "stack_equip_0",
+        "combat_0",
+        "foreign_only_0",
+        "x_zero_0",
+        "x_one_0",
+        "x_five_0",
+        "second_spent_0",
+        "charge_equip_1",
+        "countered_1",
+        "remove_1",
+        "move_1",
+        "target_lost_1",
+        "source_lost_1",
+        "replay_1",
+        "offturn_equip_1",
+        "stack_equip_1",
+        "combat_1",
+        "foreign_only_1",
+        "x_zero_1",
+        "x_one_1",
+        "x_five_1",
+        "second_spent_1"
+      ],
+      "oracle_text": "This Equipment enters with X charge counters on it.\nEquipped creature gets +1/+1 for each charge counter on this Equipment.\nEquip—Remove a charge counter from this Equipment."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Biomantic Mastery",
+  "csvid": 8176,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8176,
+        "mana_cost": "{4}{G/U}{G/U}{G/U}"
+      },
+      "oracle_text": "Draw a card for each creature target player controls, then draw a card for each creature another target player controls.",
+      "variants": [
+        "blue_two_0",
+        "blue_two_1",
+        "green_two_0",
+        "green_two_1",
+        "reverse_first_0",
+        "reverse_first_1",
+        "zero_0",
+        "zero_1",
+        "noncreature_foils_0",
+        "noncreature_foils_1",
+        "one_legal_0",
+        "one_legal_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

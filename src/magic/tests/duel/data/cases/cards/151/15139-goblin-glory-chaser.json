@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Goblin Glory Chaser",
+  "csvid": 15139,
+  "recipes": [
+    {
+      "family": "combat_damage_counter_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15139,
+        "mana_cost": "{R}",
+        "printed_type": "Creature — Goblin Warrior",
+        "mechanism": "actual_damage_history_and_first_combat_hit_counters"
+      },
+      "oracle_text": "Renown 1 (When this creature deals combat damage to a player, if it isn't renowned, put a +1/+1 counter on it and it becomes renowned.)\nAs long as this creature is renowned, it has menace. (It can't be blocked except by two or more creatures.)",
+      "variants": [
+        "renown_0",
+        "renown_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1",
+        "repeat_0",
+        "repeat_1",
+        "menace_before_0",
+        "menace_before_1",
+        "menace_single_0",
+        "menace_single_1",
+        "menace_pair_0",
+        "menace_pair_1",
+        "recast_0",
+        "recast_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

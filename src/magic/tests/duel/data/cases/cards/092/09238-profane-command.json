@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Profane Command",
+  "csvid": 9238,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 9238,
+        "source_cost": "{X}{B}{B}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Target player loses X life.",
+          "• Return target creature card with mana value X or less from your graveyard to the battlefield.",
+          "• Target creature gets -X/-X until end of turn.",
+          "• Up to X target creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)"
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Choose two —\n• Target player loses X life.\n• Return target creature card with mana value X or less from your graveyard to the battlefield.\n• Target creature gets -X/-X until end of turn.\n• Up to X target creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair02_1",
+        "pair03_0",
+        "pair03_1",
+        "pair12_0",
+        "pair12_1",
+        "pair13_0",
+        "pair13_1",
+        "pair23_0",
+        "pair23_1",
+        "xzero_0",
+        "xzero_1",
+        "fear_black_0",
+        "fear_black_1",
+        "fear_artifact_0",
+        "fear_artifact_1",
+        "lost_shrink_0",
+        "lost_shrink_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

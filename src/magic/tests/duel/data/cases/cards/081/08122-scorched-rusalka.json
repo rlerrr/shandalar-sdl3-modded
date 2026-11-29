@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 8122,
+  "card": "Scorched Rusalka",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8122,
+        "printed_cost": "{R}"
+      },
+      "oracle_text": "{R}, Sacrifice a creature: This creature deals 1 damage to target player or planeswalker.",
+      "variants": [
+        "player_0",
+        "own_player_0",
+        "sick_source_0",
+        "short_0",
+        "countered_0",
+        "player_1",
+        "own_player_1",
+        "sick_source_1",
+        "short_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

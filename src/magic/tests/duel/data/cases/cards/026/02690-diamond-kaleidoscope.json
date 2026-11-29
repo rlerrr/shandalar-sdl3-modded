@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Diamond Kaleidoscope",
+  "csvid": 2690,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 2690,
+        "mana_cost": "{4}",
+        "token": {
+          "name": "Prism",
+          "power": 0,
+          "toughness": 1,
+          "color": 0,
+          "artifact": true,
+          "subtype": "Prism",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{3}, {T}: Create a 0/1 colorless Prism artifact creature token.\nSacrifice a Prism token: Add one mana of any color.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "mana_black_0",
+        "mana_black_1",
+        "mana_blue_0",
+        "mana_blue_1",
+        "mana_green_0",
+        "mana_green_1",
+        "mana_red_0",
+        "mana_red_1",
+        "mana_white_0",
+        "mana_white_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

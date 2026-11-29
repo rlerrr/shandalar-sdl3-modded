@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Godhunter Octopus",
+  "csvid": 13898,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13898,
+        "mana_cost": "{5}{U}",
+        "printed_type": "Creature — Octopus",
+        "power": 5,
+        "toughness": 5,
+        "mechanism": "defending_enchantment_or_enchanted_permanent"
+      },
+      "oracle_text": "This creature can't attack unless defending player controls an enchantment or an enchanted permanent.",
+      "variants": [
+        "defending_enchantment_0",
+        "defending_enchantment_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "own_enchantment_0",
+        "own_enchantment_1",
+        "attacker_aura_0",
+        "attacker_aura_1",
+        "wrong_aura_host_0",
+        "wrong_aura_host_1"
+      ]
+    }
+  ]
+}

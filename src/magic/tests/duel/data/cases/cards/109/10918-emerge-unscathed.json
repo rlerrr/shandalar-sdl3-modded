@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 10918,
+  "card": "Emerge Unscathed",
+  "recipes": [
+    {
+      "family": "graveyard_and_rebound_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 10918,
+        "printed_cost": "{W}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+        "keywords": [
+          "Rebound"
+        ]
+      },
+      "oracle_text": "Target creature you control gains protection from the color of your choice until end of turn.\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+      "variants": [
+        "rebound_0",
+        "rebound_1",
+        "retarget_0",
+        "retarget_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1",
+        "protection_0",
+        "protection_1",
+        "expiry_0",
+        "expiry_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "foe_only_0",
+        "foe_only_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

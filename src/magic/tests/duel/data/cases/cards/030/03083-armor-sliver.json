@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Armor Sliver",
+  "csvid": 3083,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 3083,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "All Sliver creatures have \"{2}: This creature gets +0/+1 until end of turn.\"",
+      "variants": [
+        "self_0",
+        "self_1",
+        "own_sliver_0",
+        "own_sliver_1",
+        "enemy_sliver_0",
+        "enemy_sliver_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "source_recast_0",
+        "source_recast_1"
+      ]
+    }
+  ]
+}

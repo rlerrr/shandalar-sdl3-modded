@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Stalking Vengeance",
+  "csvid": 8295,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8295,
+        "source_cost": "{5}{R}{R}",
+        "whole_clauses": [
+          "Haste",
+          "Whenever another creature you control dies, it deals damage equal to its power to target player or planeswalker."
+        ],
+        "model": "whole_death_reward_8295"
+      },
+      "oracle_text": "Haste\nWhenever another creature you control dies, it deals damage equal to its power to target player or planeswalker.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "power_lki_0",
+        "power_lki_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "haste_0",
+        "haste_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

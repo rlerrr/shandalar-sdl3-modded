@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 5867,
+  "card": "Pyromania",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5867,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{1}{R}, Discard a card at random: This enchantment deals 1 damage to any target.\n{1}{R}, Sacrifice this enchantment: It deals 1 damage to any target.",
+      "variants": [
+        "discard_0",
+        "sacrifice_0",
+        "no_hand_sacrifice_0",
+        "short_0",
+        "countered_0",
+        "discard_1",
+        "sacrifice_1",
+        "no_hand_sacrifice_1",
+        "short_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

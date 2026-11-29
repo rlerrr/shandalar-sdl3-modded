@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "csvid": 16141,
+  "card": "Lashweed Lurker",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16141,
+        "model": "emerge",
+        "printed_cost": "{8}",
+        "base": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": "{5}{G}{U}",
+        "emerge_payment": [
+          5,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "offering_subtype": null,
+        "oracle_text": "Emerge {5}{G}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may put target nonland permanent on top of its owner's library.",
+        "power": 5,
+        "toughness": 4,
+        "keywords": [
+          "Emerge"
+        ]
+      },
+      "oracle_text": "Emerge {5}{G}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may put target nonland permanent on top of its owner's library.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "counter_0",
+        "put_not_cast_0",
+        "decline_target_0",
+        "own_target_0",
+        "foreign_owner_0"
+      ]
+    }
+  ]
+}

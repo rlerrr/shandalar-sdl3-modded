@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 18013,
+  "card": "Inhumaniac",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 18013,
+        "printed_cost": "{1}{B}"
+      },
+      "oracle_text": "At the beginning of your upkeep, roll a six-sided die. On a 3 or 4, put a +1/+1 counter on this creature. On a 5 or higher, put two +1/+1 counters on it. On a 1, remove all +1/+1 counters from this creature.",
+      "variants": [
+        "roll_reset_0",
+        "roll_mid_0",
+        "roll_high_0",
+        "roll_blank_0",
+        "opposing_upkeep_0",
+        "countered_0",
+        "opposing_upkeep_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

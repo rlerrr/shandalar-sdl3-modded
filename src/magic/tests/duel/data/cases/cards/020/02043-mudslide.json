@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Mudslide",
+  "csvid": 2043,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 2043,
+        "printed_mana": "{2}{R}",
+        "rules": "Creatures without flying don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped creatures without flying they control and pay {2} for each creature chosen this way. If the player does, untap those creatures."
+      },
+      "oracle_text": "Creatures without flying don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped creatures without flying they control and pay {2} for each creature chosen this way. If the player does, untap those creatures.",
+      "variants": [
+        "own_two_0",
+        "own_two_1",
+        "opposing_payment_0",
+        "opposing_payment_1",
+        "decline_0",
+        "decline_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

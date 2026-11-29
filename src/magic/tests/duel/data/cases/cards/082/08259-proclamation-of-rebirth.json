@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Proclamation of Rebirth",
+  "csvid": 8259,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 8259,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Return up to three target creature cards with mana value 1 or less from your graveyard to the battlefield.\nForecast — {5}{W}, Reveal this card from your hand: Return target creature card with mana value 1 or less from your graveyard to the battlefield. (Activate only during your upkeep and only once each turn.)",
+      "variants": [
+        "cast_three_0",
+        "cast_three_1",
+        "cast_zero_0",
+        "cast_zero_1",
+        "cast_boundary_0",
+        "cast_boundary_1",
+        "forecast_0",
+        "forecast_1",
+        "forecast_once_0",
+        "forecast_once_1",
+        "forecast_reset_0",
+        "forecast_reset_1",
+        "forecast_wrong_grave_0",
+        "forecast_wrong_grave_1",
+        "forecast_main_0",
+        "forecast_main_1"
+      ]
+    }
+  ]
+}

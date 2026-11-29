@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 8727,
+  "card": "Walk the Aeons",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 8727,
+        "printed_cost": "{4}{U}{U}",
+        "payment": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "buyback_cost": "Sacrifice three Islands.",
+        "buyback_payment": null,
+        "oracle_text": "Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget player takes an extra turn after this one.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "U"
+        ]
+      },
+      "oracle_text": "Buyback—Sacrifice three Islands. (You may sacrifice three Islands in addition to any other costs as you cast this spell. If you do, put this card into your hand as it resolves.)\nTarget player takes an extra turn after this one.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "counter_0",
+        "opponent_0",
+        "nonbasic_0",
+        "normal_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "sources": {
+    "Agonizing Memories": {
+      "oracle": {
+        "oracle_id": "2ac9d397-10ca-43ce-bff9-45d631553486",
+        "name": "Agonizing Memories",
+        "oracle_text": "Look at target player's hand and choose two cards from it. Put them on top of that player's library in any order.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/126/agonizing-memories?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2926,
+        "iid": 292,
+        "name": "Agonizing Memories",
+        "handler": "manalinkeh_card_agonizing_memories",
+        "kind": "card"
+      }
+    },
+    "Stunted Growth": {
+      "oracle": {
+        "oracle_id": "e3480c8f-15ad-451b-bb34-b129805569e1",
+        "name": "Stunted Growth",
+        "oracle_text": "Target player chooses three cards from their hand and puts them on top of their library in any order.",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me2/179/stunted-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2125,
+        "iid": 9468,
+        "name": "Stunted Growth",
+        "handler": "manalinkeh_card_stunted_growth",
+        "kind": "card"
+      }
+    },
+    "Head Games": {
+      "oracle": {
+        "oracle_id": "671a8509-3b6e-499c-a744-ff8b3c2b6e6a",
+        "name": "Head Games",
+        "oracle_text": "Target opponent puts the cards from their hand on top of their library. Search that player's library for that many cards. The player puts those cards into their hand, then shuffles.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/148/head-games?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6177,
+        "iid": 4424,
+        "name": "Head Games",
+        "handler": "manalinkeh_card_head_games",
+        "kind": "card"
+      }
+    },
+    "Prying Questions": {
+      "oracle": {
+        "oracle_id": "f33ef275-632e-46c8-a735-042dee340a12",
+        "name": "Prying Questions",
+        "oracle_text": "Target opponent loses 3 life and puts a card from their hand on top of their library.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/101/prying-questions?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16173,
+        "iid": 16262,
+        "name": "Prying Questions",
+        "handler": "manalinkeh_card_prying_questions",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ivory Mask": {
+      "oracle": {
+        "oracle_id": "028bc726-0e86-4c53-9648-625153ae4b01",
+        "name": "Ivory Mask",
+        "oracle_text": "You have shroud. (You can't be the target of spells or abilities.)",
+        "mana_cost": "{2}{W}{W}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/9ed/23/ivory-mask?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1064,
+        "iid": 4976,
+        "name": "Ivory Mask",
+        "handler": "manalinkeh_card_ivory_mask",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Gilded Light": {
+      "oracle": {
+        "oracle_id": "f7e7b2aa-9fd2-41dd-b11e-3a233530dc83",
+        "name": "Gilded Light",
+        "oracle_text": "You gain shroud until end of turn. (You can't be the target of spells or abilities.)\nCycling {2} ({2}, Discard this card: Draw a card.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Cycling"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mh1/12/gilded-light?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6533,
+        "iid": 3895,
+        "name": "Gilded Light",
+        "handler": "manalinkeh_card_gilded_light",
+        "kind": "card"
+      }
+    }
+  },
+  "capability_holds": [
+    {
+      "intent": "Unforced heterogeneous AI card choice/top ordering",
+      "reason": "If actual selector is not offered for a given native AI route, preserve draft; homogeneous or choice-invariant positive outcomes are legal independent controls, never label AI preference a rules defect."
+    },
+    {
+      "intent": "Head Games intermediate target-owned ordering before search",
+      "reason": "Oracle permits target to place hand on top; subsequent whole-library search/shuffle makes that transient order unobservable. Assert chosen returned identities, final hand/library multisets and actual shuffle; do not mandate the native slot-loop order as an Oracle outcome."
+    },
+    {
+      "intent": "Private hand look/reveal UI privacy",
+      "reason": "Actual chooser/physical selected cards can prove effect; no native hidden-information window observer or arbitrary forced reveal is claimed."
+    },
+    {
+      "intent": "Generic illegal offturn Sorcery admission",
+      "reason": "Existing direct cast path bypasses general timing; use actual legal main paid casts, retain generic offturn negative as capability hold."
+    },
+    {
+      "intent": "Terminal life/empty-library exits",
+      "reason": "Use nonterminal life totals and direct library observations; no unqualified resolve_duel_result winner claim."
+    },
+    {
+      "intent": "Unobserved extra selector/notice branches",
+      "reason": "Control-first calibration establishes actual FIFO choice roles and native order. Do not add guessed repeated inputs, conditional Done or protocol knowns."
+    }
+  ],
+  "scope": "Batch029 four released actual paid positive controls; complete matrix awaits source/role/input calibration. Whole pinned Oracle and exact source/witness identities.",
+  "matrix_notes": {
+    "scope": "99 supported cases including4 measured controls byte/FULL exact;95 novel.",
+    "AI": "Head Games actor1 hand/library homogeneous Forest; unoffered arbitrary strategy held.",
+    "additional_holds": [
+      "Opponent-only spells autoassign their target and expose no self-player picker; original own-target negative draft is retained OUT, not forced or asserted via an unsupported generic probe.",
+      "All successful Sorceries cast on own legal main; direct API generic offturn denial remains held."
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 10907,
+  "card": "Domestication",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 10907,
+        "printed_cost": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your end step, if enchanted creature's power is 4 or greater, sacrifice this Aura.",
+        "keywords": [
+          "Enchant"
+        ]
+      },
+      "oracle_text": "Enchant creature\nYou control enchanted creature.\nAt the beginning of your end step, if enchanted creature's power is 4 or greater, sacrifice this Aura.",
+      "variants": [
+        "power3_0",
+        "power3_1",
+        "power4_0",
+        "power4_1",
+        "temporary4_0",
+        "temporary4_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "remove_aura_0",
+        "remove_aura_1",
+        "fizzle_0",
+        "fizzle_1",
+        "own_probe_0",
+        "own_probe_1",
+        "no_target_0",
+        "no_target_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

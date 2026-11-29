@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "card": "Shriveling Rot",
+  "csvid": 6955,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6955,
+        "source_cost": "{2}{B}{B}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{2}{B}",
+          "vector": [
+            2,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Until end of turn, whenever a creature is dealt damage, destroy it.",
+          "• Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.",
+          "Entwine {2}{B} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Until end of turn, whenever a creature is dealt damage, destroy it.\n• Until end of turn, whenever a creature dies, that creature's controller loses life equal to its toughness.\nEntwine {2}{B} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "deadly_0",
+        "deadly_1",
+        "drain_0",
+        "drain_1",
+        "both_0",
+        "both_1",
+        "drain_grown_0",
+        "drain_grown_1",
+        "own_drain_0",
+        "own_drain_1",
+        "indestructible_0",
+        "indestructible_1",
+        "expiry_0",
+        "expiry_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

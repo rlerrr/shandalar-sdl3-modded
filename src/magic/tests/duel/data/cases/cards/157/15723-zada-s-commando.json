@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Zada's Commando",
+  "csvid": 15723,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 15723,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "First strike\nCohort — {T}, Tap an untapped Ally you control: This creature deals 1 damage to target opponent or planeswalker.",
+      "variants": [
+        "cohort_0",
+        "cohort_1",
+        "fresh_ally_0",
+        "fresh_ally_1",
+        "no_ally_0",
+        "no_ally_1",
+        "foreign_ally_0",
+        "foreign_ally_1",
+        "tapped_ally_0",
+        "tapped_ally_1",
+        "first_strike_0",
+        "first_strike_1"
+      ]
+    }
+  ]
+}

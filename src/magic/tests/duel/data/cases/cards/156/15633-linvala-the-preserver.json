@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Linvala, the Preserver",
+  "csvid": 15633,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 15633,
+        "printed_cost": "{4}{W}{W}"
+      },
+      "variants": [
+        "entry_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "life_only_0",
+        "creatures_only_0",
+        "tie_0",
+        "flying_0",
+        "angel_flying_0",
+        "entry_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "life_only_1",
+        "creatures_only_1",
+        "tie_1",
+        "flying_1",
+        "angel_flying_1"
+      ],
+      "oracle_text": "Flying\nWhen Linvala enters, if an opponent has more life than you, you gain 5 life.\nWhen Linvala enters, if an opponent controls more creatures than you, create a 3/3 white Angel creature token with flying."
+    }
+  ]
+}

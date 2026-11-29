@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 8504,
+  "card": "Clockspinning",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 8504,
+        "printed_cost": "{U}",
+        "payment": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "buyback_cost": "{3}",
+        "buyback_payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nChoose a counter on target permanent or suspended card. Remove that counter from that permanent or card or put another of those counters on it.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "U"
+        ]
+      },
+      "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nChoose a counter on target permanent or suspended card. Remove that counter from that permanent or card or put another of those counters on it.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "decline_0",
+        "counter_0",
+        "recast_0",
+        "short_fee_0",
+        "remove_0",
+        "plus_0",
+        "suspended_add_0",
+        "suspended_remove_0",
+        "no_counter_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Kragma Butcher",
+  "csvid": 13744,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13744,
+        "mana_cost": "{2}{R}",
+        "printed_type": "Creature — Minotaur Warrior",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, it gets +2/+0 until end of turn.",
+      "variants": [
+        "untap_0",
+        "untap_1",
+        "repeat_0",
+        "repeat_1",
+        "cleanup_0",
+        "cleanup_1",
+        "combat_pump_0",
+        "combat_pump_1",
+        "reentry_0",
+        "reentry_1",
+        "ready_untap_0",
+        "ready_untap_1",
+        "other_untap_0",
+        "other_untap_1",
+        "next_untap_0",
+        "next_untap_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

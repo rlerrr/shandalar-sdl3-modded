@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Demonic Consultation",
+  "csvid": 1898,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 1898,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "Choose a card name. Exile the top six cards of your library, then reveal cards from the top of your library until you reveal a card with the chosen name. Put that card into your hand and exile all other cards revealed this way.",
+      "variants": [
+        "match_0",
+        "at_seven_0",
+        "prefix_copy_0",
+        "no_match_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

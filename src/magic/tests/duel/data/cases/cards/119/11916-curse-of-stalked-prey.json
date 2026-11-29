@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Curse of Stalked Prey",
+  "csvid": 11916,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11916,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Enchant player\nWhenever a creature deals combat damage to enchanted player, put a +1/+1 counter on that creature.",
+      "variants": [
+        "own_attacker_0",
+        "own_attacker_1",
+        "opposing_attacker_0",
+        "opposing_attacker_1",
+        "wrong_player_0",
+        "wrong_player_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

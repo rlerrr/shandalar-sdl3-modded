@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 1759,
+  "card": "Delif's Cone",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 1759,
+        "printed_cost": "{0}",
+        "kind": "life_rider_1759"
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power. If you do, it assigns no combat damage this turn.",
+      "variants": [
+        "gain_0",
+        "decline_0",
+        "blocked_0",
+        "expiry_0",
+        "gain_1",
+        "decline_1",
+        "blocked_1",
+        "expiry_1"
+      ]
+    }
+  ]
+}

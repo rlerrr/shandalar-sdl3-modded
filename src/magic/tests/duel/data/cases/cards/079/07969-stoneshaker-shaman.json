@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 7969,
+  "card": "Stoneshaker Shaman",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 7969,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, that player sacrifices an untapped land of their choice.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, that player sacrifices an untapped land of their choice.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "tapped_0",
+        "tapped_1",
+        "no_land_0",
+        "no_land_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

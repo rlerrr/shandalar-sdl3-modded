@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Lightning Dragon",
+  "csvid": 3817,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 3817,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "Flying\nEcho {2}{R}{R} (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)\n{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "flying_0",
+        "flying_1",
+        "echo_pay_0",
+        "echo_pay_1",
+        "echo_decline_0",
+        "echo_decline_1",
+        "echo_short_0",
+        "echo_short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "War Falcon",
+  "csvid": 12637,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12637,
+        "mana_cost": "{W}",
+        "printed_type": "Creature — Bird",
+        "power": 2,
+        "toughness": 1,
+        "mechanism": "owned_knight_or_soldier_flying"
+      },
+      "oracle_text": "Flying\nThis creature can't attack unless you control a Knight or a Soldier.",
+      "variants": [
+        "soldier_flying_1",
+        "soldier_flying_0",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "knight_0",
+        "knight_1",
+        "foe_soldier_0",
+        "foe_soldier_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ]
+    }
+  ]
+}

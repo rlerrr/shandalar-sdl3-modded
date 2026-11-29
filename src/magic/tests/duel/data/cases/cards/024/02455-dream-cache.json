@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Dream Cache",
+  "csvid": 2455,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2455,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Draw three cards, then put two cards from your hand both on top of your library or both on the bottom of your library.",
+      "variants": [
+        "top_0",
+        "top_1",
+        "bottom_0",
+        "bottom_1",
+        "top_reverse_0",
+        "top_reverse_1",
+        "bottom_reverse_0",
+        "bottom_reverse_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

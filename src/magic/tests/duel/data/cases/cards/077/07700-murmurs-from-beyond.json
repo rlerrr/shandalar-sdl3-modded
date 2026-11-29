@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Murmurs from Beyond",
+  "csvid": 7700,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 7700,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Reveal the top three cards of your library. An opponent chooses one of them. Put that card into your graveyard and the rest into your hand."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the top three cards of your library. An opponent chooses one of them. Put that card into your graveyard and the rest into your hand.",
+      "variants": [
+        "select_first_0",
+        "select_first_1",
+        "select_middle_0",
+        "select_middle_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

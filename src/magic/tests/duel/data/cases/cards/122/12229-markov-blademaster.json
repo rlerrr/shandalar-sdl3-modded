@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Markov Blademaster",
+  "csvid": 12229,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12229,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Double strike (This creature deals both first-strike and regular combat damage.)\nWhenever this creature deals combat damage to a player, put a +1/+1 counter on it.",
+      "variants": [
+        "unblocked_0",
+        "unblocked_1",
+        "blocked_0",
+        "blocked_1",
+        "first_strike_kills_0",
+        "first_strike_kills_1",
+        "pump_cleanup_0",
+        "pump_cleanup_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "noncombat_0",
+        "noncombat_1",
+        "repeat_0",
+        "repeat_1"
+      ]
+    }
+  ]
+}

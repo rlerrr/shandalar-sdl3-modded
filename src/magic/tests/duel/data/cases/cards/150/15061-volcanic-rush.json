@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Volcanic Rush",
+  "csvid": 15061,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15061,
+        "kind": "attacking",
+        "printed_cost": "{4}{R}",
+        "instant": true,
+        "clauses": [
+          "Attacking creatures get +2/+0 and gain trample until end of turn."
+        ]
+      },
+      "oracle_text": "Attacking creatures get +2/+0 and gain trample until end of turn.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "attacking_0",
+        "attacking_1",
+        "defender_cast_0",
+        "defender_cast_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

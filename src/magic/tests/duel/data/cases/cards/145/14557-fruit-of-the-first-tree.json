@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Fruit of the First Tree",
+  "csvid": 14557,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 14557,
+        "printed_cost": "{3}{G}",
+        "model": "creature_death_LKI_toughness_Aura_owner_life_exact_draw"
+      },
+      "variants": [
+        "dies_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "foreign_0",
+        "growth_lki_0",
+        "big_toughness_0",
+        "combat_death_0",
+        "exile_no_death_0",
+        "scope_denied_0",
+        "dies_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "foreign_1",
+        "growth_lki_1",
+        "big_toughness_1",
+        "combat_death_1",
+        "exile_no_death_1",
+        "scope_denied_1"
+      ],
+      "oracle_text": "Enchant creature\nWhen enchanted creature dies, you gain X life and draw X cards, where X is its toughness."
+    }
+  ]
+}

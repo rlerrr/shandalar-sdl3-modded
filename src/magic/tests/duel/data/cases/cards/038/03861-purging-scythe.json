@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Purging Scythe",
+  "csvid": 3861,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 3861
+      },
+      "oracle_text": "At the beginning of your upkeep, this artifact deals 2 damage to the creature with the least toughness. If two or more creatures are tied for least toughness, you choose one of them.",
+      "variants": [
+        "least_0",
+        "least_1",
+        "tied_0",
+        "tied_1",
+        "empty_0",
+        "empty_1"
+      ]
+    }
+  ]
+}

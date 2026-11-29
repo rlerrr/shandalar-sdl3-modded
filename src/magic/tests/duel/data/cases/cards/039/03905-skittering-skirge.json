@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Skittering Skirge",
+  "csvid": 3905,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 3905,
+        "role": "skitter",
+        "printed_mana_cost": "{B}{B}"
+      },
+      "oracle_text": "Flying\nWhen you cast a creature spell, sacrifice this creature.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "noncreature_0",
+        "noncreature_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

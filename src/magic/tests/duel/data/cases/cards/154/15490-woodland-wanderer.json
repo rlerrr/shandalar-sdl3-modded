@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Woodland Wanderer",
+  "csvid": 15490,
+  "recipes": [
+    {
+      "family": "spent_color_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15490,
+        "mana_cost": "{3}{G}",
+        "printed_type": "Creature — Elemental",
+        "mechanism": "actual_colors_spent_entry_counters"
+      },
+      "oracle_text": "Vigilance, trample\nConverge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+      "variants": [
+        "one_color_0",
+        "one_color_1",
+        "two_colors_0",
+        "two_colors_1",
+        "three_colors_0",
+        "three_colors_1",
+        "four_colors_0",
+        "four_colors_1",
+        "generic_colorless_0",
+        "generic_colorless_1",
+        "trample_0",
+        "trample_1",
+        "vigilance_0",
+        "vigilance_1",
+        "cleanup_0",
+        "cleanup_1",
+        "countered_0",
+        "countered_1",
+        "recast_0",
+        "recast_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

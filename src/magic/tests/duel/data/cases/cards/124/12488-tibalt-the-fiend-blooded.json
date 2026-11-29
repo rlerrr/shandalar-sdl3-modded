@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Tibalt, the Fiend-Blooded",
+  "csvid": 12488,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 12488,
+        "mana_cost": "{R}{R}"
+      },
+      "oracle_text": "+1: Draw a card, then discard a card at random.\n−4: Tibalt deals damage equal to the number of cards in target player's hand to that player.\n−6: Gain control of all creatures until end of turn. Untap them. They gain haste until end of turn.",
+      "variants": [
+        "draw_discard_0",
+        "draw_discard_1",
+        "hand_damage_0",
+        "hand_damage_1",
+        "mass_control_0",
+        "mass_control_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

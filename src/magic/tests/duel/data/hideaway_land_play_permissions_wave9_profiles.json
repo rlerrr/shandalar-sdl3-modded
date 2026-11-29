@@ -1,0 +1,902 @@
+{
+  "sources": {
+    "Howltooth Hollow": {
+      "oracle": {
+        "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+        "name": "Howltooth Hollow",
+        "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {B}.\n{B}, {T}: You may play the exiled card without paying its mana cost if each player has no cards in hand.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hideaway"
+        ],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/269/howltooth-hollow?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9174,
+        "iid": 4687,
+        "name": "Howltooth Hollow",
+        "handler": "manalinkeh_card_howltooth_hollow",
+        "kind": "card"
+      }
+    },
+    "Mosswort Bridge": {
+      "oracle": {
+        "oracle_id": "7cb9e29f-835f-4155-a2a5-4b778866c773",
+        "name": "Mosswort Bridge",
+        "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {G}.\n{G}, {T}: You may play the exiled card without paying its mana cost if creatures you control have total power 10 or greater.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hideaway"
+        ],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/379/mosswort-bridge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9215,
+        "iid": 6350,
+        "name": "Mosswort Bridge",
+        "handler": "manalinkeh_card_mosswort_bridge",
+        "kind": "card"
+      }
+    },
+    "Shelldock Isle": {
+      "oracle": {
+        "oracle_id": "f748b2fb-6c2a-400a-8e96-fa4e4a1dfe80",
+        "name": "Shelldock Isle",
+        "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {U}.\n{U}, {T}: You may play the exiled card without paying its mana cost if a library has twenty or fewer cards in it.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hideaway"
+        ],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/lrw/272/shelldock-isle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9255,
+        "iid": 8610,
+        "name": "Shelldock Isle",
+        "handler": "manalinkeh_card_shelldock_isle",
+        "kind": "card"
+      }
+    },
+    "Spinerock Knoll": {
+      "oracle": {
+        "oracle_id": "690c7f8e-fea2-4920-afa7-02ff120701a1",
+        "name": "Spinerock Knoll",
+        "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {R}.\n{R}, {T}: You may play the exiled card without paying its mana cost if an opponent was dealt 7 or more damage this turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hideaway"
+        ],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/300/spinerock-knoll?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9267,
+        "iid": 9181,
+        "name": "Spinerock Knoll",
+        "handler": "manalinkeh_card_spinerock_knoll",
+        "kind": "card"
+      }
+    },
+    "Windbrisk Heights": {
+      "oracle": {
+        "oracle_id": "3589bcfc-42b0-414a-adce-bc690dc631c8",
+        "name": "Windbrisk Heights",
+        "oracle_text": "Hideaway 4 (When this land enters, look at the top four cards of your library, exile one face down, then put the rest on the bottom in a random order.)\nThis land enters tapped.\n{T}: Add {W}.\n{W}, {T}: You may play the exiled card without paying its mana cost if you attacked with three or more creatures this turn.",
+        "mana_cost": "",
+        "type_line": "Land",
+        "keywords": [
+          "Hideaway"
+        ],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/411/windbrisk-heights?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9312,
+        "iid": 10994,
+        "name": "Windbrisk Heights",
+        "handler": "manalinkeh_card_windbrisk_heights",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature \u2014 Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Fugitive Wizard": {
+      "oracle": {
+        "oracle_id": "381fa2a9-69fc-4558-a0ac-fb99c6f8d77f",
+        "name": "Fugitive Wizard",
+        "oracle_text": "",
+        "mana_cost": "{U}",
+        "type_line": "Creature \u2014 Human Wizard",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m15/56/fugitive-wizard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1040,
+        "iid": 3669,
+        "name": "Fugitive Wizard",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature \u2014 Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature \u2014 Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Lightning Bolt": {
+      "oracle": {
+        "oracle_id": "4457ed35-7c10-48c8-9776-456485fdf070",
+        "name": "Lightning Bolt",
+        "oracle_text": "Lightning Bolt deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/806/lightning-bolt?utm_source=api"
+      },
+      "registry": {
+        "csvid": 145,
+        "iid": 5596,
+        "name": "Lightning Bolt",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land \u2014 Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Unbender Tine": {
+      "oracle": {
+        "oracle_id": "cdc0a1a5-d9e4-4923-b472-2fa78212167f",
+        "name": "Unbender Tine",
+        "oracle_text": "{T}: Untap another target permanent.",
+        "mana_cost": "{2}{W}{U}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/arc/97/unbender-tine?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10363,
+        "iid": 10327,
+        "name": "Unbender Tine",
+        "handler": "manalinkeh_card_unbender_tine",
+        "kind": "card"
+      }
+    },
+    "Avatar of Woe": {
+      "oracle": {
+        "oracle_id": "2da5aa33-3794-4f83-936c-9d8640833d86",
+        "name": "Avatar of Woe",
+        "oracle_text": "If there are ten or more creature cards total in all graveyards, this spell costs {6} less to cast.\nFear (This creature can't be blocked except by artifact creatures and/or black creatures.)\n{T}: Destroy target creature. It can't be regenerated.",
+        "mana_cost": "{6}{B}{B}",
+        "type_line": "Creature \u2014 Avatar",
+        "power": "6",
+        "toughness": "5",
+        "keywords": [
+          "Fear"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 8.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cm2/57/avatar-of-woe?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4799,
+        "iid": 752,
+        "name": "Avatar of Woe",
+        "handler": "manalinkeh_card_avatar_of_wOE",
+        "kind": "card"
+      }
+    },
+    "Centaur Courser": {
+      "oracle": {
+        "oracle_id": "2f5bf099-2e01-4e1c-9ebf-0ce0ac66939e",
+        "name": "Centaur Courser",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}",
+        "type_line": "Creature \u2014 Centaur Warrior",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/168/centaur-courser?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10397,
+        "iid": 1596,
+        "name": "Centaur Courser",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Confiscate": {
+      "oracle": {
+        "oracle_id": "d599a38c-7719-443e-bb59-55bd43a8fee6",
+        "name": "Confiscate",
+        "oracle_text": "Enchant permanent\nYou control enchanted permanent.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Enchantment \u2014 Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/709/confiscate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1000,
+        "iid": 1902,
+        "name": "Confiscate",
+        "handler": "manalinkeh_card_confiscate",
+        "kind": "card"
+      }
+    },
+    "Dwarven Blastminer": {
+      "oracle": {
+        "oracle_id": "b373e978-c58b-465a-b68a-9d4acec9dce0",
+        "name": "Dwarven Blastminer",
+        "oracle_text": "{2}{R}, {T}: Destroy target nonbasic land.\nMorph {R} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature \u2014 Dwarf",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Morph"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ons/199/dwarven-blastminer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6125,
+        "iid": 2834,
+        "name": "Dwarven Blastminer",
+        "handler": "manalinkeh_card_dwarven_blastminer",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Lightning Strike": {
+      "oracle": {
+        "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+        "name": "Lightning Strike",
+        "oracle_text": "Lightning Strike deals 3 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/142/lightning-strike?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13477,
+        "iid": 5610,
+        "name": "Lightning Strike",
+        "handler": "manalinkeh_card_lightning_bolt",
+        "kind": "card"
+      }
+    },
+    "Millstone": {
+      "oracle": {
+        "oracle_id": "3212e47a-5492-4c50-9d4a-6ea562f1a6e1",
+        "name": "Millstone",
+        "oracle_text": "{2}, {T}: Target player mills two cards.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/242/millstone?utm_source=api"
+      },
+      "registry": {
+        "csvid": 507,
+        "iid": 6116,
+        "name": "Millstone",
+        "handler": "manalinkeh_card_millstone",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Ghoul": {
+      "oracle": {
+        "oracle_id": "748c2723-dc59-4aa7-9667-d4679448c8b6",
+        "name": "Phyrexian Ghoul",
+        "oracle_text": "Sacrifice a creature: This creature gets +2/+2 until end of turn.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature \u2014 Phyrexian Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/264/phyrexian-ghoul?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3852,
+        "iid": 7162,
+        "name": "Phyrexian Ghoul",
+        "handler": "manalinkeh_card_nantuko_husk",
+        "kind": "card"
+      }
+    },
+    "Prodigal Sorcerer": {
+      "oracle": {
+        "oracle_id": "5e961d15-5972-4e4b-9385-1cd7cd7c6bbe",
+        "name": "Prodigal Sorcerer",
+        "oracle_text": "{T}: This creature deals 1 damage to any target.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Creature \u2014 Human Wizard Sorcerer",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ema/67/prodigal-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 193,
+        "iid": 7403,
+        "name": "Prodigal Sorcerer",
+        "handler": "manalinkeh_card_prodigal_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Putrid Imp": {
+      "oracle": {
+        "oracle_id": "7192ff07-9a84-49ad-a40c-ce255ce21544",
+        "name": "Putrid Imp",
+        "oracle_text": "Discard a card: This creature gains flying until end of turn.\nThreshold \u2014 As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and can't block.",
+        "mana_cost": "{B}",
+        "type_line": "Creature \u2014 Zombie Imp",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Threshold"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/135/putrid-imp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5866,
+        "iid": 7501,
+        "name": "Putrid Imp",
+        "handler": "manalinkeh_card_putrid_imp",
+        "kind": "card"
+      }
+    },
+    "Walking Atlas": {
+      "oracle": {
+        "oracle_id": "855a4837-7fc8-4b97-afbd-daa88e322c89",
+        "name": "Walking Atlas",
+        "oracle_text": "{T}: You may put a land card from your hand onto the battlefield.",
+        "mana_cost": "{2}",
+        "type_line": "Artifact Creature \u2014 Construct",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/wwk/131/walking-atlas?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10860,
+        "iid": 10746,
+        "name": "Walking Atlas",
+        "handler": "manalinkeh_card_sakura_tribe_scout",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "9174": {
+      "clauses": [
+        "Whole Hideaway4: actual top4 or short prefix, select one linked card, face-down clause pinned; remainder goes to bottom in RANDOM order, not an asserted arbitrary order.",
+        "Separate printed tapped entry; realT mana producer of printed color.",
+        "Printed colored pip plus source tap; actual linked card may be played FREE if printed effect condition holds on resolution. Land play restrictions still apply. Source departure/reentry and ownership/link behavior use real actions and rebinds."
+      ],
+      "condition": "each player has no cards in hand",
+      "mana_color": "Black",
+      "positive_control": "Actual source is sole hand card; real play_land makes BOTH hands empty. Actual Hideaway selects unique Hill Giant from top4. Advance through genuine turn gate/untap without a draw, fundB1, choose actual Play the exiled card menu, tap/payB, select sole real linked card and freely cast Hill Giant with zero spell mana.",
+      "boundaries": [
+        "Own versus opposing nonempty hand, actual discard-empty transition, and gain/loss of a card in response with real instant draw/discard where timing remains legal. These change the effect condition, not activation legality.",
+        "Mana B, entry tapped, short/empty library, free spell and available-own-turn land play, paid source bounce/reentry with old exile retained, repeat and replay."
+      ],
+      "condition_timing_intents": [
+        {
+          "name": "condition_false_at_resolution",
+          "expectation": "Activation is legal when ordinary mana/tap requirements permit; pay and tap, resolve without playing the card if condition remains false."
+        },
+        {
+          "name": "condition_gained_in_response",
+          "expectation": "Start false, activate, make condition true with actual response, then allow the linked free play."
+        },
+        {
+          "name": "condition_lost_in_response",
+          "expectation": "Start true, activate, make condition false with actual response, then retain linked card in exile with no free play."
+        }
+      ],
+      "source_qualification": "Primary dispatches meaningful card-specific EVENT_CAN_ACTIVATE_HIDEAWAY_LAND predicate plus full native hideaway helper; short callback is not a stub. Correct Oracle is independent of native early gating/no-late-recheck."
+    },
+    "9215": {
+      "clauses": [
+        "Whole Hideaway4: actual top4 or short prefix, select one linked card, face-down clause pinned; remainder goes to bottom in RANDOM order, not an asserted arbitrary order.",
+        "Separate printed tapped entry; realT mana producer of printed color.",
+        "Printed colored pip plus source tap; actual linked card may be played FREE if printed effect condition holds on resolution. Land play restrictions still apply. Source departure/reentry and ownership/link behavior use real actions and rebinds."
+      ],
+      "condition": "own creature total power is at least10",
+      "mana_color": "Green",
+      "positive_control": "Real source play/Hideaway and own printed Craw Wurm6/4 plus two Grizzly Bears2/2 give total10; enemy power never counts. After actual untap fundG1, select actual Play mode and freely cast unique Hill Giant. Independent cost, power sum, link and physical entry receipts.",
+      "boundaries": [
+        "Real total9 versus10 and opposing-only10; actual Giant Growth or creature removal in response gains/loses threshold. Source condition is checked at resolution by correct Oracle, regardless native early menu gate.",
+        "Source has no control over arbitrary random bottom order; use homogeneous remainder for first control and exact multiset/bottom membership for heterogeneous later cases."
+      ],
+      "condition_timing_intents": [
+        {
+          "name": "condition_false_at_resolution",
+          "expectation": "Activation is legal when ordinary mana/tap requirements permit; pay and tap, resolve without playing the card if condition remains false."
+        },
+        {
+          "name": "condition_gained_in_response",
+          "expectation": "Start false, activate, make condition true with actual response, then allow the linked free play."
+        },
+        {
+          "name": "condition_lost_in_response",
+          "expectation": "Start true, activate, make condition false with actual response, then retain linked card in exile with no free play."
+        }
+      ],
+      "source_qualification": "Primary dispatches meaningful card-specific EVENT_CAN_ACTIVATE_HIDEAWAY_LAND predicate plus full native hideaway helper; short callback is not a stub. Correct Oracle is independent of native early gating/no-late-recheck."
+    },
+    "9255": {
+      "clauses": [
+        "Whole Hideaway4: actual top4 or short prefix, select one linked card, face-down clause pinned; remainder goes to bottom in RANDOM order, not an asserted arbitrary order.",
+        "Separate printed tapped entry; realT mana producer of printed color.",
+        "Printed colored pip plus source tap; actual linked card may be played FREE if printed effect condition holds on resolution. Land play restrictions still apply. Source departure/reentry and ownership/link behavior use real actions and rebinds."
+      ],
+      "condition": "at least one library has20 or fewer cards",
+      "mana_color": "Blue",
+      "positive_control": "Own real library remains below20 after Hideaway; opposing library separate. Source enters tapped, actual untap andU1 fee open Play mode; only genuinely exiled Hill Giant is selected and freely enters.",
+      "boundaries": [
+        "Exact own/opponent20 versus both21 measured AFTER one card is exiled. Initial own library21 becomes20; initial22 becomes21. Preserve both-21 legal activation/no-play intention, and actual mill crossing in response.",
+        "No generic raw can_activate denial: source remains a mana producer in every condition state. Actual named menu/paid action and owner zones qualify source behavior."
+      ],
+      "condition_timing_intents": [
+        {
+          "name": "condition_false_at_resolution",
+          "expectation": "Activation is legal when ordinary mana/tap requirements permit; pay and tap, resolve without playing the card if condition remains false."
+        },
+        {
+          "name": "condition_gained_in_response",
+          "expectation": "Start false, activate, make condition true with actual response, then allow the linked free play."
+        },
+        {
+          "name": "condition_lost_in_response",
+          "expectation": "Start true, activate, make condition false with actual response, then retain linked card in exile with no free play."
+        }
+      ],
+      "source_qualification": "Primary dispatches meaningful card-specific EVENT_CAN_ACTIVATE_HIDEAWAY_LAND predicate plus full native hideaway helper; short callback is not a stub. Correct Oracle is independent of native early gating/no-late-recheck."
+    },
+    "9267": {
+      "clauses": [
+        "Whole Hideaway4: actual top4 or short prefix, select one linked card, face-down clause pinned; remainder goes to bottom in RANDOM order, not an asserted arbitrary order.",
+        "Separate printed tapped entry; realT mana producer of printed color.",
+        "Printed colored pip plus source tap; actual linked card may be played FREE if printed effect condition holds on resolution. Land play restrictions still apply. Source departure/reentry and ownership/link behavior use real actions and rebinds."
+      ],
+      "condition": "an opponent was dealt at least7damage this turn",
+      "mana_color": "Red",
+      "positive_control": "Actual land/Hideaway and genuine turn/untap prepare source. Real paid Lightning Bolt3 plus two Shock2 deal7 to opponent, with each real spell resolved and life13 confirmed. FundR1, select actual Play mode, tap/pay and freely cast unique linked Hill Giant. No fabricated trap, damage object or arbitrary settlement carrier.",
+      "boundaries": [
+        "Real damage6/7, self damage not counting, life loss not damage, and same versus next turn using advance_scheduled_turn to reset production summary/trap history.",
+        "Damage6 then real Shock in response preserves initially-false/then-true intention. No preemptive pending-damage bug claim; qualify actual life/history receipts before classifying."
+      ],
+      "condition_timing_intents": [
+        {
+          "name": "condition_false_at_resolution",
+          "expectation": "Activation is legal when ordinary mana/tap requirements permit; pay and tap, resolve without playing the card if condition remains false."
+        },
+        {
+          "name": "condition_gained_in_response",
+          "expectation": "Start false, activate, make condition true with actual response, then allow the linked free play."
+        },
+        {
+          "name": "condition_lost_in_response",
+          "expectation": "Start true, activate, make condition false with actual response, then retain linked card in exile with no free play."
+        }
+      ],
+      "source_qualification": "Primary dispatches meaningful card-specific EVENT_CAN_ACTIVATE_HIDEAWAY_LAND predicate plus full native hideaway helper; short callback is not a stub. Correct Oracle is independent of native early gating/no-late-recheck."
+    },
+    "9312": {
+      "clauses": [
+        "Whole Hideaway4: actual top4 or short prefix, select one linked card, face-down clause pinned; remainder goes to bottom in RANDOM order, not an asserted arbitrary order.",
+        "Separate printed tapped entry; realT mana producer of printed color.",
+        "Printed colored pip plus source tap; actual linked card may be played FREE if printed effect condition holds on resolution. Land play restrictions still apply. Source departure/reentry and ownership/link behavior use real actions and rebinds."
+      ],
+      "condition": "you attacked with three or more creatures this turn",
+      "mana_color": "White",
+      "positive_control": "Source actually enters/Hideaway then genuinely untaps. Three real mature own Fugitive Wizards make actual legal attacker declarations together, unblocked damage3 settles, then sourceW1 paid activation in same turn freely casts unique Hill Giant. Actual declared count and opponent life17 independent of source private target fields.",
+      "boundaries": [
+        "Actual two versus three attackers, opponent attacks not counting, attackers that subsequently leave still having attacked, and next-turn history reset. No write to targets[3] or invented event.",
+        "Extra-combat repeated same-creature counting is a separate rules/protocol hold; initial controls use exactly three simultaneous distinct attackers, no extrapolated repeated-declaration count."
+      ],
+      "condition_timing_intents": [
+        {
+          "name": "condition_false_at_resolution",
+          "expectation": "Activation is legal when ordinary mana/tap requirements permit; pay and tap, resolve without playing the card if condition remains false."
+        },
+        {
+          "name": "condition_gained_in_response",
+          "expectation": "Start false, activate, make condition true with actual response, then allow the linked free play."
+        },
+        {
+          "name": "condition_lost_in_response",
+          "expectation": "Start true, activate, make condition false with actual response, then retain linked card in exile with no free play."
+        }
+      ],
+      "source_qualification": "Primary dispatches meaningful card-specific EVENT_CAN_ACTIVATE_HIDEAWAY_LAND predicate plus full native hideaway helper; short callback is not a stub. Correct Oracle is independent of native early gating/no-late-recheck."
+    }
+  },
+  "capability_holds": [
+    {
+      "scope": "Face-down privacy/UI",
+      "reason": "Pinned full Hideaway Oracle retains face-down exile and permission to look. Existing omniscient engine card-zone identity observer does not prove hidden-card visual privacy or authorize opponent knowledge; do not claim that cosmetic/information clause directly observed."
+    },
+    {
+      "scope": "Random bottom distribution and AI heterogeneous ordering",
+      "reason": "Native old helper offers bottom ordering. Homogeneous first-control remainder is invariant; heterogeneous later assertions cover multiset/bottom location, with distribution/randomness and arbitrary AI choice held unless an actual read-only witness qualifies it."
+    },
+    {
+      "scope": "False/gained/lost effect conditions",
+      "reason": "Original Oracle-correct intents remain explicit. Native early menu gating and no late recheck are prospective substantive mismatches, not driver deferrals or Known rules signatures. Existing mode intent can record actual missing menu; unoffered picker/optional strategies are never baselined. Do not expect activation denial merely because condition is false."
+    },
+    {
+      "scope": "Land timing/limit",
+      "reason": "Free card is played during ability resolution; land still needs acting player's turn and unused land play. Initial free spell controls avoid an accidental land-drop violation. Any conditional land-play observer mismatch retains original draft rather than rewriting restriction."
+    },
+    {
+      "scope": "Extra-combat/old-link internals",
+      "reason": "No invented repeated-attacker counter or internal legacy ID. Reentry uses real bounce/replay and unique new linked card; if exact illegal-old-link offer cannot be isolated by current selector observer, preserve that intent separately instead of arbitrary legal-choice outcome."
+    }
+  ],
+  "scope": "Five true-condition Human0 Hideaway controls only; no matrix before calibration. Actual play_land/ETB/exiledby link, paid Unbender Tine untap, genuine conditions and actual printed color/T/free-play.",
+  "pilot_matrix_notes": {
+    "scope": "Complete five-card supported110 preserving measured5 BODY/FULL;105 novel. No followers.",
+    "Oracle": "Conditional effect resolution, not an activation restriction. False/gained legal paid action expected; require_activation_mode1 is a fatal actual offered-menu admission guard before resolution inputs. No unexecuted tail is certified.",
+    "transport": "Actual Atlas entry preserves land allowance and offturn phase; source/target loss uses real native priority after qualified choice frames. Actor1 autonomous optional free-play outcomes are not asserted.",
+    "held_intents": "Source-only original false/gained/lost intentions are retained in held-intents.json. Three true-to-false drafts require an unavailable conditional info-only selector observer; no optional-zone sentinel or forced picker. Damage/attack history is not erased or fabricated. Privacy/random distribution limits remain literal."
+  }
+}

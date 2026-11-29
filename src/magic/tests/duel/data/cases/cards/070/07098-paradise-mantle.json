@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Paradise Mantle",
+  "csvid": 7098,
+  "recipes": [
+    {
+      "family": "equipment_granted_tap_ability_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7098,
+        "printed_cost": "{0}",
+        "model": "recipient_tap_any_color_real_mana"
+      },
+      "variants": [
+        "green_mana_spend_0",
+        "green_mana_spend_1",
+        "normal_equip_0",
+        "normal_equip_1",
+        "unattached_0",
+        "unattached_1",
+        "short_equip_0",
+        "short_equip_1",
+        "tapped_recipient_0",
+        "tapped_recipient_1",
+        "sick_recipient_0",
+        "sick_recipient_1",
+        "remove_equipment_0",
+        "remove_equipment_1",
+        "leave_recipient_0",
+        "leave_recipient_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "white_mana_0",
+        "white_mana_1",
+        "blue_mana_0",
+        "blue_mana_1",
+        "black_mana_0",
+        "black_mana_1",
+        "red_mana_0",
+        "red_mana_1",
+        "offturn_mana_0",
+        "offturn_mana_1"
+      ],
+      "oracle_text": "Equipped creature has \"{T}: Add one mana of any color.\"\nEquip {1}"
+    }
+  ]
+}

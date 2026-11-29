@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Skyrider Elf",
+  "csvid": 15443,
+  "recipes": [
+    {
+      "family": "spent_color_counter_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15443,
+        "mana_cost": "{X}{G}{U}",
+        "printed_type": "Creature — Elf Warrior Ally",
+        "mechanism": "actual_colors_spent_entry_counters"
+      },
+      "oracle_text": "Flying\nConverge — This creature enters with a +1/+1 counter on it for each color of mana spent to cast it.",
+      "variants": [
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1",
+        "x_zero_0",
+        "x_zero_1",
+        "three_colors_0",
+        "three_colors_1",
+        "five_colors_0",
+        "five_colors_1",
+        "repeated_0",
+        "repeated_1",
+        "generic_colorless_0",
+        "generic_colorless_1",
+        "cleanup_0",
+        "cleanup_1",
+        "countered_0",
+        "countered_1",
+        "recast_0",
+        "recast_1",
+        "replay_0",
+        "replay_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Panic",
+  "csvid": 2062,
+  "recipes": [
+    {
+      "family": "delayed_upkeep_draw_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2062,
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "Cast this spell only during combat before blockers are declared.\nTarget creature can't block this turn.\nDraw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "cannot_block_0",
+        "cannot_block_1",
+        "expiry_0",
+        "expiry_1",
+        "countered_0",
+        "countered_1",
+        "lost_target_0",
+        "lost_target_1",
+        "borrowed_lost_0",
+        "borrowed_lost_1",
+        "short_fee_0",
+        "short_fee_1",
+        "main_phase_0",
+        "main_phase_1",
+        "at_blockers_0",
+        "at_blockers_1",
+        "offturn_0",
+        "offturn_1",
+        "two_defenders_0",
+        "two_defenders_1"
+      ]
+    }
+  ]
+}

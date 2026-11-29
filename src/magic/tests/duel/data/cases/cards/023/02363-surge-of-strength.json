@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 2363,
+  "card": "Surge of Strength",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 2363,
+        "printed_cost": "{R}{G}",
+        "payment": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard a red or green card.\nTarget creature gains trample and gets +X/+0 until end of turn, where X is that creature's mana value.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard a red or green card.\nTarget creature gains trample and gets +X/+0 until end of turn, where X is that creature's mana value.",
+      "variants": [
+        "green_0",
+        "green_1",
+        "red_0",
+        "red_1",
+        "multicolor_0",
+        "multicolor_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "expiry_0",
+        "expiry_1",
+        "trample_0"
+      ]
+    }
+  ]
+}

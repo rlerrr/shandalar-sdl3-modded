@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Plagiarize",
+  "csvid": 5860,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5860,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Until end of turn, if target player would draw a card, instead that player skips that draw and you draw a card.",
+      "variants": [
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "multiple_0",
+        "multiple_1",
+        "own_draw_0",
+        "own_draw_1",
+        "expiry_0",
+        "expiry_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

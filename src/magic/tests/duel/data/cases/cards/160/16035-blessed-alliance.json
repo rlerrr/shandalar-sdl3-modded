@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Blessed Alliance",
+  "csvid": 16035,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16035,
+        "source_cost": "{1}{W}",
+        "whole_clauses": [
+          "Escalate {2} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or more —",
+          "• Target player gains 4 life.",
+          "• Untap up to two target creatures.",
+          "• Target opponent sacrifices an attacking creature of their choice."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player gains 4 life.\n• Untap up to two target creatures.\n• Target opponent sacrifices an attacking creature of their choice.",
+      "variants": [
+        "life_0",
+        "life_1",
+        "untap_0",
+        "untap_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "all_0",
+        "all_1",
+        "zero_untap_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

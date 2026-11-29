@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Treetop Village",
+  "csvid": 4076,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 4076,
+        "fee": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "mana_colors": [
+          3
+        ],
+        "entry_tapped": true,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 3,
+        "toughness": 3,
+        "color": 8,
+        "artifact": false,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": false,
+        "infect": false
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {G}.\n{1}{G}: This land becomes a 3/3 green Ape creature with trample until end of turn. It's still a land. (It can deal excess combat damage to the player or planeswalker it's attacking.)",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_tapped_0",
+        "animate_tapped_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fresh_0",
+        "fresh_1",
+        "trample_0",
+        "trample_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

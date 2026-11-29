@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 18568,
+  "card": "Zahid, Djinn of the Lamp",
+  "recipes": [
+    {
+      "family": "hand_nonmana_creature_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 18568,
+        "model": "pay_three_U_and_tap_owned_untapped_artifact",
+        "printed_cost": "{4}{U}{U}",
+        "base": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "alternative_mana": [
+          3,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "life_fee": 0,
+        "power": "5",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "oracle_text": "You may pay {3}{U} and tap an untapped artifact you control rather than pay this spell's mana cost.\nFlying"
+      },
+      "oracle_text": "You may pay {3}{U} and tap an untapped artifact you control rather than pay this spell's mana cost.\nFlying",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "counter_0",
+        "replay_0",
+        "fresh_attack_0",
+        "no_artifact_0",
+        "tapped_artifact_0",
+        "foe_artifact_0",
+        "short_alternative_0",
+        "fresh_artifact_0",
+        "foreign_payer_0",
+        "flight_ground_0",
+        "air_block_0"
+      ]
+    }
+  ]
+}

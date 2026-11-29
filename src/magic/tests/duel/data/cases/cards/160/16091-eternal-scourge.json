@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "csvid": 16091,
+  "card": "Eternal Scourge",
+  "recipes": [
+    {
+      "family": "self_zone_creature_cast_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16091,
+        "model": "exile_3_opponent_target_exile",
+        "printed_cost": "{3}",
+        "base": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "grave_fee": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "oracle_text": "You may cast this card from exile.\nWhen this creature becomes the target of a spell or ability an opponent controls, exile this creature."
+      },
+      "oracle_text": "You may cast this card from exile.\nWhen this creature becomes the target of a spell or ability an opponent controls, exile this creature.",
+      "variants": [
+        "exile_1",
+        "hand_0",
+        "hand_1",
+        "short_1",
+        "colored_payment_1",
+        "cancel_1",
+        "grave_denied_1",
+        "replay_1",
+        "own_target_0",
+        "opponent_ability_1"
+      ]
+    }
+  ]
+}

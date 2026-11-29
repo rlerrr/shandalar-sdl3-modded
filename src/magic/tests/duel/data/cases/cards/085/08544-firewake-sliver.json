@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Firewake Sliver",
+  "csvid": 8544,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8544,
+        "cost": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "All Sliver creatures have haste.\nAll Slivers have \"{1}, Sacrifice this permanent: Target Sliver creature gets +2/+2 until end of turn.\"",
+      "variants": [
+        "own_cost_0",
+        "own_cost_1",
+        "enemy_cost_0",
+        "enemy_cost_1",
+        "source_cost_0",
+        "source_cost_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "own_haste_0",
+        "own_haste_1",
+        "enemy_haste_0",
+        "enemy_haste_1"
+      ]
+    }
+  ]
+}

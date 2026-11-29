@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Inferno Fist",
+  "csvid": 14118,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 14118,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature you control\nEnchanted creature gets +2/+0.\n{R}, Sacrifice this Aura: This Aura deals 2 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "short_fee_0",
+        "short_fee_1",
+        "host_lifelink_0",
+        "host_lifelink_1"
+      ]
+    }
+  ]
+}

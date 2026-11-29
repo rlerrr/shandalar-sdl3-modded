@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 5606,
+  "card": "Magma Vein",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5606,
+        "printed_cost": "{2}{R}"
+      },
+      "oracle_text": "{R}, Sacrifice a land: This enchantment deals 1 damage to each creature without flying.",
+      "variants": [
+        "sweep_0",
+        "no_resource_0",
+        "wrong_type_0",
+        "foe_only_0",
+        "countered_0",
+        "sweep_1",
+        "no_resource_1",
+        "wrong_type_1",
+        "foe_only_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

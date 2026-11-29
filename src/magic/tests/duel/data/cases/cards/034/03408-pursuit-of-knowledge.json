@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Pursuit of Knowledge",
+  "csvid": 3408,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 3408,
+        "printed_mana": "{3}{W}",
+        "rules": "If you would draw a card, you may put a study counter on this enchantment instead.\nRemove three study counters from this enchantment, Sacrifice this enchantment: Draw seven cards."
+      },
+      "oracle_text": "If you would draw a card, you may put a study counter on this enchantment instead.\nRemove three study counters from this enchantment, Sacrifice this enchantment: Draw seven cards.",
+      "variants": [
+        "three_studies_0",
+        "three_studies_1",
+        "two_studies_0",
+        "two_studies_1",
+        "draw_instead_0",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

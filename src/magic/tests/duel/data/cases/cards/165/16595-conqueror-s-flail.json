@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Conqueror's Flail",
+  "csvid": 16595,
+  "recipes": [
+    {
+      "family": "attachment_count_and_type_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16595,
+        "printed_cost": "{2}",
+        "model": "color_count_cast_lock"
+      },
+      "variants": [
+        "color_count_cast_lock_1",
+        "color_count_cast_lock_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "duplicate_colors_0",
+        "duplicate_colors_1",
+        "all_colorless_0",
+        "all_colorless_1",
+        "foreign_colors_0",
+        "foreign_colors_1",
+        "unattached_response_0",
+        "unattached_response_1",
+        "opponent_turn_0",
+        "opponent_turn_1",
+        "source_removed_lock_0",
+        "source_removed_lock_1",
+        "color_removed_0",
+        "color_removed_1",
+        "ordinary_land_no_color_0",
+        "ordinary_land_no_color_1"
+      ],
+      "oracle_text": "Equipped creature gets +1/+1 for each color among permanents you control.\nAs long as this Equipment is attached to a creature, your opponents can't cast spells during your turn.\nEquip {2}"
+    }
+  ]
+}

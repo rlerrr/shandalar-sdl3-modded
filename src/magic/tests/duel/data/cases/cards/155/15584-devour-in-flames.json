@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 15584,
+  "card": "Devour in Flames",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 15584,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, return a land you control to its owner's hand.\nDevour in Flames deals 5 damage to target creature or planeswalker.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, return a land you control to its owner's hand.\nDevour in Flames deals 5 damage to target creature or planeswalker.",
+      "variants": [
+        "basic_0",
+        "basic_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "tapped_0",
+        "tapped_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "walker_0",
+        "walker_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1",
+        "foe_land_0",
+        "foe_land_1"
+      ]
+    }
+  ]
+}

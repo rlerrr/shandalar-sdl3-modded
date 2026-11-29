@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Illusionary Armor",
+  "csvid": 13302,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13302,
+        "mana_cost": "{4}{U}",
+        "printed_type": "Enchantment — Aura",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +4/+4.\nWhen enchanted creature becomes the target of a spell or ability, sacrifice this Aura.",
+      "variants": [
+        "host_own_spell_0",
+        "host_own_spell_1",
+        "host_foe_spell_0",
+        "host_foe_spell_1",
+        "own_ability_0",
+        "own_ability_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "other_creature_0",
+        "other_creature_1",
+        "aura_target_0",
+        "aura_target_1",
+        "host_bounce_0",
+        "host_bounce_1",
+        "source_bounce_0",
+        "source_bounce_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

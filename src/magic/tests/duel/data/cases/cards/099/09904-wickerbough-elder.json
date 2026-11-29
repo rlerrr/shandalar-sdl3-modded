@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "Wickerbough Elder",
+  "csvid": 9904,
+  "recipes": [
+    {
+      "family": "negative_counter_entry_activations",
+      "version": 2,
+      "params": {
+        "csvid": 9904,
+        "printed_cost": "{3}{G}",
+        "whole_clauses": [
+          "This creature enters with a -1/-1 counter on it.",
+          "{G}, Remove a -1/-1 counter from this creature: Destroy target artifact or enchantment."
+        ],
+        "effect": "destroy_permanent",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature enters with a -1/-1 counter on it.\n{G}, Remove a -1/-1 counter from this creature: Destroy target artifact or enchantment.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "source_removed_pending_0",
+        "source_removed_pending_1",
+        "deplete_0",
+        "deplete_1",
+        "enchantment_target_0",
+        "enchantment_target_1",
+        "own_target_0",
+        "own_target_1",
+        "indestructible_0",
+        "indestructible_1",
+        "probe_creature_0",
+        "probe_creature_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

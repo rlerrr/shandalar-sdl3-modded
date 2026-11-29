@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 4810,
+  "card": "Citadel of Pain",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 4810,
+        "printed_cost": "{2}{R}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's end step, this enchantment deals X damage to that player, where X is the number of untapped lands they control.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "three_0",
+        "three_1",
+        "zero_0",
+        "zero_1",
+        "tapped_0",
+        "tapped_1",
+        "opponent_end_0",
+        "opponent_end_1",
+        "source_removed_0",
+        "source_removed_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

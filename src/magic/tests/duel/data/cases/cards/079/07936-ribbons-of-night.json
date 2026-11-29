@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Ribbons of Night",
+  "csvid": 7936,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 7936,
+        "source_cost": "{4}{B}",
+        "whole_clauses": [
+          "Ribbons of Night deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Ribbons of Night deals 4 damage to target creature and you gain 4 life. If {U} was spent to cast this spell, draw a card.",
+      "variants": [
+        "black_0",
+        "black_1",
+        "blue_0",
+        "blue_1",
+        "opponent_blue_0",
+        "opponent_blue_1",
+        "own_target_0",
+        "own_target_1",
+        "lethal_0",
+        "lethal_1",
+        "no_creature_0",
+        "no_creature_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

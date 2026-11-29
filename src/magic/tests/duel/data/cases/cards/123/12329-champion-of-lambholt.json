@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Champion of Lambholt",
+  "csvid": 12329,
+  "recipes": [
+    {
+      "family": "entry_stat_counter_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 12329,
+        "printed_cost": "{1}{G}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "wrong_color_0",
+        "replay_0",
+        "block_lower_0",
+        "block_equal_0",
+        "block_greater_0",
+        "block_source_gone_0",
+        "power_shift_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "wrong_color_1",
+        "replay_1",
+        "block_lower_1",
+        "block_equal_1",
+        "block_greater_1",
+        "block_source_gone_1",
+        "power_shift_1"
+      ],
+      "oracle_text": "Creatures with power less than this creature's power can't block creatures you control.\nWhenever another creature you control enters, put a +1/+1 counter on this creature."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Giant Shark",
+  "csvid": 327,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 327,
+        "mana_cost": "{5}{U}",
+        "mechanism": "islandhome_damaged_contact_trample"
+      },
+      "oracle_text": "This creature can't attack unless defending player controls an Island.\nWhenever this creature blocks or becomes blocked by a creature that has been dealt damage this turn, this creature gets +2/+0 and gains trample until end of turn.\nWhen you control no Islands, sacrifice this creature.",
+      "variants": [
+        "damaged_blocker_0",
+        "damaged_blocker_1",
+        "clean_blocker_0",
+        "clean_blocker_1",
+        "blocking_damaged_0",
+        "blocking_damaged_1",
+        "no_enemy_island_0",
+        "no_enemy_island_1",
+        "no_own_island_0",
+        "no_own_island_1",
+        "lose_island_0",
+        "lose_island_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

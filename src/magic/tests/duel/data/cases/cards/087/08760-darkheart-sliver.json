@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 8760,
+  "card": "Darkheart Sliver",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8760,
+        "printed_cost": "{B}{G}",
+        "kind": "life_rider_8760"
+      },
+      "oracle_text": "All Slivers have \"Sacrifice this permanent: You gain 3 life.\"",
+      "variants": [
+        "self_0",
+        "own_0",
+        "foreign_0",
+        "countered_0",
+        "self_1",
+        "own_1",
+        "foreign_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

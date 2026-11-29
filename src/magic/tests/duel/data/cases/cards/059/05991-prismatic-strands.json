@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 5991,
+  "card": "Prismatic Strands",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5991,
+        "printed_cost": "{2}{W}",
+        "payment": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an untapped white creature you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Prevent all damage that sources of the color of your choice would deal this turn.\nFlashback—Tap an untapped white creature you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "fresh_tapper_0",
+        "fresh_tapper_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "wrong_tapper_0",
+        "wrong_tapper_1",
+        "multi_packet_0",
+        "multi_packet_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

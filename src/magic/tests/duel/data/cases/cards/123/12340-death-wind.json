@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Death Wind",
+  "csvid": 12340,
+  "recipes": [
+    {
+      "family": "targeted_temporary_negative_stats",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12340,
+        "kind": "X_symmetric",
+        "printed_cost": "{X}{B}",
+        "control_mana": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 0,
+        "control_X": 2,
+        "Phyrexian_options": [],
+        "clauses": [
+          "Target creature gets -X/-X until end of turn."
+        ]
+      },
+      "oracle_text": "Target creature gets -X/-X until end of turn.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_hexproof_0",
+        "foreign_0",
+        "cleanup_0",
+        "replay_0",
+        "combat_0",
+        "effect_1",
+        "wrong_color_1",
+        "target_removed_0",
+        "own_target_0",
+        "X_zero_0",
+        "X_one_0",
+        "X_three_0",
+        "toughness_response_0",
+        "indestructible_sba_0",
+        "regeneration_sba_0"
+      ]
+    }
+  ]
+}

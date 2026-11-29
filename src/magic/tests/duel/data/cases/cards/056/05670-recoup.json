@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 5670,
+  "card": "Recoup",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5670,
+        "printed_cost": "{1}{R}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Target sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (Mana cost includes color.)\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "keywords": [
+          "Flashback"
+        ]
+      },
+      "oracle_text": "Target sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (Mana cost includes color.)\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "instant_filter_0",
+        "instant_filter_1",
+        "cast_granted_0",
+        "cast_granted_1",
+        "permission_wrong_color_0",
+        "permission_wrong_color_1",
+        "expired_0",
+        "expired_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

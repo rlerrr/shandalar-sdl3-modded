@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "card": "Mayael the Anima",
+  "csvid": 10011,
+  "recipes": [
+    {
+      "family": "activated_library_battlefield_entry_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10011,
+        "mana_cost": "{R}{G}{W}"
+      },
+      "oracle_text": "{3}{R}{G}{W}, {T}: Look at the top five cards of your library. You may put a creature card with power 5 or greater from among them onto the battlefield. Put the rest on the bottom of your library in any order.",
+      "variants": [
+        "power_five_ordered_0",
+        "power_five_ordered_1",
+        "high_toughness_foil_0",
+        "high_toughness_foil_1",
+        "decline_0",
+        "decline_1",
+        "no_match_0",
+        "no_match_1",
+        "one_eligible_0",
+        "one_eligible_1",
+        "one_ineligible_0",
+        "one_ineligible_1",
+        "creature_beyond_0",
+        "creature_beyond_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_cast_0",
+        "short_cast_1",
+        "countered_0",
+        "countered_1",
+        "sick_0",
+        "sick_1",
+        "tapped_again_0",
+        "tapped_again_1",
+        "source_lost_0",
+        "current_library_0",
+        "repeat_0",
+        "repeat_1",
+        "off_turn_0",
+        "off_turn_1",
+        "persistent_0",
+        "persistent_1"
+      ]
+    }
+  ]
+}

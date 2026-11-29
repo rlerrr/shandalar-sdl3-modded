@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "csvid": 15068,
+  "card": "Zurgo Bellstriker",
+  "recipes": [
+    {
+      "family": "dash_creature_payment_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15068,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "dash_cost": "{1}{R}",
+        "dash_payment": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Dash"
+        ],
+        "oracle_text": "Zurgo can't block creatures with power 2 or greater.\nDash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+      },
+      "oracle_text": "Zurgo can't block creatures with power 2 or greater.\nDash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "dash_0",
+        "dash_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "bounce_0",
+        "destroy_0",
+        "owner_return_0",
+        "recast_0",
+        "snapshot_0",
+        "block_one_0",
+        "block_two_0"
+      ]
+    }
+  ]
+}

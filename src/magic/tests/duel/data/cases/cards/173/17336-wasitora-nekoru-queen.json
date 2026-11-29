@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Wasitora, Nekoru Queen",
+  "csvid": 17336,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 17336,
+        "cost": [
+          2,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Flying, trample\nWhenever Wasitora deals combat damage to a player, that player sacrifices a creature of their choice. If the player can't, you create a 3/3 black, red, and green Cat Dragon creature token with flying.",
+      "variants": [
+        "sacrifice_0",
+        "sacrifice_1",
+        "cat_dragon_0",
+        "cat_dragon_1",
+        "trample_0",
+        "trample_1",
+        "token_flying_0",
+        "token_flying_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

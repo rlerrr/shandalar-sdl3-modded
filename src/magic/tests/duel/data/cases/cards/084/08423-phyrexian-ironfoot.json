@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Phyrexian Ironfoot",
+  "csvid": 8423,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 8423,
+        "oracle_cost": "{3}",
+        "clauses": [
+          "This creature doesn't untap during your untap step.",
+          "{1}{S}: Untap this creature. ({S} can be paid with one mana from a snow source.)"
+        ],
+        "model": "snow_and_generic_self"
+      },
+      "oracle_text": "This creature doesn't untap during your untap step.\n{1}{S}: Untap this creature. ({S} can be paid with one mana from a snow source.)",
+      "variants": [
+        "snow_paid_0",
+        "snow_paid_1",
+        "no_snow_0",
+        "no_snow_1",
+        "floating_generic_0",
+        "floating_generic_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

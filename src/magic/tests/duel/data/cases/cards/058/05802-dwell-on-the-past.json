@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Dwell on the Past",
+  "csvid": 5802,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5802,
+        "kind": "subset",
+        "printed_cost": "{G}",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Target player shuffles up to four target cards from their graveyard into their library."
+        ]
+      },
+      "oracle_text": "Target player shuffles up to four target cards from their graveyard into their library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "one_0",
+        "self_0",
+        "grave_removed_0"
+      ]
+    }
+  ]
+}

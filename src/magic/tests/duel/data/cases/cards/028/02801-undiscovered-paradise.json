@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Undiscovered Paradise",
+  "csvid": 2801,
+  "recipes": [
+    {
+      "family": "finite_land_resource_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2801,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return this land to its owner's hand."
+        ],
+        "effect": "return_next_untap",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add one mana of any color. During your next untap step, as you untap your permanents, return this land to its owner's hand.",
+      "variants": [
+        "play_mana_0",
+        "play_mana_1",
+        "entry_0",
+        "entry_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "no_use_untap_0",
+        "no_use_untap_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "return_next_untap_0",
+        "return_next_untap_1",
+        "bounce_used_replay_0",
+        "bounce_used_replay_1",
+        "black_0",
+        "black_1",
+        "blue_0",
+        "blue_1",
+        "green_0",
+        "green_1",
+        "white_0",
+        "white_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Feast of Flesh",
+  "csvid": 8363,
+  "recipes": [
+    {
+      "family": "counted_damage_life_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 8363,
+        "kind": "named_graves",
+        "printed_cost": "{B}",
+        "mana": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gain_basis": "computed_X",
+        "target_scope": "creature",
+        "clauses": [
+          "Feast of Flesh deals X damage to target creature and you gain X life, where X is 1 plus the number of cards named Feast of Flesh in all graveyards."
+        ]
+      },
+      "oracle_text": "Feast of Flesh deals X damage to target creature and you gain X life, where X is 1 plus the number of cards named Feast of Flesh in all graveyards.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "lethal_0",
+        "prevention_0",
+        "count_down_0",
+        "zero_0",
+        "opponent_graves_0",
+        "repeat_0"
+      ]
+    }
+  ]
+}

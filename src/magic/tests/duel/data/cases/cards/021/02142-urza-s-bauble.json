@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Urza's Bauble",
+  "csvid": 2142,
+  "recipes": [
+    {
+      "family": "activated_sacrifice_draw",
+      "version": 2,
+      "params": {
+        "csvid": 2142,
+        "printed_mana": "{0}",
+        "rules": "{T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep."
+      },
+      "oracle_text": "{T}, Sacrifice this artifact: Look at a card at random in target player's hand. You draw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "opponent_empty_0",
+        "opponent_empty_1",
+        "self_empty_0",
+        "self_empty_1",
+        "offturn_0",
+        "offturn_1",
+        "tapped_guard_0",
+        "tapped_guard_1"
+      ]
+    }
+  ]
+}

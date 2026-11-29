@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Urza's Factory",
+  "csvid": 8717,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8717,
+        "mana_cost": "",
+        "token": {
+          "name": "Assembly-Worker",
+          "power": 2,
+          "toughness": 2,
+          "color": 0,
+          "artifact": true,
+          "subtype": "Assembly-Worker",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{T}: Add {C}.\n{7}, {T}: Create a 2/2 colorless Assembly-Worker artifact creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "mana_0",
+        "mana_1",
+        "plain_token_0",
+        "plain_token_1",
+        "offturn_0",
+        "offturn_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

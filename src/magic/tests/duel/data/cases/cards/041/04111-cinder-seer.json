@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Cinder Seer",
+  "csvid": 4111,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4111,
+        "mana_cost": "{3}{R}"
+      },
+      "oracle_text": "{2}{R}, {T}: Reveal any number of red cards in your hand. This creature deals X damage to any target, where X is the number of cards revealed this way.",
+      "variants": [
+        "auto_two_0",
+        "auto_two_1",
+        "auto_none_0",
+        "auto_none_1",
+        "manual_decline_0",
+        "target_removed_0",
+        "target_removed_1",
+        "short_mana_0",
+        "short_mana_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

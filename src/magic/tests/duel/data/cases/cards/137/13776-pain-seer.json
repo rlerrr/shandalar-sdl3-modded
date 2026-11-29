@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Pain Seer",
+  "csvid": 13776,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13776,
+        "mana_cost": "{1}{B}",
+        "printed_type": "Creature — Human Wizard",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, reveal the top card of your library and put that card into your hand. You lose life equal to that card's mana value.",
+      "variants": [
+        "mv_zero_0",
+        "mv_zero_1",
+        "mv_two_0",
+        "mv_two_1",
+        "mv_six_0",
+        "mv_six_1",
+        "empty_0",
+        "empty_1",
+        "ready_untap_0",
+        "ready_untap_1",
+        "other_untap_0",
+        "other_untap_1",
+        "repeat_0",
+        "repeat_1",
+        "next_untap_0",
+        "next_untap_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

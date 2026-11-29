@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 8099,
+  "card": "Orzhov Guildmage",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 8099,
+        "printed_cost": "{W/B}{W/B}",
+        "kind": "life_rider_8099"
+      },
+      "oracle_text": "{2}{W}: Target player gains 1 life.\n{2}{B}: Each player loses 1 life.",
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "all_loss_0",
+        "short_0",
+        "own_1",
+        "foreign_1",
+        "all_loss_1",
+        "short_1"
+      ]
+    }
+  ]
+}

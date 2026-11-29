@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Nef-Crop Entangler",
+  "csvid": 16974,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16974,
+        "mana_cost": "{1}{R}",
+        "mechanism": "printed_trample_exert_one_two"
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nYou may exert this creature as it attacks. When you do, it gets +1/+2 until end of turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "trample_0",
+        "trample_1",
+        "printed_trample_0",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

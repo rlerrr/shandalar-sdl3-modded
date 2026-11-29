@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "card": "Grasping Dunes",
+  "csvid": 16926,
+  "recipes": [
+    {
+      "family": "land_creature_counters",
+      "version": 2,
+      "params": {
+        "csvid": 16926,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{1}, {T}, Sacrifice this land: Put a -1/-1 counter on target creature. Activate only as a sorcery."
+        ],
+        "effect": "sorcery_desert_cost",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this land: Put a -1/-1 counter on target creature. Activate only as a sorcery.",
+      "variants": [
+        "counter_0",
+        "counter_1",
+        "entry_0",
+        "entry_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "ordinary_mana_0",
+        "ordinary_mana_1",
+        "ordinary_with_fee_0",
+        "mana_tax_0",
+        "mana_tax_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "recipient_bounced_pending_0",
+        "recipient_bounced_pending_1",
+        "no_creatures_0",
+        "no_creatures_1",
+        "noncreature_0",
+        "noncreature_1",
+        "countered_creature_0",
+        "countered_creature_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "foreign_0",
+        "foreign_1",
+        "short_fee_0",
+        "short_fee_1",
+        "combat_denied_0",
+        "combat_denied_1",
+        "pending_stack_0",
+        "pending_stack_1",
+        "one_toughness_0",
+        "one_toughness_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

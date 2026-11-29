@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Unholy Grotto",
+  "csvid": 6307,
+  "recipes": [
+    {
+      "family": "graveyard_library_restoration_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6307,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {C}.\n{B}, {T}: Put target Zombie card from your graveyard on top of your library.",
+      "variants": [
+        "zombie_top_mana_0",
+        "mirror_1",
+        "typed_filters_0",
+        "empty_library_0",
+        "tapped_again_0",
+        "mana_only_0",
+        "target_lost_0",
+        "grave_shift_0",
+        "source_lost_0"
+      ]
+    }
+  ]
+}

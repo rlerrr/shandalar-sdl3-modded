@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Flaring Flame-Kin",
+  "csvid": 8209,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8209,
+        "cost": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "As long as this creature is enchanted, it gets +2/+2, has trample, and has \"{R}: This creature gets +1/+0 until end of turn.\"",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "trample_0",
+        "trample_1",
+        "unenchanted_0",
+        "unenchanted_1",
+        "other_aura_0",
+        "other_aura_1",
+        "removed_0",
+        "removed_1"
+      ]
+    }
+  ]
+}

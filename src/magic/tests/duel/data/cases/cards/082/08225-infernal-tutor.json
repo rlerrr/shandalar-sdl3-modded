@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Infernal Tutor",
+  "csvid": 8225,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 8225,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "Reveal a card from your hand. Search your library for a card with the same name as that card, reveal it, put it into your hand, then shuffle.\nHellbent — If you have no cards in hand, instead search your library for a card, put it into your hand, then shuffle.",
+      "variants": [
+        "named_match_0",
+        "named_match_1",
+        "different_name_foil_0",
+        "different_name_foil_1",
+        "no_match_0",
+        "no_match_1",
+        "hellbent_any_0",
+        "hellbent_any_1",
+        "hellbent_land_0",
+        "hellbent_land_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Karplusan Yeti",
+  "csvid": 1996,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 1996,
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{T}: This creature deals damage equal to its power to target creature. That creature deals damage equal to its power to this creature.",
+      "variants": [
+        "small_0",
+        "small_1",
+        "large_0",
+        "large_1",
+        "power_changes_0",
+        "power_changes_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

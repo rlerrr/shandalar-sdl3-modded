@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Ethereal Armor",
+  "csvid": 12719,
+  "recipes": [
+    {
+      "family": "aura_conditional_stats_and_keywords",
+      "version": 2,
+      "params": {
+        "csvid": 12719,
+        "printed_cost": "{W}",
+        "model": "own_enchantments_first_strike"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "cleanup_0",
+        "source_only_0",
+        "foreign_enchantment_0",
+        "two_enchantments_0",
+        "enter_enchantment_0",
+        "remove_enchantment_0",
+        "first_strike_0",
+        "removed_first_strike_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "cleanup_1",
+        "source_only_1",
+        "foreign_enchantment_1",
+        "two_enchantments_1",
+        "enter_enchantment_1",
+        "remove_enchantment_1",
+        "first_strike_1",
+        "removed_first_strike_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike."
+    }
+  ]
+}

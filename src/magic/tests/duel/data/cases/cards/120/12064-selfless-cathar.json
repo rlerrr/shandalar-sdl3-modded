@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Selfless Cathar",
+  "csvid": 12064,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 12064,
+        "printed_mana": "{W}",
+        "rules": "{1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn."
+      },
+      "oracle_text": "{1}{W}, Sacrifice this creature: Creatures you control get +1/+1 until end of turn.",
+      "variants": [
+        "team_0",
+        "team_1",
+        "late_entry_0",
+        "late_entry_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

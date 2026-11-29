@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "csvid": 1431,
+  "card": "Reiterate",
+  "recipes": [
+    {
+      "family": "buyback_remaining_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 1431,
+        "printed_cost": "{1}{R}{R}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "buyback_cost": "{3}",
+        "buyback_payment": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+        "keywords": [
+          "Buyback"
+        ],
+        "colors": [
+          "R"
+        ]
+      },
+      "oracle_text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCopy target instant or sorcery spell. You may choose new targets for the copy.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "decline_0",
+        "counter_0",
+        "short_fee_0",
+        "recast_0",
+        "no_parent_0",
+        "creature_parent_0",
+        "sorcery_0",
+        "new_target_0",
+        "opponent_spell_0",
+        "cast_event_0",
+        "normal_1"
+      ]
+    }
+  ]
+}

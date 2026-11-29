@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Soul Link",
+  "csvid": 5434,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5434,
+        "printed_cost": "{1}{W}{B}",
+        "model": "Aura_owner_dealt_and_received_gain"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "unblocked_0",
+        "bidirectional_0",
+        "received_noncombat_0",
+        "dealt_noncombat_0",
+        "foreign_damage_0",
+        "foreign_received_0",
+        "prevented_received_0",
+        "second_packet_0",
+        "other_damage_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "unblocked_1",
+        "bidirectional_1",
+        "received_noncombat_1",
+        "dealt_noncombat_1",
+        "foreign_damage_1",
+        "foreign_received_1",
+        "prevented_received_1",
+        "second_packet_1",
+        "other_damage_1"
+      ],
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals damage, you gain that much life.\nWhenever enchanted creature is dealt damage, you gain that much life."
+    }
+  ]
+}

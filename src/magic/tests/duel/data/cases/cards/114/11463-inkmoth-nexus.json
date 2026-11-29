@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "card": "Inkmoth Nexus",
+  "csvid": 11463,
+  "recipes": [
+    {
+      "family": "activated_land_animation",
+      "version": 2,
+      "params": {
+        "csvid": 11463,
+        "fee": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mana_colors": [
+          0
+        ],
+        "entry_tapped": false,
+        "exile_land": false,
+        "dynamic": false,
+        "power": 1,
+        "toughness": 1,
+        "color": 0,
+        "artifact": true,
+        "first_strike": false,
+        "double_strike": false,
+        "flying": true,
+        "infect": true
+      },
+      "oracle_text": "{T}: Add {C}.\n{1}: This land becomes a 1/1 Phyrexian Blinkmoth artifact creature with flying and infect until end of turn. It's still a land. (It deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "animate_0",
+        "animate_1",
+        "short_0",
+        "short_1",
+        "fresh_0",
+        "fresh_1",
+        "flying_0",
+        "flying_1",
+        "infect_creature_0",
+        "infect_creature_1",
+        "expiry_0",
+        "expiry_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

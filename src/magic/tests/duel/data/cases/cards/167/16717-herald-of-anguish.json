@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Herald of Anguish",
+  "csvid": 16717,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 16717,
+        "printed_mana": "{5}{B}{B}",
+        "rules": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\nAt the beginning of your end step, each opponent discards a card.\n{1}{B}, Sacrifice an artifact: Target creature gets -2/-2 until end of turn."
+      },
+      "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nFlying\nAt the beginning of your end step, each opponent discards a card.\n{1}{B}, Sacrifice an artifact: Target creature gets -2/-2 until end of turn.",
+      "variants": [
+        "artifact_cost_0",
+        "artifact_cost_1",
+        "end_discard_0",
+        "end_discard_1",
+        "improvise_0"
+      ]
+    }
+  ]
+}

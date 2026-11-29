@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Aether Barrier",
+  "csvid": 4667,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 4667,
+        "role": "aether",
+        "printed_mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever a player casts a creature spell, that player sacrifices a permanent of their choice unless they pay {1}.",
+      "variants": [
+        "pay_0",
+        "pay_1",
+        "opponent_pay_0",
+        "opponent_pay_1",
+        "sacrifice_creature_0",
+        "sacrifice_creature_1",
+        "sacrifice_artifact_0",
+        "sacrifice_artifact_1",
+        "noncreature_0",
+        "noncreature_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1040 @@
+{
+  "sources": {
+    "Primal Command": {
+      "oracle": {
+        "oracle_id": "350f5c0a-563f-41c5-8f7b-10f409bb4d3b",
+        "name": "Primal Command",
+        "oracle_text": "Choose two —\n• Target player gains 7 life.\n• Put target noncreature permanent on top of its owner's library.\n• Target player shuffles their graveyard into their library.\n• Search your library for a creature card, reveal it, put it into your hand, then shuffle.",
+        "mana_cost": "{3}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/132/primal-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9237,
+        "iid": 7365,
+        "name": "Primal Command",
+        "handler": "manalinkeh_card_primal_command",
+        "kind": "card"
+      }
+    },
+    "Profane Command": {
+      "oracle": {
+        "oracle_id": "6f9ecfc4-85bd-4171-9031-dbe0e39e0135",
+        "name": "Profane Command",
+        "oracle_text": "Choose two —\n• Target player loses X life.\n• Return target creature card with mana value X or less from your graveyard to the battlefield.\n• Target creature gets -X/-X until end of turn.\n• Up to X target creatures gain fear until end of turn. (They can't be blocked except by artifact creatures and/or black creatures.)",
+        "mana_cost": "{X}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ncc/256/profane-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9238,
+        "iid": 7404,
+        "name": "Profane Command",
+        "handler": "manalinkeh_card_profane_command",
+        "kind": "card"
+      }
+    },
+    "Blessed Alliance": {
+      "oracle": {
+        "oracle_id": "48b67778-6616-4563-8456-62f302649768",
+        "name": "Blessed Alliance",
+        "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player gains 4 life.\n• Untap up to two target creatures.\n• Target opponent sacrifices an attacking creature of their choice.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/13/blessed-alliance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16035,
+        "iid": 16124,
+        "name": "Blessed Alliance",
+        "handler": "manalinkeh_card_blessed_alliance",
+        "kind": "card"
+      }
+    },
+    "Borrowed Grace": {
+      "oracle": {
+        "oracle_id": "e858d26f-db45-4c56-b40a-bbaeedbf5549",
+        "name": "Borrowed Grace",
+        "oracle_text": "Escalate {1}{W} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Creatures you control get +2/+0 until end of turn.\n• Creatures you control get +0/+2 until end of turn.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/14/borrowed-grace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16041,
+        "iid": 16130,
+        "name": "Borrowed Grace",
+        "handler": "manalinkeh_card_borrowed_grace",
+        "kind": "card"
+      }
+    },
+    "Borrowed Malevolence": {
+      "oracle": {
+        "oracle_id": "ee6e0279-9606-4877-a3a0-5d9dd557ff15",
+        "name": "Borrowed Malevolence",
+        "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Target creature gets +1/+1 until end of turn.\n• Target creature gets -1/-1 until end of turn.",
+        "mana_cost": "{B}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/82/borrowed-malevolence?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16043,
+        "iid": 16132,
+        "name": "Borrowed Malevolence",
+        "handler": "manalinkeh_card_borrowed_malevolence",
+        "kind": "card"
+      }
+    },
+    "Collective Brutality": {
+      "oracle": {
+        "oracle_id": "22a78443-db21-4656-b38a-e3e3186fd94b",
+        "name": "Collective Brutality",
+        "oracle_text": "Escalate—Discard a card. (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\n• Target creature gets -2/-2 until end of turn.\n• Target opponent loses 2 life and you gain 2 life.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/101/collective-brutality?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16055,
+        "iid": 16145,
+        "name": "Collective Brutality",
+        "handler": "manalinkeh_card_collective_brutality",
+        "kind": "card"
+      }
+    },
+    "Collective Defiance": {
+      "oracle": {
+        "oracle_id": "43ddc3e8-936b-4be0-9e64-484bbbd69016",
+        "name": "Collective Defiance",
+        "oracle_text": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player discards all the cards in their hand, then draws that many cards.\n• Collective Defiance deals 4 damage to target creature.\n• Collective Defiance deals 3 damage to target opponent or planeswalker.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/149/collective-defiance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16056,
+        "iid": 16146,
+        "name": "Collective Defiance",
+        "handler": "manalinkeh_card_collective_defiance",
+        "kind": "card"
+      }
+    },
+    "Saheeli's Artistry": {
+      "oracle": {
+        "oracle_id": "0038e74a-b950-47ff-8853-dba6a3b31091",
+        "name": "Saheeli's Artistry",
+        "oracle_text": "Choose one or both —\n• Create a token that's a copy of target artifact.\n• Create a token that's a copy of target creature, except it's an artifact in addition to its other types.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/moc/234/saheelis-artistry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16504,
+        "iid": 16590,
+        "name": "Saheeli's Artistry",
+        "handler": "manalinkeh_card_saheelis_artistry",
+        "kind": "card"
+      }
+    },
+    "Incendiary Command": {
+      "oracle": {
+        "oracle_id": "d45a4924-daa0-4ac3-afd7-b66f636ce870",
+        "name": "Incendiary Command",
+        "oracle_text": "Choose two —\n• Incendiary Command deals 4 damage to target player or planeswalker.\n• Incendiary Command deals 2 damage to each creature.\n• Destroy target nonbasic land.\n• Each player discards all the cards in their hand, then draws that many cards.",
+        "mana_cost": "{3}{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c13/113/incendiary-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9180,
+        "iid": 4830,
+        "name": "Incendiary Command",
+        "handler": "manalinkeh_card_incendiary_command",
+        "kind": "card"
+      }
+    },
+    "Rain of Thorns": {
+      "oracle": {
+        "oracle_id": "363b0504-27bf-40df-96ec-9e3cb1e47588",
+        "name": "Rain of Thorns",
+        "oracle_text": "Choose one or more —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Destroy target land.",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c17/156/rain-of-thorns?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12445,
+        "iid": 7610,
+        "name": "Rain of Thorns",
+        "handler": "manalinkeh_card_rain_of_thorns",
+        "kind": "card"
+      }
+    },
+    "Clan Defiance": {
+      "oracle": {
+        "oracle_id": "abcf5e77-88fc-4b76-a1e8-907a5b27d612",
+        "name": "Clan Defiance",
+        "oracle_text": "Choose one or more —\n• Clan Defiance deals X damage to target creature with flying.\n• Clan Defiance deals X damage to target creature without flying.\n• Clan Defiance deals X damage to target player or planeswalker.",
+        "mana_cost": "{X}{R}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/clu/182/clan-defiance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12907,
+        "iid": 1776,
+        "name": "Clan Defiance",
+        "handler": "manalinkeh_card_clan_defiance",
+        "kind": "card"
+      }
+    },
+    "Atarka's Command": {
+      "oracle": {
+        "oracle_id": "1943cbb0-2b12-4450-90af-060b8c8627c3",
+        "name": "Atarka's Command",
+        "oracle_text": "Choose two —\n• Your opponents can't gain life this turn.\n• Atarka's Command deals 3 damage to each opponent.\n• You may put a land card from your hand onto the battlefield.\n• Creatures you control get +1/+1 and gain reach until end of turn.",
+        "mana_cost": "{R}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G",
+          "R"
+        ],
+        "color_identity": [
+          "G",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/176/atarkas-command?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14852,
+        "iid": 11588,
+        "name": "Atarka's Command",
+        "handler": "manalinkeh_card_atarkas_command",
+        "kind": "card"
+      }
+    },
+    "Borrowed Hostility": {
+      "oracle": {
+        "oracle_id": "b45fc33b-0658-4fe1-89da-54a07a12ebd4",
+        "name": "Borrowed Hostility",
+        "oracle_text": "Escalate {3} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Target creature gets +3/+0 until end of turn.\n• Target creature gains first strike until end of turn.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/146/borrowed-hostility?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16042,
+        "iid": 16131,
+        "name": "Borrowed Hostility",
+        "handler": "manalinkeh_card_borrowed_hostility",
+        "kind": "card"
+      }
+    },
+    "Savage Alliance": {
+      "oracle": {
+        "oracle_id": "57da1d3f-7469-4efa-9b82-b2d915177d89",
+        "name": "Savage Alliance",
+        "oracle_text": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Creatures target player controls gain trample until end of turn.\n• Savage Alliance deals 2 damage to target creature.\n• Savage Alliance deals 1 damage to each creature target opponent controls.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/169/savage-alliance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16177,
+        "iid": 16266,
+        "name": "Savage Alliance",
+        "handler": "manalinkeh_card_savage_alliance",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Boomerang": {
+      "oracle": {
+        "oracle_id": "dc4a4996-108a-4aac-850f-2d9f76403446",
+        "name": "Boomerang",
+        "oracle_text": "Return target permanent to its owner's hand.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/me3/30/boomerang?utm_source=api"
+      },
+      "registry": {
+        "csvid": 585,
+        "iid": 1233,
+        "name": "Boomerang",
+        "handler": "manalinkeh_card_boomerang",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Darksteel Myr": {
+      "oracle": {
+        "oracle_id": "f90fe86c-5cca-483b-93c2-6e856fa01c88",
+        "name": "Darksteel Myr",
+        "oracle_text": "Indestructible (Damage and effects that say \"destroy\" don't destroy this creature. If its toughness is 0 or less, it still dies.)",
+        "mana_cost": "{3}",
+        "type_line": "Artifact Creature — Myr",
+        "power": "0",
+        "toughness": "1",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/151/darksteel-myr?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11238,
+        "iid": 2255,
+        "name": "Darksteel Myr",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Dazzling Ramparts": {
+      "oracle": {
+        "oracle_id": "0527fc47-2bfc-4d02-90fa-5a1284f89a0a",
+        "name": "Dazzling Ramparts",
+        "oracle_text": "Defender\n{1}{W}, {T}: Tap target creature.",
+        "mana_cost": "{4}{W}",
+        "type_line": "Creature — Wall",
+        "power": "0",
+        "toughness": "7",
+        "keywords": [
+          "Defender"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/6/dazzling-ramparts?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14247,
+        "iid": 2299,
+        "name": "Dazzling Ramparts",
+        "handler": "manalinkeh_card_dazzling_ramparts",
+        "kind": "card"
+      }
+    },
+    "Elvish Mystic": {
+      "oracle": {
+        "oracle_id": "3f3b2c10-21f8-4e13-be83-4ef3fa36e123",
+        "name": "Elvish Mystic",
+        "oracle_text": "{T}: Add {G}.",
+        "mana_cost": "{G}",
+        "type_line": "Creature — Elf Druid",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/hoc/205/elvish-mystic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13284,
+        "iid": 2982,
+        "name": "Elvish Mystic",
+        "handler": "manalinkeh_card_elvish_mystic",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Sage of Lat-Nam": {
+      "oracle": {
+        "oracle_id": "f34be3cc-ff47-4415-a6a8-ed142891dc0c",
+        "name": "Sage of Lat-Nam",
+        "oracle_text": "{T}, Sacrifice an artifact: Draw a card.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Creature — Human Artificer",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/64/sage-of-lat-nam?utm_source=api"
+      },
+      "registry": {
+        "csvid": 524,
+        "iid": 8176,
+        "name": "Sage of Lat-Nam",
+        "handler": "manalinkeh_card_sage_of_lat_nam",
+        "kind": "card"
+      }
+    },
+    "Scathe Zombies": {
+      "oracle": {
+        "oracle_id": "e0fefaf0-da20-4d58-8db7-019dba16c780",
+        "name": "Scathe Zombies",
+        "oracle_text": "",
+        "mana_cost": "{2}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/175/scathe-zombies?utm_source=api"
+      },
+      "registry": {
+        "csvid": 214,
+        "iid": 8302,
+        "name": "Scathe Zombies",
+        "handler": "card_scathe_zombies",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Wild Mongrel": {
+      "oracle": {
+        "oracle_id": "e9441ab3-7a17-4f9b-a873-e5e82f6e9690",
+        "name": "Wild Mongrel",
+        "oracle_text": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/194/wild-mongrel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5755,
+        "iid": 10967,
+        "name": "Wild Mongrel",
+        "handler": "manalinkeh_card_wild_mongrel",
+        "kind": "card"
+      }
+    },
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Blessed Alliance": {
+      "oracle": {
+        "oracle_id": "48b67778-6616-4563-8456-62f302649768",
+        "name": "Blessed Alliance",
+        "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player gains 4 life.\n• Untap up to two target creatures.\n• Target opponent sacrifices an attacking creature of their choice.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Instant",
+        "keywords": [
+          "Escalate"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/emn/13/blessed-alliance?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16035,
+        "iid": 16124,
+        "name": "Blessed Alliance",
+        "handler": "manalinkeh_card_blessed_alliance",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Great Furnace": {
+      "oracle": {
+        "oracle_id": "f4819061-b0b5-48ab-af7b-6525c3d2eab7",
+        "name": "Great Furnace",
+        "oracle_text": "{T}: Add {R}.",
+        "mana_cost": "",
+        "type_line": "Artifact Land",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/eoc/161/great-furnace?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1218,
+        "iid": 4181,
+        "name": "Great Furnace",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Izzet Guildgate": {
+      "oracle": {
+        "oracle_id": "bf75a3d1-f184-4b48-a913-21caee1db084",
+        "name": "Izzet Guildgate",
+        "oracle_text": "This land enters tapped.\n{T}: Add {U} or {R}.",
+        "mana_cost": "",
+        "type_line": "Land — Gate",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R",
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fdn/691/izzet-guildgate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12754,
+        "iid": 4990,
+        "name": "Izzet Guildgate",
+        "handler": "manalinkeh_plain_mana_producer_tapped",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    }
+  },
+  "input_annotations": {
+    "16035": {
+      "cost_and_mode_contract": "1W +2 per mode beyond first; up to3 distinct modes",
+      "native_input_boundary": "DIALOG mode, then Escalate/Decline while extra mana and remaining modes exist, then next mode; targets selected afterward in printed order. Untap mode permits up to2 distinct creatures, including zero; sacrifice targets opponent, victim chosen by that player at resolution.",
+      "whole_card_receipts": "Paid single/pair/all3, exact remaining mana and lack-of-extra-cost stop; life4, actual tapped creatures untap, real opposing attacker sacrifice. One eligible attacking victim removes arbitrary AI victim expectations; never substitute victim for targeted opponent."
+    },
+    "16041": {
+      "cost_and_mode_contract": "2W +1W for second mode",
+      "native_input_boundary": "First DIALOG mode, conditional Escalate/Decline, actual1W payment, then only remaining mode in further DIALOG. Source does not use a combined-both row.",
+      "whole_card_receipts": "Own team+2/+0 versus+0/+2 versus+2/+2; enemy/static noncreature negatives, creatures entering later excluded, combat and end-of-turn cleanup. Wrong-color extra mana must not stand in for1W."
+    },
+    "16043": {
+      "cost_and_mode_contract": "B +2 for second mode",
+      "native_input_boundary": "Mode DIALOG, conditional Escalate/Decline, payment2, remaining mode; independent +1/+1 and -1/-1 targets selected afterward in printed order.",
+      "whole_card_receipts": "Same target gets net0/0; different targets get exact signed effects, real lethal shrink/SBA, partial target loss, cleanup. Positive/negative target eligibility is independent of AI preference."
+    },
+    "16055": {
+      "cost_and_mode_contract": "1B; discard one real card per additional mode, up to2",
+      "native_input_boundary": "Mode DIALOG; conditional Escalate/Decline; select_card_from_zone over a hand snapshot for each actual discard; choose next mode. Discards committed after all selected target checks. Opponent targets are assigned natively, creature selected afterward; instant/sorcery coercion happens on resolution.",
+      "whole_card_receipts": "All selected costs are real hand-to-grave moves, duplicate disposable names make legal AI cost choice invariant; distinguish discard-cost cards from later opposing instant/sorcery discard. Exact -2/-2, life drain2 and short-hand/no-repeat-mode boundaries."
+    },
+    "16056": {
+      "cost_and_mode_contract": "1RR +1 per additional mode; up to3",
+      "native_input_boundary": "Repeated mode and Escalate/Decline dialogs with real generic1 payment, then all selected targets in printed order: player, creature, opponent/PW.",
+      "whole_card_receipts": "Exact target-hand discard/draw counts excluding source now on stack; creature4 and opposing player/PW3 with actual damage settlement; paid all3/short/wrong color, partial target loss, countered no effects."
+    },
+    "9237": {
+      "cost_and_mode_contract": "choose exactly2 of4; no extra modal payment",
+      "native_input_boundary": "Two sorted DIALOG choices. Selected target-player slots depend on earlier mode; noncreature target is distinct from the optional creature-search zone selection. AI may autochoose a preferred noncreature/player before normal selection.",
+      "whole_card_receipts": "Life7; noncreature to owner library top; real grave-to-library count/shuffle; optional creature tutor reveal/hand/shuffle. Keep human affirmative tutor separate from unforced AI optional choice; entire spell fails if every selected target illegal."
+    },
+    "9238": {
+      "cost_and_mode_contract": "XBB; choose exactly2 of4; X0 and X2",
+      "native_input_boundary": "Generic actual X input, stored HIWORD plus two sorted DIALOG choices; reanimation target uses grave slot18; fear selects up toX distinct live creatures after any earlier live target. Native AI may preselect grave target during priority computation.",
+      "whole_card_receipts": "Exact X life loss, MV<=X grave-to-BF owner/control, -X/-X including lethal SBA, fear proven by black/artifact versus other blockers and cleanup. No invented grave slot or seeded pump."
+    },
+    "16504": {
+      "cost_and_mode_contract": "4UU; artifact-only, creature-only or both; no extra cost",
+      "native_input_boundary": "Native three-row DIALOG, artifact target first then creature. Same artifact creature can legally be both; native AI excludes creatures from artifact target and artifacts from creature target as strategy restrictions, so no forced unavailable AI selection.",
+      "whole_card_receipts": "Real copy tokens from known static normal artifacts/creatures, token identity/count/P/T/color and artifact property; original creature copy gains artifact in addition, artifact copy retains all copiable types. Original removal before resolution yields only remaining legal copy; no generic token-name stats."
+    },
+    "9180": {
+      "cost_and_mode_contract": "choose exactly2 of4; no extra modal payment",
+      "native_input_boundary": "Two DIALOG choices, first selected mode disabled before the second, then sorted into Oracle order. Target player/PW precedes nonbasic land; untargeted creature damage and discard/draw retain no-target and all-targets-illegal contrasts.",
+      "whole_card_receipts": "Real player/PW4, all-creature2, nonbasic-only destruction and exact APNAP discard/draw multisets; settle damage via demonstrated real processing before life receipts."
+    },
+    "12445": {
+      "cost_and_mode_contract": "4GG; choose one or more of3, no extra cost",
+      "native_input_boundary": "No modal DIALOG: optional target offers in artifact, enchantment, land order encode selected modes in info_slot bytes. Use real select/cancel only for offered categories; zero selections must cancel the cast.",
+      "whole_card_receipts": "Independent legal/illegal typed targets and same artifact-land selected in both applicable modes; partial target loss still resolves remaining modes; no promise of an unoffered duplicate target menu."
+    },
+    "12907": {
+      "cost_and_mode_contract": "XRG; choose one or more of3, no extra cost",
+      "native_input_boundary": "Generic actual X then optional target offers Flying, non-Flying, player/PW; per-target type tags in targets[i+3]. Temporary untargettable flags are removed by native source.",
+      "whole_card_receipts": "Exact X noncombat damage to each selected typed target, Flying changes before resolution, X0, partial target loss, player/PW routing and no-target cancellation. Never infer chosen mode from creature stats alone."
+    },
+    "14852": {
+      "cost_and_mode_contract": "RG; choose exactly2 of4; no targets",
+      "native_input_boundary": "Two DIALOG choices sorted in printed order. Optional hand land occurs on resolution, not a land target or land play. Real no-life-gain legacy must be exercised with a paid gain-life action.",
+      "whole_card_receipts": "Opponent gain prevention until cleanup, opponent3 damage, optional own land-to-BF (entry tapped clause honored, no extra land play consumed), own team+1/+1 Reach with real Flying blocker contrast."
+    },
+    "16042": {
+      "cost_and_mode_contract": "R +3 for second mode",
+      "native_input_boundary": "Mode DIALOG, conditional Escalate/Decline, payment3, remaining mode; live targets chosen afterward in printed order. Same legal creature may receive both modes.",
+      "whole_card_receipts": "+3/+0, actual First Strike combat and cleanup, same/different own/enemy targets, one target removed and entire-target-loss distinction."
+    },
+    "16177": {
+      "cost_and_mode_contract": "2R +1 per additional mode; up to3",
+      "native_input_boundary": "Repeated mode and Escalate/Decline dialogs; printed order player-trample, creature2, opposing team1. Last opponent is assigned natively rather than a creature target; inspect real consumed inputs before queuing any target.",
+      "whole_card_receipts": "Target players differ from recipients; team Trample combat, creature2 and own/enemy team1 scope, selected-target-loss and cleanup; source target indexing/number_of_targets discrepancy is prospective engine behavior, never normalize Oracle."
+    }
+  },
+  "actor_variant_holds": [
+    {
+      "csvid": 9237,
+      "variant": "lost_only_target",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Affirmative optional library-search pairs are human0 only. Actor1 raw priority preselects its own player and the unique enemy noncreature before the displayed mode menu; no redundant unoffered target is queued. Mandatory no-search pairs and countered boundaries remain both-seat."
+      ]
+    },
+    {
+      "csvid": 9237,
+      "variant": "pair03",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Affirmative optional library-search pairs are human0 only. Actor1 raw priority preselects its own player and the unique enemy noncreature before the displayed mode menu; no redundant unoffered target is queued. Mandatory no-search pairs and countered boundaries remain both-seat."
+      ]
+    },
+    {
+      "csvid": 9237,
+      "variant": "pair13",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Affirmative optional library-search pairs are human0 only. Actor1 raw priority preselects its own player and the unique enemy noncreature before the displayed mode menu; no redundant unoffered target is queued. Mandatory no-search pairs and countered boundaries remain both-seat."
+      ]
+    },
+    {
+      "csvid": 9237,
+      "variant": "pair23",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Affirmative optional library-search pairs are human0 only. Actor1 raw priority preselects its own player and the unique enemy noncreature before the displayed mode menu; no redundant unoffered target is queued. Mandatory no-search pairs and countered boundaries remain both-seat."
+      ]
+    },
+    {
+      "csvid": 16035,
+      "variant": "zero_untap",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Human up-to-zero untap has a real offered Cancel; actor1 voluntary stopping is held. Sacrifice selects the opponent as target, with a unique real attacking victim; no AI victim preference is required."
+      ]
+    },
+    {
+      "csvid": 16504,
+      "variant": "same",
+      "reason": [
+        "Whole printed modes and exact costs are retained. Actual menu/target inputs are source-backed predictions awaiting root capture, never Oracle rules. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Same artifact-creature double targeting is human0; AI excludes artifact creatures strategically from both native target definitions. Copy characteristics come from the actual original normal card, not generic token-name stats. Copying arbitrary ETB abilities, counters and other copy effects is unobserved."
+      ]
+    }
+  ],
+  "raw_observer_semantics": "Raw Zone0 includes pending stack Source; production in_hand0 and stack1 remain separate. Only physical SourceCSVID/owner/Zone0 count adds1 while logical source is stack.",
+  "copy_contract": "Real native copy_token_definition/generate_token from actual normal Spellbook/Sage/Darksteel Myr; expected characteristics derive from original pinned Oracle, no generic token-name stats.",
+  "follower_actor_variant_holds": [
+    {
+      "csvid": 14852,
+      "mode": "land_vs_play",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Positive optional hand-land outcomes are human0 inputs; unoffered or uncontrolled affirmative AI choices remain held. Both actors exercise empty-hand optional land and mandatory non-land modes. Reach is proven with actual Flying combat and expiration; life-gain prevention with a real separately paid Blessed Alliance."
+      ]
+    },
+    {
+      "csvid": 14852,
+      "mode": "pair02",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Positive optional hand-land outcomes are human0 inputs; unoffered or uncontrolled affirmative AI choices remain held. Both actors exercise empty-hand optional land and mandatory non-land modes. Reach is proven with actual Flying combat and expiration; life-gain prevention with a real separately paid Blessed Alliance."
+      ]
+    },
+    {
+      "csvid": 14852,
+      "mode": "pair12",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Positive optional hand-land outcomes are human0 inputs; unoffered or uncontrolled affirmative AI choices remain held. Both actors exercise empty-hand optional land and mandatory non-land modes. Reach is proven with actual Flying combat and expiration; life-gain prevention with a real separately paid Blessed Alliance."
+      ]
+    },
+    {
+      "csvid": 14852,
+      "mode": "pair23",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Positive optional hand-land outcomes are human0 inputs; unoffered or uncontrolled affirmative AI choices remain held. Both actors exercise empty-hand optional land and mandatory non-land modes. Reach is proven with actual Flying combat and expiration; life-gain prevention with a real separately paid Blessed Alliance."
+      ]
+    },
+    {
+      "csvid": 16177,
+      "mode": "trample_combat",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Single-blocker Trample spill/expiration uses calibrated human0 damage assignment only; actor1 unrestricted Trample allocation is unobserved. Opponent sweep recipient is assigned by the source; do not queue a nonexistent creature target for that player. Oracle scope and target loss remain independent of source bookkeeping."
+      ]
+    },
+    {
+      "csvid": 16177,
+      "mode": "trample_expiry",
+      "reason": [
+        "Full printed clauses and typed costs are independently pinned. This append reuses calibrated real payment/choice/target/response receipts; source-specific new binding inputs await actual Native calibration. Arbitrary multiplayer and unrestricted priority are unobserved.",
+        "Single-blocker Trample spill/expiration uses calibrated human0 damage assignment only; actor1 unrestricted Trample allocation is unobserved. Opponent sweep recipient is assigned by the source; do not queue a nonexistent creature target for that player. Oracle scope and target loss remain independent of source bookkeeping."
+      ]
+    }
+  ]
+}

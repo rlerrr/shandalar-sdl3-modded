@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "csvid": 6983,
+  "card": "Trinisphere",
+  "recipes": [
+    {
+      "family": "conditional_global_spell_cost_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 6983,
+        "model": "symmetric_untapped_total_mana_floor_three",
+        "printed_cost": "{3}",
+        "base": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "As long as this artifact is untapped, each spell that would cost less than three mana to cast costs three mana to cast. (Additional mana in the cost may be paid with any color of mana or colorless mana. For example, a spell that would cost {1}{B} to cast costs {2}{B} to cast instead.)",
+      "variants": [
+        "floor_0",
+        "floor_1",
+        "normal_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "zero_0",
+        "colored_three_0",
+        "above_floor_0",
+        "tap_0",
+        "untap_floor_0",
+        "opponent_0",
+        "target_creature_0"
+      ]
+    }
+  ]
+}

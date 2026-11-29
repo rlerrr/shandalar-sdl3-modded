@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Midnight Reaper",
+  "csvid": 19433,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 19433,
+        "source_cost": "{2}{B}",
+        "whole_clauses": [
+          "Whenever a nontoken creature you control dies, this creature deals 1 damage to you and you draw a card."
+        ],
+        "model": "own_nontoken_death_damage_and_draw"
+      },
+      "oracle_text": "Whenever a nontoken creature you control dies, this creature deals 1 damage to you and you draw a card.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "source_death_0",
+        "source_death_1",
+        "token_death_0",
+        "token_death_1",
+        "repeat_0",
+        "repeat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

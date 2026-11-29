@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 6186,
+  "card": "Invigorating Boon",
+  "recipes": [
+    {
+      "family": "advanced_cycling_compositions",
+      "version": 2,
+      "params": {
+        "csvid": 6186,
+        "cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "cycling_cost": null,
+        "cycling_payment": null,
+        "life_fee": 0,
+        "oracle_text": "Whenever a player cycles a card, you may put a +1/+1 counter on target creature.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Whenever a player cycles a card, you may put a +1/+1 counter on target creature.",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "cast_short_0",
+        "counter_0",
+        "cycle_1",
+        "foreign_cycle_0",
+        "decline_0",
+        "plain_discard_0",
+        "provider_removed_0",
+        "repeat_0",
+        "foe_target_0",
+        "multiple_0"
+      ]
+    }
+  ]
+}

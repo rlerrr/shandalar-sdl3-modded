@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 4037,
+  "card": "Planar Collapse",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 4037,
+        "printed_cost": "{1}{W}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, if there are four or more creatures on the battlefield, sacrifice this enchantment and destroy all creatures. They can't be regenerated.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "four_0",
+        "four_1",
+        "indestructible_0",
+        "indestructible_1",
+        "regeneration_0",
+        "regeneration_1"
+      ]
+    }
+  ]
+}

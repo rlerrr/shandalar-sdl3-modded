@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Twincast",
+  "csvid": 1271,
+  "recipes": [
+    {
+      "family": "instant_sorcery_copy_effects",
+      "version": 2,
+      "params": {
+        "csvid": 1271,
+        "source_cost": "{U}{U}",
+        "whole_clauses": [
+          "Copy target instant or sorcery spell. You may choose new targets for the copy."
+        ],
+        "model": "real_paid_parent_copy_roles_and_effects"
+      },
+      "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+      "variants": [
+        "retarget_0",
+        "same_target_0",
+        "untargeted_draw_0",
+        "victim_bounced_0",
+        "countered_0",
+        "short_color_0",
+        "no_parent_0",
+        "creature_parent_0",
+        "artifact_parent_0",
+        "replay_0",
+        "copied_X_0",
+        "untargeted_draw_1",
+        "same_target_1",
+        "retarget_1",
+        "victim_bounced_1",
+        "countered_1",
+        "short_color_1",
+        "no_parent_1",
+        "creature_parent_1",
+        "artifact_parent_1",
+        "replay_1",
+        "copied_X_1"
+      ]
+    }
+  ]
+}

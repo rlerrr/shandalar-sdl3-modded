@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Timetwister",
+  "csvid": 250,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 250,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards. (Then put Timetwister into its owner's graveyard.)",
+      "variants": [
+        "whole_reset_0",
+        "whole_reset_1",
+        "no_grave_0",
+        "no_grave_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "grave_only_0",
+        "grave_only_1",
+        "extra_library_0",
+        "extra_library_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

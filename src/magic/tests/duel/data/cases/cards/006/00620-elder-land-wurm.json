@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Elder Land Wurm",
+  "csvid": 620,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 620,
+        "mana_cost": "{4}{W}{W}{W}",
+        "mechanism": "audited_combat_620"
+      },
+      "oracle_text": "Defender, trample\nWhen this creature blocks, it loses defender.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "other_block_0",
+        "other_block_1",
+        "trample_after_0",
+        "trample_after_1",
+        "unblocked_0",
+        "unblocked_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

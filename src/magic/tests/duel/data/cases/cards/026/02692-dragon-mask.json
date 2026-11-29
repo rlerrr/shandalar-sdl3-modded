@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Dragon Mask",
+  "csvid": 2692,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2692,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "{3}, {T}: Target creature you control gets +2/+2 until end of turn. Return it to its owner's hand at the beginning of the next end step. (Return it only if it's on the battlefield.)",
+      "variants": [
+        "own_end_0",
+        "own_end_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "borrowed_owner_0",
+        "borrowed_owner_1",
+        "target_removed_0",
+        "target_removed_1",
+        "source_removed_0",
+        "source_removed_1",
+        "leaves_before_end_0",
+        "leaves_before_end_1",
+        "tapped_0",
+        "tapped_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

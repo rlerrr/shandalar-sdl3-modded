@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Earthcraft",
+  "csvid": 3128,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3128,
+        "oracle_cost": "{1}{G}",
+        "clauses": [
+          "Tap an untapped creature you control: Untap target basic land."
+        ],
+        "model": "own_creature_cost_basic_land_target"
+      },
+      "oracle_text": "Tap an untapped creature you control: Untap target basic land.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_land_0",
+        "foreign_land_1",
+        "fresh_cost_0",
+        "fresh_cost_1",
+        "tapped_cost_0",
+        "tapped_cost_1",
+        "foreign_cost_0",
+        "foreign_cost_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

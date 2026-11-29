@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Ghirapur Aether Grid",
+  "csvid": 15135,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 15135
+      },
+      "oracle_text": "Tap two untapped artifacts you control: This enchantment deals 1 damage to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "one_artifact_0",
+        "one_artifact_1",
+        "foreign_artifact_0",
+        "foreign_artifact_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

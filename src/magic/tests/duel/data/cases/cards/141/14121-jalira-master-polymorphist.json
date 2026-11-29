@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Jalira, Master Polymorphist",
+  "csvid": 14121,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 14121,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "{2}{U}, {T}, Sacrifice another creature: Reveal cards from the top of your library until you reveal a nonlegendary creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.",
+      "variants": [
+        "scan_0",
+        "scan_1",
+        "first_match_0",
+        "first_match_1",
+        "legendary_foil_0",
+        "legendary_foil_1",
+        "no_match_0",
+        "no_match_1",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "self_only_0",
+        "self_only_1",
+        "short_fee_0",
+        "short_fee_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

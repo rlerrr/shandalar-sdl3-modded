@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "csvid": 16712,
+  "card": "Gonti's Machinations",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 16712,
+        "printed_cost": "{B}",
+        "kind": "life_rider_16712"
+      },
+      "oracle_text": "Whenever you lose life for the first time each turn, you get {E}. (You get an energy counter. Damage causes loss of life.)\nPay {E}{E}, Sacrifice this enchantment: Each opponent loses 3 life. You gain life equal to the life lost this way.",
+      "variants": [
+        "first_loss_0",
+        "twice_same_0",
+        "opponent_only_0",
+        "pay_0",
+        "short_0",
+        "replay_0",
+        "first_loss_1",
+        "twice_same_1",
+        "opponent_only_1",
+        "pay_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

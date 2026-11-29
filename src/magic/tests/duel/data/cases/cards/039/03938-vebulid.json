@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 3938,
+  "card": "Vebulid",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3938,
+        "printed_cost": "{B}"
+      },
+      "oracle_text": "This creature enters with a +1/+1 counter on it.\nAt the beginning of your upkeep, you may put a +1/+1 counter on this creature.\nWhen this creature attacks or blocks, destroy it at end of combat.",
+      "variants": [
+        "growth_0",
+        "combat_0",
+        "countered_0",
+        "growth_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

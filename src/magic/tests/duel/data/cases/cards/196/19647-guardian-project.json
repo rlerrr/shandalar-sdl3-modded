@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Guardian Project",
+  "csvid": 19647,
+  "recipes": [
+    {
+      "family": "entry_resource_trigger_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 19647,
+        "printed_cost": "{3}{G}"
+      },
+      "variants": [
+        "source_only_0",
+        "own_entry_0",
+        "opposing_entry_0",
+        "nonmatching_0",
+        "two_entries_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "same_battlefield_0",
+        "same_graveyard_0",
+        "foreign_graveyard_0",
+        "token_entry_0",
+        "source_only_1",
+        "own_entry_1",
+        "opposing_entry_1",
+        "nonmatching_1",
+        "two_entries_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "same_battlefield_1",
+        "same_graveyard_1",
+        "foreign_graveyard_1",
+        "token_entry_1"
+      ],
+      "oracle_text": "Whenever a nontoken creature you control enters, if it doesn't have the same name as another creature you control or a creature card in your graveyard, draw a card."
+    }
+  ]
+}

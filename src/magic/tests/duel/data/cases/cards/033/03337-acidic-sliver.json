@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Acidic Sliver",
+  "csvid": 3337,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 3337,
+        "cost": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "All Slivers have \"{2}, Sacrifice this permanent: This permanent deals 2 damage to any target.\"",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "enemy_grant_0",
+        "enemy_grant_1",
+        "self_sacrifice_0",
+        "self_sacrifice_1",
+        "short_fee_0",
+        "short_fee_1",
+        "provider_removed_0",
+        "provider_removed_1"
+      ]
+    }
+  ]
+}

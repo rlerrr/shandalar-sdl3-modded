@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Snake Umbra",
+  "csvid": 11042,
+  "recipes": [
+    {
+      "family": "aura_damage_protection_and_replacement",
+      "version": 2,
+      "params": {
+        "csvid": 11042,
+        "printed_cost": "{2}{G}",
+        "model": "damage_draw_and_destroy_replacement"
+      },
+      "variants": [
+        "damage_draw_and_destroy_replacement_0",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "target_lost_0",
+        "target_lost_1",
+        "source_removed_0",
+        "source_removed_1",
+        "host_removed_0",
+        "host_removed_1",
+        "replay_0",
+        "replay_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "nonlethal_0",
+        "nonlethal_1",
+        "destroy_0",
+        "destroy_1",
+        "lethal_0",
+        "lethal_1",
+        "sacrifice_0",
+        "sacrifice_1",
+        "exile_0",
+        "exile_1",
+        "zero_toughness_0",
+        "zero_toughness_1",
+        "damage_creature_0",
+        "damage_creature_1",
+        "incoming_damage_0",
+        "incoming_damage_1",
+        "foreign_destroy_0",
+        "foreign_destroy_1",
+        "combat_draw_0",
+        "combat_prevented_0",
+        "combat_armor_0",
+        "decline_draw_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature deals damage to an opponent, you may draw a card.\"\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)"
+    }
+  ]
+}

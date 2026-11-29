@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Ghastly Remains",
+  "csvid": 6384,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 6384,
+        "printed_mana": "{B}{B}{B}",
+        "rules": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Zombie card you reveal in your hand.)\nAt the beginning of your upkeep, if this card is in your graveyard, you may pay {B}{B}{B}. If you do, return it to your hand."
+      },
+      "oracle_text": "Amplify 1 (As this creature enters, put a +1/+1 counter on it for each Zombie card you reveal in your hand.)\nAt the beginning of your upkeep, if this card is in your graveyard, you may pay {B}{B}{B}. If you do, return it to your hand.",
+      "variants": [
+        "amplify_return_0",
+        "amplify_return_1",
+        "zero_amplify_0",
+        "zero_amplify_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

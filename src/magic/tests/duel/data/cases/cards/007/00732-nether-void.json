@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Nether Void",
+  "csvid": 732,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 732,
+        "role": "void",
+        "printed_mana_cost": "{3}{B}"
+      },
+      "oracle_text": "Whenever a player casts a spell, counter it unless that player pays {3}.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "uncounterable_0",
+        "uncounterable_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

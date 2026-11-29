@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Time Spiral",
+  "csvid": 1342,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 1342,
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "Exile Time Spiral. Each player shuffles their hand and graveyard into their library, then draws seven cards. You untap up to six lands.",
+      "variants": [
+        "whole_reset_0",
+        "whole_reset_1",
+        "no_grave_0",
+        "no_grave_1",
+        "extra_library_0",
+        "extra_library_1",
+        "untap_zero_0",
+        "untap_zero_1",
+        "untap_one_0",
+        "untap_one_1",
+        "untap_six_0",
+        "untap_six_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

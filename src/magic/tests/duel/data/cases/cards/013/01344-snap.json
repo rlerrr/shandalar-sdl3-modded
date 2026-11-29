@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Snap",
+  "csvid": 1344,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 1344,
+        "source_cost": "{1}{U}",
+        "whole_clauses": [
+          "Return target creature to its owner's hand. Untap up to two lands."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return target creature to its owner's hand. Untap up to two lands.",
+      "variants": [
+        "two_lands_0",
+        "two_lands_1",
+        "one_land_0",
+        "one_land_1",
+        "zero_lands_0",
+        "zero_lands_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

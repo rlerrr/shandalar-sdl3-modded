@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 15655,
+  "card": "Ondu War Cleric",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 15655,
+        "printed_cost": "{1}{W}",
+        "kind": "cohort_life"
+      },
+      "oracle_text": "Cohort — {T}, Tap an untapped Ally you control: You gain 2 life.",
+      "variants": [
+        "paid_0",
+        "partner_sick_0",
+        "partner_tapped_0",
+        "foreign_only_0",
+        "no_partner_0",
+        "sick_0",
+        "replay_0",
+        "countered_0",
+        "paid_1",
+        "partner_sick_1",
+        "partner_tapped_1",
+        "foreign_only_1",
+        "no_partner_1",
+        "sick_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

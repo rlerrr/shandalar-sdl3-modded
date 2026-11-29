@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Library of Lat-Nam",
+  "csvid": 2311,
+  "recipes": [
+    {
+      "family": "delayed_upkeep_draw_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2311,
+        "mana_cost": "{4}{U}"
+      },
+      "oracle_text": "An opponent chooses one —\n• You draw three cards at the beginning of the next turn's upkeep.\n• You search your library for a card, put that card into your hand, then shuffle.",
+      "variants": [
+        "delayed_three_0",
+        "delayed_three_1",
+        "tutor_0",
+        "tutor_1",
+        "one_card_tutor_0",
+        "one_card_tutor_1",
+        "empty_tutor_0",
+        "empty_tutor_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

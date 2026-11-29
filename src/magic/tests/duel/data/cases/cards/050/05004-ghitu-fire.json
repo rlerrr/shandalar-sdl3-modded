@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "Ghitu Fire",
+  "csvid": 5004,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5004,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)",
+          "Ghitu Fire deals X damage to any target."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "You may cast this spell as though it had flash if you pay {2} more to cast it. (You may cast it any time you could cast an instant.)\nGhitu Fire deals X damage to any target.",
+      "variants": [
+        "paid_x_0",
+        "offturn_surcharge_0",
+        "paid_x_1",
+        "offturn_surcharge_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "short_flash_0",
+        "short_flash_1",
+        "own_combat_0",
+        "own_combat_1",
+        "target_type_0",
+        "target_type_1"
+      ]
+    }
+  ]
+}

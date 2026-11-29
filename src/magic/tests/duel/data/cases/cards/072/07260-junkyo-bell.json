@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "card": "Junkyo Bell",
+  "csvid": 7260,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 7260,
+        "printed_mana": "{4}",
+        "rules": "At the beginning of your upkeep, you may have target creature you control get +X/+X until end of turn, where X is the number of creatures you control. If you do, sacrifice that creature at the beginning of the next end step."
+      },
+      "oracle_text": "At the beginning of your upkeep, you may have target creature you control get +X/+X until end of turn, where X is the number of creatures you control. If you do, sacrifice that creature at the beginning of the next end step.",
+      "variants": [
+        "team_size_and_end_0",
+        "team_size_and_end_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

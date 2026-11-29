@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Order of Succession",
+  "csvid": 13631,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 13631,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Choose left or right. Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction. Each player gains control of the creature they chose."
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Choose left or right. Starting with you and proceeding in the chosen direction, each player chooses a creature controlled by the next player in that direction. Each player gains control of the creature they chose.",
+      "variants": [
+        "two_seat_0",
+        "hexproof_0",
+        "first_missing_0",
+        "second_missing_0",
+        "no_creatures_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "two_seat_1",
+        "hexproof_1",
+        "first_missing_1",
+        "second_missing_1",
+        "no_creatures_1",
+        "cleanup_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

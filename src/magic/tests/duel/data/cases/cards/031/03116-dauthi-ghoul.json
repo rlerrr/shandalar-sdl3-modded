@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Dauthi Ghoul",
+  "csvid": 3116,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 3116,
+        "source_cost": "{1}{B}",
+        "whole_clauses": [
+          "Shadow (This creature can block or be blocked by only creatures with shadow.)",
+          "Whenever a creature with shadow dies, put a +1/+1 counter on this creature."
+        ],
+        "model": "whole_death_reward_3116"
+      },
+      "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nWhenever a creature with shadow dies, put a +1/+1 counter on this creature.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "shadow_0",
+        "shadow_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

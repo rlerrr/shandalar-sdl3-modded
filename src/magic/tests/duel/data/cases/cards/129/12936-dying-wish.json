@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Dying Wish",
+  "csvid": 12936,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12936,
+        "printed_cost": "{1}{B}",
+        "model": "own_creature_death_LKI_power_target_loss_Aura_owner_gain"
+      },
+      "variants": [
+        "dies_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "foreign_denied_0",
+        "growth_lki_0",
+        "small_power_0",
+        "self_player_0",
+        "prevented_loss_0",
+        "combat_death_0",
+        "exile_no_death_0",
+        "dies_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "foreign_denied_1",
+        "growth_lki_1",
+        "small_power_1",
+        "self_player_1",
+        "prevented_loss_1",
+        "combat_death_1",
+        "exile_no_death_1"
+      ],
+      "oracle_text": "Enchant creature you control\nWhen enchanted creature dies, target player loses X life and you gain X life, where X is its power."
+    }
+  ]
+}

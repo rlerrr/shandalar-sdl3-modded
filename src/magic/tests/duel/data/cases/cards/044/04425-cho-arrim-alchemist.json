@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 4425,
+  "card": "Cho-Arrim Alchemist",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 4425,
+        "printed_cost": "{W}",
+        "kind": "prevent_gain"
+      },
+      "oracle_text": "{1}{W}{W}, {T}, Discard a card: The next time a source of your choice would deal damage to you this turn, prevent that damage. You gain life equal to the damage prevented this way.",
+      "variants": [
+        "spell_0",
+        "creature_source_0",
+        "repeat_0",
+        "sick_0",
+        "no_hand_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "spell_1",
+        "creature_source_1",
+        "repeat_1",
+        "sick_1",
+        "no_hand_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

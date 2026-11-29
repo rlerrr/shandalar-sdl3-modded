@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Blood Scrivener",
+  "csvid": 13126,
+  "recipes": [
+    {
+      "family": "draw_replacement_and_reveal_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13126,
+        "mana_cost": "{1}{B}"
+      },
+      "oracle_text": "If you would draw a card while you have no cards in hand, instead you draw two cards and you lose 1 life.",
+      "variants": [
+        "empty_0",
+        "empty_1",
+        "one_in_hand_0",
+        "one_in_hand_1",
+        "draw_two_0",
+        "draw_two_1",
+        "natural_draw_0",
+        "natural_draw_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Ambush Commander",
+  "csvid": 6474,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 6474,
+        "printed_mana": "{3}{G}{G}",
+        "rules": "Forests you control are 1/1 green Elf creatures that are still lands.\n{1}{G}, Sacrifice an Elf: Target creature gets +3/+3 until end of turn."
+      },
+      "oracle_text": "Forests you control are 1/1 green Elf creatures that are still lands.\n{1}{G}, Sacrifice an Elf: Target creature gets +3/+3 until end of turn.",
+      "variants": [
+        "animation_0",
+        "animation_1",
+        "self_cost_cleanup_0",
+        "self_cost_cleanup_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "forest_cost_0"
+      ]
+    }
+  ]
+}

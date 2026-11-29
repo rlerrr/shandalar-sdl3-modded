@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Gangrenous Zombies",
+  "csvid": 1944,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 1944,
+        "printed_mana": "{1}{B}{B}",
+        "rules": "{T}, Sacrifice this creature: This creature deals 1 damage to each creature and each player. If you control a snow Swamp, this creature deals 2 damage to each creature and each player instead."
+      },
+      "oracle_text": "{T}, Sacrifice this creature: This creature deals 1 damage to each creature and each player. If you control a snow Swamp, this creature deals 2 damage to each creature and each player instead.",
+      "variants": [
+        "ordinary_0",
+        "ordinary_1",
+        "snow_swamp_0",
+        "snow_swamp_1",
+        "enemy_snow_0",
+        "enemy_snow_1",
+        "snow_island_0",
+        "snow_island_1"
+      ]
+    }
+  ]
+}

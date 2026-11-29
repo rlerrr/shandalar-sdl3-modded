@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "card": "Genju of the Cedars",
+  "csvid": 7470,
+  "recipes": [
+    {
+      "family": "aura_base_stats_and_animation",
+      "version": 2,
+      "params": {
+        "csvid": 7470,
+        "printed_cost": "{G}",
+        "model": "Forest_2mana_4_4_green_Spirit_until_eot_return",
+        "base": [
+          4,
+          4
+        ]
+      },
+      "variants": [
+        "animate_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "growth_0",
+        "minus_counter_0",
+        "target_scope_0",
+        "expiry_0",
+        "removed_animation_0",
+        "fresh_denied_0",
+        "foreign_land_0",
+        "foreign_return_0",
+        "return_land_0",
+        "return_animated_0",
+        "bounce_no_return_0",
+        "other_land_death_0",
+        "mana_retained_0",
+        "animate_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "growth_1",
+        "minus_counter_1",
+        "target_scope_1",
+        "expiry_1",
+        "removed_animation_1",
+        "fresh_denied_1",
+        "foreign_land_1",
+        "foreign_return_1",
+        "return_land_1",
+        "return_animated_1",
+        "bounce_no_return_1",
+        "other_land_death_1",
+        "mana_retained_1",
+        "return_decline_0"
+      ],
+      "oracle_text": "Enchant Forest\n{2}: Enchanted Forest becomes a 4/4 green Spirit creature until end of turn. It's still a land.\nWhen enchanted Forest is put into a graveyard, you may return this card from your graveyard to your hand."
+    }
+  ]
+}

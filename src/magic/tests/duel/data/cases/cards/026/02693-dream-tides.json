@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Dream Tides",
+  "csvid": 2693,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 2693,
+        "printed_mana": "{2}{U}{U}",
+        "rules": "Creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped nongreen creatures they control and pay {2} for each creature chosen this way. If the player does, untap those creatures."
+      },
+      "oracle_text": "Creatures don't untap during their controllers' untap steps.\nAt the beginning of each player's upkeep, that player may choose any number of tapped nongreen creatures they control and pay {2} for each creature chosen this way. If the player does, untap those creatures.",
+      "variants": [
+        "pay_two_creatures_0",
+        "pay_two_creatures_1",
+        "opposing_payer_0",
+        "opposing_payer_1",
+        "decline_0",
+        "decline_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

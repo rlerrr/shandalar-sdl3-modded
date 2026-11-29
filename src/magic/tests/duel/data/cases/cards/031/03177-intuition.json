@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Intuition",
+  "csvid": 3177,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 3177,
+        "mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Search your library for three cards and reveal them. Target opponent chooses one. Put that card into your hand and the rest into your graveyard. Then shuffle.",
+      "variants": [
+        "three_creatures_0",
+        "three_creatures_1",
+        "three_noncreatures_0",
+        "three_noncreatures_1",
+        "short_library_0",
+        "short_library_1",
+        "one_card_0",
+        "one_card_1",
+        "empty_library_0",
+        "empty_library_1",
+        "off_turn_0",
+        "off_turn_1",
+        "hexproof_opponent_0",
+        "hexproof_opponent_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

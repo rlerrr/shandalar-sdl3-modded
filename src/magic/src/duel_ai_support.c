@@ -127,7 +127,8 @@ int internal_rand(int maximum)
 // FUNCTION: SHANDALAR 0x00522535
 int network_random(int player, int maximum)
 {
-  if (player == g_active_player)
+  /* Headless play supplies both seats locally; no remote peer sends a packet. */
+  if (duel_host_is_headless() || player == g_active_player)
   {
     if (maximum > 1)
     {

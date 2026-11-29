@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Shizuko, Caller of Autumn",
+  "csvid": 7556,
+  "recipes": [
+    {
+      "family": "upkeep_followup_movement_and_control",
+      "version": 2,
+      "params": {
+        "csvid": 7556,
+        "cost": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player adds {G}{G}{G}. Until end of turn, they don't lose this mana as steps and phases end.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foe_upkeep_0",
+        "foe_upkeep_1",
+        "retain_and_spend_0",
+        "retain_and_spend_1"
+      ]
+    }
+  ]
+}

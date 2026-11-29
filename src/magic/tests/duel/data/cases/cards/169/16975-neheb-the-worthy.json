@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Neheb, the Worthy",
+  "csvid": 16975,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16975,
+        "cost": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "First strike\nOther Minotaurs you control have first strike.\nAs long as you have one or fewer cards in hand, Minotaurs you control get +2/+0.\nWhenever Neheb deals combat damage to a player, each player discards a card.",
+      "variants": [
+        "low_hand_0",
+        "low_hand_1",
+        "high_hand_0",
+        "high_hand_1",
+        "tribal_first_strike_0",
+        "tribal_first_strike_1",
+        "self_first_strike_0",
+        "self_first_strike_1",
+        "opposing_minotaur_0",
+        "opposing_minotaur_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Duergar Mine-Captain",
+  "csvid": 9774,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 9774,
+        "mana_cost": "{2}{R/W}"
+      },
+      "oracle_text": "{1}{R/W}, {Q}: Attacking creatures get +1/+0 until end of turn. ({Q} is the untap symbol.)",
+      "variants": [
+        "attack_red_0",
+        "attack_red_1",
+        "attack_white_0",
+        "attack_white_1",
+        "enemy_attack_0",
+        "enemy_attack_1",
+        "attacker_scope_0",
+        "attacker_scope_1",
+        "fresh_tapped_0",
+        "fresh_tapped_1",
+        "untapped_0",
+        "untapped_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

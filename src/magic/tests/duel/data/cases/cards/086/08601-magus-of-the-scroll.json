@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Magus of the Scroll",
+  "csvid": 8601,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8601,
+        "mana_cost": "{R}"
+      },
+      "oracle_text": "{3}, {T}: Choose a card name, then reveal a card at random from your hand. If that card has the chosen name, this creature deals 2 damage to any target.",
+      "variants": [
+        "single_name_0",
+        "single_name_1",
+        "same_names_0",
+        "same_names_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "target_removed_0",
+        "target_removed_1",
+        "short_mana_0",
+        "short_mana_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

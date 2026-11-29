@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 9002,
+  "card": "Rift Elemental",
+  "recipes": [
+    {
+      "family": "activated_pump_suspended_resource",
+      "version": 2,
+      "params": {
+        "csvid": 9002,
+        "printed_cost": "{R}"
+      },
+      "oracle_text": "{1}{R}, Remove a time counter from a permanent you control or suspended card you own: This creature gets +2/+0 until end of turn.",
+      "variants": [
+        "suspended_cost_0",
+        "suspended_cost_1",
+        "suspended_repeat_0",
+        "suspended_repeat_1",
+        "suspended_replay_0",
+        "suspended_replay_1",
+        "suspended_combat_0",
+        "suspended_combat_1",
+        "suspended_wrong_owner_0",
+        "suspended_wrong_owner_1",
+        "permanent_cost_0",
+        "permanent_cost_1"
+      ]
+    }
+  ]
+}

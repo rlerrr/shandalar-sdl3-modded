@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Bitterblade Warrior",
+  "csvid": 16847,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16847,
+        "mana_cost": "{1}{G}",
+        "mechanism": "exert_power_deathtouch"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, it gets +1/+0 and gains deathtouch until end of turn. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "deathtouch_0",
+        "deathtouch_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Viral Drake",
+  "csvid": 11708,
+  "recipes": [
+    {
+      "family": "proliferate_counter_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 11708,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Flying",
+          "Infect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+          "{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+        ],
+        "model": "paid_proliferate_each_existing_kind_real_counter_creation"
+      },
+      "oracle_text": "Flying\nInfect (This creature deals damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)\n{3}{U}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+      "variants": [
+        "loyalty_0",
+        "repeat_0",
+        "short_activation_0",
+        "flying_0",
+        "blocked_0",
+        "poison_energy_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "none_1",
+        "short_activation_1",
+        "flying_1",
+        "blocked_1",
+        "countered_1",
+        "short_1"
+      ]
+    }
+  ]
+}

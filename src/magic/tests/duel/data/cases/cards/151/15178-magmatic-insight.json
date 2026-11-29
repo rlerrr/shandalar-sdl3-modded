@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 15178,
+  "card": "Magmatic Insight",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 15178,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard a land card.\nDraw two cards.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard a land card.\nDraw two cards.",
+      "variants": [
+        "discard_0",
+        "discard_1",
+        "nonbasic_0",
+        "nonbasic_1",
+        "nonland_0",
+        "nonland_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "archive_0",
+        "archive_1"
+      ]
+    }
+  ]
+}

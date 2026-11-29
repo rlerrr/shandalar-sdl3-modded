@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Treva's Charm",
+  "csvid": 5324,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 5324,
+        "source_cost": "{G}{W}{U}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target enchantment.",
+          "• Exile target attacking creature.",
+          "• Draw a card, then discard a card."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target enchantment.\n• Exile target attacking creature.\n• Draw a card, then discard a card.",
+      "variants": [
+        "enchantment_0",
+        "enchantment_1",
+        "attacker_0",
+        "attacker_1",
+        "not_attacking_0",
+        "not_attacking_1",
+        "loot_0",
+        "loot_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

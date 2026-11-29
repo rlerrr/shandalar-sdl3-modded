@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Nin, the Pain Artist",
+  "csvid": 11759,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11759,
+        "mana_cost": "{U}{R}"
+      },
+      "oracle_text": "{X}{U}{R}, {T}: Nin deals X damage to target creature. That creature's controller draws X cards.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "own_three_0",
+        "own_three_1",
+        "enemy_three_0",
+        "enemy_three_1",
+        "lethal_two_0",
+        "lethal_two_1",
+        "fresh_0",
+        "fresh_1",
+        "target_removed_0",
+        "target_removed_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

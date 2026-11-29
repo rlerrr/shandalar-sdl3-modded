@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 8594,
+  "card": "Lightning Axe",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 8594,
+        "printed_cost": "{R}",
+        "payment": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard a card or pay {5}.\nLightning Axe deals 5 damage to target creature.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard a card or pay {5}.\nLightning Axe deals 5 damage to target creature.",
+      "variants": [
+        "discard_0",
+        "discard_1",
+        "mana_0",
+        "mana_1",
+        "mana_with_card_0",
+        "nonland_discard_0",
+        "nonland_discard_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1",
+        "no_target_0",
+        "no_target_1",
+        "no_extra_0",
+        "no_extra_1"
+      ]
+    }
+  ]
+}

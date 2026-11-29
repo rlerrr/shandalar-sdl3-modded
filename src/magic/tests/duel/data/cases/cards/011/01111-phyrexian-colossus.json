@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Phyrexian Colossus",
+  "csvid": 1111,
+  "recipes": [
+    {
+      "family": "activated_untap_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 1111,
+        "oracle_cost": "{7}",
+        "clauses": [
+          "This creature doesn't untap during your untap step.",
+          "Pay 8 life: Untap this creature.",
+          "This creature can't be blocked except by three or more creatures."
+        ],
+        "model": "eight_life_self_minimum_three_blockers"
+      },
+      "oracle_text": "This creature doesn't untap during your untap step.\nPay 8 life: Untap this creature.\nThis creature can't be blocked except by three or more creatures.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "short_life_0",
+        "short_life_1",
+        "offturn_0",
+        "offturn_1",
+        "natural_untap_0",
+        "natural_untap_1",
+        "one_blocker_0",
+        "one_blocker_1",
+        "three_available_0",
+        "three_available_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

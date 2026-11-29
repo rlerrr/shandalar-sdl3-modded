@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Felhide Spiritbinder",
+  "csvid": 13712,
+  "recipes": [
+    {
+      "family": "inspired_untap_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 13712,
+        "mana_cost": "{3}{R}",
+        "printed_type": "Creature — Minotaur Shaman",
+        "mechanism": "actual_untap_reward"
+      },
+      "oracle_text": "Inspired — Whenever this creature becomes untapped, you may pay {1}{R}. If you do, create a token that's a copy of another target creature, except it's an enchantment in addition to its other types. It gains haste. Exile it at the beginning of the next end step.",
+      "variants": [
+        "copy_own_0",
+        "copy_own_1",
+        "copy_enemy_0",
+        "copy_enemy_1",
+        "decline_0",
+        "decline_1",
+        "unfunded_0",
+        "unfunded_1",
+        "source_departed_0",
+        "source_departed_1",
+        "enchantment_removal_0",
+        "enchantment_removal_1",
+        "haste_0",
+        "haste_1",
+        "end_next_0",
+        "end_next_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

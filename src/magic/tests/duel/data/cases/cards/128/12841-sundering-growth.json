@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Sundering Growth",
+  "csvid": 12841,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12841,
+        "kind": "populate",
+        "printed_cost": "{G/W}{G/W}",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "target_types": [
+          "Artifact",
+          "Enchantment"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)"
+        ]
+      },
+      "oracle_text": "Destroy target artifact or enchantment, then populate. (Create a token that's a copy of a creature token you control.)",
+      "variants": [
+        "populate_0",
+        "populate_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "white_0",
+        "no_token_0",
+        "foe_token_0",
+        "noncreature_token_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Pegasus Refuge",
+  "csvid": 3226,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 3226,
+        "mana_cost": "{3}{W}",
+        "token": {
+          "name": "Pegasus",
+          "power": 1,
+          "toughness": 1,
+          "color": 32,
+          "artifact": false,
+          "subtype": "Pegasus",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{2}, Discard a card: Create a 1/1 white Pegasus creature token with flying.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "flying_0",
+        "flying_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

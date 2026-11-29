@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Epiphany at the Drownyard",
+  "csvid": 15803,
+  "recipes": [
+    {
+      "family": "library_opponent_partition_choices",
+      "version": 2,
+      "params": {
+        "csvid": 15803,
+        "source_cost": "{X}{U}",
+        "whole_clauses": [
+          "Reveal the top X plus one cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard."
+        ],
+        "model": "real_opponent_library_partition_and_owner_hand_grave_routes"
+      },
+      "oracle_text": "Reveal the top X plus one cards of your library and separate them into two piles. An opponent chooses one of those piles. Put that pile into your hand and the other into your graveyard.",
+      "variants": [
+        "balanced_0",
+        "x0_pile0_1",
+        "x0_pile1_1",
+        "short_library_0",
+        "empty_0",
+        "empty_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

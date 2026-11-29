@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "csvid": 19089,
+  "card": "Entreat the Dead",
+  "recipes": [
+    {
+      "family": "miracle_first_draw_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 19089,
+        "normal_printed_cost": "{X}{X}{B}{B}{B}",
+        "miracle_printed_cost": "{X}{B}{B}",
+        "normal_X1": [
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "miracle_X1": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Return X target creature cards from your graveyard to the battlefield.\nMiracle {X}{B}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "keywords": [
+          "Miracle"
+        ]
+      },
+      "oracle_text": "Return X target creature cards from your graveyard to the battlefield.\nMiracle {X}{B}{B} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "normal_short_0",
+        "normal_short_1",
+        "miracle_1",
+        "pass_0",
+        "miracle_short_0",
+        "miracle_wrong_color_0",
+        "second_draw_0",
+        "opponent_turn_0",
+        "normal_counter_0",
+        "pass_then_normal_0",
+        "normal_x0_0",
+        "normal_x2_0",
+        "miracle_x0_0",
+        "miracle_x2_0",
+        "normal_filter_0",
+        "miracle_filter_0",
+        "normal_foe_only_0",
+        "normal_zero_empty_0",
+        "normal_targets_exiled_0"
+      ]
+    }
+  ]
+}

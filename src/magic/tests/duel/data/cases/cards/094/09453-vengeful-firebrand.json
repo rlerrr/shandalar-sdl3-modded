@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Vengeful Firebrand",
+  "csvid": 9453,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 9453,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{R}"
+        }
+      },
+      "oracle_text": "This creature has haste as long as a Warrior card is in your graveyard.\n{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "own_warrior_0",
+        "own_warrior_1",
+        "foreign_warrior_0",
+        "foreign_warrior_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

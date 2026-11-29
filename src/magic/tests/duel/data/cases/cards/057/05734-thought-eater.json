@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Thought Eater",
+  "csvid": 5734,
+  "recipes": [
+    {
+      "family": "maximum_hand_size_static_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5734,
+        "mana_cost": "{1}{U}"
+      },
+      "oracle_text": "Flying\nYour maximum hand size is reduced by three.",
+      "variants": [
+        "limit_1",
+        "at_limit_1",
+        "below_limit_1",
+        "opponent_scope_0",
+        "source_lost_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_air_0",
+        "flying_air_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

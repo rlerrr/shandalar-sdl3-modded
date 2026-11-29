@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 5044,
+  "card": "Meteor Storm",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 5044,
+        "printed_cost": "{R}{G}"
+      },
+      "oracle_text": "{2}{R}{G}, Discard two cards at random: This enchantment deals 4 damage to any target.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "one_card_0",
+        "wrong_color_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "one_card_1",
+        "wrong_color_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

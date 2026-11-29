@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Fathom Trawl",
+  "csvid": 9133,
+  "recipes": [
+    {
+      "family": "library_reveal_until_effects",
+      "version": 2,
+      "params": {
+        "csvid": 9133,
+        "mana_cost": "{3}{U}{U}"
+      },
+      "oracle_text": "Reveal cards from the top of your library until you reveal three nonland cards. Put the nonland cards revealed this way into your hand, then put the rest of the revealed cards on the bottom of your library in any order.",
+      "variants": [
+        "three_0",
+        "three_1",
+        "top_three_0",
+        "top_three_1",
+        "short_two_0",
+        "short_two_1",
+        "one_0",
+        "one_1",
+        "empty_library_0",
+        "empty_library_1",
+        "ordered_0",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

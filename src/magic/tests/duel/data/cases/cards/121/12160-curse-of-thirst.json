@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Curse of Thirst",
+  "csvid": 12160,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12160,
+        "printed_cost": "{4}{B}",
+        "model": "enchanted_player_upkeep_all_attached_Curse_count_damage"
+      },
+      "variants": [
+        "one_0",
+        "self_player_0",
+        "two_0",
+        "three_0",
+        "other_player_curse_0",
+        "foreign_controller_0",
+        "remove_one_0",
+        "prevented_0",
+        "other_upkeep_0",
+        "second_upkeep_0",
+        "remove_aura_0",
+        "countered_0",
+        "source_short_0",
+        "replay_0",
+        "one_1",
+        "self_player_1",
+        "two_1",
+        "three_1",
+        "other_player_curse_1",
+        "foreign_controller_1",
+        "remove_one_1",
+        "prevented_1",
+        "other_upkeep_1",
+        "second_upkeep_1",
+        "remove_aura_1",
+        "countered_1",
+        "source_short_1",
+        "replay_1"
+      ],
+      "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, this Aura deals damage to that player equal to the number of Curses attached to them."
+    }
+  ]
+}

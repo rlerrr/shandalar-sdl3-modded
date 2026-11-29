@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Cerebral Vortex",
+  "csvid": 8034,
+  "recipes": [
+    {
+      "family": "counted_draw_effect_spells",
+      "version": 2,
+      "params": {
+        "csvid": 8034,
+        "mana_cost": "{1}{U}{R}"
+      },
+      "oracle_text": "Target player draws two cards, then Cerebral Vortex deals damage to that player equal to the number of cards they've drawn this turn.",
+      "variants": [
+        "no_prior_0",
+        "no_prior_1",
+        "prior_three_0",
+        "prior_three_1",
+        "own_target_0",
+        "own_target_1",
+        "turn_reset_0",
+        "turn_reset_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

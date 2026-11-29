@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Twilight Prophet",
+  "csvid": 18322,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 18322
+      },
+      "oracle_text": "Flying\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.",
+      "variants": [
+        "nine_0",
+        "nine_1",
+        "ten_0",
+        "ten_1",
+        "retained_0",
+        "retained_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

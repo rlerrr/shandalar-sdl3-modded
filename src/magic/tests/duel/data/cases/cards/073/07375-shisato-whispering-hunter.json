@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 7375,
+  "card": "Shisato, Whispering Hunter",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7375,
+        "printed_cost": "{3}{G}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice a Snake.\nWhenever Shisato deals combat damage to a player, that player skips their next untap step.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "other_0",
+        "other_1",
+        "hit_0",
+        "hit_1"
+      ]
+    }
+  ]
+}

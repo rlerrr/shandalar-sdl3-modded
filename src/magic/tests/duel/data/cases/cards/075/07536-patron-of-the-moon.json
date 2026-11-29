@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "csvid": 7536,
+  "card": "Patron of the Moon",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7536,
+        "model": "offering",
+        "printed_cost": "{5}{U}{U}",
+        "base": [
+          5,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": null,
+        "emerge_payment": null,
+        "offering_subtype": "Moonfolk",
+        "oracle_text": "Moonfolk offering (You may cast this spell any time you could cast an instant by sacrificing a Moonfolk and paying the difference in mana costs between this and the sacrificed Moonfolk. Mana cost includes color.)\nFlying\n{1}: Put up to two land cards from your hand onto the battlefield tapped.",
+        "power": 5,
+        "toughness": 4,
+        "keywords": [
+          "Flying",
+          "Offering"
+        ]
+      },
+      "oracle_text": "Moonfolk offering (You may cast this spell any time you could cast an instant by sacrificing a Moonfolk and paying the difference in mana costs between this and the sacrificed Moonfolk. Mana cost includes color.)\nFlying\n{1}: Put up to two land cards from your hand onto the battlefield tapped.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "base_1",
+        "short_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "lands_zero_0",
+        "lands_one_0",
+        "lands_two_0",
+        "lands_put_not_play_0",
+        "flight_0",
+        "air_block_0"
+      ]
+    }
+  ]
+}

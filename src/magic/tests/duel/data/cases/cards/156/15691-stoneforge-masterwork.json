@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Stoneforge Masterwork",
+  "csvid": 15691,
+  "recipes": [
+    {
+      "family": "equipment_attachment_and_damage_riders",
+      "version": 2,
+      "params": {
+        "csvid": 15691,
+        "printed_cost": "{1}",
+        "equip_generic": 2
+      },
+      "variants": [
+        "equip_0",
+        "offturn_equip_0",
+        "move_0",
+        "remove_0",
+        "countered_0",
+        "unfunded_0",
+        "replay_0",
+        "target_lost_0",
+        "foreign_target_0",
+        "short_equip_0",
+        "one_shared_0",
+        "two_shared_0",
+        "no_shared_0",
+        "foe_only_0",
+        "multitype_once_0",
+        "enter_shared_0",
+        "remove_shared_0",
+        "self_only_0",
+        "player_hit_0",
+        "equip_1",
+        "offturn_equip_1",
+        "move_1",
+        "remove_1",
+        "countered_1",
+        "unfunded_1",
+        "replay_1",
+        "target_lost_1",
+        "foreign_target_1",
+        "short_equip_1",
+        "one_shared_1",
+        "two_shared_1",
+        "no_shared_1",
+        "foe_only_1",
+        "multitype_once_1",
+        "enter_shared_1",
+        "remove_shared_1",
+        "self_only_1",
+        "player_hit_1"
+      ],
+      "oracle_text": "Equipped creature gets +1/+1 for each other creature you control that shares a creature type with it.\nEquip {2}"
+    }
+  ]
+}

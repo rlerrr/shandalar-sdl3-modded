@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Lightning Reaver",
+  "csvid": 10304,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10304,
+        "cost": [
+          3,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Haste; fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhenever this creature deals combat damage to a player, put a charge counter on it.\nAt the beginning of your end step, this creature deals damage equal to the number of charge counters on it to each opponent.",
+      "variants": [
+        "charge_end_0",
+        "charge_end_1",
+        "foe_end_0",
+        "foe_end_1",
+        "fear_ground_0",
+        "fear_ground_1",
+        "fear_artifact_0",
+        "fear_artifact_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

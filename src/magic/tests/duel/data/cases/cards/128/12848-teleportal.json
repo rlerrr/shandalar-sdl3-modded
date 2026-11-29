@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 12848,
+  "card": "Teleportal",
+  "recipes": [
+    {
+      "family": "overload_battlefield_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12848,
+        "printed_cost": "{U}{R}",
+        "overload_cost": "{3}{U}{R}",
+        "normal_payment": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "overload_payment": [
+          3,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+        "keywords": [
+          "Overload"
+        ]
+      },
+      "oracle_text": "Target creature you control gets +1/+0 until end of turn and can't be blocked this turn.\nOverload {3}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "overload_0",
+        "overload_1",
+        "empty_overload_0",
+        "empty_overload_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "combat_0",
+        "combat_1",
+        "expiry_0",
+        "expiry_1"
+      ]
+    }
+  ]
+}

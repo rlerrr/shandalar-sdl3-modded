@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "csvid": 12483,
+  "card": "Terminus",
+  "recipes": [
+    {
+      "family": "miracle_first_draw_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12483,
+        "normal_printed_cost": "{4}{W}{W}",
+        "miracle_printed_cost": "{W}",
+        "normal_X1": [
+          4,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "miracle_X1": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "Put all creatures on the bottom of their owners' libraries.\nMiracle {W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+        "keywords": [
+          "Miracle"
+        ]
+      },
+      "oracle_text": "Put all creatures on the bottom of their owners' libraries.\nMiracle {W} (You may cast this card for its miracle cost when you draw it if it's the first card you drew this turn.)",
+      "variants": [
+        "paid_0",
+        "normal_1",
+        "normal_short_0",
+        "normal_short_1",
+        "miracle_1",
+        "pass_0",
+        "miracle_short_0",
+        "miracle_wrong_color_0",
+        "second_draw_0",
+        "opponent_turn_0",
+        "normal_counter_0",
+        "pass_then_normal_0",
+        "normal_owner_0",
+        "miracle_owner_0",
+        "normal_indestructible_0",
+        "miracle_empty_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Llanowar Mentor",
+  "csvid": 8961,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 8961,
+        "mana_cost": "{G}",
+        "token": {
+          "name": "Llanowar Elves",
+          "power": 1,
+          "toughness": 1,
+          "color": 8,
+          "artifact": false,
+          "subtype": "Elf Druid",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{G}, {T}, Discard a card: Create a 1/1 green Elf Druid creature token named Llanowar Elves. It has \"{T}: Add {G}.\"",
+      "variants": [
+        "create_0",
+        "create_1",
+        "token_mana_0",
+        "token_mana_1",
+        "fresh_0",
+        "fresh_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

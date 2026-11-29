@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Bellowing Saddlebrute",
+  "csvid": 14227,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14227,
+        "mana_cost": "{3}{B}",
+        "mechanism": "raid",
+        "printed_type": "Creature — Orc Warrior"
+      },
+      "oracle_text": "Raid — When this creature enters, you lose 4 life unless you attacked this turn.",
+      "variants": [
+        "attack_0",
+        "attack_1",
+        "no_attack_0",
+        "no_attack_1",
+        "blocked_0",
+        "blocked_1",
+        "removed_attacker_0",
+        "removed_attacker_1",
+        "shock_only_0",
+        "shock_only_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

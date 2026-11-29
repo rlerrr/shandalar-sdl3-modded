@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Somberwald Spider",
+  "csvid": 12080,
+  "recipes": [
+    {
+      "family": "battlefield_departure_history_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12080,
+        "mana_cost": "{4}{G}",
+        "gate": "morbid",
+        "printed_type": "Creature — Spider"
+      },
+      "oracle_text": "Reach (This creature can block creatures with flying.)\nMorbid — This creature enters with two +1/+1 counters on it if a creature died this turn.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "foe_death_0",
+        "foe_death_1",
+        "no_departure_0",
+        "no_departure_1",
+        "own_bounce_0",
+        "own_bounce_1",
+        "prior_turn_0",
+        "prior_turn_1",
+        "reach_0",
+        "reach_1",
+        "reanimate_0",
+        "reanimate_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Martyr of Spores",
+  "csvid": 8413,
+  "recipes": [
+    {
+      "family": "activated_pump_sacrifice_costs",
+      "version": 2,
+      "params": {
+        "csvid": 8413,
+        "printed_mana": "{G}",
+        "rules": "{1}, Reveal X green cards from your hand, Sacrifice this creature: Target creature gets +X/+X until end of turn."
+      },
+      "oracle_text": "{1}, Reveal X green cards from your hand, Sacrifice this creature: Target creature gets +X/+X until end of turn.",
+      "variants": [
+        "zero_reveal_0",
+        "zero_reveal_1",
+        "two_reveal_0",
+        "two_reveal_1",
+        "unfunded_0",
+        "unfunded_1"
+      ]
+    }
+  ]
+}

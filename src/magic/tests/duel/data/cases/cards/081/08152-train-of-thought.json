@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "csvid": 8152,
+  "card": "Train of Thought",
+  "recipes": [
+    {
+      "family": "replicate_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 8152,
+        "printed_cost": "{1}{U}",
+        "payment": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "replicate_cost": "{1}{U}",
+        "replicate_payment": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Replicate {1}{U} (When you cast this spell, copy it for each time you paid its replicate cost.)\nDraw a card.",
+        "keywords": [
+          "Replicate"
+        ],
+        "colors": [
+          "U"
+        ]
+      },
+      "oracle_text": "Replicate {1}{U} (When you cast this spell, copy it for each time you paid its replicate cost.)\nDraw a card.",
+      "variants": [
+        "one_0",
+        "normal_0",
+        "normal_1",
+        "one_1",
+        "two_0",
+        "stop_0",
+        "wrong_fee_0",
+        "counter_0",
+        "cast_event_0",
+        "three_0",
+        "exact_library_0",
+        "short_fee_0",
+        "wrong_base_0"
+      ]
+    }
+  ]
+}

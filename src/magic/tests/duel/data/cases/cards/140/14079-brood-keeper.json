@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Brood Keeper",
+  "csvid": 14079,
+  "recipes": [
+    {
+      "family": "activated_pump_granted_composition",
+      "version": 2,
+      "params": {
+        "csvid": 14079,
+        "cost": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Whenever an Aura becomes attached to this creature, create a 2/2 red Dragon creature token with flying. It has \"{R}: This creature gets +1/+0 until end of turn.\"",
+      "variants": [
+        "attach_0",
+        "attach_1",
+        "foreign_aura_0",
+        "foreign_aura_1",
+        "two_auras_0",
+        "two_auras_1",
+        "repeat_pump_0",
+        "repeat_pump_1",
+        "flying_0",
+        "flying_1",
+        "no_attachment_0",
+        "no_attachment_1",
+        "aura_other_0",
+        "aura_other_1"
+      ]
+    }
+  ]
+}

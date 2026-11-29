@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Minion of Leshrac",
+  "csvid": 2036,
+  "recipes": [
+    {
+      "family": "upkeep_optional_and_unless",
+      "version": 2,
+      "params": {
+        "csvid": 2036,
+        "printed_mana": "{4}{B}{B}{B}",
+        "rules": "Protection from black\nAt the beginning of your upkeep, this creature deals 5 damage to you unless you sacrifice a creature other than this creature. If this creature deals damage to you this way, tap it.\n{T}: Destroy target creature or land."
+      },
+      "oracle_text": "Protection from black\nAt the beginning of your upkeep, this creature deals 5 damage to you unless you sacrifice a creature other than this creature. If this creature deals damage to you this way, tap it.\n{T}: Destroy target creature or land.",
+      "variants": [
+        "sacrifice_destroy_0",
+        "sacrifice_destroy_1",
+        "unpaid_0",
+        "unpaid_1",
+        "prevented_damage_0",
+        "prevented_damage_1"
+      ]
+    }
+  ]
+}

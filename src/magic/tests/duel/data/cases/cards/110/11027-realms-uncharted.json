@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Realms Uncharted",
+  "csvid": 11027,
+  "recipes": [
+    {
+      "family": "library_tutor_hand_exchange",
+      "version": 2,
+      "params": {
+        "csvid": 11027,
+        "mana_cost": "{2}{G}"
+      },
+      "oracle_text": "Search your library for up to four land cards with different names and reveal them. An opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
+      "variants": [
+        "four_lands_0",
+        "four_lands_1",
+        "three_lands_0",
+        "three_lands_1",
+        "two_lands_0",
+        "two_lands_1",
+        "one_land_0",
+        "one_land_1",
+        "zero_found_0",
+        "zero_found_1",
+        "duplicate_decline_0",
+        "duplicate_decline_1",
+        "empty_library_0",
+        "empty_library_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "off_turn_0",
+        "off_turn_1",
+        "opponent_hexproof_0",
+        "opponent_hexproof_1"
+      ]
+    }
+  ]
+}

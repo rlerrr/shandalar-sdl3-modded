@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Prophetic Bolt",
+  "csvid": 5421,
+  "recipes": [
+    {
+      "family": "damage_and_card_flow_spells",
+      "version": 2,
+      "params": {
+        "csvid": 5421,
+        "source_cost": "{3}{U}{R}",
+        "whole_clauses": [
+          "Prophetic Bolt deals 4 damage to any target. Look at the top four cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order."
+        ],
+        "model": "real_typed_damage_and_independent_card_flow"
+      },
+      "oracle_text": "Prophetic Bolt deals 4 damage to any target. Look at the top four cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "own_target_0",
+        "own_target_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_0",
+        "empty_1",
+        "lost_target_0",
+        "lost_target_1",
+        "offturn_0",
+        "offturn_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

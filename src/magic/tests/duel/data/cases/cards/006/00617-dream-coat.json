@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Dream Coat",
+  "csvid": 617,
+  "recipes": [
+    {
+      "family": "aura_activated_recipient_changes",
+      "version": 2,
+      "params": {
+        "csvid": 617,
+        "printed_cost": "{U}",
+        "model": "multicolor_persists_after_source_loss"
+      },
+      "variants": [
+        "multicolor_persists_after_source_loss_0",
+        "cast_short_0",
+        "countered_0",
+        "target_lost_0",
+        "host_dies_0",
+        "source_loss_0",
+        "replay_0",
+        "red_0",
+        "white_0",
+        "all_colors_0",
+        "once_same_turn_0",
+        "next_turn_recolor_0",
+        "foreign_host_0",
+        "color_survives_turn_0",
+        "host_tapped_0"
+      ],
+      "oracle_text": "Enchant creature\n{0}: Enchanted creature becomes the color or colors of your choice. Activate only once each turn."
+    }
+  ]
+}

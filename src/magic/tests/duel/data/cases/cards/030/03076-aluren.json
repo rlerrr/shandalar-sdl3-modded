@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "csvid": 3076,
+  "card": "Aluren",
+  "recipes": [
+    {
+      "family": "global_spell_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 3076,
+        "model": "bilateral_MV3_creature_free_Flash",
+        "printed_cost": "{2}{G}{G}",
+        "base": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "oracle_text": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.",
+        "keywords": []
+      },
+      "oracle_text": "Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.",
+      "variants": [
+        "bilateral_0",
+        "normal_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "empty_0",
+        "bilateral_1",
+        "too_large_0",
+        "noncreature_0",
+        "flash_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Faerie Tauntings",
+  "csvid": 9129,
+  "recipes": [
+    {
+      "family": "spellcast_value_riders",
+      "version": 2,
+      "params": {
+        "role": "tauntings",
+        "csvid": 9129,
+        "printed": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever you cast a spell during an opponent's turn, you may have each opponent lose 1 life.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "opponent_0",
+        "opponent_1",
+        "negative_0",
+        "negative_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "own_turn_0",
+        "own_turn_1",
+        "repeated_0",
+        "repeated_1"
+      ]
+    }
+  ]
+}

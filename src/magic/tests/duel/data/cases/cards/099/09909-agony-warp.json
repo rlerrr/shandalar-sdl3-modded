@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Agony Warp",
+  "csvid": 9909,
+  "recipes": [
+    {
+      "family": "targeted_temporary_negative_stats",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 9909,
+        "kind": "ordered_axes",
+        "printed_cost": "{U}{B}",
+        "control_mana": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "control_life_payment": 0,
+        "control_X": null,
+        "Phyrexian_options": [],
+        "clauses": [
+          "Target creature gets -3/-0 until end of turn.\nTarget creature gets -0/-3 until end of turn."
+        ]
+      },
+      "oracle_text": "Target creature gets -3/-0 until end of turn.\nTarget creature gets -0/-3 until end of turn.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_hexproof_0",
+        "foreign_0",
+        "cleanup_0",
+        "replay_0",
+        "combat_0",
+        "effect_1",
+        "wrong_color_1",
+        "own_target_0",
+        "same_sba_0",
+        "first_removed_0",
+        "second_removed_0",
+        "split_controllers_0",
+        "second_growth_0"
+      ]
+    }
+  ]
+}

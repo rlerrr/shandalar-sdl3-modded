@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Dual Casting",
+  "csvid": 12358,
+  "recipes": [
+    {
+      "family": "activated_spell_copy_providers",
+      "version": 2,
+      "params": {
+        "csvid": 12358,
+        "source_cost": "{1}{R}",
+        "whole_clauses": [
+          "Enchant creature",
+          "Enchanted creature has \"{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\""
+        ],
+        "model": "paid_provider_pending_spell_copy_control"
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature has \"{R}, {T}: Copy target instant or sorcery spell you control. You may choose new targets for the copy.\"",
+      "variants": [
+        "host_copy_0",
+        "foreign_0",
+        "fresh_host_0",
+        "repeat_tapped_0",
+        "short_color_0",
+        "host_removed_0",
+        "source_removed_0",
+        "replay_0",
+        "host_copy_1",
+        "foreign_1",
+        "fresh_host_1",
+        "repeat_tapped_1",
+        "short_color_1",
+        "host_removed_1",
+        "source_removed_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

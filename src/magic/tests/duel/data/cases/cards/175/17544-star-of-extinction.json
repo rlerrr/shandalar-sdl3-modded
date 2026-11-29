@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Star of Extinction",
+  "csvid": 17544,
+  "recipes": [
+    {
+      "family": "targeted_removal_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 17544,
+        "kind": "land_and_all",
+        "printed_cost": "{5}{R}{R}",
+        "normal_mana": [
+          5,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "clauses": [
+          "Destroy target land. Star of Extinction deals 20 damage to each creature and each planeswalker."
+        ]
+      },
+      "oracle_text": "Destroy target land. Star of Extinction deals 20 damage to each creature and each planeswalker.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "prevention_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "cleanup_0"
+      ]
+    }
+  ]
+}

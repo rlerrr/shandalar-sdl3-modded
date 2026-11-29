@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "csvid": 15277,
+  "card": "Blighted Woodland",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 15277,
+        "printed_cost": null,
+        "oracle_text": "{T}: Add {C}.\n{3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{3}{G}, {T}, Sacrifice this land: Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "one_0",
+        "one_1",
+        "decline_0",
+        "decline_1",
+        "mana_0",
+        "mana_1",
+        "wrong_color_mana_0",
+        "wrong_color_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Triumph of the Hordes",
+  "csvid": 11702,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11702,
+        "kind": "infect_team",
+        "printed_cost": "{2}{G}{G}",
+        "instant": false,
+        "clauses": [
+          "Until end of turn, creatures you control get +1/+1 and gain trample and infect. (Creatures with infect deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)"
+        ]
+      },
+      "oracle_text": "Until end of turn, creatures you control get +1/+1 and gain trample and infect. (Creatures with infect deal damage to creatures in the form of -1/-1 counters and to players in the form of poison counters.)",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "player_poison_0",
+        "player_poison_1",
+        "creature_counters_0",
+        "creature_counters_1",
+        "trample_poison_0",
+        "cleanup_no_infect_0",
+        "late_entry_0",
+        "foreign_1"
+      ]
+    }
+  ]
+}

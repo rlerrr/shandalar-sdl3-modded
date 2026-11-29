@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Pendelhaven",
+  "csvid": 740,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 740,
+        "mana_cost": ""
+      },
+      "oracle_text": "{T}: Add {G}.\n{T}: Target 1/1 creature gets +1/+2 until end of turn.",
+      "variants": [
+        "own_one_0",
+        "own_one_1",
+        "foreign_one_0",
+        "foreign_one_1",
+        "mana_0",
+        "mana_1",
+        "wrong_stats_0",
+        "wrong_stats_1",
+        "tapped_0",
+        "tapped_1",
+        "target_changed_0",
+        "target_changed_1"
+      ]
+    }
+  ]
+}

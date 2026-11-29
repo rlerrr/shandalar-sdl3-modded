@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Court Street Denizen",
+  "csvid": 12913,
+  "recipes": [
+    {
+      "family": "entry_attachment_tap_and_token_rewards",
+      "version": 2,
+      "params": {
+        "csvid": 12913,
+        "printed_cost": "{2}{W}"
+      },
+      "variants": [
+        "entry_0",
+        "nonwhite_0",
+        "opposing_entry_0",
+        "noncreature_0",
+        "no_target_0",
+        "next_untap_0",
+        "remove_0",
+        "replay_0",
+        "countered_0",
+        "unfunded_0",
+        "entry_1",
+        "nonwhite_1",
+        "opposing_entry_1",
+        "noncreature_1",
+        "no_target_1",
+        "next_untap_1",
+        "remove_1",
+        "replay_1",
+        "countered_1",
+        "unfunded_1"
+      ],
+      "oracle_text": "Whenever another white creature you control enters, tap target creature an opponent controls."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Celestial Sword",
+  "csvid": 1886,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 1886,
+        "mana_cost": "{6}"
+      },
+      "oracle_text": "{3}, {T}: Target creature you control gets +3/+3 until end of turn. Its controller sacrifices it at the beginning of the next end step.",
+      "variants": [
+        "sacrifice_0",
+        "sacrifice_1",
+        "indestructible_0",
+        "indestructible_1",
+        "borrowed_owner_0",
+        "borrowed_owner_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "source_removed_0",
+        "source_removed_1"
+      ]
+    }
+  ]
+}

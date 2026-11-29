@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Legacy Weapon",
+  "csvid": 5394,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 5394,
+        "printed_cost": "{7}",
+        "whole_clauses": [
+          "{W}{U}{B}{R}{G}: Exile target permanent.",
+          "If Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "{W}{U}{B}{R}{G}: Exile target permanent.\nIf Legacy Weapon would be put into a graveyard from anywhere, reveal Legacy Weapon and shuffle it into its owner's library instead.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "exiled_hand_0",
+        "target_artifact_0",
+        "target_enchantment_0",
+        "target_land_0",
+        "short_black_0",
+        "short_blue_0",
+        "short_green_0",
+        "short_red_0",
+        "short_white_0",
+        "shroud_probe_0",
+        "repeat_activation_0",
+        "donated_source_0",
+        "self_exile_0"
+      ]
+    }
+  ]
+}

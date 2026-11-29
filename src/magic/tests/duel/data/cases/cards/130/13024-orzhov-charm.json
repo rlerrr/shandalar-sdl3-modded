@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Orzhov Charm",
+  "csvid": 13024,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 13024,
+        "source_cost": "{W}{B}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Return target creature you control and all Auras you control attached to it to their owner's hand.",
+          "• Destroy target creature and you lose life equal to its toughness.",
+          "• Return target creature card with mana value 1 or less from your graveyard to the battlefield."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Return target creature you control and all Auras you control attached to it to their owner's hand.\n• Destroy target creature and you lose life equal to its toughness.\n• Return target creature card with mana value 1 or less from your graveyard to the battlefield.",
+      "variants": [
+        "bounce_0",
+        "bounce_1",
+        "bounce_auras_0",
+        "bounce_auras_1",
+        "kill_0",
+        "kill_1",
+        "kill_grown_0",
+        "kill_grown_1",
+        "reanimate_zero_0",
+        "reanimate_zero_1",
+        "reanimate_one_0",
+        "reanimate_one_1",
+        "grave_boundary_0",
+        "grave_boundary_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

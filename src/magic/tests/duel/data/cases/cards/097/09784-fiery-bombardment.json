@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Fiery Bombardment",
+  "csvid": 9784,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 9784,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "Chroma — {2}, Sacrifice a creature: This enchantment deals damage to any target equal to the number of red mana symbols in the sacrificed creature's mana cost.",
+      "variants": [
+        "zero_red_0",
+        "zero_red_1",
+        "one_red_0",
+        "one_red_1",
+        "two_red_0",
+        "two_red_1",
+        "target_removed_0",
+        "target_removed_1",
+        "walker_0",
+        "walker_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

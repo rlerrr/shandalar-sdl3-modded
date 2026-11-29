@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 2123,
+  "card": "Stormbind",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2123,
+        "printed_cost": "{1}{R}{G}"
+      },
+      "oracle_text": "{2}, Discard a card at random: This enchantment deals 2 damage to any target.",
+      "variants": [
+        "player_0",
+        "creature_0",
+        "no_hand_0",
+        "short_0",
+        "countered_0",
+        "player_1",
+        "creature_1",
+        "no_hand_1",
+        "short_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

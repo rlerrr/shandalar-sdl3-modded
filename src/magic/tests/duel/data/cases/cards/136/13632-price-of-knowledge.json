@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Price of Knowledge",
+  "csvid": 13632,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 13632
+      },
+      "oracle_text": "Players have no maximum hand size.\nAt the beginning of each opponent's upkeep, this enchantment deals damage to that player equal to the number of cards in that player's hand.",
+      "variants": [
+        "hand_count_0",
+        "hand_count_1",
+        "empty_0",
+        "empty_1",
+        "unlimited_0",
+        "unlimited_1"
+      ]
+    }
+  ]
+}

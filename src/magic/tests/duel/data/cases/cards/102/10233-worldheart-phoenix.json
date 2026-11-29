@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "csvid": 10233,
+  "card": "Worldheart Phoenix",
+  "recipes": [
+    {
+      "family": "self_zone_creature_cast_payments",
+      "version": 2,
+      "params": {
+        "csvid": 10233,
+        "model": "grave_WUBRG_two_entry_counters",
+        "printed_cost": "{3}{R}",
+        "base": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "grave_fee": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "oracle_text": "Flying\nYou may cast this card from your graveyard by paying {W}{U}{B}{R}{G} rather than paying its mana cost. If you do, it enters with two +1/+1 counters on it."
+      },
+      "oracle_text": "Flying\nYou may cast this card from your graveyard by paying {W}{U}{B}{R}{G} rather than paying its mana cost. If you do, it enters with two +1/+1 counters on it.",
+      "variants": [
+        "grave_0",
+        "hand_0",
+        "hand_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "foreign_only_0",
+        "replay_0",
+        "grave_1",
+        "normal_fee_grave_0",
+        "flying_0",
+        "put_not_cast_0"
+      ]
+    }
+  ]
+}

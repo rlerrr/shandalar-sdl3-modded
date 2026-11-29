@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "csvid": 7489,
+  "card": "Horobi's Whisper",
+  "recipes": [
+    {
+      "family": "splice_arcane_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7489,
+        "printed_cost": "{1}{B}{B}",
+        "normal_payment": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "splice_kind": "exile_grave4",
+        "splice_payment": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "splice_clause": "Splice onto Arcane—Exile four cards from your graveyard. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "oracle_text": "If you control a Swamp, destroy target nonblack creature.\nSplice onto Arcane—Exile four cards from your graveyard. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "B"
+        ]
+      },
+      "oracle_text": "If you control a Swamp, destroy target nonblack creature.\nSplice onto Arcane—Exile four cards from your graveyard. (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "splice_0",
+        "decline_0",
+        "counter_0",
+        "no_swamp_0",
+        "short_cost_0",
+        "black_only_0"
+      ]
+    }
+  ]
+}

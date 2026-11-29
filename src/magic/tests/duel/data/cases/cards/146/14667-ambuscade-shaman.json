@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "csvid": 14667,
+  "card": "Ambuscade Shaman",
+  "recipes": [
+    {
+      "family": "dash_creature_payment_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14667,
+        "printed_cost": "{2}{B}",
+        "payment": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dash_cost": "{3}{B}",
+        "dash_payment": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "2",
+        "toughness": "2",
+        "keywords": [
+          "Dash"
+        ],
+        "oracle_text": "Whenever this creature or another creature you control enters, that creature gets +2/+2 until end of turn.\nDash {3}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)"
+      },
+      "oracle_text": "Whenever this creature or another creature you control enters, that creature gets +2/+2 until end of turn.\nDash {3}{B} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+      "variants": [
+        "dash_0",
+        "dash_1",
+        "normal_0",
+        "normal_1",
+        "short_0",
+        "wrong_color_0",
+        "counter_0",
+        "bounce_0",
+        "destroy_0",
+        "owner_return_0",
+        "recast_0",
+        "snapshot_0",
+        "own_entry_0",
+        "foe_entry_0",
+        "noncreature_entry_0",
+        "repeat_entry_0"
+      ]
+    }
+  ]
+}

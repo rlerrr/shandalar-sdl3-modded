@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 9766,
+  "card": "Doomgape",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 9766,
+        "printed_cost": "{4}{B/G}{B/G}{B/G}",
+        "keywords": [
+          "Trample"
+        ]
+      },
+      "oracle_text": "Trample\nAt the beginning of your upkeep, sacrifice a creature. You gain life equal to that creature's toughness.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "other_0",
+        "other_1",
+        "trample_0",
+        "trample_1"
+      ]
+    }
+  ]
+}

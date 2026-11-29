@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Rakdos the Defiler",
+  "csvid": 8272,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8272,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "oracle_text": "Flying, trample\nWhenever Rakdos attacks, sacrifice half the non-Demon permanents you control, rounded up.\nWhenever Rakdos deals combat damage to a player, that player sacrifices half the non-Demon permanents they control of their choice, rounded up.",
+      "variants": [
+        "odd_sacrifices_0",
+        "odd_sacrifices_1",
+        "even_sacrifices_0",
+        "even_sacrifices_1",
+        "demons_exempt_0",
+        "demons_exempt_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

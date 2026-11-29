@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Thrull Parasite",
+  "csvid": 13081,
+  "recipes": [
+    {
+      "family": "extort_payment_and_permanent_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 13081,
+        "kind": "remove_counter",
+        "printed_cost": "{B}",
+        "mana": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fee": "{W/B}",
+        "clauses": [
+          "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\n{T}, Pay 2 life: Remove a counter from target nonland permanent."
+        ]
+      },
+      "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\n{T}, Pay 2 life: Remove a counter from target nonland permanent.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "white_0",
+        "both_colors_0",
+        "decline_0",
+        "unaffordable_0",
+        "wrong_fee_0",
+        "foe_cast_0",
+        "countered_0",
+        "replay_0",
+        "source_removed_0",
+        "source_unfunded_0",
+        "source_wrong_color_1",
+        "fresh_0",
+        "enemy_charge_0",
+        "plus1_0",
+        "counterless_0",
+        "life_three_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Xun Yu, Wei Advisor",
+  "csvid": 4292,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4292,
+        "mana_cost": "{1}{B}{B}"
+      },
+      "oracle_text": "{T}: Target creature you control gets +2/+0 until end of turn. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "fresh_0",
+        "fresh_1",
+        "opponent_turn_0",
+        "opponent_turn_1",
+        "after_attackers_0",
+        "after_attackers_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "card": "Harbor Serpent",
+  "csvid": 11129,
+  "recipes": [
+    {
+      "family": "conditional_attack_permission_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11129,
+        "mana_cost": "{4}{U}{U}",
+        "printed_type": "Creature — Serpent",
+        "power": 5,
+        "toughness": 5,
+        "mechanism": "global_five_islands_and_islandwalk"
+      },
+      "oracle_text": "Islandwalk (This creature can't be blocked as long as defending player controls an Island.)\nThis creature can't attack unless there are five or more Islands on the battlefield.",
+      "variants": [
+        "total_islands_1",
+        "total_islands_0",
+        "fresh_0",
+        "fresh_1",
+        "tapped_0",
+        "tapped_1",
+        "unqualified_0",
+        "unqualified_1",
+        "block_open_0",
+        "block_open_1",
+        "block_unqualified_0",
+        "block_unqualified_1",
+        "qualifier_removed_0",
+        "qualifier_removed_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "four_islands_0",
+        "four_islands_1",
+        "own_five_0",
+        "own_five_1",
+        "foe_five_0",
+        "foe_five_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "after_last_defending_island_0",
+        "after_last_defending_island_1"
+      ]
+    }
+  ]
+}

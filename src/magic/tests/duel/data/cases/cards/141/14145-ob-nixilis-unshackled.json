@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Ob Nixilis, Unshackled",
+  "csvid": 14145,
+  "recipes": [
+    {
+      "family": "death_event_reward_riders",
+      "version": 2,
+      "params": {
+        "csvid": 14145,
+        "source_cost": "{4}{B}{B}",
+        "whole_clauses": [
+          "Flying, trample",
+          "Whenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.",
+          "Whenever another creature dies, put a +1/+1 counter on Ob Nixilis."
+        ],
+        "model": "whole_death_reward_14145"
+      },
+      "oracle_text": "Flying, trample\nWhenever an opponent searches their library, that player sacrifices a creature of their choice and loses 10 life.\nWhenever another creature dies, put a +1/+1 counter on Ob Nixilis.",
+      "variants": [
+        "own_death_0",
+        "own_death_1",
+        "opponent_death_0",
+        "opponent_death_1",
+        "search_0",
+        "search_1",
+        "own_search_0",
+        "own_search_1",
+        "flying_trample_0",
+        "flying_trample_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

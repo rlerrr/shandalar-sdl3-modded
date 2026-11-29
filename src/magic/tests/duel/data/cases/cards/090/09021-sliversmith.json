@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Sliversmith",
+  "csvid": 9021,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 9021,
+        "mana_cost": "{2}",
+        "token": {
+          "name": "Metallic Sliver",
+          "power": 1,
+          "toughness": 1,
+          "color": 0,
+          "artifact": true,
+          "subtype": "Sliver",
+          "enchantment": false,
+          "tapped": false
+        }
+      },
+      "oracle_text": "{1}, {T}, Discard a card: Create a 1/1 colorless Sliver artifact creature token named Metallic Sliver.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "fresh_0",
+        "fresh_1",
+        "empty_hand_0",
+        "empty_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

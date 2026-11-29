@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "csvid": 15538,
+  "card": "Scourge of Nel Toth",
+  "recipes": [
+    {
+      "family": "self_zone_creature_cast_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15538,
+        "model": "grave_BB_sacrifice_two_creatures",
+        "printed_cost": "{5}{B}{B}",
+        "base": [
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "grave_fee": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Flying"
+        ],
+        "oracle_text": "Flying\nYou may cast this creature from your graveyard by paying {B}{B} and sacrificing two creatures rather than paying its mana cost."
+      },
+      "oracle_text": "Flying\nYou may cast this creature from your graveyard by paying {B}{B} and sacrificing two creatures rather than paying its mana cost.",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "short_0",
+        "wrong_color_0",
+        "cancel_0",
+        "foreign_only_0",
+        "replay_0",
+        "one_payer_0",
+        "noncreature_payer_0",
+        "foe_payers_0",
+        "mixed_payers_0",
+        "foreign_payers_0",
+        "flying_0",
+        "normal_fee_grave_0",
+        "put_not_cast_0"
+      ]
+    }
+  ]
+}

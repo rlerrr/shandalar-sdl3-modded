@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Thrull Surgeon",
+  "csvid": 3577,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 3577,
+        "printed_mana": "{1}{B}",
+        "rules": "{1}{B}, Sacrifice this creature: Look at target player's hand and choose a card from it. That player discards that card. Activate only as a sorcery."
+      },
+      "oracle_text": "{1}{B}, Sacrifice this creature: Look at target player's hand and choose a card from it. That player discards that card. Activate only as a sorcery.",
+      "variants": [
+        "choose_opponent_0",
+        "choose_opponent_1",
+        "choose_self_0",
+        "choose_self_1",
+        "empty_0",
+        "empty_1",
+        "wrong_resource_0",
+        "wrong_resource_1",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "stack_guard_0",
+        "stack_guard_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

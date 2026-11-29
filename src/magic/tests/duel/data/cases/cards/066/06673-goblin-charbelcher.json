@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Goblin Charbelcher",
+  "csvid": 6673,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 6673,
+        "mana_cost": "{4}"
+      },
+      "oracle_text": "{3}, {T}: Reveal cards from the top of your library until you reveal a land card. This artifact deals damage equal to the number of nonland cards revealed this way to any target. If the revealed land card was a Mountain, this artifact deals double that damage instead. Put the revealed cards on the bottom of your library in any order.",
+      "variants": [
+        "forest_0",
+        "forest_1",
+        "mountain_0",
+        "mountain_1",
+        "nonbasic_mountain_0",
+        "nonbasic_mountain_1",
+        "first_land_0",
+        "first_land_1",
+        "no_land_0",
+        "no_land_1",
+        "empty_0",
+        "empty_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

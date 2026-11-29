@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Amass the Components",
+  "csvid": 12302,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 12302,
+        "mana_cost": "{3}{U}"
+      },
+      "oracle_text": "Draw three cards, then put a card from your hand on the bottom of your library.",
+      "variants": [
+        "old_bottom_0",
+        "old_bottom_1",
+        "new_bottom_0",
+        "new_bottom_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

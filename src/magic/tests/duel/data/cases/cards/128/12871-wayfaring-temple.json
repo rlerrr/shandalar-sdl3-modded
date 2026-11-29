@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Wayfaring Temple",
+  "csvid": 12871,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12871,
+        "cost": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "oracle_text": "Wayfaring Temple's power and toughness are each equal to the number of creatures you control.\nWhenever this creature deals combat damage to a player, populate. (Create a token that's a copy of a creature token you control.)",
+      "variants": [
+        "populate_token_0",
+        "populate_token_1",
+        "no_token_0",
+        "no_token_1",
+        "foe_token_0",
+        "foe_token_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

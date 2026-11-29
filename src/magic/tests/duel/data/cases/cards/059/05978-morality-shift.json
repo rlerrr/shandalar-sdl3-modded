@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Morality Shift",
+  "csvid": 5978,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 5978,
+        "kind": "exchange",
+        "printed_cost": "{5}{B}{B}",
+        "normal_mana": [
+          5,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Exchange your graveyard and library. Then shuffle your library."
+        ]
+      },
+      "oracle_text": "Exchange your graveyard and library. Then shuffle your library.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "empty_library_0",
+        "empty_grave_0",
+        "empty_0",
+        "duplicates_0"
+      ]
+    }
+  ]
+}

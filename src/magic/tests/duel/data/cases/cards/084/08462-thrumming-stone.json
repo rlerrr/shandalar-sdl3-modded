@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "csvid": 8462,
+  "card": "Thrumming Stone",
+  "recipes": [
+    {
+      "family": "ripple_library_spell_casting",
+      "version": 2,
+      "params": {
+        "csvid": 8462,
+        "model": "own_spells_granted_Ripple4",
+        "printed_cost": "{5}",
+        "base": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Spells you cast have ripple 4. (Whenever you cast a spell, you may reveal the top four cards of your library. You may cast spells with the same name as that spell from among the revealed cards without paying their mana costs. Put the rest on the bottom of your library.)",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Spells you cast have ripple 4. (Whenever you cast a spell, you may reveal the top four cards of your library. You may cast spells with the same name as that spell from among the revealed cards without paying their mana costs. Put the rest on the bottom of your library.)",
+      "variants": [
+        "grant_0",
+        "no_match_0",
+        "no_match_1",
+        "decline_0",
+        "short_0",
+        "empty_library_0",
+        "one_match_0",
+        "small_library_0",
+        "counter_0",
+        "remove_provider_0",
+        "foreign_cast_0",
+        "creature_carrier_0",
+        "land_play_0",
+        "opposing_provider_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "csvid": 4872,
+  "card": "Rhystic Circle",
+  "recipes": [
+    {
+      "family": "activated_damage_redirection",
+      "version": 2,
+      "params": {
+        "csvid": 4872,
+        "printed_cost": "{2}{W}{W}",
+        "kind": "rhystic"
+      },
+      "oracle_text": "{1}: Any player may pay {1}. If no one does, the next time a source of your choice would deal damage to you this turn, prevent that damage.",
+      "variants": [
+        "unpaid_0",
+        "paid_opponent_0",
+        "creature_source_0",
+        "preemptive_0",
+        "replay_0",
+        "countered_0",
+        "unpaid_1",
+        "paid_opponent_1",
+        "decline_pay_1",
+        "creature_source_1",
+        "preemptive_1",
+        "replay_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

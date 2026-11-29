@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Bane Alley Broker",
+  "csvid": 12889,
+  "recipes": [
+    {
+      "family": "hand_exile_exchange_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12889,
+        "mana_cost": "{1}{U}{B}"
+      },
+      "oracle_text": "{T}: Draw a card, then exile a card from your hand face down.\nYou may look at cards exiled with this creature.\n{U}{B}, {T}: Return a card exiled with this creature to its owner's hand.",
+      "variants": [
+        "linked_return_0",
+        "linked_return_1",
+        "drawn_card_0",
+        "drawn_card_1",
+        "sick_0",
+        "sick_1",
+        "tapped_1",
+        "source_lost_0",
+        "source_lost_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

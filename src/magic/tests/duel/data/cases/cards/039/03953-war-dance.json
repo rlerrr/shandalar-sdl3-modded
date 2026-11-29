@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 3953,
+  "card": "War Dance",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 3953,
+        "printed_cost": "{G}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a verse counter on this enchantment.\nSacrifice this enchantment: Target creature gets +X/+X until end of turn, where X is the number of verse counters on this enchantment.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "two_0",
+        "foreign_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "two_1",
+        "foreign_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

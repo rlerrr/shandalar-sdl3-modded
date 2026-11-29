@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Clear the Mind",
+  "csvid": 19579,
+  "recipes": [
+    {
+      "family": "graveyard_library_shuffle_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 19579,
+        "kind": "target_draw",
+        "printed_cost": "{2}{U}",
+        "normal_mana": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Target player shuffles their graveyard into their library.\nDraw a card."
+        ]
+      },
+      "oracle_text": "Target player shuffles their graveyard into their library.\nDraw a card.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "empty_0",
+        "self_0",
+        "duplicates_1",
+        "grave_removed_0",
+        "player_shroud_0",
+        "player_shroud_1"
+      ]
+    }
+  ]
+}

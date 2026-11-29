@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 17214,
+  "card": "Samut, the Tested",
+  "recipes": [
+    {
+      "family": "activated_damage_loyalty",
+      "version": 2,
+      "params": {
+        "csvid": 17214,
+        "printed_cost": [
+          2,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "starting_loyalty": 4,
+        "keywords": [],
+        "activated_lines": [
+          "+1: Up to one target creature gains double strike until end of turn.",
+          "−2: Samut deals 2 damage divided as you choose among one or two targets.",
+          "−7: Search your library for up to two creature and/or planeswalker cards, put them onto the battlefield, then shuffle."
+        ]
+      },
+      "oracle_text": "+1: Up to one target creature gains double strike until end of turn.\n−2: Samut deals 2 damage divided as you choose among one or two targets.\n−7: Search your library for up to two creature and/or planeswalker cards, put them onto the battlefield, then shuffle.",
+      "variants": [
+        "double_strike_0",
+        "double_strike_1",
+        "zero_targets_0",
+        "zero_targets_1",
+        "damage_one_0",
+        "damage_one_1",
+        "damage_split_0",
+        "damage_split_1",
+        "tutor_two_0",
+        "tutor_two_1",
+        "tutor_decline_0"
+      ]
+    }
+  ]
+}

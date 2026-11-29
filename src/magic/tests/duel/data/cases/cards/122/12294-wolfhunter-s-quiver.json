@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Wolfhunter's Quiver",
+  "csvid": 12294,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 12294,
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Equipped creature has \"{T}: This creature deals 1 damage to any target\" and \"{T}: This creature deals 3 damage to target Werewolf creature.\"\nEquip {5}",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "wolf_three_0",
+        "wolf_three_1",
+        "wolf_one_0",
+        "wolf_one_1",
+        "sick_0",
+        "sick_1",
+        "tapped_0",
+        "tapped_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Cytoplast Manipulator",
+  "csvid": 8191,
+  "recipes": [
+    {
+      "family": "graft_counter_transfer_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8191,
+        "printed_cost": "{2}{U}{U}",
+        "whole_clauses": [
+          "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)",
+          "{U}, {T}: Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield."
+        ],
+        "graft": 2,
+        "control_model": "paid_entry_and_real_graft_transfer"
+      },
+      "oracle_text": "Graft 2 (This creature enters with two +1/+1 counters on it. Whenever another creature enters, you may move a +1/+1 counter from this creature onto it.)\n{U}, {T}: Gain control of target creature with a +1/+1 counter on it for as long as this creature remains on the battlefield.",
+      "variants": [
+        "paid_entry_transfer_0",
+        "steal_and_release_0",
+        "decline_0",
+        "noncreature_0",
+        "exhaustion_0",
+        "source_bounced_before_entry_0",
+        "replay_transfer_0",
+        "cleanup_keeps_counters_0",
+        "unfunded_0",
+        "short_color_0",
+        "countered_source_0",
+        "short_generic_0",
+        "target_contract_0",
+        "ability_short_0",
+        "fresh_tap_0"
+      ]
+    }
+  ]
+}

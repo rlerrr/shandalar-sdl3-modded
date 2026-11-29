@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Siegehorn Ceratops",
+  "csvid": 18286,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 18286,
+        "mana_cost": "{G}{W}",
+        "printed_type": "Creature — Dinosaur",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Enrage — Whenever this creature is dealt damage, put two +1/+1 counters on it. (It must survive the damage to get the counters.)",
+      "variants": [
+        "ping_one_0",
+        "ping_one_1",
+        "combat_one_0",
+        "combat_one_1",
+        "grown_two_0",
+        "grown_two_1",
+        "lethal_two_0",
+        "lethal_two_1",
+        "repeat_0",
+        "repeat_1",
+        "prevented_0",
+        "prevented_1",
+        "other_creature_0",
+        "other_creature_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

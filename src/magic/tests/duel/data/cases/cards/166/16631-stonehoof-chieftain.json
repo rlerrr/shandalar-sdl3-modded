@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Stonehoof Chieftain",
+  "csvid": 16631,
+  "recipes": [
+    {
+      "family": "attack_block_value_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16631,
+        "mana_cost": "{7}{G}",
+        "keywords": [
+          "Indestructible",
+          "Trample"
+        ],
+        "mechanism": "audited_16631"
+      },
+      "oracle_text": "Trample, indestructible\nWhenever another creature you control attacks, it gains trample and indestructible until end of turn.",
+      "variants": [
+        "source_destroy_0",
+        "source_destroy_1",
+        "source_trample_0",
+        "source_trample_1",
+        "other_trample_0",
+        "other_trample_1",
+        "other_indestructible_0",
+        "other_indestructible_1",
+        "resting_0",
+        "resting_1",
+        "foreign_attack_0",
+        "foreign_attack_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

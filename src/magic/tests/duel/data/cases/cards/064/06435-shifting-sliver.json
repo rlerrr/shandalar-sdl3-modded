@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "Shifting Sliver",
+  "csvid": 6435,
+  "recipes": [
+    {
+      "family": "team_evasion_scope_composition",
+      "version": 2,
+      "params": {
+        "csvid": 6435,
+        "mana_cost": "{3}{U}",
+        "printed_type": "Creature — Sliver",
+        "power": 2,
+        "toughness": 2,
+        "mechanism": "all_slivers_blocked_only_by_slivers"
+      },
+      "oracle_text": "Slivers can't be blocked except by Slivers.",
+      "variants": [
+        "opposing_sliver_0",
+        "opposing_sliver_1",
+        "source_self_0",
+        "source_self_1",
+        "baseline_no_source_0",
+        "baseline_no_source_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "source_destroyed_0",
+        "source_destroyed_1",
+        "source_exiled_0",
+        "source_exiled_1",
+        "source_blanked_0",
+        "source_blanked_1",
+        "source_tapped_0",
+        "source_tapped_1",
+        "after_attack_0",
+        "after_attack_1",
+        "reentry_0",
+        "reentry_1",
+        "late_entry_0",
+        "late_entry_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "control_transfer_0",
+        "control_transfer_1",
+        "control_return_0",
+        "control_return_1",
+        "replay_0",
+        "replay_1",
+        "non_sliver_0",
+        "non_sliver_1",
+        "sliver_blocker_0",
+        "sliver_blocker_1",
+        "artifact_blocker_0",
+        "artifact_blocker_1",
+        "removed_after_block_0",
+        "removed_after_block_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 9648,
+  "card": "Resplendent Mentor",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 9648,
+        "printed_cost": "{4}{W}",
+        "kind": "life_rider_9648"
+      },
+      "oracle_text": "White creatures you control have \"{T}: You gain 1 life.\"",
+      "variants": [
+        "self_0",
+        "own_white_0",
+        "foreign_only_0",
+        "nonwhite_0",
+        "self_1",
+        "own_white_1",
+        "foreign_only_1",
+        "nonwhite_1"
+      ]
+    }
+  ]
+}

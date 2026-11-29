@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 13650,
+  "card": "Toxic Deluge",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 13650,
+        "printed_cost": "{2}{B}",
+        "payment": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, pay X life.\nAll creatures get -X/-X until end of turn.",
+      "variants": [
+        "pay2_0",
+        "pay2_1",
+        "expiry_0",
+        "expiry_1",
+        "indestructible_0",
+        "indestructible_1",
+        "countered_0",
+        "countered_1",
+        "zero_0",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

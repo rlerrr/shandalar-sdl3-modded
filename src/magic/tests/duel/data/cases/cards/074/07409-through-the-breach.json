@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "csvid": 7409,
+  "card": "Through the Breach",
+  "recipes": [
+    {
+      "family": "splice_arcane_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 7409,
+        "printed_cost": "{4}{R}",
+        "normal_payment": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "splice_kind": "mana",
+        "splice_payment": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "splice_clause": "Splice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "oracle_text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step.\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+        "keywords": [
+          "Splice"
+        ],
+        "colors": [
+          "R"
+        ]
+      },
+      "oracle_text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step.\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+      "variants": [
+        "normal_0",
+        "normal_1",
+        "splice_0",
+        "decline_0",
+        "counter_0",
+        "put_decline_0",
+        "indestructible_0"
+      ]
+    }
+  ]
+}

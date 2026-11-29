@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Helvault",
+  "csvid": 12206,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 12206,
+        "source_cost": "{3}",
+        "whole_clauses": [
+          "{1}, {T}: Exile target creature you control.",
+          "{7}, {T}: Exile target creature you don't control.",
+          "When Helvault is put into a graveyard from the battlefield, return all cards exiled with it to the battlefield under their owners' control."
+        ],
+        "model": "whole_pinned_counter_death_zone_lifecycle"
+      },
+      "oracle_text": "{1}, {T}: Exile target creature you control.\n{7}, {T}: Exile target creature you don't control.\nWhen Helvault is put into a graveyard from the battlefield, return all cards exiled with it to the battlefield under their owners' control.",
+      "variants": [
+        "own_human_0",
+        "foreign_0",
+        "foreign_1",
+        "linked_return_0",
+        "linked_return_1",
+        "short_seven_0",
+        "short_seven_1",
+        "source_exile_0",
+        "source_exile_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

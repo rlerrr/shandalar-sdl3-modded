@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "card": "Lava Spike",
+  "csvid": 1290,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1290,
+        "kind": "Arcane_player_walker",
+        "printed_cost": "{R}",
+        "printed_type": "Sorcery — Arcane",
+        "normal_mana": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 1.0,
+        "amount": 3,
+        "control_damage": 3,
+        "target_type": "player_or_planeswalker",
+        "resolution_self_damage": 0,
+        "clauses": [
+          "Lava Spike deals 3 damage to target player or planeswalker."
+        ]
+      },
+      "oracle_text": "Lava Spike deals 3 damage to target player or planeswalker.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "paid_1",
+        "walker_0",
+        "own_player_0",
+        "empty_creature_board_0"
+      ]
+    }
+  ]
+}

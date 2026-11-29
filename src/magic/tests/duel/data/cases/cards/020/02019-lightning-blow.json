@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Lightning Blow",
+  "csvid": 2019,
+  "recipes": [
+    {
+      "family": "delayed_upkeep_draw_riders",
+      "version": 2,
+      "params": {
+        "csvid": 2019,
+        "mana_cost": "{1}{W}"
+      },
+      "oracle_text": "Target creature gains first strike until end of turn.\nDraw a card at the beginning of the next turn's upkeep.",
+      "variants": [
+        "first_strike_0",
+        "first_strike_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "expiry_0",
+        "expiry_1",
+        "two_delays_0",
+        "two_delays_1",
+        "cast_upkeep_0",
+        "cast_upkeep_1",
+        "lost_target_0",
+        "lost_target_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1",
+        "no_target_0",
+        "no_target_1"
+      ]
+    }
+  ]
+}

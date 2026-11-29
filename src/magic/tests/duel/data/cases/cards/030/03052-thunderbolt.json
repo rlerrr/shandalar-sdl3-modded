@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Thunderbolt",
+  "csvid": 3052,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3052,
+        "source_cost": "{1}{R}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Thunderbolt deals 3 damage to target player or planeswalker.",
+          "• Thunderbolt deals 4 damage to target creature with flying."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Thunderbolt deals 3 damage to target player or planeswalker.\n• Thunderbolt deals 4 damage to target creature with flying.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "self_0",
+        "self_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "flyer_0",
+        "flyer_1",
+        "flyer_survives_0",
+        "flyer_survives_1",
+        "ground_only_0",
+        "ground_only_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

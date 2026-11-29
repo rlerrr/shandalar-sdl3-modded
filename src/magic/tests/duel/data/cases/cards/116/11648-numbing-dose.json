@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Numbing Dose",
+  "csvid": 11648,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11648,
+        "printed_cost": "{3}{U}{U}",
+        "model": "artifact_or_creature_skip_untap_controller_upkeep_loss1"
+      },
+      "variants": [
+        "upkeep_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "countered_0",
+        "source_short_0",
+        "lost_target_0",
+        "replay_0",
+        "foreign_upkeep_0",
+        "other_upkeep_0",
+        "second_upkeep_0",
+        "external_untap_0",
+        "artifact_mana_0",
+        "prevention_loss_0",
+        "scope_denied_0",
+        "upkeep_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "countered_1",
+        "source_short_1",
+        "lost_target_1",
+        "replay_1",
+        "foreign_upkeep_1",
+        "other_upkeep_1",
+        "second_upkeep_1",
+        "external_untap_1",
+        "artifact_mana_1",
+        "prevention_loss_1",
+        "scope_denied_1"
+      ],
+      "oracle_text": "Enchant artifact or creature\nEnchanted permanent doesn't untap during its controller's untap step.\nAt the beginning of the upkeep of enchanted permanent's controller, that player loses 1 life."
+    }
+  ]
+}

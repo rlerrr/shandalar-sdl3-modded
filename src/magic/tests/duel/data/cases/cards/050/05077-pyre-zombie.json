@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Pyre Zombie",
+  "csvid": 5077,
+  "recipes": [
+    {
+      "family": "upkeep_choices_and_recursion",
+      "version": 2,
+      "params": {
+        "csvid": 5077,
+        "printed_mana": "{1}{B}{R}",
+        "rules": "At the beginning of your upkeep, if this card is in your graveyard, you may pay {1}{B}{B}. If you do, return it to your hand.\n{1}{R}{R}, Sacrifice this creature: It deals 2 damage to any target."
+      },
+      "oracle_text": "At the beginning of your upkeep, if this card is in your graveyard, you may pay {1}{B}{B}. If you do, return it to your hand.\n{1}{R}{R}, Sacrifice this creature: It deals 2 damage to any target.",
+      "variants": [
+        "return_recast_0",
+        "return_recast_1",
+        "unfunded_0",
+        "unfunded_1",
+        "decline_0",
+        "decline_1",
+        "creature_damage_0",
+        "creature_damage_1"
+      ]
+    }
+  ]
+}

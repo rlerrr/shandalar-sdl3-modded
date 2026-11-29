@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Quest for the Nihil Stone",
+  "csvid": 10814,
+  "recipes": [
+    {
+      "family": "upkeep_followup_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 10814
+      },
+      "oracle_text": "Whenever an opponent discards a card, you may put a quest counter on this enchantment.\nAt the beginning of each opponent's upkeep, if that player has no cards in hand and this enchantment has two or more quest counters on it, you may have that player lose 5 life.",
+      "variants": [
+        "two_empty_0",
+        "two_empty_1",
+        "one_empty_0",
+        "one_empty_1",
+        "two_nonempty_0",
+        "two_nonempty_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

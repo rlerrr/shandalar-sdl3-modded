@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "card": "Grovetender Druids",
+  "csvid": 15340,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15340,
+        "mana_cost": "{2}{G}{W}",
+        "printed_type": "Creature — Elf Druid Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, you may pay {1}. If you do, create a 1/1 green Plant creature token.",
+      "variants": [
+        "paid_plant_0",
+        "paid_plant_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_0",
+        "nonally_1",
+        "opposing_ally_0",
+        "opposing_ally_1",
+        "repeat_0",
+        "repeat_1",
+        "decline_0",
+        "cancel_fee_0",
+        "unfunded_0",
+        "unfunded_1",
+        "token_attack_0",
+        "token_attack_1",
+        "token_source_departed_0",
+        "token_source_departed_1",
+        "expires_0",
+        "expires_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Thieves' Fortune",
+  "csvid": 9448,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9448,
+        "mana_cost": "{2}{U}",
+        "mechanism": "prowl",
+        "printed_type": "Kindred Instant — Rogue"
+      },
+      "oracle_text": "Prowl {U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nLook at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+      "variants": [
+        "prowl_0",
+        "prowl_1",
+        "normal_choice_0",
+        "normal_choice_1",
+        "no_hit_0",
+        "no_hit_1",
+        "wrong_tribe_0",
+        "wrong_tribe_1",
+        "blocked_hit_0",
+        "blocked_hit_1",
+        "foe_hit_0",
+        "foe_hit_1",
+        "shock_only_0",
+        "shock_only_1",
+        "reverse_bottom_0",
+        "reverse_bottom_1",
+        "short_library_0",
+        "short_library_1",
+        "empty_library_0",
+        "empty_library_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

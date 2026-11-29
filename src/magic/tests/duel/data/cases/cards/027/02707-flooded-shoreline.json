@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Flooded Shoreline",
+  "csvid": 2707,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 2707,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "{U}{U}, Return two Islands you control to their owner's hand: Return target creature to its owner's hand.",
+      "variants": [
+        "two_islands_0",
+        "two_islands_1",
+        "one_island_0",
+        "one_island_1",
+        "foe_islands_0",
+        "foe_islands_1",
+        "foreign_target_0",
+        "foreign_target_1",
+        "foreign_island_0",
+        "foreign_island_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

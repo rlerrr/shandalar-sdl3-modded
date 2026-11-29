@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 11315,
+  "card": "Myr Reservoir",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 11315,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.\n{3}, {T}: Return target Myr card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}{C}. Spend this mana only to cast Myr spells or activate abilities of Myr.\n{3}, {T}: Return target Myr card from your graveyard to your hand.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "short_0",
+        "short_1",
+        "mana_myr_cast_0",
+        "mana_myr_cast_1",
+        "mana_nonmyr_0",
+        "mana_nonmyr_1",
+        "mana_myr_activation_0",
+        "mana_myr_activation_1"
+      ]
+    }
+  ]
+}

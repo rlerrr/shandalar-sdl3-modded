@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Mass Manipulation",
+  "csvid": 19675,
+  "recipes": [
+    {
+      "family": "permanent_control_acquisition_spells",
+      "version": 2,
+      "params": {
+        "csvid": 19675,
+        "source_cost": "{X}{X}{U}{U}{U}{U}",
+        "whole_clauses": [
+          "Gain control of X target creatures and/or planeswalkers."
+        ],
+        "model": "paid_control_acquisition_typed_cost_and_rider"
+      },
+      "oracle_text": "Gain control of X target creatures and/or planeswalkers.",
+      "variants": [
+        "two_creatures_0",
+        "zero_X_0",
+        "empty_zero_0",
+        "mixed_planeswalker_0",
+        "lost_first_0",
+        "lost_all_0",
+        "countered_0",
+        "short_blue_0",
+        "cleanup_0",
+        "replay_0"
+      ]
+    }
+  ]
+}

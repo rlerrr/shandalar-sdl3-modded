@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 5871,
+  "card": "Restless Dreams",
+  "recipes": [
+    {
+      "family": "discard_x_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 5871,
+        "printed_cost": "{B}",
+        "payment": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, discard X cards.\nReturn X target creature cards from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, discard X cards.\nReturn X target creature cards from your graveyard to your hand.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "zero_0",
+        "zero_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "countered_0",
+        "countered_1",
+        "all_invalid_0",
+        "all_invalid_1",
+        "stop_one_0",
+        "stop_one_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "card": "Duergar Assailant",
+  "csvid": 9771,
+  "recipes": [
+    {
+      "family": "activated_damage_self_sacrifice",
+      "version": 2,
+      "params": {
+        "csvid": 9771,
+        "printed_mana": "{R/W}",
+        "rules": "Sacrifice this creature: It deals 1 damage to target attacking or blocking creature."
+      },
+      "oracle_text": "Sacrifice this creature: It deals 1 damage to target attacking or blocking creature.",
+      "variants": [
+        "attacker_red_0",
+        "attacker_red_1",
+        "blocker_white_0",
+        "blocker_white_1",
+        "idle_guard_0",
+        "idle_guard_1"
+      ]
+    }
+  ]
+}

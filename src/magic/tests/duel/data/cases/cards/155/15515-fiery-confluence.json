@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Fiery Confluence",
+  "csvid": 15515,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 15515,
+        "source_cost": "{2}{R}{R}",
+        "whole_clauses": [
+          "Choose three. You may choose the same mode more than once.",
+          "• Fiery Confluence deals 1 damage to each creature.",
+          "• Fiery Confluence deals 2 damage to each opponent.",
+          "• Destroy target artifact."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose three. You may choose the same mode more than once.\n• Fiery Confluence deals 1 damage to each creature.\n• Fiery Confluence deals 2 damage to each opponent.\n• Destroy target artifact.",
+      "variants": [
+        "creatures3_0",
+        "creatures3_1",
+        "opponent3_0",
+        "opponent3_1",
+        "artifacts3_0",
+        "artifacts3_1",
+        "mixed_0",
+        "mixed_1",
+        "lost_artifact_0",
+        "lost_artifact_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

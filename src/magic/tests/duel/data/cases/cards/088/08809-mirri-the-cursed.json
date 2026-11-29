@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Mirri the Cursed",
+  "csvid": 8809,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 8809,
+        "cost": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Flying, first strike, haste\nWhenever Mirri deals combat damage to a creature, put a +1/+1 counter on Mirri.",
+      "variants": [
+        "haste_contact_0",
+        "haste_contact_1",
+        "first_strike_kill_0",
+        "first_strike_kill_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

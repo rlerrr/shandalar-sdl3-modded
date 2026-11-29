@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Nissa's Chosen",
+  "csvid": 10621,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10621,
+        "printed_cost": "{G}{G}",
+        "whole_clauses": [
+          "If this creature would die, put it on the bottom of its owner's library instead."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "If this creature would die, put it on the bottom of its owner's library instead.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "milled_0",
+        "discarded_0",
+        "exiled_hand_0",
+        "ordinary_death_0",
+        "combat_0",
+        "fogged_0",
+        "exiled_battlefield_0",
+        "borrowed_sacrifice_0",
+        "replacement_not_death_0"
+      ]
+    }
+  ]
+}

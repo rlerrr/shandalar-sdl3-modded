@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Survey the Wreckage",
+  "csvid": 12844,
+  "recipes": [
+    {
+      "family": "targeted_destruction_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12844,
+        "kind": "Goblin",
+        "printed_cost": "{4}{R}",
+        "normal_mana": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_types": [
+          "Land"
+        ],
+        "no_regeneration": false,
+        "clauses": [
+          "Destroy target land. Create a 1/1 red Goblin creature token."
+        ]
+      },
+      "oracle_text": "Destroy target land. Create a 1/1 red Goblin creature token.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "fresh_token_0",
+        "token_combat_0"
+      ]
+    }
+  ]
+}

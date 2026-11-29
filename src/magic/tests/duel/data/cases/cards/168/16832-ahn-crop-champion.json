@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Ahn-Crop Champion",
+  "csvid": 16832,
+  "recipes": [
+    {
+      "family": "exert_attack_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 16832,
+        "mana_cost": "{2}{G}{W}",
+        "mechanism": "exert_untap_other_own_creatures"
+      },
+      "oracle_text": "You may exert this creature as it attacks. When you do, untap all other creatures you control. (An exerted creature won't untap during your next untap step.)",
+      "variants": [
+        "exert_0",
+        "exert_1",
+        "decline_0",
+        "other_attack_0",
+        "other_attack_1",
+        "group_0",
+        "group_1",
+        "source_departure_0",
+        "source_departure_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

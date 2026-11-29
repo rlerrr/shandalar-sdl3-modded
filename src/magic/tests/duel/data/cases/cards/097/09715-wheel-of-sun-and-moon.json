@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Wheel of Sun and Moon",
+  "csvid": 9715,
+  "recipes": [
+    {
+      "family": "graveyard_library_replacement_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9715,
+        "printed_cost": "{G/W}{G/W}",
+        "whole_clauses": [
+          "Enchant player",
+          "If a card would be put into enchanted player's graveyard from anywhere, instead that card is revealed and put on the bottom of that player's library."
+        ],
+        "control_model": "paid_graveyard_library_replacement"
+      },
+      "oracle_text": "Enchant player\nIf a card would be put into enchanted player's graveyard from anywhere, instead that card is revealed and put on the bottom of that player's library.",
+      "variants": [
+        "paid_replacement_0",
+        "short_fee_0",
+        "countered_0",
+        "cleanup_0",
+        "replay_0",
+        "enchanted_opponent_0",
+        "hand_origin_0",
+        "library_origin_0",
+        "exile_unaffected_0",
+        "source_lost_0",
+        "white_payment_0",
+        "mixed_payment_0"
+      ]
+    }
+  ]
+}

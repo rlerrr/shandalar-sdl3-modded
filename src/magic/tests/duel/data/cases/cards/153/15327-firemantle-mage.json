@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Firemantle Mage",
+  "csvid": 15327,
+  "recipes": [
+    {
+      "family": "rally_ally_entry_combat_composition",
+      "version": 2,
+      "params": {
+        "csvid": 15327,
+        "mana_cost": "{2}{R}",
+        "printed_type": "Creature — Human Shaman Ally",
+        "mechanism": "actual_Ally_entry_current_team_effect"
+      },
+      "oracle_text": "Rally — Whenever this creature or another Ally you control enters, creatures you control gain menace until end of turn. (A creature with menace can't be blocked except by two or more creatures.)",
+      "variants": [
+        "single_block_0",
+        "single_block_1",
+        "own_ally_0",
+        "own_ally_1",
+        "changeling_0",
+        "changeling_1",
+        "nonally_late_0",
+        "nonally_late_1",
+        "source_departed_0",
+        "source_departed_1",
+        "pair_0",
+        "pair_1",
+        "expires_0",
+        "expires_1",
+        "replay_0",
+        "replay_1",
+        "countered_0",
+        "countered_1",
+        "short_fee_0",
+        "short_fee_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Tamiyo's Journal",
+  "csvid": 15981,
+  "recipes": [
+    {
+      "family": "upkeep_followup_tokens_and_draw",
+      "version": 2,
+      "params": {
+        "csvid": 15981,
+        "mana_cost": "{5}"
+      },
+      "oracle_text": "At the beginning of your upkeep, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\n{T}, Sacrifice three Clues: Search your library for a card, put that card into your hand, then shuffle.",
+      "variants": [
+        "clue_draw_0",
+        "clue_draw_1",
+        "three_clues_0",
+        "three_clues_1",
+        "two_clues_0",
+        "two_clues_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Exhume",
+  "csvid": 3762,
+  "recipes": [
+    {
+      "family": "graveyard_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3762,
+        "kind": "both_one",
+        "printed_cost": "{1}{B}",
+        "control_payment": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "control_X": null,
+        "clauses": [
+          "Each player puts a creature card from their graveyard onto the battlefield."
+        ]
+      },
+      "oracle_text": "Each player puts a creature card from their graveyard onto the battlefield.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "lifecycle_0",
+        "reset_0",
+        "empty_opponent_0",
+        "two_creatures_0",
+        "mandatory_decline_0"
+      ]
+    }
+  ]
+}

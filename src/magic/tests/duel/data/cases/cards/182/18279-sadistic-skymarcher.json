@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Sadistic Skymarcher",
+  "csvid": 18279,
+  "recipes": [
+    {
+      "family": "typed_hand_reveal_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 18279,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "As an additional cost to cast this spell, reveal a Vampire card from your hand or pay {1}.\nFlying, lifelink",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "no_buddy_pay_0",
+        "no_buddy_pay_1",
+        "choose_pay_0",
+        "choose_pay_1",
+        "choose_reveal_0",
+        "choose_reveal_1",
+        "no_buddy_short_0",
+        "no_buddy_short_1",
+        "colored_short_0",
+        "colored_short_1",
+        "countered_0",
+        "countered_1",
+        "duplicate_reveal_0",
+        "duplicate_reveal_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_air_0",
+        "flying_air_1",
+        "lifelink_unblocked_0",
+        "lifelink_unblocked_1",
+        "lifelink_fog_0",
+        "lifelink_fog_1"
+      ]
+    }
+  ]
+}

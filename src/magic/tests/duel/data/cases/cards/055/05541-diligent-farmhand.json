@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "csvid": 5541,
+  "card": "Diligent Farmhand",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 5541,
+        "printed_cost": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "{1}{G}, Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\nIf this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle Burst.",
+        "keywords": []
+      },
+      "oracle_text": "{1}{G}, Sacrifice this creature: Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.\nIf this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle Burst.",
+      "variants": [
+        "basic_0",
+        "basic_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "no_match_0",
+        "no_match_1",
+        "muscle_self_0",
+        "muscle_self_1",
+        "muscle_foe_0",
+        "muscle_foe_1",
+        "muscle_live_0",
+        "muscle_live_1"
+      ]
+    }
+  ]
+}

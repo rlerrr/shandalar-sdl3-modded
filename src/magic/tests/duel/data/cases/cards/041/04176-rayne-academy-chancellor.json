@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Rayne, Academy Chancellor",
+  "csvid": 4176,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 4176,
+        "mana_cost": "{2}{U}",
+        "printed_type": "Legendary Creature — Human Wizard",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card. You may draw an additional card if Rayne is enchanted.",
+      "variants": [
+        "permanent_0",
+        "permanent_1",
+        "player_0",
+        "player_1",
+        "own_spell_0",
+        "own_spell_1",
+        "enemy_target_0",
+        "enemy_target_1",
+        "ability_0",
+        "ability_1",
+        "decline_0",
+        "enchanted_two_0",
+        "enchanted_two_1",
+        "enchanted_one_0",
+        "enchanted_none_0",
+        "repeat_0",
+        "repeat_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

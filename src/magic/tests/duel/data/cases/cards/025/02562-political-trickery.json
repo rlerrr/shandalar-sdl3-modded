@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Political Trickery",
+  "csvid": 2562,
+  "recipes": [
+    {
+      "family": "permanent_control_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 2562,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Exchange control of target land you control and target land an opponent controls. (This effect lasts indefinitely.)"
+        ],
+        "model": "permanent_control_transfer_separate_physical_owner"
+      },
+      "oracle_text": "Exchange control of target land you control and target land an opponent controls. (This effect lasts indefinitely.)",
+      "variants": [
+        "land_pair_0",
+        "target_bounced_0",
+        "second_bounced_0",
+        "cleanup_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "land_pair_1",
+        "target_bounced_1",
+        "second_bounced_1",
+        "cleanup_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

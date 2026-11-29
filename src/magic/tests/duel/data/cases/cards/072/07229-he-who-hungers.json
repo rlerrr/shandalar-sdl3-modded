@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "He Who Hungers",
+  "csvid": 7229,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7229,
+        "printed_mana": "{4}{B}",
+        "rules": "Flying\n{1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.\nSoulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)"
+      },
+      "oracle_text": "Flying\n{1}, Sacrifice a Spirit: Target opponent reveals their hand. You choose a card from it. That player discards that card. Activate only as a sorcery.\nSoulshift 4 (When this creature dies, you may return target Spirit card with mana value 4 or less from your graveyard to your hand.)",
+      "variants": [
+        "self_cost_0",
+        "self_cost_1",
+        "nonspirit_guard_0",
+        "nonspirit_guard_1",
+        "soulshift_0",
+        "soulshift_1",
+        "flying_0",
+        "flying_1",
+        "offturn_guard_0",
+        "offturn_guard_1"
+      ]
+    }
+  ]
+}

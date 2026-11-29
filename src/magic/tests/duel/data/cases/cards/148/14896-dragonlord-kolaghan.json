@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Dragonlord Kolaghan",
+  "csvid": 14896,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 14896,
+        "role": "kolaghan",
+        "printed_mana_cost": "{4}{B}{R}"
+      },
+      "oracle_text": "Flying, haste\nOther creatures you control have haste.\nWhenever an opponent casts a creature or planeswalker spell with the same name as a card in their graveyard, that player loses 10 life.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "own_spell_0",
+        "own_spell_1",
+        "wrong_grave_0",
+        "wrong_grave_1",
+        "noncreature_0",
+        "noncreature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "haste_team_0",
+        "haste_team_1",
+        "flying_0",
+        "flying_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

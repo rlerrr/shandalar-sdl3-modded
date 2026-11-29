@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 12344,
+  "card": "Demonic Taskmaster",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12344,
+        "printed_cost": "{2}{B}",
+        "keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nAt the beginning of your upkeep, sacrifice a creature other than this creature.",
+      "variants": [
+        "pick_other_0",
+        "pick_other_1",
+        "only_source_0",
+        "only_source_1",
+        "flying_0",
+        "flying_1"
+      ]
+    }
+  ]
+}

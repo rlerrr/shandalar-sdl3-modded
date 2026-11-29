@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Ire of Kaminari",
+  "csvid": 7494,
+  "recipes": [
+    {
+      "family": "public_count_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7494,
+        "kind": "own_Arcane",
+        "printed_cost": "{3}{R}",
+        "mana": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "target_scope": "any",
+        "clauses": [
+          "Ire of Kaminari deals damage to any target equal to the number of Arcane cards in your graveyard."
+        ]
+      },
+      "oracle_text": "Ire of Kaminari deals damage to any target equal to the number of Arcane cards in your graveyard.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "count_down_0",
+        "prevention_0",
+        "own_target_0",
+        "opponent_only_0",
+        "count_up_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "lethal_0",
+        "player_0",
+        "walker_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Culling Scales",
+  "csvid": 6644,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6644,
+        "mana_cost": "{3}"
+      },
+      "oracle_text": "At the beginning of your upkeep, destroy target nonland permanent with the lowest mana value. (If two or more permanents are tied for lowest, target any one of them.)",
+      "variants": [
+        "own_lowest_0",
+        "own_lowest_1",
+        "foreign_lowest_0",
+        "foreign_lowest_1",
+        "tied_0",
+        "tied_1",
+        "self_0",
+        "self_1",
+        "indestructible_0",
+        "indestructible_1"
+      ]
+    }
+  ]
+}

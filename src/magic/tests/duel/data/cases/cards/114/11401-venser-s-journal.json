@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "card": "Venser's Journal",
+  "csvid": 11401,
+  "recipes": [
+    {
+      "family": "upkeep_second_damage_and_life",
+      "version": 2,
+      "params": {
+        "csvid": 11401
+      },
+      "oracle_text": "You have no maximum hand size.\nAt the beginning of your upkeep, you gain 1 life for each card in your hand.",
+      "variants": [
+        "empty_0",
+        "empty_1",
+        "three_0",
+        "three_1",
+        "unlimited_0",
+        "unlimited_1"
+      ]
+    }
+  ]
+}

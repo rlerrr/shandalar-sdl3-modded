@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Brainstorm",
+  "csvid": 1547,
+  "recipes": [
+    {
+      "family": "hand_draw_exchange_spells",
+      "version": 2,
+      "params": {
+        "csvid": 1547,
+        "mana_cost": "{U}"
+      },
+      "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order.",
+      "variants": [
+        "old_top_0",
+        "old_top_1",
+        "new_top_0",
+        "new_top_1",
+        "reverse_order_0",
+        "reverse_order_1",
+        "no_old_hand_0",
+        "no_old_hand_1",
+        "off_turn_0",
+        "off_turn_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

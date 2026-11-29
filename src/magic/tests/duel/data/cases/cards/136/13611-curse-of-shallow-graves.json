@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Curse of Shallow Graves",
+  "csvid": 13611,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 13611,
+        "mana_cost": "{2}{B}",
+        "mechanism": "audited_combat_13611"
+      },
+      "oracle_text": "Enchant player\nWhenever a player attacks enchanted player with one or more creatures, that attacking player may create a tapped 2/2 black Zombie creature token.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "wrong_player_0",
+        "wrong_player_1",
+        "decline_0",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

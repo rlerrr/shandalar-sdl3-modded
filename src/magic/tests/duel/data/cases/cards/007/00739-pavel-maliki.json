@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Pavel Maliki",
+  "csvid": 739,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 739,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{B}{R}"
+        }
+      },
+      "oracle_text": "{B}{R}: Pavel Maliki gets +1/+0 until end of turn.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "repeat_0",
+        "repeat_1",
+        "missing_black_0",
+        "missing_black_1",
+        "missing_red_0",
+        "missing_red_1",
+        "combat_0",
+        "combat_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

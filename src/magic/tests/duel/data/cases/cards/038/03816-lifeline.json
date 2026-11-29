@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Lifeline",
+  "csvid": 3816,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 3816,
+        "source_cost": "{5}",
+        "whole_clauses": [
+          "Whenever a creature dies, if another creature is on the battlefield, return the first card to the battlefield under its owner's control at the beginning of the next end step."
+        ],
+        "model": "whole_pinned_return_death_zone_lifecycle"
+      },
+      "oracle_text": "Whenever a creature dies, if another creature is on the battlefield, return the first card to the battlefield under its owner's control at the beginning of the next end step.",
+      "variants": [
+        "other_present_0",
+        "other_present_1",
+        "alone_0",
+        "alone_1",
+        "foreign_0",
+        "foreign_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

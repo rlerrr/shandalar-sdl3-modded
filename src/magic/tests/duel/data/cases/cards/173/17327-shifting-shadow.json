@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Shifting Shadow",
+  "csvid": 17327,
+  "recipes": [
+    {
+      "family": "aura_token_and_delayed_lifecycle_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 17327,
+        "printed_cost": "{2}{R}",
+        "model": "haste_and_real_upkeep_replacement"
+      },
+      "variants": [
+        "haste_and_real_upkeep_replacement_0",
+        "haste_removed_with_source_0",
+        "nonowner_upkeep_0",
+        "indestructible_replacement_0",
+        "creature_top_replacement_0",
+        "source_removed_before_upkeep_0",
+        "host_bounce_before_upkeep_0",
+        "countered_0"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature has haste and \"At the beginning of your upkeep, destroy this creature. Reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and attach Shifting Shadow to it, then put all other cards revealed this way on the bottom of your library in a random order.\""
+    }
+  ]
+}

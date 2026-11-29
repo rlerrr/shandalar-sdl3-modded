@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 12057,
+  "card": "Rooftop Storm",
+  "recipes": [
+    {
+      "family": "global_spell_alternative_payments",
+      "version": 2,
+      "params": {
+        "csvid": 12057,
+        "model": "controller_Zombie_creature_zero",
+        "printed_cost": "{5}{U}",
+        "base": [
+          5,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast.",
+        "keywords": []
+      },
+      "oracle_text": "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast.",
+      "variants": [
+        "paid_0",
+        "normal_0",
+        "remove_0",
+        "two_sources_0",
+        "counter_provider_0",
+        "replay_0",
+        "paid_1",
+        "wrong_type_0",
+        "opponent_0"
+      ]
+    }
+  ]
+}

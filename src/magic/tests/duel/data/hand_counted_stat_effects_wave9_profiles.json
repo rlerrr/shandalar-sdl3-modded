@@ -1,0 +1,1131 @@
+{
+  "version": 1,
+  "sources": {
+    "Adamaro, First to Desire": {
+      "oracle": {
+        "oracle_id": "18f34bfd-7675-49df-91ea-695c510cd3c3",
+        "name": "Adamaro, First to Desire",
+        "oracle_text": "Adamaro's power and toughness are each equal to the number of cards in the hand of the opponent with the most cards in hand.",
+        "mana_cost": "{1}{R}{R}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/91/adamaro-first-to-desire?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7597,
+        "iid": 228,
+        "name": "Adamaro, First to Desire",
+        "handler": "manalinkeh_card_adamaro_first_to_desire",
+        "kind": "card"
+      }
+    },
+    "Dread Slag": {
+      "oracle": {
+        "oracle_id": "4fd87eb8-624b-48f4-b6f0-ee2e09f91387",
+        "name": "Dread Slag",
+        "oracle_text": "Trample\nThis creature gets -4/-4 for each card in your hand.",
+        "mana_cost": "{3}{B}{R}",
+        "type_line": "Creature — Horror",
+        "power": "9",
+        "toughness": "9",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/109/dread-slag?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8199,
+        "iid": 2722,
+        "name": "Dread Slag",
+        "handler": "manalinkeh_card_dread_slag",
+        "kind": "card"
+      }
+    },
+    "Empyrial Armor": {
+      "oracle": {
+        "oracle_id": "ec9e8611-e785-4d5d-b6e1-bf63daf408df",
+        "name": "Empyrial Armor",
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 for each card in your hand.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/25/empyrial-armor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 2967,
+        "iid": 3022,
+        "name": "Empyrial Armor",
+        "handler": "manalinkeh_card_empyrial_armor",
+        "kind": "card"
+      }
+    },
+    "Masumaro, First to Live": {
+      "oracle": {
+        "oracle_id": "8af347b8-89fa-499e-8e5a-77463edd6773",
+        "name": "Masumaro, First to Live",
+        "oracle_text": "Masumaro's power and toughness are each equal to twice the number of cards in your hand.",
+        "mana_cost": "{3}{G}{G}{G}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/136/masumaro-first-to-live?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7689,
+        "iid": 5976,
+        "name": "Masumaro, First to Live",
+        "handler": "manalinkeh_card_masumaro_first_to_live",
+        "kind": "card"
+      }
+    },
+    "Meishin, the Mind Cage": {
+      "oracle": {
+        "oracle_id": "3b8eea0b-6f8c-449c-9ab8-a22a035465d6",
+        "name": "Meishin, the Mind Cage",
+        "oracle_text": "All creatures get -X/-0, where X is the number of cards in your hand.",
+        "mana_cost": "{4}{U}{U}{U}",
+        "type_line": "Legendary Enchantment",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/44/meishin-the-mind-cage?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7692,
+        "iid": 6008,
+        "name": "Meishin, the Mind Cage",
+        "handler": "manalinkeh_card_meishin_the_mind_cage",
+        "kind": "card"
+      }
+    },
+    "Multani, Maro-Sorcerer": {
+      "oracle": {
+        "oracle_id": "bce5b327-7da1-4136-b76f-069e2fef5d2a",
+        "name": "Multani, Maro-Sorcerer",
+        "oracle_text": "Shroud (This creature can't be the target of spells or abilities.)\nMultani's power and toughness are each equal to the total number of cards in all players' hands.",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Legendary Creature — Elemental Sorcerer",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [
+          "Shroud"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ulg/107/multani-maro-sorcerer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4025,
+        "iid": 6376,
+        "name": "Multani, Maro-Sorcerer",
+        "handler": "manalinkeh_card_multani_maro_sorcerer",
+        "kind": "card"
+      }
+    },
+    "Psychosis Crawler": {
+      "oracle": {
+        "oracle_id": "2876e74f-a242-4995-9702-0b737a1ab67a",
+        "name": "Psychosis Crawler",
+        "oracle_text": "Psychosis Crawler's power and toughness are each equal to the number of cards in your hand.\nWhenever you draw a card, each opponent loses 1 life.",
+        "mana_cost": "{5}",
+        "type_line": "Artifact Creature — Phyrexian Horror",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mkc/234/psychosis-crawler?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11510,
+        "iid": 7452,
+        "name": "Psychosis Crawler",
+        "handler": "manalinkeh_card_psychosis_crawler",
+        "kind": "card"
+      }
+    },
+    "Soramaro, First to Dream": {
+      "oracle": {
+        "oracle_id": "b11f96a0-5f70-45d6-90cc-2edbead3672e",
+        "name": "Soramaro, First to Dream",
+        "oracle_text": "Flying\nSoramaro's power and toughness are each equal to the number of cards in your hand.\n{4}, Return a land you control to its owner's hand: Draw a card.",
+        "mana_cost": "{4}{U}{U}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/58/soramaro-first-to-dream?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7752,
+        "iid": 9012,
+        "name": "Soramaro, First to Dream",
+        "handler": "manalinkeh_card_soramaro_first_to_dream",
+        "kind": "card"
+      }
+    },
+    "Descendant of Kiyomaro": {
+      "oracle": {
+        "oracle_id": "bbf07bec-9c02-455b-885d-7cb5fc77b5de",
+        "name": "Descendant of Kiyomaro",
+        "oracle_text": "As long as you have more cards in hand than each opponent, this creature gets +1/+2 and has \"Whenever this creature deals combat damage, you gain 3 life.\"",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Creature — Human Soldier",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/7/descendant-of-kiyomaro?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7624,
+        "iid": 2452,
+        "name": "Descendant of Kiyomaro",
+        "handler": "manalinkeh_card_descendant_of_kiyomaro",
+        "kind": "card"
+      }
+    },
+    "Kagemaro, First to Suffer": {
+      "oracle": {
+        "oracle_id": "da3e399f-6801-4e4d-9b1d-ba15fcfb7ee4",
+        "name": "Kagemaro, First to Suffer",
+        "oracle_text": "Kagemaro's power and toughness are each equal to the number of cards in your hand.\n{B}, Sacrifice Kagemaro: All creatures get -X/-X until end of turn, where X is the number of cards in your hand.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Legendary Creature — Demon Spirit",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/73/kagemaro-first-to-suffer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7670,
+        "iid": 5128,
+        "name": "Kagemaro, First to Suffer",
+        "handler": "manalinkeh_card_kagemaro_first_to_suffer",
+        "kind": "card"
+      }
+    },
+    "Kiyomaro, First to Stand": {
+      "oracle": {
+        "oracle_id": "340ec369-1761-4134-a96d-5537b4e08703",
+        "name": "Kiyomaro, First to Stand",
+        "oracle_text": "Kiyomaro's power and toughness are each equal to the number of cards in your hand.\nAs long as you have four or more cards in hand, Kiyomaro has vigilance.\nWhenever Kiyomaro deals damage, if you have seven or more cards in hand, you gain 7 life.",
+        "mana_cost": "{3}{W}{W}",
+        "type_line": "Legendary Creature — Spirit",
+        "power": "*",
+        "toughness": "*",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/sok/18/kiyomaro-first-to-stand?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7682,
+        "iid": 5294,
+        "name": "Kiyomaro, First to Stand",
+        "handler": "manalinkeh_card_kiyomaro_first_to_stand",
+        "kind": "card"
+      }
+    },
+    "Nightmarish End": {
+      "oracle": {
+        "oracle_id": "70f5e932-0dc5-4c34-b7be-16cd80ec10b7",
+        "name": "Nightmarish End",
+        "oracle_text": "Target creature gets -X/-X until end of turn, where X is the number of cards in your hand.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jou/76/nightmarish-end?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13937,
+        "iid": 6614,
+        "name": "Nightmarish End",
+        "handler": "manalinkeh_card_nightmarish_end",
+        "kind": "card"
+      }
+    },
+    "Nyxathid": {
+      "oracle": {
+        "oracle_id": "3c889b2e-380a-4bc4-8d56-5fb12bc7c78b",
+        "name": "Nyxathid",
+        "oracle_text": "As this creature enters, choose an opponent.\nThis creature gets -1/-1 for each card in the chosen player's hand.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Creature — Elemental",
+        "power": "7",
+        "toughness": "7",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/259/nyxathid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10182,
+        "iid": 6731,
+        "name": "Nyxathid",
+        "handler": "manalinkeh_card_nyxathid",
+        "kind": "card"
+      }
+    },
+    "Sylvan Yeti": {
+      "oracle": {
+        "oracle_id": "6493960b-4bbb-4ef0-8efb-abb122b1697d",
+        "name": "Sylvan Yeti",
+        "oracle_text": "Sylvan Yeti's power is equal to the number of cards in your hand.",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Yeti",
+        "power": "*",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/s99/146/sylvan-yeti?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3647,
+        "iid": 9635,
+        "name": "Sylvan Yeti",
+        "handler": "manalinkeh_card_sylvan_yeti",
+        "kind": "card"
+      }
+    },
+    "Warped Physique": {
+      "oracle": {
+        "oracle_id": "f45fdef0-15b1-472b-9485-465c49a48a85",
+        "name": "Warped Physique",
+        "oracle_text": "Target creature gets +X/-X until end of turn, where X is the number of cards in your hand.",
+        "mana_cost": "{U}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dgm/117/warped-physique?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13247,
+        "iid": 10834,
+        "name": "Warped Physique",
+        "handler": "manalinkeh_card_warped_physique",
+        "kind": "card"
+      }
+    },
+    "Grim Strider": {
+      "oracle": {
+        "oracle_id": "b9dcdf5b-0fdb-4d8e-8ddf-08e44f67018d",
+        "name": "Grim Strider",
+        "oracle_text": "This creature gets -1/-1 for each card in your hand.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Horror",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/akh/94/grim-strider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16928,
+        "iid": 17022,
+        "name": "Grim Strider",
+        "handler": "manalinkeh_card_grim_strider",
+        "kind": "card"
+      }
+    },
+    "Kefnet the Mindful": {
+      "oracle": {
+        "oracle_id": "caf626a8-7abc-496b-9d3a-23194ce70e01",
+        "name": "Kefnet the Mindful",
+        "oracle_text": "Flying, indestructible\nKefnet can't attack or block unless you have seven or more cards in hand.\n{3}{U}: Draw a card, then you may return a land you control to its owner's hand.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Legendary Creature — God",
+        "power": "5",
+        "toughness": "5",
+        "keywords": [
+          "Flying",
+          "Indestructible"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/118/kefnet-the-mindful?utm_source=api"
+      },
+      "registry": {
+        "csvid": 16953,
+        "iid": 17047,
+        "name": "Kefnet the Mindful",
+        "handler": "manalinkeh_card_kefnet_the_mindful",
+        "kind": "card"
+      }
+    },
+    "Thresher Lizard": {
+      "oracle": {
+        "oracle_id": "46a69558-fad1-4a04-9bb6-8f971bbbb038",
+        "name": "Thresher Lizard",
+        "oracle_text": "This creature gets +1/+2 as long as you have one or fewer cards in hand.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Creature — Lizard",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/153/thresher-lizard?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17046,
+        "iid": 17140,
+        "name": "Thresher Lizard",
+        "handler": "manalinkeh_card_thresher_lizard",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Air Elemental": {
+      "oracle": {
+        "oracle_id": "7744bae4-a8b7-44a5-9b4c-0048ad4cc448",
+        "name": "Air Elemental",
+        "oracle_text": "Flying",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Creature — Elemental",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m20/44/air-elemental?utm_source=api"
+      },
+      "registry": {
+        "csvid": 0,
+        "iid": 298,
+        "name": "Air Elemental",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ancestral Recall": {
+      "oracle": {
+        "oracle_id": "550c74d4-1fcb-406a-b02a-639a760a4380",
+        "name": "Ancestral Recall",
+        "oracle_text": "Target player draws three cards.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/1/ancestral-recall?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1,
+        "iid": 419,
+        "name": "Ancestral Recall",
+        "handler": "manalinkeh_card_ancestral_recall",
+        "kind": "card"
+      }
+    },
+    "Mind Rot": {
+      "oracle": {
+        "oracle_id": "ad44cf74-b717-48fb-9fa2-77512024d76a",
+        "name": "Mind Rot",
+        "oracle_text": "Target player discards two cards.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/115/mind-rot?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1087,
+        "iid": 6132,
+        "name": "Mind Rot",
+        "handler": "manalinkeh_card_mind_rot",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Giant Growth": {
+      "oracle": {
+        "oracle_id": "5748ebf1-24e3-499d-ab7c-c2cebd462a24",
+        "name": "Giant Growth",
+        "oracle_text": "Target creature gets +3/+3 until end of turn.",
+        "mana_cost": "{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/167/giant-growth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 97,
+        "iid": 3862,
+        "name": "Giant Growth",
+        "handler": "manalinkeh_card_giant_growth",
+        "kind": "card"
+      }
+    },
+    "Travel Preparations": {
+      "oracle": {
+        "oracle_id": "8432729e-5fd4-4661-8b79-e41b1d03eb7b",
+        "name": "Travel Preparations",
+        "oracle_text": "Put a +1/+1 counter on each of up to two target creatures.\nFlashback {1}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Flashback"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inr/220/travel-preparations?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12101,
+        "iid": 10165,
+        "name": "Travel Preparations",
+        "handler": "manalinkeh_card_travel_preparations",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Giant Spider": {
+      "oracle": {
+        "oracle_id": "e740ce2f-2134-473c-afa1-1b6d2d1e38ef",
+        "name": "Giant Spider",
+        "oracle_text": "Reach (This creature can block creatures with flying.)",
+        "mana_cost": "{3}{G}",
+        "type_line": "Creature — Spider",
+        "power": "2",
+        "toughness": "4",
+        "keywords": [
+          "Reach"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/163/giant-spider?utm_source=api"
+      },
+      "registry": {
+        "csvid": 98,
+        "iid": 3868,
+        "name": "Giant Spider",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Prey Upon": {
+      "oracle": {
+        "oracle_id": "b3c12848-528d-4005-878f-4f950a07240a",
+        "name": "Prey Upon",
+        "oracle_text": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)",
+        "mana_cost": "{G}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Fight"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/178/prey-upon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12045,
+        "iid": 7347,
+        "name": "Prey Upon",
+        "handler": "manalinkeh_card_prey_upon",
+        "kind": "card"
+      }
+    },
+    "Colossal Dreadmaw": {
+      "oracle": {
+        "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+        "name": "Colossal Dreadmaw",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Dinosaur",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/176/colossal-dreadmaw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17370,
+        "iid": 17467,
+        "name": "Colossal Dreadmaw",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Rumbling Baloth": {
+      "oracle": {
+        "oracle_id": "3191c6ca-4d25-4ba3-bfe1-4aeab1295573",
+        "name": "Rumbling Baloth",
+        "oracle_text": "",
+        "mana_cost": "{2}{G}{G}",
+        "type_line": "Creature — Beast",
+        "power": "4",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/426/rumbling-baloth?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13328,
+        "iid": 8108,
+        "name": "Rumbling Baloth",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Murder": {
+      "oracle": {
+        "oracle_id": "938b4e2c-88d9-4637-bc00-e228920c9a78",
+        "name": "Murder",
+        "oracle_text": "Destroy target creature.",
+        "mana_cost": "{1}{B}{B}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsk/110/murder?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12594,
+        "iid": 6382,
+        "name": "Murder",
+        "handler": "manalinkeh_card_murder2",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole pinned source and witness Oracle/registry records; all8 primary callbacks substantive.",
+    "Logical hands exclude paid sources/helpers on stack; raw pending slots are separate observations, never counted as Oracle cards.",
+    "Real cast, draw, chosen homogeneous discard, paid land-return cost, actual Aura attachment and removal determine counts and zones.",
+    "First positive P/T require guards precede dependent actions; true zero-toughness scenes expect actual graveyard movement.",
+    "Real Giant Growth and Travel Preparations supply temporary and counter layers; no counter/stat/history/callback setters.",
+    "Whole printed Shroud/Flying/Trample and draw-life/land-return riders use actual native targeting, combat and payment.",
+    "Every operation/assertion serializes in explicit list/dict order and all cases verify under several fresh hash seeds plus unforced process.",
+    "Terminal and unsupported cross-owner transfer drafts remain explicit; no protocol/AI strategy knowns."
+  ]
+}

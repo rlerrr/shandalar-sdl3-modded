@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "csvid": 359,
+  "card": "Season of the Witch",
+  "recipes": [
+    {
+      "family": "maintenance_upkeep",
+      "version": 2,
+      "params": {
+        "csvid": 359,
+        "printed_cost": "{B}{B}{B}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you pay 2 life.\nAt the beginning of the end step, destroy all untapped creatures that didn't attack this turn, except for creatures that couldn't attack.",
+      "variants": [
+        "paid_0",
+        "paid_1",
+        "decline_0",
+        "decline_1",
+        "end_step_0",
+        "end_step_1"
+      ]
+    }
+  ]
+}

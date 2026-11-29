@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "csvid": 975,
+  "card": "Avatar of Hope",
+  "recipes": [
+    {
+      "family": "public_state_creature_cost_reductions",
+      "version": 2,
+      "params": {
+        "csvid": 975,
+        "model": "own_life_at_most_three",
+        "printed_cost": "{6}{W}{W}",
+        "base": [
+          6,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "control_discount": 6,
+        "reduced_control_fee": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "power": "4",
+        "toughness": "9",
+        "keywords": [
+          "Flying"
+        ],
+        "oracle_text": "If you have 3 or less life, this spell costs {6} less to cast.\nFlying\nThis creature can block any number of creatures."
+      },
+      "oracle_text": "If you have 3 or less life, this spell costs {6} less to cast.\nFlying\nThis creature can block any number of creatures.",
+      "variants": [
+        "reduced_0",
+        "reduced_1",
+        "normal_0",
+        "normal_1",
+        "boundary_0",
+        "boundary_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "counter_0",
+        "counter_1",
+        "replay_0",
+        "replay_1",
+        "flying_0",
+        "flying_1",
+        "air_block_0",
+        "air_block_1",
+        "multiblock_0",
+        "multiblock_1",
+        "foe_low_0",
+        "foe_low_1"
+      ]
+    }
+  ]
+}

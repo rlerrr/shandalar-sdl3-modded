@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "csvid": 18181,
+  "card": "Curious Obsession",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 18181,
+        "printed_cost": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, you may draw a card.\"\nAt the beginning of your end step, if you didn't attack with a creature this turn, sacrifice this Aura.",
+        "keywords": [
+          "Enchant"
+        ]
+      },
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, you may draw a card.\"\nAt the beginning of your end step, if you didn't attack with a creature this turn, sacrifice this Aura.",
+      "variants": [
+        "hit_draw_0",
+        "hit_draw_1",
+        "other_attacker_0",
+        "other_attacker_1",
+        "no_attack_0",
+        "no_attack_1",
+        "foreign_host_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

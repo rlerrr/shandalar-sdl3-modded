@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "card": "Curse of the Nightly Hunt",
+  "csvid": 11918,
+  "recipes": [
+    {
+      "family": "player_aura_static_rule_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11918,
+        "printed_cost": "{2}{R}",
+        "model": "enchanted_player_all_able_creatures_required_attack"
+      },
+      "variants": [
+        "required_attack_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "remove_aura_0",
+        "replay_0",
+        "self_player_0",
+        "other_player_0",
+        "two_eligible_0",
+        "one_omitted_0",
+        "tapped_exempt_0",
+        "defender_exempt_0",
+        "fresh_exempt_0",
+        "fresh_haste_0",
+        "required_attack_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "remove_aura_1",
+        "replay_1",
+        "self_player_1",
+        "other_player_1",
+        "two_eligible_1",
+        "one_omitted_1",
+        "tapped_exempt_1",
+        "defender_exempt_1",
+        "fresh_exempt_1",
+        "fresh_haste_1"
+      ],
+      "oracle_text": "Enchant player\nCreatures enchanted player controls attack each combat if able."
+    }
+  ]
+}

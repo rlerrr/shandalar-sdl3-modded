@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Pang Tong, \"Young Phoenix\"",
+  "csvid": 4225,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 4225,
+        "mana_cost": "{1}{W}{W}"
+      },
+      "oracle_text": "{T}: Target creature gets +0/+2 until end of turn. Activate only during your turn, before attackers are declared.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "fresh_0",
+        "fresh_1",
+        "opponent_turn_0",
+        "opponent_turn_1",
+        "after_attackers_0",
+        "after_attackers_1"
+      ]
+    }
+  ]
+}

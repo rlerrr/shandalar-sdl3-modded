@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "csvid": 4582,
+  "card": "Rushwood Elemental",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 4582,
+        "printed_cost": "{G}{G}{G}{G}{G}"
+      },
+      "oracle_text": "Trample\nAt the beginning of your upkeep, you may put a +1/+1 counter on this creature.",
+      "variants": [
+        "growth_0",
+        "combat_0",
+        "countered_0",
+        "growth_1",
+        "combat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

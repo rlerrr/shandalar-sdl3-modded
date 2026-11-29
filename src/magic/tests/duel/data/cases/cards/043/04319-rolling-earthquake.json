@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Rolling Earthquake",
+  "csvid": 4319,
+  "recipes": [
+    {
+      "family": "global_x_damage_scope",
+      "version": 2,
+      "params": {
+        "csvid": 4319,
+        "scope": "without_horsemanship_and_players",
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Rolling Earthquake deals X damage to each creature without horsemanship and each player."
+        ]
+      },
+      "oracle_text": "Rolling Earthquake deals X damage to each creature without horsemanship and each player.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "zero_0",
+        "zero_1",
+        "countered_0",
+        "countered_1",
+        "short_color_0",
+        "short_color_1",
+        "prevented_0",
+        "prevented_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

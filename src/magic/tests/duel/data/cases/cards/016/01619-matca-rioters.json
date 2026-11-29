@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Matca Rioters",
+  "csvid": 1619,
+  "recipes": [
+    {
+      "family": "domain_land_type_riders",
+      "version": 2,
+      "params": {
+        "csvid": 1619,
+        "source_cost": "{2}{G}",
+        "whole_clauses": [
+          "Domain \u2014 Matca Rioters's power and toughness are each equal to the number of basic land types among lands you control."
+        ],
+        "model": "actual_controlled_basic_land_type_union_with_whole_Domain_riders"
+      },
+      "oracle_text": "Domain \u2014 Matca Rioters's power and toughness are each equal to the number of basic land types among lands you control.",
+      "variants": [
+        "transition_0",
+        "five_0",
+        "zero_0",
+        "duplicate_0",
+        "opposing_only_0",
+        "combat_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "transition_1",
+        "five_1",
+        "zero_1",
+        "duplicate_1",
+        "opposing_only_1",
+        "combat_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

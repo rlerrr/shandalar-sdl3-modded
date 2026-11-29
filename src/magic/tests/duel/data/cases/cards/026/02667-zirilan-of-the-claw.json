@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 2667,
+  "card": "Zirilan of the Claw",
+  "recipes": [
+    {
+      "family": "activated_library_searches",
+      "version": 2,
+      "params": {
+        "csvid": 2667,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "oracle_text": "{1}{R}{R}, {T}: Search your library for a Dragon permanent card, put that card onto the battlefield, then shuffle. That Dragon gains haste until end of turn. Exile it at the beginning of the next end step.",
+        "keywords": []
+      },
+      "oracle_text": "{1}{R}{R}, {T}: Search your library for a Dragon permanent card, put that card onto the battlefield, then shuffle. That Dragon gains haste until end of turn. Exile it at the beginning of the next end step.",
+      "variants": [
+        "dragon_haste_0",
+        "dragon_haste_1",
+        "fail_to_find_0",
+        "fail_to_find_1",
+        "fresh_0",
+        "fresh_1",
+        "short_0",
+        "short_1",
+        "offturn_0",
+        "offturn_1"
+      ]
+    }
+  ]
+}

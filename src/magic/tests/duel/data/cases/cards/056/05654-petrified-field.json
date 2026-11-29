@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 5654,
+  "card": "Petrified Field",
+  "recipes": [
+    {
+      "family": "activated_graveyard_retrieval",
+      "version": 2,
+      "params": {
+        "csvid": 5654,
+        "printed_cost": null,
+        "ability": "{T}: Add {C}.\n{T}, Sacrifice this land: Return target land card from your graveyard to your hand.",
+        "keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Return target land card from your graveyard to your hand.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "return_0",
+        "return_1",
+        "wrong_type_mana_0",
+        "wrong_type_mana_1"
+      ]
+    }
+  ]
+}

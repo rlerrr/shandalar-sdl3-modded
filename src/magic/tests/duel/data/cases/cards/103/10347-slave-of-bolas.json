@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Slave of Bolas",
+  "csvid": 10347,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10347,
+        "source_cost": "{3}{U/R}{B}",
+        "whole_clauses": [
+          "Gain control of target creature. Untap that creature. It gains haste until end of turn. Sacrifice it at the beginning of the next end step."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "Gain control of target creature. Untap that creature. It gains haste until end of turn. Sacrifice it at the beginning of the next end step.",
+      "variants": [
+        "blue_hybrid_0",
+        "red_hybrid_0",
+        "own_target_0",
+        "hexproof_0",
+        "protected_red_0",
+        "short_generic_0",
+        "short_black_0",
+        "target_bounced_0",
+        "countered_0",
+        "owner_bounce_0",
+        "replay_0",
+        "red_hybrid_1",
+        "own_target_1",
+        "hexproof_1",
+        "protected_red_1",
+        "short_generic_1",
+        "short_black_1",
+        "target_bounced_1",
+        "countered_1",
+        "owner_bounce_1",
+        "replay_1",
+        "blue_hybrid_1"
+      ]
+    }
+  ]
+}

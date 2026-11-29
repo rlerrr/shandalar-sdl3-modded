@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Consuming Fervor",
+  "csvid": 16874,
+  "recipes": [
+    {
+      "family": "aura_damage_and_lifecycle_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16874,
+        "printed_cost": "{R}",
+        "model": "pump_and_granted_host_controller_upkeep_minus1"
+      },
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "remove_aura_0",
+        "leave_host_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "first_upkeep_0",
+        "foreign_upkeep_0",
+        "opposing_upkeep_0",
+        "two_upkeeps_0",
+        "remove_keeps_counters_0",
+        "lethal_boundary_0",
+        "own_1",
+        "foreign_1",
+        "remove_aura_1",
+        "leave_host_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "first_upkeep_1",
+        "foreign_upkeep_1",
+        "opposing_upkeep_1",
+        "two_upkeeps_1",
+        "remove_keeps_counters_1",
+        "lethal_boundary_1"
+      ],
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 and has \"At the beginning of your upkeep, put a -1/-1 counter on this creature.\""
+    }
+  ]
+}

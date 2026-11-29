@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Forgotten Ancient",
+  "csvid": 6530,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6530,
+        "mana_cost": "{3}{G}"
+      },
+      "oracle_text": "Whenever a player casts a spell, you may put a +1/+1 counter on this creature.\nAt the beginning of your upkeep, you may move any number of +1/+1 counters from this creature onto other creatures.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_spell_0",
+        "opponent_spell_1",
+        "move_own_0",
+        "move_own_1",
+        "move_foreign_0",
+        "move_foreign_1",
+        "decline_0"
+      ]
+    }
+  ]
+}

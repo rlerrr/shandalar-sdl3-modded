@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Necromancer's Magemark",
+  "csvid": 8093,
+  "recipes": [
+    {
+      "family": "attachment_team_modifiers",
+      "version": 2,
+      "params": {
+        "csvid": 8093,
+        "printed_cost": "{2}{B}",
+        "model": "would_die_replacement"
+      },
+      "variants": [
+        "would_die_replacement_0",
+        "would_die_replacement_1",
+        "cast_only_0",
+        "cast_only_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "bare_die_0",
+        "bare_die_1",
+        "foreign_die_0",
+        "foreign_die_1",
+        "other_enchanted_0",
+        "other_enchanted_1",
+        "exile_host_0",
+        "exile_host_1",
+        "equipment_not_aura_0",
+        "equipment_not_aura_1"
+      ],
+      "oracle_text": "Enchant creature\nCreatures you control that are enchanted get +1/+1.\nIf a creature you control that's enchanted would die, return it to its owner's hand instead."
+    }
+  ]
+}

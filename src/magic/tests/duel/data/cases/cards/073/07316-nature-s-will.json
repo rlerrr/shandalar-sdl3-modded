@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Nature's Will",
+  "csvid": 7316,
+  "recipes": [
+    {
+      "family": "combat_damage_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7316,
+        "cost": [
+          2,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Whenever one or more creatures you control deal combat damage to a player, tap all lands that player controls and untap all lands you control.",
+      "variants": [
+        "own_hit_0",
+        "own_hit_1",
+        "multiple_0",
+        "multiple_1",
+        "blocked_0",
+        "blocked_1",
+        "opposing_hit_0",
+        "opposing_hit_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

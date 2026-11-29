@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Faith of the Devoted",
+  "csvid": 16905,
+  "recipes": [
+    {
+      "family": "discard_event_payoff_riders",
+      "version": 2,
+      "params": {
+        "csvid": 16905,
+        "mana_cost": "{2}{B}"
+      },
+      "oracle_text": "Whenever you cycle or discard a card, you may pay {1}. If you do, each opponent loses 2 life and you gain 2 life.",
+      "variants": [
+        "cycle_pay_0",
+        "cycle_pay_1",
+        "discard_pay_0",
+        "discard_pay_1",
+        "one_budget_two_0",
+        "one_budget_two_1",
+        "no_budget_0",
+        "no_budget_1",
+        "opponent_cycle_0",
+        "opponent_cycle_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Solar Tide",
+  "csvid": 6786,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6786,
+        "source_cost": "{4}{W}{W}",
+        "entwine_cost": {
+          "kind": "sacrifice",
+          "card_type": "Land",
+          "count": 2
+        },
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy all creatures with power 2 or less.",
+          "• Destroy all creatures with power 3 or greater.",
+          "Entwine—Sacrifice two lands. (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Choose one —\n• Destroy all creatures with power 2 or less.\n• Destroy all creatures with power 3 or greater.\nEntwine—Sacrifice two lands. (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "small_0",
+        "small_1",
+        "large_0",
+        "large_1",
+        "both_0",
+        "both_1",
+        "power_changed_0",
+        "power_changed_1",
+        "lands_short_0",
+        "lands_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

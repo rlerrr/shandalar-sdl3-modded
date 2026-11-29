@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "card": "Borrowed Malevolence",
+  "csvid": 16043,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 16043,
+        "source_cost": "{B}",
+        "whole_clauses": [
+          "Escalate {2} (Pay this cost for each mode chosen beyond the first.)",
+          "Choose one or both —",
+          "• Target creature gets +1/+1 until end of turn.",
+          "• Target creature gets -1/-1 until end of turn."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Escalate {2} (Pay this cost for each mode chosen beyond the first.)\nChoose one or both —\n• Target creature gets +1/+1 until end of turn.\n• Target creature gets -1/-1 until end of turn.",
+      "variants": [
+        "plus_0",
+        "plus_1",
+        "minus_0",
+        "minus_1",
+        "both_0",
+        "both_1",
+        "same_0",
+        "same_1",
+        "lethal_0",
+        "lethal_1",
+        "lost_minus_0",
+        "lost_minus_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 10803,
+  "card": "Nemesis Trap",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 10803,
+        "printed_cost": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "If a white creature is attacking, you may pay {B}{B} rather than pay this spell's mana cost.\nExile target attacking creature. Create a token that's a copy of that creature. Exile it at the beginning of the next end step.",
+        "keywords": []
+      },
+      "oracle_text": "If a white creature is attacking, you may pay {B}{B} rather than pay this spell's mana cost.\nExile target attacking creature. Create a token that's a copy of that creature. Exile it at the beginning of the next end step.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "nonwhite_attacker_0",
+        "nonwhite_attacker_1",
+        "copy_block_0",
+        "copy_block_1",
+        "cleanup_0",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

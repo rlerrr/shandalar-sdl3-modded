@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Paradoxical Outcome",
+  "csvid": 16476,
+  "recipes": [
+    {
+      "family": "targeted_permanent_return_spells",
+      "version": 2,
+      "params": {
+        "csvid": 16476,
+        "source_cost": "{3}{U}",
+        "whole_clauses": [
+          "Return any number of target nonland, nontoken permanents you control to their owners' hands. Draw a card for each card returned to your hand this way."
+        ],
+        "model": "typed_target_return_to_owner_with_independent_cost_and_full_riders"
+      },
+      "oracle_text": "Return any number of target nonland, nontoken permanents you control to their owners' hands. Draw a card for each card returned to your hand this way.",
+      "variants": [
+        "two_0",
+        "two_1",
+        "one_0",
+        "one_1",
+        "zero_0",
+        "zero_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "token_scope_0",
+        "token_scope_1",
+        "lost_one_0",
+        "lost_one_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

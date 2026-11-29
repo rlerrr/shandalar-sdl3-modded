@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Notorious Throng",
+  "csvid": 9399,
+  "recipes": [
+    {
+      "family": "combat_history_cast_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9399,
+        "mana_cost": "{3}{U}",
+        "mechanism": "prowl",
+        "printed_type": "Kindred Sorcery — Rogue"
+      },
+      "oracle_text": "Prowl {5}{U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nCreate X 1/1 black Faerie Rogue creature tokens with flying, where X is the damage dealt to your opponents this turn. If this spell's prowl cost was paid, take an extra turn after this one.",
+      "variants": [
+        "prowl_0",
+        "prowl_1",
+        "normal_choice_0",
+        "normal_choice_1",
+        "noncombat_add_0",
+        "noncombat_add_1",
+        "damage_only_0",
+        "damage_only_1",
+        "zero_0",
+        "zero_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

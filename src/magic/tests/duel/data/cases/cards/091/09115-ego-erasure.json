@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Ego Erasure",
+  "csvid": 9115,
+  "recipes": [
+    {
+      "family": "changeling_type_layer_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9115,
+        "source_cost": "{2}{U}",
+        "whole_clauses": [
+          "Changeling (This card is every creature type.)",
+          "Creatures target player controls get -2/-0 and lose all creature types until end of turn."
+        ],
+        "model": "real_paid_changeling_and_type_layer_riders"
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\nCreatures target player controls get -2/-0 and lose all creature types until end of turn.",
+      "variants": [
+        "enemy_team_0",
+        "own_team_0",
+        "changeling_team_0",
+        "later_entry_0",
+        "combat_0",
+        "empty_team_0",
+        "countered_0",
+        "short_0",
+        "replay_0",
+        "enemy_team_1",
+        "own_team_1",
+        "changeling_team_1",
+        "later_entry_1",
+        "combat_1",
+        "empty_team_1",
+        "countered_1",
+        "short_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

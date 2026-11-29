@@ -1,0 +1,831 @@
+{
+  "sources": {
+    "Bellowing Saddlebrute": {
+      "oracle": {
+        "oracle_id": "e1e5ad8c-d425-44ad-a8f6-e9290667f6f5",
+        "name": "Bellowing Saddlebrute",
+        "oracle_text": "Raid — When this creature enters, you lose 4 life unless you attacked this turn.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Orc Warrior",
+        "power": "4",
+        "toughness": "5",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/64/bellowing-saddlebrute?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14227,
+        "iid": 968,
+        "name": "Bellowing Saddlebrute",
+        "handler": "manalinkeh_card_bellowing_saddlebrute",
+        "kind": "card"
+      }
+    },
+    "Howl of the Horde": {
+      "oracle": {
+        "oracle_id": "76d9c310-9d06-43e8-87a9-fb03318a6cb8",
+        "name": "Howl of the Horde",
+        "oracle_text": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\nRaid — If you attacked this turn, when you next cast an instant or sorcery spell this turn, copy that spell an additional time. You may choose new targets for the copy.",
+        "mana_cost": "{2}{R}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/112/howl-of-the-horde?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14290,
+        "iid": 4679,
+        "name": "Howl of the Horde",
+        "handler": "manalinkeh_card_howl_of_the_horde",
+        "kind": "card"
+      }
+    },
+    "War-Name Aspirant": {
+      "oracle": {
+        "oracle_id": "448c84f9-712b-4970-8719-2ab9c2a59d20",
+        "name": "War-Name Aspirant",
+        "oracle_text": "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn.\nThis creature can't be blocked by creatures with power 1 or less.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/126/war-name-aspirant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14426,
+        "iid": 10812,
+        "name": "War-Name Aspirant",
+        "handler": "manalinkeh_card_war_name_aspirant",
+        "kind": "card"
+      }
+    },
+    "Knowledge Exploitation": {
+      "oracle": {
+        "oracle_id": "61ad3299-474a-400f-a1c1-b86024aca3e8",
+        "name": "Knowledge Exploitation",
+        "oracle_text": "Prowl {3}{U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nSearch target opponent's library for an instant or sorcery card. You may cast that card without paying its mana cost. Then that player shuffles.",
+        "mana_cost": "{5}{U}{U}",
+        "type_line": "Kindred Sorcery — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/38/knowledge-exploitation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9375,
+        "iid": 5335,
+        "name": "Knowledge Exploitation",
+        "handler": "manalinkeh_card_knowledge_exploitation",
+        "kind": "card"
+      }
+    },
+    "Morsel Theft": {
+      "oracle": {
+        "oracle_id": "b58878ce-dd5a-4c43-882c-639de4f4a111",
+        "name": "Morsel Theft",
+        "oracle_text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nTarget player loses 3 life and you gain 3 life. If this spell's prowl cost was paid, draw a card.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Kindred Sorcery — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/68/morsel-theft?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9388,
+        "iid": 6328,
+        "name": "Morsel Theft",
+        "handler": "manalinkeh_card_morsel_theft",
+        "kind": "card"
+      }
+    },
+    "Noggin Whack": {
+      "oracle": {
+        "oracle_id": "c637fedc-b7b9-4da8-bab4-0488e7c1fac1",
+        "name": "Noggin Whack",
+        "oracle_text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nTarget player reveals three cards from their hand. You choose two of them. That player discards those cards.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Kindred Sorcery — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/70/noggin-whack?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9398,
+        "iid": 6675,
+        "name": "Noggin Whack",
+        "handler": "manalinkeh_card_noggin_whack",
+        "kind": "card"
+      }
+    },
+    "Notorious Throng": {
+      "oracle": {
+        "oracle_id": "b1461f2a-2f12-49ae-8821-d934dddcb567",
+        "name": "Notorious Throng",
+        "oracle_text": "Prowl {5}{U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nCreate X 1/1 black Faerie Rogue creature tokens with flying, where X is the damage dealt to your opponents this turn. If this spell's prowl cost was paid, take an extra turn after this one.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Kindred Sorcery — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/znc/33/notorious-throng?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9399,
+        "iid": 6693,
+        "name": "Notorious Throng",
+        "handler": "manalinkeh_card_notorious_throng",
+        "kind": "card"
+      }
+    },
+    "Stinkdrinker Bandit": {
+      "oracle": {
+        "oracle_id": "dadae60e-b91e-435f-85e0-518dfa419530",
+        "name": "Stinkdrinker Bandit",
+        "oracle_text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Goblin or Rogue.)\nWhenever a Rogue you control attacks and isn't blocked, it gets +2/+1 until end of turn.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Creature — Goblin Rogue",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/znc/55/stinkdrinker-bandit?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9438,
+        "iid": 9359,
+        "name": "Stinkdrinker Bandit",
+        "handler": "manalinkeh_card_stinkdrinker_bandit",
+        "kind": "card"
+      }
+    },
+    "Mardu Heart-Piercer": {
+      "oracle": {
+        "oracle_id": "e4b15cba-9cd7-422d-9ca6-39243bf67dca",
+        "name": "Mardu Heart-Piercer",
+        "oracle_text": "Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target.",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Human Archer",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/116/mardu-heart-piercer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14319,
+        "iid": 5891,
+        "name": "Mardu Heart-Piercer",
+        "handler": "manalinkeh_card_mardu_heart_piercer",
+        "kind": "card"
+      }
+    },
+    "Mardu Hordechief": {
+      "oracle": {
+        "oracle_id": "f9ea5b9e-a23d-48cf-8601-56e79ca844f9",
+        "name": "Mardu Hordechief",
+        "oracle_text": "Raid — When this creature enters, if you attacked this turn, create a 1/1 white Warrior creature token.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/17/mardu-hordechief?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14320,
+        "iid": 5892,
+        "name": "Mardu Hordechief",
+        "handler": "manalinkeh_card_mardu_hordechief",
+        "kind": "card"
+      }
+    },
+    "Mardu Skullhunter": {
+      "oracle": {
+        "oracle_id": "2a87e3a9-10e3-4b00-aeb9-d3336b2fa3b3",
+        "name": "Mardu Skullhunter",
+        "oracle_text": "This creature enters tapped.\nRaid — When this creature enters, if you attacked this turn, target opponent discards a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "1",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/78/mardu-skullhunter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14322,
+        "iid": 5894,
+        "name": "Mardu Skullhunter",
+        "handler": "manalinkeh_card_mardu_skullhunter",
+        "kind": "card"
+      }
+    },
+    "Storm Fleet Pyromancer": {
+      "oracle": {
+        "oracle_id": "866586f4-ad97-44fa-a110-6a7a3cb3591b",
+        "name": "Storm Fleet Pyromancer",
+        "oracle_text": "Raid — When this creature enters, if you attacked this turn, this creature deals 2 damage to any target.",
+        "mana_cost": "{4}{R}",
+        "type_line": "Creature — Human Pirate Wizard",
+        "power": "3",
+        "toughness": "2",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2x2/126/storm-fleet-pyromancer?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17548,
+        "iid": 17645,
+        "name": "Storm Fleet Pyromancer",
+        "handler": "manalinkeh_card_mardu_heart_piercer",
+        "kind": "card"
+      }
+    },
+    "Thieves' Fortune": {
+      "oracle": {
+        "oracle_id": "e0bffcf3-8d34-461b-a1e4-ae47c1e7b19e",
+        "name": "Thieves' Fortune",
+        "oracle_text": "Prowl {U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nLook at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Kindred Instant — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mor/54/thieves-fortune?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9448,
+        "iid": 9885,
+        "name": "Thieves' Fortune",
+        "handler": "manalinkeh_card_thieves_fortune",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Armored Cancrix": {
+      "oracle": {
+        "oracle_id": "445bb343-9758-459b-970f-47f1705f1e55",
+        "name": "Armored Cancrix",
+        "oracle_text": "",
+        "mana_cost": "{4}{U}",
+        "type_line": "Creature — Crab",
+        "power": "2",
+        "toughness": "5",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m14/44/armored-cancrix?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11091,
+        "iid": 610,
+        "name": "Armored Cancrix",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Phyrexian Walker": {
+      "oracle": {
+        "oracle_id": "7af75024-6c9b-4844-aeb6-81de25464822",
+        "name": "Phyrexian Walker",
+        "oracle_text": "",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Phyrexian Construct",
+        "power": "0",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vis/152/phyrexian-walker?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1317,
+        "iid": 7191,
+        "name": "Phyrexian Walker",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Raging Goblin": {
+      "oracle": {
+        "oracle_id": "30997b43-fc13-41d3-8064-1ccc2cb6fd2b",
+        "name": "Raging Goblin",
+        "oracle_text": "Haste (This creature can attack and {T} as soon as it comes under your control.)",
+        "mana_cost": "{R}",
+        "type_line": "Creature — Goblin Berserker",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [
+          "Haste"
+        ],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/oana/43/raging-goblin?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1122,
+        "iid": 7591,
+        "name": "Raging Goblin",
+        "handler": "manalinkeh_card_ambush_party",
+        "kind": "card"
+      }
+    },
+    "Rathi Trapper": {
+      "oracle": {
+        "oracle_id": "0920d6aa-eab7-4116-b2f8-b13080d5d7e3",
+        "name": "Rathi Trapper",
+        "oracle_text": "{B}, {T}: Tap target creature.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Human Rebel Rogue",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tsr/133/rathi-trapper?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8829,
+        "iid": 7682,
+        "name": "Rathi Trapper",
+        "handler": "manalinkeh_card_rathi_trapper",
+        "kind": "card"
+      }
+    },
+    "Reach Through Mists": {
+      "oracle": {
+        "oracle_id": "c81ca8ff-92f3-481e-82f7-0673b6c74ea0",
+        "name": "Reach Through Mists",
+        "oracle_text": "Draw a card.",
+        "mana_cost": "{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/7/reach-through-mists?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7353,
+        "iid": 7720,
+        "name": "Reach Through Mists",
+        "handler": "manalinkeh_card_reach_through_mists",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    }
+  },
+  "native_tokens": {
+    "Faerie Rogue": {
+      "registry": {
+        "csvid": 18736,
+        "iid": 3245,
+        "name": "Faerie Rogue",
+        "handler": "card_dummy",
+        "kind": "card"
+      },
+      "producer_oracle": {
+        "oracle_id": "b1461f2a-2f12-49ae-8821-d934dddcb567",
+        "name": "Notorious Throng",
+        "oracle_text": "Prowl {5}{U} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nCreate X 1/1 black Faerie Rogue creature tokens with flying, where X is the damage dealt to your opponents this turn. If this spell's prowl cost was paid, take an extra turn after this one.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Kindred Sorcery — Rogue",
+        "keywords": [
+          "Prowl"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/znc/33/notorious-throng?utm_source=api"
+      },
+      "derived_expectations": {
+        "csvid": 18736,
+        "power": 1,
+        "toughness": 1,
+        "color": 2,
+        "artifact": 0,
+        "token": 1
+      }
+    },
+    "Warrior": {
+      "registry": {
+        "csvid": 18852,
+        "iid": 10838,
+        "name": "Warrior",
+        "handler": "manalinkeh_card_rhino_token",
+        "kind": "card"
+      },
+      "producer_oracle": {
+        "oracle_id": "f9ea5b9e-a23d-48cf-8601-56e79ca844f9",
+        "name": "Mardu Hordechief",
+        "oracle_text": "Raid — When this creature enters, if you attacked this turn, create a 1/1 white Warrior creature token.",
+        "mana_cost": "{2}{W}",
+        "type_line": "Creature — Human Warrior",
+        "power": "2",
+        "toughness": "3",
+        "keywords": [
+          "Raid"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ktk/17/mardu-hordechief?utm_source=api"
+      },
+      "derived_expectations": {
+        "csvid": 18852,
+        "power": 1,
+        "toughness": 1,
+        "color": 32,
+        "artifact": 0,
+        "token": 1
+      }
+    }
+  }
+}

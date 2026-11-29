@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "card": "Llanowar Reborn",
+  "csvid": 8962,
+  "recipes": [
+    {
+      "family": "graft_counter_transfer_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 8962,
+        "printed_cost": "",
+        "whole_clauses": [
+          "This land enters tapped.",
+          "{T}: Add {G}.",
+          "Graft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)"
+        ],
+        "graft": 1,
+        "control_model": "paid_entry_and_real_graft_transfer"
+      },
+      "oracle_text": "This land enters tapped.\n{T}: Add {G}.\nGraft 1 (This land enters with a +1/+1 counter on it. Whenever a creature enters, you may move a +1/+1 counter from this land onto it.)",
+      "variants": [
+        "paid_entry_transfer_0",
+        "green_mana_0",
+        "decline_0",
+        "noncreature_0",
+        "exhaustion_0",
+        "source_bounced_before_entry_0",
+        "replay_transfer_0",
+        "cleanup_keeps_counters_0",
+        "land_limit_0"
+      ]
+    }
+  ]
+}

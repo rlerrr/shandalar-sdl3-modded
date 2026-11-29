@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Debtor's Pulpit",
+  "csvid": 12922,
+  "recipes": [
+    {
+      "family": "aura_granted_tap_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 12922,
+        "printed_cost": "{4}{W}",
+        "model": "land_tap_target_creature_tapped"
+      },
+      "variants": [
+        "paid_0",
+        "foreign_attachment_0",
+        "remove_aura_0",
+        "host_leaves_0",
+        "countered_0",
+        "source_short_0",
+        "replay_0",
+        "already_tapped_0",
+        "untap_repeat_0",
+        "own_creature_0",
+        "target_leaves_0",
+        "paid_1",
+        "foreign_attachment_1",
+        "remove_aura_1",
+        "host_leaves_1",
+        "countered_1",
+        "source_short_1",
+        "replay_1",
+        "already_tapped_1",
+        "untap_repeat_1",
+        "own_creature_1",
+        "target_leaves_1"
+      ],
+      "oracle_text": "Enchant land\nEnchanted land has \"{T}: Tap target creature.\""
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "csvid": 16229,
+  "card": "Vexing Scuttler",
+  "recipes": [
+    {
+      "family": "sacrifice_reduced_creature_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16229,
+        "model": "emerge",
+        "printed_cost": "{8}",
+        "base": [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "emerge_cost": "{6}{U}",
+        "emerge_payment": [
+          6,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "offering_subtype": null,
+        "oracle_text": "Emerge {6}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may return target instant or sorcery card from your graveyard to your hand.",
+        "power": 4,
+        "toughness": 5,
+        "keywords": [
+          "Emerge"
+        ]
+      },
+      "oracle_text": "Emerge {6}{U} (You may cast this spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhen you cast this spell, you may return target instant or sorcery card from your graveyard to your hand.",
+      "variants": [
+        "alternate_0",
+        "base_0",
+        "decline_0",
+        "short_0",
+        "wrong_color_0",
+        "floor_0",
+        "zero_payer_0",
+        "foe_payer_0",
+        "wrong_type_0",
+        "counter_0",
+        "put_not_cast_0",
+        "base_1",
+        "sorcery_0",
+        "return_decline_0",
+        "foe_only_0",
+        "type_only_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Primal Command",
+  "csvid": 9237,
+  "recipes": [
+    {
+      "family": "modal_selected_effect_sets",
+      "version": 2,
+      "params": {
+        "csvid": 9237,
+        "source_cost": "{3}{G}{G}",
+        "whole_clauses": [
+          "Choose two —",
+          "• Target player gains 7 life.",
+          "• Put target noncreature permanent on top of its owner's library.",
+          "• Target player shuffles their graveyard into their library.",
+          "• Search your library for a creature card, reveal it, put it into your hand, then shuffle."
+        ],
+        "model": "nonrepeating_selected_modes_typed_extra_costs"
+      },
+      "oracle_text": "Choose two —\n• Target player gains 7 life.\n• Put target noncreature permanent on top of its owner's library.\n• Target player shuffles their graveyard into their library.\n• Search your library for a creature card, reveal it, put it into your hand, then shuffle.",
+      "variants": [
+        "pair01_0",
+        "pair01_1",
+        "pair02_0",
+        "pair02_1",
+        "pair03_0",
+        "pair12_0",
+        "pair12_1",
+        "pair13_0",
+        "pair23_0",
+        "lost_only_target_0",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "card": "Cognivore",
+  "csvid": 5521,
+  "recipes": [
+    {
+      "family": "resource_defined_creature_size",
+      "version": 2,
+      "params": {
+        "csvid": 5521,
+        "printed_cost": "{6}{U}{U}",
+        "whole_clauses": [
+          "Flying",
+          "Cognivore's power and toughness are each equal to the number of instant cards in all graveyards."
+        ],
+        "effect": "all_instant_graves",
+        "printed_keywords": [
+          "Flying"
+        ]
+      },
+      "oracle_text": "Flying\nCognivore's power and toughness are each equal to the number of instant cards in all graveyards.",
+      "variants": [
+        "size_control_0",
+        "size_control_1",
+        "flying_attack_0",
+        "flying_attack_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "short_generic_0",
+        "short_generic_1",
+        "countered_0",
+        "countered_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "counter_cleanup_0",
+        "counter_cleanup_1",
+        "pump_expiry_0",
+        "pump_expiry_1",
+        "counter_resource_change_0",
+        "counter_resource_change_1",
+        "pump_resource_change_0",
+        "pump_resource_change_1",
+        "pending_resource_added_0",
+        "pending_resource_added_1",
+        "blocked_0",
+        "blocked_1",
+        "fresh_attack_denied_0",
+        "fresh_attack_denied_1",
+        "control_changed_0",
+        "control_changed_1",
+        "control_returned_0",
+        "control_returned_1",
+        "recovery_0",
+        "recovery_1",
+        "zero_0",
+        "zero_1",
+        "one_0",
+        "one_1",
+        "many_0",
+        "many_1",
+        "foreign_only_0",
+        "foreign_only_1",
+        "wrong_type_only_0",
+        "wrong_type_only_1",
+        "count_not_mv_0",
+        "count_not_mv_1",
+        "resource_added_0",
+        "resource_added_1",
+        "foreign_added_0",
+        "foreign_added_1",
+        "foreign_removed_0",
+        "foreign_removed_1",
+        "both_graves_exiled_0",
+        "both_graves_exiled_1",
+        "own_removed_0",
+        "own_removed_1"
+      ]
+    }
+  ]
+}

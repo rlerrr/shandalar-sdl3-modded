@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "card": "Necroskitter",
+  "csvid": 9829,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 9829,
+        "source_cost": "{1}{B}{B}",
+        "whole_clauses": [
+          "Wither (This deals damage to creatures in the form of -1/-1 counters.)",
+          "Whenever a creature an opponent controls with a -1/-1 counter on it dies, you may return that card to the battlefield under your control."
+        ],
+        "model": "whole_pinned_marked_death_zone_lifecycle"
+      },
+      "oracle_text": "Wither (This deals damage to creatures in the form of -1/-1 counters.)\nWhenever a creature an opponent controls with a -1/-1 counter on it dies, you may return that card to the battlefield under your control.",
+      "variants": [
+        "wither_0",
+        "wither_1",
+        "foreign_counter_0",
+        "foreign_counter_1",
+        "own_counter_0",
+        "own_counter_1",
+        "decline_0",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

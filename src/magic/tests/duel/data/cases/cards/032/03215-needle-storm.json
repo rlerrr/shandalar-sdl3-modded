@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Needle Storm",
+  "csvid": 3215,
+  "recipes": [
+    {
+      "family": "fixed_cost_mass_damage",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 3215,
+        "kind": "flying",
+        "mana": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "instant": false,
+        "clauses": [
+          "Needle Storm deals 4 damage to each creature with flying."
+        ]
+      },
+      "oracle_text": "Needle Storm deals 4 damage to each creature with flying.",
+      "variants": [
+        "mixed_0",
+        "mixed_1",
+        "empty_0",
+        "empty_1",
+        "own_only_0",
+        "own_only_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "unfunded_0",
+        "unfunded_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "countered_0",
+        "countered_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "guarded_0",
+        "guarded_1",
+        "other_zones_0",
+        "other_zones_1",
+        "ground_only_0",
+        "ground_only_1",
+        "flyers_only_0",
+        "flyers_only_1"
+      ]
+    }
+  ]
+}

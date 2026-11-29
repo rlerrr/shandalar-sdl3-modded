@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "card": "Arc Trail",
+  "csvid": 11198,
+  "recipes": [
+    {
+      "family": "fixed_multi_recipient_damage_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 11198,
+        "kind": "two_any",
+        "printed_cost": "{1}{R}",
+        "printed_type": "Sorcery",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "amounts": [
+          2,
+          1
+        ],
+        "recipient_roles": [
+          "any",
+          "any"
+        ],
+        "mandatory_target_count": 2,
+        "distinct_targets": true,
+        "clauses": [
+          "Arc Trail deals 2 damage to any target and 1 damage to any other target."
+        ]
+      },
+      "oracle_text": "Arc Trail deals 2 damage to any target and 1 damage to any other target.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "creature_removed_0",
+        "creature_hexproof_0",
+        "player_shroud_0",
+        "prevention_0",
+        "own_creature_0",
+        "foreign_0",
+        "indestructible_0",
+        "cleanup_0",
+        "combat_0",
+        "replay_0",
+        "two_players_0",
+        "two_creatures_0",
+        "second_removed_0",
+        "walker_0",
+        "all_illegal_0"
+      ]
+    }
+  ]
+}

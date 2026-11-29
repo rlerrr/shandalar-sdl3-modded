@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "csvid": 10599,
+  "card": "Luminarch Ascension",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 10599,
+        "printed_cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "At the beginning of each opponent's end step, if you didn't lose life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)\n{1}{W}: Create a 4/4 white Angel creature token with flying. Activate only if this enchantment has four or more quest counters on it.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each opponent's end step, if you didn't lose life this turn, you may put a quest counter on this enchantment. (Damage causes loss of life.)\n{1}{W}: Create a 4/4 white Angel creature token with flying. Activate only if this enchantment has four or more quest counters on it.",
+      "variants": [
+        "four_and_flight_0",
+        "four_and_flight_1",
+        "loss_0",
+        "loss_1",
+        "three_denied_0",
+        "three_denied_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

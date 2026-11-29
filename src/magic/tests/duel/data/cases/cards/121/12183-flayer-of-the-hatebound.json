@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Flayer of the Hatebound",
+  "csvid": 12183,
+  "recipes": [
+    {
+      "family": "persist_undying_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 12183,
+        "mana_cost": "{5}{R}",
+        "printed_type": "Creature — Devil",
+        "mechanism": "undying_own_grave_entry_power_damage"
+      },
+      "oracle_text": "Undying (When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)\nWhenever this creature or another creature enters from your graveyard, that creature deals damage equal to its power to any target.",
+      "variants": [
+        "undying_damage_0",
+        "undying_damage_1",
+        "second_death_0",
+        "second_death_1",
+        "counter_present_0",
+        "counter_present_1",
+        "counter_cleared_0",
+        "counter_cleared_1",
+        "bounce_no_death_0",
+        "bounce_no_death_1",
+        "exile_no_death_0",
+        "exile_no_death_1",
+        "next_turn_death_0",
+        "next_turn_death_1",
+        "reentry_0",
+        "reentry_1",
+        "replay_0",
+        "replay_1",
+        "short_source_fee_0",
+        "short_source_fee_1",
+        "countered_source_0",
+        "countered_source_1",
+        "owner_return_0",
+        "owner_return_1",
+        "other_creature_0",
+        "other_creature_1",
+        "other_noncreature_0",
+        "other_noncreature_1",
+        "ordinary_entry_0",
+        "ordinary_entry_1"
+      ]
+    }
+  ]
+}

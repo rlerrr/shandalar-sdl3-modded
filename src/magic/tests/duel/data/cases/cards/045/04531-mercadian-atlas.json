@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "csvid": 4531,
+  "card": "Mercadian Atlas",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 4531,
+        "printed_cost": "{5}",
+        "payment": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ability": "At the beginning of your end step, if you didn't play a land this turn, you may draw a card.",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of your end step, if you didn't play a land this turn, you may draw a card.",
+      "variants": [
+        "no_land_0",
+        "no_land_1",
+        "land_0",
+        "land_1",
+        "decline_0",
+        "opponent_end_0",
+        "opponent_end_1",
+        "next_turn_reset_0",
+        "next_turn_reset_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

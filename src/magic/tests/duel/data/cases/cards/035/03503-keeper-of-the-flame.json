@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Keeper of the Flame",
+  "csvid": 3503,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 3503,
+        "mana_cost": "{R}{R}"
+      },
+      "oracle_text": "{R}, {T}: Choose target opponent who has more life than you do as you activate this ability. This creature deals 2 damage to that player.",
+      "variants": [
+        "lower_0",
+        "lower_1",
+        "equal_0",
+        "equal_1",
+        "higher_0",
+        "higher_1",
+        "life_changes_0",
+        "life_changes_1",
+        "fresh_0",
+        "fresh_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

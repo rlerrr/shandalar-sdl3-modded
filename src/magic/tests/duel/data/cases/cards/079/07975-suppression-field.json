@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "csvid": 7975,
+  "card": "Suppression Field",
+  "recipes": [
+    {
+      "family": "activated_ability_fee_modifier_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7975,
+        "model": "bilateral_nonmana_plus2_mana_exempt",
+        "cost": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "oracle_text": "Activated abilities cost {2} more to activate unless they're mana abilities.",
+        "keywords": [],
+        "power": null,
+        "toughness": null
+      },
+      "oracle_text": "Activated abilities cost {2} more to activate unless they're mana abilities.",
+      "variants": [
+        "paid_0",
+        "existing_0",
+        "existing_1",
+        "new_0",
+        "new_1",
+        "opponent_0",
+        "opponent_1",
+        "short_0",
+        "short_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "artifact_0",
+        "artifact_1",
+        "enchantment_0",
+        "enchantment_1",
+        "zero_mana_0",
+        "colored_0",
+        "removed_0",
+        "removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "response_0",
+        "reanimated_0",
+        "stacked_0",
+        "combined_0",
+        "nonmana_0",
+        "loyalty_0",
+        "land_nonmana_0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 17339,
+  "card": "Admiral Beckett Brass",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 17339,
+        "printed_cost": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "Other Pirates you control get +1/+1.\nAt the beginning of your end step, gain control of target nonland permanent controlled by a player who was dealt combat damage by three or more Pirates this turn.",
+        "keywords": []
+      },
+      "oracle_text": "Other Pirates you control get +1/+1.\nAt the beginning of your end step, gain control of target nonland permanent controlled by a player who was dealt combat damage by three or more Pirates this turn.",
+      "variants": [
+        "three_pirates_0",
+        "three_pirates_1",
+        "two_pirates_0",
+        "two_pirates_1",
+        "land_only_0",
+        "land_only_1",
+        "lord_0",
+        "lord_1",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

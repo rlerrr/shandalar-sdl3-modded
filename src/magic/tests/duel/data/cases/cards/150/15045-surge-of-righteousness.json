@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Surge of Righteousness",
+  "csvid": 15045,
+  "recipes": [
+    {
+      "family": "conditional_creature_destruction_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 15045,
+        "kind": "red_black_combat",
+        "printed_cost": "{1}{W}",
+        "normal_mana": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "clauses": [
+          "Destroy target black or red creature that's attacking or blocking. You gain 2 life."
+        ]
+      },
+      "oracle_text": "Destroy target black or red creature that's attacking or blocking. You gain 2 life.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "foreign_0",
+        "replay_0",
+        "indestructible_0",
+        "black_attacker_0",
+        "blocking_0"
+      ]
+    }
+  ]
+}

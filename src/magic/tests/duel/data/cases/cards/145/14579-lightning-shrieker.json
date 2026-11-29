@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 14579,
+  "card": "Lightning Shrieker",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 14579,
+        "printed_cost": "{4}{R}",
+        "payment": [
+          4,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "Flying, trample, haste\nAt the beginning of the end step, this creature's owner shuffles it into their library.",
+        "keywords": [
+          "Flying",
+          "Haste",
+          "Trample"
+        ]
+      },
+      "oracle_text": "Flying, trample, haste\nAt the beginning of the end step, this creature's owner shuffles it into their library.",
+      "variants": [
+        "idle_0",
+        "idle_1",
+        "attack_0",
+        "attack_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "trample_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

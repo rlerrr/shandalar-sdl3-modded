@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "csvid": 4746,
+  "card": "Reverent Silence",
+  "recipes": [
+    {
+      "family": "alternate_payment_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 4746,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life.\nDestroy all enchantments.",
+        "keywords": []
+      },
+      "oracle_text": "If you control a Forest, rather than pay this spell's mana cost, you may have each other player gain 6 life.\nDestroy all enchantments.",
+      "variants": [
+        "alternative_0",
+        "alternative_1",
+        "paid_0",
+        "paid_1",
+        "dual_forest_0",
+        "dual_forest_1",
+        "wrong_owner_0",
+        "wrong_owner_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "csvid": 10256,
+  "card": "Deathbringer Thoctar",
+  "recipes": [
+    {
+      "family": "activated_damage_resource_costs",
+      "version": 2,
+      "params": {
+        "csvid": 10256,
+        "printed_cost": "{4}{B}{R}"
+      },
+      "oracle_text": "Whenever another creature dies, you may put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+      "variants": [
+        "own_death_0",
+        "foe_death_0",
+        "decline_0",
+        "noncreature_0",
+        "empty_0",
+        "countered_0",
+        "own_death_1",
+        "foe_death_1",
+        "noncreature_1",
+        "empty_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

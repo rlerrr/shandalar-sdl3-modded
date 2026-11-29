@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Soramaro, First to Dream",
+  "csvid": 7752,
+  "recipes": [
+    {
+      "family": "hand_counted_stat_effects",
+      "version": 2,
+      "params": {
+        "csvid": 7752,
+        "mana_cost": "{4}{U}{U}"
+      },
+      "oracle_text": "Flying\nSoramaro's power and toughness are each equal to the number of cards in your hand.\n{4}, Return a land you control to its owner's hand: Draw a card.",
+      "variants": [
+        "base_0",
+        "base_1",
+        "own_draw_0",
+        "own_draw_1",
+        "foe_draw_0",
+        "foe_draw_1",
+        "discard_0",
+        "discard_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "paid_return_0",
+        "paid_return_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "foe_only_land_0",
+        "foe_only_land_1",
+        "flying_ground_0",
+        "flying_ground_1",
+        "flying_reach_0",
+        "flying_reach_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "card": "Subterranean Tremors",
+  "csvid": 16538,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 16538,
+        "printed_cost": "{X}{R}",
+        "whole_clauses": [
+          "Subterranean Tremors deals X damage to each creature without flying. If X is 4 or more, destroy all artifacts. If X is 8 or more, create an 8/8 red Lizard creature token."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Subterranean Tremors deals X damage to each creature without flying. If X is 4 or more, destroy all artifacts. If X is 8 or more, create an 8/8 red Lizard creature token.",
+      "variants": [
+        "paid_x_0",
+        "eight_threshold_0",
+        "paid_x_1",
+        "eight_threshold_1",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "threshold_three_0",
+        "threshold_three_1",
+        "threshold_four_0",
+        "threshold_four_1",
+        "threshold_seven_0",
+        "threshold_seven_1",
+        "threshold_nine_0",
+        "threshold_nine_1"
+      ]
+    }
+  ]
+}

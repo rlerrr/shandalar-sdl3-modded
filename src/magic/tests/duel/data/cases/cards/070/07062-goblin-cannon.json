@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "card": "Goblin Cannon",
+  "csvid": 7062,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 7062
+      },
+      "oracle_text": "{2}: This artifact deals 1 damage to any target. Sacrifice this artifact.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "planeswalker_0",
+        "planeswalker_1",
+        "multiple_pending_0",
+        "multiple_pending_1",
+        "target_lost_0",
+        "target_lost_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

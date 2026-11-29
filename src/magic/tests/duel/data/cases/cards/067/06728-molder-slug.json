@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "csvid": 6728,
+  "card": "Molder Slug",
+  "recipes": [
+    {
+      "family": "upkeep_mandatory_payments",
+      "version": 2,
+      "params": {
+        "csvid": 6728,
+        "printed_cost": "{3}{G}{G}",
+        "keywords": []
+      },
+      "oracle_text": "At the beginning of each player's upkeep, that player sacrifices an artifact of their choice.",
+      "variants": [
+        "both_0",
+        "both_1",
+        "empty_0",
+        "empty_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Opal Champion",
+  "csvid": 4028,
+  "recipes": [
+    {
+      "family": "spellcast_enchantment_animation",
+      "version": 2,
+      "params": {
+        "csvid": 4028,
+        "predicate": "creature",
+        "power": 3,
+        "toughness": 3,
+        "subtype": "Knight",
+        "printed_mana_cost": "{2}{W}"
+      },
+      "oracle_text": "When an opponent casts a creature spell, if this permanent is an enchantment, it becomes a 3/3 Knight creature with first strike.",
+      "variants": [
+        "matched_0",
+        "matched_1",
+        "own_cast_0",
+        "own_cast_1",
+        "wrong_spell_0",
+        "wrong_spell_1",
+        "fresh_attack_0",
+        "fresh_attack_1",
+        "cleanup_0",
+        "cleanup_1",
+        "entry_control_0",
+        "entry_control_1",
+        "witness_countered_0",
+        "witness_countered_1",
+        "source_countered_0",
+        "source_countered_1",
+        "replay_0",
+        "replay_1",
+        "first_strike_0",
+        "first_strike_1"
+      ]
+    }
+  ]
+}

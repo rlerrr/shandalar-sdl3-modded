@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "card": "Spirit Away",
+  "csvid": 12475,
+  "recipes": [
+    {
+      "family": "aura_control_and_recipient_riders",
+      "version": 2,
+      "params": {
+        "csvid": 12475,
+        "printed_cost": "{5}{U}{U}",
+        "model": "continuous_control_plus2_stats_and_flying"
+      },
+      "variants": [
+        "steal_0",
+        "own_0",
+        "remove_aura_0",
+        "host_bounce_0",
+        "host_destroyed_0",
+        "countered_0",
+        "unfunded_0",
+        "short_0",
+        "wrong_color_0",
+        "lost_target_0",
+        "replay_0",
+        "ground_block_0",
+        "reach_block_0",
+        "flying_block_0",
+        "removed_flying_0",
+        "own_aged_attack_0",
+        "steal_1",
+        "own_1",
+        "remove_aura_1",
+        "host_bounce_1",
+        "host_destroyed_1",
+        "countered_1",
+        "unfunded_1",
+        "short_1",
+        "wrong_color_1",
+        "lost_target_1",
+        "replay_1",
+        "ground_block_1",
+        "reach_block_1",
+        "flying_block_1",
+        "removed_flying_1",
+        "own_aged_attack_1"
+      ],
+      "oracle_text": "Enchant creature\nYou control enchanted creature.\nEnchanted creature gets +2/+2 and has flying."
+    }
+  ]
+}

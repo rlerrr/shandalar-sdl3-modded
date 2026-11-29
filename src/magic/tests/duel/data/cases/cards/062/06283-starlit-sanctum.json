@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "csvid": 6283,
+  "card": "Starlit Sanctum",
+  "recipes": [
+    {
+      "family": "activated_life_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 6283,
+        "printed_cost": "",
+        "kind": "life_rider_6283"
+      },
+      "oracle_text": "{T}: Add {C}.\n{W}, {T}, Sacrifice a Cleric creature: You gain life equal to the sacrificed creature's toughness.\n{B}, {T}, Sacrifice a Cleric creature: Target player loses life equal to the sacrificed creature's power.",
+      "variants": [
+        "mana_0",
+        "gain_0",
+        "loss_0",
+        "own_loss_0",
+        "mana_1",
+        "gain_1",
+        "loss_1",
+        "own_loss_1"
+      ]
+    }
+  ]
+}

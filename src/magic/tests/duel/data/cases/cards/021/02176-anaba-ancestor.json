@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "card": "Anaba Ancestor",
+  "csvid": 2176,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2176,
+        "mana_cost": "{1}{R}"
+      },
+      "oracle_text": "{T}: Another target Minotaur creature gets +1/+1 until end of turn.",
+      "variants": [
+        "own_0",
+        "own_1",
+        "foreign_0",
+        "foreign_1",
+        "changeling_0",
+        "changeling_1",
+        "self_illegal_0",
+        "self_illegal_1",
+        "fresh_0",
+        "fresh_1"
+      ]
+    }
+  ]
+}

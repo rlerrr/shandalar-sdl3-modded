@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Chainbreaker",
+  "csvid": 9495,
+  "recipes": [
+    {
+      "family": "negative_counter_entry_activations",
+      "version": 2,
+      "params": {
+        "csvid": 9495,
+        "printed_cost": "{2}",
+        "whole_clauses": [
+          "This creature enters with two -1/-1 counters on it.",
+          "{3}, {T}: Remove a -1/-1 counter from target creature."
+        ],
+        "effect": "remove_target_minus",
+        "printed_keywords": []
+      },
+      "oracle_text": "This creature enters with two -1/-1 counters on it.\n{3}, {T}: Remove a -1/-1 counter from target creature.",
+      "variants": [
+        "paid_activate_0",
+        "paid_activate_1",
+        "entry_0",
+        "entry_1",
+        "insufficient_cast_0",
+        "insufficient_cast_1",
+        "countered_0",
+        "countered_1",
+        "removed_0",
+        "removed_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "tax_0",
+        "tax_1",
+        "ability_countered_0",
+        "ability_countered_1",
+        "source_removed_pending_0",
+        "source_removed_pending_1",
+        "fresh_denied_0",
+        "fresh_denied_1",
+        "repeat_0",
+        "repeat_1",
+        "foreign_counter_0",
+        "foreign_counter_1",
+        "counterless_target_0",
+        "counterless_target_1",
+        "insufficient_activation_0",
+        "insufficient_activation_1",
+        "target_lost_0",
+        "target_lost_1"
+      ]
+    }
+  ]
+}

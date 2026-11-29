@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "sources": {
+    "Blightning": {
+      "oracle": {
+        "oracle_id": "a6496440-dc0c-4d9b-bf37-f537b6f0187b",
+        "name": "Blightning",
+        "oracle_text": "Blightning deals 3 damage to target player or planeswalker. That player or that planeswalker's controller discards two cards.",
+        "mana_cost": "{1}{B}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/a25/198/blightning?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1337,
+        "iid": 1074,
+        "name": "Blightning",
+        "handler": "manalinkeh_card_blightning",
+        "kind": "card"
+      }
+    },
+    "Cabal Conditioning": {
+      "oracle": {
+        "oracle_id": "37a04d5a-9272-42bd-b448-c658375bbbc3",
+        "name": "Cabal Conditioning",
+        "oracle_text": "Any number of target players each discard a number of cards equal to the greatest mana value among permanents you control.",
+        "mana_cost": "{6}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 7.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/scg/56/cabal-conditioning?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6486,
+        "iid": 1425,
+        "name": "Cabal Conditioning",
+        "handler": "manalinkeh_card_cabal_conditioning",
+        "kind": "card"
+      }
+    },
+    "Mind Bomb": {
+      "oracle": {
+        "oracle_id": "fad1562d-0ab9-4a3f-b80a-476d8132f66d",
+        "name": "Mind Bomb",
+        "oracle_text": "Each player may discard up to three cards. Mind Bomb deals damage to each player equal to 3 minus the number of cards they discarded this way.",
+        "mana_cost": "{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/5ed/105/mind-bomb?utm_source=api"
+      },
+      "registry": {
+        "csvid": 346,
+        "iid": 6123,
+        "name": "Mind Bomb",
+        "handler": "manalinkeh_card_mind_bomb",
+        "kind": "card"
+      }
+    },
+    "Rakdos's Return": {
+      "oracle": {
+        "oracle_id": "52d1d575-3e7f-4df1-8c89-aee0cac03aca",
+        "name": "Rakdos's Return",
+        "oracle_text": "Rakdos's Return deals X damage to target opponent or planeswalker. That player or that planeswalker's controller discards X cards.",
+        "mana_cost": "{X}{B}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/188/rakdoss-return?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12800,
+        "iid": 7638,
+        "name": "Rakdos's Return",
+        "handler": "manalinkeh_card_rakdoss_return",
+        "kind": "card"
+      }
+    },
+    "Skull Rend": {
+      "oracle": {
+        "oracle_id": "d29d59f1-e00c-4217-8185-2085a4142e3b",
+        "name": "Skull Rend",
+        "oracle_text": "Skull Rend deals 2 damage to each opponent. Those players each discard two cards at random.",
+        "mana_cost": "{3}{B}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rtr/195/skull-rend?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12821,
+        "iid": 8844,
+        "name": "Skull Rend",
+        "handler": "manalinkeh_card_skull_rend",
+        "kind": "card"
+      }
+    },
+    "Skullscorch": {
+      "oracle": {
+        "oracle_id": "b52788ff-9956-400a-bf26-17e58f673af0",
+        "name": "Skullscorch",
+        "oracle_text": "Target player discards two cards at random unless that player has Skullscorch deal 4 damage to them.",
+        "mana_cost": "{R}{R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tor/114/skullscorch?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5877,
+        "iid": 8850,
+        "name": "Skullscorch",
+        "handler": "manalinkeh_card_skullscorch",
+        "kind": "card"
+      }
+    },
+    "Sonic Burst": {
+      "oracle": {
+        "oracle_id": "144d42b8-5c44-4a36-9028-75229047e56c",
+        "name": "Sonic Burst",
+        "oracle_text": "As an additional cost to cast this spell, discard a card at random.\nSonic Burst deals 4 damage to any target.",
+        "mana_cost": "{1}{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/exo/103/sonic-burst?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3564,
+        "iid": 9007,
+        "name": "Sonic Burst",
+        "handler": "manalinkeh_card_sonic_burst",
+        "kind": "card"
+      }
+    },
+    "Tyrannize": {
+      "oracle": {
+        "oracle_id": "27da0af7-85d3-42aa-9426-b86c5e464f81",
+        "name": "Tyrannize",
+        "oracle_text": "Target player discards their hand unless they pay 7 life.",
+        "mana_cost": "{3}{B/R}{B/R}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "R"
+        ],
+        "color_identity": [
+          "B",
+          "R"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/shm/201/tyrannize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9708,
+        "iid": 10301,
+        "name": "Tyrannize",
+        "handler": "manalinkeh_card_tyrannize",
+        "kind": "card"
+      }
+    },
+    "Sonic Seizure": {
+      "oracle": {
+        "oracle_id": "f43c68f1-97ac-47a4-82d3-a41277259388",
+        "name": "Sonic Seizure",
+        "oracle_text": "As an additional cost to cast this spell, discard a card at random.\nSonic Seizure deals 3 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tor/115/sonic-seizure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5880,
+        "iid": 9008,
+        "name": "Sonic Seizure",
+        "handler": "manalinkeh_card_sonic_seizures",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Jace Beleren": {
+      "oracle": {
+        "oracle_id": "cc2b6e58-2d6f-495e-95f3-9496105c4cba",
+        "name": "Jace Beleren",
+        "oracle_text": "+2: Each player draws a card.\n−1: Target player draws a card.\n−10: Target player mills twenty cards.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Legendary Planeswalker — Jace",
+        "loyalty": "3",
+        "keywords": [
+          "Mill"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/cmm/850/jace-beleren?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9185,
+        "iid": 4996,
+        "name": "Jace Beleren",
+        "handler": "manalinkeh_card_jace_beleren",
+        "kind": "card"
+      }
+    },
+    "Urza's Armor": {
+      "oracle": {
+        "oracle_id": "e5fa232a-c8f2-4532-88bf-60d1223181b0",
+        "name": "Urza's Armor",
+        "oracle_text": "If a source would deal damage to you, prevent 1 of that damage.",
+        "mana_cost": "{6}",
+        "type_line": "Artifact",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/8ed/318/urzas-armor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1179,
+        "iid": 10419,
+        "name": "Urza's Armor",
+        "handler": "manalinkeh_card_urzas_armor",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Craw Wurm": {
+      "oracle": {
+        "oracle_id": "6a462a69-3e42-41de-a3aa-a488d9f38d69",
+        "name": "Craw Wurm",
+        "oracle_text": "",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Wurm",
+        "power": "6",
+        "toughness": "4",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/173/craw-wurm?utm_source=api"
+      },
+      "registry": {
+        "csvid": 49,
+        "iid": 2032,
+        "name": "Craw Wurm",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Unsummon": {
+      "oracle": {
+        "oracle_id": "837182db-1bf3-4a2c-bd01-1af9d9873561",
+        "name": "Unsummon",
+        "oracle_text": "Return target creature to its owner's hand.",
+        "mana_cost": "{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/fra/46/unsummon?utm_source=api"
+      },
+      "registry": {
+        "csvid": 260,
+        "iid": 10388,
+        "name": "Unsummon",
+        "handler": "manalinkeh_card_unsummon",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Whole source/witness Oracle and registry with substantive callback audit from the frozen proposal.",
+    "Actual paid legal own-main Instant/Sorcery casts, printed X/hybrid/additional random hand costs and strict post-payment pool/zone receipts.",
+    "Target-player/planeswalker controller ownership, actual optional player-stamped dialogs, highest own permanent MV and independently counted hand/grave/library destinations.",
+    "Human nonrandom hand selections are consumed real Zone inputs. Native random discard uses homogeneous eligible hand cards; no forced random identity or AI strategy known.",
+    "Cabal actual Done/Cancel and AI first-target ordering, Mind Bomb legal high-life AI decline with human0 positive choice, distinct paid life versus prevented damage.",
+    "No fake history/counters/callbacks or resource reward setters; sparse local profile only. Terminal result-1, unsupported observers and unoffered plans stay explicit original holds.",
+    "Stable explicit operation order, actual snapshot replay and five fresh seeded/unforced canonical BODY/FULL generation checks."
+  ]
+}

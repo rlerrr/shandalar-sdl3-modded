@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Life's Finale",
+  "csvid": 11629,
+  "recipes": [
+    {
+      "family": "mass_removal_search_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11629,
+        "printed_cost": "{4}{B}{B}",
+        "whole_clauses": [
+          "Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles."
+        ],
+        "control_model": "paid_bulk_removal_and_typed_search"
+      },
+      "oracle_text": "Destroy all creatures, then search target opponent's library for up to three creature cards and put them into their graveyard. Then that player shuffles.",
+      "variants": [
+        "three_creatures_0",
+        "search_none_0",
+        "one_creature_0",
+        "short_library_0",
+        "no_battlefield_creatures_0",
+        "indestructible_0",
+        "shroud_creature_0",
+        "replay_0",
+        "protected_opponent_0",
+        "short_color_0",
+        "short_generic_0",
+        "countered_0",
+        "protected_opponent_1",
+        "short_color_1",
+        "short_generic_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

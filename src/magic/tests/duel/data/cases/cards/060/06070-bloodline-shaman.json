@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Bloodline Shaman",
+  "csvid": 6070,
+  "recipes": [
+    {
+      "family": "named_and_typed_library_reveal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6070,
+        "mana_cost": "{1}{G}"
+      },
+      "oracle_text": "{T}: Choose a creature type. Reveal the top card of your library. If that card is a creature card of the chosen type, put it into your hand. Otherwise, put it into your graveyard.",
+      "variants": [
+        "chosen_wurm_0",
+        "noncreature_foil_0",
+        "nonmatching_creature_0",
+        "short_one_0",
+        "empty_library_0",
+        "sick_0",
+        "tapped_0",
+        "short_cast_0",
+        "countered_0",
+        "source_lost_0",
+        "current_library_0",
+        "repeat_after_untap_0"
+      ]
+    }
+  ]
+}

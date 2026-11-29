@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Meren of Clan Nel Toth",
+  "csvid": 15527,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 15527,
+        "source_cost": "{2}{B}{G}",
+        "whole_clauses": [
+          "Whenever another creature you control dies, you get an experience counter.",
+          "At the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand."
+        ],
+        "model": "whole_pinned_counter_death_zone_lifecycle"
+      },
+      "oracle_text": "Whenever another creature you control dies, you get an experience counter.\nAt the beginning of your end step, choose target creature card in your graveyard. If that card's mana value is less than or equal to the number of experience counters you have, return it to the battlefield. Otherwise, put it into your hand.",
+      "variants": [
+        "equal_0",
+        "equal_1",
+        "below_0",
+        "below_1",
+        "above_0",
+        "above_1",
+        "foreign_death_0",
+        "foreign_death_1",
+        "experience_persists_0",
+        "experience_persists_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

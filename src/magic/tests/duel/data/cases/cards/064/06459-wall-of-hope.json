@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "card": "Wall of Hope",
+  "csvid": 6459,
+  "recipes": [
+    {
+      "family": "damage_received_reward_composition",
+      "version": 2,
+      "params": {
+        "csvid": 6459,
+        "mana_cost": "{W}",
+        "printed_type": "Creature — Wall",
+        "mechanism": "actual_received_damage_reward"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhenever this creature is dealt damage, you gain that much life.",
+      "variants": [
+        "one_0",
+        "one_1",
+        "two_0",
+        "two_1",
+        "repeat_0",
+        "repeat_1",
+        "block_0",
+        "block_1",
+        "defender_0",
+        "defender_1",
+        "other_creature_0",
+        "other_creature_1",
+        "source_removed_0",
+        "source_removed_1",
+        "prevented_0",
+        "prevented_1",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1",
+        "foe_damage_0",
+        "foe_damage_1"
+      ]
+    }
+  ]
+}

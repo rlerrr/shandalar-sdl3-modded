@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "csvid": 18944,
+  "card": "Inferno Hellion",
+  "recipes": [
+    {
+      "family": "end_step_resources_and_conditions",
+      "version": 2,
+      "params": {
+        "csvid": 18944,
+        "printed_cost": "{3}{R}",
+        "payment": [
+          3,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "ability": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each end step, if this creature attacked or blocked this turn, its owner shuffles it into their library.",
+        "keywords": [
+          "Trample"
+        ]
+      },
+      "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each end step, if this creature attacked or blocked this turn, its owner shuffles it into their library.",
+      "variants": [
+        "idle_0",
+        "idle_1",
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "foreign_owner_0",
+        "foreign_owner_1",
+        "trample_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

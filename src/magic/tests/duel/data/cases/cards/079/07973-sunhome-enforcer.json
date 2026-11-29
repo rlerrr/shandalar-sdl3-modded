@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "card": "Sunhome Enforcer",
+  "csvid": 7973,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 7973,
+        "pump": {
+          "delta": [
+            1,
+            0
+          ],
+          "mana": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "printed_cost": "{1}{R}"
+        }
+      },
+      "oracle_text": "Whenever this creature deals combat damage, you gain that much life.\n{1}{R}: This creature gets +1/+0 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1",
+        "combat_0",
+        "combat_1"
+      ]
+    }
+  ]
+}

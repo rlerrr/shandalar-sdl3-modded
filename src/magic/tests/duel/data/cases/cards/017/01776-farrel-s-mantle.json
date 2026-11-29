@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Farrel's Mantle",
+  "csvid": 1776,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 1776,
+        "mana_cost": "{2}{W}",
+        "mechanism": "unblocked_optional_redirect"
+      },
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks and isn't blocked, its controller may have it deal damage equal to its power plus 2 to another target creature. If that player does, the attacking creature assigns no combat damage this turn.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "decline_0",
+        "decline_1",
+        "blocked_0",
+        "blocked_1",
+        "foreign_host_0",
+        "foreign_host_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "card": "Ravaging Blaze",
+  "csvid": 15204,
+  "recipes": [
+    {
+      "family": "ordinary_x_damage_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 15204,
+        "printed_cost": "{X}{R}{R}",
+        "whole_clauses": [
+          "Ravaging Blaze deals X damage to target creature.",
+          "Spell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, Ravaging Blaze also deals X damage to that creature's controller."
+        ],
+        "logical_x": 2,
+        "paid_mana": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "control_model": "actual_paid_variable_damage"
+      },
+      "oracle_text": "Ravaging Blaze deals X damage to target creature.\nSpell mastery \u2014 If there are two or more instant and/or sorcery cards in your graveyard, Ravaging Blaze also deals X damage to that creature's controller.",
+      "variants": [
+        "paid_x_0",
+        "paid_x_1",
+        "no_creature_targets_0",
+        "countered_0",
+        "countered_1",
+        "zero_value_0",
+        "zero_value_1",
+        "short_color_0",
+        "short_color_1",
+        "replay_0",
+        "replay_1",
+        "prevented_rider_0",
+        "prevented_rider_1",
+        "lost_target_0",
+        "lost_target_1",
+        "no_mastery_0",
+        "no_mastery_1",
+        "one_own_spell_0",
+        "one_own_spell_1",
+        "wrong_grave_types_0",
+        "wrong_grave_types_1",
+        "foreign_spells_0",
+        "foreign_spells_1",
+        "mastery_added_0",
+        "mastery_added_1"
+      ]
+    }
+  ]
+}

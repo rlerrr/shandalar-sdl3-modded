@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Spikeshot Goblin",
+  "csvid": 6792,
+  "recipes": [
+    {
+      "family": "activated_variable_damage",
+      "version": 2,
+      "params": {
+        "csvid": 6792,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "{R}, {T}: This creature deals damage equal to its power to any target.",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "power_changes_0",
+        "power_changes_1",
+        "target_removed_0",
+        "target_removed_1",
+        "fresh_0",
+        "fresh_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

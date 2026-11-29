@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "In the Eye of Chaos",
+  "csvid": 681,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 681,
+        "role": "eye",
+        "printed_mana_cost": "{2}{U}"
+      },
+      "oracle_text": "Whenever a player casts an instant spell, counter it unless that player pays {X}, where X is its mana value.",
+      "variants": [
+        "own_spell_0",
+        "own_spell_1",
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "noninstant_0",
+        "noninstant_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

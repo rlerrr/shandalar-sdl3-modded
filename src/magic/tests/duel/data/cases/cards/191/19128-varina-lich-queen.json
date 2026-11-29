@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Varina, Lich Queen",
+  "csvid": 19128,
+  "recipes": [
+    {
+      "family": "activated_fixed_token_factories",
+      "version": 2,
+      "params": {
+        "csvid": 19128,
+        "mana_cost": "{1}{W}{U}{B}",
+        "token": {
+          "name": "Zombie",
+          "power": 2,
+          "toughness": 2,
+          "color": 2,
+          "artifact": false,
+          "subtype": "Zombie",
+          "enchantment": false,
+          "tapped": true
+        }
+      },
+      "oracle_text": "Whenever you attack with one or more Zombies, draw that many cards, then discard that many cards. You gain that much life.\n{2}, Exile two cards from your graveyard: Create a tapped 2/2 black Zombie creature token.",
+      "variants": [
+        "create_0",
+        "create_1",
+        "attack_two_0",
+        "attack_two_1",
+        "nonzombie_0",
+        "nonzombie_1",
+        "foreign_zombie_0",
+        "foreign_zombie_1",
+        "grave_short_0",
+        "grave_short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

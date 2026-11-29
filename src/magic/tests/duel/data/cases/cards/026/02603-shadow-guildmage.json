@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Shadow Guildmage",
+  "csvid": 2603,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 2603,
+        "mana_cost": "{B}"
+      },
+      "oracle_text": "{U}, {T}: Put target creature you control on top of its owner's library.\n{R}, {T}: This creature deals 1 damage to any target and 1 damage to you.",
+      "variants": [
+        "damage_0",
+        "damage_1",
+        "own_damage_0",
+        "own_damage_1",
+        "topdeck_0",
+        "topdeck_1",
+        "foreign_illegal_0",
+        "foreign_illegal_1",
+        "fresh_0",
+        "fresh_1",
+        "target_removed_0",
+        "target_removed_1"
+      ]
+    }
+  ]
+}

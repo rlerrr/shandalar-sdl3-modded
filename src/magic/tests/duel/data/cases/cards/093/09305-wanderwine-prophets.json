@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Wanderwine Prophets",
+  "csvid": 9305,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 9305,
+        "cost": [
+          4,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Champion a Merfolk (When this enters, sacrifice it unless you exile another Merfolk you control. When this leaves the battlefield, that card returns to the battlefield.)\nWhenever this creature deals combat damage to a player, you may sacrifice a Merfolk. If you do, take an extra turn after this one.",
+      "variants": [
+        "extra_turn_0",
+        "extra_turn_1",
+        "champion_return_0",
+        "champion_return_1",
+        "no_champion_0",
+        "no_champion_1",
+        "blocked_0",
+        "blocked_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

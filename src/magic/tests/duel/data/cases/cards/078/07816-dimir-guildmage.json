@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Dimir Guildmage",
+  "csvid": 7816,
+  "recipes": [
+    {
+      "family": "activated_discard_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 7816,
+        "printed_mana": "{U/B}{U/B}",
+        "rules": "({U/B} can be paid with either {U} or {B}.)\n{3}{U}: Target player draws a card. Activate only as a sorcery.\n{3}{B}: Target player discards a card. Activate only as a sorcery."
+      },
+      "oracle_text": "({U/B} can be paid with either {U} or {B}.)\n{3}{U}: Target player draws a card. Activate only as a sorcery.\n{3}{B}: Target player discards a card. Activate only as a sorcery.",
+      "variants": [
+        "draw_self_0",
+        "draw_self_1",
+        "draw_opponent_0",
+        "draw_opponent_1",
+        "discard_opponent_0",
+        "discard_opponent_1",
+        "discard_self_0",
+        "discard_self_1",
+        "black_cast_0",
+        "black_cast_1",
+        "unfunded_0",
+        "unfunded_1",
+        "offturn_guard_0",
+        "offturn_guard_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

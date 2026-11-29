@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Vertigo Spawn",
+  "csvid": 8156,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 8156,
+        "mana_cost": "{1}{U}",
+        "mechanism": "blocking_tap_freeze"
+      },
+      "oracle_text": "Defender\nWhenever this creature blocks a creature, tap that creature. That creature doesn't untap during its controller's next untap step.",
+      "variants": [
+        "blocked_0",
+        "blocked_1",
+        "vigilance_0",
+        "vigilance_1",
+        "other_block_0",
+        "other_block_1",
+        "source_bounced_0",
+        "source_bounced_1",
+        "unblocked_0",
+        "unblocked_1",
+        "attack_illegal_0",
+        "attack_illegal_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

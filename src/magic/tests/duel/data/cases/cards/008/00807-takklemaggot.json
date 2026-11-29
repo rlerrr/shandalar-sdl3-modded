@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Takklemaggot",
+  "csvid": 807,
+  "recipes": [
+    {
+      "family": "death_trigger_zone_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 807,
+        "source_cost": "{2}{B}{B}",
+        "whole_clauses": [
+          "Enchant creature",
+          "At the beginning of the upkeep of enchanted creature's controller, put a -0/-1 counter on that creature.",
+          "When enchanted creature dies, that creature's controller chooses a creature that this card could enchant. If the player does, return this card to the battlefield under your control attached to that creature. If they don't, return this card to the battlefield under your control as a non-Aura enchantment. It loses \"enchant creature\" and gains \"At the beginning of that player's upkeep, this enchantment deals 1 damage to that player.\""
+        ],
+        "model": "whole_pinned_recurring_aura_death_zone_lifecycle"
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of the upkeep of enchanted creature's controller, put a -0/-1 counter on that creature.\nWhen enchanted creature dies, that creature's controller chooses a creature that this card could enchant. If the player does, return this card to the battlefield under your control attached to that creature. If they don't, return this card to the battlefield under your control as a non-Aura enchantment. It loses \"enchant creature\" and gains \"At the beginning of that player's upkeep, this enchantment deals 1 damage to that player.\"",
+      "variants": [
+        "upkeep_0",
+        "upkeep_1",
+        "opposing_upkeep_0",
+        "opposing_upkeep_1",
+        "reroute_0",
+        "reroute_1",
+        "repeat_0",
+        "repeat_1",
+        "no_creature_0",
+        "no_creature_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

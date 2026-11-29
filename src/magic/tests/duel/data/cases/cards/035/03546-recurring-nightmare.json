@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Recurring Nightmare",
+  "csvid": 3546,
+  "recipes": [
+    {
+      "family": "activated_graveyard_reanimation",
+      "version": 2,
+      "params": {
+        "csvid": 3546,
+        "cost": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Sacrifice a creature, Return this enchantment to its owner's hand: Return target creature card from your graveyard to the battlefield. Activate only as a sorcery.",
+      "variants": [
+        "return_0",
+        "return_1",
+        "repeat_0",
+        "repeat_1",
+        "borrowed_source_0",
+        "borrowed_source_1",
+        "sorcery_denied_0",
+        "sorcery_denied_1",
+        "no_sacrifice_0",
+        "no_sacrifice_1",
+        "wrong_grave_0",
+        "wrong_grave_1",
+        "wrong_type_0",
+        "wrong_type_1",
+        "grave_shroud_0",
+        "grave_shroud_1"
+      ]
+    }
+  ]
+}

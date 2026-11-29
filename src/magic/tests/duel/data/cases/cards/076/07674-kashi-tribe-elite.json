@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "card": "Kashi-Tribe Elite",
+  "csvid": 7674,
+  "recipes": [
+    {
+      "family": "combat_damage_transition_riders",
+      "version": 2,
+      "params": {
+        "csvid": 7674,
+        "cost": [
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Legendary Snakes you control have shroud. (They can't be the targets of spells or abilities.)\nWhenever this creature deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step.",
+      "variants": [
+        "contact_freeze_0",
+        "contact_freeze_1",
+        "legendary_snake_0",
+        "legendary_snake_1",
+        "nonlegendary_snake_0",
+        "nonlegendary_snake_1",
+        "foreign_snake_0",
+        "foreign_snake_1",
+        "noncombat_0",
+        "noncombat_1"
+      ]
+    }
+  ]
+}

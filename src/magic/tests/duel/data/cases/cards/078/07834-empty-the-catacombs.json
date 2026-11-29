@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "card": "Empty the Catacombs",
+  "csvid": 7834,
+  "recipes": [
+    {
+      "family": "graveyard_hand_selection_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 7834,
+        "kind": "all_creatures",
+        "printed_cost": "{3}{B}",
+        "normal_mana": [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Each player returns all creature cards from their graveyard to their hand."
+        ]
+      },
+      "oracle_text": "Each player returns all creature cards from their graveyard to their hand.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "recast_0",
+        "four_0",
+        "zero_0",
+        "opponent_only_0"
+      ]
+    }
+  ]
+}

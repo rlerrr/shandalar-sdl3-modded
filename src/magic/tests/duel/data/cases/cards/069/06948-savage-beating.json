@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "card": "Savage Beating",
+  "csvid": 6948,
+  "recipes": [
+    {
+      "family": "entwine_modal_effects",
+      "version": 2,
+      "params": {
+        "csvid": 6948,
+        "source_cost": "{3}{R}{R}",
+        "entwine_cost": {
+          "kind": "mana",
+          "printed": "{1}{R}",
+          "vector": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "whole_clauses": [
+          "Cast this spell only during combat on your turn.",
+          "Choose one —",
+          "• Creatures you control gain double strike until end of turn.",
+          "• Untap all creatures you control. After this phase, there is an additional combat phase.",
+          "Entwine {1}{R} (Choose both if you pay the entwine cost.)"
+        ],
+        "model": "two_modes_optional_paid_entwine_ordered_resolution"
+      },
+      "oracle_text": "Cast this spell only during combat on your turn.\nChoose one —\n• Creatures you control gain double strike until end of turn.\n• Untap all creatures you control. After this phase, there is an additional combat phase.\nEntwine {1}{R} (Choose both if you pay the entwine cost.)",
+      "variants": [
+        "double_0",
+        "double_1",
+        "extra_0",
+        "extra_1",
+        "both_0",
+        "both_1",
+        "expiry_0",
+        "expiry_1",
+        "own_main_0",
+        "own_main_1",
+        "opponent_combat_0",
+        "opponent_combat_1",
+        "extra_short_0",
+        "extra_short_1",
+        "countered_0",
+        "countered_1",
+        "short_0",
+        "short_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

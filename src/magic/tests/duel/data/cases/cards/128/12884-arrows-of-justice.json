@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "card": "Arrows of Justice",
+  "csvid": 12884,
+  "recipes": [
+    {
+      "family": "single_target_fixed_damage_riders",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12884,
+        "kind": "combat_hybrid",
+        "printed_cost": "{2}{R/W}",
+        "printed_type": "Instant",
+        "normal_mana": [
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "control_life_payment": 0,
+        "payment_options": [
+          {
+            "mana": [
+              2,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "life": 0
+          },
+          {
+            "mana": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "life": 0
+          }
+        ],
+        "printed_mana_value": 3.0,
+        "amount": 4,
+        "target_type": "attacking_or_blocking_creature",
+        "clauses": [
+          "Arrows of Justice deals 4 damage to target attacking or blocking creature."
+        ]
+      },
+      "oracle_text": "Arrows of Justice deals 4 damage to target attacking or blocking creature.",
+      "variants": [
+        "effect_0",
+        "unfunded_0",
+        "countered_0",
+        "target_illegal_0",
+        "prevention_0",
+        "replay_0",
+        "hexproof_0",
+        "white_fee_0",
+        "blocker_0",
+        "own_attacker_0",
+        "no_combat_guard_0",
+        "cleanup_0",
+        "paid_1"
+      ]
+    }
+  ]
+}

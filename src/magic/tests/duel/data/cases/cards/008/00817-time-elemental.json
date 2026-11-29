@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Time Elemental",
+  "csvid": 817,
+  "recipes": [
+    {
+      "family": "activated_bounce_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 817,
+        "cost": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "When this creature attacks or blocks, at end of combat, sacrifice it and it deals 5 damage to you.\n{2}{U}{U}, {T}: Return target permanent that isn't enchanted to its owner's hand.",
+      "variants": [
+        "permanent_0",
+        "permanent_1",
+        "land_0",
+        "land_1",
+        "enchanted_denied_0",
+        "enchanted_denied_1",
+        "attack_0",
+        "attack_1",
+        "block_0",
+        "block_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

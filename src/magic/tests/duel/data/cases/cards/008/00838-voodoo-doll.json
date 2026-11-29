@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "csvid": 838,
+  "card": "Voodoo Doll",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 838,
+        "printed_cost": "{6}"
+      },
+      "oracle_text": "At the beginning of your upkeep, put a pin counter on this artifact.\nAt the beginning of your end step, if this artifact is untapped, destroy this artifact and it deals damage to you equal to the number of pin counters on it.\n{X}{X}, {T}: This artifact deals damage equal to the number of pin counters on it to any target. X is the number of pin counters on this artifact.",
+      "variants": [
+        "zero_0",
+        "one_0",
+        "endstep_0",
+        "player_0",
+        "countered_0",
+        "zero_1",
+        "one_1",
+        "endstep_1",
+        "player_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "card": "Jiwari, the Earth Aflame",
+  "csvid": 7668,
+  "recipes": [
+    {
+      "family": "activated_damage_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 7668,
+        "mana_cost": "{3}{R}{R}"
+      },
+      "oracle_text": "{X}{R}, {T}: Jiwari deals X damage to target creature without flying.\nChannel — {X}{R}{R}{R}, Discard this card: It deals X damage to each creature without flying.",
+      "variants": [
+        "x_zero_0",
+        "x_zero_1",
+        "x_three_0",
+        "x_three_1",
+        "own_ground_0",
+        "own_ground_1",
+        "flying_illegal_0",
+        "flying_illegal_1",
+        "channel_three_0",
+        "channel_three_1",
+        "channel_zero_0",
+        "channel_zero_1"
+      ]
+    }
+  ]
+}

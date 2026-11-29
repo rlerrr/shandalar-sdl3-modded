@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "card": "Titan of Eternal Fire",
+  "csvid": 13578,
+  "recipes": [
+    {
+      "family": "activated_damage_granted",
+      "version": 2,
+      "params": {
+        "csvid": 13578,
+        "cost": [
+          5,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "oracle_text": "Each Human creature you control has \"{R}, {T}: This creature deals 1 damage to any target.\"",
+      "variants": [
+        "player_0",
+        "player_1",
+        "creature_0",
+        "creature_1",
+        "walker_0",
+        "walker_1",
+        "enemy_only_0",
+        "enemy_only_1",
+        "sick_0",
+        "sick_1",
+        "wrong_color_0",
+        "wrong_color_1"
+      ]
+    }
+  ]
+}

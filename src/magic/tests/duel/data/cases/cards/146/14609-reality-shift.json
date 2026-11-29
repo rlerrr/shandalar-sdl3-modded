@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "card": "Reality Shift",
+  "csvid": 14609,
+  "recipes": [
+    {
+      "family": "targeted_creature_exile_resource_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14609,
+        "kind": "manifest",
+        "printed_cost": "{1}{U}",
+        "normal_mana": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Exile target creature. Its controller manifests the top card of their library. (That player puts the top card of their library onto the battlefield face down as a 2/2 creature. If it's a creature card, it can be turned face up any time for its mana cost.)"
+        ]
+      },
+      "oracle_text": "Exile target creature. Its controller manifests the top card of their library. (That player puts the top card of their library onto the battlefield face down as a 2/2 creature. If it's a creature card, it can be turned face up any time for its mana cost.)",
+      "variants": [
+        "manifest_1",
+        "manifest_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "replay_0",
+        "own_target_0",
+        "foreign_0",
+        "indestructible_0",
+        "invalid_type_0",
+        "noncreature_top_1",
+        "unaffordable_flip_1",
+        "empty_library_0",
+        "manifest_bounce_1",
+        "manifest_death_1",
+        "offturn_flip_1",
+        "cleanup_1"
+      ]
+    }
+  ]
+}

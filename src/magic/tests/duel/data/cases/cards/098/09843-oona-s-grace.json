@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "csvid": 9843,
+  "card": "Oona's Grace",
+  "recipes": [
+    {
+      "family": "graveyard_alternative_spell_payments",
+      "version": 2,
+      "params": {
+        "csvid": 9843,
+        "printed_cost": "{2}{U}",
+        "payment": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "oracle_text": "Target player draws a card.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+        "keywords": [
+          "Retrace"
+        ]
+      },
+      "oracle_text": "Target player draws a card.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+      "variants": [
+        "grave_0",
+        "grave_1",
+        "hand_0",
+        "hand_1",
+        "opponent_draw_0",
+        "opponent_draw_1",
+        "repeat_0",
+        "repeat_1",
+        "nonland_cost_0",
+        "nonland_cost_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "short_0",
+        "short_1"
+      ]
+    }
+  ]
+}

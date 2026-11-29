@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "card": "Essence Harvest",
+  "csvid": 12363,
+  "recipes": [
+    {
+      "family": "public_count_life_receipt_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 12363,
+        "kind": "own_maximum_loss_gain",
+        "printed_cost": "{2}{B}",
+        "mana": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target_scope": "player",
+        "clauses": [
+          "Target player loses X life and you gain X life, where X is the greatest power among creatures you control."
+        ]
+      },
+      "oracle_text": "Target player loses X life and you gain X life, where X is the greatest power among creatures you control.",
+      "variants": [
+        "effect_1",
+        "effect_0",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "replay_0",
+        "zero_0",
+        "maximum_0",
+        "growth_0",
+        "count_down_0",
+        "prevention_0",
+        "self_target_0",
+        "gain_event_0"
+      ]
+    }
+  ]
+}

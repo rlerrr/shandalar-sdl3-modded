@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Ashenmoor Liege",
+  "csvid": 9471,
+  "recipes": [
+    {
+      "family": "targeting_reaction_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9471,
+        "mana_cost": "{1}{B/R}{B/R}{B/R}",
+        "printed_type": "Creature — Elemental Knight",
+        "mechanism": "actual_targeting_reaction"
+      },
+      "oracle_text": "Other black creatures you control get +1/+1.\nOther red creatures you control get +1/+1.\nWhenever this creature becomes the target of a spell or ability an opponent controls, that player loses 4 life.",
+      "variants": [
+        "foe_spell_0",
+        "foe_spell_1",
+        "own_spell_0",
+        "own_spell_1",
+        "other_creature_0",
+        "other_creature_1",
+        "foe_ability_0",
+        "foe_ability_1",
+        "own_ability_0",
+        "own_ability_1",
+        "hybrid_red_0",
+        "hybrid_red_1",
+        "hybrid_mixed_0",
+        "hybrid_mixed_1",
+        "static_scope_0",
+        "static_scope_1",
+        "source_removed_0",
+        "source_removed_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1",
+        "countered_0",
+        "countered_1"
+      ]
+    }
+  ]
+}

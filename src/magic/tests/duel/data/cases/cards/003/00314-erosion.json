@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Erosion",
+  "csvid": 314,
+  "recipes": [
+    {
+      "family": "attachment_phase_resource_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 314,
+        "printed_cost": "{U}{U}{U}",
+        "model": "life_payment"
+      },
+      "variants": [
+        "life_payment_0",
+        "mana_payment_0",
+        "decline_0",
+        "decline_indestructible_0",
+        "repeat_life_0",
+        "foreign_life_1",
+        "foreign_decline_1",
+        "source_removed_0",
+        "source_removed_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "short_0",
+        "short_1",
+        "host_removed_0",
+        "host_removed_1",
+        "target_lost_0",
+        "target_lost_1",
+        "wrong_type_0",
+        "wrong_type_1"
+      ],
+      "oracle_text": "Enchant land\nAt the beginning of the upkeep of enchanted land's controller, destroy that land unless that player pays {1} or 1 life."
+    }
+  ]
+}

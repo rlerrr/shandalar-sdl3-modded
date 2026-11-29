@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Act of Aggression",
+  "csvid": 11557,
+  "recipes": [
+    {
+      "family": "temporary_control_spell_riders",
+      "version": 2,
+      "params": {
+        "csvid": 11557,
+        "source_cost": "{3}{R/P}{R/P}",
+        "whole_clauses": [
+          "({R/P} can be paid with either {R} or 2 life.)",
+          "Gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn."
+        ],
+        "model": "paid_temporary_control_owner_previous_controller_riders"
+      },
+      "oracle_text": "({R/P} can be paid with either {R} or 2 life.)\nGain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+      "variants": [
+        "phyrexian_mixed_0",
+        "mana_only_0",
+        "all_life_0",
+        "own_denied_0",
+        "noncreature_denied_0",
+        "hexproof_0",
+        "protected_red_0",
+        "short_generic_0",
+        "target_bounced_0",
+        "countered_0",
+        "owner_bounce_0",
+        "offturn_0",
+        "replay_0",
+        "mixed_1",
+        "mana_only_1",
+        "all_life_1",
+        "short_generic_1",
+        "target_bounced_1",
+        "countered_1",
+        "owner_bounce_1",
+        "replay_1"
+      ]
+    }
+  ]
+}

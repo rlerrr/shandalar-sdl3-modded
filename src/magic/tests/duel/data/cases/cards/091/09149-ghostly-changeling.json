@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "card": "Ghostly Changeling",
+  "csvid": 9149,
+  "recipes": [
+    {
+      "family": "activated_pump_mana_self",
+      "version": 2,
+      "params": {
+        "csvid": 9149,
+        "pump": {
+          "delta": [
+            1,
+            1
+          ],
+          "mana": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "printed_cost": "{1}{B}"
+        }
+      },
+      "oracle_text": "Changeling (This card is every creature type.)\n{1}{B}: This creature gets +1/+1 until end of turn.",
+      "variants": [
+        "pump_0",
+        "pump_1",
+        "repeat_0",
+        "repeat_1",
+        "wrong_color_0",
+        "wrong_color_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "csvid": 14887,
+  "card": "Draconic Roar",
+  "recipes": [
+    {
+      "family": "spell_additional_payment_effects",
+      "version": 2,
+      "params": {
+        "csvid": 14887,
+        "printed_cost": "{1}{R}",
+        "payment": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "oracle_text": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nDraconic Roar deals 3 damage to target creature. If you revealed a Dragon card or controlled a Dragon as you cast this spell, Draconic Roar deals 3 damage to that creature's controller.",
+        "keywords": []
+      },
+      "oracle_text": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nDraconic Roar deals 3 damage to target creature. If you revealed a Dragon card or controlled a Dragon as you cast this spell, Draconic Roar deals 3 damage to that creature's controller.",
+      "variants": [
+        "reveal_0",
+        "reveal_1",
+        "controlled_0",
+        "controlled_1",
+        "none_0",
+        "none_1",
+        "decline_0",
+        "decline_1",
+        "removed_dragon_0",
+        "removed_dragon_1",
+        "countered_0",
+        "countered_1",
+        "fizzle_0",
+        "fizzle_1"
+      ]
+    }
+  ]
+}

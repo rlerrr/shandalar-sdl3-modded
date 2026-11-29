@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "card": "Spire of Industry",
+  "csvid": 16803,
+  "recipes": [
+    {
+      "family": "conditional_mana_production",
+      "version": 2,
+      "params": {
+        "csvid": 16803,
+        "printed_cost": "",
+        "whole_clauses": [
+          "{T}: Add {C}.",
+          "{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact."
+        ],
+        "effect": "artifact_life_gate",
+        "printed_keywords": []
+      },
+      "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add one mana of any color. Activate only if you control an artifact.",
+      "variants": [
+        "printed_modes_0",
+        "printed_modes_1",
+        "entry_0",
+        "entry_1",
+        "bounce_replay_0",
+        "bounce_replay_1",
+        "removed_0",
+        "removed_1",
+        "tax_0",
+        "tax_1",
+        "opposing_turn_0",
+        "opposing_turn_1",
+        "tapped_denied_0",
+        "tapped_denied_1",
+        "wrong_turn_land_0",
+        "wrong_turn_land_1",
+        "second_land_denied_0",
+        "second_land_denied_1",
+        "ordinary_mana_0",
+        "ordinary_mana_1",
+        "no_artifact_0",
+        "no_artifact_1",
+        "foreign_artifact_0",
+        "foreign_artifact_1",
+        "artifact_added_0",
+        "artifact_added_1",
+        "artifact_removed_0",
+        "artifact_removed_1",
+        "black_0",
+        "blue_0",
+        "green_0",
+        "white_0",
+        "ordinary_with_artifact_0",
+        "payment_red_0",
+        "payment_red_1",
+        "repeat_0"
+      ]
+    }
+  ]
+}

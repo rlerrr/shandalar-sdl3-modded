@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Narcolepsy",
+  "csvid": 10998,
+  "recipes": [
+    {
+      "family": "upkeep_control_and_selection",
+      "version": 2,
+      "params": {
+        "csvid": 10998,
+        "cost": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "oracle_text": "Enchant creature\nAt the beginning of each upkeep, if enchanted creature is untapped, tap it.",
+      "variants": [
+        "foreign_0",
+        "foreign_1",
+        "own_0",
+        "own_1",
+        "already_tapped_0",
+        "already_tapped_1"
+      ]
+    }
+  ]
+}

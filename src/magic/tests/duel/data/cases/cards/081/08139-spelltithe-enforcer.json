@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Spelltithe Enforcer",
+  "csvid": 8139,
+  "recipes": [
+    {
+      "family": "spellcast_resource_transactions",
+      "version": 2,
+      "params": {
+        "csvid": 8139,
+        "role": "enforcer",
+        "printed_mana_cost": "{3}{W}{W}"
+      },
+      "oracle_text": "Whenever an opponent casts a spell, that player sacrifices a permanent of their choice unless they pay {1}.",
+      "variants": [
+        "opponent_0",
+        "opponent_1",
+        "pay_0",
+        "pay_1",
+        "own_spell_0",
+        "own_spell_1",
+        "artifact_cost_0",
+        "artifact_cost_1",
+        "replay_0",
+        "replay_1",
+        "source_countered_0",
+        "source_countered_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "card": "Curse of the Pierced Heart",
+  "csvid": 11919,
+  "recipes": [
+    {
+      "family": "aura_life_and_card_trigger_receipts",
+      "version": 2,
+      "params": {
+        "csvid": 11919,
+        "printed_cost": "{1}{R}",
+        "model": "enchanted_player_upkeep_player_or_controlled_PW_damage1"
+      },
+      "variants": [
+        "player_upkeep_0",
+        "remove_aura_0",
+        "countered_0",
+        "source_short_0",
+        "replay_0",
+        "own_player_0",
+        "planeswalker_0",
+        "prevented_player_0",
+        "other_upkeep_0",
+        "two_upkeeps_0",
+        "player_upkeep_1",
+        "remove_aura_1",
+        "countered_1",
+        "source_short_1",
+        "replay_1",
+        "own_player_1",
+        "planeswalker_1",
+        "prevented_player_1",
+        "other_upkeep_1",
+        "two_upkeeps_1"
+      ],
+      "oracle_text": "Enchant player\nAt the beginning of enchanted player's upkeep, this Aura deals 1 damage to that player or a planeswalker that player controls."
+    }
+  ]
+}

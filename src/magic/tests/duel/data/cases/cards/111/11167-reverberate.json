@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "card": "Reverberate",
+  "csvid": 11167,
+  "recipes": [
+    {
+      "family": "instant_sorcery_copy_effects",
+      "version": 2,
+      "params": {
+        "csvid": 11167,
+        "source_cost": "{R}{R}",
+        "whole_clauses": [
+          "Copy target instant or sorcery spell. You may choose new targets for the copy."
+        ],
+        "model": "real_paid_parent_copy_roles_and_effects"
+      },
+      "oracle_text": "Copy target instant or sorcery spell. You may choose new targets for the copy.",
+      "variants": [
+        "same_target_0",
+        "retarget_0",
+        "untargeted_draw_0",
+        "victim_bounced_0",
+        "countered_0",
+        "short_color_0",
+        "no_parent_0",
+        "creature_parent_0",
+        "artifact_parent_0",
+        "replay_0",
+        "original_color_protection_0",
+        "same_target_1",
+        "retarget_1",
+        "untargeted_draw_1",
+        "victim_bounced_1",
+        "countered_1",
+        "short_color_1",
+        "no_parent_1",
+        "creature_parent_1",
+        "artifact_parent_1",
+        "replay_1",
+        "original_color_protection_1"
+      ]
+    }
+  ]
+}

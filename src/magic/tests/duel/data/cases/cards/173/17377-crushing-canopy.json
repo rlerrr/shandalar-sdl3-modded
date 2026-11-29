@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "card": "Crushing Canopy",
+  "csvid": 17377,
+  "recipes": [
+    {
+      "family": "modal_spell_effect_transitions",
+      "version": 2,
+      "params": {
+        "csvid": 17377,
+        "source_cost": "{2}{G}",
+        "whole_clauses": [
+          "Choose one —",
+          "• Destroy target creature with flying.",
+          "• Destroy target enchantment."
+        ],
+        "model": "fixed_cost_whole_modal_ordered_effects"
+      },
+      "oracle_text": "Choose one —\n• Destroy target creature with flying.\n• Destroy target enchantment.",
+      "variants": [
+        "flying_0",
+        "flying_1",
+        "enchantment_0",
+        "enchantment_1",
+        "ground_only_0",
+        "ground_only_1",
+        "lost_target_0",
+        "lost_target_1",
+        "short_0",
+        "short_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

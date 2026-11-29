@@ -28,6 +28,8 @@ OPS.add("choose_done_target")
 OPS.add("assert_zone_multiplicity")
 OPS |= {"assert_zone_multiplicity_max", "discard_policy", "assert_discard_choices", "present_ai_dialogs"}
 OPS |= {"choose_optional_zone", "assert_forced_zone_choices"}
+OPS.add("choose_exiled_card_or_notice")
+OPS |= {"choose_dialog_if_offered", "choose_zone_if_offered", "choose_target_if_offered", "choose_x_if_offered", "seal_conditional_choice", "finish_conditional_choice", "assert_spell_target_count", "require_spell_target_count"}
 OPS |= {"set_card_available", "assert_card_available"}
 OPS |= {"assert_matching_permanents", "bind_permanent_copy", "bind_hand_copy", "require_can_cast", "assert_unused_choices"}
 OPS |= {"record_library", "assert_scry_result"}
@@ -48,7 +50,25 @@ OPS.add("assert_shuffle_count")
 OPS.add("assert_counter")
 COUNTER_KINDS = {"plus1", "minus1", "charge", "loyalty", "knowledge", "elixir",
                  "divinity", "quest", "blood", "gold", "study", "growth", "ki", "lore", "age", "fade", "time",
-                 "depletion", "storage", "velocity"}
+                 "depletion", "storage", "velocity", "javelin", "blaze", "pain", "pressure"}
+OPS.add('bind_internal_effect')
+OPS.add('choose_target_card')
+
+
+def validate_deferred_target_choice(step, registered_csvids):
+    if (set(step) != {'op', 'player', 'index', 'value'} or step.get('op') != 'choose_target_card'
+            or type(step.get('player')) is not int or step['player'] not in (0, 1)
+            or type(step.get('index')) is not int or step['index'] not in (0, 1)
+            or type(step.get('value')) is not int or step['value'] not in registered_csvids):
+        raise ValueError('deferred target requires player seats and a registered live-card identity')
+
+
+def validate_internal_effect_binding(step, registered_csvids):
+    if (set(step) != {'op', 'ref', 'player', 'value'}
+            or not isinstance(step.get('ref'), str) or not step['ref']
+            or type(step.get('player')) is not int or step['player'] not in (0, 1)
+            or type(step.get('value')) is not int or step['value'] not in registered_csvids):
+        raise ValueError('internal effect binding requires a named ref, actor and registered native identity')
 
 def validate_counter_observation(step):
     if (set(step) != {'op', 'ref', 'counter_kind', 'value'}
@@ -68,6 +88,8 @@ REF_OPS |= {"can_activate_hand", "require_can_activate_hand", "activate_hand", "
 REF_OPS.add("probe_activation_target")
 REF_OPS.update(("cast_response", "activate_response"))
 REF_OPS.add("announce_spell")
+REF_OPS.add("choose_target_if_offered")
+REF_OPS.update(("choose_x_if_offered", "assert_spell_target_count", "require_spell_target_count"))
 REF_OPS.add("assert_counter")
 OPS.add("play_land")
 REF_OPS.add("play_land")
@@ -107,6 +129,34 @@ def validate_granted_legacy_action(step, registered_csvids):
             or type(step.get('index')) is not int or step['index'] not in registered_csvids
             or type(step.get('value')) is not int or step['value'] not in (0, 1)):
         raise ValueError('granted legacy actions require a named recipient, registered source ID and boolean receipt')
+
+LINKED_LEGACY_ACTIONS = {"can_activate_linked_legacy", "activate_linked_legacy"}
+OPS |= LINKED_LEGACY_ACTIONS
+REF_OPS |= LINKED_LEGACY_ACTIONS
+
+
+def validate_linked_legacy_action(step):
+    if (set(step) != {'op', 'ref', 'player', 'index', 'value'}
+            or step.get('op') not in LINKED_LEGACY_ACTIONS
+            or not isinstance(step.get('ref'), str) or not step['ref']
+            or type(step.get('player')) is not int or step['player'] not in (0, 1)
+            or type(step.get('index')) is not int or not 0 <= step['index'] < 19
+            or type(step.get('value')) is not int or step['value'] not in (0, 1)):
+        raise ValueError('linked legacy actions require a named live provider, actor, native link slot and boolean receipt')
+
+
+def validate_exiled_card_or_notice(step, registered_csvids):
+    prompts = (step.get('zone_prompt'), step.get('empty_notice'))
+    prefix = 'No Card cards have been exiled by '
+    if (set(step) != {'op', 'player', 'value', 'zone_prompt', 'empty_notice'}
+            or type(step.get('player')) is not int or step['player'] not in (0, 1)
+            or type(step.get('value')) is not int or step['value'] not in registered_csvids
+            or any(not isinstance(p, str) or not p or len(p.encode('utf8')) > 127
+                   or any(c in p for c in ('\n', '\r', '\0')) for p in prompts)
+            or not prompts[1].startswith(prefix) or not prompts[1].endswith('.')
+            or len(prompts[1]) <= len(prefix) + 1):
+        raise ValueError('linked exile input requires an actor, registered card, exact selector and exact empty notice')
+
 
 def validate_activation_mode_choice(step):
     label = step.get('mode_label')
@@ -253,6 +303,8 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
         step_rows = []
         recorded_state = False
         recorded_libraries = set()
+        case["steps"] = list(case["steps"])
+        validate_conditional_sequence(case["steps"], registered_csvids)
         for step in case["steps"]:
             op = step["op"]
             zone = ZONES.get(step.get("zone", "hand"), 0)
@@ -279,8 +331,15 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
                 validate_granted_mana_action(step)
             if op in GRANTED_LEGACY_ACTIONS:
                 validate_granted_legacy_action(step, registered_csvids)
+            if op in LINKED_LEGACY_ACTIONS:
+                validate_linked_legacy_action(step)
             if op == 'assert_counter':
                 validate_counter_observation(step)
+            if op == 'bind_internal_effect':
+                validate_internal_effect_binding(step, registered_csvids)
+                refs.add(step['ref'])
+            if op == 'choose_target_card':
+                validate_deferred_target_choice(step, registered_csvids)
             if op == 'play_land' and (set(step) != {'op', 'ref', 'value'}
                     or type(step.get('value')) is not int or step['value'] not in (0, 1)):
                 raise ValueError('land play requires a named hand card and an explicit success expectation')
@@ -309,6 +368,8 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
                 validate_forced_target_observation(step)
             if op == 'choose_activation_mode':
                 validate_activation_mode_choice(step)
+            if op == 'choose_exiled_card_or_notice':
+                validate_exiled_card_or_notice(step, registered_csvids)
             if op == 'choose_mode_payment' and (type(step.get('player')) is not int or
                     step['player'] not in (0, 1) or type(step.get('value')) is not int or
                     not 0 <= step['value'] <= 0xffffff):
@@ -427,10 +488,13 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
                 recorded_state = True
             elif op == "assert_recorded_state" and not recorded_state:
                 raise ValueError(f"Record a result before comparing it in {name}")
-            step_rows.append((op,step.get("ref", ""),step.get("other", ""),
-                step['mode_label'] if op=='choose_activation_mode' else step.get("counter_kind", "") if op == 'assert_counter' else step.get("property", ""),
-                step.get("player",0),int(step['allow_auto_nonmana']) if op=='choose_activation_mode' else step.get("value",0),zone,
-                step.get("index",-1 if op in {"bind_permanent","bind_hand"} else 0),step['fallback_color'] if op=='choose_activation_mode' else step.get("color",0)))
+            if op in ("assert_spell_target_count", "require_spell_target_count") and (
+                    set(step) != {"op", "ref", "value"} or type(step.get("value")) is not int or not 0 <= step["value"] <= 19):
+                raise ValueError('pending spell target observation requires an exact reference and bounded count')
+            step_rows.append((op,step.get("ref", ""),step['answer'] if op=='choose_dialog_if_offered' else step['empty_notice'] if op=='choose_exiled_card_or_notice' else step.get("other", ""),
+                step['prompt'] if op in CONDITIONAL_ROOT_OPS else step['zone_prompt'] if op=='choose_exiled_card_or_notice' else step['mode_label'] if op=='choose_activation_mode' else step.get("counter_kind", "") if op == 'assert_counter' else step.get("property", ""),
+                step.get("player",0),step['source_csvid'] if op=='choose_dialog_if_offered' else int(step['allow_auto_nonmana']) if op=='choose_activation_mode' else step.get("value",0),zone,
+                step['source_csvid'] if op=='choose_x_if_offered' else step.get("index",-1 if op in {"bind_permanent","bind_hand"} else 0),step['fallback_color'] if op=='choose_activation_mode' else step.get("color",0)))
         metadata=(name,case["card"],o["oracle_id"],text,case["fixture"],case.get("seed",123))
         card_rows=[(c["ref"],c["player"],ZONES[c["zone"]],by_name[c["name"]]["csvid"],sum(STATES[x] for x in c.get("state",[]))) for c in case.get("setup",[])]
         archive.add(metadata,card_rows,step_rows)
@@ -528,6 +592,106 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
             cmake.append("endif()\n")
     write_text_if_changed(output / "cases.cmake","".join(cmake))
     print(f"Generated {len(cases)} behavior, {len(templates)} template, {len(smoke)} catalog smoke cases")
+
+CONDITIONAL_ROOT_OPS = {'choose_dialog_if_offered', 'choose_zone_if_offered', 'choose_target_if_offered', 'choose_x_if_offered'}
+CONDITIONAL_ACTIONS = {'cast', 'cast_response', 'activate', 'activate_response', 'resolve',
+                       'resolve_response', 'combat_damage', 'draw_step', 'upkeep_step',
+                       'activate_graveyard', 'play_exiled'}
+CONDITIONAL_CHILDREN = {'choose_target', 'choose_target_card', 'choose_player', 'choose_zone',
+    'choose_zone_card', 'choose_dialog', 'choose_payment', 'choose_number', 'choose_x',
+    'choose_color', 'choose_mana', 'choose_mana_source', 'choose_priority', 'choose_trigger',
+    'choose_trigger_source'}
+
+
+def conditional_dialog_options(prompt):
+    """Mirror native WM_SETTEXT item boundaries and indexes, including disabled slots."""
+    pos, length = 0, len(prompt)
+    while pos < length and prompt[pos] not in (' ', '>'):
+        while pos < length and prompt[pos] != '\n':
+            pos += 1
+        if pos < length:
+            pos += 1
+    items = []
+    while pos < length:
+        while pos < length and prompt[pos] == ' ':
+            pos += 1
+        if pos < length and prompt[pos] == '>':
+            pos += 1
+        while pos < length and prompt[pos] == '\n':
+            pos += 1
+        start = pos
+        while pos < length and prompt[pos] != '\n':
+            pos += 1
+        text = prompt[start:pos]
+        items.append((text, not text.startswith('_')))
+        if pos < length:
+            pos += 1
+    return items
+
+
+def validate_conditional_sequence(steps, registered_csvids):
+    """One exact optional root; its explicitly scoped followups become required if selected."""
+    state = None
+    root_op, root_ref = None, None
+    def bounded(value, label, multiline=False):
+        if (not isinstance(value, str) or not value or '\x00' in value or
+                len(value.encode('utf-8')) > 127 or (not multiline and ('\n' in value or '\r' in value))):
+            raise ValueError('conditional input requires a bounded exact ' + label)
+    for step in steps:
+        op = step['op']
+        if op in CONDITIONAL_ROOT_OPS:
+            if state is not None:
+                raise ValueError('conditional frames cannot nest')
+            fields = {'op', 'player', 'prompt', 'value'}
+            if op == 'choose_dialog_if_offered':
+                fields = {'op', 'player', 'prompt', 'source_csvid', 'answer', 'index'}
+            elif op == 'choose_target_if_offered':
+                fields.add('ref')
+            elif op == 'choose_x_if_offered':
+                fields |= {'ref', 'source_csvid'}
+            if set(step) != fields or type(step.get('player')) is not int or step['player'] not in (0, 1):
+                raise ValueError('conditional root requires exact fields and an explicit seat')
+            bounded(step.get('prompt'), 'prompt', multiline=True)
+            csv = step.get('source_csvid') if op in ('choose_dialog_if_offered', 'choose_x_if_offered') else step.get('value')
+            if type(csv) is not int or csv not in registered_csvids:
+                raise ValueError('conditional root requires a registered card identity')
+            if op == 'choose_dialog_if_offered':
+                bounded(step.get('answer'), 'answer')
+                if type(step.get('index')) is not int or not 0 <= step['index'] <= 127:
+                    raise ValueError('conditional dialog requires a displayed answer index')
+                items = conditional_dialog_options(step['prompt'])
+                matches = [n for n,(text,enabled) in enumerate(items) if enabled and text == step['answer']]
+                if matches != [step['index']]:
+                    raise ValueError('conditional dialog answer must match one enabled native option index')
+            if op in ('choose_target_if_offered', 'choose_x_if_offered'):
+                bounded(step.get('ref'), 'reference')
+            if op == 'choose_x_if_offered' and (step['prompt'] != 'Choose X' or type(step['value']) is not int or not 0 <= step['value'] <= 200000):
+                raise ValueError('conditional X requires its exact native prompt and bounded nonnegative value')
+            root_op, root_ref = op, step.get('ref')
+            state = 'children'
+        elif op == 'seal_conditional_choice':
+            if set(step) != {'op'} or state != 'children':
+                raise ValueError('conditional seal requires exactly one unsealed root')
+            state = 'action'
+        elif op == 'finish_conditional_choice':
+            if (set(step) != {'op', 'value'} or state != 'finish' or
+                    type(step.get('value')) is not int or step['value'] not in (-1, 0, 1)):
+                raise ValueError('conditional finish requires one actual action and receipt -1, 0 or 1')
+            state = None
+        elif state == 'children':
+            if op not in CONDITIONAL_CHILDREN:
+                raise ValueError('only declared choice followups may precede conditional seal')
+        elif state == 'action':
+            if op not in CONDITIONAL_ACTIONS:
+                raise ValueError('sealed conditional frame requires one actual native action')
+            if root_op == 'choose_x_if_offered' and (op not in ('cast', 'cast_response') or step.get('ref') != root_ref):
+                raise ValueError('conditional X requires one ordinary cast of its named source')
+            state = 'finish'
+        elif state == 'finish':
+            raise ValueError('finish the conditional frame immediately after its native action')
+    if state is not None:
+        raise ValueError('unclosed conditional input frame')
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

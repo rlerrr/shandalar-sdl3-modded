@@ -1,0 +1,1595 @@
+{
+  "version": 1,
+  "sources": {
+    "Addle": {
+      "oracle": {
+        "oracle_id": "3745aea4-4455-4859-9772-bcfd14e4067b",
+        "name": "Addle",
+        "oracle_text": "Choose a color. Target player reveals their hand and you choose a card of that color from it. That player discards that card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/vma/103/addle?utm_source=api"
+      },
+      "registry": {
+        "csvid": 4922,
+        "iid": 235,
+        "name": "Addle",
+        "handler": "manalinkeh_card_addle",
+        "kind": "card"
+      }
+    },
+    "Appetite for Brains": {
+      "oracle": {
+        "oracle_id": "4ffc16e0-1778-4aba-ade3-58146c800f5f",
+        "name": "Appetite for Brains",
+        "oracle_text": "Target opponent reveals their hand. You choose a card from it with mana value 4 or greater and exile that card.",
+        "mana_cost": "{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/83/appetite-for-brains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12307,
+        "iid": 506,
+        "name": "Appetite for Brains",
+        "handler": "manalinkeh_card_appetite_for_brains",
+        "kind": "card"
+      }
+    },
+    "Castigate": {
+      "oracle": {
+        "oracle_id": "28a972a6-cf67-4ee3-aa91-f7b2549f6c48",
+        "name": "Castigate",
+        "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it and exile that card.",
+        "mana_cost": "{W}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gpt/106/castigate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8032,
+        "iid": 1528,
+        "name": "Castigate",
+        "handler": "manalinkeh_card_castigate",
+        "kind": "card"
+      }
+    },
+    "Night Terrors": {
+      "oracle": {
+        "oracle_id": "6d720de8-b7b7-478f-ab1a-3487ce76aa00",
+        "name": "Night Terrors",
+        "oracle_text": "Target player reveals their hand. You choose a nonland card from it. Exile that card.",
+        "mana_cost": "{2}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/mm3/79/night-terrors?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12036,
+        "iid": 6601,
+        "name": "Night Terrors",
+        "handler": "manalinkeh_card_night_terrors",
+        "kind": "card"
+      }
+    },
+    "Brain Pry": {
+      "oracle": {
+        "oracle_id": "94dc9937-91e3-4c38-a544-c1cdb6989222",
+        "name": "Brain Pry",
+        "oracle_text": "Choose a nonland card name. Target player reveals their hand. That player discards a card with that name. If they can't, you draw a card.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dis/39/brain-pry?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8181,
+        "iid": 1285,
+        "name": "Brain Pry",
+        "handler": "manalinkeh_card_brain_pry",
+        "kind": "card"
+      }
+    },
+    "Gerrard's Verdict": {
+      "oracle": {
+        "oracle_id": "670b5dfb-ffdf-43ed-acc3-855006e352fc",
+        "name": "Gerrard's Verdict",
+        "oracle_text": "Target player discards two cards. You gain 3 life for each land card discarded this way.",
+        "mana_cost": "{W}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "W"
+        ],
+        "color_identity": [
+          "B",
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/190/gerrards-verdict?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5375,
+        "iid": 3811,
+        "name": "Gerrard's Verdict",
+        "handler": "manalinkeh_card_gerrards_verdict",
+        "kind": "card"
+      }
+    },
+    "Monomania": {
+      "oracle": {
+        "oracle_id": "29c6935e-ef64-4298-af74-9b18eed93136",
+        "name": "Monomania",
+        "oracle_text": "Target player chooses a card in their hand and discards the rest.",
+        "mana_cost": "{3}{B}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m12/102/monomania?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11830,
+        "iid": 6292,
+        "name": "Monomania",
+        "handler": "manalinkeh_card_monomania",
+        "kind": "card"
+      }
+    },
+    "Psychic Miasma": {
+      "oracle": {
+        "oracle_id": "43d69e13-27df-43a9-b610-6628dc02e3b4",
+        "name": "Psychic Miasma",
+        "oracle_text": "Target player discards a card. If a land card is discarded this way, return Psychic Miasma to its owner's hand.",
+        "mana_cost": "{1}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/som/76/psychic-miasma?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11339,
+        "iid": 7442,
+        "name": "Psychic Miasma",
+        "handler": "manalinkeh_card_psychic_miasma",
+        "kind": "card"
+      }
+    },
+    "Trapfinder's Trick": {
+      "oracle": {
+        "oracle_id": "9792ae99-7b3a-46cb-bd22-0b33c499ce1a",
+        "name": "Trapfinder's Trick",
+        "oracle_text": "Target player reveals their hand and discards all Trap cards.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/zen/73/trapfinders-trick?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10691,
+        "iid": 10160,
+        "name": "Trapfinder's Trick",
+        "handler": "manalinkeh_card_trapfinders_trick",
+        "kind": "card"
+      }
+    },
+    "Nightsnare": {
+      "oracle": {
+        "oracle_id": "b9efd1bd-d82a-43ad-aba7-df172b9751ce",
+        "name": "Nightsnare",
+        "oracle_text": "Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card. If you don't, that player discards two cards.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ori/111/nightsnare?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15185,
+        "iid": 13783,
+        "name": "Nightsnare",
+        "handler": "manalinkeh_card_nightsnare",
+        "kind": "card"
+      }
+    },
+    "Lobotomy": {
+      "oracle": {
+        "oracle_id": "a7ebe748-c3de-402f-8a6e-236a6413c0f8",
+        "name": "Lobotomy",
+        "oracle_text": "Target player reveals their hand, then you choose a card other than a basic land card from it. Search that player's graveyard, hand, and library for all cards with the same name as the chosen card and exile them. Then that player shuffles.",
+        "mana_cost": "{2}{U}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/inv/255/lobotomy?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3192,
+        "iid": 5668,
+        "name": "Lobotomy",
+        "handler": "manalinkeh_card_lobotomy",
+        "kind": "card"
+      }
+    },
+    "Thought Erasure": {
+      "oracle": {
+        "oracle_id": "4bae4e34-fcf4-4aee-8da2-5b3ee41a595a",
+        "name": "Thought Erasure",
+        "oracle_text": "Target opponent reveals their hand. You choose a nonland card from it. That player discards that card.\nSurveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+        "mana_cost": "{U}{B}",
+        "type_line": "Sorcery",
+        "keywords": [
+          "Surveil"
+        ],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/grn/206/thought-erasure?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19504,
+        "iid": 19437,
+        "name": "Thought Erasure",
+        "handler": "manalinkeh_card_thought_erasure",
+        "kind": "card"
+      }
+    },
+    "Compulsive Research": {
+      "oracle": {
+        "oracle_id": "f947808c-a1cc-41ea-9d06-e1279a0da527",
+        "name": "Compulsive Research",
+        "oracle_text": "Target player draws three cards. Then that player discards two cards unless they discard a land card.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/tdc/147/compulsive-research?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1549,
+        "iid": 1890,
+        "name": "Compulsive Research",
+        "handler": "manalinkeh_card_compulsive_research",
+        "kind": "card"
+      }
+    },
+    "Thirst for Knowledge": {
+      "oracle": {
+        "oracle_id": "939e6f71-185e-41f2-9d54-72cce06f1dce",
+        "name": "Thirst for Knowledge",
+        "oracle_text": "Draw three cards. Then discard two cards unless you discard an artifact card.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msh/79/thirst-for-knowledge?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1545,
+        "iid": 9892,
+        "name": "Thirst for Knowledge",
+        "handler": "manalinkeh_card_thirst_for_knowledge",
+        "kind": "card"
+      }
+    },
+    "Mystic Meditation": {
+      "oracle": {
+        "oracle_id": "d7c18aa7-4184-4658-9a5a-0b64992348ee",
+        "name": "Mystic Meditation",
+        "oracle_text": "Draw three cards. Then discard two cards unless you discard a creature card.",
+        "mana_cost": "{3}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dtk/64/mystic-meditation?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14963,
+        "iid": 13733,
+        "name": "Mystic Meditation",
+        "handler": "manalinkeh_card_mystic_meditation",
+        "kind": "card"
+      }
+    },
+    "Pulse of the Grid": {
+      "oracle": {
+        "oracle_id": "73ea32e4-72c5-42ee-8ed5-21dee83d7eec",
+        "name": "Pulse of the Grid",
+        "oracle_text": "Draw two cards, then discard a card. Then if an opponent has more cards in hand than you, return Pulse of the Grid to its owner's hand.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/29/pulse-of-the-grid?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6937,
+        "iid": 7466,
+        "name": "Pulse of the Grid",
+        "handler": "manalinkeh_card_pulse_of_the_grid",
+        "kind": "card"
+      }
+    },
+    "Laquatus's Creativity": {
+      "oracle": {
+        "oracle_id": "d4a73cee-659b-4e1a-8821-a8d0a31c749f",
+        "name": "Laquatus's Creativity",
+        "oracle_text": "Target player draws cards equal to the number of cards in their hand, then discards that many cards.",
+        "mana_cost": "{4}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ody/88/laquatuss-creativity?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5595,
+        "iid": 5466,
+        "name": "Laquatus's Creativity",
+        "handler": "manalinkeh_card_laquatus_creativity",
+        "kind": "card"
+      }
+    },
+    "Syphon Mind": {
+      "oracle": {
+        "oracle_id": "abc37d6c-6300-47b5-a679-9db5b83eb54f",
+        "name": "Syphon Mind",
+        "oracle_text": "Each other player discards a card. You draw a card for each card discarded this way.",
+        "mana_cost": "{3}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/159/syphon-mind?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6291,
+        "iid": 9652,
+        "name": "Syphon Mind",
+        "handler": "manalinkeh_card_syphon_mind",
+        "kind": "card"
+      }
+    },
+    "Ancient Stirrings": {
+      "oracle": {
+        "oracle_id": "82f18e7d-5c42-47c4-8e74-3fccc9b7b1f0",
+        "name": "Ancient Stirrings",
+        "oracle_text": "Look at the top five cards of your library. You may reveal a colorless card from among them and put it into your hand. Then put the rest on the bottom of your library in any order.",
+        "mana_cost": "{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/151/ancient-stirrings?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10867,
+        "iid": 433,
+        "name": "Ancient Stirrings",
+        "handler": "manalinkeh_card_ancient_stirrings",
+        "kind": "card"
+      }
+    },
+    "Diabolic Vision": {
+      "oracle": {
+        "oracle_id": "6b7b1a71-812d-4ff5-b38b-94d1cf634143",
+        "name": "Diabolic Vision",
+        "oracle_text": "Look at the top five cards of your library. Put one of them into your hand and the rest on top of your library in any order.",
+        "mana_cost": "{U}{B}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "B",
+          "U"
+        ],
+        "color_identity": [
+          "B",
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/87/diabolic-vision?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1900,
+        "iid": 2517,
+        "name": "Diabolic Vision",
+        "handler": "manalinkeh_card_diabolic_vision",
+        "kind": "card"
+      }
+    },
+    "Sleight of Hand": {
+      "oracle": {
+        "oracle_id": "05a039ad-1689-4d13-b393-6c1219583b5d",
+        "name": "Sleight of Hand",
+        "oracle_text": "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+        "mana_cost": "{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/woe/67/sleight-of-hand?utm_source=api"
+      },
+      "registry": {
+        "csvid": 3620,
+        "iid": 8906,
+        "name": "Sleight of Hand",
+        "handler": "manalinkeh_card_sleight_of_hand",
+        "kind": "card"
+      }
+    },
+    "Telling Time": {
+      "oracle": {
+        "oracle_id": "192f3c8a-1120-4f7f-ae0f-fe9bde59cd08",
+        "name": "Telling Time",
+        "oracle_text": "Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/75/telling-time?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7982,
+        "iid": 9760,
+        "name": "Telling Time",
+        "handler": "manalinkeh_card_telling_time",
+        "kind": "card"
+      }
+    },
+    "Anticipate": {
+      "oracle": {
+        "oracle_id": "a97da5a9-17fc-4367-81e1-17ff81601a63",
+        "name": "Anticipate",
+        "oracle_text": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/iko/40/anticipate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 14671,
+        "iid": 11532,
+        "name": "Anticipate",
+        "handler": "manalinkeh_card_anticipate",
+        "kind": "card"
+      }
+    },
+    "Shimmer of Possibility": {
+      "oracle": {
+        "oracle_id": "85e2b073-e953-46f9-a1d4-0dfe030b3751",
+        "name": "Shimmer of Possibility",
+        "oracle_text": "Look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/rna/51/shimmer-of-possibility?utm_source=api"
+      },
+      "registry": {
+        "csvid": 19737,
+        "iid": 19671,
+        "name": "Shimmer of Possibility",
+        "handler": "manalinkeh_card_shimmer_of_possibility",
+        "kind": "card"
+      }
+    },
+    "Peer Through Depths": {
+      "oracle": {
+        "oracle_id": "a61f5100-aa38-4996-b23c-3ce4ed25ed09",
+        "name": "Peer Through Depths",
+        "oracle_text": "Look at the top five cards of your library. You may reveal an instant or sorcery card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant — Arcane",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dds/5/peer-through-depths?utm_source=api"
+      },
+      "registry": {
+        "csvid": 7344,
+        "iid": 7063,
+        "name": "Peer Through Depths",
+        "handler": "manalinkeh_card_peer_through_depths",
+        "kind": "card"
+      }
+    },
+    "Gift of the Gargantuan": {
+      "oracle": {
+        "oracle_id": "34f9c2a9-ca7c-4a02-aec5-e8f407d09580",
+        "name": "Gift of the Gargantuan",
+        "oracle_text": "Look at the top four cards of your library. You may reveal a creature card and/or a land card from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/ala/132/gift-of-the-gargantuan?utm_source=api"
+      },
+      "registry": {
+        "csvid": 9974,
+        "iid": 3887,
+        "name": "Gift of the Gargantuan",
+        "handler": "manalinkeh_card_gift_of_the_gargantuan",
+        "kind": "card"
+      }
+    },
+    "Lair Delve": {
+      "oracle": {
+        "oracle_id": "8d7ce7b5-2e56-4060-9406-f700ce1fbb7d",
+        "name": "Lair Delve",
+        "oracle_text": "Reveal the top two cards of your library. Put all creature and land cards revealed this way into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/avr/184/lair-delve?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12409,
+        "iid": 5450,
+        "name": "Lair Delve",
+        "handler": "manalinkeh_card_lair_delve",
+        "kind": "card"
+      }
+    },
+    "Seek the Wilds": {
+      "oracle": {
+        "oracle_id": "3865d219-44b7-49ce-ab26-b833acb39765",
+        "name": "Seek the Wilds",
+        "oracle_text": "Look at the top four cards of your library. You may reveal a creature or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/gnt/49/seek-the-wilds?utm_source=api"
+      },
+      "registry": {
+        "csvid": 15431,
+        "iid": 14487,
+        "name": "Seek the Wilds",
+        "handler": "manalinkeh_card_seek_the_wilds",
+        "kind": "card"
+      }
+    },
+    "Commune with Dinosaurs": {
+      "oracle": {
+        "oracle_id": "27ca27f0-95a5-4292-b30b-1db3e9d639f8",
+        "name": "Commune with Dinosaurs",
+        "oracle_text": "Look at the top five cards of your library. You may reveal a Dinosaur or land card from among them and put it into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/814/commune-with-dinosaurs?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17371,
+        "iid": 17468,
+        "name": "Commune with Dinosaurs",
+        "handler": "manalinkeh_card_commune_with_dinosaurs",
+        "kind": "card"
+      }
+    },
+    "Board the Weatherlight": {
+      "oracle": {
+        "oracle_id": "c4ce96d8-3ce4-4ed2-9ad3-73119aa79fbe",
+        "name": "Board the Weatherlight",
+        "oracle_text": "Look at the top five cards of your library. You may reveal a historic card from among them and put it into your hand. Put the rest on the bottom of your library in a random order. (Artifacts, legendaries, and Sagas are historic.)",
+        "mana_cost": "{1}{W}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dom/8/board-the-weatherlight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18361,
+        "iid": 18468,
+        "name": "Board the Weatherlight",
+        "handler": "manalinkeh_card_board_the_weatherlight",
+        "kind": "card"
+      }
+    },
+    "Uncovered Clues": {
+      "oracle": {
+        "oracle_id": "942d550d-4823-4db8-8197-cbf15045f4f5",
+        "name": "Uncovered Clues",
+        "oracle_text": "Look at the top four cards of your library. You may reveal up to two instant and/or sorcery cards from among them and put the revealed cards into your hand. Put the rest on the bottom of your library in any order.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dgm/19/uncovered-clues?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13239,
+        "iid": 10336,
+        "name": "Uncovered Clues",
+        "handler": "manalinkeh_card_uncovered_clues",
+        "kind": "card"
+      }
+    },
+    "Reviving Vapors": {
+      "oracle": {
+        "oracle_id": "57104a79-cfb6-4330-8ea1-7726534ada56",
+        "name": "Reviving Vapors",
+        "oracle_text": "Reveal the top three cards of your library and put one of them into your hand. You gain life equal to that card's mana value. Put all other cards revealed this way into your graveyard.",
+        "mana_cost": "{2}{W}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U",
+          "W"
+        ],
+        "color_identity": [
+          "U",
+          "W"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/uma/205/reviving-vapors?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5089,
+        "iid": 7909,
+        "name": "Reviving Vapors",
+        "handler": "manalinkeh_card_reviving_vapors",
+        "kind": "card"
+      }
+    },
+    "Worldly Counsel": {
+      "oracle": {
+        "oracle_id": "079b1f07-6910-491b-83ba-5ec41260f32d",
+        "name": "Worldly Counsel",
+        "oracle_text": "Domain — Look at the top X cards of your library, where X is the number of basic land types among lands you control. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{U}",
+        "type_line": "Instant",
+        "keywords": [
+          "Domain"
+        ],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/con/39/worldly-counsel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 5194,
+        "iid": 11104,
+        "name": "Worldly Counsel",
+        "handler": "manalinkeh_card_worldly_counsel",
+        "kind": "card"
+      }
+    },
+    "Machinate": {
+      "oracle": {
+        "oracle_id": "545399a0-f1f5-40bc-bd40-038946df8ad7",
+        "name": "Machinate",
+        "oracle_text": "Look at the top X cards of your library, where X is the number of artifacts you control. Put one of those cards into your hand and the rest on the bottom of your library in any order.",
+        "mana_cost": "{1}{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dst/24/machinate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6913,
+        "iid": 5768,
+        "name": "Machinate",
+        "handler": "manalinkeh_card_machinate",
+        "kind": "card"
+      }
+    },
+    "Kruphix's Insight": {
+      "oracle": {
+        "oracle_id": "fadfbceb-4392-4e7e-be29-cbf372135d16",
+        "name": "Kruphix's Insight",
+        "oracle_text": "Reveal the top six cards of your library. Put up to three enchantment cards from among them into your hand and the rest of the revealed cards into your graveyard.",
+        "mana_cost": "{2}{G}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c18/155/kruphixs-insight?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13924,
+        "iid": 5418,
+        "name": "Kruphix's Insight",
+        "handler": "manalinkeh_card_kruphixs_insight",
+        "kind": "card"
+      }
+    }
+  },
+  "witnesses": {
+    "Grizzly Bears": {
+      "oracle": {
+        "oracle_id": "14c8f55d-d177-4c25-a931-ebeb9e6062a0",
+        "name": "Grizzly Bears",
+        "oracle_text": "",
+        "mana_cost": "{1}{G}",
+        "type_line": "Creature — Bear",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/268/grizzly-bears?utm_source=api"
+      },
+      "registry": {
+        "csvid": 106,
+        "iid": 4259,
+        "name": "Grizzly Bears",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Spellbook": {
+      "oracle": {
+        "oracle_id": "83133f51-bfbd-4db5-9be0-f660e3b66435",
+        "name": "Spellbook",
+        "oracle_text": "You have no maximum hand size.",
+        "mana_cost": "{0}",
+        "type_line": "Artifact — Book",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m10/220/spellbook?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1154,
+        "iid": 9121,
+        "name": "Spellbook",
+        "handler": "manalinkeh_card_spellbook",
+        "kind": "card"
+      }
+    },
+    "Divination": {
+      "oracle": {
+        "oracle_id": "273b339c-964b-4a18-8eb5-ceb8abcdfd9e",
+        "name": "Divination",
+        "oracle_text": "Draw two cards.",
+        "mana_cost": "{2}{U}",
+        "type_line": "Sorcery",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/51/divination?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10405,
+        "iid": 2609,
+        "name": "Divination",
+        "handler": "manalinkeh_card_divination",
+        "kind": "card"
+      }
+    },
+    "Forest": {
+      "oracle": {
+        "oracle_id": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+        "name": "Forest",
+        "oracle_text": "({T}: Add {G}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Forest",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/325/forest?utm_source=api"
+      },
+      "registry": {
+        "csvid": 91,
+        "iid": 2,
+        "name": "Forest",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Plains": {
+      "oracle": {
+        "oracle_id": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+        "name": "Plains",
+        "oracle_text": "({T}: Add {W}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Plains",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/317/plains?utm_source=api"
+      },
+      "registry": {
+        "csvid": 188,
+        "iid": 4,
+        "name": "Plains",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Island": {
+      "oracle": {
+        "oracle_id": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+        "name": "Island",
+        "oracle_text": "({T}: Add {U}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Island",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/319/island?utm_source=api"
+      },
+      "registry": {
+        "csvid": 126,
+        "iid": 1,
+        "name": "Island",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Swamp": {
+      "oracle": {
+        "oracle_id": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+        "name": "Swamp",
+        "oracle_text": "({T}: Add {B}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Swamp",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/321/swamp?utm_source=api"
+      },
+      "registry": {
+        "csvid": 239,
+        "iid": 0,
+        "name": "Swamp",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Hill Giant": {
+      "oracle": {
+        "oracle_id": "342199e0-15b6-4824-83da-25caef2592b3",
+        "name": "Hill Giant",
+        "oracle_text": "",
+        "mana_cost": "{3}{R}",
+        "type_line": "Creature — Giant",
+        "power": "3",
+        "toughness": "3",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/10e/212/hill-giant?utm_source=api"
+      },
+      "registry": {
+        "csvid": 110,
+        "iid": 4570,
+        "name": "Hill Giant",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Ornithopter": {
+      "oracle": {
+        "oracle_id": "a3a98bc9-caa0-49b7-951c-fe4e4f54e4ba",
+        "name": "Ornithopter",
+        "oracle_text": "Flying",
+        "mana_cost": "{0}",
+        "type_line": "Artifact Creature — Thopter",
+        "power": "0",
+        "toughness": "2",
+        "keywords": [
+          "Flying"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dmr/233/ornithopter?utm_source=api"
+      },
+      "registry": {
+        "csvid": 514,
+        "iid": 6907,
+        "name": "Ornithopter",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Counterspell": {
+      "oracle": {
+        "oracle_id": "cc187110-1148-4090-bbb8-e205694a39f5",
+        "name": "Counterspell",
+        "oracle_text": "Counter target spell.",
+        "mana_cost": "{U}{U}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/114/counterspell?utm_source=api"
+      },
+      "registry": {
+        "csvid": 48,
+        "iid": 1996,
+        "name": "Counterspell",
+        "handler": "manalinkeh_card_counterspell",
+        "kind": "card"
+      }
+    },
+    "Mountain": {
+      "oracle": {
+        "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+        "name": "Mountain",
+        "oracle_text": "({T}: Add {R}.)",
+        "mana_cost": "",
+        "type_line": "Basic Land — Mountain",
+        "keywords": [],
+        "colors": [],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/trk/323/mountain?utm_source=api"
+      },
+      "registry": {
+        "csvid": 164,
+        "iid": 3,
+        "name": "Mountain",
+        "handler": "manalinkeh_plain_mana_producer",
+        "kind": "card"
+      }
+    },
+    "Ravenous Trap": {
+      "oracle": {
+        "oracle_id": "e0bea449-7601-48ee-a522-f1bbe6905f6d",
+        "name": "Ravenous Trap",
+        "oracle_text": "If an opponent had three or more cards put into their graveyard from anywhere this turn, you may pay {0} rather than pay this spell's mana cost.\nExile target player's graveyard.",
+        "mana_cost": "{2}{B}{B}",
+        "type_line": "Instant — Trap",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 4.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/2xm/103/ravenous-trap?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10645,
+        "iid": 7696,
+        "name": "Ravenous Trap",
+        "handler": "manalinkeh_card_ravenous_trap",
+        "kind": "card"
+      }
+    },
+    "Whiplash Trap": {
+      "oracle": {
+        "oracle_id": "1bd26692-c030-4493-883e-2d26b3a1d025",
+        "name": "Whiplash Trap",
+        "oracle_text": "If an opponent had two or more creatures enter the battlefield under their control this turn, you may pay {U} rather than pay this spell's mana cost.\nReturn two target creatures to their owners' hands.",
+        "mana_cost": "{3}{U}{U}",
+        "type_line": "Instant — Trap",
+        "keywords": [],
+        "colors": [
+          "U"
+        ],
+        "color_identity": [
+          "U"
+        ],
+        "cmc": 5.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c20/127/whiplash-trap?utm_source=api"
+      },
+      "registry": {
+        "csvid": 10710,
+        "iid": 10927,
+        "name": "Whiplash Trap",
+        "handler": "manalinkeh_card_whiplash_trap",
+        "kind": "card"
+      }
+    },
+    "Darksteel Citadel": {
+      "oracle": {
+        "oracle_id": "8dc067bf-f78f-4ac4-b6e7-b305c42cf0bc",
+        "name": "Darksteel Citadel",
+        "oracle_text": "Indestructible\n{T}: Add {C}.",
+        "mana_cost": "",
+        "type_line": "Artifact Land",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/c21/285/darksteel-citadel?utm_source=api"
+      },
+      "registry": {
+        "csvid": 6870,
+        "iid": 2248,
+        "name": "Darksteel Citadel",
+        "handler": "manalinkeh_card_darksteel_citadel",
+        "kind": "card"
+      }
+    },
+    "Walking Corpse": {
+      "oracle": {
+        "oracle_id": "fea95888-e16a-4209-9cd4-623f7f4d2f67",
+        "name": "Walking Corpse",
+        "oracle_text": "",
+        "mana_cost": "{1}{B}",
+        "type_line": "Creature — Zombie",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "B"
+        ],
+        "color_identity": [
+          "B"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/128/walking-corpse?utm_source=api"
+      },
+      "registry": {
+        "csvid": 12124,
+        "iid": 10747,
+        "name": "Walking Corpse",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Shock": {
+      "oracle": {
+        "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+        "name": "Shock",
+        "oracle_text": "Shock deals 2 damage to any target.",
+        "mana_cost": "{R}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/809/shock?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1147,
+        "iid": 8661,
+        "name": "Shock",
+        "handler": "manalinkeh_card_shock2",
+        "kind": "card"
+      }
+    },
+    "Fervor": {
+      "oracle": {
+        "oracle_id": "8e0cea9c-3110-4728-9378-76849e33bb90",
+        "name": "Fervor",
+        "oracle_text": "Creatures you control have haste. (They can attack and {T} as soon as they come under your control.)",
+        "mana_cost": "{2}{R}",
+        "type_line": "Enchantment",
+        "keywords": [],
+        "colors": [
+          "R"
+        ],
+        "color_identity": [
+          "R"
+        ],
+        "cmc": 3.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m13/129/fervor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1604,
+        "iid": 3365,
+        "name": "Fervor",
+        "handler": "manalinkeh_card_fervor",
+        "kind": "card"
+      }
+    },
+    "Dryad Arbor": {
+      "oracle": {
+        "oracle_id": "e996cd67-739c-40f4-b276-0042acf26c71",
+        "name": "Dryad Arbor",
+        "oracle_text": "(This land isn't a spell, it's affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+        "mana_cost": "",
+        "type_line": "Land Creature — Forest Dryad",
+        "power": "1",
+        "toughness": "1",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/dsc/273/dryad-arbor?utm_source=api"
+      },
+      "registry": {
+        "csvid": 8916,
+        "iid": 2792,
+        "name": "Dryad Arbor",
+        "handler": "manalinkeh_card_dryad_arbor",
+        "kind": "card"
+      }
+    },
+    "Naturalize": {
+      "oracle": {
+        "oracle_id": "bdb3ca68-ec1f-4e16-81cc-d23f8f52c728",
+        "name": "Naturalize",
+        "oracle_text": "Destroy target artifact or enchantment.",
+        "mana_cost": "{1}{G}",
+        "type_line": "Instant",
+        "keywords": [],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m19/190/naturalize?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1096,
+        "iid": 6485,
+        "name": "Naturalize",
+        "handler": "manalinkeh_card_disenchant",
+        "kind": "card"
+      }
+    },
+    "Colossal Dreadmaw": {
+      "oracle": {
+        "oracle_id": "08c7db90-c0cf-4482-b7ee-bb033e5996d2",
+        "name": "Colossal Dreadmaw",
+        "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)",
+        "mana_cost": "{4}{G}{G}",
+        "type_line": "Creature — Dinosaur",
+        "power": "6",
+        "toughness": "6",
+        "keywords": [
+          "Trample"
+        ],
+        "colors": [
+          "G"
+        ],
+        "color_identity": [
+          "G"
+        ],
+        "cmc": 6.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/m21/176/colossal-dreadmaw?utm_source=api"
+      },
+      "registry": {
+        "csvid": 17370,
+        "iid": 17467,
+        "name": "Colossal Dreadmaw",
+        "handler": "card_dummy",
+        "kind": "card"
+      }
+    },
+    "Isamaru, Hound of Konda": {
+      "oracle": {
+        "oracle_id": "cfb756dd-6fe1-430a-8f04-8b10cac62a86",
+        "name": "Isamaru, Hound of Konda",
+        "oracle_text": "",
+        "mana_cost": "{W}",
+        "type_line": "Legendary Creature — Dog",
+        "power": "2",
+        "toughness": "2",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/jmp/113/isamaru-hound-of-konda?utm_source=api"
+      },
+      "registry": {
+        "csvid": 1239,
+        "iid": 4956,
+        "name": "Isamaru, Hound of Konda",
+        "handler": "manalinkeh_card_barktooth_warbeard",
+        "kind": "card"
+      }
+    },
+    "History of Benalia": {
+      "oracle": {
+        "oracle_id": "c15bb7eb-aaaa-4468-9641-8f706d6137e8",
+        "name": "History of Benalia",
+        "oracle_text": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a 2/2 white Knight creature token with vigilance.\nIII — Knights you control get +2/+1 until end of turn.",
+        "mana_cost": "{1}{W}{W}",
+        "type_line": "Enchantment — Saga",
+        "keywords": [],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 3.0,
+        "layout": "saga",
+        "scryfall_uri": "https://scryfall.com/card/dom/21/history-of-benalia?utm_source=api"
+      },
+      "registry": {
+        "csvid": 18426,
+        "iid": 18533,
+        "name": "History of Benalia",
+        "handler": "manalinkeh_card_history_of_benalia",
+        "kind": "card"
+      }
+    },
+    "Darksteel Relic": {
+      "oracle": {
+        "oracle_id": "2bda1fb1-528c-4e66-89f1-bb1a85e9181e",
+        "name": "Darksteel Relic",
+        "oracle_text": "Indestructible (Effects that say \"destroy\" don't destroy this artifact.)",
+        "mana_cost": "{0}",
+        "type_line": "Artifact",
+        "keywords": [
+          "Indestructible"
+        ],
+        "colors": [],
+        "color_identity": [],
+        "cmc": 0.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/nph/134/darksteel-relic?utm_source=api"
+      },
+      "registry": {
+        "csvid": 11586,
+        "iid": 2259,
+        "name": "Darksteel Relic",
+        "handler": "manalinkeh_card_darksteel_myr",
+        "kind": "card"
+      }
+    },
+    "Nyxborn Shieldmate": {
+      "oracle": {
+        "oracle_id": "a1012f33-7ebd-47c6-b670-1b0dc046fbce",
+        "name": "Nyxborn Shieldmate",
+        "oracle_text": "Bestow {2}{W} (If you cast this card for its bestow cost, it's an Aura spell with enchant creature. It becomes a creature again if it's not attached.)\nEnchanted creature gets +1/+2.",
+        "mana_cost": "{W}",
+        "type_line": "Enchantment Creature — Human Soldier",
+        "power": "1",
+        "toughness": "2",
+        "keywords": [
+          "Bestow"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 1.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/bng/21/nyxborn-shieldmate?utm_source=api"
+      },
+      "registry": {
+        "csvid": 13765,
+        "iid": 6736,
+        "name": "Nyxborn Shieldmate",
+        "handler": "manalinkeh_card_nyxborn_shieldmate",
+        "kind": "card"
+      }
+    },
+    "Pacifism": {
+      "oracle": {
+        "oracle_id": "5f5e0b10-c8cf-450c-bfd3-bcb0528ec330",
+        "name": "Pacifism",
+        "oracle_text": "Enchant creature\nEnchanted creature can't attack or block.",
+        "mana_cost": "{1}{W}",
+        "type_line": "Enchantment — Aura",
+        "keywords": [
+          "Enchant"
+        ],
+        "colors": [
+          "W"
+        ],
+        "color_identity": [
+          "W"
+        ],
+        "cmc": 2.0,
+        "layout": "normal",
+        "scryfall_uri": "https://scryfall.com/card/msc/575/pacifism?utm_source=api"
+      },
+      "registry": {
+        "csvid": 968,
+        "iid": 6961,
+        "name": "Pacifism",
+        "handler": "manalinkeh_card_pacifism",
+        "kind": "card"
+      }
+    }
+  },
+  "fixture_contracts": [
+    "Actual paid normal spells in both seats; both startup pools cleared, exact payment before any effect choices. No cast/history flags forged.",
+    "Mandatory chosen identities are queued into actual native selectors, then explicit zero-unused receipt precedes independent hand/grave/exile/library outcomes. No compulsory hidden-zone find claim from passive lookup or inferred AI identity.",
+    "No seeded hidden-zone reference is inspected as a live instance. All hidden-zone observations use exact zone count, CSVID multiplicity and library order.",
+    "AI automatic Pulse discard is identity-invariant; arbitrary AI Vision order is identity-invariant. Actual typed selectors still validate all explicit choices.",
+    "Ordered Vision is human-only; actual repeating reorder selector is ended by real Done. Telling short-two retains the mandatory top card through a legal optional bottom decline.",
+    "Headless hand-reveal renderer is not claimed. A direct reveal/trial input impediment is held for diagnosis, never answered by guessed duplicate notices.",
+    "Oracle-correct cross-player Research and Pulse logical hand-count boundary expectations are not normalized to native callback mistakes.",
+    "Every whole action sequence repeats from a real snapshot with AI roundtrip and final observable-state parity."
+  ]
+}

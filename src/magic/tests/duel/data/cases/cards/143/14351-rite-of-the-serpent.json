@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "card": "Rite of the Serpent",
+  "csvid": 14351,
+  "recipes": [
+    {
+      "family": "conditional_creature_destruction_spells",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 14351,
+        "kind": "prior_plus1",
+        "printed_cost": "{4}{B}{B}",
+        "normal_mana": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "clauses": [
+          "Destroy target creature. If that creature had a +1/+1 counter on it, create a 1/1 green Snake creature token."
+        ]
+      },
+      "oracle_text": "Destroy target creature. If that creature had a +1/+1 counter on it, create a 1/1 green Snake creature token.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "target_removed_0",
+        "target_hexproof_0",
+        "own_target_0",
+        "foreign_0",
+        "replay_0",
+        "indestructible_0",
+        "no_counter_0",
+        "two_counters_0",
+        "counter_response_0",
+        "fresh_token_0",
+        "token_combat_0"
+      ]
+    }
+  ]
+}

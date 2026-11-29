@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "csvid": 11549,
+  "card": "Vedalken Infuser",
+  "recipes": [
+    {
+      "family": "upkeep_counter_boundaries",
+      "version": 2,
+      "params": {
+        "csvid": 11549,
+        "printed_cost": "{3}{U}"
+      },
+      "oracle_text": "At the beginning of your upkeep, you may put a charge counter on target artifact.",
+      "variants": [
+        "own_0",
+        "foreign_0",
+        "repeat_0",
+        "countered_0",
+        "own_1",
+        "foreign_1",
+        "repeat_1",
+        "countered_1"
+      ]
+    }
+  ]
+}

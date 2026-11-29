@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "card": "Catapult Squad",
+  "csvid": 6081,
+  "recipes": [
+    {
+      "family": "activated_damage_mana_lands",
+      "version": 2,
+      "params": {
+        "csvid": 6081
+      },
+      "oracle_text": "Tap two untapped Soldiers you control: This creature deals 2 damage to target attacking or blocking creature.",
+      "variants": [
+        "attacker_0",
+        "attacker_1",
+        "blocker_0",
+        "blocker_1",
+        "one_soldier_0",
+        "one_soldier_1",
+        "foreign_soldier_0",
+        "foreign_soldier_1",
+        "replay_0",
+        "replay_1"
+      ]
+    }
+  ]
+}

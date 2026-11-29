@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Utvara Hellkite",
+  "csvid": 12863,
+  "recipes": [
+    {
+      "family": "combat_declaration_state_resources",
+      "version": 2,
+      "params": {
+        "csvid": 12863,
+        "mana_cost": "{6}{R}{R}",
+        "mechanism": "audited_combat_12863"
+      },
+      "oracle_text": "Flying\nWhenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying.",
+      "variants": [
+        "self_0",
+        "self_1",
+        "two_dragons_0",
+        "two_dragons_1",
+        "ordinary_0",
+        "ordinary_1",
+        "foe_attack_0",
+        "foe_attack_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

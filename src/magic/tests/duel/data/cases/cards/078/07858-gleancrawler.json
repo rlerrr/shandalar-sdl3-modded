@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "csvid": 7858,
+  "card": "Gleancrawler",
+  "recipes": [
+    {
+      "family": "end_step_movement_and_ascension",
+      "version": 2,
+      "params": {
+        "csvid": 7858,
+        "printed_cost": [
+          3,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        "oracle_text": "({B/G} can be paid with either {B} or {G}.)\nTrample\nAt the beginning of your end step, return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.",
+        "keywords": [
+          "Trample"
+        ]
+      },
+      "oracle_text": "({B/G} can be paid with either {B} or {G}.)\nTrample\nAt the beginning of your end step, return to your hand all creature cards in your graveyard that were put there from the battlefield this turn.",
+      "variants": [
+        "qualified_0",
+        "qualified_1",
+        "black_payment_0",
+        "black_payment_1",
+        "trample_0",
+        "cast_short_0",
+        "cast_short_1"
+      ]
+    }
+  ]
+}

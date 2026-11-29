@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "card": "Painiac",
+  "csvid": 18058,
+  "recipes": [
+    {
+      "family": "upkeep_thresholds_and_global_effects",
+      "version": 2,
+      "params": {
+        "csvid": 18058,
+        "mana_cost": "{2}{R}"
+      },
+      "oracle_text": "At the beginning of your upkeep, roll a six-sided die. This creature gets +X/+0 until end of turn, where X is the result.",
+      "variants": [
+        "own_upkeep_0",
+        "own_upkeep_1",
+        "repeat_0",
+        "repeat_1",
+        "opponent_only_0",
+        "opponent_only_1"
+      ]
+    }
+  ]
+}

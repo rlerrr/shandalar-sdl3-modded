@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "card": "Guardian of the Ages",
+  "csvid": 13298,
+  "recipes": [
+    {
+      "family": "combat_defender_resource_riders",
+      "version": 2,
+      "params": {
+        "csvid": 13298,
+        "mana_cost": "{7}",
+        "mechanism": "attacked_permanent_defender_loss_trample"
+      },
+      "oracle_text": "Defender (This creature can't attack.)\nWhen a creature attacks you or a planeswalker you control, if this creature has defender, it loses defender and gains trample.",
+      "variants": [
+        "unlock_0",
+        "unlock_1",
+        "defender_0",
+        "defender_1",
+        "other_attack_0",
+        "other_attack_1",
+        "source_return_0",
+        "source_return_1",
+        "block_after_unlock_0",
+        "block_after_unlock_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

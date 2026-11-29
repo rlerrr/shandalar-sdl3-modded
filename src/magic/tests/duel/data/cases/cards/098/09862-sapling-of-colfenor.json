@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "card": "Sapling of Colfenor",
+  "csvid": 9862,
+  "recipes": [
+    {
+      "family": "combat_trigger_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 9862,
+        "mana_cost": "{3}{B/G}{B/G}",
+        "mechanism": "indestructible_attack_reveal_creature_life"
+      },
+      "oracle_text": "Indestructible\nWhenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a creature card, you gain life equal to that card's toughness, lose life equal to its power, then put it into your hand.",
+      "variants": [
+        "creature_0",
+        "creature_1",
+        "noncreature_0",
+        "noncreature_1",
+        "empty_0",
+        "empty_1",
+        "indestructible_0",
+        "indestructible_1",
+        "replay_0",
+        "replay_1",
+        "short_mana_0",
+        "short_mana_1"
+      ]
+    }
+  ]
+}

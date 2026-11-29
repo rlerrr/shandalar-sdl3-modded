@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "card": "Veldrane of Sengir",
+  "csvid": 2249,
+  "recipes": [
+    {
+      "family": "activated_landwalk_rider_composition",
+      "version": 2,
+      "params": {
+        "csvid": 2249,
+        "mana_cost": "{5}{B}{B}",
+        "printed_type": "Legendary Creature — Human Rogue",
+        "power": 5,
+        "toughness": 5,
+        "mechanism": "1BB_self_negative3_power_forestwalk"
+      },
+      "oracle_text": "{1}{B}{B}: Veldrane gets -3/-0 and gains forestwalk until end of turn. (It can't be blocked as long as defending player controls a Forest.)",
+      "variants": [
+        "negative_power_forestwalk_1",
+        "negative_power_forestwalk_0",
+        "baseline_0",
+        "baseline_1",
+        "wrong_land_0",
+        "wrong_land_1",
+        "attacker_land_0",
+        "attacker_land_1",
+        "typed_nonbasic_0",
+        "typed_nonbasic_1",
+        "land_removed_0",
+        "land_removed_1",
+        "expiry_0",
+        "expiry_1",
+        "tapped_0",
+        "tapped_1",
+        "fresh_0",
+        "fresh_1",
+        "reentry_0",
+        "reentry_1",
+        "short_fee_0",
+        "short_fee_1",
+        "countered_0",
+        "countered_1",
+        "replay_0",
+        "replay_1",
+        "after_block_0",
+        "after_block_1",
+        "short_activation_0",
+        "short_activation_1",
+        "repeat_negative_0",
+        "repeat_negative_1"
+      ]
+    }
+  ]
+}

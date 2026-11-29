@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "card": "Contested War Zone",
+  "csvid": 11430,
+  "recipes": [
+    {
+      "family": "activated_pump_tap_costs",
+      "version": 2,
+      "params": {
+        "csvid": 11430,
+        "mana_cost": ""
+      },
+      "oracle_text": "Whenever a creature deals combat damage to you, that creature's controller gains control of this land.\n{T}: Add {C}.\n{1}, {T}: Attacking creatures get +1/+0 until end of turn.",
+      "variants": [
+        "mana_0",
+        "mana_1",
+        "own_attack_0",
+        "own_attack_1",
+        "enemy_attack_0",
+        "enemy_attack_1",
+        "control_hit_0",
+        "control_hit_1"
+      ]
+    }
+  ]
+}

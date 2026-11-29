@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "card": "Battle Frenzy",
+  "csvid": 1871,
+  "recipes": [
+    {
+      "family": "mass_temporary_creature_modifiers",
+      "version": 2,
+      "params": {
+        "schema": 1,
+        "csvid": 1871,
+        "kind": "color_team",
+        "printed_cost": "{2}{R}",
+        "instant": true,
+        "clauses": [
+          "Green creatures you control get +1/+1 until end of turn.\nNongreen creatures you control get +1/+0 until end of turn."
+        ]
+      },
+      "oracle_text": "Green creatures you control get +1/+1 until end of turn.\nNongreen creatures you control get +1/+0 until end of turn.",
+      "variants": [
+        "effect_0",
+        "effect_1",
+        "unfunded_0",
+        "wrong_color_1",
+        "countered_0",
+        "cleanup_0",
+        "cleanup_1",
+        "replay_0",
+        "multicolor_0",
+        "foreign_1",
+        "late_entry_0",
+        "color_response_0"
+      ]
+    }
+  ]
+}
