@@ -12165,6 +12165,11 @@ int other_leaves_play_mode(int triggering_player, int triggering_card, int t_pla
             {
               call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
             }
+            else
+            {
+              dispatch_event_with_attacker_to_one_card(triggering_player, triggering_card,
+                                                       EVENT_LEAVES_PLAY_ABILITY, -1, -1);
+            }
             remaining_triggers = remaining_triggers + -1;
           } while (remaining_triggers != 0);
           return result;
@@ -12193,6 +12198,11 @@ int other_leaves_play_mode(int triggering_player, int triggering_card, int t_pla
           if (is_what(triggering_player, triggering_card, 0x80) == 0)
           {
             call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
+          }
+          else
+          {
+            dispatch_event_with_attacker_to_one_card(triggering_player, triggering_card,
+                                                     EVENT_LEAVES_PLAY_ABILITY, -1, -1);
           }
           remaining_triggers = remaining_triggers + -1;
         } while (remaining_triggers != 0);
@@ -14331,15 +14341,16 @@ static void count_for_gfp_ability_and_store_values_impl(int player, int card, in
             {
               result = get_internal_card_id_from_csv_id(csvids[count]);
               instance->targets[storage_location].player = result;
+              --count;
             }
             else if (instance->targets[storage_location].card == -1)
             {
               result = get_internal_card_id_from_csv_id(csvids[count]);
               instance->targets[storage_location].card = result;
+              --count;
             }
             else
             {
-              count = count + -1;
               storage_location = storage_location + 1;
             }
             player_00 = affected_card_controller;
@@ -17891,6 +17902,9 @@ int test_leaves_play_mode(int triggering_player, int triggering_card, event_t ev
 {
   int result;
   int remaining_triggers;
+  if (test->not_me == 1 && trigger_cause_controller == triggering_player
+      && trigger_cause == triggering_card)
+    return 0;
   if ((((trigger_condition == TRIGGER_LEAVE_PLAY) && (triggering_card == affected_card)) &&
        (triggering_player == affected_card_controller)) &&
       (((result = new_make_test_in_play(trigger_cause_controller, trigger_cause, 0, test),
@@ -18067,12 +18081,14 @@ int effect_unearth(int player, int card, event_t event)
       set_special_flags(p, c, 0x4000);
     }
   }
-  leaves_play(p, c, event, 0, 0);
+  other_leaves_play(player, card, p, c, event, 0, 0);
   if (event == EVENT_LEAVES_PLAY_ABILITY)
   {
     iid = get_original_internal_card_id(p, c);
     reanimated_instance = get_card_instance(p, c);
     add_card_to_rfg(reanimated_instance->state >> 0xc & 1, iid);
+    kill_card(player, card, KILL_EXILE);
+    return 0;
   }
   if (instance->targets[1].card != 0x42)
   {

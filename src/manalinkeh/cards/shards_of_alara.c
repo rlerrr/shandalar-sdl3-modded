@@ -1821,7 +1821,7 @@ First strike
 Unearth |U|B|R (|U|B|R: Return this card from your graveyard to the battlefield. It gains haste.
 Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.) */
 
-	return unearth(player, event, MANACOST_XBR(1, 1, 1));
+	return unearth(player, event, MANACOST_UBR(1, 1, 1));
 }
 
 int card_flameblast_dragon(int player, int card, event_t event)

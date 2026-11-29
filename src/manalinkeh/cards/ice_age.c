@@ -3196,7 +3196,7 @@ int card_enduring_renewal(int player, int card, event_t event){
 	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
 		if( get_owner(affected_card_controller, affected_card) == player ){
 			count_for_gfp_ability_and_store_values(player, card, event, player, TYPE_CREATURE, NULL, GFPC_INTO_WHOSE_GRAVE |
-													GFPC_EXTRA_SKIP_TOKENS, 0);
+													GFPC_EXTRA_SKIP_TOKENS | GFPC_TRACK_DEAD_CREATURES, 0);
 		}
 	}
 

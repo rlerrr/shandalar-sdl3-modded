@@ -1560,6 +1560,14 @@ int card_maralen_of_the_mornsong(int player, int card, event_t event){
 static int meadowboon_effect(int player, int card, event_t event)
 {
 
+  card_instance_t *effect = get_card_instance(player, card);
+  if (event == EVENT_STATIC_EFFECTS && effect->damage_target_player < 0
+      && !in_play(effect->targets[0].player, effect->targets[0].card))
+  {
+    kill_card(player, card, KILL_EXILE);
+    return 0;
+  }
+
   if (event == EVENT_STATIC_EFFECTS && affect_me(player, card))
   {
     card_instance_t *instance = get_card_instance(player, card);
@@ -1599,7 +1607,8 @@ static int meadowboon_effect(int player, int card, event_t event)
         manipulate_type(player, card, instance->targets[1].player, TYPE_CREATURE,
                         ACT_ADD_COUNTERS(COUNTER_P1_P1, 1));
       }
-      kill_card(player, card, KILL_EXILE);
+      // Keep the consumed effect until the source finishes leaving.  A bounce
+      // resolves this trigger while the source can still create static effects.
     }
   }
 

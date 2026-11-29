@@ -3732,6 +3732,39 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(DepartureTriggers, ExtractorDemonTracksOtherCreaturesFromANonzeroSlot) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11586, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 10141, 0);
+    auto bear = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, 0);
+    auto shock = duel_test_add(owner, DUEL_ZONE_HAND, 1147, 0);
+    auto murder = duel_test_add(1-owner, DUEL_ZONE_HAND, 12594, 0);
+    duel_test_add(1-owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_add(1-owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner, 4, 1);
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, bear.player, bear.card);
+    if (owner == 0) duel_test_source_trigger_decision(owner, source);
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, 1-owner, -1);
+    ASSERT_TRUE(duel_test_cast(shock));
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_zone_count(1-owner, DUEL_ZONE_LIBRARY), 0);
+    EXPECT_EQ(duel_test_zone_count(1-owner, DUEL_ZONE_GRAVEYARD), 2);
+    EXPECT_TRUE(duel_test_inspect(source).in_play);
+    duel_test_set_mana(1-owner, 0, 1);
+    duel_test_set_mana(1-owner, 1, 2);
+    duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, source.player, source.card);
+    ASSERT_TRUE(duel_test_cast(murder));
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_zone_count(1-owner, DUEL_ZONE_GRAVEYARD), 3);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 3);
+  }
+}
+
 TEST(EquipmentCosts, ZeroEquipAndMetalcraftApplyTaxAndReductionOnce) {
   for (int owner : {0, 1}) for (int metalcraft : {0, 1}) {
     duel_test_reset(9005);

@@ -614,6 +614,7 @@ Exile it at the beginning of the next end step or if it would leave the battlefi
 	if (trigger_condition == TRIGGER_LEAVE_PLAY && affect_me(player, card)){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_CREATURE);
+		test.not_me = 1;
 		test_leaves_play_mode(player, card, event, ANYBODY, RESOLVE_TRIGGER_AI(player), &test, 1, 1);
 	}
 	if (event == EVENT_LEAVES_PLAY_ABILITY){
@@ -915,8 +916,7 @@ static int grixis_slavedriver_death_effect(int player, int card, event_t event)
     card_instance_t *instance = get_card_instance(player, card);
     int p = instance->damage_target_player;
     int c = instance->damage_target_card;
-    // Preserve the native call's event/p/c argument order.
-    other_leaves_play(player, card, event, p, c, 1, 1);
+    other_leaves_play(player, card, p, c, event, 1, 1);
     if (event == EVENT_LEAVES_PLAY_ABILITY)
     {
       generate_token_by_id(p, c, CARD_ID_ZOMBIE);

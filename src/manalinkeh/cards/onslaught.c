@@ -4366,30 +4366,23 @@ Creature - Zombie Cleric 1/1
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 }
 
-static void sigil_of_the_new_dawn_ability(int player, int card, int cless, int black, int blue,
+static void sigil_of_the_new_dawn_ability(int player, int card, int first_slot, int cless, int black, int blue,
                                           int green, int red, int white)
 {
   card_instance_t *instance = get_card_instance(player, card);
 
-  int stored[18];
+  int stored[22];
   int sc = 0;
   int i;
-  for (i = 0;; i++)
+  for (i = first_slot; i < 11; i++)
   {
     int iid = instance->targets[i].player;
-    if (iid == -1)
-    {
-      break;
-    }
-    stored[sc] = iid;
-    sc++;
+    if (iid != -1)
+      stored[sc++] = iid;
     iid = instance->targets[i].card;
-    if (iid == -1)
-    {
-      break;
-    }
-    stored[sc] = iid;
-    sc++;
+    if (iid != -1)
+      stored[sc++] = iid;
+    instance->targets[i].player = instance->targets[i].card = -1;
   }
   test_definition_t test;
   new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to return");
@@ -4471,7 +4464,7 @@ static int sigil_of_the_new_dawn_effect(int player, int card, event_t event)
         }
         count_for_gfp_ability_and_store_values(
             player, card, event, player, TYPE_CREATURE, NULL,
-            GFPC_EXTRA_SKIP_TOKENS | GFPC_TRACK_DEAD_CREATURES | GFPC_INTO_WHOSE_GRAVE, 0);
+            GFPC_EXTRA_SKIP_TOKENS | GFPC_TRACK_DEAD_CREATURES | GFPC_INTO_WHOSE_GRAVE, 1);
       }
     }
   }
@@ -4479,7 +4472,7 @@ static int sigil_of_the_new_dawn_effect(int player, int card, event_t event)
   int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
   if (result && !check_status(player, card, STATUS_INVISIBLE_FX))
   {
-    sigil_of_the_new_dawn_ability(player, card, MANACOST_XW(1, 1));
+    sigil_of_the_new_dawn_ability(player, card, 1, MANACOST_XW(1, 1));
     kill_card(player, card, KILL_EXILE);
   }
 
@@ -4542,7 +4535,7 @@ int card_sigil_of_the_new_dawn(int player, int card, event_t event)
     int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
     if (result)
     {
-      sigil_of_the_new_dawn_ability(player, card, MANACOST_XW(1, 1));
+      sigil_of_the_new_dawn_ability(player, card, 0, MANACOST_XW(1, 1));
     }
   }
 

@@ -1701,7 +1701,7 @@ static int mortuary_effect(int player, int card, event_t event)
       }
       if (instance->targets[k].card != -1)
       {
-        int iid = instance->targets[k].player;
+        int iid = instance->targets[k].card;
         int result = seek_grave_for_id_to_reanimate(player, -1, player, cards_data[iid].id,
                                                     REANIMATEXTRA_LEAVE_IN_GRAVEYARD);
         if (result != -1)
@@ -1763,7 +1763,8 @@ int card_mortuary(int player, int card, event_t event){
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && ! is_token(affected_card_controller, affected_card) &&
 		get_owner(affected_card_controller, affected_card) == player )
 	{
-		count_for_gfp_ability_and_store_values(player, card, event, player, TYPE_CREATURE, NULL, GFPC_TRACK_DEAD_CREATURES, 0);
+		count_for_gfp_ability_and_store_values(player, card, event, player, TYPE_CREATURE, NULL,
+			GFPC_TRACK_DEAD_CREATURES | GFPC_INTO_WHOSE_GRAVE, 0);
 	}
 
 	if( get_card_instance(player, card)->kill_code <= 0 ){
@@ -1784,7 +1785,7 @@ int card_mortuary(int player, int card, event_t event){
 					instance->targets[k].player = -1;
 				}
 				if( instance->targets[k].card != -1 ){
-					int iid = instance->targets[k].player;
+					int iid = instance->targets[k].card;
 					int result = seek_grave_for_id_to_reanimate(player, -1, player, cards_data[iid].id, REANIMATEXTRA_LEAVE_IN_GRAVEYARD);
 					if( result != -1 ){
 						int card_added = add_card_to_hand(player, instance->targets[k].card);
