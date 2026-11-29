@@ -271,16 +271,18 @@ Whenever you cast a Vampire creature spell, it gains bloodthirst 3. */
 
 	bloodthirst(player, card, event, 3);
 
-	if( (event == EVENT_CAST_SPELL || event == EVENT_ENTERING_THE_BATTLEFIELD_AS_CLONE) && ! affect_me(player, card) &&
-		affected_card_controller == player && ! is_humiliated(player, card, AL_TRIG) )
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_CREATURE, "");
+	test.subtype = SUBTYPE_VAMPIRE;
+	if( new_specific_spell_played(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, &test) )
 	{
-		if( is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
-			if( get_trap_condition(1-player, TRAP_DAMAGE_TAKEN) ){
-				if( has_subtype(affected_card_controller, affected_card, SUBTYPE_VAMPIRE) ){
-					enters_the_battlefield_with_counters(affected_card_controller, affected_card, event, COUNTER_P1_P1, 3);
-				}
-			}
-		}
+		card_instance_t* spell = get_card_instance(trigger_cause_controller, trigger_cause);
+		unsigned int grants = 0;
+		for (int slot = 0; slot < 6; ++slot)
+			if (spell->ext->inst_info_data[slot].id == CARD_ID_BLOODLORD_OF_VAASGOTH)
+				grants = spell->ext->inst_info_data[slot].data;
+		// Use the existing saved/snapshotted metadata without changing the card layout.
+		set_inst_info(spell, CARD_ID_BLOODLORD_OF_VAASGOTH, grants + 1, 0);
 	}
 
 	return 0;

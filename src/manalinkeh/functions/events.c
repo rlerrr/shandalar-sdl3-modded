@@ -36,6 +36,19 @@ int call_card_fn(CardFunction address, card_instance_t *instance, int player, in
   int old_trigger_condition = trigger_condition;
   if (event != EVENT_TRIGGER && event != EVENT_RESOLVE_TRIGGER && event != EVENT_END_TRIGGER)
     trigger_condition = -1;
+  if (event == EVENT_RESOLVE_SPELL)
+    {
+      for (int slot = 0; slot < 6 && instance->ext->inst_info_data[slot].id; ++slot)
+        if (instance->ext->inst_info_data[slot].id == CARD_ID_BLOODLORD_OF_VAASGOTH)
+          {
+            unsigned int grants = instance->ext->inst_info_data[slot].data;
+            clear_info(instance, CARD_ID_BLOODLORD_OF_VAASGOTH);
+            // Each granted instance applies separately; counter modifiers can care.
+            while (grants--)
+              bloodthirst(player, card, event, 3);
+            break;
+          }
+    }
   int rval = call_card_fn_impl(address, instance, player, card, event);
   trigger_condition = old_trigger_condition;
   return rval;

@@ -3921,6 +3921,120 @@ TEST(RegenerationCosts, SelfSacrificeRemainsLegalDuringOrdinaryPriority) {
   }
 }
 
+static void fund_bloodthirst_control() {
+  for (int p : {0, 1}) for (int color = 0; color < 6; ++color)
+    duel_test_set_mana(p, color, 10);
+}
+
+static void bloodthirst_bolt(int recipient, bool response) {
+  auto bolt = duel_test_add(0, DUEL_ZONE_HAND, 145, 0);
+  duel_test_decision(DUEL_CHOICE_TARGET, 0, recipient, -1);
+  ASSERT_TRUE(response ? duel_test_cast_response(bolt) : duel_test_cast(bolt));
+}
+
+TEST(BloodthirstTiming, PendingSpellsHaveNoCountersAndEntryIncludesLaterDamage) {
+  for (int owner : {0, 1}) for (int csvid : {11783, 8105}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " csvid=" << csvid);
+    duel_test_reset(9013);
+    duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, csvid, 0);
+    duel_test_prepare_fixture();
+    fund_bloodthirst_control();
+    bloodthirst_bolt(1-owner, false);
+    duel_test_resolve();
+    ASSERT_TRUE(duel_test_cast(source));
+    ASSERT_TRUE(duel_test_announce_spell(source));
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_inspect(source).plus1_counters, 0);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      bloodthirst_bolt(1-owner, true);
+      ASSERT_EQ(duel_test_stack_size(), 2);
+      duel_test_resolve();
+      EXPECT_TRUE(duel_test_inspect(source).in_play);
+      EXPECT_EQ(duel_test_inspect(source).plus1_counters, csvid == 8105 ? 6 : 1);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(BloodthirstGrants, CastGrantsSurviveTheirSourcesAndSnapshotRestore) {
+  for (int owner : {0, 1}) for (int grants : {1, 2}) for (bool scales : {false, true}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " grants=" << grants << " scales=" << scales);
+    duel_test_reset(9014);
+    duel_test_set_turn(owner, 0);
+    std::vector<DuelTestRef> lords;
+    for (int i = 0; i < grants; ++i)
+      lords.push_back(duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11784, DUEL_STATE_UNTAPPED));
+    if (scales) duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 14279, 0);
+    auto child = duel_test_add(owner, DUEL_ZONE_HAND, 10398, 0);
+    duel_test_prepare_fixture();
+    fund_bloodthirst_control();
+    ASSERT_TRUE(duel_test_cast(child));
+    ASSERT_TRUE(duel_test_announce_spell(child));
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_inspect(child).plus1_counters, 0);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      bloodthirst_bolt(1-owner, true);
+      for (auto lord : lords) {
+        auto bounce = duel_test_add(0, DUEL_ZONE_HAND, 260, 0);
+        duel_test_decision(DUEL_CHOICE_TARGET, 0, lord.player, lord.card);
+        ASSERT_TRUE(duel_test_cast_response(bounce));
+      }
+      ASSERT_EQ(duel_test_stack_size(), grants + 2);
+      duel_test_resolve();
+      for (auto lord : lords) EXPECT_FALSE(duel_test_inspect(lord).in_play);
+      EXPECT_TRUE(duel_test_inspect(child).in_play);
+      EXPECT_EQ(duel_test_inspect(child).plus1_counters, grants * (scales ? 4 : 3));
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(BloodthirstTiming, CloneEntryAppliesTheCopiedAbilityExactlyOnce) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9016);
+    duel_test_set_turn(owner, 0);
+    auto original = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 8120, DUEL_STATE_UNTAPPED);
+    auto clone = duel_test_add(owner, DUEL_ZONE_HAND, 10399, 0);
+    duel_test_prepare_fixture();
+    fund_bloodthirst_control();
+    bloodthirst_bolt(1-owner, false);
+    duel_test_resolve();
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, original.player, original.card);
+    ASSERT_TRUE(duel_test_cast(clone));
+    duel_test_resolve();
+    EXPECT_TRUE(duel_test_inspect(clone).in_play);
+    EXPECT_EQ(duel_test_inspect(clone).plus1_counters, 2);
+    EXPECT_EQ(duel_test_inspect(clone).power, 3);
+    EXPECT_EQ(duel_test_inspect(original).plus1_counters, 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
+TEST(BloodthirstGrants, NoncastVampiresDoNotReceiveTheCastTrigger) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9015);
+    duel_test_set_turn(owner, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11784, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    fund_bloodthirst_control();
+    bloodthirst_bolt(1-owner, false);
+    duel_test_resolve();
+    auto child = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 10398, DUEL_STATE_UNTAPPED);
+    EXPECT_TRUE(duel_test_inspect(child).in_play);
+    EXPECT_EQ(duel_test_inspect(child).plus1_counters, 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.

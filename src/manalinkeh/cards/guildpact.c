@@ -114,10 +114,15 @@ int bloodthirst(int player, int card, event_t event, int counters){
 		}
 	}
 
-	if( (event == EVENT_CAST_SPELL || event == EVENT_ENTERING_THE_BATTLEFIELD_AS_CLONE) && affect_me(player, card) &&
-		get_trap_condition(1-player, TRAP_DAMAGE_TAKEN) > 0 )
+	// Resolve runs before entry triggers for casts, noncast entries and clones.
+	// Damage dealt while this spell is pending must count, too.
+	if( event == EVENT_RESOLVE_SPELL && affect_me(player, card) && counters > 0 &&
+		get_trap_condition(1-player, TRAP_DAMAGE_TAKEN) > 0 &&
+		!(get_card_instance(player, card)->ext->special_flags2 & SF2_FACE_DOWN_DUE_TO_MANIFEST) )
 	{
-		enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, counters);
+		++hack_silent_counters;
+		add_counters(player, card, player, card, COUNTER_P1_P1, counters);
+		--hack_silent_counters;
 	}
 
 	return 0;
@@ -2442,7 +2447,7 @@ int card_petrified_wood_kin(int player, int card, event_t event){
 
 	cannot_be_countered(player, card, event);
 
-	enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, get_trap_condition(1-player, TRAP_DAMAGE_TAKEN));
+	bloodthirst(player, card, event, get_trap_condition(1-player, TRAP_DAMAGE_TAKEN));
 
 	return 0;
 }
