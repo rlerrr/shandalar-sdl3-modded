@@ -1158,6 +1158,7 @@ static int activate_cards_in_hand(int player, int card, event_t event)
       opts[opts_count][1] = 0;
     }
 
+    instance->number_of_targets = 0;
     for (i = 0; i < 5; ++i)
       instance->targets[i].player = instance->targets[i].card = -1;
     int choice = do_dialog(player, player, card, -1, -1, buffer, 1);
@@ -1236,6 +1237,13 @@ static int activate_cards_in_hand(int player, int card, event_t event)
       {
         instance->targets[2].player = mode;
         instance->targets[2].card = graveyard[selected];
+        if ((mode & GA_SCAVENGE) == GA_SCAVENGE)
+        {
+          card_instance_t *activation = get_card_instance(player, fake);
+          instance->targets[0] = activation->targets[0];
+          instance->targets[1].card = activation->info_slot;
+          instance->number_of_targets = activation->number_of_targets;
+        }
         if (paid == GAPAID_REMOVE
             && (mode & (GA_RETURN_TO_HAND | GA_RETURN_TO_PLAY | GA_UNEARTH | GA_PUT_ON_TOP_OF_DECK)))
         {
@@ -1311,6 +1319,13 @@ static int activate_cards_in_hand(int player, int card, event_t event)
     --hand_count[player];
     if (mode & GA_BASIC)
     {
+      if ((mode & GA_SCAVENGE) == GA_SCAVENGE)
+      {
+        card_instance_t *activation = get_card_instance(player, added);
+        activation->targets[0] = instance->targets[0];
+        activation->number_of_targets = instance->number_of_targets;
+        activation->info_slot = instance->targets[1].card;
+      }
       call_card_function(player, added, EVENT_RESOLVE_ACTIVATED_GRAVEYARD_ABILITY);
       obliterate_card(player, added);
     }

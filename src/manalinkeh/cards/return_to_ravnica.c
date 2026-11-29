@@ -203,7 +203,7 @@ int scavenge(int player, int card, event_t event, int colorless, int black, int 
   int result;
   card_instance_t *instance;
   target_definition_t td;
-  default_target_definition(player, card, &td, 2);
+  default_target_definition(player, card, &td, TYPE_CREATURE);
   td.preferred_controller = player;
   if (event == EVENT_GRAVEYARD_ABILITY)
   {
@@ -212,27 +212,32 @@ int scavenge(int player, int card, event_t event, int colorless, int black, int 
          (result = can_sorcery_be_played(player, EVENT_GRAVEYARD_ABILITY), result != 0)) &&
         (result = can_target(&td), result != 0))
     {
-      return 0x60;
+      return GA_SCAVENGE;
     }
   }
   else if (event == EVENT_PAY_FLASHBACK_COSTS)
   {
+    instance = get_card_instance(player, card);
+    instance->number_of_targets = 0;
+    if (!pick_target(&td, "TARGET_CREATURE"))
+    {
+      spell_fizzled = 1;
+      return 0;
+    }
     charge_mana_multi(player, colorless, black, blue, green, red, white);
     if (spell_fizzled != 1)
     {
-      return 2;
+      instance->info_slot = get_base_power_iid(player, instance->internal_card_id);
+      return GAPAID_EXILE;
     }
   }
   else if (event == EVENT_RESOLVE_ACTIVATED_GRAVEYARD_ABILITY)
   {
-    td.allow_cancel = 0;
-    result = pick_target(&td, "TARGET_CREATURE");
-    if ((result != 0) && (result = valid_target(&td), result != 0))
+    if (valid_target(&td))
     {
       instance = get_card_instance(player, card);
-      result = get_base_power_iid(player, instance->internal_card_id);
       add_counters(player, card, instance->targets[0].player, instance->targets[0].card,
-                               COUNTER_P1_P1, result);
+                               COUNTER_P1_P1, instance->info_slot);
       return 0;
     }
   }

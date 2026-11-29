@@ -4035,6 +4035,87 @@ TEST(BloodthirstGrants, NoncastVampiresDoNotReceiveTheCastTrigger) {
   }
 }
 
+TEST(ScavengeTiming, SelectsBeforePriorityAndValidatesTheSameTargetAtResolution) {
+  for (int owner : {0, 1}) for (int csvid : {12699, 12826}) for (int response = 0; response < 3; ++response) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " csvid=" << csvid << " response=" << response);
+    duel_test_reset(9017);
+    auto source = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, csvid, 0);
+    auto target = duel_test_add(1-owner, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+    auto spare = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    duel_test_prepare_graveyard_abilities();
+    duel_test_set_turn(owner, 0);
+    duel_host_present_ai_dialogs(1);
+    for (int p : {0, 1}) for (int color = 0; color < 6; ++color) duel_test_set_mana(p, color, 10);
+    ASSERT_TRUE(duel_test_can_activate_graveyard(source));
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, target.player, target.card);
+    ASSERT_GT(duel_test_activate_graveyard(source), 0);
+    ASSERT_EQ(duel_test_finish_choice_plan(), 0); // Target chosen before priority.
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_inspect(target).plus1_counters, 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 0);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), csvid);
+    EXPECT_EQ(duel_test_mana(owner, 0), csvid == 12699 ? 6 : 10);
+    EXPECT_EQ(duel_test_mana(owner, 3), csvid == 12699 ? 8 : 10);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      if (response) {
+        int caster = response == 1 ? 0 : 1-owner;
+        auto spell = duel_test_add(caster, DUEL_ZONE_HAND, response == 1 ? 260 : 12050, 0);
+        duel_test_decision(DUEL_CHOICE_TARGET, caster, target.player, target.card);
+        ASSERT_TRUE(duel_test_cast(spell));
+        ASSERT_EQ(duel_test_stack_size(), 2);
+      }
+      duel_test_resolve();
+      if (response == 1) EXPECT_FALSE(duel_test_inspect(target).in_play);
+      else EXPECT_EQ(duel_test_inspect(target).plus1_counters, response ? 0 : csvid == 12699 ? 5 : 1);
+      EXPECT_EQ(duel_test_inspect(spare).plus1_counters, 0); // No replacement recipient.
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 1);
+      EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), csvid);
+      EXPECT_EQ(duel_test_mana(owner, 0), csvid == 12699 ? 6 : 10);
+      EXPECT_EQ(duel_test_mana(owner, 3), csvid == 12699 ? 8 : 10);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(ScavengeTiming, ConsecutiveActivationsKeepIndependentRecipientsAndAmounts) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9018);
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 12699, 0);
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 12826, 0);
+    auto first = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+    auto second = duel_test_add(1-owner, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    duel_test_prepare_graveyard_abilities();
+    duel_test_set_turn(owner, 0);
+    duel_host_present_ai_dialogs(1);
+    for (int color = 0; color < 6; ++color) duel_test_set_mana(owner, color, 10);
+    for (int activation = 0; activation < 2; ++activation) {
+      int csvid = activation ? 12826 : 12699;
+      int index = -1;
+      for (int i = 0; i < duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD); ++i)
+        if (duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, i) == csvid) index = i;
+      ASSERT_GE(index, 0);
+      DuelTestRef source{owner, index}, target = activation ? second : first;
+      ASSERT_TRUE(duel_test_can_activate_graveyard(source));
+      duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+      duel_test_decision(DUEL_CHOICE_TARGET, owner, target.player, target.card);
+      ASSERT_GT(duel_test_activate_graveyard(source), 0);
+      ASSERT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_inspect(first).plus1_counters, 5);
+      EXPECT_EQ(duel_test_inspect(second).plus1_counters, activation ? 1 : 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), activation + 1);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.
