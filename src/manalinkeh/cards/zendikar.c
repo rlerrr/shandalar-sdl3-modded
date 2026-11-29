@@ -1482,7 +1482,7 @@ If ~ would die, put it on the bottom of its owner's library instead. */
 	{
 		int iid = get_grave(owner)[position];
 		obliterate_card_in_grave(owner, position);
-		deck_ptr[player][count_deck(player)] = iid;
+		deck_ptr[owner][count_deck(owner)] = iid;
 	}
 
 	return 0;

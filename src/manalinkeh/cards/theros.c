@@ -492,12 +492,7 @@ int monstrosity(int player, int card, event_t event, int colorless, int black, i
   int ability_flags_or_cost;
   card_instance_t *instance;
   int parent_card_or_available_mana;
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    if (check_special_flags2(player, card, 0x800) != 0)
-      return 0;
-  }
-  else if (event != EVENT_ACTIVATE)
+  if (event != EVENT_CAN_ACTIVATE && event != EVENT_ACTIVATE)
   {
     if (event == EVENT_RESOLVE_ACTIVATION)
     {
@@ -558,19 +553,7 @@ int monstrosity(int player, int card, event_t event, int colorless, int black, i
     }
     return 0;
   }
-  if (ai_is_speculating == 1)
-  {
-    ability_flags_or_cost = 0x2000;
-  }
-  else
-  {
-    ability_flags_or_cost = 0;
-    if (player == 1)
-    {
-      ability_flags_or_cost = (unsigned int)(((unsigned char)trace_mode & 2) == 0) << 0xd;
-    }
-  }
-  return generic_activated_ability(player, card, event, ability_flags_or_cost, colorless, black,
+  return generic_activated_ability(player, card, event, GAA_NONE, colorless, black,
                                    blue, green, red, white, 0, NULL, NULL);
 }
 

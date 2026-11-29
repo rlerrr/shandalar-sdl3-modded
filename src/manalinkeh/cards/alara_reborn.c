@@ -33,13 +33,12 @@ void do_multicascade(int player, int card, int override, int amount)
     bool stopped = false;
     do
     {
-      iid = deck[exiled_index];
+      iid = deck[0];
       if (iid == -1)
       {
         stopped = true;
         break;
       }
-      iid = deck[0];
       exiled[exiled_index] = iid;
       rfg_top_card_of_deck(player);
       int is_land = is_what(-1, iid, TYPE_LAND);
@@ -66,10 +65,11 @@ void do_multicascade(int player, int card, int override, int amount)
                                              0, 1, -1, &test);
         if (selected < 0)
           break;
+        remove_card_from_rfg(player, cards_data[exiled[selected]].id);
         int added = add_card_to_hand(player, exiled[selected]);
         add_state(player, added, STATE_TAPPED);
         put_into_play(player, added);
-        for (int z = selected; z < exiled_index; ++z)
+        for (int z = selected; z + 1 < exiled_index; ++z)
           exiled[z] = exiled[z + 1];
         --exiled_index;
         --averna_check;
@@ -94,15 +94,12 @@ void do_multicascade(int player, int card, int override, int amount)
     while (exiled_index > 0)
     {
       int destination = total - exiled_index;
-      if (exiled_index < 2)
-        deck_ptr[player][destination] = exiled[0];
-      else
-      {
-        int rnd = internal_rand(exiled_index);
-        deck_ptr[player][destination] = exiled[rnd];
-        for (int z = rnd; z < exiled_index; ++z)
-          exiled[z] = exiled[z + 1];
-      }
+      int rnd = exiled_index < 2 ? 0 : internal_rand(exiled_index);
+      int returning = exiled[rnd];
+      remove_card_from_rfg(player, cards_data[returning].id);
+      deck_ptr[player][destination] = returning;
+      for (int z = rnd; z + 1 < exiled_index; ++z)
+        exiled[z] = exiled[z + 1];
       --exiled_index;
     }
   }

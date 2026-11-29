@@ -3335,7 +3335,9 @@ int find_in_owners_graveyard(int player, int card, int* owner, int* position)
 	  return 0;
 	}
 
-  int source = ((*owner & 1) << 8) | (card & 0xFF);
+  // The graveyard belongs to the owner; its source key records the controller
+  // and battlefield slot at death, including creatures controlled by an opponent.
+  int source = ((player & 1) << 8) | (card & 0xFF);
   int i;
   /* Unused provenance slots can contain zero or stale source values.  Only
    * live graveyard entries identify cards; source zero is itself valid. */

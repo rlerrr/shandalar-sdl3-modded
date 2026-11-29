@@ -2969,7 +2969,7 @@ int card_wildfire_cerberus(int player, int card, event_t event)
    * When ~ becomes monstrous, it deals 2 damage to each opponent and each creature your opponents control. */
 
   if (event == EVENT_BECAME_MONSTROUS)
-	new_damage_all(player, card, 1-player, 2, NDA_PLAYER_TOO, NULL);
+	new_damage_all(player, card, 1-player, 2, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
 
   return monstrosity(player, card, event, MANACOST_XR(5, 2), 1);
 }

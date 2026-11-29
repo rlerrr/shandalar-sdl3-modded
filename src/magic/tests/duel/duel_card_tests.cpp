@@ -3732,6 +3732,40 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(CascadeZones, ScansPastRemovedPrefixAndPreservesExistingExile) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 10246, 0); // Bloodbraid Elf, 2RG.
+    for (int id : {91, 91, 91, 106, 188})
+      duel_test_add(owner, DUEL_ZONE_LIBRARY, id, 0);
+    duel_test_add(owner, DUEL_ZONE_EXILE, 91, 0);
+    duel_test_add(owner, DUEL_ZONE_EXILE, 106, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner, 0, 2);
+    duel_test_set_mana(owner, 3, 1);
+    duel_test_set_mana(owner, 4, 1);
+    duel_host_present_ai_dialogs(1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_TRUE(duel_test_cast(source));
+    ASSERT_TRUE(duel_test_announce_spell(source));
+    duel_test_resolve();
+    duel_test_refresh();
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 2);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 4);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, 0), 188);
+    for (int i = 1; i < 4; ++i)
+      EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, i), 91);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 2);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), 91);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 1), 106);
+    for (int color = 0; color < 6; ++color)
+      EXPECT_EQ(duel_test_mana(owner, color), 0);
+  }
+}
+
 TEST(TemporaryPowerToughnessSwitch, AlternatingCastersComposeAndExpire) {
   for (int owner : {0, 1}) for (int first_caster : {0, 1}) for (int repetitions : {1, 2, 3}) {
     SCOPED_TRACE(testing::Message() << "owner=" << owner << " first_caster=" << first_caster
