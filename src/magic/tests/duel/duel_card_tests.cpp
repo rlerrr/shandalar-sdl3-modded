@@ -38,6 +38,10 @@ extern "C" int graveyard_source[2][500];
 extern "C" int manalinkeh_find_in_owners_graveyard(int, int, int*, int*);
 extern "C" int manalinkeh_turn_card_in_grave_face_down(int, int);
 extern "C" void manalinkeh_turn_card_in_grave_face_up(int, int, int);
+extern "C" int manalinkeh_create_legacy_effect(int, int, int (*)(int, int, int));
+extern "C" int manalinkeh_dispatch_event_to_single_card(int, int, int, int, int);
+extern "C" int dispatch_event(int, int, int);
+extern "C" int g_affected_card_controller, g_affected_card;
 using Refs = std::map<std::string,DuelTestRef>; static bool conditional_step(const Step&,DuelTestRef); static void exercise_selected_neutral_dispatch();
 static std::vector<int> library_state(int player) {
   std::vector<int> result;
@@ -3915,6 +3919,47 @@ TEST(RegenerationCosts, SelfSacrificeRemainsLegalDuringOrdinaryPriority) {
     EXPECT_EQ(duel_test_finish_choice_plan(), 0);
     duel_test_check_invariants();
   }
+}
+
+static std::vector<DuelTestRef> cleanup_recipients;
+static int observe_cleanup_context(int player, int card, int event) {
+  if (event == 0x22) { // EVENT_CLEANUP.
+    EXPECT_EQ(g_affected_card_controller, player);
+    EXPECT_EQ(g_affected_card, card);
+    cleanup_recipients.push_back({player, card});
+    // A nested ordinary query must restore this recipient's cleanup context.
+    manalinkeh_dispatch_event_to_single_card(1-player, 0, 0x73, player, -1); // EVENT_CAN_ACTIVATE.
+    EXPECT_EQ(g_affected_card_controller, player);
+    EXPECT_EQ(g_affected_card, card);
+  }
+  return 0;
+}
+
+TEST(CleanupDispatch, EachInvisibleLegacyReceivesItsOwnContextAndRestoresTheCaller) {
+  duel_test_reset(9012);
+  duel_test_set_turn(0, 0);
+  std::vector<DuelTestRef> expected;
+  for (int owner : {0, 1}) {
+    auto source = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 106, DUEL_STATE_UNTAPPED);
+    for (int i = 0; i < 2; ++i) {
+      int legacy = manalinkeh_create_legacy_effect(owner, source.card, observe_cleanup_context);
+      ASSERT_GE(legacy, 0);
+      expected.push_back({owner, legacy});
+    }
+  }
+  duel_test_prepare_fixture();
+  cleanup_recipients.clear();
+  g_affected_card_controller = 1;
+  g_affected_card = 0;
+  dispatch_event(-1, -1, 0x22); // Production cleanup broadcast.
+  EXPECT_EQ(g_affected_card_controller, 1);
+  EXPECT_EQ(g_affected_card, 0);
+  ASSERT_EQ(cleanup_recipients.size(), expected.size());
+  for (size_t i = 0; i < expected.size(); ++i) {
+    EXPECT_EQ(cleanup_recipients[i].player, expected[i].player);
+    EXPECT_EQ(cleanup_recipients[i].card, expected[i].card);
+  }
+  duel_test_check_invariants();
 }
 
 TEST(CascadeZones, ScansPastRemovedPrefixAndPreservesExistingExile) {

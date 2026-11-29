@@ -2450,18 +2450,22 @@ Snake offering (You may cast this card any time you could cast an instant by sac
 
 	if( IS_GAA_EVENT(event) ){
 		if( event == EVENT_RESOLVE_ACTIVATION ){
-			int i, end = active_cards_count[player], clr = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
-			int marked[151] = {0};
-			for (i = 0; i < end; ++i){
-				if (in_play(player, i) && is_tapped(player, i) &&
-					(has_subtype(player, i, SUBTYPE_FOREST) || (is_what(player, i, TYPE_CREATURE) && (get_color(player, i) & clr))) )
-				{
-					marked[i] = 1;
+			int p, i, clr = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+			int marked[2][151] = {{0}};
+			for (p = 0; p < 2; ++p){
+				for (i = 0; i < active_cards_count[p]; ++i){
+					if (in_play(p, i) && is_tapped(p, i) &&
+						(has_subtype(p, i, SUBTYPE_FOREST) || (is_what(p, i, TYPE_CREATURE) && (get_color(p, i) & clr))) )
+					{
+						marked[p][i] = 1;
+					}
 				}
 			}
-			for (i = 0; i < end; ++i){
-				if (marked[i]){
-					untap_card(player, i);
+			for (p = 0; p < 2; ++p){
+				for (i = 0; i < active_cards_count[p]; ++i){
+					if (marked[p][i]){
+						untap_card(p, i);
+					}
 				}
 			}
 		}

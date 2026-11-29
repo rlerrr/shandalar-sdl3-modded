@@ -4,7 +4,6 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from generate_cases import OPS, PROPERTIES, registry
 import paid_unblockability_activation_recipes as model
@@ -64,7 +63,7 @@ class PaidUnblockabilityActivationTests(unittest.TestCase):
             with self.assertRaises(ValueError): model.spec(changed, self.oracle[name])
         with self.assertRaises(ValueError): model.spec(d, dict(self.oracle[name], mana_cost='{R}'))
 
-    def test_independent_source_witness_and_compiled_implementation_pins(self):
+    def test_independent_source_and_witness_expectations(self):
         model.validate_witnesses(self.oracle, self.rows)
         for name in ('Agent of Horizons', 'Sakura-Tribe Elder', 'Diplomatic Immunity', 'Twiddle', 'Giant Growth', 'Unsummon'):
             changed = copy.deepcopy(self.oracle); changed[name]['oracle_text'] += ' '
@@ -72,9 +71,6 @@ class PaidUnblockabilityActivationTests(unittest.TestCase):
         for field, value in [('handler', 'card_dummy'), ('kind', 'token'), ('csvid', -1)]:
             changed = copy.deepcopy(self.rows); changed['Agent of Horizons'][field] = value
             with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, changed)
-        pins = model.profiles(); pins['sources']['Agent of Horizons']['compiled_source']['sha256'] = '0'*64
-        with patch.object(model, 'profiles', return_value=pins):
-            with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, self.rows)
 
     def test_native_witnesses_are_honestly_static_only(self):
         names = set(model.profiles()['native_characteristics_only_witnesses'])

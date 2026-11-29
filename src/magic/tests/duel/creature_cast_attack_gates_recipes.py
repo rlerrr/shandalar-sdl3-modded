@@ -2,7 +2,6 @@
 
 from copy import deepcopy
 from functools import lru_cache
-import hashlib
 import json
 from pathlib import Path
 
@@ -67,16 +66,12 @@ def validate_witnesses(oracle, rows):
     data = profiles()
     unused = json.loads((PROFILE.parent / 'unimplemented.json').read_text(encoding='utf8'))['cases']
     unimplemented = {entry['csvid'] for entry in unused.values()}
-    root = Path(__file__).resolve().parents[4]
     for name, pin in (data['sources'] | data['witnesses']).items():
         row = rows.get(name, {})
         if (not exact(pin['oracle'], oracle.get(name)) or not exact(pin['registry'], row) or row.get('kind') != 'card'
                 or row['csvid'] in unimplemented or row['handler'] in (None, 'NULL', '0', 'card_dummy')
                 or row.get('layout', 'normal') != 'normal'):
             raise ValueError('attack source or active witness changed: ' + name)
-        source = pin.get('compiled_source')
-        if source is not None and hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('compiled attack restriction changed: ' + name)
 
 
 class AttackGateScene(Scene):

@@ -107,7 +107,19 @@ void dispatch_event_raw(event_t event)
 		  && (instance->state & (STATE_INVISIBLE | STATE_IN_PLAY)))
 		{
 		  CardFunction fn = cards_data[instance->internal_card_id].code_pointer;
+		  // Cleanup is delivered to each permanent, including invisible legacies.
+		  // Handlers use affect_me() to expire effects and reset per-turn costs.
+		  if (event == EVENT_CLEANUP)
+			{
+			  affected_card_controller = player;
+			  affected_card = card;
+			}
 		  call_card_fn(fn, instance, player, card, event);
+		  if (event == EVENT_CLEANUP)
+			{
+			  affected_card_controller = old_affected_card_controller;
+			  affected_card = old_affected_card;
+			}
 		  // Begin removals
 		  // if event == EVENT_DECLARE_ATTACKERS, then tap the card if it's attacking, untapped, and doesn't have vigilance; then resolve damage cards and run regeneration/graveyard triggers
 		  // End removals

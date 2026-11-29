@@ -9092,10 +9092,15 @@ static int effect_cant_attack_during_controllers_next_turn(int player, int card,
 	  card_instance_t* instance = get_card_instance(player, card);
 
 	  if (instance->damage_target_player < 0 || instance->damage_target_card < 0
-		  || !in_play(instance->damage_target_player, instance->damage_target_card)
-		  || (current_turn == instance->damage_target_player
-			  && --get_card_instance(player, card)->targets[1].player <= 0))
+		  || !in_play(instance->damage_target_player, instance->damage_target_card))
 		kill_card(player, card, KILL_EXILE);
+	  else if (current_turn == instance->damage_target_player && instance->targets[1].card != turn_count)
+		{
+		  // Repeated cleanup steps in one turn must not consume another turn.
+		  instance->targets[1].card = turn_count;
+		  if (--instance->targets[1].player <= 0)
+			kill_card(player, card, KILL_EXILE);
+		}
 	}
 
   return 0;
@@ -9108,6 +9113,7 @@ static void add_effect_cant_attack_during_controllers_next_turn(intptr_t player,
 	{
 	  card_instance_t* legacy = get_card_instance(player, leg);
 	  legacy->targets[1].player = (current_turn == t_player) ? 2 : 1;
+	  legacy->targets[1].card = -1;
 	}
 }
 
