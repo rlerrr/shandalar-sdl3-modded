@@ -427,6 +427,9 @@ Search your library for up to X basic land cards, where X is the number of lands
 			this_test.qty = amount;
 			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_FIRST_FOUND, &this_test);
 		}
+		else{
+			shuffle(player);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 

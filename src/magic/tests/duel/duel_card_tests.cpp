@@ -4270,6 +4270,72 @@ TEST(GuildLocketCosts, DrawPaysItsTaxOnceWhileManaRemainsFree) {
   }
 }
 
+TEST(LibrarySearchResolution, ZeroQuantityAfterAResponseStillShufflesAcrossSnapshots) {
+  for (int owner : {0, 1}) for (int id : {12547, 16933, 17334}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " id=" << id);
+    duel_test_reset(9023);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, id, 0);
+    bool land = id == 12547;
+    auto context = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, land ? 91 : 106,
+                                 land ? DUEL_STATE_UNTAPPED : DUEL_STATE_TAPPED);
+    auto response = duel_test_add(1-owner, DUEL_ZONE_HAND, land ? 585 : 12594, 0);
+    for (int card : {91, 126, 164}) duel_test_add(owner, DUEL_ZONE_LIBRARY, card, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    for (int player : {0, 1}) for (int color = 0; color < 6; ++color)
+      duel_test_set_mana(player, color, 10);
+    ASSERT_TRUE(duel_test_cast(source));
+    ASSERT_EQ(duel_test_shuffle_count(owner), 0);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, owner, context.card);
+      ASSERT_TRUE(duel_test_cast_response(response));
+      ASSERT_EQ(duel_test_stack_size(), 2);
+      duel_test_resolve_response();
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 3);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), land ? 1 : 0);
+      EXPECT_EQ(duel_test_shuffle_count(owner), 1);
+      EXPECT_EQ(duel_test_shuffle_count(1-owner), 0);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(OptionalTriggerSelection, SearchMayBeAcceptedOrDeclinedByEitherSeatAcrossSnapshots) {
+  for (int owner : {0, 1}) for (int accept : {0, 1}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " accept=" << accept);
+    duel_test_reset(9024);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 15634, 0); // Loam Larva.
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 126, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_test_set_mana(owner, 0, 1);
+    duel_test_set_mana(owner, 3, 1);
+    ASSERT_TRUE(duel_test_cast(source));
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      if (accept) {
+        duel_test_decision(DUEL_CHOICE_PRIORITY, owner, -3, 15634);
+        duel_test_decision(DUEL_CHOICE_ZONE, owner, -3, 126);
+      }
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      EXPECT_TRUE(duel_test_inspect(source).in_play);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 2);
+      EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, 0), accept ? 126 : 91);
+      EXPECT_EQ(duel_test_shuffle_count(owner), accept);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.

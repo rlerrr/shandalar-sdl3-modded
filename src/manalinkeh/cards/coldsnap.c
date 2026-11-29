@@ -400,7 +400,7 @@ Whenever ~ attacks, it gets +1/+0 until end of turn for each other attacking Aur
 
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_PERMANENT, "Select an Aurochs card.");
+		new_default_test_definition(&this_test, TYPE_ANY, "Select an Aurochs card.");
 		this_test.subtype = SUBTYPE_AUROCHS;
 
 		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);

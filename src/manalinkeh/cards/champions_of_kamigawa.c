@@ -1102,7 +1102,7 @@ Search your library for an Arcane card, reveal that card, and put it into your h
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, 1, TYPE_ANY, 0, SUBTYPE_SPIRIT, 0, 0, 0, 0, 0, -1, 0);
+		global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, 1, TYPE_ANY, 0, SUBTYPE_ARCANE, 0, 0, 0, 0, 0, -1, 0);
 	}
 	return 0;
 }

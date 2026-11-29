@@ -2106,7 +2106,7 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
     result_flags = 0;
 
     if (selected_card != 0xffffffffU &&
-        dispatch_card_trigger_event(selected_player, (int)selected_card, 0x7d, player) == 2)
+        dispatch_card_trigger_event(selected_player, (int)selected_card, 0x7d, player) != 0)
     {
       resolve_card_immediately(selected_player, (int)selected_card, player);
       selected_card = 0xffffffffU;
@@ -2601,7 +2601,11 @@ unsigned int choose_response_card(int player)
     }
   }
 
-  if (((g_response_processing_flags & 2) == 0) || (player == g_active_player) || (g_response_action_mask == 0))
+  // A trigger window can forbid spell responses while still offering optional
+  // triggers. Let scripted AI choices reach the ordinary candidate validation.
+  if (((g_response_processing_flags & 2) == 0) || (player == g_active_player) ||
+      (g_response_action_mask == 0 &&
+       !(g_trigger_condition != -1 && duel_host_choice_ready(DUEL_CHOICE_PRIORITY, player))))
   {
     return 0xffffffffU;
   }

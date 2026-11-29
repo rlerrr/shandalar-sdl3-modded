@@ -887,6 +887,7 @@ Search your library for a Mercenary card, reveal that card, and put it into your
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ANY, "Select a Mercenary card.");
+		test.subtype = SUBTYPE_MERCENARY;
 		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 		kill_card(player, card, KILL_DESTROY);
 	}

@@ -4746,6 +4746,8 @@ int card_harvest_season(int player, int card, event_t event)
       this_test2.qty = (unsigned short)result;
       new_global_tutor(player, player, 1, 5, 0, 5, &this_test2);
     }
+    else
+      shuffle(player);
     kill_card(player, card, KILL_DESTROY);
   }
   result = basic_spell(player, card, event);

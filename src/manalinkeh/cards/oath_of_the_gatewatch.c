@@ -1001,7 +1001,7 @@ int card_general_tazri(int player, int card, event_t event){
 
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_ANY, "Select an Ally card.");
+		new_default_test_definition(&this_test, TYPE_CREATURE, "Select an Ally creature card.");
 		this_test.subtype = SUBTYPE_ALLY;
 		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
 	}
@@ -5021,7 +5021,7 @@ int card_loam_larva(int player, int card, event_t event){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_LAND, "Select a basic land card.");
 		test.subtype = SUBTYPE_BASIC;
-		new_global_tutor(player, player, TUTOR_DECK, TUTOR_DECK, 0, AI_FIRST_FOUND, &test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_DECK, 0, AI_FIRST_FOUND, &test);
 	}
 
 	return 0;

@@ -1573,9 +1573,11 @@ int card_final_parting(int player, int card, event_t event)
   {
     new_default_test_definition(&this_test, 0xff, "Select a card to put into your hand.");
     this_test.no_shuffle = 1;
-    new_global_tutor(player, player, 1, 1, 0, 1, &this_test);
+    // With one card, either destination is legal. With two or more, both
+    // unrestricted selections are required; a failed search is not optional.
+    new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, count_deck(player) > 1, AI_MAX_VALUE, &this_test);
     new_default_test_definition(&this_test, 0xff, "Select a card to put into your graveyard.");
-    new_global_tutor(player, player, 1, 3, 0, 2, &this_test);
+    new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_GRAVE, 1, AI_MIN_VALUE, &this_test);
     kill_card(player, card, KILL_DESTROY);
   }
   result = basic_spell(player, card, event);
