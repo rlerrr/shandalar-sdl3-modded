@@ -3732,6 +3732,44 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(TemporaryPowerToughnessSwitch, AlternatingCastersComposeAndExpire) {
+  for (int owner : {0, 1}) for (int first_caster : {0, 1}) for (int repetitions : {1, 2, 3}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " first_caster=" << first_caster
+                                  << " repetitions=" << repetitions);
+    duel_test_reset(9005);
+    duel_test_set_turn(owner, 0);
+    auto creature = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 11091, 0); // Armored Cancrix, 2/5.
+    DuelTestRef spells[3];
+    int mana[2] = {0, 0};
+    for (int i = 0; i < repetitions; ++i)
+    {
+      int caster = (i + first_caster) % 2 ? 1-owner : owner;
+      spells[i] = duel_test_add(caster, DUEL_ZONE_HAND, 3966, 0); // About Face.
+      ++mana[caster];
+    }
+    for (int seat : {0, 1}) for (int i = 0; i < 3; ++i)
+      duel_test_add(seat, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner, 4, mana[owner]);
+    duel_test_set_mana(1-owner, 4, mana[1-owner]);
+    for (int i = 0; i < repetitions; ++i) {
+      duel_test_decision(DUEL_CHOICE_TARGET, spells[i].player, creature.player, creature.card);
+      ASSERT_TRUE(duel_test_cast(spells[i]));
+      duel_test_resolve();
+      duel_test_refresh();
+      EXPECT_EQ(duel_test_inspect(creature).power, i % 2 ? 2 : 5);
+      EXPECT_EQ(duel_test_inspect(creature).toughness, i % 2 ? 5 : 2);
+    }
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    EXPECT_EQ(duel_test_mana(owner, 4), 0);
+    EXPECT_EQ(duel_test_mana(1-owner, 4), 0);
+    duel_test_advance_turn();
+    duel_test_refresh();
+    EXPECT_EQ(duel_test_inspect(creature).power, 2);
+    EXPECT_EQ(duel_test_inspect(creature).toughness, 5);
+  }
+}
+
 TEST(DepartureTriggers, ExtractorDemonTracksOtherCreaturesFromANonzeroSlot) {
   for (int owner : {0, 1}) {
     duel_test_reset(9005);

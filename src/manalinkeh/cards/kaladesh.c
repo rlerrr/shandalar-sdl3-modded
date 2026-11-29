@@ -4925,6 +4925,7 @@ Planeswalker - Nissa
 				untap_card(instance->targets[0].player, instance->targets[0].card);
 				int legacy = turn_into_creature(player, card, instance->targets[0].player, instance->targets[0].card, COLOR_TEST_WHITE, 5, 5);
 				get_card_instance(player, legacy)->targets[8].card = SP_KEYWORD_HASTE;
+				get_card_instance(player, legacy)->targets[9].player = 1;
 				get_card_instance(player, legacy)->targets[9].card = SUBTYPE_ELEMENTAL;
 			}
 		}

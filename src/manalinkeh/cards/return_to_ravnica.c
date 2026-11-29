@@ -310,9 +310,8 @@ int keyrune(int player, int card, event_t event, int cless, int black, int blue,
                                       tou, key, s_key);
       card_instance_t *leg = get_card_instance(instance->parent_controller, legacy);
       leg->targets[6].player = clr;
-      leg->targets[9].player = 2;
+      leg->targets[9].player = 1;
       leg->targets[9].card = subtype;
-      parent->targets[1].player = 66;
     }
   }
 

@@ -3602,14 +3602,16 @@ int card_lifecraft_awakening(int player, int card, event_t event)
   {
     add_counters(player, card, instance->targets[0].player, instance->targets[0].card,
                  COUNTER_P1_P1, instance->info_slot);
-    result = is_what(instance->targets[0].player, instance->targets[0].card, 0x3007);
+    result = is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE)
+             || has_subtype(instance->targets[0].player, instance->targets[0].card, SUBTYPE_VEHICLE);
     if (result == 0)
     {
 
       result = artifact_animation(player, card, instance->targets[0].player,
                                   instance->targets[0].card, 2, 0, 0, 0, 0);
       instance = get_card_instance(player, result);
-      instance->targets[9].card = 0x26;
+      instance->targets[9].player = 1;
+      instance->targets[9].card = SUBTYPE_CONSTRUCT;
     }
     kill_card(player, card, KILL_DESTROY);
   }

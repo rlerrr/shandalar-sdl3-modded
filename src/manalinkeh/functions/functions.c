@@ -1206,55 +1206,77 @@ int count_subtype_in_hand(int player, subtype_t type){
 
 static int legacy_switch_power_and_toughness(int player, int card, event_t event)
 {
-  // targets[0] = permanent this is attached to (also in card_instance_t::damage_target_player/card)
-  // targets[7].player = pending switch
-
   card_instance_t *instance = get_card_instance(player, card);
   int p = instance->damage_target_player, c = instance->damage_target_card;
-  card_instance_t *aff = get_card_instance(p, c);
-
-  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(p, c))
-  {
-    // Mark for revisit
-    instance->targets[7].player = 1;
-
-    // Make sure both power and toughness have been calculated
-    get_abilities(p, c, EVENT_POWER, -1);
-    get_abilities(p, c, EVENT_TOUGHNESS, -1);
-
+  if (p < 0 || c < 0)
     return 0;
-  }
-
-  if (event == EVENT_CLEANUP && affect_me(player, card))
+  if (effect_follows_control_of_attachment(player, card, event))
+    return 0;
+  card_instance_t *aff = get_card_instance(p, c);
+  if (event == EVENT_CLEANUP)
   {
-    if (get_card_instance(p, c)->ext->special_flags3 & SF3_SWITCH_POW_TGH)
-      remove_special_flags3(p, c, SF3_SWITCH_POW_TGH);
-    else
-      set_special_flags3(p, c, SF3_SWITCH_POW_TGH);
-    aff->regen_status |= KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS;
+    if (instance->targets[7].card == 1)
+    {
+      aff->ext->special_flags3 ^= SF3_SWITCH_POW_TGH;
+      aff->regen_status |= KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS;
+    }
     kill_card(player, card, KILL_EXILE);
     return 0;
   }
-
-  // Any other event
+  if (instance->targets[7].card != 1)
+  {
+    instance->targets[7].player = 0;
+    return 0;
+  }
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(p, c))
+  {
+    instance->targets[7].player = 1;
+    get_abilities(p, c, EVENT_POWER, -1);
+    get_abilities(p, c, EVENT_TOUGHNESS, -1);
+    return 0;
+  }
   if (instance->targets[7].player == 1)
   {
     instance->targets[7].player = 0;
-
     SWAP(aff->power, aff->toughness);
   }
-
   return 0;
 }
 
 int switch_power_and_toughness_until_eot(int player, int card, int t_player, int t_card)
 {
-  if (get_card_instance(t_player, t_card)->ext->special_flags3 & SF3_SWITCH_POW_TGH)
-    remove_special_flags3(t_player, t_card, SF3_SWITCH_POW_TGH);
-  else
-    set_special_flags3(t_player, t_card, SF3_SWITCH_POW_TGH);
-  return create_targetted_legacy_effect_no_repeat(player, card, legacy_switch_power_and_toughness,
-                                                  t_player, t_card);
+  // All temporary switches on this object commute in the final P/T layer and
+  // expire together.  One host-owned effect tracks their parity across sources.
+  int legacy = -1;
+  for (int i = 0; i < active_cards_count[t_player]; ++i)
+  {
+    card_instance_t *candidate = in_play(t_player, i);
+    if (candidate && candidate->internal_card_id == LEGACY_EFFECT_CUSTOM
+        && candidate->info_slot_fn == legacy_switch_power_and_toughness
+        && candidate->damage_target_player == t_player && candidate->damage_target_card == t_card)
+    {
+      legacy = i;
+      break;
+    }
+  }
+  if (legacy < 0)
+  {
+    legacy = create_legacy_effect_from_iid(t_player, get_original_internal_card_id(player, card),
+                                          legacy_switch_power_and_toughness, t_player, t_card);
+    card_instance_t *created = get_card_instance(t_player, legacy);
+    created->damage_source_player = player;
+    created->damage_source_card = card;
+    created->targets[0].player = t_player;
+    created->targets[0].card = t_card;
+    created->number_of_targets = 1;
+  }
+  card_instance_t *effect = get_card_instance(t_player, legacy);
+  effect->targets[7].card = effect->targets[7].card == 1 ? 0 : 1;
+  effect->targets[7].player = 0;
+  card_instance_t *target = get_card_instance(t_player, t_card);
+  target->ext->special_flags3 ^= SF3_SWITCH_POW_TGH;
+  target->regen_status |= KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS;
+  return legacy;
 }
 
 int pick_card_from_deck(int player){
@@ -23421,8 +23443,6 @@ int type_change_legacy(int player, int card, event_t event)
     if (instance->targets[6].card > 0)
       event_result |= instance->targets[6].card;
   }
-  if (instance->targets[2].card == CARD_ID_GENJU_OF_THE_FIELDS)
-    spirit_link_effect(p, c, event, p);
   if (instance->targets[8].card > 0)
     special_abilities(p, c, event, instance->targets[8].card, player, card);
   if (instance->targets[1].player > 0 && (instance->targets[1].player & 1) &&

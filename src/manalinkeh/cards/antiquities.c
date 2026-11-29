@@ -27,7 +27,8 @@ static int kill_legacy_if_source_is_not_in_play_or_untapped(int player, int card
   {
     other_leaves_play(player, card, result, instance->targets[1].card, event, 0, 0);
     source_flags = instance->targets[3].player;
-    if ((((0 < (int)source_flags) && ((source_flags & 1) != 0)) &&
+    if (!in_play(instance->targets[1].player, instance->targets[1].card) ||
+        (((0 < (int)source_flags) && ((source_flags & 1) != 0)) &&
          (result = is_tapped(instance->targets[1].player, instance->targets[1].card),
           result == 0)) ||
         (event == EVENT_LEAVES_PLAY_ABILITY))

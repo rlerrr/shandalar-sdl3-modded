@@ -561,6 +561,7 @@ int card_koth_of_the_hammer(int player, int card, event_t event){
 				if( valid_target(&td) ){
 					untap_card(instance->targets[0].player, instance->targets[0].card);
 					int legacy = land_animation2(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 1, 4, 4, 0, 0, COLOR_TEST_RED, 0);
+					get_card_instance(player, legacy)->targets[9].player = 1;
 					get_card_instance(player, legacy)->targets[9].card = SUBTYPE_ELEMENTAL;
 				}
 				break;
@@ -3732,6 +3733,7 @@ static void animate_glint_hawk_idol(int player, int card)
   int legacy = artifact_animation(player, card, player, card, 1, 2, 2, KEYWORD_FLYING, 0);
   card_instance_t *leg = get_card_instance(player, legacy);
   leg->targets[6].player = COLOR_TEST_WHITE;
+  leg->targets[9].player = 1;
   leg->targets[9].card = SUBTYPE_BIRD;
 }
 
@@ -4524,6 +4526,7 @@ int card_liege_of_the_tangle(int player, int card, event_t event){
 					instance->number_of_targets = 0;
 					add_counters(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_AWAKENING, 1);
 					int leg = land_animation2(player, card, instance->targets[0].player, instance->targets[0].card, 4, 8,8, 0,0, clr, NULL);
+					get_card_instance(player, leg)->targets[9].player = 1;
 					get_card_instance(player, leg)->targets[9].card = SUBTYPE_ELEMENTAL;
 					SET_BYTE0(get_card_instance(player, leg)->targets[7].player) = COUNTER_AWAKENING;
 			}
@@ -4535,6 +4538,7 @@ int card_liege_of_the_tangle(int player, int card, event_t event){
 						add_counters(player, card, player, count, COUNTER_AWAKENING, 1);
 						int leg = land_animation2(player, card, player, count, 4, 8, 8, 0,0, clr, NULL);
 						SET_BYTE0(get_card_instance(player, leg)->targets[7].player) = COUNTER_AWAKENING;
+						get_card_instance(player, leg)->targets[9].player = 1;
 						get_card_instance(player, leg)->targets[9].card = SUBTYPE_ELEMENTAL;
 					}
 					count--;

@@ -147,6 +147,21 @@ static int shoal(int player, int card, event_t event, test_definition_t *test,
   return 0;
 }
 
+static int genju_fields_life_legacy(int player, int card, event_t event)
+{
+  card_instance_t *instance = get_card_instance(player, card);
+  if (instance->damage_target_player >= 0)
+  {
+    if (effect_follows_control_of_attachment(player, card, event))
+      return 0;
+    spirit_link_effect(instance->damage_target_player, instance->damage_target_card, event,
+                       instance->damage_target_player);
+  }
+  if (event == EVENT_CLEANUP)
+    kill_card(player, card, KILL_EXILE);
+  return 0;
+}
+
 static int genju_return_legacy(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -211,7 +226,11 @@ static int genju(int player, int card, event_t event, int subtype, int pow, int 
     {
       int legacy = land_animation2(instance->parent_controller, instance->parent_card, t_player,
                                    t_card, 1, pow, tou, key, s_key, clr, 0);
+      get_card_instance(player, legacy)->targets[9].player = 1;
       get_card_instance(player, legacy)->targets[9].card = SUBTYPE_SPIRIT;
+      if (get_original_id(player, card) == CARD_ID_GENJU_OF_THE_FIELDS)
+        create_targetted_legacy_effect(instance->parent_controller, instance->parent_card,
+                                      genju_fields_life_legacy, t_player, t_card);
     }
   }
 

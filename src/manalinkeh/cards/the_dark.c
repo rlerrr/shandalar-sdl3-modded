@@ -2934,42 +2934,15 @@ static int effect_runesword(int player, int card, event_t event)
     {
       card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
       if (damage->internal_card_id == damage_card && damage->info_slot > 0 &&
-          damage->damage_source_card == p && damage->damage_source_player == c &&
+          damage->damage_source_player == p && damage->damage_source_card == c &&
           damage->damage_target_card != -1)
       {
-        if (instance->targets[2].player < 3)
-        {
-          instance->targets[2].player = 3;
-        }
-        int pos = instance->targets[2].player;
-        if (pos < 10)
-        {
-          instance->targets[pos].player = damage->damage_target_player;
-          instance->targets[pos].card = damage->damage_target_card;
-          instance->targets[2].player++;
-        }
-      }
-    }
-
-    if (trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) &&
-        reason_for_trigger_controller == player && instance->targets[2].player > 3)
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result = RESOLVE_TRIGGER_MANDATORY;
-      }
-      else if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        int i;
-        for (i = 3; i < instance->targets[2].player; i++)
-        {
-          cannot_regenerate_until_eot(instance->targets[0].player, instance->targets[0].card,
-                                      instance->targets[i].player, instance->targets[i].card);
-          exile_if_would_be_put_into_graveyard(
-              instance->targets[0].player, instance->targets[0].card, instance->targets[i].player,
-              instance->targets[i].card, 1);
-        }
-        instance->targets[2].player = 3;
+        // Install the restrictions before lethal damage opens regeneration
+        // or moves the damaged creature to a graveyard.
+        cannot_regenerate_until_eot(instance->targets[0].player, instance->targets[0].card,
+                                    damage->damage_target_player, damage->damage_target_card);
+        exile_if_would_be_put_into_graveyard(instance->targets[0].player, instance->targets[0].card,
+                                            damage->damage_target_player, damage->damage_target_card, 1);
       }
     }
   }

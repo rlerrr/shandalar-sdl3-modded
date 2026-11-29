@@ -170,6 +170,7 @@ When ~ enters the battlefield, target |H2Forest becomes a 4/5 |Sgreen Treefolk c
 		if (can_target(&td) && new_pick_target(&td, prompt, 0, GS_LITERAL_PROMPT)){
 			int legacy = land_animation2(player, card, instance->targets[0].player, instance->targets[0].card, 2, 4, 5, 0, 0,
 				get_sleighted_color_test(player, card, COLOR_TEST_GREEN), NULL);
+			get_card_instance(player, legacy)->targets[9].player = 1;
 			get_card_instance(player, legacy)->targets[9].card = SUBTYPE_TREEFOLK;
 			instance->targets[9] = instance->targets[0];
 		}
