@@ -3486,6 +3486,10 @@ int card_windscouter(int player, int card, event_t event);
 #endif
 
 /* October 2022 storm bookkeeping and hand-type reader APIs. */
+void record_spell_cast(int player, int card);
+int get_spell_cast_ordinal(int player, int card);
+int get_spell_cast_total_ordinal(int player, int card);
+int get_spell_cast_prior_instant_sorcery_count(int player, int card);
 #ifndef SHANDALAR
 void increment_storm_count(int player, int mode);
 int get_specific_storm_count(int player);

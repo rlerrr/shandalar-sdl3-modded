@@ -2246,7 +2246,8 @@ int card_jace_unraveler_of_secrets_emblem(int player, int card, event_t event){
    * Emblem - Jace
    * Whenever an opponent casts his or her first spell each turn, counter that spell. */
 
-	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && get_specific_storm_count(1-player) == 0 ){
+	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) &&
+		(event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 1) ){
 		if( new_specific_spell_played(player, card, event, 1-player, RESOLVE_TRIGGER_MANDATORY, NULL) ){
 			real_counter_a_spell(player, card, trigger_cause_controller, trigger_cause);
 		}

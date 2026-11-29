@@ -3184,7 +3184,7 @@ Urza's Chalice	|1
 Artifact
 Whenever a player casts an artifact spell, you may pay |1. If you do, you gain 1 life. */
 
-	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, NULL, player, card);
+	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ARTIFACT, NULL, player, card);
 	if (event == EVENT_SPA){
 		if (has_mana(player, COLOR_ANY, 1)){
 			charge_mana_while_resolving(player, card, EVENT_SPA, player, COLOR_COLORLESS, 1);

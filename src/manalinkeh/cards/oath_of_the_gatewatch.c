@@ -4347,7 +4347,8 @@ int card_pyromancers_assault(int player, int card, event_t event){
 	 * Enchantment
 	 * Whenever you cast your second spell each turn, ~ deals 2 damage to any target. */
 
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && reason_for_trigger_controller == player && get_specific_storm_count(player) == 2){
+	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && reason_for_trigger_controller == player &&
+		(event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 2)){
 		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 	if (event == EVENT_SPA){
@@ -5640,7 +5641,7 @@ int card_jori_en_ruin_driver(int player, int card, event_t event){
 
 	check_legend_rule(player, card, event);
 	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && reason_for_trigger_controller == player){
-		if (get_specific_storm_count(player) == 2){
+		if (event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 2){
 			sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 		}
 	}

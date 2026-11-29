@@ -243,7 +243,7 @@ class Board(CastTriggerBoard):
             return
         # These live sources have an actual optional priority response on the
         # human path. Accept that offered source before its inner dialog.
-        accepts_live_source = (self.role in ('enchantress', 'plume', 'reparations', 'blightcaster', 'mauler')
+        accepts_live_source = (self.role in ('plume', 'reparations', 'blightcaster', 'mauler')
                                or self.role == 'embersmith' and self.mode != 'unfunded')
         if self.owner == 0 and accepts_live_source:
             self.emit('choose_trigger_source', ref='source', player=self.owner)

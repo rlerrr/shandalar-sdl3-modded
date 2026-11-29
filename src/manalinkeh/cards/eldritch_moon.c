@@ -2255,7 +2255,7 @@ int card_minds_dilation(int player, int card, event_t event)
   int playable_or_choice;
 
   opponent = 1 - player;
-  if (get_specific_storm_count(opponent) == 0)
+  if (event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 1)
   {
     exiled_iid_or_trigger = new_specific_spell_played(player, card, event, opponent, 2, NULL);
     if ((exiled_iid_or_trigger != 0) && (*deck_ptr[opponent] != -1))

@@ -100,7 +100,8 @@ class SpellcastContracts(unittest.TestCase):
             with self.assertRaises(ValueError): model.check_variants(params,['invented_0'])
 
     def test_actual_live_optional_source_then_inner_draw_dialog(self):
-        for csvid,variant in ((1227,'own_0'),(8624,'mana_0'),(2583,'player_0'),
+        self.assertNotIn(dict(op='choose_trigger_source',ref='source',player=0),self.case(1227,'own_0')['steps'])
+        for csvid,variant in ((8624,'mana_0'),(2583,'player_0'),
                              (13264,'own_0'),(11245,'payment_cancel_0'),(9447,'opponent_0')):
             seq = self.case(csvid,variant)['steps']
             intent = seq.index(dict(op='choose_trigger_source',ref='source',player=0))

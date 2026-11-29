@@ -835,10 +835,9 @@ Whenever an opponent casts his or her first spell each turn, counter that spell.
 
 	check_legend_rule(player, card, event);
 
-	if( new_specific_spell_played(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY, NULL) ){
-		if( get_storm_count() == 3 ){
-			true_transform(player, card);
-		}
+	if( (event != EVENT_TRIGGER || get_spell_cast_total_ordinal(trigger_cause_controller, trigger_cause) == 4) &&
+		new_specific_spell_played(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY, NULL) ){
+		true_transform(player, card);
 	}
 
 	return 0;
@@ -851,17 +850,11 @@ int card_erayos_essence(int player, int card, event_t event)
    * Legendary Enchantment
    * Whenever an opponent casts his or her first spell each turn, counter that spell. */
 
-  int result;
   check_legend_rule(player, card, event);
-  result = new_specific_spell_played(player, card, event, 1 - player, 2, NULL);
-  if (result != 0)
+  if ((event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 1) &&
+      new_specific_spell_played(player, card, event, 1 - player, RESOLVE_TRIGGER_MANDATORY, NULL))
   {
-    result = get_specific_storm_count(1 - player);
-    if (result == 0)
-    {
-      real_counter_a_spell(player, card, trigger_cause_controller, trigger_cause);
-      return 0;
-    }
+    real_counter_a_spell(player, card, trigger_cause_controller, trigger_cause);
   }
   return 0;
 }

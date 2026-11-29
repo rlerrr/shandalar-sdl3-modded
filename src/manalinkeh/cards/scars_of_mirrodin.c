@@ -3907,7 +3907,7 @@ int card_golems_heart(int player, int card, event_t event){
 	 * Artifact
 	 * Whenever a player casts an artifact spell, you may gain 1 life. */
 
-	sp_ability_trigger(player, event, duh_mode(player) ? RESOLVE_TRIGGER_MANDATORY : RESOLVE_TRIGGER_OPTIONAL, TYPE_ARTIFACT, NULL, player, card);
+	sp_ability_trigger(ANYBODY, event, duh_mode(player) ? RESOLVE_TRIGGER_MANDATORY : RESOLVE_TRIGGER_OPTIONAL, TYPE_ARTIFACT, NULL, player, card);
 	if (event == EVENT_SPA){
 		gain_life(player, 1);
 	}

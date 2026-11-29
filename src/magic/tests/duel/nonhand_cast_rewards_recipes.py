@@ -215,8 +215,9 @@ class CastBoard(Board):
             return
         if self.model=='scry':
             self.emit('record_library',player=self.owner)
-        if self.owner==0:
-            # The callbacks use RESOLVE_TRIGGER_AI or its equivalent for HUMAN.
+        if self.owner==0 and self.model=='matching':
+            # Historic rewards are mandatory; the matching-copy effect keeps
+            # its separate optional source acceptance.
             self.emit('choose_trigger',player=self.owner,ref='source')
         if self.model=='return' and self.mode not in ('empty','no_eligible'):
             self.emit('observe_search_filters',value=1)

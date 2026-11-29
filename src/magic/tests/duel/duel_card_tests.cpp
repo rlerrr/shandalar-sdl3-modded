@@ -4336,6 +4336,141 @@ TEST(OptionalTriggerSelection, SearchMayBeAcceptedOrDeclinedByEitherSeatAcrossSn
   }
 }
 
+extern "C" int manalinkeh_get_specific_storm_count(int);
+
+TEST(CommittedCastHistory, FirstAndSecondTriggersSeePendingAndCounteredCastsAcrossSnapshots) {
+  for (int owner : {0, 1}) for (int turn : {0, 1}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " turn=" << turn);
+    duel_test_reset(9025);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 15621, 0); // Jori En.
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 16487, 0); // Rashmi.
+    auto first = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
+    auto second = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
+    auto third = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
+    auto counter = duel_test_add(1-owner, DUEL_ZONE_HAND, 48, 0);
+    for (int n = 0; n < 8; ++n) duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(turn, 0);
+    for (int player : {0, 1}) for (int color = 0; color < 6; ++color)
+      duel_test_set_mana(player, color, 20);
+    ASSERT_TRUE(duel_test_cast(first));
+    ASSERT_EQ(manalinkeh_get_specific_storm_count(owner), 0);
+    if (owner == 0) duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1); // Rashmi's reveal notice.
+    ASSERT_TRUE(duel_test_announce_spell(first));
+    ASSERT_EQ(manalinkeh_get_specific_storm_count(owner), 1);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 7);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      ASSERT_TRUE(duel_test_cast_response(second));
+      ASSERT_TRUE(duel_test_announce_spell(second));
+      ASSERT_EQ(manalinkeh_get_specific_storm_count(owner), 2);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 6);
+      ASSERT_TRUE(duel_test_cast_response(counter));
+      duel_test_resolve_response();
+      EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 2);
+      EXPECT_EQ(manalinkeh_get_specific_storm_count(1-owner), 1);
+      ASSERT_TRUE(duel_test_cast(third));
+      ASSERT_TRUE(duel_test_announce_spell(third));
+      EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 3);
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 6);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 2);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 3);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(CommittedCastHistory, StormCopiesUsePriorSpellsAndDoNotBecomeAdditionalCasts) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9026);
+    auto first = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
+    auto second = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
+    auto storm = duel_test_add(owner, DUEL_ZONE_HAND, 8532, 0); // Empty the Warrens.
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    for (int color = 0; color < 6; ++color) duel_test_set_mana(owner, color, 20);
+    for (auto spell : {first, second}) {
+      ASSERT_TRUE(duel_test_cast(spell));
+      duel_test_resolve();
+    }
+    ASSERT_EQ(manalinkeh_get_specific_storm_count(owner), 2);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      ASSERT_TRUE(duel_test_cast(storm));
+      duel_test_resolve();
+      EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 3);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 6);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(CommittedCastHistory, NestedFreeCastKeepsTheOriginalOrdinalAndPriorSpellCount) {
+  for (int owner : {0, 1}) for (int turn : {0, 1}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " turn=" << turn);
+    duel_test_reset(9027);
+    // Rashmi resolves first and casts Fog before the other sources collect
+    // their triggers for the original Divination.
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 16487, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 19506, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 15621, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 10405, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 88, 0);
+    for (int n = 0; n < 8; ++n) duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(turn, 0);
+    duel_host_present_ai_dialogs(1);
+    for (int color = 0; color < 6; ++color) duel_test_set_mana(owner, color, 20);
+    ASSERT_TRUE(duel_test_cast(source));
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1); // Reveal notice before the play choice.
+      duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1); // Cast the revealed Fog.
+      ASSERT_TRUE(duel_test_announce_spell(source));
+      EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 2);
+      duel_test_resolve();
+      // One second-spell draw and the original Divination's two cards.
+      // Fog's storm copy is not another cast; Divination has no prior spell.
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 5);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 3);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 2);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
+  }
+}
+
+TEST(CommittedCastHistory, RashmiRequiresStrictlyLowerManaValueThanTheTriggeringSpell) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9028);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 16487, 0); // Rashmi has mana value four.
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0); // Fog has mana value one.
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 88, 0); // Equal value: draw it, without a cast offer.
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_test_set_mana(owner, 3, 1);
+    ASSERT_TRUE(duel_test_cast(source));
+    if (owner == 0) duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_TRUE(duel_test_announce_spell(source));
+    EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 1);
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_LIBRARY, 0), 91);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_HAND, 0), 88);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
 static std::vector<DuelTestRef> cleanup_recipients;
 static int observe_cleanup_context(int player, int card, int event) {
   if (event == 0x22) { // EVENT_CLEANUP.

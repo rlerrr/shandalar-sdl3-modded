@@ -5699,15 +5699,15 @@ If you don't cast the revealed card, put it into your hand.
 */
 
 	check_legend_rule(player, card, event);
-	if (!rashmi_triggering && trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && get_specific_storm_count(player) == 0 && deck_ptr[player][0] != -1){
+	if (!rashmi_triggering && trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) &&
+	    (event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 1) && deck_ptr[player][0] != -1){
 	    sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 	if (event == EVENT_SPA){
 	    rashmi_triggering = 1;
 	    int iid = deck_ptr[player][0];
-	    card_instance_t* instance = get_card_instance(player, card);
 	    reveal_card_iid(player, card, iid);
-	    if (!is_what(-1, iid, TYPE_LAND) && can_legally_play_iid(player, iid) && get_cmc_by_internal_id(iid) < get_cmc(instance->targets[1].player, instance->targets[1].card)){
+	    if (!is_what(-1, iid, TYPE_LAND) && can_legally_play_iid(player, iid) && get_cmc_by_internal_id(iid) < get_cmc(trigger_cause_controller, trigger_cause)){
 	        char msg[100];
 	        scnprintf(msg, 100, "Play %s", cards_ptr[cards_data[iid].id]->name);
 	        int choice = DIALOG(player, card, EVENT_RESOLVE_ACTIVATION, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL, DLG_SMALLCARD_ID(iid), msg, 1, 10, "Decline", 1, 2);

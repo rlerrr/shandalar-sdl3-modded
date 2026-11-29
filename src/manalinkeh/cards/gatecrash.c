@@ -957,7 +957,8 @@ int card_incursion_specialist(int player, int card, event_t event){
    * Creature — Human Wizard 1/3
    * Whenever you cast your second spell each turn, Incursion Specialist gets +2/+0 until end of turn and can't be blocked this turn. */
 
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG) && get_specific_storm_count(player) == 2){
+	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG) &&
+		(event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 2)){
 		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 	if (event == EVENT_SPA){

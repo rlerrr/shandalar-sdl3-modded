@@ -651,8 +651,8 @@ int card_arcbound_tracker(int player, int card, event_t event)
     result = is_humiliated(player, card, AL_TRIG);
     if (result == 0)
     {
-      result = get_specific_storm_count(player);
-      if (0 < result)
+      result = get_spell_cast_ordinal(trigger_cause_controller, trigger_cause);
+      if (event != EVENT_TRIGGER || result > 1)
       {
         sp_ability_trigger(player, event, 2, TYPE_ANY, NULL, player, card);
       }
@@ -2048,8 +2048,8 @@ int card_captain_ripley_vance(int player, int card, event_t event)
   check_legend_rule(player, card, event);
   if ((trigger_condition == TRIGGER_SPELL_CAST) && (trigger_cause_controller == player))
   {
-    result = get_specific_storm_count(player);
-    if (result == 2)
+    result = get_spell_cast_ordinal(trigger_cause_controller, trigger_cause);
+    if (event != EVENT_TRIGGER || result == 3)
     {
       sp_ability_trigger(player, event, 2, TYPE_ANY, NULL, player, card);
     }
@@ -3236,7 +3236,7 @@ int card_esper_sentinel(int player, int card, event_t event)
     opponent = 1 - player;
     storm_count_or_power = get_specific_storm_count(opponent);
     creature_spells_or_payment = get_stormcreature_count(opponent);
-    if (storm_count_or_power == creature_spells_or_payment)
+    if (event != EVENT_TRIGGER || storm_count_or_power == creature_spells_or_payment + 1)
     {
       default_test_definition(&test, 2);
       test.type_flag = 1;

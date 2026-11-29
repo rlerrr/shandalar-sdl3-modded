@@ -6658,8 +6658,8 @@ int card_nymris_oonas_trickster(int player, int card, event_t event)
   if (((trigger_condition == TRIGGER_SPELL_CAST) && (1 - player == current_turn)) &&
       (trigger_cause_controller == player))
   {
-    result = get_specific_storm_count(player);
-    if (result == 0)
+    result = get_spell_cast_ordinal(trigger_cause_controller, trigger_cause);
+    if (event != EVENT_TRIGGER || result == 1)
     {
       sp_ability_trigger(player, event, 2, TYPE_ANY, NULL, player, card);
     }

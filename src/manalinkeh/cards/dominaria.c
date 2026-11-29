@@ -56,8 +56,7 @@ static void cast_historic_spell(int player, int card, event_t event, int trigger
                                                                 trigger_cause, SUBTYPE_SAGA),
                                            result != 0))))))
     {
-      result = duh_mode(player);
-      sp_ability_trigger(player, event, (result != 0) + 1, TYPE_ANY, NULL, player, card);
+      sp_ability_trigger(player, event, trigger_mode, TYPE_ANY, NULL, player, card);
     }
     return;
   }

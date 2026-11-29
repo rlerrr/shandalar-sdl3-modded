@@ -3720,7 +3720,7 @@ int card_thousand_year_storm(int player, int card, event_t event)
   sp_ability_trigger(player, event, 2, TYPE_SPELL, NULL, player, card);
   if (event == EVENT_SPA)
   {
-    for (i = 0; spell_count = get_storminstantsorcery_count(player), i < spell_count; i = i + 1)
+    for (i = 0; spell_count = get_spell_cast_prior_instant_sorcery_count(trigger_cause_controller, trigger_cause), i < spell_count; i = i + 1)
     {
       copy_spell_from_stack(player, trigger_cause_controller, trigger_cause);
     }

@@ -542,7 +542,7 @@ Creature - Human Druid 0/1
 Shroud (This creature can't be the target of spells or abilities.)
 Whenever you cast an enchantment spell, draw a card. */
 
-  sp_ability_trigger(player, event, duh_mode(player) ? RESOLVE_TRIGGER_MANDATORY : RESOLVE_TRIGGER_OPTIONAL,
+  sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY,
                      TYPE_ENCHANTMENT, NULL, player, card);
   if (event == EVENT_SPA)
     draw_a_card(player);
@@ -5521,18 +5521,11 @@ int card_titanias_chosen(int player, int card, event_t event)
    * Whenever a player casts a |Sgreen spell, put a +1/+1 counter on ~. */
 
   test_definition_t test;
-  if (((trigger_condition == TRIGGER_COMES_INTO_PLAY) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    default_test_definition(&test, 0xff);
-    test.color = get_sleighted_color_test(player, card, 8);
-    etb_ability_global(2, event, 2, TYPE_NONE, &test, player, card);
-  }
-  if (event != EVENT_ETB)
-  {
-    return 0;
-  }
-  add_counters(player, card, player, card, COUNTER_P1_P1, 1);
+  default_test_definition(&test, TYPE_ANY);
+  test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+  sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, &test, player, card);
+  if (event == EVENT_SPA)
+    add_counters(player, card, player, card, COUNTER_P1_P1, 1);
   return 0;
 }
 

@@ -1498,46 +1498,77 @@ static void reset_storm_count(int player, int card)
   }
 }
 
-static void keep_storm_count(int player, int card, event_t event)
+void record_spell_cast(int player, int card)
 {
   enum
   {
     TRAP_NONCREATURES_PLAYED = 0x408
   };
-  int not_cast;
-  if (player != HUMAN)
+  int engine_card = rules_engine_card[HUMAN];
+  if (engine_card < 0 || !(get_card_instance(HUMAN, engine_card)->info_slot & REF_STORM_COUNT))
     return;
 
-  if (trigger_condition == TRIGGER_SPELL_CAST && card == affected_card &&
-      affected_card_controller == HUMAN && reason_for_trigger_controller == HUMAN &&
-      (not_cast = check_special_flags(trigger_cause_controller, trigger_cause, SF_NOT_CAST),
-       event == EVENT_END_TRIGGER && !not_cast))
+  if (!check_special_flags(player, card, SF_NOT_CAST))
   {
-    card_instance_t *played = get_card_instance(trigger_cause_controller, trigger_cause);
+    card_instance_t *played = get_card_instance(player, card);
     uint8_t types = cards_data[played->internal_card_id].type;
     if (!(types & TYPE_LAND))
     {
+      // These records live only through this spell's cast-trigger dispatch.
+      // Nested casts must not change the original spell's ordinal or its
+      // number of preceding instants and sorceries.
+      set_inst_info(played, CARD_ID_THOUSAND_YEAR_STORM, get_storminstantsorcery_count(player), 0);
       int mode;
       if (types & TYPE_CREATURE)
         mode = STORM_CREATURE;
       else
       {
-        increase_trap_condition_impl(trigger_cause_controller, TRAP_NONCREATURES_PLAYED, 1, 1);
+        increase_trap_condition_impl(player, TRAP_NONCREATURES_PLAYED, 1, 1);
         mode = 0;
       }
       if (types & TYPE_ENCHANTMENT)
         mode |= STORM_ENCHANTMENT;
       if ((types & TYPE_SPELL) && !(types & TYPE_CREATURE))
         mode |= STORM_INSTANT_SORCERY;
-      if (get_id(trigger_cause_controller, trigger_cause) == CARD_ID_PEER_THROUGH_DEPTHS)
-        increase_trap_condition_impl(trigger_cause_controller, TRAP_PEER_THROUGH_DEPTHS, 1, 1);
-      if (get_id(trigger_cause_controller, trigger_cause) == CARD_ID_REACH_THROUGH_MISTS)
-        increase_trap_condition_impl(trigger_cause_controller, TRAP_REACH_THROUGH_MISTS, 1, 1);
-      unsigned int colors = get_color(trigger_cause_controller, trigger_cause);
-      increment_storm_count(trigger_cause_controller, mode | (colors & COLOR_TEST_ANY_COLORED));
+      if (get_id(player, card) == CARD_ID_PEER_THROUGH_DEPTHS)
+        increase_trap_condition_impl(player, TRAP_PEER_THROUGH_DEPTHS, 1, 1);
+      if (get_id(player, card) == CARD_ID_REACH_THROUGH_MISTS)
+        increase_trap_condition_impl(player, TRAP_REACH_THROUGH_MISTS, 1, 1);
+      unsigned int colors = get_color(player, card);
+      increment_storm_count(player, mode | (colors & COLOR_TEST_ANY_COLORED));
+      set_inst_info(played, CARD_ID_RULES_ENGINE, get_specific_storm_count(player), 0);
+      set_inst_info(played, CARD_ID_ERAYO_SORATAMI_ASCENDANT, get_storm_count(), 0);
     }
   }
-  else if (event == EVENT_CAN_SKIP_TURN)
+}
+
+static int read_cast_history(int player, int card, int key)
+{
+  card_instance_t *spell = get_card_instance(player, card);
+  for (int i = 0; i < 6; ++i)
+    if (spell->ext->inst_info_data[i].id == key)
+      return spell->ext->inst_info_data[i].data;
+  return 0;
+}
+
+int get_spell_cast_ordinal(int player, int card)
+{
+  return read_cast_history(player, card, CARD_ID_RULES_ENGINE);
+}
+
+int get_spell_cast_total_ordinal(int player, int card)
+{
+  return read_cast_history(player, card, CARD_ID_ERAYO_SORATAMI_ASCENDANT);
+}
+
+int get_spell_cast_prior_instant_sorcery_count(int player, int card)
+{
+  return read_cast_history(player, card, CARD_ID_THOUSAND_YEAR_STORM);
+}
+
+static void keep_storm_count(int player, int card, event_t event)
+{
+  if (player == HUMAN && event == EVENT_CAN_SKIP_TURN)
     reset_storm_count(player, card);
 }
 

@@ -2771,11 +2771,17 @@ static int announce_put_card_on_stack3(int player, int card)
       copy_spell_from_stack(player, player, card);
       --amount;
     }
+    // Storm copies use the prior history above. All cast triggers below see
+    // this committed spell, even when it is countered or triggers another cast.
+    record_spell_cast(player, card);
     dispatch_event(player, card, EVENT_SPELL_CAST);
   }
   dispatch_event_to_single_card(player, card, EVENT_THIS_SPELL_CAST, -1, -1);
 
   dispatch_trigger2(current_turn, TRIGGER_SPELL_CAST, gs_prompt_specialfephase_6, 0, player, card);
+  clear_info(get_card_instance(player, card), CARD_ID_RULES_ENGINE);
+  clear_info(get_card_instance(player, card), CARD_ID_ERAYO_SORATAMI_ASCENDANT);
+  clear_info(get_card_instance(player, card), CARD_ID_THOUSAND_YEAR_STORM);
 
   return 1;
 }

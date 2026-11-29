@@ -1149,7 +1149,8 @@ Partner (You can have two commanders if both have partner.)
 
 	check_legend_rule(player, card, event);
 	haste(player, card, event);
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && get_specific_storm_count(1-player) == 2){
+	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) &&
+		(event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 2)){
 		sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 	if (event == EVENT_SPA){
@@ -1828,7 +1829,8 @@ int card_vial_smasher_the_fierce(int player, int card, event_t event){
 	 * Partner */
 
 	check_legend_rule(player, card, event);
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && get_specific_storm_count(player) == 1){
+	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) &&
+		(event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 1)){
 		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 	if (event == EVENT_SPA){

@@ -2117,7 +2117,7 @@ int card_vances_blasting_cannons(int player, int card, event_t event)
     if (!is_what(-1, csvid, TYPE_LAND))
       create_may_play_card_from_exile_effect(player, card, player, csvid, MPCFE_UNTIL_EOT);
   }
-  if (get_specific_storm_count(player) == 2)
+  if (event != EVENT_TRIGGER || get_spell_cast_ordinal(trigger_cause_controller, trigger_cause) == 3)
   {
     int mode = duh_mode(player) ? 2 : 1;
     if (new_specific_spell_played(player, card, event, player, mode, NULL))
