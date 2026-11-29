@@ -1278,11 +1278,19 @@ int card_moltentail_masticore(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		if( regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_X(2)) ){
-			instance->info_slot = CHOICE_REGENERATION;
+		int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_X(2));
+		int damage = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_CAN_TARGET,
+			MANACOST_X(4), 0, &td, NULL) && count_graveyard_by_type(player, TYPE_CREATURE);
+		int choice = regen == 99 || !damage ? CHOICE_REGENERATION : !regen ? CHOICE_DAMAGE :
+			DIALOG(player, card, event, "Regenerate", regen, 1, "Deal 4 damage", damage, 10);
+		instance->info_slot = choice;
+		if( choice == CHOICE_REGENERATION ){
 			return regeneration(player, card, event, MANACOST_X(2));
 		}
-		instance->info_slot = CHOICE_DAMAGE;
+		if( choice != CHOICE_DAMAGE ){
+			spell_fizzled = 1;
+			return 0;
+		}
 		generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(4), 0, &td, "TARGET_ANY");
 		if( spell_fizzled != 1 ){
 			test_definition_t this_test;
@@ -1335,11 +1343,18 @@ int card_skithiryx_blight_dragon(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		if( regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(2)) ){
-			instance->info_slot = CHOICE_REGENERATION;
+		int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(2));
+		int haste_ability = generic_shade(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_B(1), 0, 0, 0, SP_KEYWORD_HASTE);
+		int choice = regen == 99 || !haste_ability ? CHOICE_REGENERATION : !regen ? CHOICE_HASTE :
+			DIALOG(player, card, event, "Regenerate", regen, 1, "Gain haste", haste_ability, is_sick(player, card) ? 10 : 0);
+		instance->info_slot = choice;
+		if( choice == CHOICE_REGENERATION ){
 			return regeneration(player, card, event, MANACOST_B(2));
 		}
-		instance->info_slot = CHOICE_HASTE;
+		if( choice != CHOICE_HASTE ){
+			spell_fizzled = 1;
+			return 0;
+		}
 		ai_modifier += (current_turn == player && current_phase < PHASE_DECLARE_ATTACKERS && is_sick(player, card) ? 48 : -48);
 		return generic_shade(player, card, event, 0, MANACOST_B(1), 0, 0, 0, SP_KEYWORD_HASTE);
 	}

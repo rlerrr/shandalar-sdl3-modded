@@ -1183,7 +1183,7 @@ def _expand_plain(card_name, csvid, declaration, oracle, registry, oracle_contex
     if version == 2 and declaration.get('family') in ('mass_removal','edict_spell','discard_spell_extension'):allowed |= {'target_choices'}
     if version == 2 and declaration.get('family') == 'removal_activation':allowed |= {'activation_dialogs'}
     if version == 2 and declaration.get('family') == 'land_search':allowed |= {'activation_dialogs'}
-    if version == 2 and declaration.get('family') == 'library_search':allowed |= {'activation_dialogs','entry_dialogs','decline_entry_dialogs','trigger_players','gate_menu'}
+    if version == 2 and declaration.get('family') == 'library_search':allowed |= {'activation_dialogs','denied_activation_dialogs','entry_dialogs','decline_entry_dialogs','trigger_players','gate_menu'}
     if set(declaration) - allowed:
         raise ValueError("unknown recipe declaration fields")
     dialogs = declaration.get("resolve_dialogs", [])

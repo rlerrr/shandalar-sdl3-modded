@@ -1805,7 +1805,6 @@ int card_korlash_heir_to_blackblade(int player, int card, event_t event)
    * |1|B: Regenerate Korlash.
    * Grandeur - Discard another card named ~: Search your library for up to two |H2Swamp cards, put them onto the battlefield tapped, then shuffle your library. */
 
-  unsigned char regeneration_window;
   card_instance_t *instance;
   const char *msg;
   int result;
@@ -1835,10 +1834,20 @@ int card_korlash_heir_to_blackblade(int player, int card, event_t event)
     if (event == EVENT_ACTIVATE)
     {
       instance = get_card_instance(player, card);
-      regeneration_window = ((unsigned int)land_can_be_played >> 8 & 0xff) & 2;
       instance->info_slot = 0;
-      if (regeneration_window != 0)
+      int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_XB(1, 1));
+      int grandeur = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_NONE,
+          MANACOST0, 0, NULL, NULL) && is_id_in_hand(player, get_id(player, card));
+      int choice = regen == 99 || !grandeur ? 1 : !regen ? 2 :
+          DIALOG(player, card, event, "Regenerate", regen, 1, "Grandeur", grandeur, 10);
+      if (!choice)
       {
+        spell_fizzled = 1;
+        return 0;
+      }
+      if (choice == 1)
+      {
+        instance->info_slot = 0;
         return regeneration(player, card, EVENT_ACTIVATE, 1, 1, 0, 0, 0, 0);
       }
       result = charge_mana_for_activated_ability(player, card, 0, 0, 0, 0, 0, 0);
@@ -1867,12 +1876,7 @@ int card_korlash_heir_to_blackblade(int player, int card, event_t event)
         new_global_tutor(player, player, 1, 5, 0, 1, &this_test);
         return 0;
       }
-      result = can_regenerate(player, instance->parent_card);
-      if (result == 0)
-      {
-        return 0;
-      }
-      regenerate_target(player, instance->parent_card);
+      regeneration(player, card, event, MANACOST_XB(1, 1));
       return 0;
     }
   }

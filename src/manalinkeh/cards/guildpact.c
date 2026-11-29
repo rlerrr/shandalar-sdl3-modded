@@ -3228,8 +3228,8 @@ int card_skeletal_vampire(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == CHOICE_REGENERATION && can_regenerate(instance->parent_controller, instance->parent_card) ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( instance->info_slot == CHOICE_REGENERATION ){
+			regeneration(player, card, event, MANACOST0);
 		}
 		if( instance->info_slot == CHOICE_TOKENS ){
 			token_generation_t token;

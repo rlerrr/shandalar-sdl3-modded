@@ -12,7 +12,7 @@
           "Vigilance"
         ],
         "activation_cost": "{G}",
-        "timing": "pre_sixth_destruction_window"
+        "timing": "modern_shield"
       },
       "oracle_text": "Vigilance\n{G}: Regenerate this creature.",
       "variants": [
@@ -26,7 +26,7 @@
         "block_flying",
         "tapped_attacker",
         "tapped_blocker",
-        "legacy_timing",
+        "proactive",
         "destroy",
         "regeneration_payment",
         "sick",
@@ -50,5 +50,5 @@
       ]
     }
   ],
-  "recipe_coverage": " Reviewed mana-only self-regeneration component with explicit pre-Sixth Edition destruction-window timing: structured Oracle casting cost and base stats, ordinary casting and combat declarations, exact activation payment, sick/tapped hosts, repeated destruction and spent-cost refusal, missing mana and wrong-color negatives, destruction with no response, real lethal and nonlethal damage, healing pre-existing damage, removal of attacker and blocker from combat, Terminate prohibition, zero-toughness death where applicable, cleanup reuse, caller-owned snapshot replay after AI backups, populated owned zones and ordered libraries. Proactive modern shields are an intentional documented timing exception. Other keyword mechanics, flash timing, hexproof targeting, regeneration after control changes, sacrifice, exile, and AI policy remain gaps. Component coverage, not whole-card certification."
+  "recipe_coverage": " Reviewed mana-only self-regeneration component with proactive current-turn shields: structured Oracle casting cost and base stats, ordinary casting and combat declarations, exact activation payment, sick/tapped hosts, repeated destruction and spent-cost refusal, missing mana and wrong-color negatives, destruction with no response, real lethal and nonlethal damage, healing pre-existing damage, removal of attacker and blocker from combat, Terminate prohibition, zero-toughness death where applicable, cleanup reuse, caller-owned snapshot replay after AI backups, populated owned zones and ordered libraries. Proactive shields assert legal activation, exact payment, and an untapped source after resolution. Other keyword mechanics, flash timing, hexproof targeting, regeneration after control changes, sacrifice, exile, and AI policy remain gaps. Component coverage, not whole-card certification."
 }

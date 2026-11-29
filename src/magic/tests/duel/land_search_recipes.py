@@ -141,6 +141,7 @@ def expand(name,csvid,d,p,selected,rows,o,palette=None,base_deck=None,match=None
         zones={z:[[] if bare else list(ns),[] if bare else list(ns)] for z,ns in initial_zones.items()}
         zones['library']=decks;setup=[];entities={};actions=[];mana=[[20]*6,[20]*6];life=[20,20]
         pre=[step('turn',player=1-owner if v=='opposing_turn' else owner,value=0),step('observe_search_filters',value=1)]
+        if d.get('denied_activation_dialogs'):pre.append(step('present_ai_dialogs',value=1))
 
         def add(nm,ref,pl,zone='battlefield',state=None):
             item=card(nm,ref,pl,zone)
@@ -254,7 +255,11 @@ def expand(name,csvid,d,p,selected,rows,o,palette=None,base_deck=None,match=None
 
         if denied:
             op='activate_hand' if hand_mode else 'cast' if casting else 'activate'
-            if not casting:actions += [step('require_can_activate_hand' if hand_mode else 'require_can_activate',ref='source',value=0)]
+            denial=d.get('denied_activation_dialogs',{}).get(str(owner),[])
+            if not casting:actions += [step('require_can_activate_hand' if hand_mode else 'require_can_activate',ref='source',value=int(bool(denial)))]
+            # Another ability may be legal. Attempt the disabled search mode
+            # through its real menu rather than rejecting the whole source.
+            actions += [step('choose_dialog',player=owner,value=n) for n in denial]
             actions += [step(op,ref='source',value=0)]
         elif v=='cancel':
             actions += [step('require_can_activate_hand',ref='source',value=1),step('choose_dialog',player=owner,value=0),step('activate_hand',ref='source',value=0),step('assert_choices_consumed')]

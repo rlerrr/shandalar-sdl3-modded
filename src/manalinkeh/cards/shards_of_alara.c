@@ -2284,12 +2284,17 @@ Flying, trample, haste
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		instance->info_slot = CHOICE_PUMP;
-		if( regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_GB(1, 1)) ){
-			instance->info_slot = CHOICE_REGENERATE;
+		int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_GB(1, 1));
+		int pump = generic_shade(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_R(1), 1, 0, 0, 0);
+		int choice = regen == 99 || !pump ? CHOICE_REGENERATE : !regen ? CHOICE_PUMP :
+			DIALOG(player, card, event, "Pump", pump, 10, "Regenerate", regen, 1);
+		instance->info_slot = choice;
+		if( choice == CHOICE_REGENERATE ){
 			return regeneration(player, card, event, MANACOST_GB(1, 1));
 		}
-		return generic_shade(player, card, event, 0, MANACOST_R(1), 1, 0, 0, 0);
+		if( choice == CHOICE_PUMP )
+			return generic_shade(player, card, event, 0, MANACOST_R(1), 1, 0, 0, 0);
+		spell_fizzled = 1;
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){

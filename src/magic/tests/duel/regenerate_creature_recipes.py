@@ -1,10 +1,10 @@
-"""Mana-only self regeneration, with explicit documented legacy timing."""
+"""Mana-only self regeneration, including proactive current-turn shields."""
 import re
 from creature_recipes import KEYWORDS, REMINDERS, BASE
 from defensive_creature_recipes import EXTRA_REMINDERS
 from grant_recipes import HAND, GRAVE, EXILE, LIBRARY
 
-TIMING = 'pre_sixth_destruction_window'
+TIMING = 'modern_shield'
 REGEN_REMINDER = '(The next time this creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)'
 WITNESSES = {
     'Air Elemental': ('{3}{U}{U}', 'Flying', '4', '4'),
@@ -25,7 +25,7 @@ def spec(declaration, record):
         raise ValueError('regeneration requires a pinned normal single-face creature and reviewed variants')
     p = declaration.get('params')
     if not isinstance(p, dict) or set(p) != {'keywords', 'activation_cost', 'timing'} or p['timing'] != TIMING:
-        raise ValueError('explicit keywords, regeneration cost and legacy timing required')
+        raise ValueError('explicit keywords, regeneration cost and modern shield timing required')
     cost = p['activation_cost']
     if not isinstance(cost, str) or not re.fullmatch(r'(?:\{[1-9BUGRW]\})+', cost):
         raise ValueError('regeneration component supports ordinary mana-only costs')
@@ -61,7 +61,7 @@ def spec(declaration, record):
 
 
 def variants(p):
-    result = list(BASE) + ['legacy_timing', 'destroy', 'regeneration_payment', 'sick', 'tapped', 'tapped_sick',
+    result = list(BASE) + ['proactive', 'destroy', 'regeneration_payment', 'sick', 'tapped', 'tapped_sick',
         'opposing_turn', 'repeat', 'spent_mana', 'insufficient', 'no_response', 'regeneration_snapshot',
         'cleanup_reuse', 'combat_block', 'lethal_damage', 'cannot_regenerate']
     if any(p['activation_mana'][1:]): result.append('wrong_color')
@@ -110,7 +110,10 @@ def expand(name, csvid, declaration, p, selected, registry, oracle):
             wc = cost_from_oracle(oracle[witness]); mana[0][:] = [mana[0][i]-wc[i] for i in range(6)]
             return [step('choose_target', player=0, ref=target), step('cast', ref=ref, value=1), step('assert_stack', value=1)]
 
-        if v == 'legacy_timing': actions += [step('can_activate', ref='source', value=0), step('activate', ref='source', value=0)]
+        if v == 'proactive':
+            actions += [step('can_activate', ref='source', value=1), step('activate', ref='source', value=1),
+                        step('assert_stack', value=1), step('resolve')]
+            count = 1
         elif v in ('combat_block', 'combat_attack'):
             setup.append(card('Scaled Wurm' if v == 'combat_block' else 'Air Elemental', 'witness', 1)); battle[1] = 1
             # Two legal Giant Growth casts make a 13/12 ground attacker or
@@ -169,6 +172,6 @@ def expand(name, csvid, declaration, p, selected, registry, oracle):
         else: steps = pre + actions + checks
         result.append(dict(name=f'RegenerateCreatureRecipe_{csvid}_{v}', card=name, fixture='stocked_zones', seed=123,
                            setup=setup, steps=steps, _recipe=dict(family='regenerate_creature', version=2, variant=v,
-                           params=declaration['params'], oracle_text=declaration['oracle_text'], legacy_exception=TIMING,
+                           params=declaration['params'], oracle_text=declaration['oracle_text'], timing=TIMING,
                            untested_keywords=[k for k in ('Flash', 'Hexproof') if k in keys])))
     return result

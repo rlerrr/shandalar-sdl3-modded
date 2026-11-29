@@ -313,6 +313,8 @@ class Board:
         self.state()
 
     def masticores(self):
+        if self.id == MOLTEN:
+            self.emit('present_ai_dialogs', value=1)
         if self.mode.startswith('upkeep'):
             self.upkeep()
             return
@@ -323,11 +325,20 @@ class Board:
             return
         self.fund(self.owner, (2 if self.id == CORE else 4, 0, 0, 0, 0, 0))
         valid = self.mode != 'no_creature'
-        self.emit('can_activate', 'source', value=int(valid))
+        self.emit('can_activate', 'source', value=int(valid or self.id == MOLTEN))
         if not valid:
-            self.activate(0)
+            if self.id == MOLTEN:
+                # Its independent {2} regeneration ability remains available
+                # when the damage ability has no creature card to exile.
+                self.activate()
+                self.pools[self.owner] = (2, 0, 0, 0, 0, 0)
+                self.settle()
+            else:
+                self.activate(0)
             self.state()
             return
+        if self.id == MOLTEN:
+            self.emit('choose_dialog', player=self.owner, value=1)
         if self.mode == 'player':
             self.emit('choose_player', player=self.owner, value=self.foe)
         else:

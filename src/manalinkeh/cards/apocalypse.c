@@ -1065,7 +1065,7 @@ int card_cromat(int player, int card, event_t event){
 		int can_pump = has_mana_for_activated_ability(player, card, MANACOST_RW(1, 1)) ;
 		int can_be_put_on_top_of_library = has_mana_for_activated_ability(player, card, MANACOST_UG(1, 1)) ;
 
-		int choice = can_regen ? CHOICE_REGENERATE : 0;
+		int choice = can_regen == 99 ? CHOICE_REGENERATE : 0;
 		if( choice ){
 			if( ! charge_mana_for_activated_ability(player, card, MANACOST_BG(1, 1)) ){
 				spell_fizzled = 1;
@@ -1110,9 +1110,7 @@ int card_cromat(int player, int card, event_t event){
 				{
 				  case CHOICE_REGENERATE:
 					{
-						if( can_be_regenerated(instance->parent_controller, instance->parent_card) ){
-							regenerate_target(instance->parent_controller, instance->parent_card);
-						}
+						regeneration(player, card, event, MANACOST_BG(1, 1));
 						break;
 					}
 
@@ -2674,9 +2672,14 @@ int card_spiritmonger(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		int choice = CHOICE_REGENERATION;
-		if( ! regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(1)) ){
-			choice = CHOICE_CHANGE_COLOR;
+		int regen = regeneration(player, card, EVENT_CAN_ACTIVATE, MANACOST_B(1));
+		int color = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_NONE,
+			MANACOST_G(1), 0, NULL, NULL);
+		int choice = regen == 99 || !color ? CHOICE_REGENERATION : !regen ? CHOICE_CHANGE_COLOR :
+			DIALOG(player, card, event, "Change color", color, 5, "Regenerate", regen, 1);
+		if( !choice ){
+			spell_fizzled = 1;
+			return 0;
 		}
 		instance->info_slot = choice;
 		if( choice == CHOICE_REGENERATION ){

@@ -3732,6 +3732,111 @@ TEST(DeferredTargetChoice, PaidCreationThenNativeTargetAndReplay) {
   }
 }
 
+TEST(RegenerationShields, ProactiveActivationsConsumeOneShieldPerDestructionAndExpire) {
+  for (int owner : {0, 1}) for (int shields : {1, 2}) for (int removal : {12594, 1471})
+      for (bool cleanup : {false, true}) { // Murder or Terminate.
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " shields=" << shields
+        << " removal=" << removal << " cleanup=" << cleanup);
+    duel_test_reset(9006);
+    duel_test_set_turn(owner, 0);
+    auto victim = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 3691, DUEL_STATE_UNTAPPED); // Albino Troll.
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner, 0, shields);
+    duel_test_set_mana(owner, 3, shields);
+    for (int i = 0; i < shields; ++i) {
+      ASSERT_TRUE(duel_test_can_activate(victim));
+      ASSERT_TRUE(duel_test_activate(victim));
+      duel_test_resolve();
+    }
+    EXPECT_FALSE(duel_test_inspect(victim).tapped);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0);
+    EXPECT_EQ(duel_test_mana(owner, 3), 0);
+    if (cleanup) duel_test_cleanup();
+    const int survived = cleanup || removal == 1471 ? 0 : shields;
+    if (survived) {
+      auto shock = duel_test_add(1-owner, DUEL_ZONE_HAND, 1147, 0);
+      duel_test_set_mana(1-owner, 4, 1);
+      duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, victim.player, victim.card);
+      ASSERT_TRUE(duel_test_cast(shock));
+      duel_test_resolve();
+      EXPECT_EQ(duel_test_inspect(victim).damage, 2);
+      EXPECT_FALSE(duel_test_inspect(victim).tapped);
+      duel_test_begin_attackers();
+      ASSERT_TRUE(duel_test_attack(victim));
+      duel_test_finish_attackers();
+      ASSERT_TRUE(duel_test_inspect(victim).attacking);
+    }
+    for (int i = 0; i <= survived; ++i) {
+      auto spell = duel_test_add(1-owner, DUEL_ZONE_HAND, removal, 0);
+      duel_test_set_mana(1-owner, 0, removal == 12594 ? 1 : 0);
+      duel_test_set_mana(1-owner, 1, removal == 12594 ? 2 : 1);
+      duel_test_set_mana(1-owner, 4, removal == 1471 ? 1 : 0);
+      duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, victim.player, victim.card);
+      ASSERT_TRUE(duel_test_cast(spell));
+      duel_test_resolve();
+      EXPECT_EQ(!!duel_test_inspect(victim).in_play, i < survived);
+      if (i < survived) {
+        EXPECT_TRUE(duel_test_inspect(victim).tapped);
+        EXPECT_EQ(duel_test_inspect(victim).damage, 0);
+        EXPECT_FALSE(duel_test_inspect(victim).attacking);
+      }
+    }
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 3691);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
+TEST(RegenerationModes, IndependentPumpAndGrandeurRemainSelectable) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9007);
+    duel_test_set_turn(owner, 0);
+    auto dragon = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 1538, DUEL_STATE_UNTAPPED);
+    duel_test_prepare_fixture();
+    for (int color : {1, 3, 4}) duel_test_set_mana(owner, color, 1);
+    duel_host_present_ai_dialogs(1);
+    duel_test_activation_mode_decision(owner, dragon, "Pump", 0, 0);
+    ASSERT_TRUE(duel_test_activate(dragon));
+    EXPECT_EQ(duel_test_finish_activation_mode(), 1);
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(dragon).power, 9);
+    EXPECT_EQ(duel_test_inspect(dragon).toughness, 8);
+    EXPECT_EQ(duel_test_mana(owner, 4), 0);
+    EXPECT_EQ(duel_test_mana(owner, 1), 1);
+    EXPECT_EQ(duel_test_mana(owner, 3), 1);
+
+    duel_test_reset(9008);
+    duel_test_set_turn(owner, 0);
+    duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 239, DUEL_STATE_UNTAPPED); // Swamp.
+    auto korlash = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 8956, DUEL_STATE_UNTAPPED);
+    duel_test_add(owner, DUEL_ZONE_HAND, 8956, 0); // Available Grandeur cost.
+    duel_test_prepare_fixture();
+    duel_test_set_mana(owner, 0, 1);
+    duel_test_set_mana(owner, 1, 1);
+    duel_host_present_ai_dialogs(1);
+    duel_test_activation_mode_decision(owner, korlash, "Regenerate", 0, 0);
+    ASSERT_TRUE(duel_test_activate(korlash));
+    EXPECT_EQ(duel_test_finish_activation_mode(), 1);
+    duel_test_resolve();
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0);
+    EXPECT_EQ(duel_test_mana(owner, 1), 0);
+    auto murder = duel_test_add(1-owner, DUEL_ZONE_HAND, 12594, 0);
+    duel_test_set_mana(1-owner, 0, 1);
+    duel_test_set_mana(1-owner, 1, 2);
+    duel_test_decision(DUEL_CHOICE_TARGET, 1-owner, korlash.player, korlash.card);
+    ASSERT_TRUE(duel_test_cast(murder));
+    duel_test_resolve();
+    EXPECT_TRUE(duel_test_inspect(korlash).in_play);
+    EXPECT_TRUE(duel_test_inspect(korlash).tapped);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+    duel_test_check_invariants();
+  }
+}
+
 TEST(CascadeZones, ScansPastRemovedPrefixAndPreservesExistingExile) {
   for (int owner : {0, 1}) {
     duel_test_reset(9005);

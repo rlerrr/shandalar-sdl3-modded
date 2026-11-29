@@ -154,9 +154,9 @@ def spec(d,r):
     if type(priority) is not bool or priority and p['mode']!='entry':raise ValueError('trigger presentation annotation requires entry mode')
     players=d.get('trigger_players',[0])
     if not isinstance(players,list) or any(type(n) is not int or n not in (0,1) for n in players) or len(players)!=len(set(players)) or 'trigger_players' in d and not priority:raise ValueError('trigger players require an explicit entry priority annotation')
-    for key in ('activation_dialogs','entry_dialogs','decline_entry_dialogs'):
+    for key in ('activation_dialogs','denied_activation_dialogs','entry_dialogs','decline_entry_dialogs'):
         dialogs=d.get(key,{})
-        if not isinstance(dialogs,dict) or any(k not in ('0','1') or not isinstance(v,list) or len(v)>4 or any(type(n) is not int or not 0<=n<=32 for n in v) for k,v in dialogs.items()) or dialogs and p['mode']!=('activated' if key=='activation_dialogs' else 'entry'):raise ValueError('dialog annotations require reviewed source menu choices')
+        if not isinstance(dialogs,dict) or any(k not in ('0','1') or not isinstance(v,list) or len(v)>4 or any(type(n) is not int or not 0<=n<=32 for n in v) for k,v in dialogs.items()) or dialogs and p['mode']!=('activated' if key in ('activation_dialogs','denied_activation_dialogs') else 'entry'):raise ValueError('dialog annotations require reviewed source menu choices')
     if type(d.get('gate_menu',False)) is not bool or d.get('gate_menu') and (p['mode']!='entry' or p['scope']!='basic_or_gate'):raise ValueError('Gate/basic menu annotation requires that exact entry search')
     result=dict(p,family='library_search',source_name=r['name'],creature=creature,spell_mana=cost_from_oracle(r) if r.get('mana_cost') else [0]*6,cost=cost_from_oracle(dict(mana_cost=p['activation_cost'])) if p['activation_cost'] else [0]*6,
                 snow=False,types=[],basic=False,enters_tapped=False,mana_ability=False,legendary='Legendary' in kind,failure_allowed=p['scope']!='card' or limit is not None,untested_rules=abilities,other_free_ability=p['mode']=='activated' and any(a.startswith('{T}:') for a in abilities))

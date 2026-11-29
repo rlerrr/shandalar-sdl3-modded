@@ -136,6 +136,17 @@
       "activation_dialogs": {
         "0": [
           1
+        ],
+        "1": [
+          1
+        ]
+      },
+      "denied_activation_dialogs": {
+        "0": [
+          1
+        ],
+        "1": [
+          1
         ]
       }
     }

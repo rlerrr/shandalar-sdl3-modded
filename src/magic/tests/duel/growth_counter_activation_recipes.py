@@ -948,6 +948,8 @@ def _resource_expand(name,csvid,d,p,selected,rows,o):
    w.steps.extend([_transfer_step('advance_turn'),_transfer_step('untap_step',player=1-owner),_transfer_step('advance_turn'),_transfer_step('untap_step',player=owner),_transfer_step('turn',player=owner,value=0)])
    w.entities['source']['sick']=0;w.steps.append(_transfer_observe('source','sick',0))
   if mode=='payment':w.set_mana(owner,p['cost'])
+  # Isolate missing discard costs from other paid abilities on the source.
+  if mode in ('empty_hand','noncreature_hand'):w.set_mana(owner,p['cost'])
   if mode=='insufficient_mana':w.set_mana(owner,[0]*6)
   if mode=='wrong_color':w.set_mana(owner,[sum(p['cost']),0,0,0,0,0])
   if mode in ('source_bounced_pending','target_bounced_pending','grave_target_lost'):

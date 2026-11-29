@@ -11,7 +11,7 @@
           "Trample"
         ],
         "activation_cost": "{G}",
-        "timing": "pre_sixth_destruction_window"
+        "timing": "modern_shield"
       },
       "oracle_text": "Trample\n{G}: Regenerate Silvos.",
       "variants": [
@@ -25,7 +25,7 @@
         "block_flying",
         "tapped_attacker",
         "tapped_blocker",
-        "legacy_timing",
+        "proactive",
         "destroy",
         "regeneration_payment",
         "sick",

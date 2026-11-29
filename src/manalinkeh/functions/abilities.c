@@ -422,11 +422,14 @@ int regeneration(int player, int card, event_t event, int cless, int black, int 
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t* instance = get_card_instance(player, card);
-		if( can_regenerate(instance->parent_controller, instance->parent_card) ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( in_play(instance->parent_controller, instance->parent_card) ){
+			regenerate_or_shield(player, card, instance->parent_controller, instance->parent_card);
 		}
 	}
-	return generic_activated_ability(player, card, event, GAA_REGENERATION, cless, black, blue, green, red, white, 0, NULL, NULL);
+	// The extra legacy destruction window offers effective rescues (99).
+	// Outside that window, regeneration is an ordinary proactive shield ability.
+	int mode = land_can_be_played & LCBP_REGENERATION ? GAA_REGENERATION : GAA_NONE;
+	return generic_activated_ability(player, card, event, mode, cless, black, blue, green, red, white, 0, NULL, NULL);
 }
 
 int regeneration_shield_legacy(int player, int card, event_t event){
@@ -460,7 +463,7 @@ int regeneration_shield_legacy(int player, int card, event_t event){
 }
 
 int regenerate_or_shield(int player, int card, int t_player, int t_card){
-	if ((player == card && t_player == t_card) ? can_regenerate(player, card) : can_be_regenerated(player, card)){
+	if (can_be_regenerated(t_player, t_card)){
 		regenerate_target(t_player, t_card);
 		return -1;
 	} else {

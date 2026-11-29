@@ -24,7 +24,7 @@ class RegenerateCreatureRecipesTest(unittest.TestCase):
     def test_explicit_cost_keywords_pin_and_timing_required(self):
         d = self.declaration(); self.cases('Drudge Skeletons', d)
         for change in (dict(oracle_text='changed'), dict(params={}), dict(params=dict(d['params'], activation_cost='{G}')),
-                       dict(params=dict(d['params'], timing='modern_shield')), dict(params=dict(d['params'], keywords=['Flying']))):
+                       dict(params=dict(d['params'], timing='pre_sixth_destruction_window')), dict(params=dict(d['params'], keywords=['Flying']))):
             with self.assertRaises(ValueError): self.cases('Drudge Skeletons', dict(d, **change))
         for cost in ('{X}', '{S}', '{T}', 'Pay 2 life', '{B}, Sacrifice a creature', '{B/P}', '{0}'):
             with self.assertRaises(ValueError): self.cases('Drudge Skeletons', dict(d, params=dict(d['params'], activation_cost=cost)))
@@ -44,11 +44,13 @@ class RegenerateCreatureRecipesTest(unittest.TestCase):
         r['oracle_text'] += '\nActivate only during your turn.'; d['oracle_text'] = r['oracle_text']
         with self.assertRaises(ValueError): explicit_spec(d, r)
 
-    def test_legacy_gate_does_not_fake_a_modern_shield(self):
-        c = self.cases('Drudge Skeletons', self.declaration(selected=['legacy_timing']))[0]
-        self.assertIn(dict(op='can_activate', ref='source', value=0), c['steps'])
-        self.assertIn(dict(op='activate', ref='source', value=0), c['steps'])
-        self.assertEqual(c['_recipe']['legacy_exception'], TIMING)
+    def test_proactive_shield_pays_without_tapping_the_creature(self):
+        c = self.cases('Drudge Skeletons', self.declaration(selected=['proactive']))[0]
+        self.assertIn(dict(op='can_activate', ref='source', value=1), c['steps'])
+        self.assertIn(dict(op='activate', ref='source', value=1), c['steps'])
+        self.assertIn(dict(op='assert_mana', player=0, color=1, value=9), c['steps'])
+        self.assertIn(dict(op='assert_card', ref='source', property='tapped', value=0), c['steps'])
+        self.assertEqual(c['_recipe']['timing'], TIMING)
 
     def test_legendary_short_self_reference_is_not_a_target(self):
         d=self.declaration('Silvos, Rogue Elemental','{G}',['Trample'])

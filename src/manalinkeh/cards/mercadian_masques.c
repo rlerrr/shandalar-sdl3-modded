@@ -821,20 +821,14 @@ int card_cateran_overlord(int player, int card, event_t event ){
 			);
 		}
 		abils[2] = generic_subtype_searcher(player, card, EVENT_CAN_ACTIVATE, SUBTYPE_MERCENARY, 6, 0);
-		int choice = CHOICE_TUTOR;
-		if( abils[1] ){
-			choice = CHOICE_REGENERATE;
+		int choice = DIALOG(player, card, event,
+							"Regenerate", 		abils[1], can_be_regenerated(player, card) ? 20 : 1,
+							"Tutor Mercenary", 	abils[2], 10);
+		if( ! choice ){
+			spell_fizzled = 1;
+			return 0;
 		}
 		instance->info_slot = choice;
-		if( ! IS_AI(player) ){
-			choice = DIALOG(player, card, event, DLG_RANDOM,
-							"Regenerate", 		abils[1], 1,
-							"Tutor Mercenary", 	abils[2], 1);
-			if( ! choice ){
-				spell_fizzled = 1;
-				return 0;
-			}
-		}
 		if( choice == CHOICE_REGENERATE ){
 			if( IS_AI(player) ){
 				state_untargettable(player, card, 1);
@@ -850,8 +844,8 @@ int card_cateran_overlord(int player, int card, event_t event ){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == CHOICE_REGENERATE && can_regenerate(instance->parent_controller, instance->parent_card) ){
-			regenerate_target(instance->parent_controller, instance->parent_card);
+		if( instance->info_slot == CHOICE_REGENERATE ){
+			regeneration(player, card, event, MANACOST0);
 		}
 		if( instance->info_slot == CHOICE_TUTOR ){
 			return generic_subtype_searcher(player, card, event, SUBTYPE_MERCENARY, 6, 0);
