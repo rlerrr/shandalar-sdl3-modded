@@ -1925,7 +1925,9 @@ TEST(ActivationModeIntent, OptionalHybridPaymentSelectsActualVectorOrCancels) {
   duel_test_add(0,DUEL_ZONE_LIBRARY,91,0);
   duel_test_add(0,DUEL_ZONE_LIBRARY,188,0);
   duel_test_prepare_fixture();
-  for(int color=0;color<6;++color)duel_test_set_mana(0,color,color==2?5:0);
+  // Supply two genuinely payable bundles; the observer's negative branch
+  // must not depend on counting the Locket's own unavailable mana.
+  for(int color=0;color<6;++color)duel_test_set_mana(0,color,color==2?5:color==1?1:0);
   duel_test_refresh();
   auto funded=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(
       duel_test_capture(),duel_test_free_snapshot);
@@ -1936,7 +1938,7 @@ TEST(ActivationModeIntent, OptionalHybridPaymentSelectsActualVectorOrCancels) {
   EXPECT_EQ(duel_test_finish_activation_mode(),1);
   EXPECT_EQ(duel_test_stack_size(),1);
   EXPECT_EQ(duel_test_mana(0,2),1);
-  EXPECT_EQ(duel_test_mana(0,1),0);
+  EXPECT_EQ(duel_test_mana(0,1),1);
   EXPECT_FALSE(duel_test_inspect(source).in_play);
   duel_test_resolve();
   EXPECT_EQ(duel_test_zone_count(0,DUEL_ZONE_HAND),2);
@@ -1951,6 +1953,7 @@ TEST(ActivationModeIntent, OptionalHybridPaymentSelectsActualVectorOrCancels) {
   EXPECT_TRUE(duel_test_inspect(source).in_play);
   EXPECT_FALSE(duel_test_inspect(source).tapped);
   EXPECT_EQ(duel_test_mana(0,2),5);
+  EXPECT_EQ(duel_test_mana(0,1),1);
   EXPECT_EQ(duel_test_zone_count(0,DUEL_ZONE_LIBRARY),2);
   EXPECT_EQ(duel_test_finish_choice_plan(),0);
   duel_test_check_invariants();
@@ -4223,6 +4226,47 @@ TEST(EggResponseWindows, SeparateDeathDrawTriggersRemainManaPaymentSources) {
     duel_test_set_mana(owner, 0, 2);
     EXPECT_TRUE(can_activate_mana_source(owner, source.card, 0));
     EXPECT_TRUE(duel_test_can_activate(source));
+  }
+}
+
+TEST(GuildLocketCosts, DrawPaysItsTaxOnceWhileManaRemainsFree) {
+  for (int owner : {0, 1}) for (int draw : {0, 1}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " draw=" << draw);
+    duel_test_reset(9022);
+    auto source = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 19299, DUEL_STATE_UNTAPPED);
+    auto ring = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 230, draw ? DUEL_STATE_UNTAPPED : DUEL_STATE_TAPPED);
+    duel_test_add(1-owner, DUEL_ZONE_BATTLEFIELD, 7975, 0); // Suppression Field.
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 126, 0);
+    duel_test_prepare_fixture();
+    duel_test_set_turn(owner, 0);
+    duel_host_present_ai_dialogs(1);
+    duel_test_set_mana(owner, 5, 4);
+    auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay = 0; replay < 2; ++replay) {
+      if (replay) duel_test_restore(saved.get());
+      if (draw || owner == 0)
+        duel_test_activation_mode_decision(owner, source, draw ? "Draw 2 cards" : "Get mana", 4, draw);
+      if (draw) {
+        if (owner == 0) duel_test_decision(DUEL_CHOICE_MANA, owner, ring.card, -1);
+      } else duel_test_decision(DUEL_CHOICE_COLOR, owner, 4, -1);
+      ASSERT_TRUE(duel_test_activate(source));
+      if (draw || owner == 0) ASSERT_EQ(duel_test_finish_activation_mode(), draw);
+      EXPECT_EQ(duel_test_stack_size(), draw);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 2);
+      EXPECT_EQ(duel_test_mana(owner, 0), 0);
+      EXPECT_EQ(duel_test_mana(owner, 4), draw ? 0 : 1);
+      EXPECT_EQ(duel_test_mana(owner, 5), draw ? 0 : 4);
+      EXPECT_TRUE(duel_test_inspect(ring).tapped);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), draw);
+      if (draw) {
+        duel_test_resolve();
+        EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 2);
+        EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 0);
+      } else EXPECT_TRUE(duel_test_inspect(source).tapped);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      duel_test_check_invariants();
+    }
   }
 }
 

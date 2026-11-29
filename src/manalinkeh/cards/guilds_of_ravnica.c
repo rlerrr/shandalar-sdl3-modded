@@ -132,7 +132,7 @@ int gnr_locket(int player, int card, event_t event)
       }
       first_color = color_or_available;
       color_or_cost = color_or_cost + 1;
-    } while (color_or_cost != 5);
+    } while (color_or_cost <= COLOR_WHITE);
     if (event != EVENT_ACTIVATE)
     {
       if (event != EVENT_RESOLVE_ACTIVATION)
@@ -147,13 +147,20 @@ int gnr_locket(int player, int card, event_t event)
       return 0;
     }
     color_or_cost = get_cost_mod_for_activated_abilities(player, card, 0, 0, 0, 0, 0, 0);
-    color_or_available = paying_mana();
-    if (((color_or_available == 0) &&
-         (color_or_available = has_mana_hybrid(player, 5, first_color, second_color, color_or_cost),
-          color_or_available != 0)) &&
-        (color_or_available = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 9, 0, 0,
-                                                        0, 0, 0, 0, 0, NULL, NULL),
-         color_or_available != 0))
+    color_or_available = 0;
+    if (!paying_mana() &&
+        generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_SACRIFICE_ME,
+                                  MANACOST0, 0, NULL, NULL))
+    {
+      // The same Locket cannot both pay {T} and supply one of the hybrid
+      // symbols. Query the pool and other sources with it excluded.
+      add_state(player, card, STATE_TAPPED);
+      count_mana();
+      color_or_available = has_mana_hybrid(player, 4, first_color, second_color, color_or_cost);
+      remove_state(player, card, STATE_TAPPED);
+      count_mana();
+    }
+    if (color_or_available)
     {
       speculating = ai_is_speculating == 1;
       instance->info_slot = CHOICE_DRAW;
@@ -174,14 +181,18 @@ int gnr_locket(int player, int card, event_t event)
       if (draw_mode)
       {
         instance->state = instance->state | 0x10;
+        count_mana(); // Enumerate only payment bundles still available after tapping.
         if (charge_mana_hybrid(player, card, 4, first_color, second_color, color_or_cost) != 0)
         {
-          generic_activated_ability(player, card, EVENT_ACTIVATE, 8, 0, 0, 0, 0, 0, 0, 0, NULL,
-                                    NULL);
+          // The hybrid payment already included the activation's cost modifiers.
+          generic_activated_ability(player, card, EVENT_ACTIVATE,
+                                    GAA_SACRIFICE_ME | GAA_DO_NOT_RECALCULATE_ACTIVATION_COST,
+                                    MANACOST0, 0, NULL, NULL);
         }
         if (spell_fizzled == 1)
         {
           untap_card_no_event(player, card);
+          count_mana();
         }
         tapped_for_mana_color = -1;
         return 0;
