@@ -333,9 +333,9 @@ class TapSpell4RecipesTest(unittest.TestCase):
   s=self.cases('Energy Arc',['three_targets_0'])[0]['steps'];self.assertEqual(sum(x['op']=='choose_target' for x in s),3);self.assertIn(dict(op='choose_cancel_target',player=0),s)
   self.assertFalse(any(x['op']=='choose_x' for x in s))
   s=self.cases('Energy Arc',['zero_targets_0'])[0]['steps'];self.assertIn(dict(op='cast',ref='source',value=1),s);self.assertFalse(any(x['op']=='choose_target' for x in s))
- def test_auto_opponent_and_filtered_target_loop_do_not_queue_unused_choices(self):
+ def test_auto_opponent_and_off_turn_target_loop_use_real_choices(self):
   s=self.cases('Reins of Power',['effect_0'])[0]['steps'];self.assertFalse(any(x['op']=='choose_player' for x in s))
-  s=self.cases('Energy Arc',['prevent_blocked_1'])[0]['steps'];self.assertFalse(any(x['op']=='choose_cancel_target' for x in s))
+  s=self.cases('Energy Arc',['prevent_blocked_1'])[0]['steps'];self.assertIn(dict(op='choose_cancel_target',player=1),s)
   s=self.cases('Energy Arc',['prevent_blocked_0'])[0]['steps'];self.assertIn(dict(op='choose_cancel_target',player=0),s)
   s=self.cases('Flying Crane Technique',['keyword_cleanup_0'])[0]['steps'];cleanup=s.index(dict(op='cleanup'));attack=s.index(dict(op='begin_attackers'));self.assertIn(dict(op='turn',player=0,value=0),s[cleanup:attack])
  def test_normal_convoke_spends_printed_cost_and_disables_creature_funding_in_negatives(self):

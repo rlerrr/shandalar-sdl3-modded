@@ -9374,10 +9374,11 @@ Tap X target creatures. ~ deals 2 damage to each of those creatures with flying.
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		td.allow_cancel = 3;
 		int max = check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ? instance->number_of_targets : 10;
 		instance->number_of_targets = 0;
 		int tg = 0;

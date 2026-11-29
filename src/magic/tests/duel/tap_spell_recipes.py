@@ -594,9 +594,7 @@ def _expand3(name,csvid,d,p,selected,rows,o):
     cancels=1 if v=='wrong_type' else max(0,2-len(chosen))
     seq += [step('choose_cancel_target',player=owner) for _ in range(cancels)]
    elif p.get('target_ui')=='until_done' and v!='wrong_type':
-    # The AI-only off-turn UI filters Energy Arc's selections to attackers.
-    # Once every such candidate was selected, its loop ends without Done.
-    remaining=any(e['alive'] and e['creature'] and ref not in chosen and 'Shroud' not in o[e['name']]['keywords'] and (owner!=1 or pre[0]['player']==owner or e['attacking']) for ref,e in entities.items())
+    remaining=any(e['alive'] and e['creature'] and ref not in chosen and 'Shroud' not in o[e['name']]['keywords'] for ref,e in entities.items())
     if remaining:seq += [step('choose_cancel_target',player=owner)]
    elif p['optional'] and len(chosen)<(x if p['count']=='x' else p['count']) and v!='wrong_type' and not (p.get('schema')==4 and v=='wrong_controller'):seq += [step('choose_cancel_target',player=owner)]
    after=[] if p.get('after_extra_mana') and v=='payment' else p['after']

@@ -1491,12 +1491,7 @@ int card_winter_blast(int player, int card, event_t event)
                           0,
                           0,
                           0);
-    if (player == g_other_player &&
-        (g_duel_network_flags & 2) == 0 &&
-        (g_max_x_value == 0 || !has_mana(player, COLOR_ANY, 2)))
-    {
-      return 0;
-    }
+    // X=0 is legal even without a creature or mana beyond the printed cost.
     return 1;
   }
 

@@ -843,10 +843,11 @@ int card_icy_blast(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL | GS_OPTIONAL_TARGET, &td, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		td.allow_cancel = 3;
 		int trgs = 0;
 		instance->number_of_targets = 0;
 		while( has_mana(player, COLOR_COLORLESS, trgs+1) && can_target(&td) ){
@@ -869,7 +870,7 @@ int card_icy_blast(int player, int card, event_t event){
 			}
 		}
 		else{
-			spell_fizzled = 1;
+			instance->info_slot = 0;
 		}
 	}
 

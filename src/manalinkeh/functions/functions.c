@@ -491,7 +491,7 @@ int leaves_play(int player, int card, event_t event, int can_be_suppressed,
 #include <windows.h>
 
 /* Private callback recovered below; used by the October 2022 deflection helpers. */
-static char* has_only_1_target_and_could_legally_change_target(int who_chooses, int player, int card);
+static const char* has_only_1_target_and_could_legally_change_target(int who_chooses, int player, int card, int source_player, int source_card);
 
 int discard_controller = 0;
 
@@ -10147,11 +10147,11 @@ int resolve_counter_triggered_ability(int player, int card, target_definition_t 
 
 // Displays msg in the small horizontal window and sleeps for 2 seconds.
 /* ManalinkEh 2022: 0x2678680; original functions/functions.c:15201. */
-static char *has_only_1_target_and_could_legally_change_target(int who_chooses, int player,
-                                                               int card)
+static const char *has_only_1_target_and_could_legally_change_target(int who_chooses, int player,
+                                                               int card, int source_player, int source_card)
 {
   card_instance_t *instance;
-  char *error;
+  const char *error;
   int result;
 
   instance = get_card_instance(player, card);
@@ -10183,10 +10183,12 @@ int deflect_one_target(int player, int card, event_t event, target_definition_t 
   {
     td = &td_default;
     counterspell_target_definition(player, card, td, 0xff);
+    td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
+    td->special |= TARGET_SPECIAL_EXTRA_FUNCTION;
   }
   if ((td->extra == 0) && (td->special == 0))
   {
-    td->extra = (intptr_t)has_only_1_target_and_could_legally_change_target;
+    td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
     td->special = 0x8000;
   }
   instance = get_card_instance(player, card);
@@ -12548,7 +12550,12 @@ int x_spell_with_x_targets(int player, int card, event_t event, target_definitio
 
   if (event == EVENT_CAN_CAST || event == EVENT_CAN_CHANGE_TARGET)
   {
-    return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL | additional_flags, td,
+    if (event == EVENT_CAN_CHANGE_TARGET && get_card_instance(player, card)->number_of_targets == 0)
+      return 0;
+    int flags = GS_CAN_TARGET | GS_X_SPELL | additional_flags;
+    if (event == EVENT_CAN_CAST)
+      flags |= GS_OPTIONAL_TARGET; // X can be zero; redirecting still needs a target.
+    return generic_spell(player, card, event, flags, td,
                          NULL, 1, NULL);
   }
 
@@ -12557,6 +12564,8 @@ int x_spell_with_x_targets(int player, int card, event_t event, target_definitio
     card_instance_t *instance = get_card_instance(player, card);
     int diff = true_get_updated_casting_cost(player, card, -1, event, -1);
     int max = MIN(10, has_mana(player, COLOR_ANY, 1) - diff);
+    if (event == EVENT_CAST_SPELL && !check_special_flags2(player, card, SF2_COPIED_FROM_STACK))
+      td->allow_cancel = 3; // Done selects X=0 or finishes the chosen target count.
     if (check_special_flags2(player, card, SF2_COPIED_FROM_STACK))
     {
       max = instance->info_slot;
@@ -12571,6 +12580,8 @@ int x_spell_with_x_targets(int player, int card, event_t event, target_definitio
         state_untargettable(instance->targets[i].player, instance->targets[i].card, 1);
         i++;
       }
+      else
+        break;
     }
     if (!check_special_flags2(player, card, SF2_COPIED_FROM_STACK))
     {

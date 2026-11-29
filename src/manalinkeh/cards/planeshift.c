@@ -1219,10 +1219,11 @@ int card_malicious_advice(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET | GS_X_SPELL, &td, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		td.allow_cancel = 3;
 		int diff = true_get_updated_casting_cost(player, card, -1, event, -1);
 		int max = has_mana(player, COLOR_ANY, 1)-diff;
 		if( check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ){

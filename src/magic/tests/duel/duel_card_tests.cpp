@@ -5218,3 +5218,99 @@ TEST(NextUntapRestriction, SkippingTheWholeStepDoesNotConsumeTheRestriction) {
     duel_test_check_invariants();
   }
 }
+
+TEST(SpellTargetSelection, StriveResolvesWithNoTargetsOnAnEmptyBattlefield) {
+  // Printed base payments from the pinned Oracle; no extra targets are chosen.
+  static const int cards[][7] = {
+    {13836,0,0,1,0,0,0},
+    {13839,0,0,0,0,0,1},
+    {13851,0,0,0,0,1,0},
+    {13857,2,0,0,1,0,0},
+    {13858,2,0,0,1,0,0},
+    {13860,0,1,0,0,0,0},
+    {13870,0,0,0,0,1,1},
+    {13905,1,0,0,0,2,0},
+    {13908,2,0,1,0,0,0},
+    {13920,0,0,1,0,0,0},
+    {13926,0,0,0,0,0,1},
+    {13935,0,0,0,1,0,0},
+    {13945,2,0,0,0,0,1},
+    {13952,2,0,1,0,0,0},
+    {13966,0,0,0,0,1,0},
+    {13971,1,0,0,1,0,0},
+    {13976,2,2,0,0,0,0},
+    {13979,1,0,0,1,0,0},
+    {14001,1,0,0,0,1,0}
+  };
+  for(int owner:{0,1})for(const auto& entry:cards) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" csvid="<<entry[0]);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,entry[0],0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,p==owner?entry[color+1]:0);
+    EXPECT_TRUE(duel_test_can_cast(source));ASSERT_TRUE(duel_test_cast(source));
+    EXPECT_EQ(duel_test_spell_target_count(source),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),0);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    duel_test_resolve();EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),1);
+    EXPECT_EQ(duel_test_zone_count(0,DUEL_ZONE_BATTLEFIELD),0);EXPECT_EQ(duel_test_zone_count(1,DUEL_ZONE_BATTLEFIELD),0);
+    auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();
+    duel_test_resolve();EXPECT_EQ(observable_state(),completed);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    duel_test_check_invariants();
+  }
+}
+TEST(SpellTargetSelection, StriveCanFinishBeforePickingOnAPopulatedBattlefield) {
+  for(int owner:{0,1})for(int csvid:{13857,13905}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto own=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(owner,0,csvid==13857?2:1);duel_test_set_mana(owner,csvid==13857?3:4,csvid==13857?1:2);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,-1,-2); // Done, distinct from canceling the cast.
+    ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_spell_target_count(source),0);duel_test_resolve();
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_TRUE(duel_test_inspect(own).tapped);EXPECT_TRUE(duel_test_inspect(other).tapped);
+    EXPECT_EQ(duel_test_inspect(own).power,2);EXPECT_EQ(duel_test_inspect(other).power,2);
+    for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),0);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),1);duel_test_check_invariants();
+  }
+}
+TEST(SpellTargetSelection, ZeroTargetXDoesNotRelaxRequiredTargetsOrCreateRedirectTargets) {
+  for(int owner:{0,1})for(int targets:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,388,0); // Word of Binding.
+    auto required=duel_test_add(owner,DUEL_ZONE_HAND,12340,0); // Death Wind still needs a creature.
+    auto deflection=duel_test_add(1-owner,DUEL_ZONE_HAND,1013,0);
+    duel_test_prepare_fixture();EXPECT_FALSE(duel_test_can_cast(required));
+    auto first=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto second=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,110,0);duel_test_refresh();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(owner,0,2);duel_test_set_mana(owner,1,2);duel_test_set_mana(1-owner,0,3);duel_test_set_mana(1-owner,2,1);
+    if(targets)duel_test_decision(DUEL_CHOICE_TARGET,owner,first.player,first.card);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,-1,-2);
+    ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_spell_target_count(source),targets);
+    ASSERT_TRUE(duel_test_announce_spell(source));
+    auto before_query=observable_state();
+    EXPECT_EQ(!!duel_test_can_cast_response(deflection),!!targets);
+    EXPECT_EQ(observable_state(),before_query);EXPECT_TRUE(duel_test_inspect(deflection).in_hand);
+    duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    EXPECT_EQ(!!duel_test_inspect(first).tapped,!!targets);EXPECT_FALSE(duel_test_inspect(second).tapped);
+    EXPECT_EQ(duel_test_mana(owner,0),2-targets);EXPECT_EQ(duel_test_mana(owner,1),0);duel_test_check_invariants();
+  }
+}
+TEST(SpellTargetSelection, RayTapsOnActualControlLossBeforeCleanup) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto creature=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto first=duel_test_add(owner,DUEL_ZONE_HAND,2075,0);
+    auto second=duel_test_add(1-owner,DUEL_ZONE_HAND,2075,0);duel_test_prepare_fixture();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,creature.player,creature.card);
+    ASSERT_TRUE(duel_test_cast(first));duel_test_resolve();
+    DuelTestRef stolen={-1,-1};
+    for(int c=0;c<150;++c){auto card=duel_test_inspect({owner,c});if(card.in_play&&card.csvid==106)stolen={owner,c};}
+    ASSERT_GE(stolen.card,0);EXPECT_FALSE(duel_test_inspect(stolen).tapped);
+    duel_test_decision(DUEL_CHOICE_TARGET,1-owner,stolen.player,stolen.card);
+    ASSERT_TRUE(duel_test_cast(second));duel_test_resolve();
+    int found=0;for(int c=0;c<150;++c){auto card=duel_test_inspect({1-owner,c});if(card.in_play&&card.csvid==106){++found;EXPECT_TRUE(card.tapped);}}
+    EXPECT_EQ(found,1);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

@@ -7085,12 +7085,14 @@ int card_maddening_wind(int player, int card, event_t event)
 static int effect_tap_when_lose_control(int player, int card, event_t event)
 {
   card_instance_t *instance;
+  event_flags |= EA_CONTROLLED;
 
   if (event == EVENT_CARDCONTROLLED)
   {
     instance = get_card_instance(player, card);
     if (((instance != NULL) && (instance->damage_target_card == affected_card)) &&
-        (instance->damage_target_player == affected_card_controller))
+        (instance->damage_target_player == affected_card_controller) &&
+        instance->damage_target_player != player)
     {
       tap_card((int)instance->damage_target_player, instance->damage_target_card);
       kill_card(player, card, KILL_EXILE);

@@ -591,7 +591,12 @@ static void radiant_pump(int player, int card, int t_player, int t_card, int pow
 				}
 		);
 	}
-	else pump_ability_until_eot(player, card, t_player, t_card, power, toughness, ability, sp_ability );
+	else{
+		pump_ability_until_eot(player, card, t_player, t_card, power, toughness, ability, sp_ability );
+		if( effect == ACT_UNTAP ){
+			untap_card(t_player, t_card);
+		}
+	}
 }
 
 static void radiant_damage(int player, int card, int t_player, int t_card, int amount_damage, int additional_flags){
@@ -6623,7 +6628,7 @@ Destroy target artifact or enchantment. */
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 0, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
 	}
 
 	if(event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -6633,12 +6638,11 @@ Destroy target artifact or enchantment. */
 			return 0;
 		}
 		td.allow_cancel = ((unsigned int)result & (1u << 31)) == 0;
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "DISENCHANT", 0, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "DISENCHANT", 1, NULL);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			draw_cards(player, 1);
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		}
 		kill_card(player, card, KILL_DESTROY);

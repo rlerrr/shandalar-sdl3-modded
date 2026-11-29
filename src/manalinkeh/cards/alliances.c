@@ -883,13 +883,12 @@ Untap any number of target creatures. Prevent all combat damage that would be de
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	if( player == AI ){
 		td.preferred_controller = current_turn == player ? player : 1-player;
-		td.required_state = current_turn == 1-player ? TARGET_STATE_ATTACKING : 0;
 	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST  ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if ((event == EVENT_CAST_SPELL && affect_me(player, card)) || event == EVENT_CHANGE_TARGET){

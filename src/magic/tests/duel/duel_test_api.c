@@ -1381,6 +1381,11 @@ int duel_test_cast_response(DuelTestRef source) {
       "cast_response requires a pending spell outside a casting callback",
       "cast_response requires a pending spell, not an activation");
 }
+int duel_test_can_cast_response(DuelTestRef source) {
+  return respond_to_pending_spell(source, duel_test_can_cast,
+      "can_cast_response requires a pending spell outside a casting callback",
+      "can_cast_response requires a pending spell, not an activation");
+}
 int duel_test_activate_response(DuelTestRef source) {
   return respond_to_pending_spell(source, duel_test_activate,
       "activate_response requires a pending spell outside a casting callback",

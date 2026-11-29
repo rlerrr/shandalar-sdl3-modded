@@ -3626,9 +3626,7 @@ Gain control of target artifact or creature until end of turn. Untap it. It gain
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			if( instance->targets[0].player != player ){
-				effect_act_of_treason( player, card, instance->targets[0].player, instance->targets[0].card);
-			}
+			effect_act_of_treason( player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

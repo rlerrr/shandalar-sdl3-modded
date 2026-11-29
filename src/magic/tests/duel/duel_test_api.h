@@ -153,6 +153,7 @@ int duel_test_announce_spell(DuelTestRef source);
 int duel_test_play_land(DuelTestRef source);
 /* Cast against the actual pending spell after a scripted cast has returned. */
 int duel_test_cast_response(DuelTestRef source);
+int duel_test_can_cast_response(DuelTestRef source);
 int duel_test_activate_response(DuelTestRef source);
 /* Start an explicitly authored death-history fixture as normal turn setup does. */
 void duel_test_reset_death_history(void);

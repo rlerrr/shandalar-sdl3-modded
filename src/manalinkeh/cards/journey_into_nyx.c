@@ -36,6 +36,8 @@ static int strive(int player, int card, event_t event, target_definition_t *td, 
   instance = get_card_instance(player, card);
   instance->info_slot = 0;
   instance->number_of_targets = '\0';
+  if (!can_target(td))
+    return 0; // Choosing no targets is legal, including on an empty battlefield.
   while (true)
   {
     ret_location = next_target;
@@ -133,7 +135,7 @@ int card_ajanis_presence(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return can_target(&td);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -475,7 +477,7 @@ int card_launch_the_fleet(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -756,7 +758,7 @@ int card_phalanx_formation(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -931,7 +933,7 @@ int card_aerial_formation(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -1183,7 +1185,7 @@ int card_hour_of_need(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -1336,7 +1338,7 @@ int card_kioras_dismissal(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -1381,7 +1383,7 @@ int card_polymorphous_rush(int player, int card, event_t event){
 	td.preferred_controller = player;
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 
 	}
 
@@ -1883,7 +1885,7 @@ int card_cruel_feeding(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -2257,7 +2259,7 @@ int card_silence_the_believers(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -2467,7 +2469,7 @@ int card_blinding_flare(int player, int card, event_t event)
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 
 	if (event == EVENT_CAN_CAST)
-		return can_target(&td);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, NULL, 1, NULL);
 
 	if (event == EVENT_CAST_SPELL && affect_me(player, card))
 		strive(player, card, event, &td, "TARGET_CREATURE", MANACOST_R(1));
@@ -2639,13 +2641,12 @@ int card_harness_by_force(int player, int card, event_t event){
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	if( IS_AI(player) ){
 		td.preferred_controller = 1-player;
-		td.allowed_controller = 1-player;
 	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -2796,7 +2797,7 @@ int card_rouse_the_mob(int player, int card, event_t event)
 	td.preferred_controller = player;
 
 	if (event == EVENT_CAN_CAST)
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 
 	if (event == EVENT_CAST_SPELL && affect_me(player, card))
 		strive(player, card, event, &td, "TARGET_CREATURE", MANACOST_XR(2,1));
@@ -2938,7 +2939,7 @@ int card_twinflame(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -3004,7 +3005,7 @@ int card_colossal_heroics(int player, int card, event_t event)
   td.preferred_controller = player;
 
   if (event == EVENT_CAN_CAST)
-	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 
   if (event == EVENT_CAST_SPELL && affect_me(player, card))
 	strive(player, card, event, &td, "TARGET_CREATURE", MANACOST_XG(1,1));
@@ -3046,7 +3047,7 @@ int card_consign_to_dust(int player, int card, event_t event)
   default_target_definition(player, card, &td, TYPE_ARTIFACT | TYPE_ENCHANTMENT);
 
   if (event == EVENT_CAN_CAST)
-	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 
   if (event == EVENT_CAST_SPELL && affect_me(player, card))
 	strive(player, card, event, &td, "TARGET_ARTIFACT_ENCHANTMENT", MANACOST_XG(2,1));
@@ -3317,7 +3318,7 @@ int card_natures_panoply(int player, int card, event_t event)
     {
       default_target_definition(player, card, &td, 2);
       td.preferred_controller = player;
-      return generic_spell(player, card, EVENT_CAN_CAST, 1, &td, "TARGET_CREATURE", 1, NULL);
+      return generic_spell(player, card, EVENT_CAN_CAST, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
     }
     if (event == EVENT_CAST_SPELL)
     {
@@ -3526,7 +3527,7 @@ int card_setessan_tactics(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -3579,7 +3580,7 @@ int card_solidarity_of_heroes(int player, int card, event_t event)
   {
     creature_target_definition = &td;
     td.preferred_controller = player;
-    return generic_spell(player, card, EVENT_CAN_CAST, 1, creature_target_definition,
+    return generic_spell(player, card, EVENT_CAN_CAST, GS_CAN_TARGET | GS_OPTIONAL_TARGET, creature_target_definition,
                          "TARGET_CREATURE", 1, NULL);
   }
   creature_target_definition = &td;
@@ -3930,7 +3931,7 @@ int card_desperate_stand(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){

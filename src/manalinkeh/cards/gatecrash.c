@@ -878,10 +878,11 @@ Tap X target nonland permanents. */
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL | GS_OPTIONAL_TARGET, &td, NULL, 1, NULL);
 	}
 
 	if(event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		td.allow_cancel = 3;
 		int trgs = 0;
 		while( can_target(&td) && has_mana(player, COLOR_COLORLESS, trgs) ){
 				if( new_pick_target(&td, "TARGET_PERMANENT", trgs, 0) ){
@@ -896,10 +897,7 @@ Tap X target nonland permanents. */
 		for(i=0; i<trgs; i++){
 			state_untargettable(instance->targets[i].player, instance->targets[i].card, 0);
 		}
-		if( trgs < 1 ){
-			spell_fizzled = 1;
-		}
-		else{
+		{
 			charge_mana(player, COLOR_COLORLESS, trgs);
 			if( spell_fizzled != 1 ){
 				instance->info_slot = trgs;
