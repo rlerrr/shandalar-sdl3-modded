@@ -16,6 +16,9 @@
 #include "magic/src/duel_runtime.h"
 #include "global_strings.h"
 #include "shared_startup.h"
+#include "manalinkeh/inspired_trigger.h"
+
+int duel_stack_resolution_depth;
 
 // FUNCTION: MAGIC 0x0043e18b
 // FUNCTION: SHANDALAR 0x00409a0b
@@ -964,6 +967,7 @@ int resolve_top_card_on_stack(void)
     return 0;
   }
 
+  ++duel_stack_resolution_depth;
   --g_stack_size;
   player = global_stack_cards[g_stack_size].player;
   card = global_stack_cards[g_stack_size].card;
@@ -1039,6 +1043,9 @@ int resolve_top_card_on_stack(void)
     process_damage_prevention(g_current_player);
     regenerate_or_graveyard_triggers();
   }
+
+  --duel_stack_resolution_depth;
+  manalinkeh_dispatch_pending_inspired();
 
   return 0;
 }
@@ -1122,6 +1129,7 @@ void reset_trigger_dispatch_state(void)
 // FUNCTION: SHANDALAR 0x004105e0
 int allow_response(int response_player, int phase, char *prompt, int event_code)
 {
+  manalinkeh_dispatch_pending_inspired();
   int saved_allow_response_flag = g_phase_stop_suppressed;
 
   if (g_stack_size == 0)
@@ -2032,7 +2040,14 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
     g_phase_stop_suppressed = 0;
   }
 
-  can_respond = player_can_stop_at_phase(reason_for_trigger_controller, g_current_phase);
+  /* A planned spell response explicitly requests a stop in this real trigger
+     window. Preserve automatic AI/phase-stop behavior when no input is queued. */
+  int scripted_trigger_response = g_trigger_condition == -1 &&
+      g_current_action_event_code == EVENT_RESOLVE_TRIGGER && g_stack_size > 0 &&
+      (((unsigned int)g_stack_data[g_stack_size - 1] >> 16) & 0xff) == EVENT_RESOLVE_TRIGGER &&
+      duel_host_choice_ready(DUEL_CHOICE_PRIORITY, reason_for_trigger_controller);
+  can_respond = scripted_trigger_response ||
+      player_can_stop_at_phase(reason_for_trigger_controller, g_current_phase);
 
   strcpy(prompt_copy, prompt);
 
@@ -2091,7 +2106,7 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
 
   if ((g_duel_network_flags & 2) == 0)
   {
-    if (g_duel_ai_mode_state == 1 || g_ai_action_replay_available != 0 ||
+    if (scripted_trigger_response || g_duel_ai_mode_state == 1 || g_ai_action_replay_available != 0 ||
         (g_trigger_condition != -1 && g_current_turn == g_other_player) || g_current_action_event_code == 4 ||
         (g_other_player == g_event_player && (g_land_can_be_played & LCBP_REGENERATION) != 0))
     {

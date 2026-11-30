@@ -1,4 +1,5 @@
 #include "duel_test_api.h"
+#include "manalinkeh/inspired_trigger.h"
 #include "magic/src/duel_runtime.h"
 #include "magic/src/game_support.h"
 #include "magic/src/global_state.h"
@@ -97,7 +98,7 @@ DUEL_GLOBAL(cant_be_responded_to)
 typedef struct {
   DuelChoiceKind kind;
   int player, value, card, damage_recipient, regeneration_window;
-  int source_trigger, optional_target, target_by_csvid;
+  int source_trigger, optional_target, target_by_csvid, spell_response;
   uint32_t source_stamp;
   char linked_zone_prompt[128], linked_empty_notice[128];
 } Decision;
@@ -551,6 +552,21 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
   if (request->kind == DUEL_CHOICE_COLOR &&
       (d->value < 0 || d->value > 6 || !(request->count & (1u << d->value))))
     duel_host_fail("illegal scripted mana color");
+  if (request->kind == DUEL_CHOICE_PRIORITY && d->spell_response) {
+    int found = -1;
+    if (g_trigger_condition == -1)
+      for (int c=0;c<g_active_cards_count[request->player];++c) {
+        card_instance_t *i=&global_card_instances[request->player][c];
+        if (i->internal_card_id>=0 && manalinkeh_in_hand(request->player,c) &&
+            global_cards_data[i->internal_card_id].id==d->card &&
+            get_card_response_action_type(request->player,c)) {
+          if (found!=-1) duel_host_fail("ambiguous deferred spell response");
+          found=c;
+        }
+      }
+    if (found==-1) {answer->value=-2;answer->card=-1;return 1;}
+    ++decision_cursor;answer->value=found;answer->card=-1;return 1;
+  }
   if (request->kind == DUEL_CHOICE_PRIORITY && d->source_trigger) {
     int c=d->value, legal=0;
     if ((int)g_trigger_condition != -1 && c>=0 && c<g_active_cards_count[request->player]) {
@@ -719,7 +735,7 @@ void duel_test_reset(uint32_t seed)
 {
   DuelHost host = {NULL, choose, choice_ready};
   if (!initialized) duel_host_fail("engine not initialized");
-  duel_test_restore(baseline); decision_count = decision_cursor = forced_zone_choices = forced_target_choices = 0;
+  duel_test_restore(baseline); duel_stack_resolution_depth = 0; decision_count = decision_cursor = forced_zone_choices = forced_target_choices = 0;
   mode_intent=(ModeIntent){0}; conditional_intent=(ConditionalIntent){0};
   duel_host_install(&host, seed, 200000);
 }
@@ -842,6 +858,12 @@ void duel_test_target_csvid_decision(int chooser, int target_player, int csvid) 
   (void)iid(csvid);
   duel_test_decision(DUEL_CHOICE_TARGET,chooser,target_player,csvid);
   decisions[decision_count-1].target_by_csvid=1;
+}
+void duel_test_spell_response_decision(int player, int csvid) {
+  if (player<0 || player>1 || !(global_cards_data[iid(csvid)].type & (TYPE_INSTANT|TYPE_INTERRUPT)))
+    duel_host_fail("deferred spell response requires a player and instant card");
+  duel_test_decision(DUEL_CHOICE_PRIORITY,player,-4,csvid);
+  decisions[decision_count-1].spell_response=1;
 }
 void duel_test_source_trigger_decision(int player, DuelTestRef source) {
   if (player<0 || player>1 || source.player!=player || source.card<0 || source.card>=150 ||
@@ -1419,7 +1441,10 @@ void duel_test_resolve(void) {
 }
 int duel_test_resolve_duel_result(void) {
   DWORD result;
-  return capture_headless_duel_exit(duel_test_resolve, &result) ? (int)result : -1;
+  int depth = duel_stack_resolution_depth;
+  int exited = capture_headless_duel_exit(duel_test_resolve, &result);
+  duel_stack_resolution_depth = depth;
+  return exited ? (int)result : -1;
 }
 void duel_test_resolve_response(void) {
   if (g_stack_size < 2 || g_current_spell_player >= 0)

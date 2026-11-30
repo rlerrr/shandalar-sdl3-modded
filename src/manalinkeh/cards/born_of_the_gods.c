@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../inspired_trigger.h"
 
 /* Unimplemented:
  * Crypsis: needs generalized protection
@@ -22,6 +23,76 @@ int inspired(int player, int card, event_t event)
 {
   // Whenever ~ becomes untapped, {...}
   return event == EVENT_UNTAP_CARD && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG);
+}
+
+/* Private dispatch selectors for the non-targeting Inspired token abilities.
+   Keep one effect per untap: it survives source removal and is serialized with
+   the ordinary battlefield/AI state, without a separate pending-event store. */
+#define EVENT_RESOLVE_INSPIRED ((event_t)0x6500)
+#define XTRIGGER_PENDING_INSPIRED ((xtrigger_t)0x01008d00)
+
+static int inspired_token_trigger(int player, int card, event_t event)
+{
+  card_instance_t *instance = get_card_instance(player, card);
+  if (current_phase != PHASE_UNTAP &&
+      (trigger_condition == TRIGGER_UPKEEP || xtrigger_condition() == XTRIGGER_PENDING_INSPIRED) &&
+      reason_for_trigger_controller == player && affect_me(player, card) &&
+      instance->targets[0].player < 2)
+  {
+    if (event == EVENT_TRIGGER)
+    {
+      instance->targets[0].player = 1;
+      event_result |= RESOLVE_TRIGGER_MANDATORY;
+    }
+    else if (event == EVENT_RESOLVE_TRIGGER)
+    {
+      instance->targets[0].player = 2;
+      CardFunction ability = cards_data[instance->dummy3].code_pointer;
+      call_card_fn(ability, instance, player, card, EVENT_RESOLVE_INSPIRED);
+      kill_card(player, card, KILL_EXILE);
+    }
+    else if (event == EVENT_END_TRIGGER && instance->targets[0].player == 1)
+    {
+      // A countered ability must not remain available in the next window.
+      kill_card(player, card, KILL_EXILE);
+    }
+  }
+  return 0;
+}
+
+static int inspired_token_ability(int player, int card, event_t event)
+{
+  if (event == EVENT_RESOLVE_INSPIRED)
+    return 1;
+  if (inspired(player, card, event))
+  {
+    int iid = get_card_instance(player, card)->internal_card_id;
+    int pending = create_legacy_effect(player, card, inspired_token_trigger);
+    card_instance_t *instance = get_card_instance(player, pending);
+    // This reserved IID keeps a copied source's dynamic definition alive.
+    instance->dummy3 = iid;
+    instance->targets[0].player = 0;
+  }
+  return 0;
+}
+
+void manalinkeh_dispatch_pending_inspired(void)
+{
+  if (duel_stack_resolution_depth || current_phase == PHASE_UNTAP || trigger_condition == TRIGGER_UPKEEP ||
+      xtrigger_condition() == XTRIGGER_PENDING_INSPIRED || (land_can_be_played & LCBP_CHARGING_MANA))
+    return;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t *instance = in_play(p, c);
+      if (instance && instance->info_slot_fn == inspired_token_trigger &&
+          is_what(p, c, TYPE_EFFECT) && instance->targets[0].player == 0 &&
+          !(instance->state & (STATE_IS_TRIGGERING | STATE_PROCESSING)))
+      {
+        dispatch_xtrigger2(current_turn, XTRIGGER_PENDING_INSPIRED, "Inspired", 0, p, c);
+        return;
+      }
+    }
 }
 
 static void tribute(int player, int card, event_t event, int num_counters)
@@ -529,7 +600,7 @@ int card_god_favored_general(int player, int card, event_t event)
    * Creature - Human Soldier (1/1)
    * Inspired - Whenever ~ becomes untapped, you may pay |2|W. If you do, put two 1/1 white Soldier enchantment creature tokens onto the battlefield. */
 
-  if (inspired(player, card, event) && has_mana_multi(player, MANACOST_XW(2,1))
+  if (inspired_token_ability(player, card, event) && has_mana_multi(player, MANACOST_XW(2,1))
 	  && DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, "Generate Soldiers", 1, 1)
 	  && charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XW(2,1)))
 	{
@@ -774,7 +845,7 @@ int card_aerie_worshippers(int player, int card, event_t event)
    * Creature - Human Cleric (2/4)
    * Inspired - Whenever ~ becomes untapped, you may pay |2|U. If you do, put a 2/2 blue Bird enchantment creature token with flying onto the battlefield. */
 
-  if (inspired(player, card, event) && has_mana_multi(player, MANACOST_XU(2,1))
+  if (inspired_token_ability(player, card, event) && has_mana_multi(player, MANACOST_XU(2,1))
 	  && DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, "Generate a Bird", 1, 1)
 	  && charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XU(2,1)))
 	{
@@ -1973,7 +2044,7 @@ int card_forlorn_pseudamma(int player, int card, event_t event)
   if (event == EVENT_ABILITIES && affect_me(player, card))
 	intimidate(player, card, event);
 
-  if (inspired(player, card, event) && has_mana_multi(player, MANACOST_XB(2,1))
+  if (inspired_token_ability(player, card, event) && has_mana_multi(player, MANACOST_XB(2,1))
 	  && DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, "Generate a Zombie", 1, 1)
 	  && charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XB(2,1)))
 	{
@@ -2896,7 +2967,7 @@ int card_satyr_nyx_smith(int player, int card, event_t event)
   if (event == EVENT_ABILITIES && affect_me(player, card))
 	haste(player, card, event);
 
-  if (inspired(player, card, event) && has_mana_multi(player, MANACOST_XR(2,1))
+  if (inspired_token_ability(player, card, event) && has_mana_multi(player, MANACOST_XR(2,1))
 	  && DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, "Generate an Elemental", 1, 1)
 	  && charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XR(2,1)))
 	{
@@ -3600,7 +3671,7 @@ int card_pheres_band_raiders(int player, int card, event_t event)
    * Creature - Centaur Warrior (5/5)
    * Inspired - Whenever ~ becomes untapped, you may pay |2|G. If you do, put a 3/3 green Centaur enchantment creature token onto the battlefield. */
 
-  if (inspired(player, card, event) && has_mana_multi(player, MANACOST_XG(2,1))
+  if (inspired_token_ability(player, card, event) && has_mana_multi(player, MANACOST_XG(2,1))
 	  && DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, "Generate a Centaur", 1, 1)
 	  && charge_mana_multi_while_resolving(player, card, EVENT_RESOLVE_TRIGGER, player, MANACOST_XG(2,1)))
 	{

@@ -1,3 +1,4 @@
+#include "manalinkeh/inspired_trigger.h"
 #include "magic/src/duel_host.h"
 #include <windows.h>
 #include <setjmp.h>
@@ -201,6 +202,7 @@ void refresh_ai_random_table(void)
 // FUNCTION: SHANDALAR 0x00409680
 void reset_duel_globals(void)
 {
+  duel_stack_resolution_depth = 0;
   extern void manalinkeh_initialize_card_extensions(void);
   manalinkeh_initialize_card_extensions();
   int card;

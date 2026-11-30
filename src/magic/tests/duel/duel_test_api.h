@@ -60,6 +60,8 @@ int duel_test_offered_legal(int index);
 int duel_test_forced_zone_choices(void);
 /* Deferred, legal live-instance selection; the old CSVID selector also handles dead-source legacies. */
 void duel_test_source_trigger_decision(int player, DuelTestRef source);
+/* Defer a real spell response until this unique card is in hand and legal. */
+void duel_test_spell_response_decision(int player, int csvid);
 /* Decline when permitted; otherwise record the forced action and validate the fallback normally. */
 void duel_test_optional_target_decision(int player, DuelTestRef fallback);
 int duel_test_forced_target_choices(void);
