@@ -5929,3 +5929,143 @@ TEST(LandTypeRefresh, PresenceUsesActualLandSubtypesAndOtherAurasSurviveRemoval)
     exercise();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();exercise();EXPECT_EQ(observable_state(),completed);
   }
 }
+
+// Pinned Oracle: Laccolith Grunt4705, Wall of Stone272, Giant Growth97,
+// Unsummon260, Disallow16692, Assault Strobe11202, Skullcrack13064,
+// Weakness280 and Relentless Assault1129. All actions use ordinary engine paths.
+static void laccolith_start_block(DuelTestRef source, DuelTestRef blocker) {
+  duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(source));
+  duel_test_finish_attackers();duel_test_begin_blockers();ASSERT_TRUE(duel_test_block(blocker,source));
+}
+TEST(LaccolithTrigger, ResponsesUseTheAnnouncedTargetAndCurrentOrLastKnownPower) {
+  for(int owner:{0,1})for(int response:{0,1,2,3,4,5,6}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" response="<<response);
+    Refs refs;load_fixture(refs,"empty_main",331);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4705,0);
+    auto blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto victim=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    const int spell=response==1?97:response==4?16692:260;
+    if(response>=1 && response<=4)duel_test_add(1-owner,DUEL_ZONE_HAND,spell,0);
+    DuelTestRef growth={-1,-1};
+    if(response==6){growth=duel_test_add(1-owner,DUEL_ZONE_HAND,97,0);duel_test_add(1-owner,DUEL_ZONE_HAND,260,0);}
+    duel_test_prepare_fixture();for(int color=0;color<6;++color)duel_test_set_mana(1-owner,color,10);
+    if(response==6){
+      duel_test_decision(DUEL_CHOICE_TARGET,1-owner,source.player,source.card);
+      ASSERT_TRUE(duel_test_cast(growth));duel_test_resolve();ASSERT_EQ(duel_test_inspect(source).power,5);}
+    laccolith_start_block(source,blocker);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);
+    if(response>=1 && response<=4) {
+      duel_test_spell_response_decision(1-owner,spell);
+      if(response!=4)duel_test_decision(DUEL_CHOICE_TARGET,1-owner,
+                                      response==3?victim.player:source.player,response==3?victim.card:source.card);
+    }
+    if(response==6){
+      duel_test_spell_response_decision(1-owner,260);duel_test_decision(DUEL_CHOICE_TARGET,1-owner,source.player,source.card);
+    }
+    if(response!=3 && response!=4)duel_test_decision(DUEL_CHOICE_DIALOG,owner,response==5?1:0,-1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      duel_test_advance_combat();duel_test_resolve();
+      EXPECT_EQ(duel_test_inspect(victim).in_play,response!=3);
+      if(response!=3)EXPECT_EQ(duel_test_inspect(victim).damage,response==1 || response==6?5:response==0 || response==2?2:0);
+      EXPECT_EQ(duel_test_inspect(source).in_play,response!=2 && response!=6);
+      EXPECT_EQ(duel_test_can_activate(source),0);EXPECT_EQ(duel_test_stack_size(),0);
+      duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+      EXPECT_EQ(duel_test_inspect(blocker).damage,response>=3 && response<=5?2:0);
+      EXPECT_EQ(duel_test_life(1-owner),20);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(LaccolithTrigger, MultipleBlockersMakeOneAbilityAndUnpreventableDoubleStrikeAssignsNothing) {
+  for(int owner:{0,1})for(int double_strike:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",331);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4705,0);
+    auto first=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto second=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto victim=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto strobe=duel_test_add(owner,DUEL_ZONE_HAND,11202,0);
+    auto crack=duel_test_add(owner,DUEL_ZONE_HAND,13064,0);duel_test_prepare_fixture();
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,10);
+    if(double_strike){duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);
+      ASSERT_TRUE(duel_test_cast(strobe));duel_test_resolve();}
+    laccolith_start_block(source,first);ASSERT_TRUE(duel_test_block(second,source));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);duel_test_advance_combat();duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(victim).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);ASSERT_TRUE(duel_test_cast(crack));duel_test_resolve();
+    EXPECT_EQ(duel_test_life(1-owner),17);
+    duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_inspect(first).damage,0);EXPECT_EQ(duel_test_inspect(second).damage,0);
+    EXPECT_EQ(duel_test_inspect(victim).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(LaccolithTrigger, ChoosingZeroDamageStillSuppressesAfterLaterPowerGrowth) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",331);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4705,0);
+    auto blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto weakness=duel_test_add(owner,DUEL_ZONE_HAND,280,0);
+    auto growth=duel_test_add(owner,DUEL_ZONE_HAND,97,0);duel_test_prepare_fixture();
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,10);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(weakness));duel_test_resolve();
+    ASSERT_EQ(duel_test_inspect(source).power,0);laccolith_start_block(source,blocker);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,blocker.player,blocker.card);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);duel_test_advance_combat();duel_test_resolve();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(growth));duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(source).power,3);duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_inspect(blocker).damage,0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(LaccolithTrigger, AssignmentRestrictionLastsThroughAnotherCombatButEndsAtCleanup) {
+  for(int owner:{0,1})for(int blocked_again:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",331);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4705,0);
+    auto blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto victim=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto later_blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto bounce=duel_test_add(owner,DUEL_ZONE_HAND,260,0);
+    auto assault=duel_test_add(owner,DUEL_ZONE_HAND,1129,0);duel_test_prepare_fixture();
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,10);
+    laccolith_start_block(source,blocker);duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);duel_test_advance_combat();duel_test_resolve();
+    duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    // Remove the first blocker through a real spell between combats. The old
+    // host retains stale blocking indexes until cleanup; this witness avoids
+    // depending on that separate extra-combat bookkeeping defect.
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,blocker.player,blocker.card);
+    ASSERT_TRUE(duel_test_cast(bounce));duel_test_resolve();
+    ASSERT_TRUE(duel_test_cast(assault));duel_test_resolve();EXPECT_FALSE(duel_test_inspect(source).tapped);
+    ASSERT_TRUE(duel_test_attack(source));duel_test_finish_attackers();duel_test_begin_blockers();
+    if(blocked_again){ASSERT_TRUE(duel_test_block(later_blocker,source));
+      duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);}
+    duel_test_advance_combat();duel_test_resolve();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_life(1-owner),20);EXPECT_EQ(duel_test_inspect(later_blocker).damage,0);
+    EXPECT_EQ(duel_test_inspect(victim).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_advance_turn();duel_test_advance_turn();
+    ASSERT_TRUE(duel_test_untap_step(owner));duel_test_set_turn(owner,0);
+    duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(source));duel_test_finish_attackers();
+    duel_test_begin_blockers();duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_life(1-owner),18);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+
+TEST(LaccolithTrigger, NoLegalTargetEndsTheTriggerWithoutSuppressingCombatDamage) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",331);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4705,0);
+    auto blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,10374,0); // Wall of Denial, shroud.
+    auto immunity=duel_test_add(owner,DUEL_ZONE_HAND,1321,0);duel_test_prepare_fixture();
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,10);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);
+    ASSERT_TRUE(duel_test_cast(immunity));duel_test_resolve(); // Diplomatic Immunity grants shroud.
+    EXPECT_FALSE(duel_test_can_target_creature(source,source));EXPECT_FALSE(duel_test_can_target_creature(source,blocker));
+    laccolith_start_block(source,blocker);duel_test_advance_combat();duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(blocker).damage,0);EXPECT_EQ(duel_test_stack_size(),0);
+    duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_inspect(blocker).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

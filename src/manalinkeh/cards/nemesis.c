@@ -1,4 +1,6 @@
 #include "manalink.h"
+#include "../blocked_trigger.h"
+#include "../inspired_trigger.h"
 
 // Functions
 
@@ -842,52 +844,213 @@ int card_kor_haven(int player, int card, event_t event){
 	return 0;
 }
 
-int card_laccolith_grunt(int player, int card, event_t event){
-/* CARD_ID_LACCOLITH_GRUNT	4705
-Laccolith Grunt	|2|R
-Creature - Beast 2/2
-Whenever ~ becomes blocked, you may have it deal damage equal to its power to target creature. If you do, ~ assigns no combat damage this turn. */
+/* One ordinary effect per becomes-blocked ability. The effect owns its target,
+   controller and last known source data; removing the creature cannot erase a
+   pending trigger. targets[0] is the sole target; [1] source; [2] source stamp /
+   power; [3] protection mask / color; [4] type / keywords; [5] special keywords /
+   assignment restriction; [6] lifecycle (0 queued, 1 announced, 2 consumed) /
+   target stamp. dummy3 retains the source IID for copied-card garbage collection. */
+#define XTRIGGER_PENDING_BLOCKED ((xtrigger_t)0x01008e00)
 
-	// also code for Laccolith Titan, Laccolith Warrior and Laccolith Whelp
+static int laccolith_blocked_trigger(int player, int card, event_t event);
 
-	if( event == EVENT_CLEANUP ){
-		get_card_instance(player, card)->targets[1].player = 0;
-	}
+static int laccolith_live_source(card_instance_t *pending)
+{
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t *source = in_play(p, c);
+      if (source && source->timestamp == pending->targets[2].player)
+      {
+        pending->targets[1].player = p;
+        pending->targets[1].card = c;
+        return 1;
+      }
+    }
+  return 0;
+}
 
-	if( ! IS_GAA_EVENT(event) ){
-		return 0;
-	}
+static void laccolith_remember_source(card_instance_t *pending)
+{
+  if (!laccolith_live_source(pending))
+    return;
+  int p = pending->targets[1].player, c = pending->targets[1].card;
+  card_instance_t *source = get_card_instance(p, c);
+  pending->targets[2].card = get_power(p, c);
+  pending->targets[3].player = get_protections_from(p, c);
+  pending->targets[3].card = get_color(p, c);
+  pending->targets[4].player = get_type(p, c);
+  pending->targets[4].card = get_abilities(p, c, EVENT_ABILITIES, -1);
+  pending->targets[5].player = source->ext->sp_keywords;
+  pending->display_pic_csv_id = source->display_pic_csv_id;
+  pending->display_pic_num = source->display_pic_num;
+}
 
-	target_definition_t td;
-	default_target_definition(player, card, &td, TYPE_CREATURE);
+static void laccolith_target_definition(int player, int card, target_definition_t *td)
+{
+  card_instance_t *pending = get_card_instance(player, card);
+  default_target_definition(player, card, td, TYPE_CREATURE);
+  td->illegal_abilities = pending->targets[3].player;
+  td->allow_cancel = 0;
+}
 
-	card_instance_t *instance = get_card_instance(player, card);
+int manalinkeh_prepare_blocked_trigger(int player, int card)
+{
+  card_instance_t *pending = get_card_instance(player, card);
+  if (!in_play(player, card) || pending->info_slot_fn != laccolith_blocked_trigger ||
+      pending->targets[6].player != 1)
+    return 1;
+  laccolith_remember_source(pending);
+  target_definition_t td;
+  laccolith_target_definition(player, card, &td);
+  pending->number_of_targets = 0;
+  if (!can_target(&td) || !new_pick_target(&td, "TARGET_CREATURE", 0, 0))
+  {
+    kill_card(player, card, KILL_EXILE);
+    return 0;
+  }
+  pending->targets[6].card = get_card_instance(pending->targets[0].player,
+                                             pending->targets[0].card)->timestamp;
+  return 1;
+}
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( current_phase == PHASE_AFTER_BLOCKING && is_attacking(player, card) && ! is_unblocked(player, card) &&
-			instance->targets[1].player != 66 )
-		{
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
-		}
-	}
+/* Allocate the ordinary damage object without dereferencing a vacated or reused
+   source slot, then supply the source's current or last known characteristics.
+   This ability always deals noncombat damage, even during a combat damage step. */
+static void laccolith_deal_damage(card_instance_t *pending)
+{
+  int p = pending->targets[1].player;
+  int slot = damage_creature(pending->targets[0].player, pending->targets[0].card,
+                            pending->targets[2].card, p, -1);
+  if (slot < 0)
+    return;
+  card_instance_t *damage = get_card_instance(p, slot);
+  damage->damage_source_card = pending->targets[1].card;
+  damage->display_pic_csv_id = pending->display_pic_csv_id;
+  damage->display_pic_num = pending->display_pic_num;
+  int color = pending->targets[3].card;
+  if (pending->targets[4].player & TYPE_ARTIFACT)
+    color |= 0x40;
+  damage->color = damage->initial_color = color;
+  damage->eot_toughness = slot;
+  damage->targets[3].player = pending->targets[4].player;
+  damage->targets[3].card = 0;
+  damage->targets[5].card = get_type(damage->damage_target_player, damage->damage_target_card);
+  damage->regen_status = pending->targets[4].card & 0x60ffffff;
+  damage->ext->sp_keywords = pending->targets[5].player;
+  damage->targets[7].player = 1;  /* damage to the ability's target */
+}
 
-	if( event == EVENT_ACTIVATE ){
-		generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
-		if( spell_fizzled != 1 ){
-			instance->targets[1].player = 66;
-		}
-	}
+static int laccolith_blocked_trigger(int player, int card, event_t event)
+{
+  card_instance_t *pending = get_card_instance(player, card);
+  if (event == EVENT_STATIC_EFFECTS ||
+      (trigger_condition == TRIGGER_LEAVE_PLAY &&
+       trigger_cause_controller == pending->targets[1].player &&
+       trigger_cause == pending->targets[1].card))
+    laccolith_remember_source(pending);
+  if (event == EVENT_CLEANUP)
+  {
+    kill_card(player, card, KILL_EXILE);
+    return 0;
+  }
+  if (xtrigger_condition() == XTRIGGER_PENDING_BLOCKED &&
+      reason_for_trigger_controller == player && affect_me(player, card) &&
+      pending->targets[6].player < 2)
+  {
+    if (event == EVENT_TRIGGER)
+    {
+      pending->targets[6].player = 1;
+      event_result |= RESOLVE_TRIGGER_MANDATORY;
+    }
+    else if (event == EVENT_RESOLVE_TRIGGER)
+    {
+      pending->targets[6].player = 2;
+      laccolith_remember_source(pending);
+      target_definition_t td;
+      laccolith_target_definition(player, card, &td);
+      if (validate_target(player, card, &td, 0) &&
+          get_card_instance(pending->targets[0].player, pending->targets[0].card)->timestamp == pending->targets[6].card &&
+          do_dialog(player, player, card, -1, -1, " Damage creature\n Pass", 0) == 0)
+      {
+        pending->targets[5].card = 1;
+        laccolith_deal_damage(pending);
+      }
+      if (!pending->targets[5].card)
+        kill_card(player, card, KILL_EXILE);
+    }
+    else if (event == EVENT_END_TRIGGER && pending->targets[6].player == 1)
+      kill_card(player, card, KILL_EXILE);
+  }
+  return 0;
+}
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) ){
-			damage_creature(instance->targets[0].player, instance->targets[0].card, get_power(player, instance->parent_card),
-							instance->parent_controller, instance->parent_card);
-		}
-		negate_combat_damage_this_turn(instance->parent_controller, instance->parent_card,
-										instance->parent_controller, instance->parent_card, 0);
-	}
+void manalinkeh_dispatch_pending_blocked(void)
+{
+  if (duel_stack_resolution_depth || current_phase < PHASE_AFTER_BLOCKING ||
+      current_phase > PHASE_NORMAL_COMBAT_DAMAGE ||
+      xtrigger_condition() == XTRIGGER_PENDING_BLOCKED ||
+      (land_can_be_played & LCBP_CHARGING_MANA))
+    return;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t *pending = in_play(p, c);
+      if (pending && pending->info_slot_fn == laccolith_blocked_trigger &&
+          pending->targets[6].player == 0 &&
+          !(pending->state & (STATE_IS_TRIGGERING | STATE_PROCESSING)))
+      {
+        dispatch_xtrigger2(current_turn, XTRIGGER_PENDING_BLOCKED, "Becomes blocked", 0, p, c);
+        return;
+      }
+    }
+}
 
-	return 0;
+int manalinkeh_assigns_no_combat_damage(int player, int card)
+{
+  card_instance_t *source = in_play(player, card);
+  if (!source)
+    return 0;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c)
+    {
+      card_instance_t *pending = in_play(p, c);
+      if (pending && pending->info_slot_fn == laccolith_blocked_trigger &&
+          pending->targets[5].card == 1 && pending->targets[2].player == source->timestamp)
+        return 1;
+    }
+  return 0;
+}
+
+int card_laccolith_grunt(int player, int card, event_t event)
+{
+  /* Also Laccolith Titan, Warrior and Whelp. A blocked creature triggers once
+     per combat, independently of how many creatures block it. Late blockers
+     are observed only after the complete blocker declaration. */
+  card_instance_t *source = get_card_instance(player, card);
+  if (event == EVENT_DECLARE_ATTACKERS || event == EVENT_CLEANUP ||
+      (event == EVENT_STATIC_EFFECTS && !is_attacking(player, card)))
+    source->targets[1].player = 0;
+  if ((event == EVENT_DECLARE_BLOCKERS ||
+       (event == EVENT_STATIC_EFFECTS && current_phase >= PHASE_AFTER_BLOCKING &&
+        current_phase <= PHASE_NORMAL_COMBAT_DAMAGE)) &&
+      in_play(player, card) && is_attacking(player, card) &&
+      !is_unblocked(player, card) && source->targets[1].player != 66 &&
+      !is_humiliated(player, card, AL_TRIG))
+  {
+    source->targets[1].player = 66;
+    int effect = create_legacy_effect(player, card, laccolith_blocked_trigger);
+    card_instance_t *pending = get_card_instance(player, effect);
+    pending->dummy3 = source->internal_card_id;
+    pending->targets[1].player = player;
+    pending->targets[1].card = card;
+    pending->targets[2].player = source->timestamp;
+    pending->targets[5].card = 0;
+    pending->targets[6].player = 0;
+    pending->targets[6].card = -1;
+    laccolith_remember_source(pending);
+  }
+  return 0;
 }
 
 int card_lin_sivvi_defiant_hero(int player, int card, event_t event){

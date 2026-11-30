@@ -1,5 +1,6 @@
 #include "duel_test_api.h"
 #include "manalinkeh/inspired_trigger.h"
+#include "manalinkeh/blocked_trigger.h"
 #include "magic/src/duel_runtime.h"
 #include "magic/src/game_support.h"
 #include "magic/src/global_state.h"
@@ -1572,6 +1573,7 @@ void duel_test_advance_combat(void) {
   C_dispatch_event_raw(EVENT_DECLARE_BLOCKERS);
   mark_blocked_attackers(g_current_turn);
   g_current_phase = PHASE_AFTER_BLOCKING;
+  manalinkeh_dispatch_pending_blocked();
   /* The game's post-declaration response processing finishes queued kills
      and their genuine regeneration/graveyard windows before combat damage.
      Complete that same pending work at this bounded test phase boundary. */

@@ -10,6 +10,7 @@
 #include "magic/src/global_other.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
+#include "manalinkeh/blocked_trigger.h"
 
 extern int ai_blocker_count;
 extern int ai_blocker_cards[16];
@@ -566,7 +567,8 @@ void resolve_combat_damage(int player)
           if (is_combat_damage_ability_in_step(damage_step, combat_damage_attacker_abilities[combat_damage_attacker_count]) != 0)
           {
             /* MOK 0x4b2554: effects can substitute toughness for attack power. */
-            attacker_damage_remaining = manalinkeh_get_attack_power(player, scan_card);
+            attacker_damage_remaining = manalinkeh_assigns_no_combat_damage(player, scan_card)
+                                            ? 0 : manalinkeh_get_attack_power(player, scan_card);
             if (attacker_damage_remaining < 0)
             {
               attacker_damage_remaining = 0;
@@ -613,7 +615,8 @@ void resolve_combat_damage(int player)
               is_combat_damage_ability_in_step(damage_step, combat_damage_blocker_abilities[ai_blocker_count]) != 0)
           {
             /* MOK 0x4b2649 omits the tapped check; 0x4b2667 uses this hook. */
-            blocker_damage_remaining = manalinkeh_get_attack_power(defending_player, scan_card);
+            blocker_damage_remaining = manalinkeh_assigns_no_combat_damage(defending_player, scan_card)
+                                           ? 0 : manalinkeh_get_attack_power(defending_player, scan_card);
             if (blocker_damage_remaining < 0)
             {
               blocker_damage_remaining = 0;

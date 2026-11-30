@@ -198,8 +198,7 @@ class LaccolithWorld(_AttackResourceWorld):
         # The targeted trigger requires its target when put on the stack.
         # The separate optional effect is chosen on resolution (CR 603.5).
         self.emit('choose_target', ref=ref, player=self.owner)
-        if self.owner == 0:
-            self.emit('choose_dialog', player=self.owner, value=0 if take else 1)
+        self.emit('choose_dialog', player=self.owner, value=0 if take else 1)
 
     def mantle_entry(self):
         self.paid_cast('mantle', target='driver')

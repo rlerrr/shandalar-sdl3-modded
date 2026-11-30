@@ -17,6 +17,7 @@
 #include "global_strings.h"
 #include "shared_startup.h"
 #include "manalinkeh/inspired_trigger.h"
+#include "manalinkeh/blocked_trigger.h"
 
 int duel_stack_resolution_depth;
 
@@ -1046,6 +1047,7 @@ int resolve_top_card_on_stack(void)
 
   --duel_stack_resolution_depth;
   manalinkeh_dispatch_pending_inspired();
+  manalinkeh_dispatch_pending_blocked();
 
   return 0;
 }
@@ -1130,6 +1132,7 @@ void reset_trigger_dispatch_state(void)
 int allow_response(int response_player, int phase, char *prompt, int event_code)
 {
   manalinkeh_dispatch_pending_inspired();
+  manalinkeh_dispatch_pending_blocked();
   int saved_allow_response_flag = g_phase_stop_suppressed;
 
   if (g_stack_size == 0)
