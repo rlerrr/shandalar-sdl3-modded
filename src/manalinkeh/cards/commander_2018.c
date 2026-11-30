@@ -713,7 +713,7 @@ int card_crash_of_rhino_beetles(int player, int card, event_t event)
 
   int result;
   if ((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-      (player == affected_card_controller))
+      (player == affected_card_controller) && !is_humiliated(player, card, AL_STATIC))
   {
     result = count_permanents_by_type(player, TYPE_LAND);
     if (9 < result)

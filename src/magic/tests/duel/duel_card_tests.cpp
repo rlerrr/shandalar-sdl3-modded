@@ -7532,3 +7532,99 @@ TEST(AttachedAbilityLoss, DarksteelMutationKeepsItsGrantedIndestructibleAndRelea
     EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+struct StaticProviderControl { int csvid, normal, special, natural; };
+static const StaticProviderControl static_provider_controls[] = {
+  {13662,1<<7,0,17370},{13663,1<<8,0,3459},{13664,0,1<<23,11170},
+  {13665,0,1<<9,10544},{13666,1<<5,0,217}
+};
+static bool provider_keyword(DuelTestRef ref, const StaticProviderControl &kind) {
+  int normal=normal_keywords(ref);
+  return kind.normal?(normal&kind.normal)!=0:(manalinkeh_get_special_abilities(ref.player,ref.card)&kind.special)!=0;
+}
+TEST(StaticProviderLoss, HumbleStopsBothArchetypeTeamEffectsAndCleanupRestoresThemForEitherTimestampOrder) {
+  for(auto kind:static_provider_controls)for(int owner:{0,1})for(int provider_first:{0,1}) {
+    SCOPED_TRACE(::testing::Message()<<"source="<<kind.csvid<<" owner="<<owner<<" provider_first="<<provider_first);
+    Refs refs;load_fixture(refs,"empty_main",1010);duel_test_set_turn(owner,0);DuelTestRef source;
+    if(provider_first)source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0);
+    auto ally=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),enemy=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.natural,0);
+    if(!provider_first)source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0);
+    auto humble=duel_test_add(owner,DUEL_ZONE_HAND,3808,0);duel_test_prepare_fixture();fund_prevention_control();
+    EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,source.card);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast(humble));duel_test_resolve();EXPECT_EQ(duel_test_inspect(source).power,0);EXPECT_EQ(duel_test_inspect(source).toughness,1);
+      EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));
+      duel_test_cleanup();EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(StaticProviderLoss, EachUnblankedDuplicateContinuesToGrantAndRestrictItsKeyword) {
+  for(auto kind:static_provider_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1011);duel_test_set_turn(owner,0);
+    auto first=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0),second=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0);
+    auto ally=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),enemy=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.natural,0);
+    auto one=duel_test_add(owner,DUEL_ZONE_HAND,3808,0),two=duel_test_add(owner,DUEL_ZONE_HAND,3808,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,first.card);ASSERT_TRUE(duel_test_cast(one));duel_test_resolve();
+    EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,second.card);ASSERT_TRUE(duel_test_cast(two));duel_test_resolve();
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));
+    duel_test_cleanup();EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(StaticProviderLoss, ConditionalSizeAbilitiesAreRemovedWhileOtherPowerBonusesRemain) {
+  for(int csvid:{17400,19083})for(int owner:{0,1})for(int loss_id:{3808,9200,3173}) {
+    Refs refs;load_fixture(refs,"empty_main",1012);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    if(csvid==17400)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,17370,0);
+    else for(int i=0;i<10;++i)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,0);
+    auto loss=duel_test_add(owner,DUEL_ZONE_HAND,loss_id,0),strength=duel_test_add(owner,DUEL_ZONE_HAND,112,0);
+    duel_test_prepare_fixture();fund_prevention_control();int boosted=csvid==17400?3:15;
+    EXPECT_EQ(duel_test_inspect(source).power,boosted);EXPECT_EQ(duel_test_inspect(source).toughness,boosted);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,source.card);ASSERT_TRUE(duel_test_cast(strength));duel_test_resolve();
+    if(loss_id!=3173)duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,source.card);
+    ASSERT_TRUE(duel_test_cast(loss));duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(source).power,loss_id==3173?2:1);EXPECT_EQ(duel_test_inspect(source).toughness,loss_id==9200?6:3);
+    if(loss_id==3808)duel_test_cleanup();else duel_test_destroy(loss);
+    duel_test_refresh();EXPECT_EQ(duel_test_inspect(source).power,boosted+1);EXPECT_EQ(duel_test_inspect(source).toughness,boosted+2);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(StaticProviderLoss, ActivatedAbilityRestrictionsDoNotRemoveArchetypeStaticEffects) {
+  for(auto kind:static_provider_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1013);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0);
+    auto ally=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),enemy=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.natural,0);
+    auto arrest=duel_test_add(owner,DUEL_ZONE_HAND,4386,0);duel_test_prepare_fixture();fund_prevention_control();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,source.card);ASSERT_TRUE(duel_test_cast(arrest));duel_test_resolve();
+    EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));duel_test_destroy(arrest);duel_test_refresh();
+    EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(StaticProviderLoss, OpposingProvidersRestrictEachOtherOnlyAfterResolutionAndEachCanLoseItsEffectsIndependently) {
+  for(auto kind:static_provider_controls)for(int owner:{0,1}) {
+    SCOPED_TRACE(::testing::Message()<<"source="<<kind.csvid<<" owner="<<owner);
+    Refs refs;load_fixture(refs,"empty_main",1014);duel_test_set_turn(owner,0);
+    auto ally=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),enemy=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.natural,0);
+    auto opposing=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.csvid,0),source=duel_test_add(owner,DUEL_ZONE_HAND,kind.csvid,0);
+    auto one=duel_test_add(owner,DUEL_ZONE_HAND,3808,0),two=duel_test_add(owner,DUEL_ZONE_HAND,3808,0);
+    duel_test_prepare_fixture();fund_prevention_control();EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));
+    ASSERT_TRUE(duel_test_cast(source));duel_test_refresh();EXPECT_EQ(duel_test_stack_size(),1);
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));
+    duel_test_resolve();EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,opposing.card);ASSERT_TRUE(duel_test_cast(one));duel_test_resolve();
+    EXPECT_TRUE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));duel_test_cleanup();
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));duel_test_set_turn(owner,0);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,source.card);ASSERT_TRUE(duel_test_cast(two));duel_test_resolve();
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));duel_test_ai_roundtrip();
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_TRUE(provider_keyword(enemy,kind));duel_test_cleanup();
+    EXPECT_FALSE(provider_keyword(ally,kind));EXPECT_FALSE(provider_keyword(enemy,kind));
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

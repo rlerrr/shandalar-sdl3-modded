@@ -182,17 +182,36 @@ static int effect_become_enchantment_haste_and_exile_at_next_eot(int player, int
 	return effect_become_enchantment(player, card, event);
 }
 
-static int archetype(int player, event_t event, keyword_t keyword, sp_keyword_t sp_keyword,
+static int archetype(int player, int card, event_t event, keyword_t keyword, sp_keyword_t sp_keyword,
                      player_bits_t cant_have_or_gain_bit)
 {
   /* Approximation: Many "X gains flying until end of turn" effects created while the Archetype is
    * in play will start working if the Archetype leaves play during that turn.  It's unlikely that
    * all such will ever be fixed. */
 
-  if (event != EVENT_ABILITIES)
+  if (event != EVENT_ABILITIES || !in_play(player, card))
     return 0;
 
-  player_bits[1 - player] |= cant_have_or_gain_bit;
+  /* The provider may be later than the recipient in the refresh traversal.
+   * Finish its ability-loss evaluation before reading its static ability.
+   * Nested provider queries only establish that source's abilities; don't
+   * publish their recipient restrictions into the enclosing query. */
+  static int source_query_depth;
+  if (!affect_me(player, card) && !source_query_depth)
+  {
+    unsigned int restrictions[2] = {
+      player_bits[0] & PB_CANT_HAVE_OR_GAIN_ABILITIES_MASK,
+      player_bits[1] & PB_CANT_HAVE_OR_GAIN_ABILITIES_MASK
+    };
+    ++source_query_depth;
+    get_card_instance(player, card)->regen_status |= KEYWORD_RECALC_ABILITIES;
+    get_abilities(player, card, EVENT_ABILITIES, -1);
+    --source_query_depth;
+    for (int p = 0; p < 2; ++p)
+      player_bits[p] = (player_bits[p] & ~PB_CANT_HAVE_OR_GAIN_ABILITIES_MASK) | restrictions[p];
+  }
+  if (is_humiliated(player, card, AL_STATIC))
+    return 0;
 
   if (!is_what(affected_card_controller, affected_card, TYPE_CREATURE))
     return 0;
@@ -209,6 +228,10 @@ static int archetype(int player, event_t event, keyword_t keyword, sp_keyword_t 
   }
   else
   {
+    /* Publish the restriction only while evaluating its opposing recipient.
+     * The source's own abilities query may still lose this static ability at
+     * a later timestamp; that query must not leave an opponent restriction. */
+    player_bits[1 - player] |= cant_have_or_gain_bit;
     event_result &= ~keyword;
 
     if (sp_keyword)
@@ -320,7 +343,7 @@ int card_archetype_of_courage(int player, int card, event_t event)
   if (event == EVENT_CAN_CAST)
 	return 1;
 
-  return archetype(player, event, KEYWORD_FIRST_STRIKE, 0, PB_CANT_HAVE_OR_GAIN_FIRST_STRIKE);
+  return archetype(player, card, event, KEYWORD_FIRST_STRIKE, 0, PB_CANT_HAVE_OR_GAIN_FIRST_STRIKE);
 }
 
 int card_brimaz_king_of_oreskos(int player, int card, event_t event)
@@ -906,7 +929,7 @@ int card_archetype_of_imagination(int player, int card, event_t event)
   if (event == EVENT_CAN_CAST)
 	return basic_spell(player, card, event);
 
-  return archetype(player, event, KEYWORD_FLYING, 0, PB_CANT_HAVE_OR_GAIN_FLYING);
+  return archetype(player, card, event, KEYWORD_FLYING, 0, PB_CANT_HAVE_OR_GAIN_FLYING);
 }
 
 int card_chorus_of_the_tides(int player, int card, event_t event)
@@ -1633,7 +1656,7 @@ int card_archetype_of_finality(int player, int card, event_t event)
   if (event == EVENT_CAN_CAST)
 	return basic_spell(player, card, event);
 
-  return archetype(player, event, 0, SP_KEYWORD_DEATHTOUCH, PB_CANT_HAVE_OR_GAIN_DEATHTOUCH);
+  return archetype(player, card, event, 0, SP_KEYWORD_DEATHTOUCH, PB_CANT_HAVE_OR_GAIN_DEATHTOUCH);
 }
 
 int card_ashioks_adept(int player, int card, event_t event)
@@ -2372,7 +2395,7 @@ int card_archetype_of_aggression(int player, int card, event_t event)
   if (event == EVENT_CAN_CAST)
 	return basic_spell(player, card, event);
 
-  return archetype(player, event, KEYWORD_TRAMPLE, 0, PB_CANT_HAVE_OR_GAIN_TRAMPLE);
+  return archetype(player, card, event, KEYWORD_TRAMPLE, 0, PB_CANT_HAVE_OR_GAIN_TRAMPLE);
 }
 
 int card_bolt_of_keranos(int player, int card, event_t event)
@@ -3266,7 +3289,7 @@ int card_archetype_of_endurance(int player, int card, event_t event)
   if (event == EVENT_CAN_CAST)
 	return basic_spell(player, card, event);
 
-  return archetype(player, event, 0, SP_KEYWORD_HEXPROOF, PB_CANT_HAVE_OR_GAIN_HEXPROOF);
+  return archetype(player, card, event, 0, SP_KEYWORD_HEXPROOF, PB_CANT_HAVE_OR_GAIN_HEXPROOF);
 }
 
 int card_aspect_of_hydra(int player, int card, event_t event)

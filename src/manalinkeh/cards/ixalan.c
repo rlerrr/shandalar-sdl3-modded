@@ -2501,7 +2501,7 @@ int card_drover_of_the_mighty(int player, int card, event_t event)
   test_definition_t test;
 
   if ((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-      (player == affected_card_controller))
+      (player == affected_card_controller) && !is_humiliated(player, card, AL_STATIC))
   {
     instance = in_play(player, card);
     if (instance != NULL)
