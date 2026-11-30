@@ -145,7 +145,6 @@ void ai_modifier_for_haste_granting_effects(int player, int card);
 void ai_modifier_twiddle(int player, int card, int tgtnum);
 int choosing_to_untap(int player, int card, event_t event);
 void remove_from_combat(int player, int card);
-static int remove_untargettable_legacy(int player, int card, event_t event);
 int is_artifact_creature_by_internal_id(int iid, intptr_t unused1, int unused2, int unused3);
 void land_animation(int player, int card);
 void true_transform(int player, int card);
@@ -23948,97 +23947,21 @@ int manland_normal(int player, int card, event_t event, int colorless, int black
 #endif
 
 #ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2677a90; original functions/functions.c:16365. */
-static int remove_untargettable_legacy(int player, int card, event_t event)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
-      reason_for_trigger_controller == player)
-  {
-    if (trigger_cause_controller == instance->targets[0].player &&
-        check_state(trigger_cause_controller, trigger_cause, STATE_CANNOT_TARGET))
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result |= 2;
-      }
-      else if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        state_untargettable(trigger_cause_controller, trigger_cause, 0);
-        kill_card(player, card, KILL_EXILE);
-      }
-    }
-  }
-  if (event == EVENT_CLEANUP)
-  {
-    kill_card(player, card, KILL_EXILE);
-  }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
 /* ManalinkEh 2022: 0x2695e20; original functions/functions.c:16384. */
 void type_uncounterable(int player, int card, event_t event, int t_player, int type,
                              test_definition_t *this_test)
 {
-  if (is_what(player, card, TYPE_PERMANENT) && is_humiliated(player, card, AL_STATIC))
-  {
+  if (event != EVENT_CHECK_COUNTER_IMMUNITY || !in_play(player, card) ||
+      is_humiliated(player, card, AL_STATIC) || affect_me(player, card) ||
+      (t_player != ANYBODY && t_player != affected_card_controller) ||
+      is_what(affected_card_controller, affected_card, TYPE_LAND))
     return;
-  }
-  if (event == EVENT_CAST_SPELL && !affect_me(player, card) &&
-      !is_what(affected_card_controller, affected_card, TYPE_LAND) && in_play(player, card))
-  {
-    if (t_player == affected_card_controller || t_player == ANYBODY)
-    {
-      if (this_test != NULL)
-      {
-        if (new_make_test(
-                player,
-                get_card_instance(affected_card_controller, affected_card)->internal_card_id, -1,
-                this_test))
-        {
-          state_untargettable(affected_card_controller, affected_card, 1);
-        }
-      }
-      if (type)
-      {
-        if (is_what(affected_card_controller, affected_card, type))
-        {
-          state_untargettable(affected_card_controller, affected_card, 1);
-        }
-      }
-      if (this_test == NULL && !type)
-      {
-        state_untargettable(affected_card_controller, affected_card, 1);
-      }
-    }
-  }
 
-  if (this_dies_trigger_impl(player, card, event, RESOLVE_TRIGGER_MANDATORY, player, 0, 0))
-  {
-    int legacy = create_legacy_effect(player, card, &remove_untargettable_legacy);
-    get_card_instance(player, legacy)->targets[0].player = player;
-    get_card_instance(player, legacy)->token_status |= STATUS_INVISIBLE_FX;
-  }
-
-  if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
-      reason_for_trigger_controller == player)
-  {
-    if ((trigger_cause_controller == t_player || t_player == ANYBODY) &&
-        check_state(trigger_cause_controller, trigger_cause, STATE_CANNOT_TARGET))
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result |= 2;
-      }
-      else if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        state_untargettable(trigger_cause_controller, trigger_cause, 0);
-      }
-    }
-  }
+  if ((this_test != NULL && new_make_test(player,
+           get_card_instance(affected_card_controller, affected_card)->internal_card_id, -1, this_test)) ||
+      (type && is_what(affected_card_controller, affected_card, type)) ||
+      (this_test == NULL && !type))
+    event_result |= 1;
 }
 
 #endif

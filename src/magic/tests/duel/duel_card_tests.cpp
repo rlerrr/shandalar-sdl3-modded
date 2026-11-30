@@ -7973,3 +7973,103 @@ TEST(ManaGrantProviders, TappingTheProviderLeavesItsRecipientsManaAbilityUsable)
     EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+struct CounterGrantControl { int provider,spell; int mana[6]; };
+static const CounterGrantControl counter_grant_controls[] = {
+  {6431,1385,{0,0,0,0,0,1}},{10352,1156,{4,0,0,1,0,0}},
+  {14395,106,{1,0,0,1,0,0}},{16997,106,{1,0,0,1,0,0}},
+  {15686,11865,{0,0,1,0,0,0}}
+};
+static void fund_counter_grant_spell(const CounterGrantControl& kind,int owner) {
+  for(int c=0;c<6;++c)duel_test_set_mana(owner,c,kind.mana[c]);
+}
+static void add_counter_grant_libraries() {
+  for(int p:{0,1})for(int id:{126,91,164})duel_test_add(p,DUEL_ZONE_LIBRARY,id,0);
+}
+TEST(ContinuousCounterProtection, TargetedCountersPayAndKeepTheirOtherEffectsWithoutCountering) {
+  for(auto kind:counter_grant_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1060);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.provider,0);auto spell=duel_test_add(owner,DUEL_ZONE_HAND,kind.spell,0);
+    bool draw=kind.provider!=15686;auto counter=duel_test_add(1-owner,DUEL_ZONE_HAND,draw?1529:48,0);
+    add_counter_grant_libraries();duel_test_prepare_fixture();clear_grant_control_mana();fund_counter_grant_spell(kind,owner);
+    duel_test_set_mana(1-owner,0,draw?2:0);duel_test_set_mana(1-owner,2,draw?1:2);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast_response(counter));EXPECT_EQ(duel_test_stack_size(),2);
+      EXPECT_EQ(duel_test_mana(1-owner,0),0);EXPECT_EQ(duel_test_mana(1-owner,2),0);duel_test_resolve_response();
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_GRAVEYARD),1);
+      EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_HAND),draw?1:0);EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_LIBRARY),draw?2:3);
+      EXPECT_EQ(duel_test_inspect(spell).in_play,draw);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),draw?3:2);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(ContinuousCounterProtection, LosingTheOnlyProviderDuringTheResponseRemovesItsGrant) {
+  for(auto kind:counter_grant_controls)for(int owner:{0,1})for(bool blank:{false,true}) {
+    Refs refs;load_fixture(refs,"empty_main",1061);duel_test_set_turn(owner,0);
+    auto provider=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.provider,0),spell=duel_test_add(owner,DUEL_ZONE_HAND,kind.spell,0);
+    auto counter=duel_test_add(1-owner,DUEL_ZONE_HAND,48,0),answer=duel_test_add(owner,DUEL_ZONE_HAND,blank?3808:260,0);
+    add_counter_grant_libraries();duel_test_prepare_fixture();clear_grant_control_mana();fund_counter_grant_spell(kind,owner);duel_test_set_mana(1-owner,2,2);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));ASSERT_TRUE(duel_test_cast_response(counter));
+    duel_test_set_mana(owner,0,blank?1:0);duel_test_set_mana(owner,blank?5:2,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,provider.card);
+    ASSERT_TRUE(duel_test_cast_response(answer));ASSERT_EQ(duel_test_stack_size(),3);duel_test_resolve_top_response();
+    ASSERT_EQ(duel_test_stack_size(),2);duel_test_resolve_response();
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_FALSE(duel_test_inspect(spell).in_play);
+    EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_GRAVEYARD,kind.spell),1);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),3);
+    if(blank){EXPECT_TRUE(duel_test_inspect(provider).in_play);EXPECT_EQ(duel_test_inspect(provider).power,0);EXPECT_EQ(duel_test_inspect(provider).toughness,1);}
+    else EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_HAND,kind.provider),1);
+    EXPECT_EQ(duel_test_mana(1-owner,2),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ContinuousCounterProtection, AnotherProviderStillProtectsWhenOneLosesItsAbilities) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1062);duel_test_set_turn(owner,0);
+    auto provider=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,14395,0);duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,16997,0);
+    auto spell=duel_test_add(owner,DUEL_ZONE_HAND,106,0),counter=duel_test_add(1-owner,DUEL_ZONE_HAND,48,0),humble=duel_test_add(owner,DUEL_ZONE_HAND,3808,0);
+    duel_test_prepare_fixture();clear_grant_control_mana();duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,3,1);duel_test_set_mana(1-owner,2,2);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));ASSERT_TRUE(duel_test_cast_response(counter));
+    duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,5,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,provider.card);
+    ASSERT_TRUE(duel_test_cast_response(humble));duel_test_resolve_top_response();ASSERT_EQ(duel_test_stack_size(),2);
+    duel_test_resolve_response();EXPECT_TRUE(duel_test_inspect(spell).in_play);
+    EXPECT_EQ(duel_test_inspect(provider).power,0);EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ContinuousCounterProtection, ANewFlashProviderProtectsAnAlreadyPendingSpell) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1063);duel_test_set_turn(owner,0);
+    auto provider=duel_test_add(owner,DUEL_ZONE_HAND,14395,0),spell=duel_test_add(owner,DUEL_ZONE_HAND,106,0),counter=duel_test_add(1-owner,DUEL_ZONE_HAND,48,0);
+    duel_test_prepare_fixture();clear_grant_control_mana();duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,3,1);duel_test_set_mana(1-owner,2,2);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));ASSERT_TRUE(duel_test_cast_response(counter));
+    duel_test_set_mana(owner,0,2);for(int c:{2,3,4})duel_test_set_mana(owner,c,1);
+    ASSERT_TRUE(duel_test_cast_response(provider));ASSERT_EQ(duel_test_stack_size(),3);duel_test_resolve_top_response();
+    ASSERT_EQ(duel_test_stack_size(),2);EXPECT_TRUE(duel_test_inspect(provider).in_play);duel_test_resolve_response();
+    EXPECT_TRUE(duel_test_inspect(provider).in_play);EXPECT_TRUE(duel_test_inspect(spell).in_play);EXPECT_EQ(duel_test_stack_size(),0);
+    for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ContinuousCounterProtection, NontargetedCounterTriggersRespectEachLiveGrant) {
+  for(auto kind:counter_grant_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1064);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.provider,0);auto decree=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6506,0);
+    auto spell=duel_test_add(owner,DUEL_ZONE_HAND,kind.spell,0);add_counter_grant_libraries();duel_test_prepare_fixture();clear_grant_control_mana();fund_counter_grant_spell(kind,owner);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));duel_test_resolve();
+    EXPECT_EQ(duel_test_counter(decree,"depletion"),1);EXPECT_EQ(duel_test_inspect(spell).in_play,kind.provider!=15686);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),kind.provider==15686?2:3);EXPECT_EQ(duel_test_stack_size(),0);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ContinuousCounterProtection, IntrinsicProtectionSurvivesLossOfTheContinuousProvider) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1065);duel_test_set_turn(owner,0);
+    auto provider=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,14395,0),spell=duel_test_add(owner,DUEL_ZONE_HAND,3266,0);
+    auto counter=duel_test_add(1-owner,DUEL_ZONE_HAND,48,0),humble=duel_test_add(owner,DUEL_ZONE_HAND,3808,0);
+    duel_test_prepare_fixture();clear_grant_control_mana();duel_test_set_mana(owner,0,4);duel_test_set_mana(owner,3,1);duel_test_set_mana(1-owner,2,2);
+    ASSERT_TRUE(duel_test_cast(spell));ASSERT_TRUE(duel_test_announce_spell(spell));ASSERT_TRUE(duel_test_cast_response(counter));
+    duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,5,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,provider.card);
+    ASSERT_TRUE(duel_test_cast_response(humble));duel_test_resolve_top_response();ASSERT_EQ(duel_test_stack_size(),2);
+    duel_test_resolve_response();EXPECT_TRUE(duel_test_inspect(spell).in_play);
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

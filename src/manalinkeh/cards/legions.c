@@ -1740,7 +1740,7 @@ Sliver spells can't be countered by spells or abilities. */
 	test_definition_t test;
 	default_test_definition(&test, TYPE_NONE);
 	test.subtype = SUBTYPE_SLIVER;
-	type_uncounterable(player, card, event, player, 0, &test);
+	type_uncounterable(player, card, event, ANYBODY, 0, &test);
 	return 0;
 }
 

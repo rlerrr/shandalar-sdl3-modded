@@ -295,6 +295,8 @@ typedef enum
 	EVENT_SPELL_CAST = 25088,
 	EVENT_LAND_PLAYED = 25344,
 	EVENT_THIS_SPELL_CAST = 25600,
+	/* Synchronous query: affected card is a pending spell; active grants OR 1. */
+	EVENT_CHECK_COUNTER_IMMUNITY = 0x6600,
 } event_t;
 
 /* Trigger conditions */

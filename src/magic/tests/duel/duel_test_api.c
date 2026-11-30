@@ -1436,22 +1436,25 @@ void duel_test_reset_death_history(void) {
      start-turn reset. Opt in before authored deaths, never during refresh. */
   manalinkeh_reset_dead_count();
 }
+static void resolve_test_stack_top(void) {
+  int index=g_stack_size-1;
+  DuelTestRef r={global_stack_cards[index].player,global_stack_cards[index].card};
+  if ((((unsigned)g_stack_data[index] >> 16) & 255) == EVENT_RESOLVE_SPELL) {
+    /* STATE_BEING_CAST also distinguishes an announced source from a new
+       spell which later reuses a countered source's physical slot. */
+    int announced=announced_spells[r.player][r.card] &&
+      ((unsigned)global_card_instances[r.player][r.card].state & 0x80000000u);
+    announced_spells[r.player][r.card]=0;
+    if (announced) manalinkeh_finish_announced_spell(r.player,r.card);
+    else manalinkeh_put_card_on_stack3(r.player,r.card);
+  }
+  else manalinkeh_finalize_activation(r.player,r.card);
+}
 void duel_test_resolve(void) {
   int n=0;
   while(g_stack_size) {
     if (++n>64) duel_host_fail("stack did not drain");
-    int index=g_stack_size-1;
-    DuelTestRef r={global_stack_cards[index].player,global_stack_cards[index].card};
-    if ((((unsigned)g_stack_data[index] >> 16) & 255) == EVENT_RESOLVE_SPELL) {
-      /* STATE_BEING_CAST also distinguishes an announced source from a new
-         spell which later reuses a countered source's physical slot. */
-      int announced=announced_spells[r.player][r.card] &&
-        ((unsigned)global_card_instances[r.player][r.card].state & 0x80000000u);
-      announced_spells[r.player][r.card]=0;
-      if (announced) manalinkeh_finish_announced_spell(r.player,r.card);
-      else manalinkeh_put_card_on_stack3(r.player,r.card);
-    }
-    else manalinkeh_finalize_activation(r.player,r.card);
+    resolve_test_stack_top();
   }
   prune_announced_spells();
 }
@@ -1462,7 +1465,7 @@ int duel_test_resolve_duel_result(void) {
   duel_stack_resolution_depth = depth;
   return exited ? (int)result : -1;
 }
-void duel_test_resolve_response(void) {
+static void resolve_test_response(int top_only) {
   if (g_stack_size < 2 || g_current_spell_player >= 0)
     duel_host_fail("resolve_response requires a response and its pending parent spell");
   int parent = g_stack_size - 2;
@@ -1477,11 +1480,14 @@ void duel_test_resolve_response(void) {
   pending->state &= ~STATE_JUST_CAST;
   /* Ordinary UI responses resolve inside the parent's casting callback. Supply
      that real target context without changing ordinary scripted resolution. */
-  duel_test_resolve();
+  if (top_only) { resolve_test_stack_top(); prune_announced_spells(); }
+  else duel_test_resolve();
   if (pending->internal_card_id == pending_iid) pending->state |= just_cast;
   g_current_spell_player = previous_player;
   g_current_spell_card = previous_card;
 }
+void duel_test_resolve_response(void) { resolve_test_response(0); }
+void duel_test_resolve_top_response(void) { resolve_test_response(1); }
 void duel_test_cleanup(void) { invalidate_phase_preparation(); g_current_phase=PHASE_CLEANUP; cleanup_phase(g_current_turn); end_turn_phase(g_current_turn); }
 void duel_test_remove_from_combat(DuelTestRef r) {
   manalinkeh_remove_from_combat(r.player, r.card);

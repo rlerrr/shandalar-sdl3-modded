@@ -166,6 +166,8 @@ void duel_test_resolve(void);
 int duel_test_resolve_duel_result(void);
 /* Drain an explicit response while preserving the pending parent's context. */
 void duel_test_resolve_response(void);
+/* Resolve only the top response, preserving its pending spell parent. */
+void duel_test_resolve_top_response(void);
 void duel_test_cleanup(void);
 void duel_test_remove_from_combat(DuelTestRef ref);
 void duel_test_destroy(DuelTestRef ref);

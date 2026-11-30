@@ -2398,13 +2398,7 @@ int card_sphinx_of_the_final_word(int player, int card, event_t event){
 
 	hexproof(player, card, event);
 
-	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( event == EVENT_CAST_SPELL && is_what(affected_card_controller, affected_card, TYPE_SPELL) &&
-			affected_card_controller == player)
-		{
-			state_untargettable(affected_card_controller, affected_card, 1);
-		}
-	}
+	type_uncounterable(player, card, event, player, TYPE_SPELL, NULL);
 
 	return 0;
 }

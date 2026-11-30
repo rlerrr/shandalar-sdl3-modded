@@ -2993,10 +2993,14 @@ int pre_counterspell(int player, int card, int to_counter_player, int to_counter
          (live_spell_or_commander->state & (STATE_OUBLIETTED | STATE_INVISIBLE | STATE_IN_PLAY)) !=
              0x20)) ||
        (live_spell_or_commander->internal_card_id < 0)) ||
-      ((spell->token_status & 0x200) != 0))
+      ((spell->token_status & STATUS_CANNOT_BE_COUNTERED) != 0))
   {
     return 0;
   }
+  /* Continuous grants can appear or disappear while this spell is pending.
+   * Query them at the counter attempt without changing spell targetability. */
+  if (dispatch_event(to_counter_player, to_counter_card, EVENT_CHECK_COUNTER_IMMUNITY) & 1)
+    return 0;
   uncounterable_colors = your_spells_cant_be_countered_by_color[to_counter_player];
   if (uncounterable_colors != 0)
   {
