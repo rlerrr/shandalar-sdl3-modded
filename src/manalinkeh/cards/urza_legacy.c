@@ -1971,6 +1971,10 @@ int card_repopulate(int player, int card, event_t event){
 	 * Shuffle all creature cards from target player's graveyard into that player's library.
 	 * Cycling |2 */
 
+	if( IS_ACTIVATING_FROM_HAND(event) ){
+		return us_cycling(player, card, event);
+	}
+
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1984,17 +1988,14 @@ int card_repopulate(int player, int card, event_t event){
 			card_instance_t* instance = get_card_instance(player, card);
 			const int* grave = get_grave(instance->targets[0].player);
 			int count = count_graveyard(instance->targets[0].player)-1;
-			int amount = 0;
 			while( count > -1 ){
 					if( is_what(-1, grave[count], TYPE_CREATURE) ){
 						from_graveyard_to_deck(instance->targets[0].player, count, 2);
-						amount++;
 					}
 					count--;
 			}
-			if( amount > 0 ){
-				shuffle(instance->targets[0].player);
-			}
+			// Shuffling a set into a library still shuffles when that set is empty.
+			shuffle(instance->targets[0].player);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

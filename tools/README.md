@@ -66,10 +66,12 @@ makes them nonmana abilities. They use the stack and are unavailable during mana
 payment. Chromatic Star and Terrarion retain their mana-source flags because
 their card draws are separate triggered abilities.
 
-`carddata_2022_corrections.json` pins the reviewed Skyclave Basilica repair:
+`carddata_2022_corrections.json` records the reviewed Skyclave Basilica repair:
 CSVID 21990, original IID 21922, `0x42012f4a` becomes `0x02012f4a`
 (`mdfc_back_etb_tapped_land`). The handler was recovered; the source table had an
-extra pointer bit. Import fails if the executable hash, card identity, original
+extra pointer bit. It also corrects Lurching Rotbeast (CSVID 17171, IID 17265)
+from `0x0200f76e` (Barkhide Mauler's cycling {2}) to `0x0200f7a0` (its existing
+cycling {B} handler). Import fails if the executable hash, card identity, original
 pointer, or corrected veneer differs. Generated provenance records the input
 hashes and the ignored extraction audit retains the original record bytes.
 Campaign card IDs still must fit the adventure deck's 14-bit ID field.

@@ -23,7 +23,8 @@ they do not copy contiguous EXE address ranges.
 Reconstruct the card registry using `tools/import_carddata_exe.py` with the
 October 2022 `Magic.exe` and its adjacent `Cards.dat`. Original internal IDs,
 null bindings, and sixteen dynamic slots are preserved. The reviewed Skyclave
-Basilica pointer repair is pinned to the executable hash and original record.
+Basilica pointer repair and Lurching Rotbeast cycling-handler correction are
+recorded against the source executable and original card records.
 See `tools/README.md` for reproduction commands.
 
 Native x86 and WebAssembly builds pass the focused 139-case regression set,

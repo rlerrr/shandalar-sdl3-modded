@@ -5768,3 +5768,61 @@ TEST(StaticContinuous, CommonCauseUsesOneGlobalColorAcrossBothControllersAndExcl
     } while(std::next_permutation(order,order+3));
   }
 }
+
+TEST(CyclingDispatch, CounteringTheAbilityKeepsTheDiscardAndPayment) {
+  for(int owner:{0,1})for(int id:{17171,4050}) {
+    SCOPED_TRACE(testing::Message()<<"owner="<<owner<<" source="<<id);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,id,0);
+    auto disallow=duel_test_add(1-owner,DUEL_ZONE_HAND,16692,0);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);duel_test_prepare_fixture();duel_host_present_ai_dialogs(1);
+    for(int player:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(player,color,0);
+    duel_test_set_mana(owner,id==17171?1:0,id==17171?1:2);duel_test_set_mana(1-owner,0,1);duel_test_set_mana(1-owner,2,2);
+    ASSERT_TRUE(duel_test_can_activate_hand(source));duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);
+    ASSERT_TRUE(duel_test_activate_hand(source));ASSERT_EQ(duel_test_stack_size(),1);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),1);EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,0),id);
+    for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),0);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto counter=[&](){
+      ASSERT_TRUE(duel_test_can_cast(disallow));ASSERT_TRUE(duel_test_cast(disallow));ASSERT_EQ(duel_test_stack_size(),2);duel_test_resolve();
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),1);EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,0),id);
+      EXPECT_EQ(library_state(owner),std::vector<int>({91}));EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    counter();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();counter();EXPECT_EQ(observable_state(),completed);
+  }
+}
+
+TEST(CyclingDispatch, RepopulateStillCastsAndShufflesOnlyTargetPlayersCreatureCards) {
+  for(int owner:{0,1})for(int target:{0,1})for(bool creatures:{false,true})for(int library_size:{0,1,2}) {
+    SCOPED_TRACE(testing::Message()<<"owner="<<owner<<" target="<<target<<" creatures="<<creatures<<" library="<<library_size);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,4050,0);
+    for(int player:{0,1}) {
+      if(library_size>0)duel_test_add(player,DUEL_ZONE_LIBRARY,91,0);if(library_size>1)duel_test_add(player,DUEL_ZONE_LIBRARY,126,0);
+      duel_test_add(player,DUEL_ZONE_GRAVEYARD,9083,0);duel_test_add(player,DUEL_ZONE_GRAVEYARD,164,0);
+      if(creatures){duel_test_add(player,DUEL_ZONE_GRAVEYARD,106,0);duel_test_add(player,DUEL_ZONE_GRAVEYARD,106,0);duel_test_add(player,DUEL_ZONE_GRAVEYARD,6964,0);}
+    }
+    duel_test_prepare_fixture();for(int player:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(player,color,0);
+    duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,3,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,target,-1);ASSERT_TRUE(duel_test_cast(source));ASSERT_EQ(duel_test_stack_size(),1);
+    std::vector<int> initial_library;if(library_size>0)initial_library.push_back(91);if(library_size>1)initial_library.push_back(126);
+    EXPECT_EQ(library_state(0),initial_library);EXPECT_EQ(library_state(1),initial_library);
+    for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),0);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto resolve=[&](){
+      duel_test_resolve();EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);
+      for(int player:{0,1}) {
+        auto actual=library_state(player);std::sort(actual.begin(),actual.end());
+        auto expected=initial_library;if(creatures&&player==target)expected.insert(expected.end(),{106,106,6964});std::sort(expected.begin(),expected.end());
+        EXPECT_EQ(actual,expected);EXPECT_EQ(duel_test_shuffle_count(player),player==target?1:0);
+        std::vector<int> grave;for(int i=0;i<duel_test_zone_count(player,DUEL_ZONE_GRAVEYARD);++i)grave.push_back(duel_test_zone_csvid(player,DUEL_ZONE_GRAVEYARD,i));
+        std::sort(grave.begin(),grave.end());std::vector<int> expected_grave={164,9083};
+        if(creatures&&player!=target)expected_grave.insert(expected_grave.end(),{106,106,6964});if(player==owner)expected_grave.push_back(4050);
+        std::sort(expected_grave.begin(),expected_grave.end());EXPECT_EQ(grave,expected_grave);
+      }
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
+  }
+}

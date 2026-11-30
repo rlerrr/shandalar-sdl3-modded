@@ -2,6 +2,14 @@
   "version": 1,
   "source_sha256": "0170f02b1c381a20a97ca0c12e99c8d338453ce4edbfc99148e726d565bee0de",
   "cards": {
+    "17171": {
+      "name": "Lurching Rotbeast",
+      "source_iid": 17265,
+      "source_address": "0x0200f76e",
+      "corrected_address": "0x0200f7a0",
+      "handler": "manalinkeh_card_lurching_rotbeast",
+      "reason": "The shipped record points to Barkhide Mauler's shared cycling {2} handler. Pinned Oracle requires cycling {B}; use the existing Lurching Rotbeast implementation at its recovered veneer, preserving the extracted source bytes."
+    },
     "21990": {
       "name": "Skyclave Basilica",
       "source_iid": 21922,
