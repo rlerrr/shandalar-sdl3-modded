@@ -28,6 +28,8 @@ int when_you_cast(int player, int card, event_t event){
 
 int annihilator(int player, int card, event_t event, int number)
 {
+  if (event == EVENT_TRIGGER && !is_attacking(player, card))
+    return 0;
   dat_ability(player, card, event,
               DAT_DONT_REPORT_VALUE | DAT_STORE_IN_INFO_SLOT | DAT_RESOLVE_TRIGGER_MANDATORY, 0);
   if (event == EVENT_DAT_ABILITY)

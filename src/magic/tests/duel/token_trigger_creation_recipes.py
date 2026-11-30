@@ -125,7 +125,7 @@ def expand(name,csvid,d,p,selected,rows,o):
             elif p.get('_landfall') and not skip:
                 if v=='source_before_land':actions += [step('destroy',ref='source'),step('refresh')];leave('source','graveyard')
                 actions += [step('require_can_activate',ref='atlas',value=1),step('activate',ref='atlas',value=1),step('assert_stack',value=1),step('choose_zone_card',player=land_owner,value=rows['Forest']['csvid'])]
-                if (p['optional'] or p.get('_landfall_functional_priority') and v!='create') and owner==0 and land_owner==owner and v not in ('land_decline','source_before_land'):actions += [step('choose_trigger',player=owner,ref='source')]
+                if p['optional'] and owner==0 and land_owner==owner and v not in ('land_decline','source_before_land'):actions += [step('choose_trigger',player=owner,ref='source')]
                 actions += [step('resolve'),step('refresh'),step('assert_choices_consumed'),step('bind_permanent',player=land_owner,value=rows['Forest']['csvid'],ref='trigger_land')]
                 entities['atlas']['tapped']=True;entities['trigger_land']['alive']=True;hands[land_owner].remove('Forest')
                 if land_owner==owner and v not in ('land_decline','source_before_land'):count+=t['count']
@@ -445,8 +445,6 @@ def expand_event_component(name,csvid,d,p,selected,rows,o):
    else:actions.append(a)
   case['steps']=actions;case['name']='TokenTriggerCreationRecipe_'+str(csvid)+'_'+requested;case['_recipe']['variant']=requested
   case['_recipe']['untested_components']+=['unselected activated ability modes; card-wide activation legality is not a selected-mode rejection probe'] if p['mode']=='activation' else []
-  if p.get('_landfall_functional_priority'):
-   case['_recipe']['untested_components']+=['mandatory trigger enforcement outside the dedicated no-acceptance human create_0 control; sibling functional variants explicitly accept the legacy priority window']
   if mana_mode:case=token_mana_case(case,p,mode,owner,rows)
   result.append(case)
  return result

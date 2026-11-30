@@ -1274,7 +1274,7 @@ static void kill_card_impl(int player, int card, kill_t kill_mode, int flags)
   instance->kill_code = kill_mode;
   if ((instance->state & STATE_IN_PLAY) && !(instance->token_status & STATUS_OBLITERATED)
       && kill_mode != KILL_SACRIFICE && kill_mode != KILL_EXILE
-      && (cards_data[instance->internal_card_id].type & (TYPE_ARTIFACT | TYPE_CREATURE | TYPE_LAND)))
+      && (cards_data[instance->internal_card_id].type & TYPE_PERMANENT))
     {
       if (melded)
         {

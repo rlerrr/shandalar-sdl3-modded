@@ -5434,3 +5434,126 @@ TEST(IntrinsicTokenCharacteristics, DivineVisitationReplacesOriginalTypeAndSubty
     exact_token_pool(owner,0,1);EXPECT_FALSE(duel_test_can_cast(natural));EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+TEST(DeathCollectorHistory, EarlierDeathsDoNotRepeatWhenTheSourceLaterDiesInEitherSlotOrder) {
+  for(int owner:{0,1})for(int csvid:{15679,6243})for(bool source_first:{false,true}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" csvid="<<csvid<<" source_first="<<source_first);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    DuelTestRef source={-1,-1};if(source_first)source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    int victim_id=csvid==6243?11190:106;
+    auto earlier=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,victim_id,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,victim_id,0);
+    if(!source_first)source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,victim_id,0);
+    auto bolt=duel_test_add(owner,DUEL_ZONE_HAND,145,0);auto wrath=duel_test_add(owner,DUEL_ZONE_HAND,290,0);
+    duel_test_prepare_fixture();exact_token_pool(owner,0,0,0,0,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,earlier.player,earlier.card);
+    ASSERT_TRUE(duel_test_cast(bolt));duel_test_resolve();
+    int token_id=csvid==6243?18860:18724;
+    ASSERT_EQ(created_tokens(owner,token_id).size(),1u);
+    exact_token_pool(owner,2,0,0,2);ASSERT_TRUE(duel_test_cast(wrath));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto resolve_wrath=[&](){
+      duel_test_resolve();EXPECT_EQ(created_tokens(owner,token_id).size(),csvid==6243?3u:1u);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),5);
+      EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_GRAVEYARD),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve_wrath();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();
+    resolve_wrath();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(KindredSpellSubtypes, ElfAndGoblinSpellsKeepTheirTypesThroughAnnouncementAndSnapshots) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto huntmaster=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9203,0);
+    auto victim=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto elf=duel_test_add(owner,DUEL_ZONE_HAND,9125,0);auto goblin=duel_test_add(owner,DUEL_ZONE_HAND,9282,0);
+    duel_test_prepare_fixture();EXPECT_TRUE(duel_test_token_characteristic(elf,"subtype_Elf"));
+    EXPECT_TRUE(duel_test_token_characteristic(goblin,"subtype_Goblin"));EXPECT_FALSE(duel_test_token_characteristic(goblin,"subtype_Elf"));
+    exact_token_pool(owner,2);duel_test_set_mana(owner,1,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);
+    ASSERT_TRUE(duel_test_cast(elf));EXPECT_TRUE(duel_test_token_characteristic(elf,"subtype_Elf"));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto announce_and_resolve=[&](){
+      if(owner==0)duel_test_source_trigger_decision(owner,huntmaster);
+      ASSERT_TRUE(duel_test_announce_spell(elf));EXPECT_EQ(created_tokens(owner,18732).size(),1u);
+      duel_test_resolve();EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_GRAVEYARD),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    };
+    announce_and_resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();
+    EXPECT_TRUE(duel_test_token_characteristic(elf,"subtype_Elf"));announce_and_resolve();EXPECT_EQ(observable_state(),completed);
+    exact_token_pool(owner,0,0,0,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);
+    ASSERT_TRUE(duel_test_cast(goblin));duel_test_resolve();EXPECT_EQ(created_tokens(owner,18732).size(),1u);
+    EXPECT_EQ(duel_test_life(1-owner),18);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(AnnihilatorHistory, ModalActivationDoesNotTurnOtherAttackersIntoTheSource) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(1-owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,11047,0);
+    auto other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto land=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,91,0);duel_test_prepare_fixture();
+    exact_token_pool(owner,4);duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    ASSERT_TRUE(duel_test_activate(source));duel_test_resolve();
+    duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(other));duel_test_finish_attackers();
+    EXPECT_TRUE(duel_test_inspect(other).in_play);EXPECT_TRUE(duel_test_inspect(land).in_play);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),3);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    duel_test_begin_blockers();duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    duel_test_set_turn(owner,0);duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(source));
+    if(1-owner==0)duel_test_decision(DUEL_CHOICE_TARGET,0,land.player,land.card);
+    duel_test_finish_attackers();EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_GRAVEYARD),1);
+    EXPECT_EQ(duel_test_zone_count(1-owner,DUEL_ZONE_BATTLEFIELD),1);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),3);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(LandfallTriggerHistory, BalothsCreatesMandatoryTokensOnlyForItsControllersLand) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,10644,0);
+    auto own_atlas=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,10860,0);
+    auto other_atlas=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,10860,0);
+    duel_test_add(owner,DUEL_ZONE_HAND,91,0);duel_test_add(1-owner,DUEL_ZONE_HAND,91,0);duel_test_prepare_fixture();
+    exact_token_pool(owner,0);ASSERT_TRUE(duel_test_activate(own_atlas));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto enter_land=[&](){duel_test_decision(DUEL_CHOICE_ZONE,owner,-3,91);duel_test_resolve();
+      auto beasts=created_tokens(owner,18695);ASSERT_EQ(beasts.size(),1u);EXPECT_EQ(duel_test_inspect(beasts[0]).power,4);
+      EXPECT_EQ(duel_test_inspect(beasts[0]).toughness,4);EXPECT_EQ(duel_test_finish_choice_plan(),0);};
+    enter_land();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();enter_land();EXPECT_EQ(observable_state(),completed);
+    ASSERT_TRUE(duel_test_activate(other_atlas));duel_test_decision(DUEL_CHOICE_ZONE,1-owner,-3,91);duel_test_resolve();
+    EXPECT_EQ(created_tokens(owner,18695).size(),1u);EXPECT_EQ(created_tokens(1-owner,18695).size(),0u);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+
+TEST(EnchantmentDeathQueue, ProwessUsesGraveyardOwnershipAndExcludesTokensAndItself) {
+  for(int owner:{0,1})for(int controller:{0,1})for(int card_owner:{0,1})for(int victim_kind:{0,1,2}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" controller="<<controller<<" card_owner="<<card_owner<<" victim_kind="<<victim_kind);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9240,0);
+    int state=controller==card_owner?0:DUEL_STATE_OPPONENT_OWNED;
+    if(victim_kind==2)state|=DUEL_STATE_TOKEN;
+    auto victim=duel_test_add(controller,DUEL_ZONE_BATTLEFIELD,victim_kind==1?4755:9240,state);
+    auto removal=duel_test_add(owner,DUEL_ZONE_HAND,64,0);
+    auto self_removal=duel_test_add(owner,DUEL_ZONE_HAND,64,0);
+    duel_test_prepare_fixture();exact_token_pool(owner,1,0,0,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,victim.player,victim.card);
+    ASSERT_TRUE(duel_test_cast(removal));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    size_t expected=victim_kind==0&&card_owner==owner?1u:0u;
+    auto resolve_death=[&](){
+      if(expected&&owner==0)duel_test_source_trigger_decision(owner,source);
+      duel_test_resolve();EXPECT_FALSE(duel_test_inspect(victim).in_play);
+      EXPECT_EQ(created_tokens(owner,18732).size(),expected);
+      EXPECT_EQ(created_tokens(1-owner,18732).size(),0u);
+      EXPECT_EQ(duel_test_zone_count(card_owner,DUEL_ZONE_GRAVEYARD),(victim_kind==2?0:1)+(card_owner==owner?1:0));
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve_death();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();
+    resolve_death();EXPECT_EQ(observable_state(),completed);
+    exact_token_pool(owner,1,0,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);
+    ASSERT_TRUE(duel_test_cast(self_removal));duel_test_resolve();
+    EXPECT_FALSE(duel_test_inspect(source).in_play);EXPECT_EQ(created_tokens(owner,18732).size(),expected);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

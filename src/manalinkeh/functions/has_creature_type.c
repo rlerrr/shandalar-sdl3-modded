@@ -2061,7 +2061,9 @@ void reset_subtypes_from_instance(card_instance_t *inst, iid_t iid)
     int16_t st = cp->types[i];
     if (st < 0)
       st = 0;
-    if ((st >= 0x1000 && st < 0x100a && ((1u << (st & 31)) & 0x35fu)) || st == 0x2005)
+    // Kindred lets a noncreature spell have creature subtypes.
+    if (st != SUBTYPE_TRIBAL &&
+        ((st >= 0x1000 && st < 0x100a && ((1u << (st & 31)) & 0x35fu)) || st == 0x2005))
       st = 0;
     inst->ext->subtype[i] = st;
   }

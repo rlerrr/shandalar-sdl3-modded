@@ -1686,9 +1686,9 @@ int card_rampaging_baloths(int player, int card, event_t event)
 Rampaging Baloths	|4|G|G
 Creature - Beast 6/6
 Trample
-Landfall - Whenever a land enters the battlefield under your control, you may create a 4/4 |Sgreen Beast creature token. */
+Landfall - Whenever a land enters the battlefield under your control, create a 4/4 |Sgreen Beast creature token. */
 
-	landfall_mode(player, card, event, RESOLVE_TRIGGER_AI(player));
+	landfall_mode(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY )
 	{

@@ -4043,7 +4043,7 @@ static int rotlung_reanimator_effect(int player, int card, event_t event)
           if (affect_me(p, c))
           {
             // Will trigger also if this is not a Cleric when it goes into the graveyard;
-            count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
+            count_for_gfp_ability(player, card, event, player, TYPE_CREATURE, NULL);
             instance->damage_target_player = instance->damage_target_card = -1;
             remove_status(player, card, STATUS_INVISIBLE_FX);
             if (instance->targets[11].player < 0)
@@ -4056,7 +4056,7 @@ static int rotlung_reanimator_effect(int player, int card, event_t event)
         }
         if (has_subtype(affected_card_controller, affected_card, SUBTYPE_CLERIC))
         {
-          count_for_gfp_ability(player, card, event, ANYBODY, TYPE_PERMANENT, NULL);
+          count_for_gfp_ability(player, card, event, ANYBODY, TYPE_CREATURE, NULL);
         }
       }
     }
@@ -4110,7 +4110,7 @@ int card_rotlung_reanimator(int player, int card, event_t event){
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
 		if( affect_me(player, card) || has_subtype(affected_card_controller, affected_card, SUBTYPE_CLERIC) ){
-			count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
+			count_for_gfp_ability(player, card, event, ANYBODY, TYPE_CREATURE, NULL);
 		}
 	}
 

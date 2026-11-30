@@ -2908,6 +2908,7 @@ static int sifter_of_skulls_effect(int player, int card, event_t event)
           int c = instance->damage_target_card;
           if (affect_me(p, c))
           {
+            instance->damage_target_player = instance->damage_target_card = -1;
             remove_status(player, card, STATUS_INVISIBLE_FX);
             if (instance->targets[11].player < 0)
             {
@@ -2915,9 +2916,9 @@ static int sifter_of_skulls_effect(int player, int card, event_t event)
             }
             SET_BYTE1(instance->targets[11].player) = 1;
           }
-          return 0;
         }
-        if (!is_token(affected_card_controller, affected_card))
+        if (!affect_me(instance->targets[0].player, instance->targets[0].card) &&
+            !is_token(affected_card_controller, affected_card))
         {
           count_for_gfp_ability(player, card, event, player, TYPE_CREATURE, NULL);
         }
