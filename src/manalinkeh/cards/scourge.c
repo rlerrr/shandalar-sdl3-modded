@@ -2341,7 +2341,7 @@ int card_reaping_the_graves(int player, int card, event_t event){
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
 	if (event == EVENT_RESOLVE_SPELL){
-		int selected = validate_target_from_grave(player, card, player, 0);
+		int selected = validate_target_from_grave_source(player, card, player, 0);
 		if (selected != -1){ add_card_to_hand(player, get_grave(player)[selected]); remove_card_from_grave(player, selected); }
 		kill_card(player, card, KILL_DESTROY);
 	}

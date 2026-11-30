@@ -1199,24 +1199,8 @@ int card_crow_storm(int player, int card, event_t event)
    * Create a 1/2 |Sblue Bird creature token with flying named Storm Crow.
    * Storm (When you cast this spell, copy it for each spell cast before it this turn.) */
 
-  int result;
-
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      result = check_special_flags(player, card, 0x40000);
-      if (result == 0)
-      {
-        result = get_storm_count();
-        if (0 < result)
-        {
-          generate_tokens_by_id(player, card, CARD_ID_STORM_CROW, result);
-        }
-      }
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
+  if (event == EVENT_QUERY){ return attacking_card == QUERY_STORM; }
+  if (event == EVENT_RESOLVE_SPELL)
   {
     generate_token_by_id(player, card, CARD_ID_STORM_CROW);
     kill_card(player, card, KILL_DESTROY);

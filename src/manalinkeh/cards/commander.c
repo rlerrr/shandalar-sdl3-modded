@@ -432,39 +432,23 @@ Whenever a creature deals combat damage to one of your opponents, its controller
 	return card_coastal_piracy(player, card, event);
 }
 
-int card_flusterstorm(int player, int card, event_t event ){
-/* Flusterstorm	|U
+int card_flusterstorm(int player, int card, event_t event){
+/* Flusterstorm |U
  * Instant
  * Counter target instant or sorcery spell unless its controller pays |1.
  * Storm */
 
-	if( ! IS_GS_EVENT(player, card, event) ){
-		return 0;
-	}
+  if (event == EVENT_QUERY){ return attacking_card == QUERY_STORM; }
+  if (!IS_GS_EVENT(player, card, event)){ return 0; }
 
-	target_definition_t td;
-	counterspell_target_definition(player, card, &td, TYPE_SPELL);
-
-	if( event == EVENT_CAN_CAST ){
-		return counterspell(player, card, event, &td, 0);
-	}
-
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		counterspell(player, card, event, &td, 0);
-		instance->info_slot = 0;
-		if( ! check_special_flags(player, card, SF_NOT_CAST) ){
-			instance->info_slot = get_storm_count();
-		}
-	}
-
-	if( event == EVENT_RESOLVE_SPELL ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int amount = 1 + instance->info_slot;
-		counterspell_resolve_unless_pay_x(player, card, &td, 0, amount);
-		kill_card(player, card, KILL_DESTROY);
-	}
-	return 0;
+  target_definition_t td;
+  counterspell_target_definition(player, card, &td, TYPE_SPELL);
+  if (event == EVENT_RESOLVE_SPELL){
+    counterspell_resolve_unless_pay_x(player, card, &td, 0, 1);
+    kill_card(player, card, KILL_DESTROY);
+    return 0;
+  }
+  return counterspell(player, card, event, &td, 0);
 }
 
 /* CARD_ID_FOOTBOTTOM_FEAST	9144 => has Gravepurge 's code pointer => Bone Harvest

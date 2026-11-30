@@ -4384,11 +4384,11 @@ TEST(CommittedCastHistory, FirstAndSecondTriggersSeePendingAndCounteredCastsAcro
 }
 
 TEST(CommittedCastHistory, StormCopiesUsePriorSpellsAndDoNotBecomeAdditionalCasts) {
-  for (int owner : {0, 1}) {
+  for (int owner : {0, 1}) for (int csvid : {8532,17937}) {
     duel_test_reset(9026);
     auto first = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
     auto second = duel_test_add(owner, DUEL_ZONE_HAND, 88, 0);
-    auto storm = duel_test_add(owner, DUEL_ZONE_HAND, 8532, 0); // Empty the Warrens.
+    auto storm = duel_test_add(owner, DUEL_ZONE_HAND, csvid, 0); // Empty the Warrens / Crow Storm.
     duel_test_prepare_fixture();
     duel_test_set_turn(owner, 0);
     for (int color = 0; color < 6; ++color) duel_test_set_mana(owner, color, 20);
@@ -4401,9 +4401,12 @@ TEST(CommittedCastHistory, StormCopiesUsePriorSpellsAndDoNotBecomeAdditionalCast
     for (int replay = 0; replay < 2; ++replay) {
       if (replay) duel_test_restore(saved.get());
       ASSERT_TRUE(duel_test_cast(storm));
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+      ASSERT_TRUE(duel_test_announce_spell(storm));
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), csvid==8532?4:2);
       duel_test_resolve();
       EXPECT_EQ(manalinkeh_get_specific_storm_count(owner), 3);
-      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 6);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), csvid==8532?6:3);
       EXPECT_EQ(duel_test_finish_choice_plan(), 0);
       duel_test_check_invariants();
     }
@@ -5665,5 +5668,39 @@ TEST(InspiredTokenTiming, AnUntapAndDrawSpellFinishesBeforeTheInspiredResponseWi
     EXPECT_FALSE(duel_test_inspect(source).in_play);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),0);
     EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),2);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_EXILE),1);
     EXPECT_EQ(created_tokens(owner,18696).size(),1u);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+
+TEST(StormGraveyardTargets, ReapingTracksTheSelectedPhysicalCardAcrossReorderingAndReentry) {
+  for(int owner:{0,1})for(int response:{0,1,2}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" response="<<response);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_GRAVEYARD,91,0);
+    auto selected=duel_test_add(owner,DUEL_ZONE_GRAVEYARD,106,0);
+    auto duplicate=duel_test_add(owner,DUEL_ZONE_GRAVEYARD,106,0);
+    auto reaping=duel_test_add(owner,DUEL_ZONE_HAND,6567,0);auto reclaim=duel_test_add(owner,DUEL_ZONE_HAND,3544,0);
+    DuelTestRef scour={-1,-1};if(response==2){
+      scour=duel_test_add(owner,DUEL_ZONE_HAND,12276,0);
+      duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,126,0);
+    }
+    duel_test_prepare_fixture();duel_host_present_ai_dialogs(1);
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,10);
+    int selected_identity=graveyard_source[owner][selected.card],duplicate_identity=graveyard_source[owner][duplicate.card];
+    ASSERT_NE(selected_identity,duplicate_identity);
+    duel_test_decision(DUEL_CHOICE_ZONE,owner,-3,106);ASSERT_TRUE(duel_test_cast(reaping));
+    ASSERT_TRUE(duel_test_announce_spell(reaping));ASSERT_EQ(duel_test_finish_choice_plan(),0);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto resolve=[&](){
+      if(response==2){duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,-1);ASSERT_TRUE(duel_test_cast_response(scour));}
+      duel_test_decision(DUEL_CHOICE_ZONE,owner,-3,response==0?91:106);ASSERT_TRUE(duel_test_cast_response(reclaim));
+      duel_test_resolve_response();EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),response==1?0:1);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),response==0?3:response==1?4:7);
+      if(response==0){EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_HAND,0),106);EXPECT_EQ(graveyard_source[owner][0],duplicate_identity);}
+      else {EXPECT_EQ(graveyard_source[owner][1],duplicate_identity);
+        if(response==1)EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_LIBRARY,0),106);
+        else {EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_HAND,0),126);EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,3),106);EXPECT_NE(graveyard_source[owner][3],selected_identity);}}
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
   }
 }

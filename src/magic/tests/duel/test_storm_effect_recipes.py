@@ -238,14 +238,14 @@ class StormEffectTest(unittest.TestCase):
                 self.assertEqual(next(x['op'] for x in s[a+1:] if x['op'] in ('resolve','resolve_response')),'resolve_response' if paid else 'resolve')
     def test_scripted_tax_payer_optin_is_source_pinned_typed_and_not_global(self):
         from unittest.mock import patch
-        self.assertEqual(f.pins()['tax_dialog_players'],{'Hindering Touch':[0,1]})
+        self.assertEqual(f.pins()['tax_dialog_players'],{'Hindering Touch':[0,1],'Flusterstorm':[0,1]})
         for name,players in [('Hindering Touch',[True]),('Hindering Touch',[2]),('Hindering Touch',[0,0]),('Brain Freeze',[0]),('Unknown',[0])]:
             data=copy.deepcopy(f.pins());data['tax_dialog_players']={name:players}
             with patch.object(f,'pins',return_value=data):
                 with self.assertRaises(ValueError):f.validate_witnesses(self.o,self.rows)
         for owner in (0,1):
             c=self.case('Flusterstorm',f'tax_partial_{owner}')
-            self.assertEqual(sum(x['op']=='choose_dialog' for x in c['steps']),int(owner==1))
+            self.assertEqual(sum(x['op']=='choose_dialog' for x in c['steps']),1)
     def test_expiry_combat_selects_first_main_after_actual_cleanup_turn_and_untap(self):
         for owner in (0,1):
             s=self.case('Ground Rift',f'expiry_{owner}')['steps']
