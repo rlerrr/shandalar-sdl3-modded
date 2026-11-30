@@ -145,26 +145,6 @@
           "color": 4
         },
         {
-          "op": "choose_mana",
-          "player": 0,
-          "color": 1
-        },
-        {
-          "op": "choose_mana",
-          "player": 0,
-          "color": 2
-        },
-        {
-          "op": "choose_mana",
-          "player": 0,
-          "color": 3
-        },
-        {
-          "op": "choose_mana",
-          "player": 0,
-          "color": 4
-        },
-        {
           "op": "cast",
           "ref": "source",
           "value": 1

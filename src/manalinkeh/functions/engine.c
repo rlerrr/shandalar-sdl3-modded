@@ -2119,6 +2119,19 @@ int charge_mana(int player, color_t color, int amount)
           break;
         }
 #endif
+    int scripted_payment = 0;
+#ifdef MANALINKEH_STATIC
+    /* Explicit seat input uses the same legal payment UI as the human path.
+     * Keep native scripted-X pool spending; only generic choices/sources are
+     * deferred to the queued input. Unscripted AI payment is unchanged. */
+    scripted_payment = duel_host_choice_ready(DUEL_CHOICE_MANA, player);
+    if (scripted_payment)
+    {
+      if (!scripted_x)
+        autotap_colored_in_pool_for_colorless = 0;
+      autotap_sources_human = autotap_sources_ai = 0;
+    }
+#endif
     if (!scripted_x && player == AI && !(trace_mode & 2))
     {
       int any_x_cost = 0;
@@ -2285,7 +2298,7 @@ int charge_mana(int player, color_t color, int amount)
         try_to_pay_for_mana_by_autotapping(player, amtspaid, &total_paid, 0, 1);
     }
 
-    if (IS_AI(player))
+    if (IS_AI(player) && !scripted_payment)
     {
       if (!pay_mana_maximally_satisfied(pay_mana_xbugrwaU, x_value, max_x_value) && !pay_mana_has_x)
         spell_fizzled = 1;
@@ -2353,6 +2366,9 @@ int charge_mana(int player, color_t color, int amount)
                 needed_mana_colors = payment_calculate_needed_mana_colors(old_pay_mana);
                 tapped_for_mana_color = -1;
                 int was_tapped = inst->state & STATE_TAPPED;
+#ifdef MANALINKEH_STATIC
+                int payment_record_started = begin_mana_payment_record();
+#endif
                 event_activate_then_duplicate_into_stack(player, card, EVENT_ACTIVATE, 1 - player,
                                                          -1);
 
@@ -2379,6 +2395,10 @@ int charge_mana(int player, color_t color, int amount)
 
                   payment_TENTATIVE_reassess_all_cards();
                 }
+#ifdef MANALINKEH_STATIC
+                if (payment_record_started)
+                  end_mana_payment_record();
+#endif
               }
 
               charge_mana_addr_of_pre_mana_pool = old_charge_mana_addr_of_pre_mana_pool;
@@ -3556,6 +3576,9 @@ int autotap_mana_source(int player, int card)
   tapped_for_mana_color = -1;
   int was_tapped = inst->state & STATE_TAPPED;
 
+#ifdef MANALINKEH_STATIC
+  int payment_record_started = begin_mana_payment_record();
+#endif
   event_activate_then_duplicate_into_stack(player, card, EVENT_ACTIVATE, 1 - player, -1);
 
   needed_mana_colors = 0;
@@ -3582,6 +3605,10 @@ int autotap_mana_source(int player, int card)
     rval = 1;
   }
 
+#ifdef MANALINKEH_STATIC
+  if (payment_record_started)
+    end_mana_payment_record();
+#endif
   charge_mana_addr_of_x_value = old_charge_mana_addr_of_x_value;
   charge_mana_addr_of_pay_mana_xbugrw = old_charge_mana_addr_of_pay_mana_xbugrw;
   charge_mana_addr_of_max_x_value = old_charge_mana_addr_of_max_x_value;

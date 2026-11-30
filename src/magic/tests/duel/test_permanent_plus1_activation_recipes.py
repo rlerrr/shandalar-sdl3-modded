@@ -72,7 +72,7 @@ class PermanentPlus1ActivationRecipesTest(unittest.TestCase):
             self.assertEqual(self.last(c,'assert_counter',ref='source',counter_kind='plus1'),5)
             self.assertEqual(self.last(c,'require_card',ref='source',property='power'),6)
             self.assertEqual(self.last(c,'require_card',ref='source',property='toughness'),6)
-            self.assertEqual([x['color'] for x in s[:cast] if x['op']=='choose_mana'],[1,2,3,4]*2 if owner==0 else [])
+            self.assertEqual([x['color'] for x in s[:cast] if x['op']=='choose_mana'],[1,2,3,4])
 
     def test_converge_zero_and_one_color_are_actual_payment_variants(self):
         for mode,counters,power in [('converge_zero',1,2),('converge_one',2,3)]:
@@ -302,7 +302,7 @@ class PermanentPlus1ActivationRecipesTest(unittest.TestCase):
         cast=next(i for i,x in enumerate(s) if x['op']=='cast')
         self.assertEqual(c['name'],'PermanentPlus1Activation_CrawlerConvergeCostProbe_0')
         self.assertEqual([x['value'] for x in s[:cast] if x['op']=='set_mana'],[0,2,2,2,2,0])
-        self.assertEqual([x['color'] for x in s[:cast] if x['op']=='choose_mana'],[1,2,3,4]*2)
+        self.assertEqual([x['color'] for x in s[:cast] if x['op']=='choose_mana'],[1,2,3,4])
         self.assertEqual(self.oracle['Crystalline Crawler']['mana_cost'],'{4}')
         self.assertEqual({x['color']:x['value'] for x in s if x['op']=='assert_mana'},{0:0,1:1,2:1,3:1,4:1,5:0})
         self.assertTrue(all(x['value']==4 for x in s if x['op']=='assert_mana_total'))

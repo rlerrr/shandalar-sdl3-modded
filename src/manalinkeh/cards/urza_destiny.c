@@ -2251,7 +2251,8 @@ Creature spells of the chosen type cost |2 less to cast. */
 
 	if( event == EVENT_MODIFY_COST_GLOBAL && ! is_humiliated(player, card, AL_STATIC) ){
 		int subt = get_card_instance(player, card)->info_slot;
-		if( has_subtype(affected_card_controller, affected_card, subt) ){
+		if( is_what(affected_card_controller, affected_card, TYPE_CREATURE) &&
+			has_subtype(affected_card_controller, affected_card, subt) ){
 			COST_COLORLESS-=2;
 		}
 	}

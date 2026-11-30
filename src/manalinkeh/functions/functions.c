@@ -21038,7 +21038,8 @@ static int split_cards_cmc_table_by_id(int csvid, int half_played)
 int get_cmc_by_internal_id(int iid)
 {
   int result = cards_data[iid].cc[0];
-  if (cards_data[iid].cc[1] <= 16)
+  /* The signed -1 byte denotes X, whose value is zero outside the stack. */
+  if (cards_data[iid].cc[1] >= 0 && cards_data[iid].cc[1] <= 16)
     result += cards_data[iid].cc[1];
   if (has_no_mana_cost(-1, iid))
     return 0;

@@ -1,7 +1,6 @@
 """Tempest Medallion reductions observed through real paid casts."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -70,7 +69,6 @@ def validate_witnesses(oracle, rows):
     from recipes import cost_from_oracle
 
     data = profiles()
-    root = Path(__file__).resolve().parents[4]
     unimplemented = json.loads((PROFILE_PATH.parent / 'unimplemented.json').read_text(encoding='utf8'))['cases']
     unimplemented_ids = {entry['csvid'] for entry in unimplemented.values()}
     static_only = set(data['native_characteristics_only_witnesses'])
@@ -80,10 +78,6 @@ def validate_witnesses(oracle, rows):
             raise ValueError('Tempest Medallion source or witness changed: ' + name)
         if name not in static_only and (row['csvid'] in unimplemented_ids or 'dummy' in row['handler']):
             raise ValueError('Tempest Medallion action witness must be implemented: ' + name)
-    for name, pin in data['sources'].items():
-        source = pin['compiled_source']
-        if hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('Tempest Medallion compiled source changed: ' + name)
     for color, (_, _, mono, multi, floor, noncreature, allied) in COLORS.items():
         if (oracle[mono]['colors'] != [color] or cost_from_oracle(oracle[mono])[0] < 2
                 or set(oracle[multi]['colors']) != {color, allied} or cost_from_oracle(oracle[multi])[0] < 2

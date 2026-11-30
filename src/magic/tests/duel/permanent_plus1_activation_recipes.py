@@ -84,11 +84,11 @@ def spec(declaration, record):
             or v != 'generic_placeholder_then_handler' for k,v in protocols.items())
             or protocols and (p['casting_x'] != 2 or p['entry'] != 'x' or record['mana_cost'] != '{X}{X}')):
         raise ValueError('reviewed double-X casting input protocol required')
-    payments = source.get('casting_payment_repetitions', {})
-    if (not isinstance(payments,dict) or any(not isinstance(k,str) or k not in variants(p)
-            or type(v) is not int or v != 2 for k,v in payments.items())
-            or payments and (p['entry'] != 'colors' or record['mana_cost'] != '{4}')):
-        raise ValueError('measured duplicated Converge payment input required')
+    funding = source.get('casting_funding_multiplier', {})
+    if (not isinstance(funding,dict) or any(not isinstance(k,str) or k not in variants(p)
+            or type(v) is not int or v != 2 for k,v in funding.items())
+            or funding and (p['entry'] != 'colors' or record['mana_cost'] != '{4}')):
+        raise ValueError('reviewed surplus Converge funding required')
     ui = params['interface']
     if set(ui) != {'dialogs','sacrifice_choices','casting_colors','converge_colors','intent','unavailable'}:
         raise ValueError('complete scoped input interface required')
@@ -220,8 +220,8 @@ def expand(name, csvid, declaration, p, selected, registry, oracle):
 
         def cast_permanent(ref,vector,chosen_x=None,colors=False):
             e=entities[ref];who=e['player']
-            repetitions=pins()['sources'][name].get('casting_payment_repetitions',{}).get(variant,1) if ref=='source' else 1
-            seq=[step('set_mana',player=who,color=c,value=v*repetitions) for c,v in enumerate(vector)]
+            funding=pins()['sources'][name].get('casting_funding_multiplier',{}).get(variant,1) if ref=='source' else 1
+            seq=[step('set_mana',player=who,color=c,value=v*funding) for c,v in enumerate(vector)]
             # An independently scoped legacy input annotation supplies the
             # generic dispatch placeholder. The subsequent handler receives
             # the declared game X; Oracle cost and entry calculations above
@@ -229,11 +229,11 @@ def expand(name, csvid, declaration, p, selected, registry, oracle):
             if (ref=='source' and variant in pins()['sources'][name].get('casting_protocols',{})):
                 seq.append(step('choose_x',player=who,value=0))
             if chosen_x is not None:seq.append(step('choose_x',player=who,value=chosen_x))
-            if colors and who==0:seq.extend(step('choose_mana',player=who,color=c) for _payment in range(repetitions) for c in range(1,6) for _ in range(vector[c]))
-            seq += [step('cast',ref=ref,value=1),step('assert_stack',value=1),step('resolve'),step('refresh'),step('assert_choices_consumed'),step('assert_mana_total',player=who,value=sum(vector)*(repetitions-1))]
-            # Excess funding permits the actual second charge to finish, but
-            # the correct one-payment receipt deliberately exposes that bug.
-            if repetitions>1:seq.extend(step('assert_mana',player=who,color=c,value=v*(repetitions-1)) for c,v in enumerate(vector))
+            if colors:seq.extend(step('choose_mana',player=who,color=c) for c in range(1,6) for _ in range(vector[c]))
+            seq += [step('cast',ref=ref,value=1),step('assert_stack',value=1),step('resolve'),step('refresh'),step('assert_choices_consumed'),step('assert_mana_total',player=who,value=sum(vector)*(funding-1))]
+            # Surplus funding exposes an accidental second charge while the
+            # expected payment remains exactly the printed cost.
+            if funding>1:seq.extend(step('assert_mana',player=who,color=c,value=v*(funding-1)) for c,v in enumerate(vector))
             hands[who].remove(e['name']);e['alive']=True;return seq
 
         if p['scope']=='mixed':

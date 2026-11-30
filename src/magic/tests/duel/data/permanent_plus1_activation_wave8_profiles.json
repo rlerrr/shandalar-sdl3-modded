@@ -253,7 +253,7 @@
         }
       },
       "input_source": "src/manalinkeh/cards/commander_2016.c",
-      "casting_payment_repetitions": {
+      "casting_funding_multiplier": {
         "value_0": 2,
         "payment_0": 2,
         "offturn_0": 2,

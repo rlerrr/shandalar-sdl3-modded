@@ -1,8 +1,19 @@
 #include "manalink.h"
+#ifdef MANALINKEH_STATIC
+#include "magic/src/manalink_runtime.h"
+#endif
 
 // Global functions
 static int num_colors_paid(int player, int card, event_t event)
 {
+#ifdef MANALINKEH_STATIC
+  /* Native casting already pays the complete cost and records each payment
+   * in its spell frame, including X and nested mana-source activations. */
+  if (event == EVENT_CAST_SPELL && affect_me(player, card)
+      && !is_token(player, card))
+    return duel_spell_mana_colors_paid(player, card);
+  return 0;
+#else
   /* TENTATIVE_mana_paid_for_spell[] at 0x55CEF0 (an int array) doesn't seem to always be set, and charge_spell_cost() (0x402680) sometimes overwrites
    * mana_paid[] by calling charge_mana() more than once.  The right numbers can probably be pulled from the TENTATIVE_mana_spent[] stack, but that's
    * significantly more work.  For now, charge the mana ourselves. */
@@ -30,6 +41,7 @@ static int num_colors_paid(int player, int card, event_t event)
 	}
 
   return 0;
+#endif
 }
 
 void store_num_colors_paid_in_info_slot(int player, int card, event_t event)

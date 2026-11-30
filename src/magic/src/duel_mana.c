@@ -670,6 +670,25 @@ int record_paid_mana(int color, int amount)
     return 0;
 }
 
+int duel_spell_mana_colors_paid(int player, int card)
+{
+  /* Each nested mana activation has its own record. Only the source spell's
+   * active payment frame belongs to Converge/Sunburst. Completed casts and
+   * earlier spells must never contribute their colors. */
+  if (player < 0 || player > 1 || card < 0 || card >= 151 ||
+      g_mana_payment_record_depth <= 0 || g_stack_size <= 0)
+    return 0;
+  int top = g_stack_size - 1;
+  if (global_stack_cards[top].player != player || global_stack_cards[top].card != card ||
+      (((unsigned)g_stack_data[top] >> 16) & 255) != EVENT_RESOLVE_SPELL)
+    return 0;
+  int colors = 0;
+  for (int color = COLOR_BLACK; color <= COLOR_WHITE; ++color)
+    if (g_recorded_mana_payments[g_mana_payment_record_depth - 1][color] > 0)
+      ++colors;
+  return colors;
+}
+
 // FUNCTION: MAGIC 0x00435cdd
 // FUNCTION: SHANDALAR 0x004171b7
 int end_mana_payment_record(void)
