@@ -3008,6 +3008,10 @@ Creature - Aetherborn Rogue
 |1, Sacrifice an artifact: Put a +1/+1 counter on Syndicate Trafficker. It gains indestructible until end of turn.
 3/1
 */
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_NONE,
+			MANACOST_X(1), 0, NULL, NULL, TYPE_ARTIFACT, NULL, SARV_0);
+	}
 	if( event != EVENT_RESOLVE_ACTIVATION ){
 		return generic_husk(player, card, event, TYPE_ARTIFACT, 1, 1, 0, SP_KEYWORD_INDESTRUCTIBLE);
 	}

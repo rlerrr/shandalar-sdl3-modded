@@ -3795,18 +3795,18 @@ Artifact
 |5, |T: Discard a card at random, then draw two cards. */
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_DISCARD, MANACOST_X(5), 0, NULL, NULL);
+		return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(5), 0, NULL, NULL);
 	}
 
 	if( event == EVENT_ACTIVATE ){
 		charge_mana_for_activated_ability(player, card,  MANACOST_X(5));
 		if( spell_fizzled !=1 ){
 			tap_card(player, card);
-			discard(player, DISC_RANDOM, player);
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
+		discard(player, DISC_RANDOM, player);
 		draw_cards(player, 2);
 	}
 

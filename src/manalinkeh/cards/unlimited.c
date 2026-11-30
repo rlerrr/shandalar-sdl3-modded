@@ -5892,7 +5892,8 @@ Add an amount of |B to your mana pool equal to the sacrificed creature's convert
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return generic_spell(player, card, event, GS_SAC_CREATURE_AS_COST, NULL, NULL, 1, NULL);
+	/* The additional cost was already selected and paid above. */
+	return 0;
 }
 
 /* Shivan Dragon	|4|R|R => fifth_dawn.c:Furnace Whelp

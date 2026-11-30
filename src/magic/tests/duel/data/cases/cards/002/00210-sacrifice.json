@@ -14,7 +14,7 @@
         "receipt": "black_mv",
         "schema": 7,
         "extra_cost_choices": {
-          "0": 1,
+          "0": 0,
           "1": 0
         }
       },
@@ -56,5 +56,5 @@
       ]
     }
   ],
-  "input_presentation_note": "The implemented handler asks the human to select a second sacrifice. Tests supply that actual input while preserving the Oracle expectation that only one creature is sacrificed."
+  "input_presentation_note": "Select only the printed one-creature additional cost. The corrected handler no longer asks for a second sacrifice; all Oracle cost, survivor, zone and mana expectations remain unchanged."
 }
