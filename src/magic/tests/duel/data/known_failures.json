@@ -52620,11 +52620,11 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+146\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+204\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+205\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+264\\s+assert_zone(?=\\s|$)",
@@ -52646,11 +52646,11 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+155\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+213\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+214\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+273\\s+assert_zone(?=\\s|$)",
@@ -52856,12 +52856,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+148\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+178\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+178\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+185\\s+assert_mana(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+207\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+0\\s+CSVID\\s+126\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+208\\s+assert_zone_multiplicity(?=\\s|$)",
@@ -52920,12 +52920,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+157\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+178\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+178\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+191\\s+assert_mana(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+216\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+0\\s+CSVID\\s+126\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+217\\s+assert_zone_multiplicity(?=\\s|$)",
@@ -52984,12 +52984,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+146\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+175\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+175\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -53006,12 +53006,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+155\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+175\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+174\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+175\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -53028,12 +53028,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+146\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+184\\s+assert_mana(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+206\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+0\\s+CSVID\\s+126\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+207\\s+assert_zone_multiplicity(?=\\s|$)",
@@ -53092,12 +53092,12 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+155\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+176\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+177\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+190\\s+assert_mana(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+215\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+0\\s+CSVID\\s+126\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+216\\s+assert_zone_multiplicity(?=\\s|$)",
@@ -53276,14 +53276,14 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+148\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+205\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+206\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+234\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+235\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+234\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+235\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+236\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -53302,14 +53302,14 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+157\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+214\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+215\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+234\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+235\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+234\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+235\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+236\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -53328,14 +53328,14 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+146\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+147\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+203\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+204\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+231\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+232\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+231\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+232\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+233\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -53354,14 +53354,14 @@
       "card": "Ire Shaman",
       "csvid": 14942,
       "oracle_id": "7f691e0d-dac5-4d7e-8727-dd2cab9a7863",
-      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission.",
+      "reason": "Ire Shaman exiles the correct card and gains its Megamorph counter. Its live playable-exile legacy is reidentified as a duplicate Ire Shaman, leaving the exiled card without the printed permission. Re-observed on both engines: update only the old interpreter expression name to its current !!result spelling. The failure kind, assertion count, values, trace steps and other regex terms remain exact. Correct Oracle assertions and case inputs remain unchanged.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+155\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+156\\s+assert_zone_multiplicity(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+212\\s+assert_zone(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+14942\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+213\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+231\\s+can_play_exiled(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_play_exiled\\(s\\.player,s\\.index\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+232\\s+play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+231\\s+can_play_exiled(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!result\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+232\\s+play_exiled(?=\\s|$)",
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+matches\\s+Which\\s+is:\\s+0\\s+1\\s+Expected\\s+one\\s+matching\\s+permanent\\s+for\\s+CSVID\\s+91\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+233\\s+bind_permanent(?=\\s|$)"
       ],
       "pattern_counts": [
@@ -67260,110 +67260,6 @@
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+460\\s+can_activate(?=\\s|$)"
       ],
       "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.WerewolfFaceAbilityRidersRecipe_12107_back_proactive_0": {
-      "kind": "assertion",
-      "assertion_count": 5,
-      "card": "Ulvenwald Mystics",
-      "csvid": 12107,
-      "oracle_id": "4418ff27-57c0-4c94-8aee-6151e4f8b0f9",
-      "reason": "Ulvenwald Primordials can activate its unrestricted {G} regeneration ability during main phase with the required green mana and no pending destruction. Its legacy regeneration helper requires an ongoing regeneration window instead, blocking the actual activation, stack entry and payment.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+508\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+509\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+511\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+516\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+533\\s+assert_mana(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.WerewolfFaceAbilityRidersRecipe_12107_back_proactive_1": {
-      "kind": "assertion",
-      "assertion_count": 5,
-      "card": "Ulvenwald Mystics",
-      "csvid": 12107,
-      "oracle_id": "4418ff27-57c0-4c94-8aee-6151e4f8b0f9",
-      "reason": "Ulvenwald Primordials can activate its unrestricted {G} regeneration ability during main phase with the required green mana and no pending destruction. Its legacy regeneration helper requires an ongoing regeneration window instead, blocking the actual activation, stack entry and payment.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+508\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+509\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+511\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+522\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+539\\s+assert_mana(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.WerewolfFaceAbilityRidersRecipe_12292_once_reset_0": {
-      "kind": "assertion",
-      "assertion_count": 9,
-      "card": "Wolfbitten Captive",
-      "csvid": 12292,
-      "oracle_id": "7f59252f-3a37-4a22-938c-001f3208bd94",
-      "reason": "Krallenhorde Killer paid for its first +4/+4 pump. The ordinary turn advance expires that pump and begins a new opponent turn, where the same instant-speed, once-each-turn ability is again legal. Production cleanup broadcasts with affected seat/card -1/-1 and preserves that context through callbacks. The generic once-per-turn clean-up path checks for the specific affected source before clearing its usage, leaving the second legal activation blocked.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+811\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+812\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+814\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+816\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+819\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+833\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+836\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+6\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+914\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+6\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+915\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.WerewolfFaceAbilityRidersRecipe_12292_once_reset_1": {
-      "kind": "assertion",
-      "assertion_count": 9,
-      "card": "Wolfbitten Captive",
-      "csvid": 12292,
-      "oracle_id": "7f59252f-3a37-4a22-938c-001f3208bd94",
-      "reason": "Krallenhorde Killer paid for its first +4/+4 pump. The ordinary turn advance expires that pump and begins a new opponent turn, where the same instant-speed, once-each-turn ability is again legal. Production cleanup broadcasts with affected seat/card -1/-1 and preserves that context through callbacks. The generic once-per-turn clean-up path checks for the specific affected source before clearing its usage, leaving the second legal activation blocked.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+811\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+false\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+812\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+814\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+822\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+825\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+839\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+842\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+6\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+914\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+6\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+915\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
         1
       ]
     },
@@ -127276,7 +127172,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_condition_false_1": {
       "kind": "assertion",
@@ -127292,7 +127201,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(1,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_condition_gained_0": {
       "kind": "assertion",
@@ -127308,7 +127230,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_empty_0": {
       "kind": "assertion",
@@ -127356,7 +127291,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_land_offturn_1": {
       "kind": "assertion",
@@ -127372,7 +127320,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(1,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_land_used_0": {
       "kind": "assertion",
@@ -127388,7 +127349,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_land_used_1": {
       "kind": "assertion",
@@ -127404,7 +127378,20 @@
       "pattern_counts": [
         1,
         1
-      ]
+      ],
+      "platform_signatures": {
+        "native": {
+          "kind": "crash",
+          "assertion_count": 0,
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
+          "patterns": [
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(1,\\ \\-1\\)$"
+          ],
+          "pattern_counts": [
+            1
+          ]
+        }
+      }
     },
     "Behavior.HideawayLandPlayPermissionsRecipe_9174_source_lost_0": {
       "card": "Howltooth Hollow",
@@ -127428,15 +127415,11 @@
         "native": {
           "kind": "crash",
           "assertion_count": 0,
-          "reason": "Actual real land entry created the source-linked Hideaway exile; paid Unbender Tine untapped it; the condition was true; the printed colored-pip/T ability selected its actual Play mode, spent its fee and left pending stack1. A real mature Dwarven Blastminer then paid2R/T and destroyed the actual nonbasic source in the normal response window. Its already activated ability remains independent of its departed source, with original condition still true and linked Hill Giant still the object the player may play. Human0 explicitly chooses sole original110 if offered, or acknowledges only the exact actual no-card notice. This opt-in input sets no outcome and forces no absent picker. Wasm now consumes that actual notice and cleanly settles stack0; physical observations and passed ledgers prove source in owner graveyard, Blastminer tapped, response mana exhausted, original110 still exiled and no110 on battlefield. Two physical zone failures plus fatal unique-permanent bind demonstrate loss of the retained linked permission after legal source removal. lorwyn.c417-437 rereads get_id from the departed parent slot and searches attached exiledby data anew. get_id uses current internal_card_id; departure invalidates it and clears attachments. exiledby documents that display CSVID must be retained after source obliteration and offers a separate detach mechanism, which this callback does not use. Native primary and actual isolated execution instead terminate with SEH0xc0000005 during the same real resolve, with no preceding failed assertion; no precise Native fault instruction or portable-crash equivalence is claimed. The ordinary Wasm result and Native exception are distinct current-platform observations on identical legal bodies. Nothing after the fatal missing bind, including later creature characteristics, is claimed executed.",
+          "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
           "patterns": [
-            "(?m)^\\[\\ RUN\\ \\ \\ \\ \\ \\ \\]\\ Behavior\\.HideawayLandPlayPermissionsRecipe_9174_source_lost_0\\r?$",
-            "(?m)^CASE:\\ HideawayLandPlayPermissionsRecipe_9174_source_lost_0\\ CARD:\\ Howltooth\\ Hollow\\ ORACLE:\\ 463fc699\\-f4fc\\-4112\\-a6b3\\-6dcb642203e6\\ FIXTURE:\\ empty_main\\ SEED:\\ 9028\\r?$",
-            "(?m)^unknown file: error: SEH exception with code 0xc0000005 thrown in the test body\\.\\r?$"
+            "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
           ],
           "pattern_counts": [
-            1,
-            1,
             1
           ]
         }
@@ -137193,463 +137176,197 @@
       "oracle_id": "2c09ca09-8e62-4fe3-9b3d-61573dd2ffbc",
       "handler": "manalinkeh_card_gemhide_sliver"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_at_one_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_decline_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_at_one_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_free_creature_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_combat_floor_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_free_land_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_combat_floor_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_free_spell_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_exact_one_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_mana_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_exact_one_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_mana_1": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(1,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_floor_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_offturn_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_floor_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_replay_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_cast_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_short_library_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_cast_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_target_lost_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_choice_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_wrong_color_mana_0": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+125\\s+assert_matching_permanents(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(0,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_choice_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+    "Behavior.HideawayLandPlayPermissionsRecipe_9174_wrong_color_mana_1": {
+      "kind": "crash",
+      "assertion_count": 0,
+      "card": "Howltooth Hollow",
+      "csvid": 9174,
+      "oracle_id": "463fc699-f4fc-4112-a6b3-6dcb642203e6",
+      "handler": "manalinkeh_card_howltooth_hollow",
+      "reason": "Howltooth Hollow exits through the engine bad-parameter guard for get_card_instance(player, -1) before its Hideaway action completes. The identical fatal error reproduces on the preceding and fixed engines with the same generated plan. This unrelated Hideaway engine error masks later activation or permission outcomes; all correct Oracle assertions and test choices remain intact.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+125\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_lethal_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+235\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+236\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_lethal_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+235\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+236\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_life_loss_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_life_loss_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_nonlethal_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_nonlethal_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_offturn_reveal_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+209\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+210\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_offturn_reveal_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+209\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+210\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_other_player_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_other_player_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_ready_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_ready_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_replay_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_replay_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_short_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_short_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_source_absent_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_source_absent_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_wrong_color_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.MorphBattlefieldRidersRecipe_8554_wrong_color_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Fortune Thief",
-      "csvid": 8554,
-      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
-      "handler": "manalinkeh_card_fortune_thief",
-      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
-      ]
-    },
-    "Behavior.RegenerationLandAndGrantsRecipe_4062_skeleton_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Spawning Pool",
-      "csvid": 4062,
-      "oracle_id": "f3bf22cf-0a6f-4fb6-ba82-63ce290308d6",
-      "handler": "manalinkeh_card_spawning_pool",
-      "reason": "Animated Spawning Pool misses Death Baron's Skeleton bonus: its observed power and toughness remain 1/1 instead of the correct 2/2. The printed animation grants Skeleton and the actual controlled Baron buffs Skeletons. This separate animation/type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+114\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+115\\s+assert_card(?=\\s|$)"
-      ]
-    },
-    "Behavior.RegenerationLandAndGrantsRecipe_4062_skeleton_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Spawning Pool",
-      "csvid": 4062,
-      "oracle_id": "f3bf22cf-0a6f-4fb6-ba82-63ce290308d6",
-      "handler": "manalinkeh_card_spawning_pool",
-      "reason": "Animated Spawning Pool misses Death Baron's Skeleton bonus: its observed power and toughness remain 1/1 instead of the correct 2/2. The printed animation grants Skeleton and the actual controlled Baron buffs Skeletons. This separate animation/type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+114\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+115\\s+assert_card(?=\\s|$)"
-      ]
+        "(?m)^DUEL_ENGINE_ERROR:\\ bad\\ parameters:\\ get_card_instance\\(1,\\ \\-1\\)$"
+      ],
+      "pattern_counts": [
+        1
+      ],
+      "platform": "native"
     }
   }
 }

@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../base_characteristics.h"
 
 // Functions
 
@@ -3388,7 +3389,7 @@ static int ixidron_legacy(int player, int card, event_t event){
 
 		int p = instance->damage_target_player;
 		int c = instance->damage_target_card;
-		if( event == EVENT_CHANGE_TYPE && affect_me(p, c) ){
+		if( event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(p, c) ){
 			if( instance->dummy3 > 0 ){
 				event_result = instance->dummy3;
 			}

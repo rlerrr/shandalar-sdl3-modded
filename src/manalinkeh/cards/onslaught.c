@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../base_characteristics.h"
 
 static int false_cure_legacy(int player, int card, event_t event);
 
@@ -393,6 +394,7 @@ void turn_face_down(int player, int card){
 		 * may temporarily be a creature type that doesn't have morph. */
 		instance->regen_status |= KEYWORD_RECALC_SET_COLOR;
 		instance->backup_internal_card_id = instance->internal_card_id = instance->targets[12].card;
+		reset_subtypes_from_instance(instance, instance->internal_card_id);
 		get_abilities(player, card, EVENT_SET_COLOR, -1);
 	}
 }
@@ -472,7 +474,7 @@ int casting_permanent_with_morph(int player, int card, event_t event)
 
 int can_exist_while_face_down(int player, int card, event_t event)
 {
-	if (event == EVENT_CHANGE_TYPE && affect_me(player, card)){
+	if (event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(player, card)){
 		card_instance_t* inst = get_card_instance(player, card);
 		if (inst->targets[12].card != -1){
 			event_result = inst->targets[12].card;
@@ -488,7 +490,7 @@ int morph(int player, int card, event_t event, int colorless, int black, int blu
 	}
 
 	// show the face down creature when we are morphed
-	if (event == EVENT_CHANGE_TYPE && affect_me(player, card)){
+	if (event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(player, card)){
 		card_instance_t* instance = get_card_instance(player, card);
 		if (instance->targets[12].card != -1){
 			event_result = instance->targets[12].card;
@@ -529,9 +531,27 @@ void double_faced_card(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( instance->targets[12].card > 0 && event == EVENT_CHANGE_TYPE && affect_me(player, card) ){
-		event_result = instance->targets[12].card;
-		instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE|KEYWORD_RECALC_ABILITIES;
+	if (instance->targets[12].card > 0 && affect_me(player, card)){
+		int animated_land = (instance->token_status & STATUS_ANIMATED) &&
+			(cards_data[instance->original_internal_card_id].type & TYPE_LAND);
+		if (event == EVENT_CHANGE_BASE_CHARACTERISTICS && !animated_land){
+			event_result = instance->targets[12].card;
+		} else if (event == EVENT_CHANGE_TYPE && animated_land){
+			// These legacy manlands use a second face to encode a layer-four
+			// animation. Replace creature types while retaining land types.
+			event_result = instance->targets[12].card;
+			card_ptr_t* face = cards_ptr[cards_data[event_result].id];
+			int first = 1;
+			for (int i = 0; i < 7; ++i){
+				subtype_t st = face->types[i];
+				if (st >= SUBTYPE_MIN_CREATURE_SUBTYPE && st <= SUBTYPE_MAX_CREATURE_SUBTYPE){
+					if (first) force_a_subtype(player, card, st);
+					else add_a_subtype(player, card, st);
+					first = 0;
+				}
+			}
+			instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE|KEYWORD_RECALC_ABILITIES;
+		}
 	}
 	if (event == EVENT_CAN_SKIP_TURN){
 	   instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE|KEYWORD_RECALC_ABILITIES;

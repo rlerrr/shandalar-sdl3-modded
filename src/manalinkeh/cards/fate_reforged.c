@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../base_characteristics.h"
 static int wotft_1(int,int,event_t);
 static int wotft_2(int,int,event_t);
 
@@ -75,9 +76,12 @@ static int manifest_legacy(int player, int card, event_t event){
 		if( instance->dummy3 > 0 ){
 			if( instance->targets[1].player != 66 ){
 				get_card_instance(instance->damage_target_player, instance->damage_target_card)->internal_card_id = instance->dummy3;
+				if (event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(instance->damage_target_player, instance->damage_target_card)){
+					event_result = instance->dummy3;
+				}
 			}
 			else{
-				if( event == EVENT_CHANGE_TYPE && affect_me(instance->damage_target_player, instance->damage_target_card) &&
+				if( event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(instance->damage_target_player, instance->damage_target_card) &&
 					check_special_flags2(instance->damage_target_player, instance->damage_target_card, SF2_FACE_DOWN_DUE_TO_MANIFEST)
 				  ){
 					event_result = instance->dummy3;

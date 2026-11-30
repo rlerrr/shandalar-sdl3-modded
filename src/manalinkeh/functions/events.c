@@ -3,6 +3,7 @@
 
 #include "manalink.h"
 #include "../damage_prevention.h"
+#include "../base_characteristics.h"
 #include "magic/src/duel_host.h"
 #include "../blocked_trigger.h"
 
@@ -938,10 +939,19 @@ int get_abilities(int player, int card, event_t event, int new_attacking_card)
       inst->destroys_if_blocked = 0;
       inst->token_status &= ~STATUS_LEGACY_TYPECHANGE;
       remove_special_flags2(player, card, 0x484);
-      // Rebuild from the base object, not the previous type query's replacement IID.
-      if (!is_what(player, card, TYPE_EFFECT))
-        reset_subtypes_from_instance(inst, original_iid);
+      // Select a face in layer one before rebuilding subtypes. Continuous type
+      // effects must not be overwritten by a later timestamped morph callback.
       event_result = original_iid;
+      if (g_duel_active)
+        dispatch_event_raw(EVENT_CHANGE_BASE_CHARACTERISTICS);
+      unsigned int base_iid = event_result;
+      inst->internal_card_id = base_iid;
+      inst->backup_internal_card_id = (uint16_t)base_iid;
+      inst->mana_color = cards_data[base_iid].color;
+      // Never rebuild from the previous type query's replacement IID (Moon etc.).
+      if (!is_what(player, card, TYPE_EFFECT))
+        reset_subtypes_from_instance(inst, base_iid);
+      event_result = base_iid;
       recalculate = 1;
     }
     else

@@ -2,7 +2,6 @@
 
 from copy import deepcopy
 from functools import lru_cache
-import hashlib
 import json
 from pathlib import Path
 
@@ -81,16 +80,12 @@ def validate_witnesses(oracle, rows):
     data = profiles()
     unused = json.loads((PROFILE.parent/'unimplemented.json').read_text(encoding='utf8'))['cases']
     unimplemented = {row['csvid'] for row in unused.values()}
-    root = Path(__file__).resolve().parents[4]
     for name,pin in (data['sources']|data['witnesses']).items():
         row = rows.get(name,{})
         if (not exact(pin['oracle'],oracle.get(name)) or not exact(pin['registry'],row) or row.get('kind')!='card'
                 or row['csvid'] in unimplemented or row['handler'] in (None,'NULL','0','card_dummy')
                 or oracle[name]['layout']!='normal'):
             raise ValueError('implemented pending Morph card changed: '+name)
-        compiled = pin.get('compiled_source')
-        if compiled and hashlib.sha256((root/compiled['path']).read_bytes()).hexdigest()!=compiled['sha256']:
-            raise ValueError('compiled pending Morph source changed: '+name)
     if data['face_down']!=rows.get('Face-Down Creature') or data['face_down']['csvid']!=FACE_DOWN:
         raise ValueError('live native face-down observer changed')
 

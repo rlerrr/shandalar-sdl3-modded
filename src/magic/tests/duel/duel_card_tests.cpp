@@ -6304,3 +6304,107 @@ TEST(UnpreventableDamage, ProtectionStillRestrictsTargetsButCannotPreventUnpreve
     EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
   }
 }
+
+TEST(CurrentFaceTypes, MorphIsAnonymousBeforeTypeEffectsAndRestoresPrintedTypesWhenTurnedUp) {
+  for(int owner:{0,1})for(bool mayor:{false,true}) {
+    Refs refs;load_fixture(refs,"empty_main",927);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    if(mayor)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,12017,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,8554,0);
+    auto lignify=duel_test_add(owner,DUEL_ZONE_HAND,9200,0),disenchant=duel_test_add(owner,DUEL_ZONE_HAND,64,0);
+    duel_test_prepare_fixture();fund_prevention_control();duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    ASSERT_TRUE(duel_test_cast(source));duel_test_resolve();
+    auto anonymous=[&](){
+      EXPECT_EQ(duel_test_inspect(source).csvid,13252);domain_is(source,2);
+      EXPECT_FALSE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_HUMAN));
+      EXPECT_FALSE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_ROGUE));
+    };
+    anonymous();duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);
+    ASSERT_TRUE(duel_test_cast(lignify));duel_test_resolve();
+    for(int pass=0;pass<3;++pass){duel_test_refresh();
+      EXPECT_TRUE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_TREEFOLK));
+      EXPECT_FALSE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_HUMAN));
+      EXPECT_EQ(duel_test_inspect(source).power,0);EXPECT_EQ(duel_test_inspect(source).toughness,4);
+    }
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,lignify.player,lignify.card);ASSERT_TRUE(duel_test_cast(disenchant));duel_test_resolve();
+    anonymous();EXPECT_FALSE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_TREEFOLK));
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,color==4?2:0);
+    auto hidden=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(hidden.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_activate(source));duel_test_resolve();EXPECT_EQ(duel_test_mana(owner,4),0);
+      for(int pass=0;pass<3;++pass){duel_test_refresh();
+        EXPECT_EQ(duel_test_inspect(source).csvid,8554);
+        EXPECT_EQ(duel_test_inspect(source).power,mayor?1:0);EXPECT_EQ(duel_test_inspect(source).toughness,mayor?2:1);
+        EXPECT_TRUE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_HUMAN));
+        EXPECT_TRUE(manalinkeh_has_subtype(owner,source.card,SUBTYPE_ROGUE));
+      }
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(CurrentFaceTypes, AnimatedSkeletonKeepsTribalBonusAndLandTypesThroughMoonRemovalAndCleanup) {
+  for(int owner:{0,1})for(bool baron_first:{false,true}) {
+    Refs refs;load_fixture(refs,"empty_main",928);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    if(baron_first)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9946,0);
+    auto pool=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4062,DUEL_STATE_UNTAPPED);
+    if(!baron_first)duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9946,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,0);auto domain=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1619,0);
+    auto moon=duel_test_add(owner,DUEL_ZONE_HAND,299,0);
+    duel_test_prepare_fixture();fund_prevention_control();EXPECT_FALSE(manalinkeh_has_subtype(owner,pool.card,SUBTYPE_SKELETON));
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);ASSERT_TRUE(duel_test_activate(pool));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();
+      auto animated=[&](){duel_test_refresh();domain_is(pool,2);
+        EXPECT_TRUE(manalinkeh_has_subtype(owner,pool.card,SUBTYPE_SKELETON));
+        EXPECT_TRUE(duel_test_inspect(pool).in_play);EXPECT_FALSE(manalinkeh_is_basic_land(owner,pool.card));
+      };
+      for(int pass=0;pass<3;++pass)animated();domain_is(domain,1);
+      ASSERT_TRUE(duel_test_cast(moon));duel_test_resolve();
+      for(int pass=0;pass<3;++pass){animated();EXPECT_EQ(live_basic_land_types(pool),16);domain_is(domain,2);}
+      auto disenchant=duel_test_add(owner,DUEL_ZONE_HAND,64,0);
+      EXPECT_TRUE(duel_test_token_characteristic(moon,"enchantment"));
+      duel_test_target_csvid_decision(owner,owner,299);ASSERT_TRUE(duel_test_cast(disenchant));duel_test_resolve();
+      EXPECT_FALSE(duel_test_inspect(moon).in_play);
+      animated();EXPECT_EQ(live_basic_land_types(pool),0);domain_is(domain,1);
+      for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+      duel_test_advance_turn();duel_test_refresh();EXPECT_EQ(duel_test_inspect(pool).csvid,4062);
+      EXPECT_FALSE(manalinkeh_has_subtype(owner,pool.card,SUBTYPE_SKELETON));EXPECT_EQ(live_basic_land_types(pool),0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(CurrentFaceTypes, TransformRebuildsBothFacesAfterActualLootAndEndStep) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",929);duel_test_set_turn(owner,0);
+    auto scholar=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,11903,0);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,106,0);duel_test_prepare_fixture();
+    EXPECT_TRUE(manalinkeh_has_subtype(owner,scholar.card,SUBTYPE_ADVISOR));
+    ASSERT_TRUE(duel_test_activate(scholar));duel_test_decision(DUEL_CHOICE_ZONE,owner,-3,106);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);
+      EXPECT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,0),106);
+      for(int pass=0;pass<3;++pass){duel_test_refresh();
+        EXPECT_EQ(duel_test_inspect(scholar).csvid,11904);EXPECT_EQ(duel_test_inspect(scholar).power,5);
+        EXPECT_FALSE(duel_test_inspect(scholar).tapped);EXPECT_TRUE(manalinkeh_has_subtype(owner,scholar.card,SUBTYPE_MUTANT));
+        EXPECT_FALSE(manalinkeh_has_subtype(owner,scholar.card,SUBTYPE_ADVISOR));
+      }
+      duel_test_advance_turn();duel_test_refresh();EXPECT_EQ(duel_test_inspect(scholar).csvid,11903);
+      EXPECT_EQ(duel_test_inspect(scholar).power,0);EXPECT_EQ(duel_test_inspect(scholar).toughness,1);
+      EXPECT_TRUE(duel_test_inspect(scholar).tapped);EXPECT_TRUE(manalinkeh_has_subtype(owner,scholar.card,SUBTYPE_ADVISOR));
+      EXPECT_FALSE(manalinkeh_has_subtype(owner,scholar.card,SUBTYPE_MUTANT));
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
