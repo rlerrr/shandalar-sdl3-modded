@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../cast_untap_trigger.h"
 
 static int effect_tap_when_lose_control(int player, int card, event_t event);
 
@@ -385,36 +386,99 @@ Choose one -
   return 0;
 }
 
+/* A selected spell trigger gets a separate ordinary effect as its stack
+   source. This preserves its announced target through nested casts, source
+   removal and countering without borrowing the artifact's mutable targets. */
+static int talisman_untap_trigger(int player, int card, event_t event);
+
+static void talisman_remember_source(card_instance_t *pending)
+{
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c){
+      card_instance_t *source = in_play(p, c);
+      if (source && source->timestamp == pending->targets[2].player){
+        pending->targets[1].player = p;
+        pending->targets[1].card = c;
+        pending->targets[2].card = get_protections_from(p, c);
+        return;
+      }
+    }
+}
+
+static void talisman_target_definition(int player, int card, target_definition_t *td)
+{
+  default_target_definition(player, card, td, TYPE_PERMANENT);
+  td->illegal_abilities = get_card_instance(player, card)->targets[2].card;
+  td->allow_cancel = 0;
+}
+
+int manalinkeh_prepare_cast_untap_trigger(int player, int card)
+{
+  if (trigger_condition != TRIGGER_SPELL_CAST || !in_play(player, card))
+    return card;
+  switch (get_id(player, card)){
+    case CARD_ID_HEMATITE_TALISMAN: case CARD_ID_LAPIS_LAZULI_TALISMAN:
+    case CARD_ID_MALACHITE_TALISMAN: case CARD_ID_NACRE_TALISMAN:
+    case CARD_ID_ONYX_TALISMAN: break;
+    default: return card;
+  }
+  card_instance_t *source = get_card_instance(player, card);
+  // The selected artifact has been processed for this cast. A nested cast can
+  // still trigger it normally through dispatch_trigger_impl's saved flags.
+  source->state |= STATE_PROCESSING;
+  int effect = create_legacy_effect(player, card, talisman_untap_trigger);
+  if (effect < 0) return -1;
+  card_instance_t *pending = get_card_instance(player, effect);
+  pending->dummy3 = source->internal_card_id;
+  pending->targets[1].player = player;
+  pending->targets[1].card = card;
+  pending->targets[2].player = source->timestamp;
+  pending->targets[2].card = get_protections_from(player, card);
+  pending->targets[3].card = 0;
+  pending->targets[4].player = g_nested_trigger_depth;
+  target_definition_t td;
+  talisman_target_definition(player, effect, &td);
+  if (!can_target(&td) || !new_pick_target(&td, "TARGET_PERMANENT", 0, 0)){
+    kill_card(player, effect, KILL_EXILE);
+    return -1;
+  }
+  pending->targets[3].player = get_card_instance(pending->targets[0].player,
+                                               pending->targets[0].card)->timestamp;
+  return effect;
+}
+
+static int talisman_untap_trigger(int player, int card, event_t event)
+{
+  card_instance_t *pending = get_card_instance(player, card);
+  if (event == EVENT_STATIC_EFFECTS || trigger_condition == TRIGGER_LEAVE_PLAY)
+    talisman_remember_source(pending);
+  if (event == EVENT_RESOLVE_TRIGGER && !pending->targets[3].card){
+    pending->targets[3].card = 1;
+    talisman_remember_source(pending);
+    target_definition_t td;
+    talisman_target_definition(player, card, &td);
+    if (validate_target(player, card, &td, 0) &&
+        get_card_instance(pending->targets[0].player, pending->targets[0].card)->timestamp == pending->targets[3].player &&
+        do_dialog(player, player, card, -1, -1, "Pay {3}\nPass", has_mana(player, COLOR_COLORLESS, 3) ? 0 : 1) == 0 &&
+        charge_mana_while_resolving(player, card, event, player, COLOR_COLORLESS, 3))
+      untap_card(pending->targets[0].player, pending->targets[0].card);
+    kill_card(player, card, KILL_EXILE);
+  } else if (event == EVENT_CLEANUP ||
+             (event == EVENT_END_TRIGGER && trigger_condition == TRIGGER_SPELL_CAST &&
+              reason_for_trigger_controller == player &&
+              pending->targets[4].player == g_nested_trigger_depth))
+    kill_card(player, card, KILL_EXILE);
+  return 0;
+}
+
 static int talisman(int player, int card, event_t event, int color)
 {
-  if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) &&
-      reason_for_trigger_controller == player)
-  {
+  if (event == EVENT_TRIGGER && trigger_condition == TRIGGER_SPELL_CAST &&
+      affect_me(player, card) && reason_for_trigger_controller == player){
     test_definition_t test;
     default_test_definition(&test, TYPE_ANY);
     test.color = get_sleighted_color_test(player, card, 1 << color);
-    sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_NONE, &test, player, card);
-  }
-  if (event == EVENT_SPA)
-  {
-    target_definition_t td;
-    default_target_definition(player, card, &td, TYPE_PERMANENT);
-    if (player == AI && IS_AI(player))
-    {
-      td.required_state |= TARGET_STATE_TAPPED;
-      td.allowed_controller = player;
-    }
-    char buffer[100], color_text[100];
-    scnprintf(buffer, 100, "Select target %s permanent.",
-              get_color_text(player, color_text, 1 << color));
-    if (can_target(&td) &&
-        charge_mana_while_resolving(player, card, event, player, COLOR_COLORLESS, 3) &&
-        new_pick_target(&td, buffer, 0, GS_LITERAL_PROMPT))
-    {
-      card_instance_t *instance = get_card_instance(player, card);
-      untap_card(instance->targets[0].player, instance->targets[0].card);
-      instance->number_of_targets = 0;
-    }
+    sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_NONE, &test, player, card);
   }
   return 0;
 }

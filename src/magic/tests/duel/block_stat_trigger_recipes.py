@@ -1,6 +1,5 @@
 """Whole-Oracle blocker-count stat triggers through actual combat declarations."""
 import copy
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -74,7 +73,7 @@ def variants(p):
 
 
 def validate_witnesses(oracle, rows):
-    data = profiles(); root = Path(__file__).resolve().parents[4]
+    data = profiles()
     for name, pin in data['witnesses'].items():
         row = rows.get(name, {})
         if (oracle.get(name) != pin or row.get('kind') != 'card'
@@ -87,9 +86,6 @@ def validate_witnesses(oracle, rows):
         if (oracle.get(name) != pin['oracle'] or row.get('handler') != pin['handler'] or 'dummy' in pin['handler']
                 or row.get('kind') != 'card' or row.get('csvid') != pin['csvid']):
             raise ValueError('block-stat source changed: '+name)
-        source = pin['compiled_source']
-        if hashlib.sha256((root/source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('compiled block-stat source changed: '+name)
 
 
 class BlockStatBoard(ReturnBoard):

@@ -562,7 +562,7 @@
   "presentations": {
     "Hematite Talisman": {
       "handler": "manalinkeh_card_hematite_talisman",
-      "acceptance": "payment_then_target"
+      "acceptance": "target_then_optional_payment"
     },
     "Mirran Spy": {
       "handler": "manalinkeh_card_mirran_spy",
@@ -574,19 +574,19 @@
     },
     "Lapis Lazuli Talisman": {
       "handler": "manalinkeh_card_lapis_lazuli_talisman",
-      "acceptance": "payment_then_target"
+      "acceptance": "target_then_optional_payment"
     },
     "Malachite Talisman": {
       "handler": "manalinkeh_card_malachite_talisman",
-      "acceptance": "payment_then_target"
+      "acceptance": "target_then_optional_payment"
     },
     "Nacre Talisman": {
       "handler": "manalinkeh_card_nacre_talisman",
-      "acceptance": "payment_then_target"
+      "acceptance": "target_then_optional_payment"
     },
     "Onyx Talisman": {
       "handler": "manalinkeh_card_onyx_talisman",
-      "acceptance": "payment_then_target"
+      "acceptance": "target_then_optional_payment"
     }
   }
 }

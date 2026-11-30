@@ -108,7 +108,7 @@ def validate_witnesses(o,rows):
             oracle_keywords(o[name])
     for name,ui in data['presentations'].items():
         p=classify(o[name])
-        expected='payment_then_target' if p['trigger_cost'] else 'optional_trigger_then_target' if p['recipient']=='creature' else 'optional_trigger'
+        expected='target_then_optional_payment' if p['trigger_cost'] else 'optional_trigger_then_target' if p['recipient']=='creature' else 'optional_trigger'
         if name not in data['sources'] or not p['optional'] or ui['acceptance']!=expected or rows[name]['handler']!=ui['handler']:raise ValueError('untap input presentation changed')
 
 
@@ -201,10 +201,14 @@ class UntapLedger:
         for source in ('source','copy'):
             if source not in self.e or not self.e[source]['alive']:continue
             if self.p['trigger_cost']:
-                if self.mode=='decline' or self.mana[self.owner][0]<self.p['trigger_mana'][0]:
-                    if self.owner==0:self.step('choose_cancel_mana',player=self.owner);planned+=1
-                    continue
-                self.spend(self.owner,self.p['trigger_mana'])
+                target=self.target();e=self.e[target]
+                if not e['alive']:raise ValueError('Oracle-legal untap target required')
+                self.step('choose_target',player=self.owner,ref=target)
+                pay=self.mode!='decline' and self.mana[self.owner][0]>=self.p['trigger_mana'][0]
+                self.step('choose_dialog',player=self.owner,value=0 if pay else 1);planned+=2
+                if pay:
+                    self.spend(self.owner,self.p['trigger_mana']);e['tapped']=False
+                continue
             elif self.p['optional'] and self.owner==0:
                 if self.mode=='decline':continue
                 self.step('choose_trigger_source',player=self.owner,ref=source);planned+=1

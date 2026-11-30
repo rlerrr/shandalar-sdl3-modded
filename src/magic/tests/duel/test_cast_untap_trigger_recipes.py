@@ -34,13 +34,18 @@ class CastUntapTriggerTest(unittest.TestCase):
             for n in ('Mirran Spy','Nettle Sentinel','Paradox Engine','Traxos, Scourge of Kroog'):
                 c=self.case(n,f'opponent_cast_{owner}');self.assertEqual(self.tapped(c,'source'),int(n!='Mirran Spy'))
                 self.assertFalse(any(s['op'].startswith('choose_') for s in c['steps']))
-    def test_paid_choice_has_no_outer_optional_offer_and_actual_cancel(self):
+    def test_target_precedes_optional_payment_including_decline_and_unaffordable(self):
         c=self.case('Hematite Talisman','exact_trigger_payment_0')
         self.assertFalse(any(s['op']=='choose_trigger_source' for s in c['steps']))
         self.assertEqual(self.final(c,'assert_mana_total',player=0),0);self.assertEqual(self.tapped(c,'own_creature'),0)
         for v in ('decline_0','trigger_unaffordable_0','witness_payment_0'):
-            c=self.case('Hematite Talisman',v);self.assertIn(dict(op='choose_cancel_mana',player=0),c['steps'])
-            self.assertEqual(self.tapped(c,'own_creature'),1);self.assertFalse(any(s['op']=='choose_target' for s in c['steps']))
+            c=self.case('Hematite Talisman',v)
+            self.assertIn(dict(op='choose_dialog',player=0,value=1),c['steps'])
+            self.assertEqual(self.tapped(c,'own_creature'),1)
+            target=next(i for i,s in enumerate(c['steps']) if s['op']=='choose_target')
+            payment=next(i for i,s in enumerate(c['steps']) if s['op']=='choose_dialog')
+            self.assertLess(target,payment)
+            self.assertFalse(any(s['op']=='choose_cancel_mana' for s in c['steps']))
         c=self.case('Hematite Talisman','decline_0');self.assertEqual(self.tapped(c,'payment_land'),0)
         self.assertFalse(any(x.get('state') for x in c['setup'] if x['ref'] in ('source','own_artifact','payment_land')))
     def test_any_target_categories_are_oracle_legal_and_constrained(self):
@@ -114,9 +119,9 @@ class CastUntapTriggerTest(unittest.TestCase):
     def test_ai_unfunded_optional_fee_has_no_partial_mana_activation_available(self):
         c=self.case('Hematite Talisman','witness_payment_1');self.assertEqual(self.tapped(c,'own_artifact'),1)
         self.assertEqual(self.final(c,'assert_mana_total',player=1),0);self.assertEqual(self.tapped(c,'own_creature'),1)
-        self.assertFalse(any(s['op'].startswith('choose_') for s in c['steps']))
+        self.assertIn(dict(op='choose_dialog',player=1,value=1),c['steps'])
         c=self.case('Hematite Talisman','witness_payment_0');self.assertEqual(self.tapped(c,'own_artifact'),0)
-        self.assertIn(dict(op='choose_cancel_mana',player=0),c['steps'])
+        self.assertIn(dict(op='choose_dialog',player=0,value=1),c['steps'])
     def test_absent_late_and_countered_spell_use_zone_receipts(self):
         for n in f.pins()['sources']:
             c=self.case(n,'source_removed_before_0');self.assertFalse(any(s['op']=='assert_card' and s.get('ref')=='source' for s in c['steps']))

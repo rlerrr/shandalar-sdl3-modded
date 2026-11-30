@@ -6,6 +6,7 @@
 #include "../base_characteristics.h"
 #include "magic/src/duel_host.h"
 #include "../blocked_trigger.h"
+#include "../cast_untap_trigger.h"
 
 /* October 2022 DWARF globals, original events.c:786-787; DLL .data contains 1. */
 int raw_base_pt = 1;              /* 0x02721d64 */
@@ -592,6 +593,9 @@ int dispatch_xtrigger2(int player, xtrigger_t xtrig, const char *prompt, int TEN
 // Fixes a bug in the exe.  Do not call directly.
 void resolve_trigger(int player, int card, int TENTATIVE_reason_for_trigger_controller)
 {
+  card = manalinkeh_prepare_cast_untap_trigger(player, card);
+  if (card < 0)
+    return;
   if (!manalinkeh_prepare_blocked_trigger(player, card))
     return;
   if ((uint8_t)trace_mode & 2)
@@ -766,6 +770,13 @@ void resolve_trigger(int player, int card, int TENTATIVE_reason_for_trigger_cont
   }
   else
   {
+    /* A countered trigger has finished without running its callback. Retire
+       its stack entry now, while leaving any underlying spell untouched. */
+    if ((source->state & 0x40000000U) && stack_size > 0 &&
+        stack_cards[stack_size - 1].player == player &&
+        stack_cards[stack_size - 1].card == card &&
+        stack_data[stack_size - 1].generating_event == EVENT_RESOLVE_TRIGGER)
+      obliterate_top_card_of_stack();
     trigger_cause = saved_cause;
     xtrigger_impl_value_dont_use_directly = saved_xtrigger;
     source->state &= ~(STATE_IS_TRIGGERING | 0x40000000U);

@@ -26,12 +26,6 @@
         "scryfall_uri": "https://scryfall.com/card/all/66a/balduvian-war-makers?utm_source=api"
       },
       "handler": "manalinkeh_card_balduvian_war_makers",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/alliances.c",
-        "line": 426,
-        "symbol": "card_balduvian_war_makers",
-        "sha256": "4d2791f016e09bfaea017421bbc397ec702ccac538500ea1311f62a1edb35d47"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 1,
@@ -68,12 +62,6 @@
         "scryfall_uri": "https://scryfall.com/card/tsb/76/craw-giant?utm_source=api"
       },
       "handler": "manalinkeh_card_craw_giant",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "line": 1655,
-        "symbol": "card_craw_giant",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 2,
@@ -107,12 +95,6 @@
         "scryfall_uri": "https://scryfall.com/card/mir/320/teekas-dragon?utm_source=api"
       },
       "handler": "manalinkeh_card_teekas_dragon",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/mirage.c",
-        "line": 5393,
-        "symbol": "card_teekas_dragon",
-        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 4,
@@ -147,12 +129,6 @@
         "scryfall_uri": "https://scryfall.com/card/10e/260/elvish-berserker?utm_source=api"
       },
       "handler": "manalinkeh_card_elvish_berserker",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/exodus.c",
-        "line": 511,
-        "symbol": "card_elvish_berserker",
-        "sha256": "665aed18fbbf2ac5663eaa599626c0f0bb1c8f2ee90d4a97a295dbbe0f6ed527"
-      },
       "params": {
         "basis": "per_blocker",
         "power": 1,
@@ -183,12 +159,6 @@
         "scryfall_uri": "https://scryfall.com/card/vma/217/jungle-wurm?utm_source=api"
       },
       "handler": "manalinkeh_card_jungle_wurm",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/mirage.c",
-        "line": 3458,
-        "symbol": "card_jungle_wurm",
-        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
-      },
       "params": {
         "basis": "beyond_first",
         "power": -1,
@@ -219,12 +189,6 @@
         "scryfall_uri": "https://scryfall.com/card/me2/168/johtull-wurm?utm_source=api"
       },
       "handler": "manalinkeh_card_johtull_wurm",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/ice_age.c",
-        "line": 5939,
-        "symbol": "card_johtull_wurm",
-        "sha256": "91423745e010334b252c03fe07f2ed144040400dac9fb38417f766ce7c1b4c7c"
-      },
       "params": {
         "basis": "beyond_first",
         "power": -2,
@@ -257,12 +221,6 @@
         "scryfall_uri": "https://scryfall.com/card/tpr/213/spined-sliver?utm_source=api"
       },
       "handler": "manalinkeh_card_spined_sliver",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/stronghold.c",
-        "line": 2949,
-        "symbol": "card_spined_sliver",
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
-      },
       "params": {
         "basis": "per_blocker",
         "power": 1,
@@ -289,12 +247,6 @@
         "scryfall_uri": "https://scryfall.com/card/inv/312/sparring-golem?utm_source=api"
       },
       "handler": "manalinkeh_card_elvish_berserker",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/exodus.c",
-        "line": 511,
-        "symbol": "card_elvish_berserker",
-        "sha256": "665aed18fbbf2ac5663eaa599626c0f0bb1c8f2ee90d4a97a295dbbe0f6ed527"
-      },
       "params": {
         "basis": "per_blocker",
         "power": 1,
@@ -327,12 +279,6 @@
         "scryfall_uri": "https://scryfall.com/card/me3/101/frost-giant?utm_source=api"
       },
       "handler": "manalinkeh_card_craw_giant",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "line": 1655,
-        "symbol": "card_craw_giant",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 2,
@@ -369,12 +315,6 @@
         "scryfall_uri": "https://scryfall.com/card/me3/152/hunding-gjornersen?utm_source=api"
       },
       "handler": "manalinkeh_card_hunding_gjornersen",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "line": 3750,
-        "symbol": "card_hunding_gjornersen",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 1,
@@ -411,12 +351,6 @@
         "scryfall_uri": "https://scryfall.com/card/me3/161/marhault-elsdragon?utm_source=api"
       },
       "handler": "manalinkeh_card_hunding_gjornersen",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "line": 3750,
-        "symbol": "card_hunding_gjornersen",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 1,
@@ -451,12 +385,6 @@
         "scryfall_uri": "https://scryfall.com/card/5ed/344/wolverine-pack?utm_source=api"
       },
       "handler": "manalinkeh_card_craw_giant",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "line": 1655,
-        "symbol": "card_craw_giant",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
-      },
       "params": {
         "basis": "beyond_first",
         "power": 2,
@@ -489,12 +417,6 @@
         "scryfall_uri": "https://scryfall.com/card/me1/116/chub-toad?utm_source=api"
       },
       "handler": "manalinkeh_card_chub_toad",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/ice_age.c",
-        "line": 2263,
-        "symbol": "card_chub_toad",
-        "sha256": "91423745e010334b252c03fe07f2ed144040400dac9fb38417f766ce7c1b4c7c"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "both",
@@ -528,12 +450,6 @@
         "scryfall_uri": "https://scryfall.com/card/10e/206/goblin-elite-infantry?utm_source=api"
       },
       "handler": "manalinkeh_card_goblin_elite_infantry",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/mirage.c",
-        "line": 2670,
-        "symbol": "card_goblin_elite_infantry",
-        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "both",
@@ -567,12 +483,6 @@
         "scryfall_uri": "https://scryfall.com/card/wth/97/dwarven-berserker?utm_source=api"
       },
       "handler": "manalinkeh_card_dwarven_berserker",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/weatherlight.c",
-        "line": 1654,
-        "symbol": "card_dwarven_berserker",
-        "sha256": "7002a4fbb7fccd4891416d593caa50bcf3bf225a36c4d4ef90930f27eb0b0937"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "attacking",
@@ -608,12 +518,6 @@
         "scryfall_uri": "https://scryfall.com/card/hml/94/root-spider?utm_source=api"
       },
       "handler": "manalinkeh_card_root_spider",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/homelands.c",
-        "line": 3173,
-        "symbol": "card_root_spider",
-        "sha256": "c871ee10198ca612944b15cc0a9d04177636918efa2f679a148ca386f975474b"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -649,12 +553,6 @@
         "scryfall_uri": "https://scryfall.com/card/8ed/253/giant-badger?utm_source=api"
       },
       "handler": "manalinkeh_card_giant_badger",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/promo.c",
-        "line": 605,
-        "symbol": "card_giant_badger",
-        "sha256": "95999259dac0848eb867e2893a5881a90793ecd339dadde0670de819d7c943c6"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -690,12 +588,6 @@
         "scryfall_uri": "https://scryfall.com/card/ddu/9/ezuris-archers?utm_source=api"
       },
       "handler": "manalinkeh_card_ezuris_archers",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 3276,
-        "symbol": "card_ezuris_archers",
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -731,12 +623,6 @@
         "scryfall_uri": "https://scryfall.com/card/me1/92/dwarven-soldier?utm_source=api"
       },
       "handler": "manalinkeh_card_dwarven_soldier",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/fallen_empires.c",
-        "line": 2174,
-        "symbol": "card_dwarven_soldier",
-        "sha256": "b403432aa2cf2a755d4546f6b21f923798d44d02fb9c89dfdb008173b22fd9e3"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "both",
@@ -770,12 +656,6 @@
         "scryfall_uri": "https://scryfall.com/card/hml/16/serra-inquisitors?utm_source=api"
       },
       "handler": "manalinkeh_card_serra_inquisitors",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/homelands.c",
-        "line": 3489,
-        "symbol": "card_serra_inquisitors",
-        "sha256": "c871ee10198ca612944b15cc0a9d04177636918efa2f679a148ca386f975474b"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "both",
@@ -809,12 +689,6 @@
         "scryfall_uri": "https://scryfall.com/card/p02/142/razorclaw-bear?utm_source=api"
       },
       "handler": "manalinkeh_card_ichorclaw_myr",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 1749,
-        "symbol": "card_ichorclaw_myr",
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "attacking",
@@ -848,12 +722,6 @@
         "scryfall_uri": "https://scryfall.com/card/me3/133/slashing-tiger?utm_source=api"
       },
       "handler": "manalinkeh_card_ichorclaw_myr",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 1749,
-        "symbol": "card_ichorclaw_myr",
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "attacking",
@@ -887,12 +755,6 @@
         "scryfall_uri": "https://scryfall.com/card/mmq/272/snorting-gahr?utm_source=api"
       },
       "handler": "manalinkeh_card_ichorclaw_myr",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 1749,
-        "symbol": "card_ichorclaw_myr",
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "attacking",
@@ -926,12 +788,6 @@
         "scryfall_uri": "https://scryfall.com/card/xln/186/deeproot-warrior?utm_source=api"
       },
       "handler": "manalinkeh_card_norwood_warrior",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 4485,
-        "symbol": "card_norwood_warrior",
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "attacking",
@@ -965,12 +821,6 @@
         "scryfall_uri": "https://scryfall.com/card/bbd/104/royal-trooper?utm_source=api"
       },
       "handler": "manalinkeh_card_giant_badger",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/promo.c",
-        "line": 605,
-        "symbol": "card_giant_badger",
-        "sha256": "95999259dac0848eb867e2893a5881a90793ecd339dadde0670de819d7c943c6"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -1004,12 +854,6 @@
         "scryfall_uri": "https://scryfall.com/card/hml/87a/folk-of-an-havva?utm_source=api"
       },
       "handler": "manalinkeh_card_folk_of_an_havva",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/homelands.c",
-        "line": 1853,
-        "symbol": "card_folk_of_an_havva",
-        "sha256": "c871ee10198ca612944b15cc0a9d04177636918efa2f679a148ca386f975474b"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -1045,12 +889,6 @@
         "scryfall_uri": "https://scryfall.com/card/m20/184/netcaster-spider?utm_source=api"
       },
       "handler": "manalinkeh_card_netcaster_spider",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/m15.c",
-        "line": 3973,
-        "symbol": "card_netcaster_spider",
-        "sha256": "fd80394f9a136e6d5db4610715e46fe20761cbe9986e6db967ffdcd078d48d52"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -1088,12 +926,6 @@
         "scryfall_uri": "https://scryfall.com/card/me2/189/woolly-spider?utm_source=api"
       },
       "handler": "manalinkeh_card_woolly_spider",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/ice_age.c",
-        "line": 11201,
-        "symbol": "card_woolly_spider",
-        "sha256": "91423745e010334b252c03fe07f2ed144040400dac9fb38417f766ce7c1b4c7c"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",
@@ -1131,12 +963,6 @@
         "scryfall_uri": "https://scryfall.com/card/hml/12/rashka-the-slayer?utm_source=api"
       },
       "handler": "manalinkeh_card_rashka_the_slayer",
-      "compiled_source": {
-        "path": "src/manalinkeh/cards/homelands.c",
-        "line": 3007,
-        "symbol": "card_rashka_the_slayer",
-        "sha256": "c871ee10198ca612944b15cc0a9d04177636918efa2f679a148ca386f975474b"
-      },
       "params": {
         "mechanism": "fixed_predicate",
         "role": "defending",

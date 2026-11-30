@@ -4419,16 +4419,16 @@ int card_paradox_engine(int player, int card, event_t event)
    * Legendary Artifact
    * Whenever you cast a spell, untap all nonland permanents you control. */
 
-  test_definition_t this_test;
-
   check_legend_rule(player, card, event);
   sp_ability_trigger(player, event, 2, TYPE_ANY, NULL, player, card);
   if (event != EVENT_SPA)
   {
     return 0;
   }
-  default_test_definition(&this_test, 0x146);
-  new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
+  for (int c = 0; c < active_cards_count[player]; ++c)
+    if (in_play(player, c) && is_what(player, c, TYPE_PERMANENT) &&
+        !is_what(player, c, TYPE_LAND))
+      untap_card(player, c);
   return 0;
 }
 

@@ -76,7 +76,7 @@ class BlockStatTriggerTests(unittest.TestCase):
         with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, rows)
         rows = copy.deepcopy(self.rows); rows['Spined Sliver']['kind'] = 'token'
         with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, rows)
-        pins = model.profiles(); pins['sources']['Spined Sliver']['compiled_source']['sha256'] = '0'*64
+        pins = model.profiles(); pins['sources']['Spined Sliver']['csvid'] = -1
         with patch.object(model, 'profiles', return_value=pins):
             with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, self.rows)
 

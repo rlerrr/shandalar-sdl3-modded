@@ -6487,3 +6487,116 @@ TEST(CustomEffectIdentity, FaceUpPumpIsAnEffectAndSurvivesItsCreatureLeaving) {
     }
   }
 }
+
+TEST(CastUntapTriggers, AllTalismanColorsAcceptAnyCasterAndAnyTargetAndAllowFundedDecline) {
+  struct ColorCase {int source,spell,color,generic;};
+  const ColorCase cases[]={{1966,10423,4,1},{2013,3732,2,1},{2026,106,3,1},{2047,10469,5,1},{2053,214,1,2}};
+  for(auto row:cases)for(int owner:{0,1})for(int caster:{0,1})for(bool enemy:{false,true})
+    for(bool tapped:{false,true})for(bool pay:{false,true}) {
+    SCOPED_TRACE(testing::Message()<<row.source<<" owner="<<owner<<" caster="<<caster<<" enemy="<<enemy<<" tapped="<<tapped<<" pay="<<pay);
+    Refs refs;load_fixture(refs,"empty_main",932);duel_test_set_turn(caster,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,row.source,0);
+    auto target=duel_test_add(enemy?1-owner:owner,DUEL_ZONE_BATTLEFIELD,106,tapped?DUEL_STATE_TAPPED:0);
+    auto spell=duel_test_add(caster,DUEL_ZONE_HAND,row.spell,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(owner,0,3+(caster==owner?row.generic:0));
+    if(caster!=owner)duel_test_set_mana(caster,0,row.generic);
+    duel_test_set_mana(caster,row.color,1);ASSERT_TRUE(duel_test_cast(spell));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,target.player,target.card);duel_test_decision(DUEL_CHOICE_DIALOG,owner,pay?0:1,-1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_announce_spell(spell));EXPECT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_inspect(target).tapped,tapped&&!pay);EXPECT_EQ(duel_test_mana(owner,0),pay?0:3);
+      duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(CastUntapTriggers, AnnouncedTargetRespondsNormallyAndPaymentWaitsForResolution) {
+  for(int owner:{0,1})for(int response:{0,1,2}) {
+    Refs refs;load_fixture(refs,"empty_main",933);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1966,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto witness=duel_test_add(owner,DUEL_ZONE_HAND,10423,0);
+    int response_id=response==0?260:response==1?64:16692;
+    duel_test_add(1-owner,DUEL_ZONE_HAND,response_id,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(owner,0,4);duel_test_set_mana(owner,4,1);
+    duel_test_set_mana(1-owner,0,1);duel_test_set_mana(1-owner,2,2);duel_test_set_mana(1-owner,5,1);
+    ASSERT_TRUE(duel_test_cast(witness));duel_test_decision(DUEL_CHOICE_TARGET,owner,target.player,target.card);
+    duel_test_spell_response_decision(1-owner,response_id);
+    if(response<2)duel_test_decision(DUEL_CHOICE_TARGET,1-owner,owner,response==0?target.card:source.card);
+    if(response==1)duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_announce_spell(witness));EXPECT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_inspect(target).in_play,response!=0);
+      if(response!=0)EXPECT_EQ(duel_test_inspect(target).tapped,response==2);
+      EXPECT_EQ(duel_test_inspect(source).in_play,response!=1);
+      EXPECT_EQ(duel_test_mana(owner,0),response==1?0:3);
+      duel_test_resolve();EXPECT_TRUE(duel_test_inspect(witness).in_play);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(CastUntapTriggers, NestedMatchingCastKeepsTheTwoAnnouncedTargetsSeparate) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",934);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1966,0);
+    auto first=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto second=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto witness=duel_test_add(owner,DUEL_ZONE_HAND,10423,0);duel_test_add(owner,DUEL_ZONE_HAND,145,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(owner,0,7);duel_test_set_mana(owner,4,2);ASSERT_TRUE(duel_test_cast(witness));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,first.player,first.card);
+    duel_test_spell_response_decision(owner,145);duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,second.player,second.card);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_announce_spell(witness));EXPECT_EQ(duel_test_stack_size(),1);
+      EXPECT_FALSE(duel_test_inspect(first).tapped);EXPECT_FALSE(duel_test_inspect(second).tapped);
+      EXPECT_EQ(duel_test_life(1-owner),17);EXPECT_EQ(duel_test_mana(owner,0),0);EXPECT_EQ(duel_test_mana(owner,4),0);
+      duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(CastUntapTriggers, ParadoxEngineExcludesLandArtifactsAndLandCreaturesAndUsesOnlyItsControllersCasts) {
+  for(int owner:{0,1})for(int caster:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",935);duel_test_set_turn(caster,0);
+    auto engine=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,16763,DUEL_STATE_TAPPED);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,DUEL_STATE_TAPPED);
+    auto ring=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,230,DUEL_STATE_TAPPED);
+    auto seal=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4755,DUEL_STATE_TAPPED);
+    auto walker=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,16315,DUEL_STATE_TAPPED);
+    auto forest=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,DUEL_STATE_TAPPED);
+    auto arbor=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,8916,DUEL_STATE_TAPPED);
+    auto seat=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1216,DUEL_STATE_TAPPED);
+    auto opposing=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,230,DUEL_STATE_TAPPED);
+    auto spell=duel_test_add(caster,DUEL_ZONE_HAND,2537,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_set_mana(caster,0,2);ASSERT_TRUE(duel_test_cast(spell));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_announce_spell(spell));EXPECT_EQ(duel_test_stack_size(),1);
+      for(auto permanent:{engine,bear,ring,seal,walker})EXPECT_EQ(duel_test_inspect(permanent).tapped,caster!=owner);
+      for(auto land:{forest,arbor,seat})EXPECT_TRUE(duel_test_inspect(land).tapped);
+      EXPECT_TRUE(duel_test_inspect(opposing).tapped);duel_test_resolve();EXPECT_TRUE(duel_test_inspect(spell).tapped);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
