@@ -402,7 +402,8 @@ Builder's Blessing	|3|W
 Enchantment
 Untapped creatures you control get +0/+2. */
 
-	if( event == EVENT_TOUGHNESS && affected_card_controller == player && ! is_humiliated(player, card, AL_STATIC) ){
+	if( event == EVENT_TOUGHNESS && in_play(player, card) && affected_card_controller == player &&
+		in_play(affected_card_controller, affected_card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( ! is_tapped(affected_card_controller, affected_card) ){
 			event_result+=2;
 		}

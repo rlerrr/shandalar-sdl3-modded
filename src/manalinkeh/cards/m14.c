@@ -369,7 +369,8 @@ int card_path_of_bravery(int player, int card, event_t event)
    // As long as your life total is greater than or equal to your starting life total, creatures you control get +1/+1.
 
 	if (event == EVENT_RESOLVE_SPELL){ get_card_instance(player, card)->targets[9].player = get_starting_life_total(player); }
-	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affected_card_controller == player &&
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) &&
+		affected_card_controller == player && in_play(affected_card_controller, affected_card) &&
 		life[player] >= get_card_instance(player, card)->targets[9].player && !is_humiliated(player, card, AL_STATIC)){ event_result += 1; }
 	store_attackers(player, card, event, 0, player, -1, NULL);
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);

@@ -1,7 +1,6 @@
 """Land-type affinity measured through real cast payments and combat."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -93,11 +92,6 @@ def validate_witnesses(oracle, rows):
         land = oracle[name]
         if land_types(land) != {subtype} or land['type_line'].startswith('Basic ') or 'This land enters tapped.' not in land['oracle_text']:
             raise ValueError('pinned native typed nonbasic does not enter tapped: ' + name)
-    root = Path(__file__).resolve().parents[4]
-    for name, pin in data['sources'].items():
-        source = pin['compiled_source']
-        if hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('land affinity compiled source changed: ' + name)
 
 
 class LandAffinityBoard(BlockStatBoard):

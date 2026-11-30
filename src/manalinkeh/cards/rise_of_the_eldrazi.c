@@ -2017,7 +2017,9 @@ Enchantment
 Creatures with flying get +2/+0.
 Creatures without flying get -2/-0. */
 
-	if( event == EVENT_POWER && is_what(affected_card_controller, affected_card, TYPE_CREATURE) && ! is_humiliated(player, card, AL_STATIC) ){
+	if( event == EVENT_POWER && in_play(player, card) && affected_card_controller >= 0 && affected_card >= 0 &&
+		in_play(affected_card_controller, affected_card) && is_what(affected_card_controller, affected_card, TYPE_CREATURE) &&
+		! is_humiliated(player, card, AL_STATIC) ){
 		if( check_for_ability(affected_card_controller, affected_card, KEYWORD_FLYING) ){
 			event_result+=2;
 		}

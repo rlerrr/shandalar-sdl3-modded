@@ -2985,7 +2985,8 @@ int card_master_of_etherium(int player, int card, event_t event)
 		if (affected_card == card){
 			set_characteristic_pt(count_permanents_by_type(player, TYPE_ARTIFACT));
 		}
-		else if (is_what(affected_card_controller, affected_card, TYPE_ARTIFACT) && !is_humiliated(player, card, AL_STATIC)){
+		else if (in_play(player, card) && in_play(affected_card_controller, affected_card) &&
+			 is_what(affected_card_controller, affected_card, TYPE_ARTIFACT) && !is_humiliated(player, card, AL_STATIC)){
 			event_result += 1;
 		}
 	}

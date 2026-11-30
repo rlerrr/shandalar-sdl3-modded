@@ -1149,34 +1149,24 @@ int card_coastal_piracy(int player, int card, event_t event){
 	return global_enchantment(player, card, event);
 }
 
-int card_common_cause(int player, int card, event_t event ){
+int card_common_cause(int player, int card, event_t event){
   /* Common Cause |2|W
    * Enchantment
    * Nonartifact creatures get +2/+2 as long as they all share a color. */
 
-	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( !is_what(affected_card_controller, affected_card, TYPE_ARTIFACT) ){
-			int color_mask = 0;
-			CYCLE_ALL_CARDS(p, c, 	{
-										if( in_play(p, c) && is_what(p, c, TYPE_CREATURE) && ! is_what(p, c, TYPE_ARTIFACT) ){
-											int this_color = get_color(p, c);
-											if( this_color == 0 ){
-												return 0;
-											}
-											if( color_mask == 0 ){
-												color_mask = this_color;
-											}
-											if( !( this_color & color_mask) ){
-												return 0;
-											}
-										}
-									};
-			);
-			event_result+=2;
-		}
-	}
-
-	return global_enchantment(player, card, event);
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) &&
+      !is_humiliated(player, card, AL_STATIC) && affected_card_controller >= 0 && affected_card >= 0 &&
+      in_play(affected_card_controller, affected_card) && !is_what(affected_card_controller, affected_card, TYPE_ARTIFACT)){
+    int color_mask = COLOR_TEST_ANY_COLORED;
+    CYCLE_ALL_CARDS(p, c, {
+      if (in_play(p, c) && is_what(p, c, TYPE_CREATURE) && !is_what(p, c, TYPE_ARTIFACT)){
+        color_mask &= get_color(p, c);
+        if (!color_mask){ return 0; }
+      }
+    });
+    event_result += 2;
+  }
+  return global_enchantment(player, card, event);
 }
 
 int card_crackdown(int player, int card, event_t event ){

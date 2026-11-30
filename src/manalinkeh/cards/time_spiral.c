@@ -6395,7 +6395,7 @@ Flying
 Other creatures you control with flying get +0/+1.
 |T: Other creatures you control with flying get +1/+0 until end of turn. */
 
-	if( event == EVENT_TOUGHNESS && affected_card_controller == player && affected_card != card && ! is_humiliated(player, card, AL_STATIC) &&
+	if( event == EVENT_TOUGHNESS && in_play(player, card) && affected_card_controller == player && affected_card != card && ! is_humiliated(player, card, AL_STATIC) &&
 		in_play(affected_card_controller, affected_card) && check_for_ability(affected_card_controller, affected_card, KEYWORD_FLYING) )
 	{
 		event_result++;

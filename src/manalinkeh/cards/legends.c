@@ -659,7 +659,8 @@ Enchantment
 Creatures you control get +1/+1 as long as you control no nonartifact, non|Swhite creatures. */
 
 	if( ! is_humiliated(player, card, AL_STATIC) ){
-		if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affected_card_controller == player ){
+		if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) &&
+			affected_card_controller == player && in_play(affected_card_controller, affected_card) ){
 			int i;
 			for(i=0; i<active_cards_count[player]; i++){
 				if( in_play(player, i) && is_what(player, i, TYPE_CREATURE) ){

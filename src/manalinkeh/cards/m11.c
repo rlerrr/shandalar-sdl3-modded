@@ -2480,7 +2480,8 @@ int card_leyline_of_vitality(int player, int card, event_t event)
   }
 
   int suppressed = is_humiliated(player, card, AL_STATIC);
-  if (event == EVENT_TOUGHNESS && !suppressed && affected_card_controller == player)
+  if (event == EVENT_TOUGHNESS && in_play(player, card) && !suppressed &&
+      affected_card_controller == player && in_play(affected_card_controller, affected_card))
     ++event_result;
   return global_enchantment(player, card, event);
 }

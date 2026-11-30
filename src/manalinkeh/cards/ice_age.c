@@ -10926,10 +10926,12 @@ int card_vibrating_sphere(int player, int card, event_t event){
 	 * As long as it's not your turn, creatures you control get -0/-2. */
 
 	if( ! is_humiliated(player, card, AL_STATIC) ){
-		if( event == EVENT_POWER && affected_card_controller == player && current_turn == player ){
+		if( event == EVENT_POWER && in_play(player, card) && affected_card_controller == player &&
+			in_play(affected_card_controller, affected_card) && current_turn == player ){
 			event_result+=2;
 		}
-		if( event == EVENT_TOUGHNESS && affected_card_controller == player && current_turn != player ){
+		if( event == EVENT_TOUGHNESS && in_play(player, card) && affected_card_controller == player &&
+			in_play(affected_card_controller, affected_card) && current_turn != player ){
 			event_result-=2;
 		}
 	}

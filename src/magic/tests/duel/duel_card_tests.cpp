@@ -5704,3 +5704,67 @@ TEST(StormGraveyardTargets, ReapingTracksTheSelectedPhysicalCardAcrossReordering
     resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
   }
 }
+
+struct StaticBonusProfile { int source, power, toughness; bool both_players; };
+static const StaticBonusProfile static_bonus_profiles[] = {
+  {564,1,1,false}, {10010,1,1,false}, {12321,0,2,false}, {8676,0,1,false},
+  {2146,2,0,false}, {11142,0,1,false}, {13321,1,1,false}, {10939,2,0,true}
+};
+TEST(StaticContinuous, PendingSourcesDoNotBuffOtherCreaturesAndResolvedSourcesDo) {
+  for(int owner:{0,1})for(auto profile:static_bonus_profiles)for(bool tapped:{false,true})for(bool low_life:{false,true}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" source="<<profile.source<<" tapped="<<tapped<<" low_life="<<low_life);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto own=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,6964,tapped?DUEL_STATE_TAPPED:0);
+    auto other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6964,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,profile.source,0);
+    auto removal=duel_test_add(owner,DUEL_ZONE_HAND,profile.source==8676?240:64,0);
+    duel_test_prepare_fixture();duel_test_set_life(owner,low_life?19:20);
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,20);
+    auto base=[&](){for(auto target:{own,other}){EXPECT_EQ(duel_test_inspect(target).power,2);EXPECT_EQ(duel_test_inspect(target).toughness,4);}};
+    base();if(profile.source==10010){EXPECT_EQ(duel_test_base_power(owner,10010),1);EXPECT_EQ(duel_test_base_toughness(owner,10010),1);}
+    ASSERT_TRUE(duel_test_cast(source));base();
+    if(profile.source==10010){EXPECT_EQ(duel_test_base_power(owner,10010),1);EXPECT_EQ(duel_test_base_toughness(owner,10010),1);}
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto resolve=[&](){
+      duel_test_resolve();int power=profile.power,toughness=profile.toughness;
+      if((profile.source==12321&&tapped)||(profile.source==13321&&low_life))power=toughness=0;
+      EXPECT_EQ(duel_test_inspect(own).power,2+power);EXPECT_EQ(duel_test_inspect(own).toughness,4+toughness);
+      EXPECT_EQ(duel_test_inspect(other).power,2+(profile.both_players?profile.power:0));
+      EXPECT_EQ(duel_test_inspect(other).toughness,4+(profile.both_players?profile.toughness:0));
+      if(profile.source==10010){EXPECT_EQ(duel_test_inspect(source).power,2);EXPECT_EQ(duel_test_inspect(source).toughness,2);}
+      if(profile.source==2146){duel_test_set_turn(1-owner,0);EXPECT_EQ(duel_test_inspect(own).power,2);EXPECT_EQ(duel_test_inspect(own).toughness,2);}
+      duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(removal));duel_test_resolve();base();
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(StaticContinuous, CommonCauseUsesOneGlobalColorAcrossBothControllersAndExcludesArtifacts) {
+  for(int owner:{0,1}) {
+    int order[]={0,1,2};do {
+      SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" order="<<order[0]<<order[1]<<order[2]);
+      Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+      const int guild_ids[]={7779,7952,8065};DuelTestRef guilds[3];
+      for(int i=0;i<3;++i)guilds[order[i]]=duel_test_add(i%2?1-owner:owner,DUEL_ZONE_BATTLEFIELD,guild_ids[order[i]],0);
+      auto artifact=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6964,0);
+      auto cause=duel_test_add(owner,DUEL_ZONE_HAND,4434,0);auto removal=duel_test_add(owner,DUEL_ZONE_HAND,240,0);
+      auto colorless=duel_test_add(owner,DUEL_ZONE_HAND,15439,0);duel_test_prepare_fixture();
+      for(int color=0;color<6;++color)duel_test_set_mana(owner,color,20);
+      ASSERT_TRUE(duel_test_cast(cause));duel_test_resolve();
+      for(auto creature:guilds){EXPECT_EQ(duel_test_inspect(creature).power,2);EXPECT_EQ(duel_test_inspect(creature).toughness,2);}
+      EXPECT_EQ(duel_test_inspect(artifact).power,2);EXPECT_EQ(duel_test_inspect(artifact).toughness,4);
+      duel_test_decision(DUEL_CHOICE_TARGET,owner,guilds[0].player,guilds[0].card);ASSERT_TRUE(duel_test_cast(removal));duel_test_resolve();
+      for(int i:{1,2}){EXPECT_EQ(duel_test_inspect(guilds[i]).power,4);EXPECT_EQ(duel_test_inspect(guilds[i]).toughness,4);}
+      EXPECT_EQ(duel_test_inspect(artifact).power,2);EXPECT_EQ(duel_test_inspect(artifact).toughness,4);
+      ASSERT_TRUE(duel_test_cast(colorless));EXPECT_EQ(duel_test_inspect(colorless).power,0);EXPECT_EQ(duel_test_inspect(colorless).toughness,4);
+      for(int i:{1,2})EXPECT_EQ(duel_test_inspect(guilds[i]).power,4);
+      auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+      auto resolve=[&](){duel_test_resolve();
+        for(int i:{1,2}){EXPECT_EQ(duel_test_inspect(guilds[i]).power,2);EXPECT_EQ(duel_test_inspect(guilds[i]).toughness,2);}
+        EXPECT_EQ(duel_test_inspect(colorless).power,0);EXPECT_EQ(duel_test_inspect(colorless).toughness,4);
+        EXPECT_EQ(duel_test_inspect(artifact).power,2);EXPECT_EQ(duel_test_inspect(artifact).toughness,4);
+        EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();};
+      resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
+    } while(std::next_permutation(order,order+3));
+  }
+}
