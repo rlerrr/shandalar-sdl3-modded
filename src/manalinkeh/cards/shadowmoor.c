@@ -1225,6 +1225,7 @@ int card_cinderhaze_wretch(int player, int card, event_t event){
 			spell_fizzled = 1;
 			return 0;
 		}
+		instance->info_slot = choice;
 		if( choice == CHOICE_DISCARD ){
 			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_IN_YOUR_TURN | GAA_UNTAPPED, MANACOST0, 0,
 											&td, "TARGET_PLAYER");

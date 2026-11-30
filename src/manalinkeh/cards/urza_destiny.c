@@ -720,8 +720,12 @@ Creature - Elf Druid 1/1
 |T: Add |G to your mana pool.
 |2, Sacrifice ~: Draw a card. */
 
-	if( ! IS_GAA_EVENT(event) || event == EVENT_CAN_ACTIVATE ){
+	if( ! IS_GAA_EVENT(event) ){
 		return mana_producing_creature(player, card, event, 24, COLOR_GREEN, 1);
+	}
+	if( event == EVENT_CAN_ACTIVATE ){
+		return mana_producing_creature(player, card, event, 24, COLOR_GREEN, 1)
+			|| (!paying_mana() && generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL));
 	}
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -734,13 +738,13 @@ Creature - Elf Druid 1/1
 	if( event == EVENT_ACTIVATE ){
 		int choice = CHOICE_MANA;
 		if( ! paying_mana() &&
-			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_SACRIFICE_ME, MANACOST_X(3), 0, NULL, NULL) )
+			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL) )
 		{
 			choice = CHOICE_DRAW;
 		}
 		if( choice == CHOICE_DRAW && ! IS_AI(player) ){
 			choice = DIALOG(player, card, event, DLG_RANDOM,
-							"Get mana", 1, 1,
+							"Get mana", mana_producing_creature(player, card, EVENT_CAN_ACTIVATE, 24, COLOR_GREEN, 1), 1,
 							"Sac & draw a card", 1, 1);
 			if( ! choice ){
 				spell_fizzled = 1;
@@ -751,11 +755,9 @@ Creature - Elf Druid 1/1
 			return mana_producer(player, card, event);
 		}
 		if( choice == CHOICE_DRAW ){
-			add_state(player, card, STATE_TAPPED);
+			/* The sacrifice ability has no tap cost. */
 			generic_activated_ability(player, card, EVENT_ACTIVATE, GAA_SACRIFICE_ME, MANACOST_X(2), 0, NULL, NULL);
-			if( spell_fizzled == 1 ){
-				remove_state(player, card, STATE_TAPPED);
-			}
+			instance->info_slot = CHOICE_DRAW;
 		}
 	}
 

@@ -4549,6 +4549,7 @@ int card_phyrexias_core(int player, int card, event_t event){
 				remove_state(player, card, STATE_TAPPED);
 				spell_fizzled = 1;
 			}
+			instance->info_slot = CHOICE_GAIN_LIFE;
 		}
 	}
 

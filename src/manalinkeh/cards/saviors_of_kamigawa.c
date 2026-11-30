@@ -2434,6 +2434,10 @@ int card_miren_the_moaning_well(int player, int card, event_t event){
 		}
 	}
 
+	/* Only the mana mode may invoke mana_producer() during activation. */
+	if( event == EVENT_ACTIVATE || event == EVENT_RESOLVE_ACTIVATION ){
+		return 0;
+	}
 	return mana_producer(player, card, event);
 #undef CAN_SAC
 }

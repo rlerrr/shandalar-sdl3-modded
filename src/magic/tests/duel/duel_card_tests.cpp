@@ -1883,12 +1883,8 @@ TEST(ActivationModeIntent, MenusAutomaticValuesAndManaFallbacksStayDistinctAcros
       if(budget) {
         EXPECT_EQ(duel_test_stack_size(),1);EXPECT_EQ(duel_test_mana(owner,0),1);
         EXPECT_FALSE(duel_test_inspect(source).in_play);duel_test_resolve();
-        /* Heart Warden's hardcoded AI path has a separate ordinary draw
-           defect. This guard verifies mode intent/costs, not that defect. */
-        if(owner==0) {
-          EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),1);
-          EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);
-        }
+        EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),1);
+        EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);
       } else {
         EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_mana(owner,3),1);
         EXPECT_TRUE(duel_test_inspect(source).in_play);EXPECT_TRUE(duel_test_inspect(source).tapped);
@@ -6965,6 +6961,114 @@ TEST(PreventionCorrections, BalmCanPrepareAFutureShieldAndCounteringTheAbilityLe
       EXPECT_EQ(duel_test_life(owner),20);EXPECT_EQ(duel_test_life(1-owner),creature?20:counter?14:16);
       if(creature)EXPECT_EQ(duel_test_inspect(victim).damage,counter?6:4);
       EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_GRAVEYARD,1751),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(ModalActivationCorrections, HeartWardenDrawHasNoTapCostAndCostsExactlyTwoMana) {
+  for(int owner:{0,1})for(int state:{0,int(DUEL_STATE_TAPPED),int(DUEL_STATE_SICK),DUEL_STATE_TAPPED|DUEL_STATE_SICK})for(int budget:{1,2}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" state="<<state<<" budget="<<budget);
+    Refs refs;load_fixture(refs,"empty_main",960);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,4138,state);
+    for(int id:{91,106,188})duel_test_add(owner,DUEL_ZONE_LIBRARY,id,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,0,budget);duel_test_refresh();
+    bool payable=budget==2||state==0;
+    EXPECT_EQ(duel_test_can_activate(source)!=0,payable);
+    if(budget==1){EXPECT_TRUE(duel_test_inspect(source).in_play);continue;}
+    duel_test_activation_mode_decision(owner,source,"Sac & draw a card",3,1);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_finish_activation_mode(),1);
+      EXPECT_EQ(duel_test_stack_size(),1);EXPECT_FALSE(duel_test_inspect(source).in_play);
+      EXPECT_EQ(duel_test_mana(owner,0),0);EXPECT_EQ(duel_test_mana(owner,3),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);duel_test_resolve();
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),2);
+      EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_GRAVEYARD,4138),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(ModalActivationCorrections, LandLifeModesSpendThePrintedFeeAndWaitOnTheStack) {
+  for(int owner:{0,1})for(int csvid:{11653,7696})for(bool funded:{false,true}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" csvid="<<csvid<<" funded="<<funded);
+    int fee=csvid==11653?1:3;
+    Refs refs;load_fixture(refs,"empty_main",961);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    auto victim=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid==11653?514:106,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,0,fee-(funded?0:1));duel_test_refresh();
+    duel_test_activation_mode_decision(owner,source,csvid==11653?"Sac artifact & gain life":"Sac and gain life",0,1);
+    if(owner==0)duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,victim.card);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_finish_activation_mode(),funded?1:0);
+      EXPECT_TRUE(duel_test_inspect(source).tapped);EXPECT_EQ(duel_test_life(owner),20);
+      EXPECT_EQ(duel_test_stack_size(),funded?1:0);EXPECT_EQ(duel_test_mana(owner,0),funded?0:fee);
+      EXPECT_EQ(duel_test_inspect(victim).in_play,!funded);duel_test_resolve();
+      EXPECT_EQ(duel_test_life(owner),funded?(csvid==11653?21:22):20);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(ModalActivationCorrections, CounteredNonmanaModesKeepTheirManaTapAndSacrificeCosts) {
+  for(int owner:{0,1})for(int csvid:{11653,7696,4138}) {
+    Refs refs;load_fixture(refs,"empty_main",962);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    auto victim=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid==11653?514:106,0);
+    auto counter=duel_test_add(1-owner,DUEL_ZONE_HAND,16692,0);
+    for(int id:{91,106,188})duel_test_add(owner,DUEL_ZONE_LIBRARY,id,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    int fee=csvid==11653?1:csvid==7696?3:2;
+    duel_test_set_mana(owner,0,fee);duel_test_set_mana(1-owner,0,1);duel_test_set_mana(1-owner,2,2);
+    duel_test_activation_mode_decision(owner,source,csvid==11653?"Sac artifact & gain life":csvid==7696?"Sac and gain life":"Sac & draw a card",csvid==4138?3:0,1);
+    if(csvid!=4138&&owner==0)duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,victim.card);
+    ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_finish_activation_mode(),1);
+    ASSERT_EQ(duel_test_stack_size(),1);EXPECT_EQ(duel_test_mana(owner,0),0);
+    EXPECT_EQ(duel_test_inspect(source).in_play,csvid!=4138);
+    if(csvid!=4138){EXPECT_TRUE(duel_test_inspect(source).tapped);EXPECT_FALSE(duel_test_inspect(victim).in_play);}
+    ASSERT_TRUE(duel_test_can_cast(counter));duel_test_spell_response_decision(1-owner,16692);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();EXPECT_EQ(duel_test_life(owner),20);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),0);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),3);EXPECT_EQ(duel_test_stack_size(),0);
+      EXPECT_EQ(reanimation_zone_copies(1-owner,DUEL_ZONE_GRAVEYARD,16692),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(ModalActivationCorrections, WretchUntapPaysItsCounterBeforeResolutionAndMayBeCountered) {
+  for(int owner:{0,1})for(bool countered:{false,true})for(bool tapped:{false,true}) {
+    Refs refs;load_fixture(refs,"empty_main",963);duel_test_set_turn(1-owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9497,DUEL_STATE_SICK|(tapped?DUEL_STATE_TAPPED:0));
+    auto counter=duel_test_add(1-owner,DUEL_ZONE_HAND,16692,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(1-owner,0,1);duel_test_set_mana(1-owner,2,2);
+    duel_test_activation_mode_decision(owner,source,"Untap Cinderhaze Wretch",0,0);
+    ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_finish_activation_mode(),1);
+    EXPECT_EQ(duel_test_inspect(source).minus1_counters,1);EXPECT_EQ(duel_test_inspect(source).tapped,tapped);
+    ASSERT_EQ(duel_test_stack_size(),1);
+    if(countered){ASSERT_TRUE(duel_test_can_cast(counter));duel_test_spell_response_decision(1-owner,16692);}
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();EXPECT_EQ(duel_test_inspect(source).tapped,tapped&&countered);
+      EXPECT_EQ(duel_test_inspect(source).minus1_counters,1);EXPECT_EQ(duel_test_inspect(source).toughness,1);
       EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
       if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
     }
