@@ -928,7 +928,10 @@ int get_abilities(int player, int card, event_t event, int new_attacking_card)
   case EVENT_CHANGE_TYPE:
     if (inst->internal_card_id == -1)
       event_result = -1;
+    // A custom effect's original IID can identify its source for last-known
+    // information. It must retain its effect identity and callback on refresh.
     else if ((inst->regen_status & KEYWORD_RECALC_CHANGE_TYPE) &&
+             !(cards_data[iid].type & TYPE_EFFECT) &&
              ((int)iid < iid_legacy_data_card || (int)iid > iid_legacy_swap_power_toughness))
     {
       unsigned int original_iid = inst->original_internal_card_id;
