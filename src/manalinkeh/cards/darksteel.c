@@ -1464,12 +1464,12 @@ Creature - Goblin Shaman 2/2
 |T, Sacrifice an artifact: Add |R|R to your mana pool. */
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL,
+		return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED | GAA_MANA_ABILITY, MANACOST0, 0, NULL, NULL,
 																TYPE_ARTIFACT, NULL, 0);
 	}
 
 	if (event == EVENT_ACTIVATE ){
-		generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL,
+		generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED | GAA_MANA_ABILITY, MANACOST0, 0, NULL, NULL,
 														TYPE_ARTIFACT, NULL, 0);
 		if( spell_fizzled != 1 ){
 			produce_mana_tapped(player, card, COLOR_RED, 2);
@@ -1477,7 +1477,7 @@ Creature - Goblin Shaman 2/2
 	}
 
 	if( event == EVENT_COUNT_MANA && affect_me(player, card) ){
-		if( generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL,
+		if( generic_activated_ability_with_sacrifice_as_cost(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_MANA_ABILITY, MANACOST0, 0, NULL, NULL,
 															TYPE_ARTIFACT, NULL, 0) && can_produce_mana(player, card) )
 		{
 			declare_mana_available(player, COLOR_RED, 2);

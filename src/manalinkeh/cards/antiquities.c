@@ -2000,7 +2000,7 @@ int card_priest_of_yawgmoth(int player, int card, event_t event){
    * {T}, Sacrifice an artifact: Add to your mana pool an amount of {B} equal to the sacrificed artifact's converted mana cost. */
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_MANA_ABILITY, MANACOST0, 0, NULL, NULL) ){
 			return can_sacrifice_type_as_cost(player, 1, TYPE_ARTIFACT);
 		}
 	}

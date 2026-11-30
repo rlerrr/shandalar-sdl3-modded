@@ -185,7 +185,7 @@ int card_farrelite_priest(int player, int card, event_t event){
    * {1}: Add {W} to your mana pool. If this ability has been activated four or more times this turn, sacrifice Farrelite Priest
    * 		at the beginning of the next end step. */
 
-	if( event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card) ){
+	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) ){
 		return has_mana_for_activated_ability(player, card, MANACOST_X(1));
 	}
 
@@ -1580,7 +1580,7 @@ Initiates of the Ebon Hand	|B
 Creature - Cleric 1/1
 |1: Add |B to your mana pool. If this ability has been activated four or more times this turn, sacrifice ~ at the beginning of the next end step. */
 
-	if( event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card) ){
+	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) ){
 		return has_mana_for_activated_ability(player, card, MANACOST_X(1));
 	}
 

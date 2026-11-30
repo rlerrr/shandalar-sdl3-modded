@@ -4647,7 +4647,7 @@ Sacrifice a Goblin: Add |R to your mana pool. */
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_PERMANENT);
 		this_test.subtype = SUBTYPE_GOBLIN;
-		if( can_use_activated_abilities(player, card) && new_can_sacrifice_as_cost(player, card, &this_test) ){
+		if( can_produce_mana(player, card) && new_can_sacrifice_as_cost(player, card, &this_test) ){
 			declare_mana_available(player, COLOR_RED, 1);
 		}
 	}
@@ -4661,7 +4661,7 @@ Sacrifice a Goblin: Add |R to your mana pool. */
 	this_test.subtype = SUBTYPE_GOBLIN;
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( can_use_activated_abilities(player, card) ){
+		if( can_produce_mana(player, card) ){
 			return new_can_sacrifice_as_cost(player, card, &this_test);
 		}
 	}

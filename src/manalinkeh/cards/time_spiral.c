@@ -756,13 +756,13 @@ All Slivers have "Sacrifice this permanent: Add |B|B to your mana pool." */
 	new_default_test_definition(&test, TYPE_PERMANENT, "Select a Sliver to sacrifice.");
 	test.subtype = SUBTYPE_SLIVER;
 
-	if( event == EVENT_COUNT_MANA && affect_me(player, card) ){
+	if( event == EVENT_COUNT_MANA && affect_me(player, card) && can_produce_mana(player, card) ){
 		if( new_can_sacrifice_as_cost(player, card, &test) ){
 			declare_mana_available(player, COLOR_BLACK, 2);
 		}
 	}
 
-	if( event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card) && new_can_sacrifice_as_cost(player, card, &test) ){
+	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) && new_can_sacrifice_as_cost(player, card, &test) ){
 		return 1;
 	}
 

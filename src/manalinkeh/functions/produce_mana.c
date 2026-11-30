@@ -2719,7 +2719,7 @@ int permanents_you_control_can_tap_for_mana_all_one_color(int player, int card, 
 int tap_a_permanent_you_control_for_mana(int player, int card, event_t event, type_t type,
                                               int32_t subtype, color_t color, int amount)
 {
-  if (event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card))
+  if (event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card))
   {
     return count_untapped_subtype(player, type, subtype) > 0;
   }
@@ -2764,7 +2764,7 @@ int tap_a_permanent_you_control_for_mana(int player, int card, event_t event, ty
     }
   }
 
-  if (event == EVENT_COUNT_MANA && affect_me(player, card))
+  if (event == EVENT_COUNT_MANA && affect_me(player, card) && can_produce_mana(player, card))
   {
     int count = amount * count_untapped_subtype(player, type, subtype);
     if (count > 0)

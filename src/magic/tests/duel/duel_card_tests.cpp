@@ -7708,3 +7708,103 @@ TEST(ChangelingTypeOrder, KindredChangelingSpellsHaveEveryCreatureTypeInHandAndO
     duel_test_cleanup();expect_creature_types(target,{SUBTYPE_BEAR},false);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+struct RestrictedManaControl { int source,resource,color,amount,fee; bool tap_source,tap_resource,sac_self; };
+static const RestrictedManaControl restricted_mana_controls[] = {
+  {5691,149,3,1,0,false,true,false},{6265,0,4,1,0,false,false,true},
+  {6906,131,4,2,0,true,false,false},{1778,0,5,1,1,false,false,false},
+  {1806,0,1,1,1,false,false,false},{549,131,1,4,0,true,false,false},
+  {8484,0,1,2,0,false,false,true},{5057,106,3,1,0,false,false,false}
+};
+static void restricted_mana_cost_choice(int owner, const RestrictedManaControl& kind, DuelTestRef source, DuelTestRef resource) {
+  if(kind.tap_resource||((kind.resource||kind.sac_self)&&owner==0)) {
+    auto selected=kind.sac_self?source:resource;duel_test_decision(DUEL_CHOICE_TARGET,owner,selected.player,selected.card);
+  }
+  if(kind.source==5057)duel_test_decision(DUEL_CHOICE_COLOR,owner,kind.color,-1);
+}
+TEST(ManaAbilityRestrictions, EachManaAbilityPaysItsCostsAndResolvesImmediatelyUnderDampingMatrix) {
+  for(auto kind:restricted_mana_controls)for(int owner:{0,1}) {
+    SCOPED_TRACE(::testing::Message()<<"source="<<kind.source<<" owner="<<owner);
+    Refs refs;load_fixture(refs,"empty_main",1030);duel_test_set_turn(1-owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.source,0);
+    DuelTestRef resource=kind.resource?duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.resource,0):DuelTestRef{-1,-1};
+    auto matrix=duel_test_add(1-owner,DUEL_ZONE_HAND,6645,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);duel_test_set_mana(1-owner,0,3);
+    ASSERT_TRUE(duel_test_cast(matrix));duel_test_resolve();duel_test_set_turn(owner,0);duel_test_set_mana(owner,0,kind.fee);
+    restricted_mana_cost_choice(owner,kind,source,resource);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_stack_size(),0);
+      for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),c==kind.color?kind.amount:0);
+      EXPECT_EQ(duel_test_inspect(source).in_play,!kind.sac_self);
+      if(!kind.sac_self)EXPECT_EQ(duel_test_inspect(source).tapped,kind.tap_source);
+      if(kind.resource) {
+        EXPECT_EQ(duel_test_inspect(resource).in_play,kind.tap_resource);
+        if(kind.tap_resource)EXPECT_TRUE(duel_test_inspect(resource).tapped);
+      }
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),kind.sac_self||(kind.resource&&!kind.tap_resource)?1:0);
+      EXPECT_TRUE(duel_test_inspect(matrix).in_play);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(ManaAbilityRestrictions, AllAbilityRestrictionsStillBlockManaWithoutSpendingItsCosts) {
+  for(auto kind:restricted_mana_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1031);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.source,0);
+    DuelTestRef resource=kind.resource?duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.resource,0):DuelTestRef{-1,-1};
+    duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6645,0);
+    auto ban=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,kind.source==5057?3018:2444,0);duel_test_prepare_fixture();
+    for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);duel_test_set_mana(owner,0,kind.fee);
+    EXPECT_FALSE(duel_test_activate(source));EXPECT_TRUE(duel_test_inspect(source).in_play);EXPECT_FALSE(duel_test_inspect(source).tapped);
+    if(kind.resource){EXPECT_TRUE(duel_test_inspect(resource).in_play);EXPECT_FALSE(duel_test_inspect(resource).tapped);}
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),0);EXPECT_EQ(duel_test_mana(owner,0),kind.fee);EXPECT_EQ(duel_test_stack_size(),0);
+    duel_test_destroy(ban);duel_test_refresh();restricted_mana_cost_choice(owner,kind,source,resource);ASSERT_TRUE(duel_test_activate(source));
+    EXPECT_EQ(duel_test_mana(owner,kind.color),kind.amount);EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ManaAbilityRestrictions, MatrixStillBlocksOrdinaryAbilitiesAndRemovingItRestoresThem) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1032);duel_test_set_turn(owner,0);
+    auto tome=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,131,0),ring=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,230,0);
+    auto matrix=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6645,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,126,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);duel_test_set_mana(owner,0,4);
+    EXPECT_FALSE(duel_test_activate(tome));EXPECT_FALSE(duel_test_inspect(tome).tapped);EXPECT_EQ(duel_test_mana(owner,0),4);
+    ASSERT_TRUE(duel_test_activate(ring));EXPECT_EQ(duel_test_mana(owner,0),6);EXPECT_EQ(duel_test_stack_size(),0);
+    duel_test_destroy(matrix);duel_test_refresh();ASSERT_TRUE(duel_test_activate(tome));EXPECT_EQ(duel_test_mana(owner,0),2);EXPECT_EQ(duel_test_stack_size(),1);
+    duel_test_resolve();EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),1);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_HAND),1);
+    EXPECT_TRUE(duel_test_inspect(tome).tapped);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ManaAbilityRestrictions, UrzaManaModeRemainsLegalWhileItsLibraryModeIsForbidden) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1033);duel_test_set_turn(owner,0);
+    auto urza=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,20248,0),tome=duel_test_add(owner,DUEL_ZONE_HAND,131,0);
+    duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6645,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,126,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);
+    duel_test_prepare_fixture();
+    // Remove Urza's real entry Construct to isolate the two ability modes.
+    std::vector<DuelTestRef> constructs;
+    for(int i=0;i<duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD);++i) {
+      auto ref=duel_test_permanent_at(owner,i);if(ref.card!=urza.card&&duel_test_token_characteristic(ref,"subtype_Construct"))constructs.push_back(ref);
+    }
+    for(auto ref:constructs)duel_test_destroy(ref);duel_test_refresh();ASSERT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),1);
+    for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);duel_test_set_mana(owner,0,5);
+    EXPECT_FALSE(duel_test_activate(urza));EXPECT_EQ(duel_test_mana(owner,0),5);ASSERT_TRUE(duel_test_cast(tome));duel_test_resolve();
+    if(owner==1)duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,tome.card);ASSERT_TRUE(duel_test_activate(urza));EXPECT_EQ(duel_test_stack_size(),0);
+    EXPECT_EQ(duel_test_mana(owner,0),1);EXPECT_EQ(duel_test_mana(owner,2),1);EXPECT_TRUE(duel_test_inspect(tome).tapped);EXPECT_FALSE(duel_test_inspect(urza).tapped);
+    duel_test_set_mana(owner,0,5);EXPECT_FALSE(duel_test_activate(urza));EXPECT_EQ(duel_test_mana(owner,0),5);
+    EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ManaAbilityRestrictions, TheManaExemptionDoesNotWaivePaymentOrSacrificeResources) {
+  for(int owner:{0,1})for(int source_id:{1778,1806,6906,549}) {
+    Refs refs;load_fixture(refs,"empty_main",1034);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,source_id,0);duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6645,0);
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    EXPECT_FALSE(duel_test_activate(source));EXPECT_FALSE(duel_test_inspect(source).tapped);EXPECT_TRUE(duel_test_inspect(source).in_play);
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_GRAVEYARD),0);
+    for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

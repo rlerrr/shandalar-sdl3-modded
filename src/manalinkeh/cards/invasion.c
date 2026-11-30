@@ -2967,7 +2967,7 @@ Sacrifice a creature: Add one mana of any color to your mana pool. */
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
 
-	if( event == EVENT_CAN_ACTIVATE && can_use_activated_abilities(player, card) ){
+	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) ){
 		return new_can_sacrifice_as_cost(player, card, &test);
 	}
 
