@@ -542,9 +542,19 @@ static int can_block_target_player, can_block_target_card;
 /* ManalinkEh 2022: 0x26ddb20; original functions/abilities.c:355. */
 void remove_abilities(int player, int card, event_t event, ability_loss_t mode)
 {
-  card_instance_t *instance = in_play(affected_card_controller, affected_card);
+  card_instance_t *instance = in_play(player, card);
   if (instance != NULL)
   {
+    if (event == EVENT_ABILITIES && affect_me(player, card) && (mode & AL_KEY))
+    {
+      /* Apply loss at the removing effect's timestamp, before later grants.
+       * Changeling's creature types were established in the earlier type
+       * layer; its transport bit must survive ability loss alone. */
+      event_result &= KEYWORD_NONABILITIES | KEYWORD_CHANGELING;
+      instance->ext->sp_keywords = 0;
+      instance->ext->sp_keywords2 = 0;
+      instance->state &= ~STATE_VIGILANCE;
+    }
     int flags = instance->targets[17].card;
     if (flags >= 0)
       mode |= flags;

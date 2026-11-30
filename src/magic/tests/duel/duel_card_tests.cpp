@@ -7456,3 +7456,79 @@ TEST(MultipleXCosts, CancellingTheWholePaymentRefundsItAndTheNextCastChoosesANew
     }
   }
 }
+
+extern "C" int manalinkeh_get_abilities(int, int, int, int);
+extern "C" int manalinkeh_get_special_abilities(int, int);
+static int normal_keywords(DuelTestRef ref) {
+  return manalinkeh_get_abilities(ref.player,ref.card,0x34,-1);
+}
+TEST(AttachedAbilityLoss, LignifyRemovesFlyingAndVigilanceInActualCombatAndRestoresThemWhenItLeaves) {
+  for(int owner:{0,1})for(int caster:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1000);duel_test_set_turn(caster,0);
+    auto angel=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,221,0);
+    auto blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto aura=duel_test_add(caster,DUEL_ZONE_HAND,9200,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    duel_test_decision(DUEL_CHOICE_TARGET,caster,owner,angel.card);ASSERT_TRUE(duel_test_cast(aura));duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(angel).power,0);EXPECT_EQ(duel_test_inspect(angel).toughness,4);
+    EXPECT_EQ(normal_keywords(angel)&(1<<5),0);EXPECT_EQ(manalinkeh_get_special_abilities(owner,angel.card)&8,0);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      duel_test_set_turn(owner,0);duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(angel));duel_test_finish_attackers();
+      EXPECT_TRUE(duel_test_inspect(angel).tapped);duel_test_begin_blockers();EXPECT_TRUE(duel_test_block(blocker,angel));
+      duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();EXPECT_EQ(duel_test_life(1-owner),20);EXPECT_EQ(duel_test_inspect(angel).damage,2);
+      duel_test_destroy(aura);duel_test_refresh();EXPECT_EQ(duel_test_inspect(angel).power,4);EXPECT_EQ(duel_test_inspect(angel).toughness,4);
+      EXPECT_NE(normal_keywords(angel)&(1<<5),0);EXPECT_NE(manalinkeh_get_special_abilities(owner,angel.card)&8,0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(AttachedAbilityLoss, FlyingGrantsApplyInTimestampOrderAndPowerBonusesSurviveRemoval) {
+  for(int owner:{0,1})for(int grant_first:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1001);duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),blocker=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,1057,0);
+    auto flight=duel_test_add(owner,DUEL_ZONE_HAND,87,0),lignify=duel_test_add(owner,DUEL_ZONE_HAND,9200,0),strength=duel_test_add(owner,DUEL_ZONE_HAND,112,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    for(auto aura:grant_first?std::vector<DuelTestRef>{flight,lignify,strength}:std::vector<DuelTestRef>{lignify,flight,strength}) {
+      duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,bear.card);ASSERT_TRUE(duel_test_cast(aura));duel_test_resolve();
+    }
+    EXPECT_EQ(duel_test_inspect(bear).power,1);EXPECT_EQ(duel_test_inspect(bear).toughness,6);
+    EXPECT_EQ((normal_keywords(bear)&(1<<5))!=0,!grant_first);
+    duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(bear));duel_test_finish_attackers();duel_test_begin_blockers();
+    EXPECT_EQ(duel_test_block(blocker,bear),grant_first);duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_life(1-owner),grant_first?20:19);
+    duel_test_destroy(lignify);duel_test_refresh();EXPECT_NE(normal_keywords(bear)&(1<<5),0);
+    EXPECT_EQ(duel_test_inspect(bear).power,3);EXPECT_EQ(duel_test_inspect(bear).toughness,4);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(AttachedAbilityLoss, ArrestDisablesActivatedAbilitiesWithoutRemovingKeywordsOrAffectingOtherCreatures) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1002);duel_test_set_turn(owner,0);
+    auto angel=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,221,0),other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,221,0);
+    auto aura=duel_test_add(owner,DUEL_ZONE_HAND,4386,0);duel_test_prepare_fixture();fund_prevention_control();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,angel.card);ASSERT_TRUE(duel_test_cast(aura));duel_test_resolve();
+    for(auto target:{angel,other}) {EXPECT_NE(normal_keywords(target)&(1<<5),0);EXPECT_NE(manalinkeh_get_special_abilities(target.player,target.card)&8,0);}
+    duel_test_begin_attackers();EXPECT_FALSE(duel_test_attack(angel));duel_test_finish_attackers();duel_test_begin_blockers();
+    duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    duel_test_destroy(aura);duel_test_refresh();duel_test_set_turn(owner,0);duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(angel));duel_test_finish_attackers();
+    EXPECT_FALSE(duel_test_inspect(angel).tapped);duel_test_begin_blockers();duel_test_advance_combat();duel_test_combat_damage();duel_test_resolve();
+    duel_test_end_combat();EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(AttachedAbilityLoss, DarksteelMutationKeepsItsGrantedIndestructibleAndReleasesTheOriginalAbilities) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1003);duel_test_set_turn(owner,0);
+    auto angel=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,221,0),aura=duel_test_add(owner,DUEL_ZONE_HAND,13613,0);
+    duel_test_prepare_fixture();fund_prevention_control();duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,angel.card);
+    ASSERT_TRUE(duel_test_cast(aura));duel_test_resolve();EXPECT_EQ(duel_test_inspect(angel).power,0);EXPECT_EQ(duel_test_inspect(angel).toughness,1);
+    EXPECT_EQ(normal_keywords(angel)&(1<<5),0);EXPECT_EQ(manalinkeh_get_special_abilities(owner,angel.card)&8,0);
+    duel_test_destroy(angel);EXPECT_TRUE(duel_test_inspect(angel).in_play);duel_test_destroy(aura);duel_test_refresh();
+    EXPECT_EQ(duel_test_inspect(angel).power,4);EXPECT_EQ(duel_test_inspect(angel).toughness,4);
+    EXPECT_NE(normal_keywords(angel)&(1<<5),0);EXPECT_NE(manalinkeh_get_special_abilities(owner,angel.card)&8,0);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
