@@ -114,15 +114,23 @@ void copy_token_definition(int player, int card, token_generation_t *token, int 
       token->s_card = -1;
       token->s_player = -1;
     }
-    special_flags2_t copied_flags = instance->ext->special_flags2;
-    token->s_key_plus = instance->ext->sp_keywords;
+    int intrinsic_iid = get_original_internal_card_id(t_player, t_card);
+    token->pow = cards_data[intrinsic_iid].power;
+    token->tou = cards_data[intrinsic_iid].toughness;
+    token->key_plus = cards_data[intrinsic_iid].static_ability;
+    token->color_forced = cards_data[intrinsic_iid].color;
+    if (cards_data[intrinsic_iid].type & TYPE_ARTIFACT)
+      token->action |= TOKEN_ACTION_CONVERT_INTO_ARTIFACT;
+    // An external Enchanted Evening effect is not a copyable characteristic.
+    special_flags2_t copied_flags = instance->ext->special_flags2 & ~SF2_ENCHANTED_EVENING;
+    if (cards_data[intrinsic_iid].type & TYPE_ENCHANTMENT)
+      copied_flags |= SF2_ENCHANTED_EVENING;
+    token->s_key_plus = instance->unused0x124;
     token->special_flags2 = copied_flags;
     unsigned int special_infos = 0;
     if (t_player >= 0 && t_card >= 0)
       special_infos = get_copyable_special_infos(t_player, t_card);
     token->special_infos = special_infos;
-    if (check_special_flags2(t_player, t_card, 0x80))
-      token->special_flags2 = 0x80;
   }
 }
 
@@ -179,7 +187,7 @@ int copy_token_characteristics_for_clone(int player, int card, int t_player, int
     }
     instance = get_card_instance(player, card);
     instance->targets[0xe].player = copy_result;
-    copy_result = check_special_flags2(t_player, t_card, 0x80);
+    copy_result = cards_data[copied_iid_or_result].type & TYPE_ENCHANTMENT;
     copied_iid_or_result = 1;
     if (copy_result != 0)
     {
@@ -315,6 +323,8 @@ static int get_copyable_special_infos(int t_player, int t_card)
   int infos = instance->targets[14].player;
   if (infos <= 0)
     return 0;
+  if (get_id(t_player, t_card) == CARD_ID_MYR && infos == CARD_ID_MYR_SIRE)
+    return infos;
   switch (get_backup_id(t_player, t_card))
   {
   case CARD_ID_ASSEMBLY_WORKER:
@@ -340,22 +350,33 @@ static int get_copyable_special_infos(int t_player, int t_card)
   }
 }
 
-#ifndef SHANDALAR
-static int compare_iid_token(iid_t int_id, token_generation_t *token)
+static card_data_t token_card_data(iid_t original_iid, token_generation_t *token)
 {
-  if (token->id != cards_data[int_id].id ||
-      (token->pow >= 0 && token->pow != cards_data[int_id].power) ||
-      (token->tou >= 0 && token->tou != cards_data[int_id].toughness) ||
-      !(cards_data[int_id].static_ability & token->key_plus))
-    return 0;
-  int artifact_matches = !(token->action & TOKEN_ACTION_CONVERT_INTO_ARTIFACT) ||
-                          (cards_data[int_id].type & TYPE_ARTIFACT);
-  unsigned int color = token->color_forced ? token->color_forced : cards_data[int_id].color;
+  card_data_t data = cards_data[original_iid];
+  if (token->pow >= 0) data.power = (int16_t)token->pow;
+  if (token->tou >= 0) data.toughness = (int16_t)token->tou;
+  data.static_ability |= token->key_plus;
+  if (token->special_flags2 & SF2_ENCHANTED_EVENING)
+    data.type |= TYPE_ENCHANTMENT;
+  if (token->action & TOKEN_ACTION_CONVERT_INTO_ARTIFACT)
+    data.type |= TYPE_ARTIFACT;
+  if (token->action & TOKEN_ACTION_ISNT_LEGENDARY)
+    data.subtype = 0;
+  unsigned int color = token->color_forced ? token->color_forced : data.color;
   if (token->s_player >= 0 && token->s_card >= 0 && !token->no_sleight)
     color = get_sleighted_color_test(token->s_player, token->s_card, color & COLOR_TEST_ANY_COLORED);
-  return cards_data[int_id].color == color && artifact_matches;
+  data.color = (uint8_t)color;
+  return data;
 }
-#endif
+
+static int matches_token_data(iid_t iid, const card_data_t *desired)
+{
+  const card_data_t *existing = &cards_data[iid];
+  return existing->id == desired->id && existing->type == desired->type &&
+         existing->subtype == desired->subtype && existing->power == desired->power &&
+         existing->toughness == desired->toughness && existing->color == desired->color &&
+         existing->static_ability == desired->static_ability;
+}
 
 #ifndef SHANDALAR
 static void release_dynamic_card_type(iid_t dynamic_iid)
@@ -366,7 +387,8 @@ static void release_dynamic_card_type(iid_t dynamic_iid)
 }
 #endif
 
-/* ManalinkEh 2022: 0x2664f30; original functions/token_generation.c:295. */
+/* Token characteristics are intrinsic and copyable. In particular, enchantment
+ * tokens must not depend on a temporary Enchanted Evening flag surviving. */
 static int resolve_token_iid(iid_t int_id, token_generation_t *token)
 {
   int original_iid = get_internal_card_id_from_csv_id(cards_data[int_id].id);
@@ -374,77 +396,31 @@ static int resolve_token_iid(iid_t int_id, token_generation_t *token)
   if (cards_data[original_iid].cc[2] == 3 || cards_data[original_iid].type == TYPE_EFFECT)
     return int_id;
 
-  int dynamic_end = engine_dynamic_iid_start + 16;
-  for (int candidate = engine_dynamic_iid_start; candidate < dynamic_end; ++candidate)
-  {
-    uint32_t id_word = cards_data[candidate].id | 0;
-    if ((uint16_t)id_word == cards_data[int_id].id && token->id == (id_word & 0xffff) &&
-        (token->pow < 0 || token->pow == cards_data[candidate].power) &&
-        (token->tou < 0 || token->tou == cards_data[candidate].toughness) &&
-        (cards_data[candidate].static_ability & token->key_plus))
-    {
-      int artifact_matches = !(token->action & TOKEN_ACTION_CONVERT_INTO_ARTIFACT) ||
-                             (cards_data[candidate].type & TYPE_ARTIFACT);
-      unsigned int existing_color = cards_data[candidate].color;
-      unsigned char desired_color =
-          token->color_forced ? token->color_forced : cards_data[candidate].color;
-      unsigned int color = desired_color;
-      if (token->s_player >= 0 && token->s_card >= 0 && !token->no_sleight)
-      {
-        color = get_sleighted_color_test(token->s_player, token->s_card, desired_color & 0x3e);
-        existing_color = cards_data[candidate].color;
-      }
-      if (existing_color == color && artifact_matches)
-        return candidate;
-    }
-  }
-  unsigned int color = token->color_forced ? token->color_forced : cards_data[int_id].color;
-  if (token->s_player >= 0 && token->s_card >= 0 && !token->no_sleight)
-    color = get_sleighted_color_test(token->s_player, token->s_card, color & 0x3e);
-  if (!((token->pow >= 0 && token->pow != cards_data[int_id].power) ||
-        (token->tou >= 0 && token->tou != cards_data[int_id].toughness) ||
-        (token->key_plus && token->key_plus != cards_data[int_id].static_ability) ||
-        cards_data[int_id].color != color ||
-        (!(cards_data[int_id].type & TYPE_ARTIFACT) &&
-         (token->action & TOKEN_ACTION_CONVERT_INTO_ARTIFACT)) ||
-        (token->action & TOKEN_ACTION_ISNT_LEGENDARY)))
-    return int_id;
+  card_data_t desired = token_card_data(original_iid, token);
+  int dynamic_end = dynamic_start + 16;
+  for (int candidate = dynamic_start; candidate < dynamic_end; ++candidate)
+    if (matches_token_data(candidate, &desired))
+      return candidate;
+  if (matches_token_data(original_iid, &desired))
+    return original_iid;
 
   int used[16] = {0};
   for (int p = 0; p < 2; ++p)
     for (int c = 0; c < 150; ++c)
     {
       card_instance_t *instance = get_card_instance(p, c);
-      uint32_t iid = instance->original_internal_card_id;
-      if (iid == UINT32_MAX)
-        iid = instance->backup_internal_card_id;
-      if ((int)iid >= dynamic_start && (int)iid <= dynamic_start + 15)
-        used[iid - dynamic_start] = 1;
-      int animated_iid = instance->dummy3;
-      if (animated_iid >= dynamic_start && animated_iid <= dynamic_start + 15 && iid != 0)
-        used[animated_iid - dynamic_start] = 1;
+      int referenced[] = {instance->internal_card_id, instance->original_internal_card_id,
+                          instance->backup_internal_card_id, instance->dummy3};
+      for (int i = 0; i < 4; ++i)
+        if (referenced[i] >= dynamic_start && referenced[i] < dynamic_end)
+          used[referenced[i] - dynamic_start] = 1;
     }
   for (int iid = dynamic_start; iid < dynamic_end; ++iid)
-    if (!used[iid - dynamic_start] && iid >= engine_dynamic_iid_start &&
-        iid <= engine_dynamic_iid_start + 15)
+    if (!used[iid - dynamic_start])
       cards_data[iid].id = -1;
-  int created = create_a_card_type(int_id);
+  int created = create_a_card_type(original_iid);
   if (created < 0) return -1;
-  cards_data[created] = cards_data[int_id];
-  int power = token->pow;
-  if (power >= 0 && power != cards_data[int_id].power)
-    cards_data[created].power = (int16_t)power;
-  int toughness = token->tou;
-  if (toughness >= 0 && toughness != cards_data[int_id].toughness)
-    cards_data[created].toughness = (int16_t)toughness;
-  if (token->key_plus)
-    cards_data[created].static_ability |= token->key_plus;
-  token_action_t action = token->action;
-  if (!(cards_data[int_id].type & TYPE_ARTIFACT) && (action & TOKEN_ACTION_CONVERT_INTO_ARTIFACT))
-    cards_data[created].type |= TYPE_ARTIFACT;
-  if (action & TOKEN_ACTION_ISNT_LEGENDARY)
-    cards_data[created].subtype = 0;
-  cards_data[created].color = (uint8_t)color;
+  cards_data[created] = desired;
   return created;
 }
 
@@ -714,6 +690,8 @@ void generate_token(token_generation_t *token)
           token->pow = 4;
           token->color_forced = 0x20;
           token->special_infos = 0;
+          token->special_flags2 &= ~SF2_ENCHANTED_EVENING;
+          token->action &= ~(TOKEN_ACTION_CONVERT_INTO_ARTIFACT | TOKEN_ACTION_ADD_SUBTYPE);
         }
       }
       iid = resolve_token_iid(iid, token);

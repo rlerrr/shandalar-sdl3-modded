@@ -413,6 +413,10 @@ void get_subtypes(int player, int card, reported_subtypes_t *my_subtypes)
   int count = 12;
   if (check_special_flags3(player, card, SF3_EMBALMED_OR_ETERNALIZED))
     my_subtypes->reported_subtypes[count++] = SUBTYPE_ZOMBIE;
+  // The legacy Myr identity also represents non-Phyrexian tokens. Keep this
+  // creator's intrinsic variant on the instance so copies retain it too.
+  if (get_id(player, card) == CARD_ID_MYR && get_special_infos(player, card) == CARD_ID_MYR_SIRE)
+    my_subtypes->reported_subtypes[count++] = SUBTYPE_PHYREXIAN;
   if (is_what(player, card, TYPE_CREATURE) && (in_hand(player, card) || on_stack(player, card)))
   {
     // The release scans only slots 0..14 of each 16-record row.

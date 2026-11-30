@@ -6349,17 +6349,18 @@ int card_vitu_ghazi_guildmage(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ACTIVATE ){
-		int abils[3] = { 0, has_mana_for_activated_ability(player, card, MANACOST_XGW(4, 1, 1)), 1 };
+		int abils[3] = { 0, has_mana_for_activated_ability(player, card, MANACOST_XGW(2, 1, 1)),
+						has_mana_for_activated_ability(player, card, MANACOST_XGW(4, 1, 1)) };
 		int choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Create a Centaur", 			abils[2], 5,
-							"Pupulate", 					abils[1], 10);
+							"Populate", 					abils[1], 10);
 		if( ! choice ){
 			spell_fizzled = 1;
 			return 0;
 		}
 		if( choice == CHOICE_CENTAUR ){
 			ai_modifier += (current_turn == 1-player && current_phase < PHASE_DECLARE_BLOCKERS ? 48 : -48);
-			return generic_activated_ability(player, card, event, 0, MANACOST_XGW(2, 1, 1), 0, NULL, NULL);
+			return generic_activated_ability(player, card, event, 0, MANACOST_XGW(4, 1, 1), 0, NULL, NULL);
 		}
 		if( choice == CHOICE_POPULATE ){
 			target_definition_t td;
@@ -6370,7 +6371,7 @@ int card_vitu_ghazi_guildmage(int player, int card, event_t event){
 			if( can_target(&td) ){
 				ai_modifier += (current_turn == 1-player && current_phase < PHASE_DECLARE_BLOCKERS ? 48 : 24);
 			}
-			return generic_activated_ability(player, card, event, 0, MANACOST_XGW(4, 1, 1), 0, NULL, NULL);
+			return generic_activated_ability(player, card, event, 0, MANACOST_XGW(2, 1, 1), 0, NULL, NULL);
 		}
 	}
 

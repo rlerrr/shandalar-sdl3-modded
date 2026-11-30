@@ -907,10 +907,9 @@ int card_jade_mage(int player, int card, event_t event)
 	 * Creature - Human Shaman 2/1
 	 * |2|G: Put a 1/1 |Sgreen Saproling creature token onto the battlefield. */
 
-if (event == EVENT_RESOLVE_ACTIVATION)
+  if (event == EVENT_RESOLVE_ACTIVATION)
     generate_token_by_id(player, card, CARD_ID_SAPROLING);
-  // The October 2022 binary charges 3U here.
-  return generic_activated_ability(player, card, event, 0, MANACOST_XU(3, 1), 0, NULL, NULL);
+  return generic_activated_ability(player, card, event, 0, MANACOST_XG(2, 1), 0, NULL, NULL);
 }
 
 int card_lord_of_the_unreal(int player, int card, event_t event)

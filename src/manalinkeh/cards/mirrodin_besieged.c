@@ -2846,7 +2846,10 @@ int card_myr_sire(int player, int card, event_t event){
 	 * When ~ dies, put a 1/1 colorless Myr artifact creature token onto the battlefield. */
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		generate_token_by_id(player, card, CARD_ID_MYR);
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_MYR, &token);
+		token.special_infos = CARD_ID_MYR_SIRE;
+		generate_token(&token);
 	}
 
 	return 0;

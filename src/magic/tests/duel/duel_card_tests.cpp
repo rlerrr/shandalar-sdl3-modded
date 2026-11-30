@@ -5314,3 +5314,123 @@ TEST(SpellTargetSelection, RayTapsOnActualControlLossBeforeCleanup) {
     EXPECT_EQ(found,1);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+static std::vector<DuelTestRef> created_tokens(int owner,int csvid) {
+  std::vector<DuelTestRef> result;
+  for(int c=0;c<150;++c){DuelTestRef r={owner,c};auto card=duel_test_inspect(r);
+    if(card.in_play&&card.csvid==csvid&&duel_test_token_characteristic(r,"token"))result.push_back(r);}
+  return result;
+}
+static void exact_token_pool(int owner,int generic,int green=0,int blue=0,int white=0,int red=0) {
+  for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+  duel_test_set_mana(owner,0,generic);duel_test_set_mana(owner,2,blue);duel_test_set_mana(owner,3,green);
+  duel_test_set_mana(owner,4,red);duel_test_set_mana(owner,5,white);
+}
+TEST(IntrinsicTokenCharacteristics, PopulateReusesEnchantmentTemplatesAndKeepsPlainSoldiersSeparate) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto general=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,13724,DUEL_STATE_TAPPED);
+    auto guildmage=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,12867,0);
+    auto twiddle=duel_test_add(0,DUEL_ZONE_HAND,256,0);
+    auto alarm=duel_test_add(owner,DUEL_ZONE_HAND,1450,0);duel_test_prepare_fixture();
+    duel_test_decision(DUEL_CHOICE_TARGET,0,general.player,general.card);
+    duel_test_decision(DUEL_CHOICE_DIALOG,0,1,-1);duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    ASSERT_TRUE(duel_test_cast(twiddle));duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);
+    ASSERT_EQ(created_tokens(owner,18822).size(),2u);
+    auto first=created_tokens(owner,18822)[0];EXPECT_TRUE(duel_test_token_characteristic(first,"enchantment"));
+    auto ready=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto populate_many=[&](){
+      for(int i=0;i<18;++i){
+        exact_token_pool(owner,2,1,0,1);duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);
+        if(owner==0)duel_test_decision(DUEL_CHOICE_TARGET,owner,first.player,first.card);
+        ASSERT_TRUE(duel_test_activate(guildmage));ASSERT_EQ(duel_test_stack_size(),1);
+        for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),0);
+        duel_test_resolve();EXPECT_EQ(duel_test_finish_choice_plan(),0);
+        EXPECT_EQ(created_tokens(owner,18822).size(),3u+i);
+      }
+      exact_token_pool(owner,1,0,0,1);ASSERT_TRUE(duel_test_cast(alarm));duel_test_resolve();
+      int enchantments=0,ordinary=0;
+      for(auto token:created_tokens(owner,18822)){
+        enchantments+=!!duel_test_token_characteristic(token,"enchantment");ordinary+=!duel_test_token_characteristic(token,"enchantment");
+        EXPECT_EQ(duel_test_inspect(token).power,1);EXPECT_EQ(duel_test_inspect(token).toughness,1);
+      }
+      EXPECT_EQ(enchantments,20);EXPECT_EQ(ordinary,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    populate_many();auto completed=observable_state();duel_test_restore(ready.get());duel_test_ai_roundtrip();
+    populate_many();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(IntrinsicTokenCharacteristics, CopiesKeepTheCreatedBodyAndExcludeTemporaryPumps) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto weaver=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,13957,0);
+    auto growth=duel_test_add(owner,DUEL_ZONE_HAND,97,0);auto copy=duel_test_add(owner,DUEL_ZONE_HAND,11897,0);
+    auto expedite=duel_test_add(owner,DUEL_ZONE_HAND,15597,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);
+    duel_test_prepare_fixture();exact_token_pool(owner,1,1);ASSERT_TRUE(duel_test_activate(weaver));duel_test_resolve();
+    auto spiders=created_tokens(owner,18827);ASSERT_EQ(spiders.size(),1u);auto original=spiders[0];
+    EXPECT_TRUE(duel_test_token_characteristic(original,"enchantment"));
+    exact_token_pool(owner,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,original.player,original.card);
+    ASSERT_TRUE(duel_test_cast(growth));duel_test_resolve();EXPECT_EQ(duel_test_inspect(original).power,4);
+    exact_token_pool(owner,0,0,0,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,original.player,original.card);
+    ASSERT_TRUE(duel_test_cast(expedite));duel_test_resolve();
+    exact_token_pool(owner,1,0,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,original.player,original.card);
+    ASSERT_TRUE(duel_test_cast(copy));duel_test_resolve();spiders=created_tokens(owner,18827);ASSERT_EQ(spiders.size(),2u);
+    DuelTestRef copied={-1,-1};
+    for(auto token:spiders){if(token.card!=original.card)copied=token;EXPECT_TRUE(duel_test_token_characteristic(token,"enchantment"));
+      EXPECT_EQ(duel_test_inspect(token).power,token.card==original.card?4:1);EXPECT_EQ(duel_test_inspect(token).toughness,token.card==original.card?6:3);}
+    ASSERT_GE(copied.card,0);duel_test_begin_attackers();EXPECT_FALSE(duel_test_attack(copied));EXPECT_TRUE(duel_test_attack(original));
+    duel_test_cleanup();for(auto token:spiders){EXPECT_EQ(duel_test_inspect(token).power,1);EXPECT_EQ(duel_test_inspect(token).toughness,3);}
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(IntrinsicTokenCharacteristics, ExternalEnchantedEveningIsNotAnIntrinsicCopyType) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto mage=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,11822,0);
+    auto evening=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9527,0);
+    auto copy=duel_test_add(owner,DUEL_ZONE_HAND,11897,0);auto bounce=duel_test_add(owner,DUEL_ZONE_HAND,585,0);
+    auto disenchant=duel_test_add(owner,DUEL_ZONE_HAND,64,0);duel_test_prepare_fixture();
+    exact_token_pool(owner,2,1);ASSERT_TRUE(duel_test_activate(mage));duel_test_resolve();
+    auto tokens=created_tokens(owner,18813); // Saproling ID is filled from the pinned registry below.
+    ASSERT_EQ(tokens.size(),1u);auto original=tokens[0];EXPECT_TRUE(duel_test_token_characteristic(original,"enchantment"));
+    exact_token_pool(owner,1,0,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,original.player,original.card);
+    ASSERT_TRUE(duel_test_cast(copy));duel_test_resolve();
+    exact_token_pool(owner,0,0,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,evening.player,evening.card);
+    ASSERT_TRUE(duel_test_cast(bounce));duel_test_resolve();duel_test_refresh();
+    tokens=created_tokens(owner,18813);ASSERT_EQ(tokens.size(),2u);
+    for(auto token:tokens)EXPECT_FALSE(duel_test_token_characteristic(token,"enchantment"));
+    exact_token_pool(owner,1,0,0,1);EXPECT_FALSE(duel_test_can_cast(disenchant));
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(IntrinsicTokenCharacteristics, MyrSireVariantIsCopyableWithoutChangingTurbineMyr) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto sire=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,11487,0);auto turbine=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,11488,0);
+    auto bolt=duel_test_add(owner,DUEL_ZONE_HAND,145,0);auto copy=duel_test_add(owner,DUEL_ZONE_HAND,11897,0);duel_test_prepare_fixture();
+    exact_token_pool(owner,0,0,0,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,sire.player,sire.card);
+    ASSERT_TRUE(duel_test_cast(bolt));duel_test_resolve();auto myr=created_tokens(owner,18792);ASSERT_EQ(myr.size(),1u);auto variant=myr[0];
+    EXPECT_TRUE(duel_test_token_characteristic(variant,"subtype_Phyrexian"));
+    if(owner==1)duel_test_decision(DUEL_CHOICE_DIALOG,owner,0,-1);
+    ASSERT_TRUE(duel_test_activate(turbine));duel_test_resolve();
+    exact_token_pool(owner,1,0,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,variant.player,variant.card);
+    ASSERT_TRUE(duel_test_cast(copy));duel_test_resolve();myr=created_tokens(owner,18792);ASSERT_EQ(myr.size(),3u);
+    int phyrexian=0;for(auto token:myr){phyrexian+=!!duel_test_token_characteristic(token,"subtype_Phyrexian");
+      EXPECT_TRUE(duel_test_token_characteristic(token,"artifact"));EXPECT_EQ(duel_test_inspect(token).power,1);EXPECT_EQ(duel_test_inspect(token).toughness,1);}
+    EXPECT_EQ(phyrexian,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(IntrinsicTokenCharacteristics, DivineVisitationReplacesOriginalTypeAndSubtypeCharacteristics) {
+  for(int owner:{0,1})for(int csvid:{13957,11487}) {
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,19343,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,csvid,0);
+    auto bolt=duel_test_add(owner,DUEL_ZONE_HAND,145,0);auto natural=duel_test_add(owner,DUEL_ZONE_HAND,15645,0);duel_test_prepare_fixture();
+    if(csvid==13957){exact_token_pool(owner,1,1);ASSERT_TRUE(duel_test_activate(source));}
+    else{exact_token_pool(owner,0,0,0,0,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(bolt));}
+    duel_test_resolve();auto angels=created_tokens(owner,18687);ASSERT_EQ(angels.size(),1u);
+    EXPECT_FALSE(duel_test_token_characteristic(angels[0],"enchantment"));EXPECT_FALSE(duel_test_token_characteristic(angels[0],"artifact"));
+    EXPECT_FALSE(duel_test_token_characteristic(angels[0],"subtype_Phyrexian"));EXPECT_EQ(duel_test_inspect(angels[0]).power,4);EXPECT_EQ(duel_test_inspect(angels[0]).toughness,4);
+    exact_token_pool(owner,0,1);EXPECT_FALSE(duel_test_can_cast(natural));EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

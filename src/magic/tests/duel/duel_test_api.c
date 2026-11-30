@@ -1742,6 +1742,7 @@ int duel_test_token_characteristic(DuelTestRef r, const char *property)
   if (!strcmp(property,"token")) return !!(global_card_instances[r.player][r.card].token_status & 0x10); /* STATUS_TOKEN */
   if (!strcmp(property,"color")) return duel_test_color(r);
   if (!strcmp(property,"artifact")) return !!(manalinkeh_get_type(r.player,r.card) & TYPE_ARTIFACT);
+  if (!strcmp(property,"enchantment")) return !!(manalinkeh_get_type(r.player,r.card) & TYPE_ENCHANTMENT);
   static const struct { const char *name; subtype_t code; } subtypes[] = {
 #define TOKEN_SUBTYPE(name, code) {"subtype_" name, SUBTYPE_##code}
     TOKEN_SUBTYPE("Angel",ANGEL), TOKEN_SUBTYPE("Bear",BEAR), TOKEN_SUBTYPE("Bird",BIRD),
