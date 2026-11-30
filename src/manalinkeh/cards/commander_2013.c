@@ -602,7 +602,7 @@ int card_restore2(int player, int card, event_t event){
    * Sorcery
    * Put target land card from a graveyard onto the battlefield under your control. */
 
-	if( ! IS_GAA_EVENT(event) ){
+	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
 

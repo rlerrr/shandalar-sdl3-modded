@@ -955,6 +955,61 @@ int card_pressure_point(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
+static int rally_recipient(int player, int card, event_t event)
+{
+  return 0;
+}
+
+static void rally_finish_group(int player, int card, int exile)
+{
+  int group = get_card_instance(player, card)->timestamp;
+  target_t recipients[302];
+  int count = 0;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < active_cards_count[p]; ++c){
+      card_instance_t *marker = in_play(p, c);
+      if (marker && is_what(p, c, TYPE_EFFECT) && marker->info_slot == (intptr_t)rally_recipient &&
+          marker->targets[1].player == group){
+        // Exile follows this object across a control change, but not a new
+        // object created by bouncing and replaying the same physical card.
+        for (int tp = 0; tp < 2; ++tp)
+          for (int tc = 0; tc < active_cards_count[tp]; ++tc){
+            card_instance_t *recipient = in_play(tp, tc);
+            if (recipient && recipient->timestamp == marker->targets[1].card){
+              recipients[count].player = tp;
+              recipients[count++].card = tc;
+            }
+          }
+        kill_card(p, c, KILL_EXILE);
+      }
+    }
+  if (exile)
+    for (int i = 0; i < count; ++i) kill_card(recipients[i].player, recipients[i].card, KILL_EXILE);
+  kill_card(player, card, KILL_EXILE);
+}
+
+static int rally_next_upkeep(int player, int card, event_t event)
+{
+  if (current_turn == player && upkeep_trigger_mode_impl(player, card, event, RESOLVE_TRIGGER_MANDATORY, 0))
+    rally_finish_group(player, card, 1);
+  else if (event == EVENT_END_TRIGGER && trigger_condition == TRIGGER_UPKEEP &&
+           reason_for_trigger_controller == player && current_turn == player)
+    rally_finish_group(player, card, 0); // A countered delayed ability does not recur.
+  return 0;
+}
+
+static void rally_track_recipient(int player, int card, int tp, int tc)
+{
+  int group = get_card_instance(player, card)->targets[10].card;
+  // This delayed instruction does not target or attach to the returning card.
+  int effect = create_legacy_effect(player, card, rally_recipient);
+  if (effect >= 0){
+    card_instance_t *marker = get_card_instance(player, effect);
+    marker->targets[1].player = get_card_instance(player, group)->timestamp;
+    marker->targets[1].card = get_card_instance(tp, tc)->timestamp;
+  }
+}
+
 int card_rally_the_ancestors(int player, int card, event_t event){
   /* Rally the Ancestors |X|W|W
    * 	  Instant
@@ -967,7 +1022,10 @@ int card_rally_the_ancestors(int player, int card, event_t event){
 		this_test.cmc = get_card_instance(player, card)->info_slot + 1;
 		this_test.cmc_flag = F5_CMC_LESSER_THAN_VALUE;
 
-		new_reanimate_all(player, card, player, &this_test, REANIMATE_HASTE_AND_EXILE_AT_EOT);
+		int group = create_legacy_effect(player, card, rally_next_upkeep);
+		get_card_instance(player, card)->targets[10].card = group;
+		new_reanimate_all_with_function(player, card, player, &this_test, REANIMATE_ALL_UNDER_CASTERS_CONTROL,
+		                               group >= 0 ? rally_track_recipient : NULL);
 		kill_card(player, card, KILL_EXILE);
 	}
 

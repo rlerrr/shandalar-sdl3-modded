@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 #include "magic/src/manalink_runtime.h"
 
 extern int mulligans_complete[2];
@@ -23,6 +24,8 @@ void manalinkeh_capture_runtime_snapshot(ManalinkRuntimeSnapshot *snapshot)
   memcpy(snapshot->extra_dice, roll_extra_dice, sizeof(snapshot->extra_dice));
   memcpy(snapshot->type_counts, card_counts, sizeof(snapshot->type_counts));
   memcpy(snapshot->graveyard_sources, graveyard_source, sizeof(snapshot->graveyard_sources));
+  memcpy(snapshot->graveyard_death_sources, graveyard_death_sources, sizeof(snapshot->graveyard_death_sources));
+  snapshot->graveyard_death_turn = graveyard_death_turn;
   snapshot->next_graveyard_source = next_graveyard_source_id;
   snapshot->turns = turn_count;
   snapshot->prompt_for_color = always_prompt_for_color;
@@ -54,6 +57,8 @@ void manalinkeh_restore_runtime_snapshot(const ManalinkRuntimeSnapshot *snapshot
   memcpy(roll_extra_dice, snapshot->extra_dice, sizeof(snapshot->extra_dice));
   memcpy(card_counts, snapshot->type_counts, sizeof(snapshot->type_counts));
   memcpy(graveyard_source, snapshot->graveyard_sources, sizeof(snapshot->graveyard_sources));
+  memcpy(graveyard_death_sources, snapshot->graveyard_death_sources, sizeof(snapshot->graveyard_death_sources));
+  graveyard_death_turn = snapshot->graveyard_death_turn;
   next_graveyard_source_id = snapshot->next_graveyard_source;
   turn_count = snapshot->turns;
   always_prompt_for_color = snapshot->prompt_for_color;

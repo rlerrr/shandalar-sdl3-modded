@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 
 int get_usertime_of_current_thread_in_ms(void);	// exe
 extern int start_usertime_of_current_thread_in_ms;
@@ -135,6 +136,8 @@ extern int challenge_round, challenge1, challenge2, challenge3, challenge4;
   BACKUP_ARRAY(multi_mana_transmutation);\
   BACKUP_ARRAY(add_to_die_rolls);\
   BACKUP_ARRAY(roll_extra_dice);\
+  BACKUP_ARRAY(graveyard_death_sources);\
+  BACKUP_SCALAR(graveyard_death_turn);\
   BACKUP_ARRAY(graveyard_source);			\
   BACKUP_SCALAR(next_graveyard_source_id);	\
   BACKUP_SCALAR(turn_count);				\

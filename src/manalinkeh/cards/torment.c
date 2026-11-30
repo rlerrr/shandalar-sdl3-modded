@@ -778,6 +778,7 @@ then return all cards in your graveyard destroyed this way to the battlefield. *
 		default_test_definition(&this_test, TYPE_ENCHANTMENT);
 		new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
 		if( tr ){
+			regenerate_or_graveyard_triggers();
 			new_reanimate_all(player, card, player, &this_test, REANIMATE_DEFAULT);
 		}
 		kill_card(player, card, KILL_DESTROY);

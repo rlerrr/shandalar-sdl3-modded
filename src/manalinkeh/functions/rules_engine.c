@@ -2,6 +2,7 @@
 #include <limits.h>
 
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 #include "platform/file_io.h"
 
 static void increase_trap_condition_impl(int player, int trap, int val, int add);
@@ -3382,6 +3383,8 @@ int get_deadbox_card(int player){
 void game_startup(void){
 
 	memset(graveyard_source, -1, sizeof(graveyard_source));
+	memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
+	graveyard_death_turn = -1;
 	next_graveyard_source_id = 1;
 
 	int re_infos = 0;

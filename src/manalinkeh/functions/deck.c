@@ -2,6 +2,7 @@
 // Creation and destruction of cards; (mostly non-interactive) manipulation of libraries/graveyards/exile; reanimation.
 
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 
 /* Canonical recovered helper declarations. */
 card_data_t *get_card_data(int player, int card);
@@ -1516,6 +1517,9 @@ int gy_from_anywhere_pos = -1;
 int gy_from_anywhere_source = -1;
 static void raw_put_iid_on_top_of_graveyard_with_triggers(int player, int iid, int player_while_instantiated, int card_while_instantiated)
 {
+  int from_battlefield = player_while_instantiated >= 0 && card_while_instantiated >= 0 &&
+                         card_while_instantiated < 151 &&
+                         in_play(player_while_instantiated, card_while_instantiated);
   switch (cards_data[iid].id)
 	{
 	  case CASES_GY_FROM_ANYWHERE_REPLACE_SHUFFLE:
@@ -1545,6 +1549,8 @@ static void raw_put_iid_on_top_of_graveyard_with_triggers(int player, int iid, i
 	}
 
   int gy_pos = raw_put_iid_on_top_of_graveyard_impl(player, iid, 0, GENERATE_GRAVEYARD_SOURCE_VALUE(player_while_instantiated, card_while_instantiated));
+  if (from_battlefield && gy_pos >= 0)
+    manalinkeh_record_graveyard_death(player, graveyard_source[player][gy_pos]);
 
   switch (cards_data[iid].id)
 	{

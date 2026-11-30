@@ -3410,6 +3410,9 @@ void haste_and_remove_token_at_end_of_next_turn(token_generation_t *token, int b
 typedef void (*ReanimationBeforeEtb)(int, int, int, int);
 int new_reanimate_all(int player, int card, int targ_player, test_definition_t *this_test,
                            reanimate_mode_t action);
+int new_reanimate_all_with_function(int player, int card, int targ_player,
+                                   test_definition_t *test, reanimate_mode_t action,
+                                   ReanimationBeforeEtb before_etb);
 int reanimate_permanent(int player, int card, int target_graveyard, int selected,
                              reanimate_mode_t action);
 int reanimate_permanent_with_effect(int player, int card, int target_graveyard, int selected,

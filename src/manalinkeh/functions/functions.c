@@ -18162,11 +18162,11 @@ static int haste_and_exile_your_upkeep(int player, int card, event_t event)
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x269ba70; original functions/functions.c:5286. */
-/* Release callers use COUNTER_P1_P1 and null hooks; other hook paths are not present in this worker. */
+/* Mass reanimation stages all recipients before any enter the battlefield. */
 static int new_reanimate_all_impl(int player, int card, int targ_player,
                                   test_definition_t *this_test, reanimate_mode_t action,
                                   counter_t counter_type, int (*effect_fn)(int, int, event_t),
-                                  void (*before_etb)(int, int))
+                                  ReanimationBeforeEtb before_etb)
 {
   int value;
   reanimate_mode_t living_death;
@@ -18415,7 +18415,7 @@ static int new_reanimate_all_impl(int player, int card, int targ_player,
           entry = entry + 1;
           reanimate_permanent_impl(player_00, -1, player_00, index,
                                    action | REANIMATE_SPECIAL_R_ALL, COUNTER_invalid,
-                                   (CardFunction)0x0, (ReanimationBeforeEtb)0x0);
+                                   (CardFunction)0x0, before_etb);
           turn = current_turn;
         } while (entry != auras[player_00] + value);
       }
@@ -18434,7 +18434,7 @@ static int new_reanimate_all_impl(int player, int card, int targ_player,
           index = *entry;
           entry = entry + 1;
           reanimate_permanent_impl(turn, -1, turn, index, action | REANIMATE_SPECIAL_R_ALL,
-                                   COUNTER_invalid, (CardFunction)0x0, (ReanimationBeforeEtb)0x0);
+                                   COUNTER_invalid, (CardFunction)0x0, before_etb);
         } while (to_reanimate[turn] + value != entry);
       }
       count_or_limit = count_or_limit + 1;
@@ -18549,7 +18549,7 @@ static int new_reanimate_all_impl(int player, int card, int targ_player,
         instance = get_card_instance(player, index);
         instance->state = instance->state & 0xffffffdf;
         reanimate_permanent_impl(player, card, player, index, action | REANIMATE_SPECIAL_R_ALL,
-                                 COUNTER_invalid, (CardFunction)0x0, (ReanimationBeforeEtb)0x0);
+                                 COUNTER_invalid, (CardFunction)0x0, before_etb);
       } while (entry != auras[player] + value);
     }
     value = trc[player];
@@ -18558,12 +18558,12 @@ static int new_reanimate_all_impl(int player, int card, int targ_player,
       index = 0;
       do
       {
-        instance = get_card_instance(player, auras[player][index]);
-        instance->state = instance->state & 0xffffffdf;
         entry = &to_reanimate[player][index];
+        instance = get_card_instance(player, *entry);
+        instance->state = instance->state & 0xffffffdf;
         ++index;
         reanimate_permanent_impl(player, card, player, *entry, action | REANIMATE_SPECIAL_R_ALL,
-                                 COUNTER_invalid, (CardFunction)0x0, (ReanimationBeforeEtb)0x0);
+                                 COUNTER_invalid, (CardFunction)0x0, before_etb);
       } while (index != value);
     }
   }
@@ -18596,6 +18596,15 @@ int new_reanimate_all(int player, int card, int targ_player, test_definition_t *
   int result;
   result = new_reanimate_all_impl(player, card, targ_player, this_test, action, COUNTER_P1_P1, NULL, NULL);
   return result;
+}
+
+/* As with single-card reanimation, attach caller bookkeeping before entry. */
+int new_reanimate_all_with_function(int player, int card, int targ_player,
+                                   test_definition_t *test, reanimate_mode_t action,
+                                   ReanimationBeforeEtb before_etb)
+{
+  return new_reanimate_all_impl(player, card, targ_player, test, action,
+                               COUNTER_P1_P1, NULL, before_etb);
 }
 
 /* ManalinkEh 2022: 0x269c830; original functions/functions.c:5536. */
@@ -19166,7 +19175,7 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
 static int new_reanimate_all_impl(int player, int card, int targ_player,
                                   test_definition_t *this_test, reanimate_mode_t action,
                                   counter_t counter_type, int (*effect_fn)(int, int, event_t),
-                                  void (*before_etb)(int, int));
+                                  ReanimationBeforeEtb before_etb);
 int new_reanimate_all(int player, int card, int targ_player, test_definition_t *this_test,
                            reanimate_mode_t action);
 static int reanimate_permanent_impl(int player, int card, int target_graveyard, int selected,

@@ -17,6 +17,8 @@ typedef struct ManalinkRuntimeSnapshot {
   int extra_dice[2];
   uint8_t type_counts[2][7];
   int graveyard_sources[2][500];
+  int graveyard_death_sources[2][500];
+  int graveyard_death_turn;
   int next_graveyard_source;
   int turns;
   char prompt_for_color;

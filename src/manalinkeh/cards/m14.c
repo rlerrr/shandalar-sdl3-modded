@@ -1207,7 +1207,7 @@ int card_grim_return(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		int selected = validate_target_from_grave(player, card, instance->targets[0].player, 1);
+		int selected = validate_target_from_grave_source(player, card, instance->targets[0].player, 1);
 		if( selected != -1 ){
 			reanimate_permanent(player, card, instance->targets[0].player, selected, REANIMATE_DEFAULT);
 		}

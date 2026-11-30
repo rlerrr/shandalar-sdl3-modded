@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../graveyard_deaths.h"
 
 /* Canonical recovered helper declarations. */
 void seek_grave_to_reanimate_this_turn(int player, int t_player, int selected_type,
@@ -88,6 +89,8 @@ int get_dead_count(int player, int mode){
 
 void reset_dead_count(void)
 {
+  memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
+  graveyard_death_turn = turn_count;
   int card;
   card_instance_t *instance;
   target_t *dead_record;
@@ -207,81 +210,79 @@ void return_all_dead_this_turn_to_hand(int player, int selected_type){
 	return seek_grave_to_reanimate_this_turn(player, player, selected_type, REANIMATE_RETURN_TO_HAND);
 }
 
-int choose_a_dead_this_turn(int player, int card, int t_player, int can_cancel, int ai_selection_mode, test_definition_t *this_test, int target_pos){
+/* Keep the canonical graveyard identity, rather than an IID or a filtered
+   chooser index. An older copy, a discarded copy, and a later re-entry are
+   different objects even when they have the same printed name. */
+int graveyard_death_sources[2][500];
+int graveyard_death_turn = -1;
 
-	card_instance_t *instance = get_card_instance(player, card);
-
-	int new_array[50][2];
-	int na_count[2] = {0, 0};
-	int p;
-	int my_test = new_get_test_score(this_test);
-	for(p=0; p<2; p++){
-		if( p == t_player || t_player == 2 ){
-			int dbc = get_deadbox_card(p);
-			if( dbc > -1 ){
-				card_instance_t *deadb = get_card_instance( p, dbc );
-				int i;
-				for(i=0; i<18; i++){
-					int iid = deadb->targets[i].player;
-					if( iid != -1 && !(iid & TOKEN_FLAG) && new_make_test(p, iid, my_test, this_test) ){
-						new_array[na_count[p]][p] = iid;
-						na_count[p]++;
-					}
-					iid = deadb->targets[i].card;
-					if( iid != -1 && !(iid & TOKEN_FLAG) && new_make_test(p, iid, my_test, this_test) ){
-						new_array[na_count[p]][p] = iid;
-						na_count[p]++;
-					}
-				}
-			}
-		}
-	}
-	for(p=0; p<2; p++){
-		if( na_count[p] > 0 ){
-			int show_array[50];
-			int q;
-			for(q=0; q<50; q++){
-				show_array[q] = new_array[q][p];
-			}
-			int selected = select_card_from_zone(player, t_player, show_array, na_count[p], can_cancel, ai_selection_mode, -1, this_test);
-			if( selected != -1 ){
-				instance->targets[target_pos].player = p;
-				instance->targets[target_pos+1].player = selected;
-				instance->targets[target_pos+1].card = new_array[selected][p];
-				return selected;
-			}
-		}
-	}
-	return -1;
+void manalinkeh_record_graveyard_death(int player, int source)
+{
+  if (graveyard_death_turn != turn_count){
+    memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
+    graveyard_death_turn = turn_count;
+  }
+  for (int i = 0; i < 500; ++i)
+    if (graveyard_death_sources[player][i] == -1 ||
+        find_in_graveyard_by_source(player, graveyard_death_sources[player][i], -1) == -1){
+      graveyard_death_sources[player][i] = source;
+      return;
+    }
 }
 
-// This is inaccurate, as there's no way to know if a specific card went into graveyard from play after the exact moment it happens
-int has_type_dead_this_turn_in_grave(int player, test_definition_t *this_test){
-	int p;
-	for(p=0; p<2; p++){
-		if( p == player || player == 2 ){
-			int dbc = get_deadbox_card(p);
-			if( dbc > -1 ){
-				card_instance_t *instance = get_card_instance( p, dbc );
-				int i = 0;
-				for(i=0; i<18; i++){
-					int iid = instance->targets[i].player;
-					if( iid != -1 && !(iid & TOKEN_FLAG) && new_make_test(p, iid, -1, this_test) ){
-						if( seek_grave_for_id_to_reanimate(player, -1, p, cards_data[iid].id, REANIMATEXTRA_LEAVE_IN_GRAVEYARD) > -1 ){
-							return 1;
-						}
-					}
-					iid = instance->targets[i].card;
-					if( iid != -1 && !(iid & TOKEN_FLAG) && new_make_test(p, iid, -1, this_test) ){
-						if( seek_grave_for_id_to_reanimate(player, -1, p, cards_data[iid].id, REANIMATEXTRA_LEAVE_IN_GRAVEYARD) > -1 ){
-							return 1;
-						}
-					}
-				}
-			}
-		}
-	}
-	return 0;
+static int graveyard_card_died_this_turn(int player, int pos)
+{
+  if (graveyard_death_turn != turn_count) return 0;
+  for (int i = 0; i < 500; ++i)
+    if (graveyard_death_sources[player][i] == graveyard_source[player][pos]) return 1;
+  return 0;
+}
+
+int choose_a_dead_this_turn(int player, int card, int t_player, int can_cancel,
+                           int ai_selection_mode, test_definition_t *test, int target_pos)
+{
+  int candidates[2][500], positions[2][500], count[2] = {0, 0};
+  for (int p = 0; p < 2; ++p){
+    if ((t_player != p && t_player != ANYBODY) || graveyard_has_shroud(p)) continue;
+    const int *grave = get_grave(p);
+    for (int i = 0; i < 500 && grave[i] != -1; ++i)
+      if (graveyard_card_died_this_turn(p, i) && new_make_test(p, grave[i], -1, test)){
+        positions[p][count[p]] = i;
+        candidates[p][count[p]++] = grave[i];
+      }
+  }
+  if (!count[0] && !count[1]) return -1;
+  int p = count[0] ? 0 : 1;
+  if (count[0] && count[1]){
+    target_definition_t td;
+    base_target_definition(player, card, &td, 0);
+    td.zone = TARGET_ZONE_PLAYERS;
+    td.allow_cancel = can_cancel;
+    target_t chosen;
+    load_text(NULL, "TARGET_GRAVEYARD");
+    if (!select_target(player, card - 1000, &td, text_lines[0], &chosen)) return -1;
+    p = chosen.player;
+  }
+  int selected = select_card_from_zone(player, p, candidates[p], count[p], can_cancel,
+                                      ai_selection_mode, -1, test);
+  if (selected < 0) return -1;
+  int pos = positions[p][selected];
+  card_instance_t *instance = get_card_instance(player, card);
+  instance->targets[target_pos].player = p;
+  instance->targets[target_pos + 1].player = pos;
+  instance->targets[target_pos + 1].card = graveyard_source[p][pos];
+  return pos;
+}
+
+int has_type_dead_this_turn_in_grave(int player, test_definition_t *test)
+{
+  for (int p = 0; p < 2; ++p){
+    if (player != p && player != ANYBODY) continue;
+    const int *grave = get_grave(p);
+    for (int i = 0; i < 500 && grave[i] != -1; ++i)
+      if (graveyard_card_died_this_turn(p, i) && new_make_test(p, grave[i], -1, test)) return 1;
+  }
+  return 0;
 }
 
 #ifndef SHANDALAR
