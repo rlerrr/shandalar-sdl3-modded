@@ -6069,3 +6069,108 @@ TEST(LaccolithTrigger, NoLegalTargetEndsTheTriggerWithoutSuppressingCombatDamage
     EXPECT_EQ(duel_test_inspect(blocker).damage,2);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+struct BloodthirstHistoryProfile { int csvid, amount, power, toughness; };
+static const BloodthirstHistoryProfile bloodthirst_history_profiles[] = {
+  {8022,1,4,3}, {8028,1,3,1}, {8056,3,2,3}, {8113,1,1,1}, {8131,3,3,3}
+};
+static DuelTestRef bloodthirst_hand(int owner, int csvid) {
+  for(int n=0;n<duel_test_zone_count(owner,DUEL_ZONE_HAND);++n) {
+    auto ref=duel_test_hand_at(owner,n);if(duel_test_inspect(ref).csvid==csvid)return ref;
+  }
+  return {-1,-1};
+}
+TEST(BloodthirstHistory, DeckOnlySourcesRetainEarlyDamageAndRejectNonqualifyingHistory) {
+  // Each fixture has exactly one Bloodthirst card, initially only in the library.
+  // No class13 creature or hand/graveyard menu can mask missing deck registration.
+  // Pinned Oracle: Divination10405, Bolt145, Stings7620, Safe Passage10462,
+  // Scaled Wurm2085 and Plains188. Profiles above pin printed counters and stats.
+  for(int owner:{0,1})for(auto profile:bloodthirst_history_profiles)for(int mode=0;mode<8;++mode) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" source="<<profile.csvid<<" mode="<<mode);
+    Refs refs;load_fixture(refs,"empty_main",925);duel_test_set_turn(owner,0);
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,profile.csvid,0);duel_test_add(owner,DUEL_ZONE_LIBRARY,188,0);
+    auto draw=duel_test_add(owner,DUEL_ZONE_HAND,10405,0);
+    int damage_caster=mode==3?owner:0;
+    auto bolt=duel_test_add(damage_caster,DUEL_ZONE_HAND,mode==3?7620:145,0);
+    DuelTestRef victim={-1,-1},shield={-1,-1};
+    if(mode==4)victim=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,2085,0);
+    if(mode==5)shield=duel_test_add(1-owner,DUEL_ZONE_HAND,10462,0);
+    duel_test_prepare_fixture();fund_bloodthirst_control();
+    for(int p:{0,1})duel_test_set_mana(p,0,20);
+    if(mode==5){ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();}
+    if(mode!=1 && mode!=6) {
+      int recipient=mode==2?owner:1-owner;
+      duel_test_decision(DUEL_CHOICE_TARGET,damage_caster,mode==4?victim.player:recipient,mode==4?victim.card:-1);
+      ASSERT_TRUE(duel_test_cast(bolt));duel_test_resolve();
+    }
+    if(mode==7){
+      for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+      duel_test_advance_turn();duel_test_advance_turn();fund_bloodthirst_control();
+    }
+    ASSERT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_LIBRARY,0),profile.csvid);
+    ASSERT_TRUE(duel_test_cast(draw));duel_test_resolve();EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),0);
+    auto source=bloodthirst_hand(owner,profile.csvid);ASSERT_GE(source.card,0);
+    ASSERT_TRUE(duel_test_cast(source));ASSERT_TRUE(duel_test_announce_spell(source));
+    EXPECT_EQ(duel_test_inspect(source).plus1_counters,0);ASSERT_EQ(duel_test_stack_size(),1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      if(mode==6){duel_test_decision(DUEL_CHOICE_TARGET,0,1-owner,-1);ASSERT_TRUE(duel_test_cast_response(bolt));}
+      duel_test_resolve();int amount=mode==0 || mode==6?profile.amount:0;
+      EXPECT_TRUE(duel_test_inspect(source).in_play);EXPECT_EQ(duel_test_inspect(source).plus1_counters,amount);
+      EXPECT_EQ(duel_test_inspect(source).power,profile.power+amount);
+      EXPECT_EQ(duel_test_inspect(source).toughness,profile.toughness+amount);
+      EXPECT_EQ(duel_test_life(1-owner),mode==0 || mode==6 || mode==7?17:mode==3?19:20);
+      EXPECT_EQ(duel_test_life(owner),mode==2?17:mode==3?21:20);
+      if(mode==4)EXPECT_EQ(duel_test_inspect(victim).damage,3);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(BloodthirstHistory, FirebirdKeepsItsPaidGraveyardReturnAndNeedsActualOpponentDamage) {
+  // Firebird's imported class9 also enables its graveyard menu. Preserve it.
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(owner,0);duel_host_present_ai_dialogs(1);
+    auto bird=duel_test_add(owner,DUEL_ZONE_HAND,8131,0);
+    auto self_bolt=duel_test_add(0,DUEL_ZONE_HAND,145,0);
+    auto prevented_bolt=duel_test_add(0,DUEL_ZONE_HAND,145,0);
+    auto stings=duel_test_add(owner,DUEL_ZONE_HAND,7620,0);
+    auto shield=duel_test_add(1-owner,DUEL_ZONE_HAND,10462,0);
+    auto actual_bolt=duel_test_add(0,DUEL_ZONE_HAND,145,0);duel_test_prepare_fixture();fund_bloodthirst_control();
+    ASSERT_TRUE(duel_test_cast(bird));duel_test_resolve();EXPECT_EQ(duel_test_inspect(bird).plus1_counters,0);
+    duel_test_destroy(bird);DuelTestRef grave={owner,0};ASSERT_EQ(duel_test_zone_csvid(owner,DUEL_ZONE_GRAVEYARD,0),8131);
+    EXPECT_FALSE(duel_test_can_activate_graveyard(grave));
+    duel_test_decision(DUEL_CHOICE_TARGET,0,owner,-1);ASSERT_TRUE(duel_test_cast(self_bolt));duel_test_resolve();
+    EXPECT_FALSE(duel_test_can_activate_graveyard(grave));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,1-owner,-1);ASSERT_TRUE(duel_test_cast(stings));duel_test_resolve();
+    EXPECT_FALSE(duel_test_can_activate_graveyard(grave));
+    ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();
+    duel_test_decision(DUEL_CHOICE_TARGET,0,1-owner,-1);ASSERT_TRUE(duel_test_cast(prevented_bolt));duel_test_resolve();
+    EXPECT_EQ(duel_test_life(1-owner),19);EXPECT_FALSE(duel_test_can_activate_graveyard(grave));
+    // End the prevention effect through a real turn transition; the graveyard
+    // ability is an instant-speed ability and remains available off turn.
+    for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+    duel_test_advance_turn();fund_bloodthirst_control();
+    EXPECT_FALSE(duel_test_can_activate_graveyard(grave));
+    duel_test_decision(DUEL_CHOICE_TARGET,0,1-owner,-1);ASSERT_TRUE(duel_test_cast(actual_bolt));duel_test_resolve();
+    EXPECT_EQ(duel_test_life(1-owner),16);
+    for(int color=0;color<6;++color)duel_test_set_mana(owner,color,color==4?2:0);
+    EXPECT_FALSE(duel_test_can_activate_graveyard(grave));duel_test_set_mana(owner,4,3);
+    duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      auto before=observable_state();ASSERT_TRUE(duel_test_can_activate_graveyard(grave));
+      ASSERT_TRUE(duel_test_can_activate_graveyard(grave));EXPECT_EQ(observable_state(),before);
+      ASSERT_GT(duel_test_activate_graveyard(grave),0);EXPECT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_mana(owner,4),0);duel_test_resolve();
+      auto returned=bloodthirst_hand(owner,8131);ASSERT_GE(returned.card,0);
+      EXPECT_EQ(duel_test_inspect(returned).plus1_counters,0);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}

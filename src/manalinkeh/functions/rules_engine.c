@@ -3171,7 +3171,11 @@ int check_card_for_rules_engine(int card)
                        (uint16_t)(id + 0xe06fU) < 5 || (uint16_t)(id + 0xb074U) < 2 ||
                        (uint16_t)(id + 0xd47dU) < 4 || (uint16_t)(id + 0xd2c5U) < 4;
   unsigned char ability_class = cards_data[card].cc[2];
-  if (ability_class == 0xd)
+  /* These Bloodthirst cards have class 0 in the imported database. Enable
+     history while scanning the deck, before damage can precede their cast. */
+  if (ability_class == 0xd || id == CARD_ID_BATTERING_WURM ||
+      id == CARD_ID_BLOODSCALE_PROWLER || id == CARD_ID_GHOR_CLAN_SAVAGE ||
+      id == CARD_ID_RABBLE_ROUSER)
     flags |= 2;
   else
   {
