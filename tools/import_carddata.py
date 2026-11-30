@@ -72,6 +72,9 @@ def override_handler(overrides, csvid, name, address, handler):
 
 
 def current_activated_ability_flags(csvid, extra):
+    # Urborg gains a mana ability from its own Swamp subtype effect.
+    if csvid == 8870:
+        return extra | 0x1000  # EA_MANA_SOURCE; keep its other activation flags.
     # CR 605.1a: these abilities draw as part of their effect, so they use
     # the stack and cannot be offered as sources during mana payment.
     if csvid in (4962, 5529, 5622, 5692, 5700, 5721):

@@ -66,6 +66,10 @@ makes them nonmana abilities. They use the stack and are unavailable during mana
 payment. Chromatic Star and Terrarion retain their mana-source flags because
 their card draws are separate triggered abilities.
 
+Both importers also mark Urborg, Tomb of Yawgmoth as a mana source. Its own
+Swamp effect grants its mana ability, which must be available during payment
+and resolve immediately. Other activation flags remain intact.
+
 `carddata_2022_corrections.json` records the reviewed Skyclave Basilica repair:
 CSVID 21990, original IID 21922, `0x42012f4a` becomes `0x02012f4a`
 (`mdfc_back_etb_tapped_land`). The handler was recovered; the source table had an

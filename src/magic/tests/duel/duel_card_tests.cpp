@@ -4,6 +4,7 @@
 #include <windows.h>
 #endif
 #include "duel_test_api.h"
+#include "subtypes.h"
 #include <algorithm>
 #include <cstring>
 #include <cstdlib>
@@ -42,6 +43,7 @@ extern "C" int manalinkeh_create_legacy_effect(int, int, int (*)(int, int, int))
 extern "C" int manalinkeh_dispatch_event_to_single_card(int, int, int, int, int);
 extern "C" int dispatch_event(int, int, int);
 extern "C" int g_affected_card_controller, g_affected_card;
+extern "C" int manalinkeh_has_subtype(int, int, subtype_t), manalinkeh_is_basic_land(int, int);
 using Refs = std::map<std::string,DuelTestRef>; static bool conditional_step(const Step&,DuelTestRef); static void exercise_selected_neutral_dispatch();
 static std::vector<int> library_state(int player) {
   std::vector<int> result;
@@ -5824,5 +5826,106 @@ TEST(CyclingDispatch, RepopulateStillCastsAndShufflesOnlyTargetPlayersCreatureCa
       EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
     };
     resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
+  }
+}
+
+static int live_basic_land_types(DuelTestRef land) {
+  const subtype_t types[]={SUBTYPE_SWAMP,SUBTYPE_ISLAND,SUBTYPE_FOREST,SUBTYPE_MOUNTAIN,SUBTYPE_PLAINS};
+  int mask=0;for(int i=0;i<5;++i)if(manalinkeh_has_subtype(land.player,land.card,types[i]))mask|=1<<(i+1);
+  return mask;
+}
+static void domain_is(DuelTestRef creature,int value) {
+  EXPECT_EQ(duel_test_inspect(creature).power,value);EXPECT_EQ(duel_test_inspect(creature).toughness,value);
+}
+TEST(LandTypeRefresh, ReplacementKeepsNonbasicStatusAndOtherCardTypesAcrossManaAndRecalculation) {
+  for(int owner:{0,1})for(int id:{299,1261})for(int land_id:{1713,1216,6870,8916}) {
+    SCOPED_TRACE(testing::Message()<<"owner="<<owner<<" source="<<id<<" land="<<land_id);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    if(land_id==1713){duel_host_present_ai_dialogs(1);duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);}
+    auto land=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,land_id,0);auto basic=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,0);
+    auto own=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1619,0);duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,188,0);
+    auto opposing_land=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,1217,0);auto foe=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,1619,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,id,0);auto bounce=duel_test_add(owner,DUEL_ZONE_HAND,585,0);duel_test_prepare_fixture();
+    const int original=land_id==1713?36:land_id==8916?8:0;
+    EXPECT_EQ(live_basic_land_types(land),original);ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(live_basic_land_types(land),original);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto resolve=[&](){
+      duel_test_resolve();
+      for(int pass=0;pass<3;++pass){
+        duel_test_refresh();EXPECT_EQ(live_basic_land_types(land),16);EXPECT_EQ(live_basic_land_types(opposing_land),16);
+        EXPECT_EQ(live_basic_land_types(basic),8);EXPECT_FALSE(manalinkeh_is_basic_land(land.player,land.card));
+        EXPECT_FALSE(manalinkeh_has_subtype(land.player,land.card,SUBTYPE_BASIC));domain_is(own,2);domain_is(foe,2);
+        int physical=0;for(int i=0;i<duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD);++i)physical+=duel_test_physical_csvid(duel_test_permanent_at(owner,i))==land_id;
+        EXPECT_EQ(physical,1);
+      }
+      EXPECT_EQ(duel_test_token_characteristic(land,"artifact"),land_id==1216||land_id==6870);
+      if(land_id==8916){EXPECT_TRUE(manalinkeh_has_subtype(land.player,land.card,SUBTYPE_DRYAD));domain_is(land,1);}
+      for(int color=0;color<6;++color)duel_test_set_mana(owner,color,0);
+      ASSERT_TRUE(duel_test_activate(land));EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_mana(owner,4),1);
+      EXPECT_EQ(live_basic_land_types(land),16);domain_is(own,2);domain_is(foe,2);
+      duel_test_set_mana(owner,2,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(bounce));duel_test_resolve();
+      EXPECT_EQ(live_basic_land_types(land),original);EXPECT_EQ(live_basic_land_types(opposing_land),0);
+      domain_is(own,land_id==1713?3:1);domain_is(foe,1);EXPECT_FALSE(manalinkeh_is_basic_land(land.player,land.card));
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    resolve();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();resolve();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(LandTypeRefresh, AdditionsReapplyToEachLandAndEndWithTheirSource) {
+  for(int owner:{0,1})for(int id:{8870,2673,9632,11178}) {
+    SCOPED_TRACE(testing::Message()<<"owner="<<owner<<" source="<<id);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    auto forest=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,91,0);auto seat=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1216,0);
+    auto own=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,1619,0);auto plains=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,188,0);
+    auto tree=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,1217,0);auto foe=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,1619,0);
+    auto hand_land=duel_test_add(owner,DUEL_ZONE_HAND,1216,0);auto source=duel_test_add(owner,id==8870?DUEL_ZONE_BATTLEFIELD:DUEL_ZONE_HAND,id,0);
+    auto bounce=duel_test_add(owner,DUEL_ZONE_HAND,585,0);duel_test_prepare_fixture();
+    if(id!=8870){EXPECT_EQ(live_basic_land_types(seat),0);ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(live_basic_land_types(seat),0);duel_test_resolve();}
+    auto active=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto exercise=[&](){
+      const int added=id==9632?62:id==11178?4:2;const bool global=id!=9632;
+      for(int pass=0;pass<3;++pass){
+        duel_test_refresh();EXPECT_EQ(live_basic_land_types(forest),8|added);EXPECT_EQ(live_basic_land_types(seat),added);
+        EXPECT_EQ(live_basic_land_types(plains),32|(global?added:0));EXPECT_EQ(live_basic_land_types(tree),global?added:0);
+        EXPECT_EQ(live_basic_land_types(hand_land),0);domain_is(own,id==9632?5:2);domain_is(foe,global?2:1);
+      }
+      if(id==8870){
+        for(int color=0;color<6;++color)duel_test_set_mana(owner,color,0);
+        ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_stack_size(),0);
+        for(int color=0;color<6;++color)EXPECT_EQ(duel_test_mana(owner,color),color==1?1:0);
+      }
+      duel_test_set_mana(owner,2,2);duel_test_decision(DUEL_CHOICE_TARGET,owner,source.player,source.card);ASSERT_TRUE(duel_test_cast(bounce));duel_test_resolve();
+      EXPECT_EQ(live_basic_land_types(forest),8);EXPECT_EQ(live_basic_land_types(seat),0);EXPECT_EQ(live_basic_land_types(plains),32);EXPECT_EQ(live_basic_land_types(tree),0);
+      domain_is(own,1);domain_is(foe,1);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    exercise();auto completed=observable_state();duel_test_restore(active.get());duel_test_ai_roundtrip();exercise();EXPECT_EQ(observable_state(),completed);
+  }
+}
+TEST(LandTypeRefresh, PresenceUsesActualLandSubtypesAndOtherAurasSurviveRemoval) {
+  for(int owner:{0,1})for(int target:{0,1})for(bool two:{false,true}) {
+    SCOPED_TRACE(testing::Message()<<"owner="<<owner<<" target="<<target<<" two="<<two);
+    Refs refs;load_fixture(refs,"empty_main",123);duel_test_set_turn(owner,0);
+    duel_test_add(0,DUEL_ZONE_BATTLEFIELD,91,0);duel_test_add(1,DUEL_ZONE_BATTLEFIELD,188,0);
+    auto p0=duel_test_add(0,DUEL_ZONE_BATTLEFIELD,1619,0);auto p1=duel_test_add(1,DUEL_ZONE_BATTLEFIELD,1619,0);
+    auto land=duel_test_add(target,DUEL_ZONE_BATTLEFIELD,1216,0);auto first=duel_test_add(owner,DUEL_ZONE_HAND,13500,0);
+    auto second=two?duel_test_add(owner,DUEL_ZONE_HAND,13500,0):DuelTestRef{-1,-1};
+    auto bounce1=duel_test_add(owner,DUEL_ZONE_HAND,585,0);auto bounce2=two?duel_test_add(owner,DUEL_ZONE_HAND,585,0):DuelTestRef{-1,-1};
+    duel_test_add(owner,DUEL_ZONE_LIBRARY,126,0);if(two)duel_test_add(owner,DUEL_ZONE_LIBRARY,91,0);duel_test_prepare_fixture();
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,land.player,land.card);ASSERT_TRUE(duel_test_cast(first));EXPECT_EQ(live_basic_land_types(land),0);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    auto exercise=[&](){
+      duel_test_resolve();
+      if(two){duel_test_decision(DUEL_CHOICE_TARGET,owner,land.player,land.card);ASSERT_TRUE(duel_test_cast(second));duel_test_resolve();}
+      EXPECT_EQ(live_basic_land_types(land),62);domain_is(p0,target==0?5:1);domain_is(p1,target==1?5:1);
+      EXPECT_FALSE(manalinkeh_is_basic_land(land.player,land.card));EXPECT_EQ(duel_test_token_characteristic(land,"artifact"),1);
+      duel_test_decision(DUEL_CHOICE_TARGET,owner,first.player,first.card);ASSERT_TRUE(duel_test_cast(bounce1));duel_test_resolve();
+      EXPECT_EQ(live_basic_land_types(land),two?62:0);domain_is(target==0?p0:p1,two?5:1);
+      if(two){duel_test_decision(DUEL_CHOICE_TARGET,owner,second.player,second.card);ASSERT_TRUE(duel_test_cast(bounce2));duel_test_resolve();}
+      EXPECT_EQ(live_basic_land_types(land),0);domain_is(p0,1);domain_is(p1,1);
+      for(int color=0;color<6;++color)duel_test_set_mana(target,color,0);
+      ASSERT_TRUE(duel_test_activate(land));EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_mana(target,2),1);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+    };
+    exercise();auto completed=observable_state();duel_test_restore(pending.get());duel_test_ai_roundtrip();exercise();EXPECT_EQ(observable_state(),completed);
   }
 }

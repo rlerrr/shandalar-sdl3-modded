@@ -4245,10 +4245,11 @@ int card_nyleas_presence(int player, int card, event_t event)
            mana_ability_check != 0))
         mana_producer(player, card, EVENT_COUNT_MANA);
     }
-    set_special_flags2(enchanted_player, enchanted_land, 0x20);
-    leaves_play(player, card, event, 0, 0);
-    if (event == EVENT_LEAVES_PLAY_ABILITY)
-      remove_special_flags2(enchanted_player, enchanted_land, 0x20);
+    if (event == EVENT_CHANGE_TYPE && affected_card_controller == enchanted_player && affected_card == enchanted_land){
+      const subtype_t basics[] = {SUBTYPE_SWAMP, SUBTYPE_ISLAND, SUBTYPE_FOREST, SUBTYPE_MOUNTAIN, SUBTYPE_PLAINS};
+      for (unsigned i = 0; i < sizeof(basics)/sizeof(basics[0]); ++i)
+        add_a_subtype(enchanted_player, enchanted_land, basics[i]);
+    }
   }
   if (event != EVENT_CAN_CAST &&
       !(event == EVENT_CAST_SPELL && card == affected_card && player == affected_card_controller) &&
@@ -4259,7 +4260,7 @@ int card_nyleas_presence(int player, int card, event_t event)
       event != EVENT_SET_COLOR && event != EVENT_GET_SELECTED_CARD && event != EVENT_STATIC_EFFECTS)
     return 0;
   default_target_definition(player, card, &td, 1);
-  td.allowed_controller = player;
+  td.allowed_controller = ANYBODY;
   td.preferred_controller = player;
   return targeted_aura(player, card, event, &td, "TARGET_LAND");
 }

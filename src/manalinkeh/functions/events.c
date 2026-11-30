@@ -127,7 +127,25 @@ void dispatch_event_raw(event_t event)
 			  affected_card_controller = player;
 			  affected_card = card;
 			}
+		  int previous_type = event_result;
 		  call_card_fn(fn, instance, player, card, event);
+          if (event == EVENT_CHANGE_TYPE && event_result >= 0 && event_result != previous_type &&
+              old_affected_card_controller >= 0 && old_affected_card_controller < 2 && old_affected_card >= 0 &&
+              old_affected_card < active_cards_count[old_affected_card_controller] &&
+              in_play(old_affected_card_controller, old_affected_card)){
+            subtype_t basic = SUBTYPE_INVALID;
+            switch (cards_data[event_result].id){
+              case CARD_ID_SWAMP: basic = SUBTYPE_SWAMP; break;
+              case CARD_ID_ISLAND: basic = SUBTYPE_ISLAND; break;
+              case CARD_ID_FOREST: basic = SUBTYPE_FOREST; break;
+              case CARD_ID_MOUNTAIN: basic = SUBTYPE_MOUNTAIN; break;
+              case CARD_ID_PLAINS: basic = SUBTYPE_PLAINS; break;
+              default: break;
+            }
+            // Apply this callback's land-type replacement before later type effects.
+            if (basic != SUBTYPE_INVALID)
+              force_a_subtype(old_affected_card_controller, old_affected_card, basic);
+          }
 		  if (event == EVENT_CLEANUP)
 			{
 			  affected_card_controller = old_affected_card_controller;
@@ -912,8 +930,9 @@ int get_abilities(int player, int card, event_t event, int new_attacking_card)
       inst->destroys_if_blocked = 0;
       inst->token_status &= ~STATUS_LEGACY_TYPECHANGE;
       remove_special_flags2(player, card, 0x484);
+      // Rebuild from the base object, not the previous type query's replacement IID.
       if (!is_what(player, card, TYPE_EFFECT))
-        reset_subtypes_from_instance(inst, iid);
+        reset_subtypes_from_instance(inst, original_iid);
       event_result = original_iid;
       recalculate = 1;
     }

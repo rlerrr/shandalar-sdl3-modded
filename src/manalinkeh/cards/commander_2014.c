@@ -2116,6 +2116,7 @@ int card_song_of_the_dryads(int player, int card, event_t event)
         instance->damage_target_player == affected_card_controller)
     {
       result = get_hacked_subtype(player, card, 0x5001);
+      force_a_subtype(affected_card_controller, affected_card, result);
       if (result == 0x5002)
         instance->dummy3 = 1;
       else if (result == 0x5001)

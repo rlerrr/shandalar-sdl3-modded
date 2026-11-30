@@ -1863,6 +1863,16 @@ int duel_test_zone_csvid(int p,int zone,int index) {
   if(zone<DUEL_ZONE_LIBRARY) { int c,n=0; for(c=0;c<g_active_cards_count[p];++c) { card_instance_t*i=&global_card_instances[p][c]; if(visible_active_instance(p,c) && (!!(i->state&STATE_IN_PLAY)==(zone==DUEL_ZONE_BATTLEFIELD)) && n++==index) return global_cards_data[i->internal_card_id].id; } return -1; }
   int*z=zone==DUEL_ZONE_LIBRARY?global_library[p]:zone==DUEL_ZONE_GRAVEYARD?global_graveyard_slots[p]:global_exile[p]; return index<0 || index>=500 || z[index]<0 ? -1 : global_cards_data[z[index]].id;
 }
+int duel_test_physical_csvid(DuelTestRef ref) {
+  if (ref.player<0 || ref.player>1 || ref.card<0 || ref.card>=g_active_cards_count[ref.player]) return -1;
+  card_instance_t *instance=&global_card_instances[ref.player][ref.card];
+  int iid=instance->internal_card_id;if(iid<0)return -1;
+  int id=global_cards_data[iid].id;
+  if (instance->original_internal_card_id>=0 &&
+      (id==CARD_ID_SWAMP || id==CARD_ID_ISLAND || id==CARD_ID_FOREST || id==CARD_ID_MOUNTAIN || id==CARD_ID_PLAINS))
+    iid=instance->original_internal_card_id;
+  return global_cards_data[iid].id;
+}
 static DuelTestRef active_zone_at(int player, int zone, int index) {
   for (int card = 0, n = 0; card < g_active_cards_count[player]; ++card) {
     card_instance_t *instance = &global_card_instances[player][card];

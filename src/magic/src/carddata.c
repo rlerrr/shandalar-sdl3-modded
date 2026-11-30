@@ -25360,7 +25360,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Urborg Syphon-Mage", 8716, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_urborg_syphon_mage, 0x00000000u, 0x00000001u, 0, 136, 0, 0, 0 }, /* 10411: Urborg Syphon-Mage */
   { 0, "Urborg Uprising", 5451, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_urborg_uprising, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 10412: Urborg Uprising */
   { 0, "Urborg Volcano", 959, 1, -1, 18, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_plain_mana_producer_tapped, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 2 }, /* 10413: Urborg Volcano */
-  { 0, "Urborg, Tomb of Yawgmoth", 8870, 1, 15, 2, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_urborg_tomb_of_yawgmoth, 0x00000000u, 0x00000002u, 0, 1, 0, 0, 0 }, /* 10414: Urborg, Tomb of Yawgmoth */
+  { 0, "Urborg, Tomb of Yawgmoth", 8870, 1, 15, 2, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_urborg_tomb_of_yawgmoth, 0x00000000u, 0x00001002u, 0, 1, 0, 0, 0 }, /* 10414: Urborg, Tomb of Yawgmoth */
   { 0, "Urge to Feed", 10854, 16, -1, 2, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_urge_to_feed, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 2 }, /* 10415: Urge to Feed */
   { 0, "Urgent Exorcism", 12113, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_urgent_exorcism, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 3 }, /* 10416: Urgent Exorcism */
   { 0, "Uril, the Miststalker", 10365, 2, 14, 56, { 3, 2, 0 }, 5, 5, 0, 0, manalinkeh_card_uril_the_miststalker, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 10417: Uril, the Miststalker */

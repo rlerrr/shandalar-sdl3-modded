@@ -207,6 +207,8 @@ int duel_test_base_power(int player, int csvid);
 int duel_test_base_toughness(int player, int csvid);
 int duel_test_zone_count(int player, int zone);
 int duel_test_zone_csvid(int player, int zone, int index);
+/* Basic-land proxy IIDs do not change the identity of the physical card. */
+int duel_test_physical_csvid(DuelTestRef ref);
 int duel_test_life(int player);
 int duel_test_mana(int player, int color);
 /* Live objects, excluding retired spell slots awaiting the ordinary drain. */

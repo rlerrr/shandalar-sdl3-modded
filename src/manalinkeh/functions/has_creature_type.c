@@ -353,7 +353,18 @@ static void add_force_subtype_impl(int player, int card, subtype_t subtype, int 
 void force_a_subtype(int player, int card, subtype_t subtype)
 {
   card_instance_t *instance = get_card_instance(player, card);
-  update_alter_remove_creature_subtypes(instance);
+  if (subtype >= SUBTYPE_MIN_LAND_SUBTYPE && subtype <= SUBTYPE_MAX_LAND_SUBTYPE){
+    // Replacing land types preserves creature types and supertypes.
+    int kept = 0;
+    for (int i = 0; i < 12; ++i){
+      subtype_t previous = instance->ext->subtype[i];
+      if (previous && (previous < SUBTYPE_MIN_LAND_SUBTYPE || previous > SUBTYPE_MAX_LAND_SUBTYPE))
+        instance->ext->subtype[kept++] = previous;
+    }
+    while (kept < 12) instance->ext->subtype[kept++] = SUBTYPE_INVALID;
+  } else {
+    update_alter_remove_creature_subtypes(instance);
+  }
   update_alter_add_subtype(subtype, instance);
 }
 

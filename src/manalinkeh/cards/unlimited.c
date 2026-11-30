@@ -3523,6 +3523,7 @@ int enchanted_land_is_basic_land_type(int player, int card, event_t event, subty
     {
       subtype = get_hacked_subtype(player, card, subtype);
     }
+    force_a_subtype(affected_card_controller, affected_card, subtype);
     result = land_into_new_basic_land_type(instance->internal_card_id, subtype);
     if ((cards_data[instance->internal_card_id].type == '\x01') &&
         (instance->internal_card_id == result))

@@ -280,6 +280,7 @@ void change_lands_into_new_land_type(int player, int card, event_t event, int or
       {
         basic_land_type_to_become = get_hacked_subtype(player, card, basic_land_type_to_become);
       }
+      force_a_subtype(affected_card_controller, affected_card, basic_land_type_to_become);
       if (cards_data[event_result].type == '\x01')
       {
         event_result = land_into_new_basic_land_type(event_result, basic_land_type_to_become);

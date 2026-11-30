@@ -692,7 +692,7 @@ int get_color_of_mana_produced_by_id(int csvid, int info_slot, int player)
     return info_slot < 0 ? 1 : info_slot;
 
   case CARD_ID_URBORG_TOMB_OF_YAWGMOTH:
-    return info_slot < 0 ? 2 : 1U >> (info_slot & 31);
+    return info_slot < 0 ? COLOR_TEST_BLACK : info_slot;
 
   case CARD_ID_NIMBUS_MAZE:
     return info_slot < 0 ? 37 : info_slot;
@@ -2987,22 +2987,16 @@ int all_lands_are_basiclandtype(int player, int card, int event, int whose_lands
       }
   }
   else if (event == EVENT_CHANGE_TYPE && in_play(player, card) &&
-           (affected_card_controller == whose_lands || whose_lands == ANYBODY))
+           affected_card_controller >= 0 && affected_card >= 0 &&
+           (affected_card_controller == whose_lands || whose_lands == ANYBODY) &&
+           in_play(affected_card_controller, affected_card) && is_what(affected_card_controller, affected_card, TYPE_LAND))
   {
     card_instance_t *instance = get_card_instance(player, card);
-    unsigned int col = 1U << (color_to_color_test(get_hacked_color(player, card, land_color)) & 31);
-    if ((unsigned int)instance->info_slot != col)
-    {
-      instance->info_slot = col;
-      int subtype = get_hacked_subtype(player, card, land_subtype);
-      for (int p = 0; p < 2; ++p)
-        if (p == whose_lands || whose_lands == ANYBODY)
-          for (int c = 0; c < active_cards_count[p]; ++c)
-            if (in_play(p, c) && is_what(p, c, TYPE_LAND))
-              add_a_subtype(p, c, subtype);
-      col = 1U << (color_to_color_test(get_hacked_color(player, card, land_color)) & 31);
-      get_card_instance(player, card)->info_slot = col;
-    }
+    int subtype = get_hacked_subtype(player, card, land_subtype);
+    instance->info_slot = basic_subtype_to_color_test(subtype) |
+                         (color_to_color_test(get_hacked_color(player, card, land_color)) & 0x7f);
+    // Each type-layer query starts fresh; a source-wide color cache cannot skip this land.
+    add_a_subtype(affected_card_controller, affected_card, subtype);
   }
   return 0;
 }

@@ -7,6 +7,10 @@ from import_carddata import load_handler_overrides, override_handler, current_ac
 
 
 class HandlerOverrideTest(unittest.TestCase):
+    def test_urborg_can_supply_mana_without_using_the_stack(self):
+        for original in (0x2, 0x2 | 0x400, 0x1002):
+            self.assertEqual(current_activated_ability_flags(8870, original), original | 0x1000)
+
     def test_library_moving_activations_are_not_mana_payment_sources(self):
         for csvid in (4962, 5529, 5622, 5692, 5700, 5721):
             self.assertEqual(current_activated_ability_flags(csvid, 0x11000), 1)

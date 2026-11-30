@@ -4357,6 +4357,7 @@ static int quicksilver_fountain_effect(int player, int card, event_t event)
 			}
 			if( event == EVENT_CHANGE_TYPE && affect_me(p, c) ){
 				if( instance->dummy3 >= 0 ){
+					force_a_subtype(p, c, instance->targets[1].card);
 					event_result = instance->dummy3;
 				}
 			}

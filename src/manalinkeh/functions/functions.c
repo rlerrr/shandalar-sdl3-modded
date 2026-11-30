@@ -20873,7 +20873,8 @@ int is_basic_land_by_id(int id)
 /* ManalinkEh 2022: 0x267c110; original functions/functions.c:2615. */
 int is_basic_land(int player, int card)
 {
-  return is_basic_land_by_id(player == -1 ? cards_data[card].id : get_id(player, card));
+  return player == -1 ? is_basic_land_by_id(cards_data[card].id) :
+         is_what(player, card, TYPE_LAND) && has_subtype(player, card, SUBTYPE_BASIC);
 }
 
 #endif

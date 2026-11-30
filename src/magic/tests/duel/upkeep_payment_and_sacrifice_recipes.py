@@ -114,6 +114,10 @@ class Board:
                 self.observe("source", stat, int(self.oracle[self.name][stat]))
 
     def receipts(self, pools=(ZERO, ZERO), *, battlefield_ids=None):
+        # These receipts enumerate current engine data rows, not physical names.
+        if self.csvid == CONVERSION and self.objects['source']['zone'] == 'battlefield':
+            battlefield_ids = dict(battlefield_ids or {})
+            battlefield_ids.update({(seat, MOUNTAIN): PLAINS for seat in (0, 1)})
         for seat in (0, 1):
             self.emit("assert_life", player=seat, value=self.life[seat])
             self.mana("assert_mana", seat, pools[seat])
