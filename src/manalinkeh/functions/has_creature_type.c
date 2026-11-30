@@ -308,26 +308,18 @@ static int has_new_types(int id, int subtype){
 	return 0;
 }
 
-static int is_changeling(int player, int card){
-	card_instance_t* instance;
-	if( player != -1 && (instance = in_play(player, card)) ){
-		uint32_t stash_keywords = instance->regen_status;
-		int cur_keywords = get_abilities(player, card, EVENT_ABILITIES, -1);
-		instance->regen_status = stash_keywords;
-		if (cur_keywords & KEYWORD_PROT_INTERRUPTS ){
-			return 1;
-		}
-	}
-	else{
-		int iid = card;
-		if( player > -1 && in_hand(player, card) ){
-			iid = get_original_internal_card_id(player, card);
-		}
-		if( cards_data[iid].static_ability & KEYWORD_PROT_INTERRUPTS ){
-			return 1;
-		}
-	}
-	return 0;
+static int is_changeling(int player, int card)
+{
+  if (player == -1)
+    return (cards_data[card].static_ability & KEYWORD_CHANGELING) != 0;
+  /* All creature types is a type-layer result, not the later keyword cache.
+   * Type replacement removes this marker just like any other creature type. */
+  reported_subtypes_t types;
+  get_subtypes(player, card, &types);
+  for (int i = 0; i < 26; ++i)
+    if (types.reported_subtypes[i] == SUBTYPE_ALL_CREATURES)
+      return 1;
+  return 0;
 }
 
 enum{
@@ -1854,6 +1846,8 @@ void get_subtypes_by_csvid(int player, int csvid, reported_subtypes_t *my_subtyp
   for (int i = 0; i < 7; ++i)
     my_subtypes->reported_subtypes[i] = (int)cp->types[i];
   int count = 7;
+  if (cards_data[get_internal_card_id_from_csv_id(csvid)].static_ability & KEYWORD_CHANGELING)
+    my_subtypes->reported_subtypes[count++] = SUBTYPE_ALL_CREATURES;
   if (player >= 0 && is_what(-1, get_internal_card_id_from_csv_id(csvid), TYPE_CREATURE))
   {
     for (int index = 0; index < 15; ++index)
@@ -1904,6 +1898,7 @@ int has_subtype_by_id(int player, int id, subtype_t subtype)
       if (types.reported_subtypes[index] == SUBTYPE_ALL_CREATURES ||
           types.reported_subtypes[index] == subtype)
         return 1;
+    return 0;
   }
   else if (subtype == SUBTYPE_LEGEND)
   {
@@ -2080,6 +2075,8 @@ void reset_subtypes_from_instance(card_instance_t *inst, iid_t iid)
   }
   for (int i = 7; i < 12; ++i)
     inst->ext->subtype[i] = 0;
+  if (cards_data[iid].static_ability & KEYWORD_CHANGELING)
+    update_alter_add_subtype(SUBTYPE_ALL_CREATURES, inst);
 }
 
 #endif

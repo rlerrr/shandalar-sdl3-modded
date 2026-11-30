@@ -7628,3 +7628,83 @@ TEST(StaticProviderLoss, OpposingProvidersRestrictEachOtherOnlyAfterResolutionAn
     EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+static void expect_creature_types(DuelTestRef ref, const std::vector<subtype_t>& types, bool all) {
+  for(auto type:{SUBTYPE_BEAR,SUBTYPE_ELF,SUBTYPE_GOBLIN,SUBTYPE_FROG,SUBTYPE_DRAGON,SUBTYPE_ILLUSION,SUBTYPE_ELEPHANT,SUBTYPE_SHAPESHIFTER})
+    EXPECT_EQ(manalinkeh_has_subtype(ref.player,ref.card,type)!=0,all||std::find(types.begin(),types.end(),type)!=types.end())<<"subtype="<<type;
+}
+TEST(ChangelingTypeOrder, TypeReplacementOverridesEarlierChangelingAndCleanupRestoresIt) {
+  for(int owner:{0,1})for(int target_id:{9294,106})for(int spell_id:{11862,14155,14878,15603}) {
+    int caster=spell_id==14155?1-owner:owner;
+    Refs refs;load_fixture(refs,"empty_main",1020);duel_test_set_turn(caster,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,target_id,0),spell=duel_test_add(caster,DUEL_ZONE_HAND,spell_id,0);
+    duel_test_prepare_fixture();fund_prevention_control();expect_creature_types(target,{SUBTYPE_BEAR},target_id==9294);
+    duel_test_decision(DUEL_CHOICE_TARGET,caster,owner,spell_id==14155?-1:target.card);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast(spell));duel_test_resolve();
+      std::vector<subtype_t> types=spell_id==14878?std::vector<subtype_t>{SUBTYPE_DRAGON,SUBTYPE_ILLUSION}:std::vector<subtype_t>{spell_id==15603?SUBTYPE_ELEPHANT:SUBTYPE_FROG};
+      expect_creature_types(target,types,false);int size=spell_id==14878?4:spell_id==15603?3:1;
+      EXPECT_EQ(duel_test_inspect(target).power,size);EXPECT_EQ(duel_test_inspect(target).toughness,size);
+      duel_test_cleanup();expect_creature_types(target,{SUBTYPE_BEAR},target_id==9294);
+      EXPECT_EQ(duel_test_inspect(target).power,target_id==9294?1:2);EXPECT_EQ(duel_test_inspect(target).toughness,target_id==9294?4:2);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(ChangelingTypeOrder, LosingAbilitiesAlonePreservesTypesEstablishedInTheEarlierLayer) {
+  for(int owner:{0,1})for(int spell_id:{3808,3173}) {
+    Refs refs;load_fixture(refs,"empty_main",1021);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9294,0),spell=duel_test_add(owner,DUEL_ZONE_HAND,spell_id,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    if(spell_id==3808)duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,target.card);
+    ASSERT_TRUE(duel_test_cast(spell));duel_test_resolve();expect_creature_types(target,{},true);
+    EXPECT_EQ(duel_test_inspect(target).power,spell_id==3808?0:1);EXPECT_EQ(duel_test_inspect(target).toughness,1);
+    if(spell_id==3808)duel_test_cleanup();else duel_test_destroy(spell);
+    duel_test_refresh();expect_creature_types(target,{},true);EXPECT_EQ(duel_test_inspect(target).toughness,4);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ChangelingTypeOrder, AllTypeGrantsAndReplacementsApplyInTimestampOrderForSpellsAndEquipment) {
+  for(int owner:{0,1})for(int grant_first:{0,1})for(int grant_id:{9313,9247}) {
+    Refs refs;load_fixture(refs,"empty_main",1022);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),frog=duel_test_add(owner,DUEL_ZONE_HAND,11862,0),grant=duel_test_add(owner,DUEL_ZONE_HAND,grant_id,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    for(auto spell:grant_first?std::vector<DuelTestRef>{grant,frog}:std::vector<DuelTestRef>{frog,grant}) {
+      if(spell.card!=grant.card||grant_id!=9247)duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,target.card);
+      ASSERT_TRUE(duel_test_cast(spell));duel_test_resolve();
+      if(spell.card==grant.card&&grant_id==9247) {
+        duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,target.card);ASSERT_TRUE(duel_test_activate(grant));duel_test_resolve();
+      }
+    }
+    expect_creature_types(target,{SUBTYPE_FROG},!grant_first);
+    EXPECT_EQ(duel_test_inspect(target).power,grant_id==9247?2:grant_first?1:4);
+    EXPECT_EQ((normal_keywords(target)&(1<<5))!=0,grant_id==9313&&!grant_first);
+    duel_test_cleanup();expect_creature_types(target,{SUBTYPE_BEAR},grant_id==9247);
+    EXPECT_EQ(duel_test_inspect(target).power,grant_id==9247?3:2);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ChangelingTypeOrder, AmoeboidCanRemoveAllTypesFromAChangelingWithoutChangingItsOwnTypes) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1023);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9294,0),source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9059,0);
+    duel_test_prepare_fixture();duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,target.card);duel_test_decision(DUEL_CHOICE_DIALOG,owner,1,-1);
+    ASSERT_TRUE(duel_test_activate(source));duel_test_resolve();EXPECT_TRUE(duel_test_inspect(source).tapped);
+    expect_creature_types(target,{},false);expect_creature_types(source,{},true);
+    duel_test_cleanup();expect_creature_types(target,{},true);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+extern "C" int manalinkeh_has_subtype_by_id(int, int, subtype_t);
+TEST(ChangelingTypeOrder, KindredChangelingSpellsHaveEveryCreatureTypeInHandAndOnTheStack) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1024);duel_test_set_turn(owner,0);
+    auto target=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),spell=duel_test_add(owner,DUEL_ZONE_HAND,9313,0);
+    duel_test_prepare_fixture();fund_prevention_control();expect_creature_types(spell,{},true);
+    for(int p:{0,1})for(auto type:{SUBTYPE_BEAR,SUBTYPE_ELF,SUBTYPE_GOBLIN})EXPECT_TRUE(manalinkeh_has_subtype_by_id(p,9313,type));
+    duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,target.card);ASSERT_TRUE(duel_test_cast(spell));ASSERT_EQ(duel_test_stack_size(),1);
+    expect_creature_types(spell,{},true);duel_test_resolve();expect_creature_types(target,{},true);
+    duel_test_cleanup();expect_creature_types(target,{SUBTYPE_BEAR},false);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

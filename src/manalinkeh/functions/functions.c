@@ -3535,6 +3535,9 @@ int count_planeswalkers(int player, int mode){
 }
 
 void modify_pt_and_abilities(int player, int card, event_t event, int p_mod, int t_mod, int a_mod ){
+	if (event == EVENT_CHANGE_TYPE && affect_me(player, card) &&
+	    a_mod != -1 && (a_mod & KEYWORD_CHANGELING))
+		add_a_subtype(player, card, SUBTYPE_ALL_CREATURES);
 
 	if( event == EVENT_POWER && affect_me(player, card) ){
 		if( p_mod > 100 ){
@@ -13019,6 +13022,10 @@ int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
     }
   }
   flags = instance->targets[1].player;
+  if (event == EVENT_CHANGE_TYPE && flags != (unsigned int)-1 &&
+      (flags & KEYWORD_CHANGELING) && instance->targets[4].player == 1 &&
+      affect_me(instance->targets[0].player, instance->targets[0].card))
+    add_a_subtype(instance->targets[0].player, instance->targets[0].card, SUBTYPE_ALL_CREATURES);
   if ((((uint32_t)event - (uint32_t)EVENT_POWER < 3U) &&
        (instance->targets[0].card == affected_card)) &&
       (instance->targets[0].player == affected_card_controller))
