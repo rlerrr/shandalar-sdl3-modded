@@ -33,6 +33,9 @@ int duel_host_scripted_input(void) {
 int duel_host_choice_ready(DuelChoiceKind kind, int player) {
   return duel_host_scripted_input() && host.choice_ready && host.choice_ready(host.context,kind,player);
 }
+int duel_host_spell_response_ready(int player) {
+  return duel_host_scripted_input() && host.spell_response_ready && host.spell_response_ready(host.context,player);
+}
 int duel_host_choose_x(int player, int maximum) {
   int value=duel_host_choose(DUEL_CHOICE_X,player,"Choose X",maximum,NULL,NULL);
   if (value<0 || value>200000 || (maximum>=0 && value>maximum)) {

@@ -2614,7 +2614,7 @@ int card_kitsune_healer(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( can_target(&td) ){
+		if( valid_target(&td) ){
 			card_instance_t *target = get_card_instance(instance->targets[0].player, instance->targets[0].card);
 			if( target->damage_target_card != -1 &&
 				is_what(target->damage_target_player, target->damage_target_card, TYPE_CREATURE) &&
@@ -2631,7 +2631,7 @@ int card_kitsune_healer(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_DAMAGE_PREVENTION, MANACOST0, 0, &td, "TARGET_DAMAGE");
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_DAMAGE_PREVENTION, MANACOST0, 0, &td, "TARGET_DAMAGE");
 }
 
 int card_kitsune_mystic(int player, int card, event_t event){

@@ -435,6 +435,10 @@ static int choice_ready(void *context, DuelChoiceKind kind, int player)
   return decision_cursor<decision_count && decisions[decision_cursor].kind==kind &&
     (decisions[decision_cursor].player==-1 || decisions[decision_cursor].player==player);
 }
+static int spell_response_ready(void *context, int player)
+{
+  return choice_ready(context, DUEL_CHOICE_PRIORITY, player) && decisions[decision_cursor].spell_response;
+}
 static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAnswer *answer)
 {
   (void)context;
@@ -693,7 +697,7 @@ int duel_test_initialize(const char *assets)
 {
   char path[1024]; int p, c;
   if (initialized) return 1;
-  DuelHost host = {NULL, choose, choice_ready};
+  DuelHost host = {NULL, choose, choice_ready, spell_response_ready};
   duel_host_install(&host, 1, 200000);
   shandalar_set_presentation_guard(duel_host_fail);
   shandalar_set_time_hooks(headless_clock, headless_sleep);
@@ -736,7 +740,7 @@ int duel_test_initialize(const char *assets)
 }
 void duel_test_reset(uint32_t seed)
 {
-  DuelHost host = {NULL, choose, choice_ready};
+  DuelHost host = {NULL, choose, choice_ready, spell_response_ready};
   if (!initialized) duel_host_fail("engine not initialized");
   duel_test_restore(baseline); duel_stack_resolution_depth = 0; decision_count = decision_cursor = forced_zone_choices = forced_target_choices = 0;
   mode_intent=(ModeIntent){0}; conditional_intent=(ConditionalIntent){0};

@@ -27,6 +27,7 @@ typedef struct {
   void *context;
   int (*choose)(void *, const DuelChoiceRequest *, DuelChoiceAnswer *);
   int (*choice_ready)(void *, DuelChoiceKind, int player);
+  int (*spell_response_ready)(void *, int player);
 } DuelHost;
 typedef struct {
   uint32_t random_state, ticks, remaining_steps;
@@ -45,6 +46,9 @@ void duel_host_record_shuffle(int player);
 int duel_host_scripted_input(void);
 /* Opt-in inspection of the next planned input, without consuming it. */
 int duel_host_choice_ready(DuelChoiceKind kind, int player);
+/* An explicit spell-response intent, distinct from a later generic priority
+   choice that may be waiting for a damage-prevention window. */
+int duel_host_spell_response_ready(int player);
 int duel_host_choose_x(int player, int maximum);
 void duel_host_set_ai_choices(int enabled);
 void duel_host_present_ai_dialogs(int enabled);

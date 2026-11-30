@@ -557,7 +557,12 @@ def _shield_expand(name,csvid,d,p,selected,rows,o):
      if not (affordable(alt) and affordable(base)):dialogs=[]
     seq += [step('choose_dialog',player=owner,value=n) for n in dialogs]
     if p.get('tap_cost_source'):seq += [step('choose_target',player=owner,ref='source')]
-    seq += [step('choose_damage_player',player=owner,value=pl)] if target_player else [step('choose_damage_target',player=owner,ref=recipient)]
+    if name=='Balm of Restoration':
+     # Its corrected activation selects the actual recipient. The existing
+     # damage-window sequence and all cost/effect receipts stay the same.
+     seq += [step('choose_player',player=owner,value=pl)] if target_player else [step('choose_target',player=owner,ref=recipient)]
+    else:
+     seq += [step('choose_damage_player',player=owner,value=pl)] if target_player else [step('choose_damage_target',player=owner,ref=recipient)]
     bought_back=False
     if p.get('buyback_cost'):
      extra=cost_from_oracle(dict(mana_cost=p['buyback_cost']));base=p['mana'];pool=mana[owner]

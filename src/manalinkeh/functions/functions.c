@@ -1445,7 +1445,12 @@ int create_targetted_legacy_effect_no_repeat(int player, int card, int (*func_pt
 // Creates a legacy effect from (player,card) under control of 1-player.
 int create_legacy_effect_for_opponent(int player, int card, int (*func_ptr)(int, int, event_t), int t_player, int t_card)
 {
-  int card_added = add_card_to_hand(1-player, get_card_instance(player, card)->internal_card_id);
+  card_instance_t *source = get_card_instance(player, card);
+  // An activation's original IID is its source's last-known identity. Cloning
+  // the activation IID would make the legacy factory follow a dead parent.
+  int source_iid = source->internal_card_id == activation_card
+                       ? source->original_internal_card_id : source->internal_card_id;
+  int card_added = add_card_to_hand(1-player, source_iid);
   ASSERT(card_added != -1);
   card_instance_t* temp = get_card_instance(1-player, card_added);
 
@@ -1456,6 +1461,7 @@ int create_legacy_effect_for_opponent(int player, int card, int (*func_ptr)(int,
   /* So all the values on the created legacy are correct - create_legacy_effect copies card_color, mana_color, color, STATUS_SLEIGHTED, STATUS_HACKED,
    * color_id[0..5], and hack_mode[0..5] from (player,card); and sets legacy->initial_color to (player,card)->color. */
   memcpy_inst_and_ext(temp, get_card_instance(player, card));
+  temp->internal_card_id = source_iid;
 
   // Still neither in hand nor on battlefield
   temp->state = (temp->state | STATE_INVISIBLE) & ~STATE_IN_PLAY;
@@ -24879,7 +24885,7 @@ static int effect_prevent_the_next_n_damage(int player, int card, event_t event)
           add_counters(player, card, damage->damage_target_player,
                                    damage->damage_target_card, COUNTER_P1_P1, amount);
         if (instance->targets[2].player & PREVENT_GAIN_LIFE)
-          gain_life_impl(player, amount, 0);
+          gain_life_impl(instance->targets[2].card, amount, 0);
         if ((instance->targets[2].player & PREVENT_REDIRECT) && instance->targets[1].player >= 0 &&
             (instance->targets[1].card == -1 ||
              in_play(instance->targets[1].player, instance->targets[1].card)))
@@ -24917,6 +24923,7 @@ void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, i
 {
   if (amount <= 0 && !(flags & PREVENT_INFINITE))
     return;
+  int beneficiary = player;
   int legacy;
   int opponent = 0;
   if (t_card != -1)
@@ -24951,6 +24958,9 @@ void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, i
       flags &= ~PREVENT_REDIRECT;
   }
   instance->targets[2].player = flags;
+  // A shield may be displayed under the protected player's control. Its
+  // life-gain beneficiary remains the controller who created the effect.
+  instance->targets[2].card = beneficiary;
   if (!(flags & PREVENT_INFINITE))
   {
     instance->eot_toughness = EVENT_SET_LEGACY_EFFECT_NAME;

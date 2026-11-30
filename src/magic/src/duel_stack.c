@@ -2043,13 +2043,15 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
     g_phase_stop_suppressed = 0;
   }
 
-  /* A planned spell response explicitly requests a stop in this real trigger
+  /* A planned spell response explicitly requests a stop in this real stack
      window. Preserve automatic AI/phase-stop behavior when no input is queued. */
-  int scripted_trigger_response = g_trigger_condition == -1 &&
-      g_current_action_event_code == EVENT_RESOLVE_TRIGGER && g_stack_size > 0 &&
-      (((unsigned int)g_stack_data[g_stack_size - 1] >> 16) & 0xff) == EVENT_RESOLVE_TRIGGER &&
-      duel_host_choice_ready(DUEL_CHOICE_PRIORITY, reason_for_trigger_controller);
-  can_respond = scripted_trigger_response ||
+  int top_event = g_stack_size > 0 ? (((unsigned int)g_stack_data[g_stack_size - 1] >> 16) & 0xff) : -1;
+  int scripted_stack_response = g_trigger_condition == -1 && g_stack_size > 0 &&
+      ((g_current_action_event_code == EVENT_RESOLVE_TRIGGER && top_event == EVENT_RESOLVE_TRIGGER &&
+        duel_host_choice_ready(DUEL_CHOICE_PRIORITY, reason_for_trigger_controller)) ||
+       (g_current_action_event_code == EVENT_ACTIVATE && top_event == EVENT_RESOLVE_ACTIVATION &&
+        duel_host_spell_response_ready(reason_for_trigger_controller)));
+  can_respond = scripted_stack_response ||
       player_can_stop_at_phase(reason_for_trigger_controller, g_current_phase);
 
   strcpy(prompt_copy, prompt);
@@ -2109,7 +2111,7 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
 
   if ((g_duel_network_flags & 2) == 0)
   {
-    if (scripted_trigger_response || g_duel_ai_mode_state == 1 || g_ai_action_replay_available != 0 ||
+    if (scripted_stack_response || g_duel_ai_mode_state == 1 || g_ai_action_replay_available != 0 ||
         (g_trigger_condition != -1 && g_current_turn == g_other_player) || g_current_action_event_code == 4 ||
         (g_other_player == g_event_player && (g_land_can_be_played & LCBP_REGENERATION) != 0))
     {

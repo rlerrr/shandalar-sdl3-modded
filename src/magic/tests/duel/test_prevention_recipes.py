@@ -450,6 +450,17 @@ class PreventionRecipesTest(unittest.TestCase):
    o=copy.deepcopy(self.oracle);o[name]['oracle_id']='changed'
    with self.assertRaises(ValueError):self.shield('Bone Mask' if name=='Lava Axe' else name,o=o)
 
+ def test_balm_selects_the_real_recipient_without_changing_effect_or_cost_receipts(self):
+  for owner in (0,1):
+   c=self.shield('Balm of Restoration',[f'effect_{owner}'])[0];s=c['steps']
+   self.assertIn(dict(op='choose_target',player=owner,ref='recipient'),s)
+   self.assertFalse(any(x['op'] in ('choose_damage_target','choose_damage_player') for x in s))
+   self.assertIn(dict(op='assert_card',ref='recipient',property='damage',value=1),s)
+   self.assertIn(dict(op='assert_life',player=owner,value=20),s)
+   for mode,recipient in (('self_player',owner),('opponent_player',1-owner)):
+    steps=self.shield('Balm of Restoration',[f'{mode}_{owner}'])[0]['steps']
+    self.assertIn(dict(op='choose_player',player=owner,value=recipient),steps)
+
 
 
  def test_colored_combat_packet_and_creature_control_use_distinct_recipients(self):

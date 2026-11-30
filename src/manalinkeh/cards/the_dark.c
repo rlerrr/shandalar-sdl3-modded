@@ -867,7 +867,7 @@ Artifact
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			int amount = (get_card_instance(instance->targets[0].player, instance->targets[0].card)->info_slot +1) >> 1;
+			int amount = (get_card_instance(instance->targets[0].player, instance->targets[0].card)->info_slot) >> 1;
 			prevent_damage(instance->targets[0].player, instance->targets[0].card, amount);
 		}
 	}

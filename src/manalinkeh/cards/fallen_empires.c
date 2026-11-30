@@ -3212,14 +3212,15 @@ int card_balm_of_restoration(int player, int card, event_t event){
 	}
 
 	target_definition_t td1;
-	default_target_definition(player, card, &td1, 0);
-	td1.extra = damage_card;
+	default_target_definition(player, card, &td1, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	card_instance_t *instance = get_card_instance(player, card);
+	int prevention_window = land_can_be_played & LCBP_DAMAGE_PREVENTION ? GAA_DAMAGE_PREVENTION : 0;
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_DAMAGE_PREVENTION | GAA_SACRIFICE_ME, MANACOST_X(1), 0, &td1, NULL) ){
-			return 99;
+		if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | prevention_window | GAA_SACRIFICE_ME, MANACOST_X(1), 0, &td1, NULL) ){
+			return prevention_window ? 99 : 1;
 		}
 		return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(1), 0,NULL, NULL);
 	}
@@ -3227,7 +3228,7 @@ int card_balm_of_restoration(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		int abilities[2] = {
 							generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(1), 0,NULL, NULL),
-							generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_DAMAGE_PREVENTION |
+							generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET | prevention_window |
 															GAA_SACRIFICE_ME, MANACOST_X(1), 0, &td1, NULL)
 		};
 		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
@@ -3240,11 +3241,11 @@ int card_balm_of_restoration(int player, int card, event_t event){
 		}
 		if( charge_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
 			if( choice == 2 ){
-				pick_target(&td1, "TARGET_DAMAGE");
+				pick_target(&td1, "TARGET_ANY");
 			}
 			if( spell_fizzled != 1 ){
 				tap_card(player, card);
-				instance->info_slot = 1;
+				instance->info_slot = choice;
 				kill_card(player, card, KILL_SACRIFICE);
 			}
 		}
@@ -3254,14 +3255,8 @@ int card_balm_of_restoration(int player, int card, event_t event){
 		if( instance->info_slot == 1 ){
 			gain_life(player, 2);
 		}
-		if( instance->info_slot == 1 && valid_target(&td1) ){
-			card_instance_t *target = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-			if( target->info_slot > 2 ){
-				target->info_slot-=2;
-			}
-			else{
-				target->info_slot = 0;
-			}
+		if( instance->info_slot == 2 && valid_target(&td1) ){
+			prevent_the_next_n_damage(player, card, instance->targets[0].player, instance->targets[0].card, 2, 0, 0, 0);
 		}
 	}
 	return 0;
