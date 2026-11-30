@@ -1,6 +1,7 @@
 #include "manalink.h"
 #include "../damage_prevention.h"
 #include "magic/src/duel_host.h"
+#include <limits.h>
 
 int can_pay_life_impl(int player, int amount, int flags);
 
@@ -21065,7 +21066,16 @@ int get_cmc(int player, int card)
     iid = get_original_internal_card_id(player, card);
   int result = get_cmc_by_internal_id(iid);
   if (is_x_spell(player, card) && (instance->state & STATE_INVISIBLE))
-    result += instance->info_slot;
+  {
+    int symbols = 0;
+    const char *cost = cards_ptr[cards_data[iid].id]->mana_cost_text;
+    while (cost && (cost = strstr(cost, "|X")) != NULL)
+    {
+      ++symbols;
+      cost += 2;
+    }
+    result += instance->info_slot * MAX(1, symbols);
+  }
   int csvid = get_id(player, card);
   int half = get_card_instance(player, card)->info_slot;
   int split = split_cards_cmc_table_by_id(csvid, half);
@@ -23001,6 +23011,64 @@ int evaluate_colors(int color1, int color2)
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x268db60; original functions/functions.c:12601. */
+int charge_mana_for_x_spell(int player, int card, int num_x)
+{
+#ifdef MANALINKEH_STATIC
+  /* The native caster defers this handler-owned payment. Apply modifiers to
+   * the complete nX cost once, and keep the declared X separate from the fee. */
+  int saved_trinisphere = dont_account_for_trinisphere;
+  dont_account_for_trinisphere = 1;
+  int adjustment = true_get_updated_casting_cost(player, card, -1, EVENT_CAST_SPELL, 0);
+  dont_account_for_trinisphere = saved_trinisphere;
+  int minimum = 0;
+  if (!saved_trinisphere)
+    for (int p = 0; p < 2; ++p)
+      for (int c = 0; c < active_cards_count[p]; ++c)
+        if (in_play(p, c) && get_id(p, c) == CARD_ID_TRINISPHERE &&
+            !is_tapped(p, c) && !is_humiliated(p, c, AL_STATIC))
+          minimum = 3;
+  int color = is_what(player, card, TYPE_ARTIFACT) ? COLOR_ARTIFACT : COLOR_COLORLESS;
+  int available = has_mana(player, color, 1);
+  if (available < MAX(minimum, adjustment))
+  {
+    spell_fizzled = 1;
+    return 0;
+  }
+  int64_t maximum = ((int64_t)available - adjustment) / num_x;
+  if (maximum > INT_MAX / num_x)
+    maximum = INT_MAX / num_x;
+  int chosen;
+  if (played_for_free(player, card) || is_token(player, card))
+    chosen = 0;
+  else if (duel_host_choice_ready(DUEL_CHOICE_X, player))
+    chosen = duel_host_choose_x(player, (int)maximum);
+  else if (IS_AI(player))
+    chosen = (int)maximum;
+  else
+  {
+    chosen = choose_a_number(player, "Choose X", (int)maximum);
+    if (chosen < 0 || chosen > maximum)
+    {
+      spell_fizzled = 1;
+      return 0;
+    }
+  }
+  int64_t total = MAX(minimum, (int64_t)chosen * num_x + adjustment);
+  if (total < 0)
+    total = 0;
+  if (total > INT_MAX)
+  {
+    spell_fizzled = 1;
+    return 0;
+  }
+  charge_mana(player, color, (int)total);
+  x_value = chosen;
+  return spell_fizzled == 1 ? 0 : chosen;
+#else
+  return charge_mana_for_multi_x(player, COLOR_ARTIFACT, num_x) / num_x;
+#endif
+}
+
 int charge_mana_for_multi_x(int player, int color, int num_x)
 {
 #ifdef MANALINKEH_STATIC

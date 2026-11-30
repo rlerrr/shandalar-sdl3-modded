@@ -185,28 +185,7 @@
           "unavailable": {}
         }
       },
-      "input_source": "src/manalinkeh/cards/origins.c",
-      "casting_protocols": {
-        "value_0": "generic_placeholder_then_handler",
-        "payment_0": "generic_placeholder_then_handler",
-        "offturn_0": "generic_placeholder_then_handler",
-        "ready_snapshot_0": "generic_placeholder_then_handler",
-        "pending_snapshot_0": "generic_placeholder_then_handler",
-        "resolved_snapshot_0": "generic_placeholder_then_handler",
-        "cleanup_0": "generic_placeholder_then_handler",
-        "source_removed_pending_0": "generic_placeholder_then_handler",
-        "fresh_0": "generic_placeholder_then_handler",
-        "tapped_0": "generic_placeholder_then_handler",
-        "repeat_0": "generic_placeholder_then_handler",
-        "repeat_untap_0": "generic_placeholder_then_handler",
-        "insufficient_mana_0": "generic_placeholder_then_handler",
-        "entry_x0_0": "generic_placeholder_then_handler",
-        "entry_x1_0": "generic_placeholder_then_handler",
-        "entry_x3_0": "generic_placeholder_then_handler",
-        "source_dies_after_0": "generic_placeholder_then_handler",
-        "death_snapshot_0": "generic_placeholder_then_handler",
-        "token_block_flying_0": "generic_placeholder_then_handler"
-      }
+      "input_source": "src/manalinkeh/cards/origins.c"
     },
     "Crystalline Crawler": {
       "csvid": 16597,
@@ -497,24 +476,7 @@
         }
       },
       "input_source": "src/manalinkeh/cards/aether_revolt.c",
-      "casting_protocols": {
-        "value_0": "generic_placeholder_then_handler",
-        "payment_0": "generic_placeholder_then_handler",
-        "offturn_0": "generic_placeholder_then_handler",
-        "ready_snapshot_0": "generic_placeholder_then_handler",
-        "pending_snapshot_0": "generic_placeholder_then_handler",
-        "resolved_snapshot_0": "generic_placeholder_then_handler",
-        "source_removed_pending_0": "generic_placeholder_then_handler",
-        "cleanup_0": "generic_placeholder_then_handler",
-        "fresh_0": "generic_placeholder_then_handler",
-        "tapped_0": "generic_placeholder_then_handler",
-        "repeat_0": "generic_placeholder_then_handler",
-        "insufficient_mana_0": "generic_placeholder_then_handler",
-        "entry_x0_0": "generic_placeholder_then_handler",
-        "entry_x1_0": "generic_placeholder_then_handler",
-        "entry_x3_0": "generic_placeholder_then_handler"
-      },
-      "casting_protocol_status": "Independent exact source/metadata review; actor policy unmeasured pending new runtime controls. Dedicated2,2 overcharge probe retained."
+      "casting_protocol_status": "One declared X is selected and the complete printed cost is paid once by the casting handler."
     },
     "Shalai, Voice of Plenty": {
       "csvid": 18502,

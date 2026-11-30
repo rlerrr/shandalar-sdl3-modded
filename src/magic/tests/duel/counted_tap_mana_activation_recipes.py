@@ -82,13 +82,10 @@ def spec(d,record):
     if p['color'] is None and ui['color_choice']=='none' or p['color'] is not None and ui['color_choice']!='none':raise ValueError('printed selected color differs from presentation')
     if 'casting_x_inputs' in s:
         if p['entry']!='x' or not isinstance(s['casting_x_inputs'],dict) or set(s['casting_x_inputs'])!={'0','1'} or any(not isinstance(xs,list) or not xs or any(x!='declared' for x in xs) for xs in s['casting_x_inputs'].values()):raise ValueError('explicit real declared-X inputs required')
-    if 'casting_pool_clicks' in s:
-        clicks=s['casting_pool_clicks']
-        if s['csvid']!=13670 or p['entry']!='x' or clicks!={'1':{'xxx_cost_probe_0':[0]}} or type(clicks['1']['xxx_cost_probe_0'][0]) is not int:raise ValueError('exact observed actor0 XXX probe pool click required')
-    if 'casting_x_probe_inputs' in s:
-        if s['csvid']!=13670 or p['entry']!='x' or s['casting_x_probe_inputs']!={'1':{'xxx_cost_probe_0':['declared','declared']}} or 'casting_pool_clicks' in s:raise ValueError('exact opt-in numeric helper probe required; no manual fallback plan')
+    if 'casting_pool_clicks' in s or 'casting_x_probe_inputs' in s:
+        raise ValueError('one declared X choice required; obsolete duplicate-payment inputs are unsupported')
     if 'casting_budget_x' in s:
-        if s['csvid']!=13670 or p['entry']!='x' or type(s['casting_budget_x']) is not int or s['casting_budget_x']!=4 or s['casting_x_inputs']!={'0':['declared','declared'],'1':['declared']}:raise ValueError('measured XXX actor-specific intents required; Oracle fee remains3X')
+        if s['csvid']!=13670 or p['entry']!='x' or type(s['casting_budget_x']) is not int or s['casting_budget_x']!=4 or s['casting_x_inputs']!={'0':['declared'],'1':['declared']}:raise ValueError('one declared X and reviewed surplus funding required; Oracle fee remains3X')
     if 'zero_output_color_choice' in s and (s['csvid']!=13670 or s['zero_output_color_choice'] is not False):raise ValueError('only measured Cornucopia zero-output silent color input may be omitted')
     if any(q['kind']=='fixed' for q in [p]+p['siblings']):
         if type(s.get('fixed_sibling_wallet')) is not int or s['fixed_sibling_wallet']<max(q['cost'] for q in [p]+p['siblings']) or type(s.get('fixed_zero_dialog')) is not bool:raise ValueError('explicit bounded fixed-sibling presentation wallet required')
@@ -228,9 +225,8 @@ def expand(name,csvid,d,p,selected,registry,oracle):
             else:vector=casting_mana(oracle[name])
             fund(owner,vector)
             if p['entry']=='x':
-                x_inputs=src.get('casting_x_probe_inputs',{}).get(str(p['ability']),{}).get(variant,src['casting_x_inputs'][str(owner)])
+                x_inputs=src['casting_x_inputs'][str(owner)]
                 for token in x_inputs:emit('choose_x',player=owner,value=chosen_x if token=='declared' else token)
-                for pool_color in src.get('casting_pool_clicks',{}).get(str(p['ability']),{}).get(variant,[]):emit('choose_mana',player=owner,color=pool_color)
             if p['entry']=='kicker':
                 for _ in range(chosen_x):emit('choose_dialog',player=owner,value=src['multikicker_inputs']['pay'])
                 if vector[0]>2*chosen_x:emit('choose_dialog',player=owner,value=src['multikicker_inputs']['pass'])

@@ -87,7 +87,7 @@ class CountedTapManaActivationRecipesTest(unittest.TestCase):
         p=m.parse(self.oracle['Astral Cornucopia'],1)
         for variant in m.variants(p):
             c=self.case('Astral Cornucopia',variant,1);ss=c['steps'];who=int(variant[-1]);x=c['_recipe']['entry_receipt']['declared_value'];i=next(i for i,s in enumerate(ss) if s['op']=='cast')
-            self.assertEqual([s['value'] for s in ss[:i] if s['op']=='choose_x'],[x]*(2 if who==0 else 1));self.assertEqual(c['_recipe']['entry_receipt']['printed_total'],3*x)
+            self.assertEqual([s['value'] for s in ss[:i] if s['op']=='choose_x'],[x]);self.assertEqual(c['_recipe']['entry_receipt']['printed_total'],3*x)
             budget=12 if variant.startswith('xxx_cost_probe') else 4*x
             self.assertEqual([s['value'] for s in ss[:i] if s['op']=='set_mana' and s['player']==who and s['color']==0][-1],budget)
             after=next((j for j in range(i+1,len(ss)) if ss[j]['op']=='set_mana' and ss[j]['player']==who),len(ss))
@@ -103,16 +103,16 @@ class CountedTapManaActivationRecipesTest(unittest.TestCase):
     def test_actual_zero_mana_branch_omits_color_only_and_keeps_all_tap_effect_observers(self):
         for who in (0,1):
             c=self.case('Astral Cornucopia',f'entry_zero_{who}',1);ss=c['steps']
-            self.assertEqual([s['value'] for s in ss if s['op']=='choose_x'],[0]*(2 if who==0 else 1));self.assertFalse(any(s['op']=='choose_color' for s in ss));self.assertIn(dict(op='activate',ref='source',value=1),ss)
+            self.assertEqual([s['value'] for s in ss if s['op']=='choose_x'],[0]);self.assertFalse(any(s['op']=='choose_color' for s in ss));self.assertIn(dict(op='activate',ref='source',value=1),ss)
             self.assertEqual(self.last(c,'assert_card',ref='source',property='tapped'),1);self.assertEqual(self.last(c,'assert_counter',ref='source',counter_kind='charge'),0);self.assertEqual(self.last(c,'assert_mana_total',player=who),0)
         for who in (0,1):self.assertTrue(any(s['op']=='choose_color' for s in self.case('Astral Cornucopia',f'payment_{who}',1)['steps']))
     def test_opt_in_xxx_numeric_helper_probe_is_exact_and_preserves_oracle_fee(self):
         c=self.case('Astral Cornucopia','xxx_cost_probe_0',1);ss=c['steps'];i=next(i for i,s in enumerate(ss) if s['op']=='cast')
-        self.assertEqual(ss[i-2:i],[dict(op='choose_x',player=0,value=2),dict(op='choose_x',player=0,value=2)])
-        self.assertEqual(sum(s['op']=='choose_x' for s in ss),2);self.assertFalse(any(s['op'] in ('choose_mana','choose_cancel_mana','choose_mana_source') for s in ss))
+        self.assertEqual(ss[i-1:i],[dict(op='choose_x',player=0,value=2)])
+        self.assertEqual(sum(s['op']=='choose_x' for s in ss),1);self.assertFalse(any(s['op'] in ('choose_mana','choose_cancel_mana','choose_mana_source') for s in ss))
         self.assertEqual(c['_recipe']['entry_receipt'],dict(declared_value=2,printed_total=6,kind='x'));self.assertEqual(self.last(c,'assert_mana',player=0,color=0),6);self.assertEqual(self.last(c,'assert_counter',ref='source',counter_kind='charge'),2)
         for v in ('xxx_cost_probe_1','payment_0','entry_one_0','entry_zero_0'):
-            other=self.case('Astral Cornucopia',v,1);self.assertEqual(sum(s['op']=='choose_x' for s in other['steps']),2 if v.endswith('_0') else 1);self.assertFalse(any(s['op']=='choose_mana' for s in other['steps']))
+            other=self.case('Astral Cornucopia',v,1);self.assertEqual(sum(s['op']=='choose_x' for s in other['steps']),1);self.assertFalse(any(s['op']=='choose_mana' for s in other['steps']))
         d=self.declaration('Astral Cornucopia','xxx_cost_probe_0',1)
         for binding in ({'1':{'xxx_cost_probe_1':['declared','declared']}},{'1':{'xxx_cost_probe_0':[0,'declared']}},{'1':{'payment_0':['declared','declared']}},{'1':{'xxx_cost_probe_0':['declared']}}):
             data=copy.deepcopy(m.pins());data['sources']['Astral Cornucopia']['casting_x_probe_inputs']=binding

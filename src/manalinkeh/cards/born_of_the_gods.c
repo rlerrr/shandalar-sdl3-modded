@@ -4479,6 +4479,13 @@ int card_astral_cornucopia(int player, int card, event_t event)
    * ~ enters the battlefield with X charge counters on it.
    * |T: Choose a color. Add one mana of that color to your mana pool for each charge counter on ~. */
 
+#ifdef MANALINKEH_STATIC
+  if (event == EVENT_CAST_SPELL && affect_me(player, card) && !is_token(player, card))
+  {
+    set_special_flags2(player, card, SF2_X_SPELL);
+    get_card_instance(player, card)->info_slot = charge_mana_for_x_spell(player, card, 3);
+  }
+#else
   if (event == EVENT_CAST_SPELL && affect_me(player, card)
 	  && !played_for_free(player, card) && !is_token(player, card))
 	{
@@ -4490,6 +4497,7 @@ int card_astral_cornucopia(int player, int card, event_t event)
 
 	  get_card_instance(player, card)->info_slot = xxx;
 	}
+#endif
 
   enters_the_battlefield_with_counters(player, card, event, COUNTER_CHARGE, get_card_instance(player, card)->info_slot);
 

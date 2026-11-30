@@ -9,6 +9,23 @@ extern size_t duel_rules_snapshot_size(void);
 extern void duel_rules_snapshot_capture(void *);
 extern void duel_rules_snapshot_restore(const void *);
 
+int card_hangarback_walker(int, int, event_t);
+int card_walking_ballista(int, int, event_t);
+int card_astral_cornucopia(int, int, event_t);
+
+int manalinkeh_casting_x_handler_multiplier(int player, int card)
+{
+  card_instance_t *instance = get_card_instance(player, card);
+  if (!instance || instance->internal_card_id < 0)
+    return 0;
+  CardFunction handler = cards_data[instance->internal_card_id].code_pointer;
+  if (handler == card_hangarback_walker || handler == card_walking_ballista)
+    return 2;
+  if (handler == card_astral_cornucopia)
+    return 3;
+  return 0;
+}
+
 void manalinkeh_capture_runtime_snapshot(ManalinkRuntimeSnapshot *snapshot)
 {
   memcpy(snapshot->extensions, card_ext, sizeof(snapshot->extensions));

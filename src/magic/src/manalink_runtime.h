@@ -38,6 +38,8 @@ void manalinkeh_initialize_card_extensions(void);
 void manalinkeh_memcpy_inst_and_ext(card_instance_t *, const card_instance_t *);
 /* Distinct colored mana actually spent on the currently casting spell. */
 int duel_spell_mana_colors_paid(int player, int card);
+/* Legacy handlers that pay their complete XX/XXX cost during announcement. */
+int manalinkeh_casting_x_handler_multiplier(int player, int card);
 #ifdef __cplusplus
 }
 #endif

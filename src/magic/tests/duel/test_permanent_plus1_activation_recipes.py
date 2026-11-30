@@ -269,24 +269,24 @@ class PermanentPlus1ActivationRecipesTest(unittest.TestCase):
         self.assertEqual(c['setup'],[dict(name='Hangarback Walker',ref='source',player=0,zone='hand')])
         s=c['steps'];cast=next(i for i,x in enumerate(s) if x['op']=='cast')
         self.assertEqual([x['value'] for x in s[:cast] if x['op']=='set_mana'],[6,0,0,0,0,0])
-        self.assertEqual([x['value'] for x in s[:cast] if x['op']=='choose_x'],[2,2])
+        self.assertEqual([x['value'] for x in s[:cast] if x['op']=='choose_x'],[2])
         self.assertEqual(self.oracle['Hangarback Walker']['mana_cost'],'{X}{X}')
         self.assertTrue(all(x['value']==2 for x in s if x['op']=='assert_mana_total'))
         self.assertIn(dict(op='assert_counter',ref='source',counter_kind='plus1',value=2),s)
         self.assertTrue(all(x['value']==2 for x in s if x['op']=='assert_card' and x['property'] in ('power','toughness')))
         self.assertFalse(any(x['op'] in ('set_counter','add_counter','set_power','set_toughness') for x in s))
 
-    def test_legacy_placeholder_is_scoped_input_and_preserves_declared_x_cost_and_entry(self):
+    def test_single_declared_x_preserves_cost_and_entry(self):
         nm='Hangarback Walker';c=self.case(nm,'source_removed_pending_0');s=c['steps']
         cast=next(i for i,x in enumerate(s) if x['op']=='cast')
-        self.assertEqual([x['value'] for x in s[:cast] if x['op']=='choose_x'],[0,2])
+        self.assertEqual([x['value'] for x in s[:cast] if x['op']=='choose_x'],[2])
         self.assertEqual([x['value'] for x in s[:cast] if x['op']=='set_mana'],[4,0,0,0,0,0])
         self.assertIn(dict(op='assert_mana_total',player=0,value=0),s[cast:])
         self.assertIn(dict(op='assert_counter',ref='source',counter_kind='plus1',value=2),s[cast:])
         self.assertNotIn('casting_protocols',c['_recipe']['params'])
         self.assertNotIn('casting_protocols',c['_recipe']['params']['interface'])
         plain=self.case(nm);a=next(i for i,x in enumerate(plain['steps']) if x['op']=='cast')
-        self.assertEqual([x['value'] for x in plain['steps'][:a] if x['op']=='choose_x'],[0,2])
+        self.assertEqual([x['value'] for x in plain['steps'][:a] if x['op']=='choose_x'],[2])
 
     def test_owner1_hangarback_retains_original_sole_declared_x_input(self):
         c=self.case('Hangarback Walker','source_removed_pending_1');s=c['steps']
@@ -326,7 +326,7 @@ class PermanentPlus1ActivationRecipesTest(unittest.TestCase):
             mode,who=variant.rsplit('_',1);owner=int(who)
             x=int(mode[-1]) if mode in ('entry_x0','entry_x1','entry_x3') else 2
             c=self.case(nm,variant);s=c['steps'];cast=next(i for i,a in enumerate(s) if a['op']=='cast')
-            self.assertEqual([a['value'] for a in s[:cast] if a['op']=='choose_x'],[0,x] if owner==0 else [x])
+            self.assertEqual([a['value'] for a in s[:cast] if a['op']=='choose_x'],[x])
             self.assertEqual([a['value'] for a in s[:cast] if a['op']=='set_mana'],[2*x,0,0,0,0,0])
             self.assertEqual(next(a['value'] for a in s[cast:] if a['op']=='assert_mana_total'),0)
             if x:self.assertIn(dict(op='assert_counter',ref='source',counter_kind='plus1',value=x),s)
@@ -373,15 +373,15 @@ class PermanentPlus1ActivationRecipesTest(unittest.TestCase):
             t=self.case('Gavony Township',f'tapped_{owner}')
             self.assertEqual(self.last(t,'require_can_activate',ref='source'),0)
 
-    def test_ballista_actor_specific_x_inputs_are_independent_and_probe_retains_double_declared_x(self):
+    def test_ballista_single_x_input_preserves_the_independent_cost_probe(self):
         for owner in (0,1):
             c=self.case('Walking Ballista',f'value_{owner}');s=c['steps'];a=next(i for i,x in enumerate(s) if x['op']=='cast')
-            self.assertEqual([x['value'] for x in s[:a] if x['op']=='choose_x'],[0,2] if owner==0 else [2])
+            self.assertEqual([x['value'] for x in s[:a] if x['op']=='choose_x'],[2])
             self.assertEqual([x['value'] for x in s[:a] if x['op']=='set_mana'],[4,0,0,0,0,0])
             self.assertEqual(self.last(c,'assert_counter',ref='source',counter_kind='plus1'),3)
         home=Path(__file__).parent/'data/cases/cards/168/16822-walking-ballista.json'
         c=json.loads(home.read_text(encoding='utf8'))['cases'][0];s=c['steps']
-        self.assertEqual([x['value'] for x in s if x['op']=='choose_x'],[2,2])
+        self.assertEqual([x['value'] for x in s if x['op']=='choose_x'],[2])
         self.assertEqual([x['value'] for x in s if x['op']=='set_mana'],[6,0,0,0,0,0])
         self.assertTrue(all(x['value']==2 for x in s if x['op']=='assert_mana_total'))
 

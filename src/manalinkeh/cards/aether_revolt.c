@@ -7437,6 +7437,15 @@ int card_walking_ballista(int player, int card, event_t event)
 
     instance->info_slot = 0;
     set_special_flags2(player, card, 0x20000);
+#ifdef MANALINKEH_STATIC
+    number = charge_mana_for_x_spell(player, card, 2);
+    if (spell_fizzled != 1)
+    {
+      instance->info_slot = number;
+      enters_the_battlefield_with_counters(player, card, EVENT_CAST_SPELL, COUNTER_P1_P1, number);
+      return 0;
+    }
+#else
     value = charge_mana_for_double_x(player, 6);
     if (spell_fizzled != 1)
     {
@@ -7447,6 +7456,7 @@ int card_walking_ballista(int player, int card, event_t event)
       enters_the_battlefield_with_counters(player, card, EVENT_CAST_SPELL, COUNTER_P1_P1, number);
       return 0;
     }
+#endif
   }
   number = instance->info_slot;
   enters_the_battlefield_with_counters(player, card, EVENT_CAST_SPELL, COUNTER_P1_P1, number);

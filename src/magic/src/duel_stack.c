@@ -14,6 +14,7 @@
 #include "duel_host.h"
 #include "game_support.h"
 #include "magic/src/duel_runtime.h"
+#include "magic/src/manalink_runtime.h"
 #include "global_strings.h"
 #include "shared_startup.h"
 #include "manalinkeh/inspired_trigger.h"
@@ -155,7 +156,7 @@ int put_card_on_stack(int player, int card, int mode)
   push_card_onto_stack(player, card, 0x71, player, 0);
   begin_mana_payment_record();
 
-  if (g_adventure_world_state != 0)
+  if (g_adventure_world_state != 0 || manalinkeh_casting_x_handler_multiplier(player, card) > 1)
   {
   }
   else

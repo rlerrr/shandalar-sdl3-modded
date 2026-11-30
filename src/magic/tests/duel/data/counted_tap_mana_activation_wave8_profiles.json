@@ -243,7 +243,6 @@
       },
       "casting_x_inputs": {
         "0": [
-          "declared",
           "declared"
         ],
         "1": [
@@ -251,14 +250,6 @@
         ]
       },
       "input_status": "Actual controls004: human generic+helper each consumes declaredX, AI consumes only helper declaredX. Human positive cost is4X vs correct3X; AI fee observations match3X. Zero-output mana selection is automatic for both actors, so no color intent is queued. Funding4X, Oracle fee3X and leftoverX remain independent.",
-      "casting_x_probe_inputs": {
-        "1": {
-          "xxx_cost_probe_0": [
-            "declared",
-            "declared"
-          ]
-        }
-      },
       "casting_budget_x": 4,
       "zero_output_color_choice": false
     },

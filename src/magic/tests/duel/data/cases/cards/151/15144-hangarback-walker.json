@@ -125,11 +125,6 @@
           "value": 2
         },
         {
-          "op": "choose_x",
-          "player": 0,
-          "value": 2
-        },
-        {
           "op": "cast",
           "ref": "source",
           "value": 1

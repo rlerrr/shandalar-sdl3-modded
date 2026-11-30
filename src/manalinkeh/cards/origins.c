@@ -5081,11 +5081,15 @@ int card_hangarback_walker(int player, int card, event_t event)
 	if (event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags2(player, card, SF2_COPIED_FROM_STACK)){
 	    instance->info_slot = 0;
 	    set_special_flags2(player, card, SF2_X_SPELL);
+#ifdef MANALINKEH_STATIC
+	    instance->info_slot = charge_mana_for_x_spell(player, card, 2);
+#else
 	    int amount = charge_mana_for_double_x(player, COLOR_ARTIFACT);
 	    if (spell_fizzled != 1){
 	        int difference = true_get_updated_casting_cost(player, card, -1, EVENT_CAST_SPELL, -1);
 	        instance->info_slot = (amount - difference) / 2;
 	    }
+#endif
 	}
 	enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, instance->info_slot);
 	if (event == EVENT_RESOLVE_ACTIVATION && in_play(instance->parent_controller, instance->parent_card)){

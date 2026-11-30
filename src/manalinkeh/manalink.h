@@ -948,6 +948,7 @@ int undying(int player, int card, event_t event);
 int is_subtype_dead(int player, int, int, int);
 int charge_mana_for_double_x(int player, int color);	// Charges XX of color.  Returns total mana spent, not what X is.
 int charge_mana_for_multi_x(int player, int color, int num_x);	// A generalization of charge_mana_for_double_x().  num_x==2 => charge XX.  num_x==3 => charge XXX.  etc.  Returns total mana spent, not what X is.
+int charge_mana_for_x_spell(int player, int card, int num_x); // Complete native XX/XXX casting payment; returns the chosen X.
 int insurrection_effect(int player, int card);
 int cannot_regenerate_until_eot(int player, int card, int, int);
 int damage_dealt_by_me(int player, int card, event_t event, ddbm_flags_t mode);	// Overwrites instance->targets[8].player, instance->targets[16].player, and for some modes instance->targets[1].player.

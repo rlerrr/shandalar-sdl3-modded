@@ -7353,3 +7353,106 @@ TEST(SpentColorCorrections, CancelledColorSelectionRefundsTheCostAndLeavesNoColo
     }
   }
 }
+
+TEST(MultipleXCosts, OneChoicePaysThePrintedCostAndKeepsXInTheStackManaValue) {
+  for(int owner:{0,1})for(int csvid:{15144,16822,13670})for(int x:{0,1,2,3}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" source="<<csvid<<" X="<<x);
+    Refs refs;load_fixture(refs,"empty_main",990);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0);int symbols=csvid==13670?3:2;
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,0,symbols*x+2);duel_test_decision(DUEL_CHOICE_X,owner,x,-1);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast(source));ASSERT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_mana(owner,0),2);EXPECT_EQ(manalinkeh_get_cmc(owner,source.card),symbols*x);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_resolve();
+      bool alive=csvid==13670||x>0;EXPECT_EQ(duel_test_inspect(source).in_play,alive);
+      if(alive){EXPECT_EQ(duel_test_counter(source,csvid==13670?"charge":"plus1"),x);EXPECT_EQ(manalinkeh_get_cmc(owner,source.card),0);}
+      else EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_GRAVEYARD,csvid),1);
+      duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(MultipleXCosts, TaxesReductionsAndTheThreeManaFloorChangeTheFeeWithoutChangingX) {
+  for(int owner:{0,1})for(int csvid:{15144,16822,13670})for(int mode:{0,1,2,3,4})for(int x:{0,1,2}) {
+    SCOPED_TRACE(::testing::Message()<<"owner="<<owner<<" source="<<csvid<<" mode="<<mode<<" X="<<x);
+    Refs refs;load_fixture(refs,"empty_main",991);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0);int symbols=csvid==13670?3:2;
+    if(mode==0)duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,3566,0);
+    if(mode==1||mode==2)for(int i=0;i<mode;++i)duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,2719,0);
+    if(mode>=3)duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,6983,mode==4?DUEL_STATE_TAPPED:0);
+    int fee=symbols*x+(mode==0?1:mode==1?-1:mode==2?-2:0);if(fee<0)fee=0;if(mode==3&&fee<3)fee=3;
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,0,fee);duel_test_decision(DUEL_CHOICE_X,owner,x,-1);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast(source));ASSERT_EQ(duel_test_stack_size(),1);
+      EXPECT_EQ(duel_test_mana(owner,0),0);EXPECT_EQ(manalinkeh_get_cmc(owner,source.card),symbols*x);duel_test_resolve();
+      bool alive=csvid==13670||x>0;EXPECT_EQ(duel_test_inspect(source).in_play,alive);
+      if(alive)EXPECT_EQ(duel_test_counter(source,csvid==13670?"charge":"plus1"),x);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(MultipleXCosts, AiTaxedBallistaKeepsTheChosenXRatherThanDividingTheTaxIntoItsCounters) {
+  Refs refs;load_fixture(refs,"empty_main",992);duel_test_set_turn(1,0);
+  auto source=duel_test_add(1,DUEL_ZONE_HAND,16822,0);duel_test_add(0,DUEL_ZONE_BATTLEFIELD,3566,0);
+  duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+  duel_test_set_mana(1,0,5);duel_test_decision(DUEL_CHOICE_X,1,2,-1);
+  ASSERT_TRUE(duel_test_cast(source));EXPECT_EQ(duel_test_mana(1,0),0);EXPECT_EQ(manalinkeh_get_cmc(1,source.card),4);
+  duel_test_resolve();EXPECT_EQ(duel_test_inspect(source).plus1_counters,2);EXPECT_EQ(duel_test_inspect(source).power,2);
+  EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+}
+
+TEST(MultipleXCosts, CounteredCastsKeepTheirSingleCastingPaymentAndCreateNoPermanents) {
+  for(int owner:{0,1})for(int csvid:{15144,16822,13670}) {
+    Refs refs;load_fixture(refs,"empty_main",993);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0),counter=duel_test_add(1-owner,DUEL_ZONE_HAND,16692,0);
+    int fee=csvid==13670?6:4;duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,0,fee);duel_test_set_mana(1-owner,0,1);duel_test_set_mana(1-owner,2,2);
+    duel_test_decision(DUEL_CHOICE_X,owner,2,-1);ASSERT_TRUE(duel_test_cast(source));
+    EXPECT_EQ(duel_test_mana(owner,0),0);ASSERT_TRUE(duel_test_announce_spell(source));
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_TRUE(duel_test_cast_response(counter));duel_test_resolve_response();
+      EXPECT_EQ(reanimation_zone_copies(owner,DUEL_ZONE_GRAVEYARD,csvid),1);
+      EXPECT_EQ(reanimation_zone_copies(1-owner,DUEL_ZONE_GRAVEYARD,16692),1);
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_BATTLEFIELD),0);
+      for(int p:{0,1})for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(p,c),0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(MultipleXCosts, CancellingTheWholePaymentRefundsItAndTheNextCastChoosesANewX) {
+  for(int owner:{0,1})for(int csvid:{15144,16822,13670}) {
+    Refs refs;load_fixture(refs,"empty_main",994);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,csvid,0);int symbols=csvid==13670?3:2;
+    duel_test_prepare_fixture();for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+    duel_test_set_mana(owner,1,1);duel_test_set_mana(owner,3,2*symbols-1);
+    duel_test_decision(DUEL_CHOICE_X,owner,2,-1);duel_test_decision(DUEL_CHOICE_MANA,owner,-3,1);
+    duel_test_decision(DUEL_CHOICE_MANA,owner,-2,-1);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      EXPECT_FALSE(duel_test_cast(source));EXPECT_EQ(duel_test_stack_size(),0);EXPECT_TRUE(duel_test_inspect(source).in_hand);
+      EXPECT_EQ(duel_test_mana(owner,1),1);EXPECT_EQ(duel_test_mana(owner,3),2*symbols-1);EXPECT_EQ(duel_test_finish_choice_plan(),0);
+      for(int c=0;c<6;++c)duel_test_set_mana(owner,c,c==0?symbols:0);
+      duel_test_decision(DUEL_CHOICE_X,owner,1,-1);ASSERT_TRUE(duel_test_cast(source));duel_test_resolve();
+      EXPECT_EQ(duel_test_counter(source,csvid==13670?"charge":"plus1"),1);EXPECT_EQ(duel_test_mana(owner,0),0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
