@@ -2,6 +2,7 @@
 // Low-level event, trigger, and card function handling.
 
 #include "manalink.h"
+#include "../damage_prevention.h"
 #include "magic/src/duel_host.h"
 #include "../blocked_trigger.h"
 
@@ -80,6 +81,10 @@ void dispatch_event_raw(event_t event)
   //if (ai_is_speculating!=1)logg("dispatch_event_raw", "%s%s%s for (%d,%d)=%s%s", trigger_condition <= 0 ? "" : trigger_t_str(trigger_condition), trigger_condition <= 0 ? "" : "/", event_t_str(event), affected_card_controller, affected_card, get_name(affected_card_controller, affected_card));
 
   // Begin additions
+  // Restrictions must be known before timestamp-ordered prevention callbacks.
+  if (event == EVENT_PREVENT_DAMAGE)
+    dispatch_event_raw(EVENT_CHECK_DAMAGE_PREVENTABILITY);
+
   // In the exe version, cards attacking cards were tapped in the same loop as the event was dispatched.  Instead, do it before dispatching.
   // If this seems out-of-place here, well, it did to me too; but I'm not going to try to shoehorn it into this function's callers.
   unsigned int ts;

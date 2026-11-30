@@ -156,7 +156,7 @@ class BehaviorTest:public testing::Test {
     else if(op=="choose_color")duel_test_decision(DUEL_CHOICE_COLOR,s.player,s.value,-1);
     else if(op=="choose_mana")duel_test_decision(DUEL_CHOICE_MANA,s.player,-3,s.color);
     else if(op=="choose_cancel_mana")duel_test_decision(DUEL_CHOICE_MANA,s.player,-2,-1);
-    else if(op=="choose_priority")duel_test_decision(DUEL_CHOICE_PRIORITY,ref.player>=0?ref.player:s.player,ref.card>=0?ref.card:s.value,-1);
+    else if(op=="choose_priority"){if(ref.player>=0 && ref.card>=0)duel_test_priority_decision(ref);else duel_test_decision(DUEL_CHOICE_PRIORITY,s.player,s.value,-1);}
     else if(op=="choose_regeneration")duel_test_regeneration_decision(ref);
     else if(op=="choose_trigger")duel_test_decision(DUEL_CHOICE_PRIORITY,s.player,-3,duel_test_inspect(ref).csvid);
     else if(op=="choose_trigger_source")duel_test_source_trigger_decision(s.player,ref);
@@ -6172,5 +6172,135 @@ TEST(BloodthirstHistory, FirebirdKeepsItsPaidGraveyardReturnAndNeedsActualOppone
       EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
       if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
     }
+  }
+}
+
+static void fund_prevention_control() {
+  for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,color==0?20:10);
+}
+static void prevention_target_player(int caster, int recipient) {
+  duel_test_decision(DUEL_CHOICE_TARGET,caster,recipient,-1);
+}
+TEST(UnpreventableDamage, SkullcrackOverridesEarlierAndLaterShieldsAndExpiresAtCleanup) {
+  for(int caster:{0,1})for(int shield_first:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(caster,0);
+    auto shield=duel_test_add(1-caster,DUEL_ZONE_HAND,10462,0);
+    auto crack=duel_test_add(caster,DUEL_ZONE_HAND,13064,0);
+    auto before=duel_test_add(caster,DUEL_ZONE_HAND,145,0),after=duel_test_add(caster,DUEL_ZONE_HAND,145,0);
+    auto next_shield=duel_test_add(1-caster,DUEL_ZONE_HAND,10462,0);
+    auto next_bolt=duel_test_add(caster,DUEL_ZONE_HAND,145,0);duel_test_prepare_fixture();fund_prevention_control();
+    if(shield_first){ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();
+      prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(before));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),20);}
+    prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(crack));ASSERT_TRUE(duel_test_announce_spell(crack));
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),17);
+      if(!shield_first){ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();}
+      prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(after));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),14);
+      for(int p:{0,1})for(int color=0;color<6;++color)duel_test_set_mana(p,color,0);
+      duel_test_advance_turn();fund_prevention_control();ASSERT_TRUE(duel_test_cast(next_shield));duel_test_resolve();
+      prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(next_bolt));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),14);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(UnpreventableDamage, FiniteShieldSurvivesUnpreventableDamageAndWorksAfterRestrictionRemoval) {
+  for(int caster:{0,1})for(int restriction_first:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(caster,0);
+    auto leyline=duel_test_add(caster,DUEL_ZONE_HAND,11140,0);
+    auto festival=duel_test_add(1-caster,DUEL_ZONE_HAND,7839,0);
+    auto disenchant=duel_test_add(1-caster,DUEL_ZONE_HAND,64,0);
+    duel_test_add(1-caster,DUEL_ZONE_LIBRARY,188,0);
+    std::vector<DuelTestRef> bolts;for(int i=0;i<3;++i)bolts.push_back(duel_test_add(caster,DUEL_ZONE_HAND,145,0));
+    duel_test_prepare_fixture();fund_prevention_control();
+    if(restriction_first){ASSERT_TRUE(duel_test_cast(leyline));duel_test_resolve();}
+    duel_test_decision(DUEL_CHOICE_X,1-caster,5,-1);ASSERT_TRUE(duel_test_cast(festival));duel_test_resolve();
+    if(!restriction_first){ASSERT_TRUE(duel_test_cast(leyline));duel_test_resolve();}
+    prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(bolts[0]));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),17);
+    duel_test_decision(DUEL_CHOICE_TARGET,1-caster,leyline.player,leyline.card);ASSERT_TRUE(duel_test_cast(disenchant));duel_test_resolve();
+    EXPECT_FALSE(duel_test_inspect(leyline).in_play);
+    prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(bolts[1]));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),17);
+    prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(bolts[2]));duel_test_resolve();EXPECT_EQ(duel_test_life(1-caster),16);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
+  }
+}
+TEST(UnpreventableDamage, RedirectionStillMovesDamageThroughPariah) {
+  for(int defender:{0,1})for(int shield_first:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(defender,0);
+    auto wall=duel_test_add(defender,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto pariah=duel_test_add(defender,DUEL_ZONE_HAND,3847,0);
+    auto shield=duel_test_add(defender,DUEL_ZONE_HAND,10462,0);
+    auto crack=duel_test_add(1-defender,DUEL_ZONE_HAND,13064,0),bolt=duel_test_add(1-defender,DUEL_ZONE_HAND,145,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    if(shield_first){ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();}
+    duel_test_decision(DUEL_CHOICE_TARGET,defender,wall.player,wall.card);ASSERT_TRUE(duel_test_cast(pariah));duel_test_resolve();
+    if(!shield_first){ASSERT_TRUE(duel_test_cast(shield));duel_test_resolve();}
+    prevention_target_player(1-defender,defender);ASSERT_TRUE(duel_test_cast(crack));duel_test_resolve();
+    EXPECT_EQ(duel_test_life(defender),20);EXPECT_EQ(duel_test_inspect(wall).damage,3);
+    prevention_target_player(1-defender,defender);ASSERT_TRUE(duel_test_cast(bolt));duel_test_resolve();
+    EXPECT_EQ(duel_test_life(defender),20);EXPECT_EQ(duel_test_inspect(wall).damage,6);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
+  }
+}
+TEST(UnpreventableDamage, CreatureRestrictionIsSourceSpecificAndLosesToHumility) {
+  for(int attacker:{0,1})for(int humiliated:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(attacker,0);
+    auto source=duel_test_add(attacker,DUEL_ZONE_BATTLEFIELD,7836,0),bear=duel_test_add(attacker,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto humility=duel_test_add(attacker,DUEL_ZONE_HAND,3173,0),fog=duel_test_add(1-attacker,DUEL_ZONE_HAND,672,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    if(humiliated){ASSERT_TRUE(duel_test_cast(humility));duel_test_resolve();}
+    duel_test_begin_attackers();ASSERT_TRUE(duel_test_attack(source));ASSERT_TRUE(duel_test_attack(bear));duel_test_finish_attackers();
+    duel_test_begin_blockers();duel_test_advance_combat();ASSERT_TRUE(duel_test_cast(fog));duel_test_resolve();
+    duel_test_combat_damage();duel_test_resolve();duel_test_end_combat();
+    EXPECT_EQ(duel_test_life(1-attacker),humiliated?20:13);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(DeferredPriority, NamedPreventionResponseWaitsForTheActualDamageWindow) {
+  for(int defender:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(1-defender,0);
+    auto victim=duel_test_add(defender,DUEL_ZONE_BATTLEFIELD,272,0);
+    auto shield=duel_test_add(defender,DUEL_ZONE_HAND,10663,0),bolt=duel_test_add(1-defender,DUEL_ZONE_HAND,145,0);
+    duel_test_prepare_fixture();fund_prevention_control();duel_test_set_mana(defender,5,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,1-defender,victim.player,victim.card);ASSERT_TRUE(duel_test_cast(bolt));
+    duel_test_priority_decision(shield);duel_test_damage_decision(defender,victim);
+    auto pending=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);
+    std::string completed;
+    for(int replay=0;replay<2;++replay){
+      if(replay){duel_test_restore(pending.get());duel_test_ai_roundtrip();}
+      duel_test_resolve();EXPECT_EQ(duel_test_inspect(victim).damage,0);EXPECT_EQ(duel_test_mana(defender,5),0);
+      EXPECT_FALSE(duel_test_inspect(shield).in_hand);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+      if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+
+TEST(DeferredPriority, UnavailableNamedActionIsNotForcedOrConsumed) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(owner,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_HAND,106,0);
+    auto shield=duel_test_add(1-owner,DUEL_ZONE_HAND,10663,0);duel_test_prepare_fixture();fund_prevention_control();
+    ASSERT_TRUE(duel_test_cast(bear));duel_test_priority_decision(shield);duel_test_resolve();
+    EXPECT_TRUE(duel_test_inspect(bear).in_play);EXPECT_TRUE(duel_test_inspect(shield).in_hand);
+    EXPECT_EQ(duel_test_finish_choice_plan(),1);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
+  }
+}
+
+TEST(UnpreventableDamage, ProtectionStillRestrictsTargetsButCannotPreventUnpreventableSweeperDamage) {
+  for(int caster:{0,1})for(int unpreventable:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",926);duel_test_set_turn(caster,0);
+    auto knight=duel_test_add(1-caster,DUEL_ZONE_BATTLEFIELD,1238,0); // Silver Knight2/2, protection from red.
+    auto bear=duel_test_add(caster,DUEL_ZONE_BATTLEFIELD,106,0);
+    auto crack=duel_test_add(caster,DUEL_ZONE_HAND,13064,0);
+    auto bolt=duel_test_add(caster,DUEL_ZONE_HAND,145,0),clasm=duel_test_add(caster,DUEL_ZONE_HAND,1121,0);
+    duel_test_prepare_fixture();fund_prevention_control();
+    if(unpreventable){prevention_target_player(caster,1-caster);ASSERT_TRUE(duel_test_cast(crack));duel_test_resolve();}
+    EXPECT_FALSE(duel_test_can_target_creature(bolt,knight));
+    ASSERT_TRUE(duel_test_cast(clasm));duel_test_resolve();
+    EXPECT_EQ(duel_test_inspect(knight).in_play,!unpreventable);EXPECT_FALSE(duel_test_inspect(bear).in_play);
+    if(!unpreventable)EXPECT_EQ(duel_test_inspect(knight).damage,0);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);EXPECT_EQ(duel_test_stack_size(),0);duel_test_check_invariants();
   }
 }

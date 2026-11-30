@@ -21554,938 +21554,6 @@
         1
       ]
     },
-    "Behavior.PreventionUnpreventableRecipe_10113_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_friendly_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_friendly_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_payment_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 91\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_payment_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 91\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_pending_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 56\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 74\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 149\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 167\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_pending_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 56\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 74\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 149\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 167\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_player_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 15\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 15\\nGoogle Test trace:\\n[^\\n]*: step\\ 108\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_player_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 15\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 15\\nGoogle Test trace:\\n[^\\n]*: step\\ 78\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_resolved_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 160\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_resolved_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 160\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_threshold_above_0": {
-      "kind": "assertion",
-      "assertion_count": 6,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 69\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 2\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\nGoogle Test trace:\\n[^\\n]*: step\\ 106\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\nZone\\ 1\\ CSVID\\ 2085\\nGoogle Test trace:\\n[^\\n]*: step\\ 111\\ assert_zone_multiplicity\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 2\\nGoogle Test trace:\\n[^\\n]*: step\\ 120\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\nZone\\ 3\\ CSVID\\ 2085\\nGoogle Test trace:\\n[^\\n]*: step\\ 125\\ assert_zone_multiplicity\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_threshold_above_1": {
-      "kind": "assertion",
-      "assertion_count": 6,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 69\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 2\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\nGoogle Test trace:\\n[^\\n]*: step\\ 76\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\nZone\\ 1\\ CSVID\\ 2085\\nGoogle Test trace:\\n[^\\n]*: step\\ 81\\ assert_zone_multiplicity\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 2\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\nZone\\ 3\\ CSVID\\ 2085\\nGoogle Test trace:\\n[^\\n]*: step\\ 95\\ assert_zone_multiplicity\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_threshold_at_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_10113_threshold_at_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Banefire",
-      "csvid": 10113,
-      "oracle_id": "5eff8a06-e0d6-435a-a7c0-db9f9d98636a",
-      "reason": "Banefire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 5\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_friendly_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_friendly_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_payment_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_payment_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_pending_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 148\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 166\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_pending_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 148\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 166\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_resolved_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 159\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_2014_resolved_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Lava Burst",
-      "csvid": 2014,
-      "oracle_id": "f7be3da5-55b2-46f2-a5aa-277dee242b94",
-      "reason": "Lava Burst's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 159\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_cleanup_0": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_cleanup_1": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_friendly_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_friendly_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_payment_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 88\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 106\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_payment_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 88\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 106\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_pending_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 65\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 83\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 170\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 188\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_pending_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 65\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 83\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 170\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 188\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_player_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 63\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 117\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_player_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 63\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 87\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_resolved_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 169\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_5942_resolved_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Flaring Pain",
-      "csvid": 5942,
-      "oracle_id": "cad19ad2-3ea9-43f5-bb5a-b0793402fab0",
-      "reason": "Flaring Pain's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 64\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 169\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_friendly_creature_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_friendly_creature_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_lethal_exile_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire must exile a creature dealt lethal damage this turn. With no shield present, its 3 damage kills opposing Grizzly Bears, but the card enters the graveyard instead of exile. damage_target0/damage_creature allocate a creature-damage packet under the source player and return its slot; card_demonfire instead indexes that slot under instance->targets[0].player (the opposing target controller) when setting DMG_EXILE_IF_LETHALLY_DAMAGED_THIS_WAY, so the live packet never receives the exile flag. Both controllers reproduce the exact four zone/multiplicity mismatches natively and in Wasm; production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 82\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\nZone\\ 3\\ CSVID\\ 106\\nGoogle Test trace:\\n[^\\n]*: step\\ 85\\ assert_zone_multiplicity\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\nGoogle Test trace:\\n[^\\n]*: step\\ 87\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\nZone\\ 4\\ CSVID\\ 106\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_zone_multiplicity\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_lethal_exile_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire must exile a creature dealt lethal damage this turn. With no shield present, its 3 damage kills opposing Grizzly Bears, but the card enters the graveyard instead of exile. damage_target0/damage_creature allocate a creature-damage packet under the source player and return its slot; card_demonfire instead indexes that slot under instance->targets[0].player (the opposing target controller) when setting DMG_EXILE_IF_LETHALLY_DAMAGED_THIS_WAY, so the live packet never receives the exile flag. Both controllers reproduce the exact four zone/multiplicity mismatches natively and in Wasm; production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\nGoogle Test trace:\\n[^\\n]*: step\\ 60\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\nZone\\ 3\\ CSVID\\ 106\\nGoogle Test trace:\\n[^\\n]*: step\\ 63\\ assert_zone_multiplicity\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_zone_count\\(s\\.player,s\\.zone\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\nGoogle Test trace:\\n[^\\n]*: step\\ 65\\ assert_zone\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ count\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 1\\\nZone\\ 4\\ CSVID\\ 106\\nGoogle Test trace:\\n[^\\n]*: step\\ 68\\ assert_zone_multiplicity\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_payment_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_payment_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 90\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_pending_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 148\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 166\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_pending_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 55\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 73\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 148\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 166\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_player_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 53\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 107\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_player_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 53\\ assert_life\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ duel_test_life\\(s\\.player\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 20\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 17\\nGoogle Test trace:\\n[^\\n]*: step\\ 77\\ assert_life\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_resolved_snapshot_0": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 159\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PreventionUnpreventableRecipe_8197_resolved_snapshot_1": {
-      "kind": "assertion",
-      "assertion_count": 3,
-      "card": "Demonfire",
-      "csvid": 8197,
-      "oracle_id": "314a5c76-1a68-433b-a383-1834400254a8",
-      "reason": "Demonfire's printed inability to prevent damage must override Safe Passage. The real cast Safe Passage prevents an earlier Lightning Bolt control; the source spell is then cast, paid and resolved normally, but its unpreventable damage is still reduced to zero. Source helpers my_damage_cannot_be_prevented/damage_cannot_be_prevented_until_eot_legacy mark damage STATE_CANNOT_TARGET; Safe Passage calls prevent_damage(...,-1), whose implementation zeroes info_slot without checking that marker. No-shield positive controls deal the printed damage; Banefire below-threshold and occupied-hand Demonfire controls remain preventable. No fixture timing, payment, targeting or harness error occurs. Consequent damage, life and lethal-destination assertions remain unchanged; both controllers and native/Wasm reproduce the exact signatures. Production fix deferred.",
-      "patterns": [
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 54\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 72\\ assert_card\\ recipient\\s*\\n",
-        "Expected\\ equality\\ of\\ these\\ values:\\\n\\ \\ property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\\n\\ \\ \\ \\ Which\\ is:\\ 0\\\n\\ \\ s\\.value\\\n\\ \\ \\ \\ Which\\ is:\\ 3\\nGoogle Test trace:\\n[^\\n]*: step\\ 159\\ assert_card\\ recipient\\s*\\n"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1
-      ]
-    },
     "Behavior.AttackValueTriggerRecipe_11729_attack_pair_0": {
       "kind": "assertion",
       "assertion_count": 12,
@@ -71927,94 +70995,6 @@
         1
       ]
     },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_declined_0": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+17\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+93\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_declined_1": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+17\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+92\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_paid_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+15\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+71\\s+assert_life(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+12\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+94\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_paid_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+15\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+70\\s+assert_life(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+12\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+93\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_walker_0": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+17\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+118\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_10699_walker_1": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Unstable Footing",
-      "csvid": 10699,
-      "oracle_id": "fb901095-2ea4-4b9e-ad5a-2892894dc4c3",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+17\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+117\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
     "Behavior.KickerAlternatePaymentAndDamageRecipe_5173_counter_attempt_0": {
       "kind": "assertion",
       "assertion_count": 5,
@@ -72056,34 +71036,6 @@
         1,
         1,
         1,
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_5173_paid_0": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Urza's Rage",
-      "csvid": 5173,
-      "oracle_id": "363f8c66-fe0c-44b9-987d-1d160e3f9c54",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+10\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+71\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.KickerAlternatePaymentAndDamageRecipe_5173_paid_1": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Urza's Rage",
-      "csvid": 5173,
-      "oracle_id": "363f8c66-fe0c-44b9-987d-1d160e3f9c54",
-      "reason": "The printed damage is unpreventable. Its production legacy marks packets STATE_CANNOT_TARGET, but Safe Passage reaches prevent_damage, whose packet mutation ignores that bit. The independently cast shield prevents these packets; the Footing planeswalker rider resolves.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+10\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+70\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
         1
       ]
     },
@@ -138240,6 +137192,464 @@
       "csvid": 8559,
       "oracle_id": "2c09ca09-8e62-4fe3-9b3d-61573dd2ffbc",
       "handler": "manalinkeh_card_gemhide_sliver"
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_at_one_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_at_one_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_combat_floor_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_combat_floor_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_exact_one_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_exact_one_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_floor_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_floor_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_cast_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_cast_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_choice_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+125\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_choice_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+125\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_lethal_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+235\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+236\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_hidden_lethal_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+235\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+236\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_life_loss_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_life_loss_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_nonlethal_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_nonlethal_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_offturn_reveal_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+209\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+210\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_offturn_reveal_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+209\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+210\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_other_player_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_other_player_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+131\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+132\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_ready_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_ready_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_replay_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_replay_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_short_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_reveal_short_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_source_absent_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_source_absent_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+139\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+140\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_wrong_color_0": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.MorphBattlefieldRidersRecipe_8554_wrong_color_1": {
+      "kind": "assertion",
+      "assertion_count": 4,
+      "card": "Fortune Thief",
+      "csvid": 8554,
+      "oracle_id": "860add4f-8fe4-4441-b394-f3a48d610b90",
+      "handler": "manalinkeh_card_fortune_thief",
+      "reason": "Face-down Fortune Thief exposes its printed Human and Rogue subtypes in live subtype queries. Correct face-down anonymous-creature expectations require neither subtype; other observed face-down characteristics remain intact. This separate type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+123\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+124\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+216\\s+assert_matching_permanents(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+token_property\\?duel_test_token_characteristic\\(candidate,s\\.property\\):property\\(card,s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*0\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+217\\s+assert_matching_permanents(?=\\s|$)"
+      ]
+    },
+    "Behavior.RegenerationLandAndGrantsRecipe_4062_skeleton_0": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Spawning Pool",
+      "csvid": 4062,
+      "oracle_id": "f3bf22cf-0a6f-4fb6-ba82-63ce290308d6",
+      "handler": "manalinkeh_card_spawning_pool",
+      "reason": "Animated Spawning Pool misses Death Baron's Skeleton bonus: its observed power and toughness remain 1/1 instead of the correct 2/2. The printed animation grants Skeleton and the actual controlled Baron buffs Skeletons. This separate animation/type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+114\\s+assert_card(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+115\\s+assert_card(?=\\s|$)"
+      ]
+    },
+    "Behavior.RegenerationLandAndGrantsRecipe_4062_skeleton_1": {
+      "kind": "assertion",
+      "assertion_count": 2,
+      "card": "Spawning Pool",
+      "csvid": 4062,
+      "oracle_id": "f3bf22cf-0a6f-4fb6-ba82-63ce290308d6",
+      "handler": "manalinkeh_card_spawning_pool",
+      "reason": "Animated Spawning Pool misses Death Baron's Skeleton bonus: its observed power and toughness remain 1/1 instead of the correct 2/2. The printed animation grants Skeleton and the actual controlled Baron buffs Skeletons. This separate animation/type-query bug reproduces before and after the prevention fixes. Oracle assertions are preserved; a separate type-system fix is pending. Exact equality values and trace steps are required.",
+      "patterns": [
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+114\\s+assert_card(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which is:\\s*1\\s+s\\.value\\s+Which is:\\s*2\\s+Google Test trace:\\s+[^\\r\\n]*step\\s+115\\s+assert_card(?=\\s|$)"
+      ]
     }
   }
 }

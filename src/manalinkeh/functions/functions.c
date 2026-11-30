@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 #include "magic/src/duel_host.h"
 
 int can_pay_life_impl(int player, int amount, int flags);
@@ -22089,7 +22090,7 @@ int no_combat_damage_this_turn(int player, int card, event_t event)
     card_instance_t *instance = get_card_instance(player, card);
     if (damage->damage_source_card == instance->targets[0].card &&
         damage->damage_source_player == instance->targets[0].player)
-      damage->info_slot = 0;
+      prevent_damage(affected_card_controller, affected_card, -1);
   }
   else if (event == EVENT_CLEANUP)
     kill_card(player, card, KILL_EXILE);
@@ -22756,7 +22757,7 @@ int no_damage_this_turn(int player, int card, event_t event)
     if (damage->internal_card_id == damage_card && damage->info_slot > 0 &&
         damage->damage_source_player == instance->targets[0].player &&
         damage->damage_source_card == instance->targets[0].card)
-      get_card_instance(affected_card_controller, affected_card)->info_slot = 0;
+      prevent_damage(affected_card_controller, affected_card, -1);
   }
   else if (event == EVENT_GRAVEYARD_FROM_PLAY)
   {
@@ -23056,7 +23057,7 @@ int prevent_all_damage(int player, int card, event_t event)
     card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
     if (damage->internal_card_id == damage_card && damage->damage_target_card == card &&
         damage->damage_target_player == player && damage->info_slot > 0)
-      get_card_instance(affected_card_controller, affected_card)->info_slot = 0;
+      prevent_damage(affected_card_controller, affected_card, -1);
   }
   return 0;
 }
@@ -23087,7 +23088,7 @@ static int prevent_all_damage_to_target_legacy(int player, int card, event_t eve
           good = 0;
       }
       if (good)
-        get_card_instance(affected_card_controller, affected_card)->info_slot = 0;
+        prevent_damage(affected_card_controller, affected_card, -1);
     }
   }
   if (instance->targets[2].player > 0 && (instance->targets[2].player & 1) &&
@@ -23949,8 +23950,10 @@ void type_uncounterable(int player, int card, event_t event, int t_player, int t
 /* ManalinkEh 2022: 0x2685200; original functions/functions.c:16424. */
 int my_damage_cannot_be_prevented(int player, int card, event_t event)
 {
-  if (event == EVENT_PREVENT_DAMAGE)
+  if (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY)
   {
+    if (!is_what(player, card, TYPE_EFFECT) && is_humiliated(player, card, AL_STATIC))
+      return 0;
     card_instance_t *instance = get_card_instance(player, card);
     int source_player =
         is_what(player, card, TYPE_EFFECT) ? instance->targets[0].player : player;
@@ -23971,13 +23974,13 @@ int my_damage_cannot_be_prevented(int player, int card, event_t event)
 /* ManalinkEh 2022: 0x2683470; original functions/functions.c:16446. */
 int damage_cannot_be_prevented_until_eot_legacy(int player, int card, event_t event)
 {
-  if (event == EVENT_PREVENT_DAMAGE)
+  if (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY)
   {
     card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
     if (damage->internal_card_id == damage_card)
       get_card_instance(affected_card_controller, affected_card)->state |= STATE_CANNOT_TARGET;
   }
-  if (eot_trigger(player, card, event))
+  if (event == EVENT_CLEANUP)
     kill_card(player, card, KILL_EXILE);
   return 0;
 }
@@ -24614,7 +24617,7 @@ static void prevent_all_my_damage_impl(int player, int card, event_t event, int 
         (!(flags & DDBM_MUST_DAMAGE_OPPONENT) ||
          (damage->damage_target_card == -1 && damage->damage_target_player == 1 - player)) &&
         combat)
-      get_card_instance(affected_card_controller, affected_card)->info_slot = 0;
+      prevent_damage(affected_card_controller, affected_card, -1);
   }
 }
 
@@ -24821,6 +24824,13 @@ int count_permanents_by_name(int player, type_t type, int csvid)
 int prevent_damage(int damage_player, int damage_card_index, int amount)
 {
   card_instance_t *damage = get_card_instance(damage_player, damage_card_index);
+  if (damage->internal_card_id != damage_card)
+    return 0;
+  // Also query at an activated prevention ability's resolution: restrictions
+  // may have appeared during the damage-prevention response window.
+  dispatch_event(damage_player, damage_card_index, EVENT_CHECK_DAMAGE_PREVENTABILITY);
+  if (damage->state & STATE_CANNOT_TARGET)
+    return 0;
   int original = damage->info_slot;
   if (amount != -1 && amount < original)
   {
@@ -24850,8 +24860,9 @@ static int effect_prevent_the_next_n_damage(int player, int card, event_t event)
       if (!(instance->targets[2].player & PREVENT_INFINITE) && instance->counter_toughness < amount)
         amount = instance->counter_toughness;
       if (amount > 0)
+        amount = prevent_damage(affected_card_controller, affected_card, amount);
+      if (amount > 0)
       {
-        prevent_damage(affected_card_controller, affected_card, amount);
         if (!(instance->targets[2].player & PREVENT_INFINITE))
           instance->counter_toughness -= amount;
         if ((instance->targets[2].player & PREVENT_ADD_1_1_COUNTER) &&

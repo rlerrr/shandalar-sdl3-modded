@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 // Functions
 
@@ -4018,7 +4019,7 @@ static int whippoorwill_legacy(int player, int card, event_t event)
 
     int t_player = instance->damage_target_player;
     int t_card = instance->damage_target_card;
-    if (event == EVENT_PREVENT_DAMAGE)
+    if ((event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY))
     {
       card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
       if (damage_card == source->internal_card_id && source->damage_target_player == t_player &&

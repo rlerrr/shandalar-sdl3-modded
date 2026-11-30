@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 void true_transform_to_csvid(int player, int card, int csvid);
 
@@ -3898,7 +3899,7 @@ int card_questing_beast(int player, int card, event_t event)
       }
     }
   }
-  else if (event == EVENT_PREVENT_DAMAGE)
+  else if ((event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY))
   {
 
     instance = get_card_instance(affected_card_controller, affected_card);

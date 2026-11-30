@@ -820,7 +820,7 @@ class ExpandedBoard(PilotBoard):
             self.pending('burn',target='source')
             if self.owner==0: self.emit('choose_priority',player=0,value=-2)
             for _ in range(3):
-                self.emit('choose_priority',player=self.owner,value=0)
+                self.emit('choose_priority',player=self.owner,ref='source',value=0)
                 self.emit('choose_damage_target','source',player=self.owner)
             self.settle()
             self.move('burn','graveyard')

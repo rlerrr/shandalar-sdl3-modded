@@ -570,11 +570,13 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
   }
   if (request->kind == DUEL_CHOICE_PRIORITY && d->source_trigger) {
     int c=d->value, legal=0;
-    if ((int)g_trigger_condition != -1 && c>=0 && c<g_active_cards_count[request->player]) {
+    if ((d->source_trigger==2 || (int)g_trigger_condition != -1) && c>=0 && c<g_active_cards_count[request->player]) {
       card_instance_t *i=&global_card_instances[request->player][c];
       if (i->internal_card_id>=0 && i->timestamp==d->source_stamp &&
           (int)global_cards_data[i->internal_card_id].id==d->card &&
-          manalinkeh_in_play(request->player,c) && get_card_response_action_type(request->player,c)) {
+          (manalinkeh_in_play(request->player,c) ||
+           (d->source_trigger==2 && manalinkeh_in_hand(request->player,c))) &&
+          get_card_response_action_type(request->player,c)) {
         if (request->cards) {
           for (int n=0;n<request->count;++n) if (request->cards[n]==c) { legal=1; break; }
         } else legal=1;
@@ -865,6 +867,15 @@ void duel_test_spell_response_decision(int player, int csvid) {
     duel_host_fail("deferred spell response requires a player and instant card");
   duel_test_decision(DUEL_CHOICE_PRIORITY,player,-4,csvid);
   decisions[decision_count-1].spell_response=1;
+}
+void duel_test_priority_decision(DuelTestRef source) {
+  if (source.player<0 || source.player>1 || source.card<0 || source.card>=150 ||
+      global_card_instances[source.player][source.card].internal_card_id<0)
+    duel_host_fail("named priority choice requires a live physical source");
+  card_instance_t *i=&global_card_instances[source.player][source.card];
+  duel_test_decision(DUEL_CHOICE_PRIORITY,source.player,source.card,global_cards_data[i->internal_card_id].id);
+  decisions[decision_count-1].source_trigger=2; /* Any offered response, not only a trigger. */
+  decisions[decision_count-1].source_stamp=i->timestamp;
 }
 void duel_test_source_trigger_decision(int player, DuelTestRef source) {
   if (player<0 || player>1 || source.player!=player || source.card<0 || source.card>=150 ||

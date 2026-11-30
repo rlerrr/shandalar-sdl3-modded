@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 static int vizkopa_guildmage_legacy(int player, int card, event_t event);
 
@@ -2781,7 +2782,7 @@ Bloodrush - |R, Discard ~: Target attacking creature gets +2/+1 until end of tur
 
 static int skullcrack_legacy(int player, int card, event_t event){
 
-	if( event == EVENT_PREVENT_DAMAGE ){
+	if( (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY) ){
 		card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
 		if( damage_card == source->internal_card_id ){
 			state_untargettable(affected_card_controller, affected_card, 1);

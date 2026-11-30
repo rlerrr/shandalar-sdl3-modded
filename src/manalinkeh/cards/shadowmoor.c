@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 static int dire_undercurrents_blue_trig(int player, int card, event_t event);
 static int dire_undercurrents_black_trig(int player, int card, event_t event);
@@ -1991,7 +1992,7 @@ All damage is dealt as though its source had wither. (A source with wither deals
 		}
 
 		// tentative for 'damage_cannot_be_prevented'
-		if( event == EVENT_PREVENT_DAMAGE ){
+		if( (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY) ){
 			card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
 			if( damage_card == source->internal_card_id ){
 				state_untargettable(affected_card_controller, affected_card, 1);

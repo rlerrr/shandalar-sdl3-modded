@@ -1142,7 +1142,7 @@ int card_demonfire(int player, int card, event_t event){
 			}
 			int dc = damage_target0(player, card, instance->info_slot);
 			if( dc >= 0 && instance->targets[0].card != -1 && is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE) ){
-				get_card_instance(instance->targets[0].player, dc)->targets[3].card |= DMG_EXILE_IF_LETHALLY_DAMAGED_THIS_WAY;
+				get_card_instance(player, dc)->targets[3].card |= DMG_EXILE_IF_LETHALLY_DAMAGED_THIS_WAY;
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);

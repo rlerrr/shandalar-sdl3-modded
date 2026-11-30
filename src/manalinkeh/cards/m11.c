@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 /* Cards that were not coded since they have clones already:
 1) Arc Runner -> Ball Lightning
@@ -1829,7 +1830,7 @@ Players can't gain life.
 Damage can't be prevented. */
 
 	// tentative for 'damage_cannot_be_prevented'
-	if( event == EVENT_PREVENT_DAMAGE && ! is_humiliated(player, card, AL_STATIC) ){
+	if( (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY) && ! is_humiliated(player, card, AL_STATIC) ){
 		card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
 		if( damage_card == source->internal_card_id ){
 			state_untargettable(affected_card_controller, affected_card, 1);
