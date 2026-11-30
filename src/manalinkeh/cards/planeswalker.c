@@ -292,7 +292,7 @@ int planeswalker(int player, int card, event_t event, int loyalty)
   if (event == EVENT_CAN_ACTIVATE)
   {
     if (instance->targets[9].card > 0 && !is_humiliated(player, card, AL_LOYALTY) &&
-        generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL) &&
+        can_activate_loyalty_ability(player, card) &&
         (can_sorcery_be_played(player, event) ||
          (player_bits[player] & PB_CAN_USE_PW_ABILITIES_AS_INSTANT)))
       return 1;

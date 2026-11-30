@@ -4462,16 +4462,13 @@ int card_the_immortal_sun(int player, int card, event_t event)
    * Spells you cast cost |1 less to cast.
    * Creatures you control get +1/+1. */
 
-  card_instance_t *instance;
-
   if (event == EVENT_ABILITIES)
   {
-    if (!is_humiliated(player, card, AL_STATIC))
+    if (in_play(player, card) && !is_humiliated(player, card, AL_STATIC))
     {
       if (is_what(affected_card_controller, affected_card, 0x100))
       {
-        instance = get_card_instance(affected_card_controller, affected_card);
-        instance->targets[0x11].card = instance->targets[0x11].card | 0x20;
+        remove_abilities(affected_card_controller, affected_card, event, AL_LOYALTY);
       }
     }
   }

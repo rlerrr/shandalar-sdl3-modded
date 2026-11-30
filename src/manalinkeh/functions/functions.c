@@ -15162,11 +15162,11 @@ int counterspell(int player, int card, event_t event, target_definition_t *td,
 /* Recovered October 2022 entry-trigger helpers. */
 
 /* ManalinkEh 2022: 0x269c8c0; original functions/functions.c:13396. */
-int granted_generic_activated_ability(int granting_player, int granting_card, int granted_to_player,
+static int granted_generic_activated_ability_impl(int granting_player, int granting_card, int granted_to_player,
                                       int granted_to_card, event_t event, int mode, int cless,
                                       int black, int blue, int green, int red, int white,
                                       uint32_t variable_costs, target_definition_t *td,
-                                      const char *prompt)
+                                      const char *prompt, ability_loss_t restriction_class)
 {
   int old_number_of_targets;
   char counter_cost_mode;
@@ -15441,26 +15441,13 @@ int granted_generic_activated_ability(int granting_player, int granting_card, in
     }
     if (result != 0)
     {
-      if (can_use_activated_abilities(granted_to_player, granted_to_card) == 0)
+      if (mode & GAA_MANA_ABILITY)
       {
-        if ((mode & 0x200000U) == 0)
-        {
+        if (!can_produce_mana(granted_to_player, granted_to_card))
           return 0;
-        }
-        result = can_produce_mana(granted_to_player, granted_to_card);
-        if (result == 0)
-        {
-          return 0;
-        }
       }
-      else
-      {
-        result = can_produce_mana(granted_to_player, granted_to_card);
-        if ((result == 0) && ((mode & 0x200000U) != 0))
-        {
-          return 0;
-        }
-      }
+      else if (is_humiliated(granted_to_player, granted_to_card, restriction_class))
+        return 0;
       if ((((granting_player == granted_to_player) && (granting_card == granted_to_card)) ||
            (result = is_humiliated(granting_player, granting_card, AL_STATIC), result == 0)) &&
           (((unknown62BCEC != 0 && (needed_mana_colors == 0)) || ((mode & 0x200000U) != 0))))
@@ -15737,6 +15724,25 @@ int granted_generic_activated_ability(int granting_player, int granting_card, in
 }
 
 /* ManalinkEh 2022: 0x269e2b0; original functions/functions.c:11835. */
+int granted_generic_activated_ability(int granting_player, int granting_card, int granted_to_player,
+                                      int granted_to_card, event_t event, int mode, int cless,
+                                      int black, int blue, int green, int red, int white,
+                                      uint32_t variable_costs, target_definition_t *td,
+                                      const char *prompt)
+{
+  return granted_generic_activated_ability_impl(granting_player, granting_card, granted_to_player,
+      granted_to_card, event, mode, cless, black, blue, green, red, white, variable_costs, td,
+      prompt, AL_NM_NL_ACT);
+}
+
+int can_activate_loyalty_ability(int player, int card)
+{
+  /* Preserve the shared admission/cost checks without treating this explicitly
+   * identified loyalty ability as an ordinary nonmana activation. */
+  return granted_generic_activated_ability_impl(player, card, player, card, EVENT_CAN_ACTIVATE,
+      0, MANACOST0, 0, NULL, NULL, AL_LOYALTY);
+}
+
 int vanilla_creature_pumper(int player, int card, event_t event, int req_cless, int req_black,
                             int req_blue, int req_green, int req_red, int req_white, int flags,
                             int pow, int tou, int key, int s_key, target_definition_t *td)

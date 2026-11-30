@@ -57761,38 +57761,6 @@
         1
       ]
     },
-    "Behavior.DrawReturnControlBoardRecipe_18314_loyalty_lock_0": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "The Immortal Sun",
-      "csvid": 18314,
-      "oracle_id": "52232aad-e4ca-4551-8c8d-c69a3b6b49c7",
-      "reason": "The Immortal Sun is cast and remains in play through both actual main-phase probes. Each player’s Jace still reports its loyalty activation available. Jace before the artifact and both planeswalkers after paid Naturalize have the ordinary legal main-phase result, and loyalty counters never change. The Sun’s EVENT_ABILITIES flag does not reach the effective loyalty restriction in these captures.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+281\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+535\\s+can_activate(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
-    "Behavior.DrawReturnControlBoardRecipe_18314_loyalty_lock_1": {
-      "kind": "assertion",
-      "assertion_count": 2,
-      "card": "The Immortal Sun",
-      "csvid": 18314,
-      "oracle_id": "52232aad-e4ca-4551-8c8d-c69a3b6b49c7",
-      "reason": "The Immortal Sun is cast and remains in play through both actual main-phase probes. Each player’s Jace still reports its loyalty activation available. Jace before the artifact and both planeswalkers after paid Naturalize have the ordinary legal main-phase result, and loyalty counters never change. The Sun’s EVENT_ABILITIES flag does not reach the effective loyalty restriction in these captures.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+281\\s+can_activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+535\\s+can_activate(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1
-      ]
-    },
     "Behavior.DrawReturnControlBoardRecipe_2300_death_return_0": {
       "kind": "assertion",
       "assertion_count": 36,
@@ -63755,19 +63723,17 @@
     },
     "Behavior.LibraryScryModesAndRidersRecipe_15871_emblem_0": {
       "kind": "assertion",
-      "assertion_count": 4,
+      "assertion_count": 3,
       "card": "Jace, Unraveler of Secrets",
       "csvid": 15871,
       "oracle_id": "ac29873e-28c3-4933-b427-61d34ff0afcd",
-      "reason": "The emblem counters both enemy spells in this valid deck. Its trigger checks get_specific_storm_count, which returns zero without the auxiliary rules-engine card. The registered Jace and these ordinary decks do not request the tracker during the production deck scan. The first spell remains correctly countered, and the second must resolve even though the first was countered.",
+      "reason": "The real Jace emblem fails to counter the opponent's first spell in this ordinary registered deck. The source now reads get_spell_cast_ordinal, which remains zero when the deck scan has not requested the auxiliary REF_STORM_COUNT tracker; record_spell_cast then returns without recording an ordinal. Millstone incorrectly resolves and remains on the battlefield instead of reaching its owner's graveyard. The second spell correctly resolves, and the final ability-loss control passes. These same three exact assertions reproduce on the previous engine and on the fixed engine; all Oracle expectations remain unchanged.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+2\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+203\\s+assert_zone(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+12102\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+205\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+210\\s+assert_zone(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+217\\s+assert_card(?=\\s|$)"
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+2\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+203\\s+assert_zone(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+210\\s+assert_zone(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+3\\s+CSVID\\s+507\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+211\\s+assert_zone_multiplicity(?=\\s|$)"
       ],
       "pattern_counts": [
-        1,
         1,
         1,
         1
@@ -63775,19 +63741,17 @@
     },
     "Behavior.LibraryScryModesAndRidersRecipe_15871_emblem_1": {
       "kind": "assertion",
-      "assertion_count": 4,
+      "assertion_count": 3,
       "card": "Jace, Unraveler of Secrets",
       "csvid": 15871,
       "oracle_id": "ac29873e-28c3-4933-b427-61d34ff0afcd",
-      "reason": "The emblem counters both enemy spells. Its trigger's get_specific_storm_count stays at zero without the auxiliary rules-engine tracker. The first is correctly countered and the second should resolve.",
+      "reason": "The real Jace emblem fails to counter the opponent's first spell in this ordinary registered deck. The source now reads get_spell_cast_ordinal, which remains zero when the deck scan has not requested the auxiliary REF_STORM_COUNT tracker; record_spell_cast then returns without recording an ordinal. Millstone incorrectly resolves and remains on the battlefield instead of reaching its owner's graveyard. The second spell correctly resolves, and the final ability-loss control passes. These same three exact assertions reproduce on the previous engine and on the fixed engine; all Oracle expectations remain unchanged.",
       "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+2\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+181\\s+assert_zone(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+1\\s+CSVID\\s+12102\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+183\\s+assert_zone_multiplicity(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+2\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+188\\s+assert_zone(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+217\\s+assert_card(?=\\s|$)"
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+3\\s+s\\.value\\s+Which\\s+is:\\s+2\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+181\\s+assert_zone(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_zone_count\\(s\\.player,s\\.zone\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+188\\s+assert_zone(?=\\s|$)",
+        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+count\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+1\\s+Zone\\s+3\\s+CSVID\\s+507\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+189\\s+assert_zone_multiplicity(?=\\s|$)"
       ],
       "pattern_counts": [
-        1,
         1,
         1,
         1
@@ -77659,34 +77623,6 @@
       "reason": "Koth's animated Elemental subtype is repaired. After the actual emblem ability resolves, the only controlled Mountain is tapped, yet the human-seat EVENT_CAN_ACTIVATE result still returns true; Forest and the opposing Mountain cannot pay the controlled-Mountain tap cost. The corresponding automatic seat denies correctly. Preserve the exact availability expectation; this remaining eligibility defect needs lower-level isolation.",
       "patterns": [
         "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_can_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+321\\s+can_activate(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.ActivatedDamageLoyaltyRecipe_15963_reveal_x_0": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Sorin, Grim Nemesis",
-      "csvid": 15963,
-      "oracle_id": "0a01dd05-e289-489f-b3ad-88e15e157bd0",
-      "reason": "After the real human reveal acknowledgement, Sorin actually reveals Fireball from the library and puts it into hand, leaving the opponent at20 rather than19. Pinned Fireball has mana value1 outside the stack (X=0 plus its red symbol). The callback uses get_cmc_by_internal_id on the actual top card and loses that returned amount; the observed loss0 violates the printed mana-value effect. No draw is asserted: an actual Underworld Dreams witness independently distinguishes put-into-hand from draw.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+19\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+141\\s+assert_life(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1
-      ]
-    },
-    "Behavior.ActivatedDamageLoyaltyRecipe_15963_reveal_x_1": {
-      "kind": "assertion",
-      "assertion_count": 1,
-      "card": "Sorin, Grim Nemesis",
-      "csvid": 15963,
-      "oracle_id": "0a01dd05-e289-489f-b3ad-88e15e157bd0",
-      "reason": "Sorin actually reveals Fireball from the library and puts it into hand, leaving the opponent at20 rather than19. Pinned Fireball has mana value1 outside the stack (X=0 plus its red symbol). The callback uses get_cmc_by_internal_id on the actual top card and loses that returned amount; the observed loss0 violates the printed mana-value effect. No draw is asserted: an actual Underworld Dreams witness independently distinguishes put-into-hand from draw.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_life\\(s\\.player\\)\\s+Which\\s+is:\\s+20\\s+s\\.value\\s+Which\\s+is:\\s+19\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+113\\s+assert_life(?=\\s|$)"
       ],
       "pattern_counts": [
         1
@@ -105948,142 +105884,6 @@
       ],
       "pattern_counts": [
         1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_forbidden_tome_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits the enchanted player from activating Jayemdae Tome’s nonmana/nonloyalty ability. Actual paid player-Aura attachment, initial life, exact wallet funding, real source identities and base1/1 effect pass. The recipient is on a real legal main turn, the Tome is untapped and the stack starts empty; the targetless activation needs no speculative target input. Native activation nevertheless succeeds, spends4, taps Tome and leaves one unresolved activation. Each listed downstream stack/pool/tap diagnostic is the direct observable result of that forbidden admission. A replay restores the actual preactivation snapshot and repeats the same failure, rather than claiming two consecutive untaps or two resolved draws. No unresolved draw effect is claimed. The ordinary Native discovery path duel_ai_support.c371 and main-phase admission duel_main_phase.c869–881 query the same single-card EVENT_CAN_ACTIVATE dispatcher then call actual activate, as API855/891 does; no separate player-bit prohibition is skipped by this bridge. Tome unlimited.c3943 uses generic_activated_ability, whose real functions.c15380 checks can_use_activated_abilities. That helper abilities.c2934 permits a nonpositive mask. Splendor hour_of_devastation.c585–626 writes targets17.card|8 without first normalizing its initial negative value, unlike normal disabling helpers. Source provides a causal explanation, while the certified result is the physical forbidden admission, not an independently read internal mask. Recalculation does send ABILITIES to artifacts; no absent-dispatch claim. The same rule applies to either controller and self-enchantment. No AI preference, timing bypass, raw observer sentinel, protocol or unused-choice signature is certified. Exact current case actor0, recipient1, mode forbidden_tome; all136 passing BODY/FULL and all146 FULL rows unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+189\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+200\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+221\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+254\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_forbidden_tome_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits enchanted player0 from activating Jayemdae Tome’s nonmana/nonloyalty draw ability. The actual paid Aura targets player0; its recipient Bears really becomes1/1 while opposing Wurm remains5/4. After an actual scheduled player0 turn/untap/upkeep and legal main selection, the untapped Tome has exactly4 colorless, empty stack and no target/choice ambiguity. The real activate succeeds, spends4, taps Tome and leaves one pending activation; these four exact diagnostics are causal receipts of the forbidden admission, not a claim that its unresolved draw executed. The Native API855/891 first calls the production single-card CAN_ACTIVATE dispatcher, then actual activate(s.player,s.player,s.card). Ordinary Native get_available_card_action at duel_ai_support.c371 uses the same dispatcher; main-phase admission at duel_main_phase.c869–881 likewise queries it then calls activate. Neither has a separate player-bit restriction that this bridge skips. Tome unlimited.c3943 uses generic_activated_ability; functions.c15380 calls can_use_activated_abilities on the actual recipient. abilities.c2934 accepts mode<=0 or no AL_NM_ACT bits. Splendor hour_of_devastation.c585–626 directly ORs8 into targets17.card without normalizing a negative initial value, unlike disable_nonmana_activated_abilities at abilities.c2962 and real_humiliation at61. A negative mask stays negative and the shared normal admission then permits activation. Recalculate engine.c3094–3118 does dispatch ABILITIES to artifacts, so this review does not falsely attribute it to absent artifact event dispatch. The internal mask is source-grounded, not independently observed; the certified physical forbidden admission itself is established on both actual batch and isolated runs. No generic timing, raw observer sentinel, unoffered choice or AI preference is baselined; actor0 is human. All five BODY/FULL rows and four actual passes remain unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+189\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+200\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+202\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+254\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_replay_0": {
-      "kind": "assertion",
-      "assertion_count": 8,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits the enchanted player from activating Jayemdae Tome’s nonmana/nonloyalty ability. Actual paid player-Aura attachment, initial life, exact wallet funding, real source identities and base1/1 effect pass. The recipient is on a real legal main turn, the Tome is untapped and the stack starts empty; the targetless activation needs no speculative target input. Native activation nevertheless succeeds, spends4, taps Tome and leaves one unresolved activation. Each listed downstream stack/pool/tap diagnostic is the direct observable result of that forbidden admission. A replay restores the actual preactivation snapshot and repeats the same failure, rather than claiming two consecutive untaps or two resolved draws. No unresolved draw effect is claimed. The ordinary Native discovery path duel_ai_support.c371 and main-phase admission duel_main_phase.c869–881 query the same single-card EVENT_CAN_ACTIVATE dispatcher then call actual activate, as API855/891 does; no separate player-bit prohibition is skipped by this bridge. Tome unlimited.c3943 uses generic_activated_ability, whose real functions.c15380 checks can_use_activated_abilities. That helper abilities.c2934 permits a nonpositive mask. Splendor hour_of_devastation.c585–626 writes targets17.card|8 without first normalizing its initial negative value, unlike normal disabling helpers. Source provides a causal explanation, while the certified result is the physical forbidden admission, not an independently read internal mask. Recalculation does send ABILITIES to artifacts; no absent-dispatch claim. The same rule applies to either controller and self-enchantment. No AI preference, timing bypass, raw observer sentinel, protocol or unused-choice signature is certified. Exact current case actor0, recipient1, mode replay; all136 passing BODY/FULL and all146 FULL rows unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+191\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+202\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+223\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+256\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+266\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+277\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+298\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+331\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_replay_1": {
-      "kind": "assertion",
-      "assertion_count": 8,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits the enchanted player from activating Jayemdae Tome’s nonmana/nonloyalty ability. Actual paid player-Aura attachment, initial life, exact wallet funding, real source identities and base1/1 effect pass. The recipient is on a real legal main turn, the Tome is untapped and the stack starts empty; the targetless activation needs no speculative target input. Native activation nevertheless succeeds, spends4, taps Tome and leaves one unresolved activation. Each listed downstream stack/pool/tap diagnostic is the direct observable result of that forbidden admission. A replay restores the actual preactivation snapshot and repeats the same failure, rather than claiming two consecutive untaps or two resolved draws. No unresolved draw effect is claimed. The ordinary Native discovery path duel_ai_support.c371 and main-phase admission duel_main_phase.c869–881 query the same single-card EVENT_CAN_ACTIVATE dispatcher then call actual activate, as API855/891 does; no separate player-bit prohibition is skipped by this bridge. Tome unlimited.c3943 uses generic_activated_ability, whose real functions.c15380 checks can_use_activated_abilities. That helper abilities.c2934 permits a nonpositive mask. Splendor hour_of_devastation.c585–626 writes targets17.card|8 without first normalizing its initial negative value, unlike normal disabling helpers. Source provides a causal explanation, while the certified result is the physical forbidden admission, not an independently read internal mask. Recalculation does send ABILITIES to artifacts; no absent-dispatch claim. The same rule applies to either controller and self-enchantment. No AI preference, timing bypass, raw observer sentinel, protocol or unused-choice signature is certified. Exact current case actor1, recipient0, mode replay; all136 passing BODY/FULL and all146 FULL rows unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+191\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+202\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+204\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+256\\s+assert_card(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+266\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+277\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+279\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+331\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_self_player_0": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits the enchanted player from activating Jayemdae Tome’s nonmana/nonloyalty ability. Actual paid player-Aura attachment, initial life, exact wallet funding, real source identities and base1/1 effect pass. The recipient is on a real legal main turn, the Tome is untapped and the stack starts empty; the targetless activation needs no speculative target input. Native activation nevertheless succeeds, spends4, taps Tome and leaves one unresolved activation. Each listed downstream stack/pool/tap diagnostic is the direct observable result of that forbidden admission. A replay restores the actual preactivation snapshot and repeats the same failure, rather than claiming two consecutive untaps or two resolved draws. No unresolved draw effect is claimed. The ordinary Native discovery path duel_ai_support.c371 and main-phase admission duel_main_phase.c869–881 query the same single-card EVENT_CAN_ACTIVATE dispatcher then call actual activate, as API855/891 does; no separate player-bit prohibition is skipped by this bridge. Tome unlimited.c3943 uses generic_activated_ability, whose real functions.c15380 checks can_use_activated_abilities. That helper abilities.c2934 permits a nonpositive mask. Splendor hour_of_devastation.c585–626 writes targets17.card|8 without first normalizing its initial negative value, unlike normal disabling helpers. Source provides a causal explanation, while the certified result is the physical forbidden admission, not an independently read internal mask. Recalculation does send ABILITIES to artifacts; no absent-dispatch claim. The same rule applies to either controller and self-enchantment. No AI preference, timing bypass, raw observer sentinel, protocol or unused-choice signature is certified. Exact current case actor0, recipient0, mode self_player; all136 passing BODY/FULL and all146 FULL rows unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+182\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+193\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+195\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+247\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
-        1,
-        1,
-        1,
-        1
-      ]
-    },
-    "Behavior.PlayerAuraStaticRuleReceiptsRecipe_17194_self_player_1": {
-      "kind": "assertion",
-      "assertion_count": 4,
-      "card": "Overwhelming Splendor",
-      "csvid": 17194,
-      "oracle_id": "1099588c-cc26-4523-8bd2-90e1e1433f53",
-      "reason": "Pinned Overwhelming Splendor prohibits the enchanted player from activating Jayemdae Tome’s nonmana/nonloyalty ability. Actual paid player-Aura attachment, initial life, exact wallet funding, real source identities and base1/1 effect pass. The recipient is on a real legal main turn, the Tome is untapped and the stack starts empty; the targetless activation needs no speculative target input. Native activation nevertheless succeeds, spends4, taps Tome and leaves one unresolved activation. Each listed downstream stack/pool/tap diagnostic is the direct observable result of that forbidden admission. A replay restores the actual preactivation snapshot and repeats the same failure, rather than claiming two consecutive untaps or two resolved draws. No unresolved draw effect is claimed. The ordinary Native discovery path duel_ai_support.c371 and main-phase admission duel_main_phase.c869–881 query the same single-card EVENT_CAN_ACTIVATE dispatcher then call actual activate, as API855/891 does; no separate player-bit prohibition is skipped by this bridge. Tome unlimited.c3943 uses generic_activated_ability, whose real functions.c15380 checks can_use_activated_abilities. That helper abilities.c2934 permits a nonpositive mask. Splendor hour_of_devastation.c585–626 writes targets17.card|8 without first normalizing its initial negative value, unlike normal disabling helpers. Source provides a causal explanation, while the certified result is the physical forbidden admission, not an independently read internal mask. Recalculation does send ABILITIES to artifacts; no absent-dispatch claim. The same rule applies to either controller and self-enchantment. No AI preference, timing bypass, raw observer sentinel, protocol or unused-choice signature is certified. Exact current case actor1, recipient1, mode self_player; all136 passing BODY/FULL and all146 FULL rows unchanged.",
-      "patterns": [
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+!!duel_test_activate\\(ref\\)\\s+Which\\s+is:\\s+true\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+182\\s+activate(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_stack_size\\(\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+193\\s+assert_stack(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+duel_test_mana\\(s\\.player,s\\.color\\)\\s+Which\\s+is:\\s+0\\s+s\\.value\\s+Which\\s+is:\\s+4\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+213\\s+assert_mana(?=\\s|$)",
-        "Expected\\s+equality\\s+of\\s+these\\s+values:\\s+property\\(duel_test_inspect\\(ref\\),s\\.property\\)\\s+Which\\s+is:\\s+1\\s+s\\.value\\s+Which\\s+is:\\s+0\\s+Google\\s+Test\\s+trace:\\s+[^\\r\\n]*\\bstep\\s+247\\s+assert_card(?=\\s|$)"
-      ],
-      "pattern_counts": [
         1,
         1,
         1,

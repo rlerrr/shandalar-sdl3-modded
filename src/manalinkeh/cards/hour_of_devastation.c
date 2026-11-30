@@ -598,8 +598,7 @@ int card_overwhelming_splendor(int player, int card, event_t event)
           result = is_what(affected_card_controller, affected_card, 0x47);
           if (result != 0)
           {
-            instance = get_card_instance(affected_card_controller, affected_card);
-            instance->targets[0x11].card = instance->targets[0x11].card | 8;
+            remove_abilities(affected_card_controller, affected_card, event, AL_NM_NL_ACT);
           }
           result = is_what(affected_card_controller, affected_card, 2);
           if (result != 0)

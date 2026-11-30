@@ -7808,3 +7808,91 @@ TEST(ManaAbilityRestrictions, TheManaExemptionDoesNotWaivePaymentOrSacrificeReso
     for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+extern "C" int manalinkeh_generic_activated_ability(int,int,int,int,int,int,int,int,int,int,uint32_t,void*,const char*);
+extern "C" int manalinkeh_is_humiliated(int,int,int);
+static int ordinary_free_admission(DuelTestRef source) {
+  return manalinkeh_generic_activated_ability(source.player,source.card,0x73,0,0,0,0,0,0,0,0,nullptr,nullptr);
+}
+static bool cast_splendor_control(DuelTestRef aura, int recipient) {
+  duel_test_set_turn(aura.player,0);for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+  duel_test_set_mana(aura.player,0,6);duel_test_set_mana(aura.player,5,2);
+  duel_test_decision(DUEL_CHOICE_TARGET,aura.player,recipient,-1);
+  if(!duel_test_cast(aura))return false;duel_test_resolve();return duel_test_inspect(aura).in_play;
+}
+static bool attempt_jace_draw(DuelTestRef jace) {
+  duel_test_activation_mode_decision(jace.player,jace,"Both players draw",0,1);
+  bool activated=duel_test_activate(jace);EXPECT_EQ(duel_test_finish_activation_mode(),activated?1:0);return activated;
+}
+static void add_draw_control_libraries() {
+  for(int p:{0,1})for(int id:{126,91,164})duel_test_add(p,DUEL_ZONE_LIBRARY,id,0);
+}
+TEST(PlayerAbilityRestrictions, SplendorDeniesOrdinaryCostsAndItsRemovalRestoresTheRealAbility) {
+  for(int owner:{0,1})for(int caster:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1040);
+    auto tome=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,131,0),other=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,131,0);
+    auto ring=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,230,0),elf=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,149,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),aura=duel_test_add(caster,DUEL_ZONE_HAND,17194,0);
+    add_draw_control_libraries();duel_test_prepare_fixture();ASSERT_TRUE(cast_splendor_control(aura,owner));duel_test_set_turn(owner,0);duel_test_set_mana(owner,0,4);duel_test_set_mana(1-owner,0,4);
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      EXPECT_FALSE(duel_test_activate(tome));EXPECT_FALSE(duel_test_inspect(tome).tapped);EXPECT_EQ(duel_test_mana(owner,0),4);EXPECT_EQ(duel_test_stack_size(),0);
+      EXPECT_TRUE(duel_test_can_activate(other));EXPECT_FALSE(duel_test_activate(elf));EXPECT_FALSE(duel_test_inspect(elf).tapped);
+      EXPECT_EQ(duel_test_inspect(bear).power,1);EXPECT_EQ(duel_test_inspect(bear).toughness,1);
+      ASSERT_TRUE(duel_test_activate(ring));EXPECT_EQ(duel_test_mana(owner,0),6);EXPECT_EQ(duel_test_stack_size(),0);
+      duel_test_destroy(aura);duel_test_refresh();EXPECT_EQ(duel_test_inspect(bear).power,2);EXPECT_EQ(duel_test_inspect(bear).toughness,2);
+      ASSERT_TRUE(duel_test_activate(tome));EXPECT_TRUE(duel_test_inspect(tome).tapped);EXPECT_EQ(duel_test_mana(owner,0),2);EXPECT_EQ(duel_test_stack_size(),1);duel_test_resolve();
+      EXPECT_EQ(duel_test_zone_count(owner,DUEL_ZONE_LIBRARY),2);ASSERT_TRUE(duel_test_activate(elf));EXPECT_EQ(duel_test_mana(owner,3),1);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(PlayerAbilityRestrictions, SplendorAllowsLoyaltyAndArtifactManaWithoutRestoringLostCreatureMana) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1041);
+    auto aura=duel_test_add(1-owner,DUEL_ZONE_HAND,17194,0),jace=duel_test_add(owner,DUEL_ZONE_HAND,9185,0);
+    auto ring=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,230,0),elf=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,149,0);
+    add_draw_control_libraries();duel_test_prepare_fixture();ASSERT_TRUE(cast_splendor_control(aura,owner));duel_test_set_turn(owner,0);
+    duel_test_set_mana(owner,0,1);duel_test_set_mana(owner,2,2);ASSERT_TRUE(duel_test_cast(jace));duel_test_resolve();ASSERT_EQ(duel_test_counter(jace,"loyalty"),3);
+    EXPECT_FALSE(ordinary_free_admission(jace));EXPECT_FALSE(duel_test_activate(elf));ASSERT_TRUE(duel_test_activate(ring));EXPECT_EQ(duel_test_mana(owner,0),2);
+    ASSERT_TRUE(attempt_jace_draw(jace));EXPECT_EQ(duel_test_counter(jace,"loyalty"),5);EXPECT_EQ(duel_test_stack_size(),1);EXPECT_EQ(duel_test_mana(owner,0),2);
+    duel_test_resolve();for(int p:{0,1}){EXPECT_EQ(duel_test_zone_count(p,DUEL_ZONE_LIBRARY),2);EXPECT_EQ(duel_test_zone_count(p,DUEL_ZONE_HAND),1);}
+    EXPECT_FALSE(duel_test_inspect(elf).tapped);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(PlayerAbilityRestrictions, ImmortalSunBlocksBothPlayersLoyaltyAndLeavesOrdinaryAdmissionAvailable) {
+  for(int caster:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1042);duel_test_set_turn(caster,0);
+    DuelTestRef walkers[2]={duel_test_add(0,DUEL_ZONE_BATTLEFIELD,9185,0),duel_test_add(1,DUEL_ZONE_BATTLEFIELD,9185,0)};
+    auto sun=duel_test_add(caster,DUEL_ZONE_HAND,18314,0);add_draw_control_libraries();duel_test_prepare_fixture();
+    for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);duel_test_set_mana(caster,0,6);
+    ASSERT_TRUE(duel_test_cast(sun));duel_test_refresh();ASSERT_EQ(duel_test_stack_size(),1);
+    for(auto jace:walkers)EXPECT_FALSE(manalinkeh_is_humiliated(jace.player,jace.card,32));
+    duel_test_resolve();
+    for(auto jace:walkers) {
+      duel_test_set_turn(jace.player,0);EXPECT_TRUE(ordinary_free_admission(jace));ASSERT_FALSE(attempt_jace_draw(jace));
+      EXPECT_EQ(duel_test_counter(jace,"loyalty"),3);EXPECT_EQ(duel_test_stack_size(),0);
+    }
+    duel_test_destroy(sun);duel_test_refresh();
+    for(auto jace:walkers) {
+      duel_test_set_turn(jace.player,0);ASSERT_TRUE(attempt_jace_draw(jace));EXPECT_EQ(duel_test_counter(jace,"loyalty"),5);duel_test_resolve();
+    }
+    for(int p:{0,1})EXPECT_EQ(duel_test_zone_count(p,DUEL_ZONE_LIBRARY),1);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(PlayerAbilityRestrictions, LoyaltyStillChecksCostAdmissionTurnTimingStackAndOncePerTurnLimits) {
+  for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1043);
+    auto jace=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,9185,0),field=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,7975,0);
+    auto bear=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,106,0),growth=duel_test_add(owner,DUEL_ZONE_HAND,97,0),aura=duel_test_add(1-owner,DUEL_ZONE_HAND,17194,0);
+    add_draw_control_libraries();duel_test_prepare_fixture();ASSERT_TRUE(cast_splendor_control(aura,owner));duel_test_set_turn(owner,0);
+    ASSERT_FALSE(attempt_jace_draw(jace));duel_test_set_mana(owner,0,1);ASSERT_FALSE(attempt_jace_draw(jace));EXPECT_EQ(duel_test_counter(jace,"loyalty"),3);
+    duel_test_destroy(field);duel_test_refresh();duel_test_set_turn(1-owner,0);ASSERT_FALSE(attempt_jace_draw(jace));
+    duel_test_set_turn(owner,0);duel_test_set_mana(owner,3,1);duel_test_decision(DUEL_CHOICE_TARGET,owner,owner,bear.card);ASSERT_TRUE(duel_test_cast(growth));
+    ASSERT_FALSE(attempt_jace_draw(jace));EXPECT_EQ(duel_test_stack_size(),1);EXPECT_EQ(duel_test_counter(jace,"loyalty"),3);duel_test_resolve();
+    ASSERT_TRUE(attempt_jace_draw(jace));EXPECT_EQ(duel_test_counter(jace,"loyalty"),5);duel_test_resolve();ASSERT_FALSE(attempt_jace_draw(jace));
+    EXPECT_EQ(duel_test_counter(jace,"loyalty"),5);EXPECT_EQ(duel_test_mana(owner,0),1);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}

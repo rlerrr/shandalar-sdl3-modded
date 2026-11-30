@@ -3039,6 +3039,7 @@ void add_a_subtype(int player, int card, subtype_t subtype);
 
 /* October 2022 activated-ability core APIs. */
 #ifndef SHANDALAR
+int can_activate_loyalty_ability(int player, int card);
 extern int pay_mana_xbugrwaU[8];
 int granted_generic_activated_ability(int granting_player, int granting_card,
                                            int granted_to_player, int granted_to_card,
