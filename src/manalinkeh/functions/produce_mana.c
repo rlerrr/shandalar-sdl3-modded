@@ -2601,6 +2601,11 @@ int sac_land_tapped(int player, int card, event_t event, int base_color, int col
 int permanents_you_control_can_tap_for_mana(int player, int card, event_t event, type_t type,
                                                  int32_t subtype, color_t color, int amount)
 {
+  /* This is the provider's static grant, not its own mana ability.  Losing
+   * that static ability removes both the activation and its declared mana. */
+  if (!in_play(player, card) || is_humiliated(player, card, AL_STATIC))
+    return 0;
+
   if (event == EVENT_CAN_ACTIVATE)
   {
     return check_for_untapped_nonsick_subtype(player, type, subtype);
@@ -2659,11 +2664,12 @@ int permanents_you_control_can_tap_for_mana_all_one_color(int player, int card, 
                                                                type_t type, int32_t subtype,
                                                                color_test_t available, int num_mana)
 {
-  if ((available & (COLOR_TEST_ANY | COLOR_TEST_ARTIFACT)) == 0)
+  if ((available & (COLOR_TEST_ANY | COLOR_TEST_ARTIFACT)) == 0 ||
+      !in_play(player, card) || is_humiliated(player, card, AL_STATIC))
   {
     return 0;
   }
-  if (event == EVENT_CAN_ACTIVATE && !is_humiliated(player, card, AL_STATIC))
+  if (event == EVENT_CAN_ACTIVATE)
   {
     return check_for_untapped_nonsick_subtype(player, type, subtype);
   }

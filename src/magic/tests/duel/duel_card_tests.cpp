@@ -7896,3 +7896,80 @@ TEST(PlayerAbilityRestrictions, LoyaltyStillChecksCostAdmissionTurnTimingStackAn
     EXPECT_EQ(duel_test_counter(jace,"loyalty"),5);EXPECT_EQ(duel_test_mana(owner,0),1);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
 }
+
+extern "C" void count_mana(void);
+extern "C" int has_mana(int,int,int);
+struct ManaGrantProviderControl { int source,recipient,amount,generic,green; bool choose_color; };
+static const ManaGrantProviderControl mana_grant_provider_controls[] = {
+  {3725,106,1,3,1,false},{7364,1027,2,2,2,false},
+  {8559,13337,1,1,1,true},{13311,13337,1,1,1,true}
+};
+static void clear_grant_control_mana() {
+  for(int p:{0,1})for(int c=0;c<6;++c)duel_test_set_mana(p,c,0);
+}
+static bool cast_provider_blank(DuelTestRef blank, DuelTestRef provider, bool global) {
+  duel_test_set_turn(blank.player,0);clear_grant_control_mana();
+  duel_test_set_mana(blank.player,0,global?2:1);duel_test_set_mana(blank.player,global?5:3,global?2:1);
+  if(!global)duel_test_decision(DUEL_CHOICE_TARGET,blank.player,provider.player,provider.card);
+  if(!duel_test_cast(blank))return false;duel_test_resolve();clear_grant_control_mana();duel_test_set_turn(provider.player,0);
+  return duel_test_inspect(blank).in_play;
+}
+static void grant_provider_target(const ManaGrantProviderControl& kind,DuelTestRef source,DuelTestRef recipient) {
+  duel_test_decision(DUEL_CHOICE_TARGET,source.player,recipient.player,recipient.card);
+  if(kind.choose_color)duel_test_decision(DUEL_CHOICE_COLOR,source.player,3,-1);
+}
+TEST(ManaGrantProviders, LosingTheStaticProviderDeniesRealFixedColorActionsAndRemovalRestoresThem) {
+  for(auto kind:mana_grant_provider_controls)if(!kind.choose_color)for(int owner:{0,1})for(bool global:{false,true}) {
+    SCOPED_TRACE(::testing::Message()<<"source="<<kind.source<<" owner="<<owner<<" global="<<global);
+    Refs refs;load_fixture(refs,"empty_main",1050);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.source,0),recipient=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.recipient,0);
+    auto blank=duel_test_add(1-owner,DUEL_ZONE_HAND,global?3173:9200,0);duel_test_prepare_fixture();ASSERT_TRUE(cast_provider_blank(blank,source,global));
+    auto saved=std::unique_ptr<DuelTestSnapshot,decltype(&duel_test_free_snapshot)>(duel_test_capture(),duel_test_free_snapshot);std::string completed;
+    for(int replay=0;replay<2;++replay) {
+      if(replay){duel_test_restore(saved.get());duel_test_ai_roundtrip();}
+      ASSERT_FALSE(duel_test_can_activate(source));EXPECT_FALSE(duel_test_activate(source));
+      EXPECT_FALSE(duel_test_inspect(source).tapped);EXPECT_FALSE(duel_test_inspect(recipient).tapped);EXPECT_EQ(duel_test_stack_size(),0);
+      for(int c=0;c<6;++c)EXPECT_EQ(duel_test_mana(owner,c),0);
+      duel_test_destroy(blank);duel_test_refresh();grant_provider_target(kind,source,recipient);ASSERT_TRUE(duel_test_activate(source));
+      EXPECT_EQ(duel_test_mana(owner,3),kind.amount);EXPECT_TRUE(duel_test_inspect(recipient).tapped);EXPECT_FALSE(duel_test_inspect(source).tapped);EXPECT_EQ(duel_test_stack_size(),0);
+      EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();if(replay)EXPECT_EQ(observable_state(),completed);else completed=observable_state();
+    }
+  }
+}
+TEST(ManaGrantProviders, RemovedProvidersDeclareNoManaInEitherSharedGrantHelper) {
+  for(auto kind:mana_grant_provider_controls)for(int owner:{0,1}) {
+    SCOPED_TRACE(::testing::Message()<<"source="<<kind.source<<" owner="<<owner);
+    Refs refs;load_fixture(refs,"empty_main",1051);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.source,0),recipient=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.recipient,0);
+    auto blank=duel_test_add(1-owner,DUEL_ZONE_HAND,9200,0);duel_test_prepare_fixture();ASSERT_TRUE(cast_provider_blank(blank,source,false));
+    count_mana();EXPECT_FALSE(has_mana(owner,3,1));EXPECT_EQ(duel_test_mana(owner,3),0);
+    EXPECT_FALSE(duel_test_inspect(recipient).tapped);EXPECT_FALSE(duel_test_inspect(source).tapped);
+    duel_test_destroy(blank);duel_test_refresh();count_mana();EXPECT_TRUE(has_mana(owner,3,kind.amount));EXPECT_EQ(duel_test_mana(owner,3),0);
+    grant_provider_target(kind,source,recipient);ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_mana(owner,3),kind.amount);
+    EXPECT_TRUE(duel_test_inspect(recipient).tapped);EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ManaGrantProviders, AProviderOnTheStackCannotGrantButItsFreshlyResolvedStaticAbilityCan) {
+  for(auto kind:mana_grant_provider_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1052);duel_test_set_turn(owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_HAND,kind.source,0),recipient=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.recipient,0);
+    duel_test_prepare_fixture();clear_grant_control_mana();duel_test_set_mana(owner,0,kind.generic);duel_test_set_mana(owner,3,kind.green);
+    ASSERT_TRUE(duel_test_cast(source));ASSERT_EQ(duel_test_stack_size(),1);EXPECT_FALSE(duel_test_can_activate(source));
+    count_mana();EXPECT_FALSE(has_mana(owner,3,1));EXPECT_FALSE(duel_test_inspect(recipient).tapped);
+    duel_test_resolve();ASSERT_TRUE(duel_test_inspect(source).in_play);count_mana();EXPECT_TRUE(has_mana(owner,3,kind.amount));
+    grant_provider_target(kind,source,recipient);ASSERT_TRUE(duel_test_activate(source));EXPECT_EQ(duel_test_mana(owner,3),kind.amount);
+    EXPECT_TRUE(duel_test_inspect(recipient).tapped);EXPECT_FALSE(duel_test_inspect(source).tapped);EXPECT_EQ(duel_test_stack_size(),0);
+    EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
+TEST(ManaGrantProviders, TappingTheProviderLeavesItsRecipientsManaAbilityUsable) {
+  for(auto kind:mana_grant_provider_controls)for(int owner:{0,1}) {
+    Refs refs;load_fixture(refs,"empty_main",1053);duel_test_set_turn(1-owner,0);
+    auto source=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.source,0),recipient=duel_test_add(owner,DUEL_ZONE_BATTLEFIELD,kind.recipient,0);
+    auto icy=duel_test_add(1-owner,DUEL_ZONE_BATTLEFIELD,119,0);duel_test_prepare_fixture();clear_grant_control_mana();duel_test_set_mana(1-owner,0,1);
+    duel_test_decision(DUEL_CHOICE_TARGET,1-owner,owner,source.card);ASSERT_TRUE(duel_test_activate(icy));ASSERT_EQ(duel_test_stack_size(),1);duel_test_resolve();
+    ASSERT_TRUE(duel_test_inspect(source).tapped);duel_test_set_turn(owner,0);grant_provider_target(kind,source,recipient);ASSERT_TRUE(duel_test_activate(source));
+    EXPECT_EQ(duel_test_mana(owner,3),kind.amount);EXPECT_TRUE(duel_test_inspect(recipient).tapped);EXPECT_TRUE(duel_test_inspect(source).tapped);
+    EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
+  }
+}
