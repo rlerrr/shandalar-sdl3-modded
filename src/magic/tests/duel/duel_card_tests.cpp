@@ -17,7 +17,7 @@
 #include "batch_journal.h"
 #include "scry_observation.h"
 #ifndef DUEL_TEST_ASSETS
-#define DUEL_TEST_ASSETS "/assets_modded"
+#define DUEL_TEST_ASSETS "/assets"
 #endif
 #include "duel_case_types.h"
 #include "case_archive.h"

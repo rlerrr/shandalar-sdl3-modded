@@ -127,10 +127,10 @@ int main(int argc, char **argv)
   SDL_snprintf(absolute, sizeof(absolute), "%sOVERLAY-TEST-BASE.BIN", cwd);
   CHECK(reads_as(absolute, "mod bytes"));
   SDL_free(cwd);
-  shandalar_assets_set_root("/assets_modded");
-  CHECK(reads_as("\\ASSETS_MODDED\\sound\\test.wav", contents[1]));
+  shandalar_assets_set_root("/assets");
+  CHECK(reads_as("\\ASSETS\\sound\\test.wav", contents[1]));
   CHECK(!shandalar_mod_open("/unrelated/Sound/Test.wav", &found) && !found);
-  CHECK(!shandalar_mod_open("/assets_modded_extra/Sound/Test.wav", &found) && !found);
+  CHECK(!shandalar_mod_open("/assets_extra/Sound/Test.wav", &found) && !found);
   CHECK(!shandalar_mod_open("../Sound/Test.wav", &found) && !found);
   shandalar_assets_set_root(".");
 

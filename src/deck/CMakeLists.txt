@@ -106,14 +106,14 @@
       list(APPEND deck_preload_assets ${deck_modded_startup_assets})
       list(APPEND deck_preload_assets "rarity.dat")
       list(REMOVE_DUPLICATES deck_preload_assets)
-      download_assets(assets_modded "${SHANDALAR_MODDED_ASSET_DIR}" ${deck_preload_assets})
+      download_assets(assets "${SHANDALAR_MODDED_ASSET_DIR}" ${deck_preload_assets})
 
       set(deck_modded_preload_response "")
       foreach(deck_preload_asset IN LISTS deck_preload_assets)
         set_property(TARGET deck-modded APPEND PROPERTY LINK_DEPENDS
           "${SHANDALAR_MODDED_ASSET_DIR}/${deck_preload_asset}")
         string(APPEND deck_modded_preload_response
-          "--preload-file\n\"${SHANDALAR_MODDED_ASSET_DIR}/${deck_preload_asset}@/assets_modded/${deck_preload_asset}\"\n"
+          "--preload-file\n\"${SHANDALAR_MODDED_ASSET_DIR}/${deck_preload_asset}@/assets/${deck_preload_asset}\"\n"
         )
       endforeach()
       set(deck_modded_preload_response_file

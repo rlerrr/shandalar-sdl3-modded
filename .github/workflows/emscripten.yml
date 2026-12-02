@@ -36,10 +36,6 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build
 
       - name: Configure CMake
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
         run: |
           emcmake cmake -S "${{ github.workspace }}" \
                        -B "${{ github.workspace }}/build-shandalar" \
@@ -47,8 +43,7 @@ jobs:
                        -DCMAKE_BUILD_TYPE=Release \
                        -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="${{ github.workspace }}/out/shandalar" \
                        -DSHANDALAR_MODDED_ASSET_DIR="${{ github.workspace }}/assets" \
-                       -DSHANDALAR_ASSET_BUCKET=shandalar-modded-assets \
-                       -DSHANDALAR_ASSET_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+                       -DSHANDALAR_ASSET_BASE_URL="https://pub-30fbc79e79144d6ca3a50c9a7e1b3011.r2.dev" \
                        -DSHANDALAR_BUILD_TESTS=OFF \
                        -DSHANDALAR_BUILD_FACEMAKER=OFF -DSHANDALAR_BUILD_SHANDALAR=ON -DSHANDALAR_BUILD_DECK=OFF
 

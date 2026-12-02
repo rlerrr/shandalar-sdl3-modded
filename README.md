@@ -6,7 +6,7 @@ This repository does **not** contain any game assets. An existing copy of the ga
 On this branch, Shandalar uses the modded deckdll, cardartlib, and drawcardlib.
 Builds prefer the sibling `../assets_modded` folder (`C:/dev/assets_modded`), falling back to
 `C:/dev/shandalar` when it is absent. The browser mounts that data at
-`/assets_modded`, matching deck-modded. `SHANDALAR_MODDED_ASSET_DIR` selects
+`/assets`, matching the dedicated modded site and its asset route. `SHANDALAR_MODDED_ASSET_DIR` selects
 the native default and the data packaged by the browser build; a command-line
 asset root overrides the native runtime default. Keep game assets outside the
 repository.
@@ -60,7 +60,7 @@ For WebAssembly, set `Module.modZip` **before** loading the generated app script
   var Module = {
     modZip: './mods/art-pack.zip', // URL, File/Blob, or Uint8Array
     userDataRoot: '/userdata/mods/art-pack', // optional browser save namespace
-    arguments: ['/assets_modded']
+    arguments: ['/assets']
   };
 </script>
 <script src="shandalar.js"></script>

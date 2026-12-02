@@ -264,13 +264,13 @@ if(EMSCRIPTEN)
       endif()
     endforeach()
     set(shandalar_opening_preload_assets ${shandalar_unique_preload_assets})
-    download_assets(assets_modded "${SHANDALAR_MODDED_ASSET_DIR}" ${shandalar_opening_preload_assets})
+    download_assets(assets "${SHANDALAR_MODDED_ASSET_DIR}" ${shandalar_opening_preload_assets})
     set(shandalar_preload_response "")
     foreach(shandalar_preload_entry IN LISTS shandalar_opening_preload_assets)
       set_property(TARGET shandalar APPEND PROPERTY LINK_DEPENDS
         "${SHANDALAR_MODDED_ASSET_DIR}/${shandalar_preload_entry}")
       string(APPEND shandalar_preload_response
-        "--preload-file\n\"${SHANDALAR_MODDED_ASSET_DIR}/${shandalar_preload_entry}@/assets_modded/${shandalar_preload_entry}\"\n"
+        "--preload-file\n\"${SHANDALAR_MODDED_ASSET_DIR}/${shandalar_preload_entry}@/assets/${shandalar_preload_entry}\"\n"
       )
     endforeach()
     set(shandalar_preload_response_file "${CMAKE_CURRENT_BINARY_DIR}/shandalar-preload.rsp")

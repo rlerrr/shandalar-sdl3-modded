@@ -2,13 +2,11 @@ function(download_assets asset_root source_dir)
   if(source_dir STREQUAL "")
     return()
   endif()
-  if(SHANDALAR_ASSET_BUCKET)
-    if(NOT SHANDALAR_ASSET_ENDPOINT)
-      message(FATAL_ERROR "SHANDALAR_ASSET_ENDPOINT is required with SHANDALAR_ASSET_BUCKET")
-    endif()
-    find_program(SHANDALAR_AWS_EXECUTABLE aws REQUIRED)
+  if(NOT SHANDALAR_ASSET_BASE_URL)
+    message(FATAL_ERROR "SHANDALAR_ASSET_BASE_URL is required to download missing assets")
   endif()
-  string(REGEX REPLACE "^/+|/+$" "" asset_root "${asset_root}")
+  # The bucket exposes asset keys directly; asset_root is only a caller label.
+  string(REGEX REPLACE "/+$" "" asset_base_url "${SHANDALAR_ASSET_BASE_URL}")
   foreach(asset_path IN LISTS ARGN)
     set(local_path "${source_dir}/${asset_path}")
     if(NOT EXISTS "${local_path}")
@@ -17,22 +15,12 @@ function(download_assets asset_root source_dir)
       get_filename_component(asset_dir "${local_path}" DIRECTORY)
       file(MAKE_DIRECTORY "${asset_dir}")
       message(STATUS "Downloading asset: ${asset_path}")
-      if(SHANDALAR_ASSET_BUCKET)
-        # AWS credentials come from the environment, never CMake cache entries.
-        execute_process(
-          COMMAND "${SHANDALAR_AWS_EXECUTABLE}" s3 cp
-                  "s3://${SHANDALAR_ASSET_BUCKET}/${url_path}" "${local_path}"
-                  --endpoint-url "${SHANDALAR_ASSET_ENDPOINT}"
-                  --region auto --only-show-errors
-          RESULT_VARIABLE status_code
-          ERROR_VARIABLE status_message)
-      else()
-        file(DOWNLOAD "https://shandalar-dot-dev-test.pages.dev/${asset_root}/${url_path}"
-             "${local_path}"
-             STATUS download_status)
-        list(GET download_status 0 status_code)
-        list(GET download_status 1 status_message)
-      endif()
+      file(DOWNLOAD "${asset_base_url}/${url_path}"
+           "${local_path}"
+           TLS_VERIFY ON
+           STATUS download_status)
+      list(GET download_status 0 status_code)
+      list(GET download_status 1 status_message)
       if(NOT status_code EQUAL 0)
         file(REMOVE "${local_path}")
         message(FATAL_ERROR "Failed to download ${url_path}: ${status_message}")

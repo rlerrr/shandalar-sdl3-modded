@@ -263,7 +263,7 @@ int main(int argc, char **argv)
 {
 #ifdef SHANDALAR_MODDED_DECK
 #ifdef __EMSCRIPTEN__
-  const char *asset_root = "/assets_modded";
+  const char *asset_root = "/assets";
 #else	
   const char *asset_root = "C:/dev/Shandalar";
 #endif

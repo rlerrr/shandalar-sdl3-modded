@@ -695,7 +695,7 @@ int main(int argc, char **argv)
   }
   asset_root = argc > 1 ? argv[1] : SHANDALAR_NATIVE_ASSET_ROOT;
 #ifdef __EMSCRIPTEN__
-  asset_root = argc > 1 ? argv[1] : "/assets_modded";
+  asset_root = argc > 1 ? argv[1] : "/assets";
 #endif
   SDL_SetHint(SDL_HINT_APP_ID, "shandalar");
   if (!SDL_Init(SDL_INIT_VIDEO))
