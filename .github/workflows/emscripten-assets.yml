@@ -1,0 +1,72 @@
+name: Rebuild Modded Shandalar Asset Bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: emscripten-asset-bundle
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    name: Build and publish shared asset bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SOURCE_BUCKET: shandalar-modded-assets
+      RUNTIME_BUCKET: shandalar-sdl3-modded
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: emscripten-core/setup-emsdk@v16
+        with:
+          version: 6.0.0
+
+      - name: Bulk download source assets from R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          aws s3 sync "s3://${SOURCE_BUCKET}/" "${GITHUB_WORKSPACE}/assets" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --region auto \
+            --exclude "[cC][aA][rR][dD][aA][rR][tT][mM][aA][nN][aA][lL][iI][nN][kK]/*" \
+            --exclude "[mM][oO][dD][sS]/*" \
+            --no-progress --only-show-errors
+          test -s "${GITHUB_WORKSPACE}/assets/cards.dat"
+          python3 -c 'import os; assert not any(name.casefold() == "cardartmanalink" for name in os.listdir("assets")), "CardArtManalink must not be downloaded"'
+
+      - name: Build shared asset bundle
+        shell: pwsh
+        run: |
+          ./tools/build_shandalar_asset_bundle.ps1 `
+            -SourceDir "$env:GITHUB_WORKSPACE/assets" `
+            -OutputDir "$env:GITHUB_WORKSPACE/out/shandalar" `
+            -EmscriptenRoot "$env:EMSDK/upstream/emscripten" `
+            -Python (Get-Command python3).Source
+
+      - name: Upload bundle to stable runtime directory
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          test -s "${GITHUB_WORKSPACE}/out/shandalar/shandalar-assets.data"
+          test -s "${GITHUB_WORKSPACE}/out/shandalar/shandalar-assets.js"
+          aws s3 cp "${GITHUB_WORKSPACE}/out/shandalar/shandalar-assets.data" \
+            "s3://${RUNTIME_BUCKET}/stable/shandalar/shandalar-assets.data" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --region auto --content-type application/octet-stream \
+            --cache-control no-cache --no-progress --only-show-errors
+          aws s3 cp "${GITHUB_WORKSPACE}/out/shandalar/shandalar-assets.js" \
+            "s3://${RUNTIME_BUCKET}/stable/shandalar/shandalar-assets.js" \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --region auto --content-type 'text/javascript; charset=utf-8' \
+            --cache-control no-cache --no-progress --only-show-errors
