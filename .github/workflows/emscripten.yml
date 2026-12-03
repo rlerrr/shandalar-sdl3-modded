@@ -43,6 +43,7 @@ jobs:
                        -DCMAKE_BUILD_TYPE=Release \
                        -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="${{ github.workspace }}/out/shandalar" \
                        -DSHANDALAR_ASSET_DIR="${{ github.workspace }}/assets" \
+                       -DSHANDALAR_ASSET_BASE_URL="https://pub-805ac904200e4622b77fe7441203da61.r2.dev" \
                        -DSHANDALAR_BUILD_TESTS=OFF \
                        -DSHANDALAR_BUILD_FACEMAKER=OFF -DSHANDALAR_BUILD_SHANDALAR=ON -DSHANDALAR_BUILD_DECK=OFF
 
