@@ -1141,6 +1141,14 @@ read_db_guts(void)
 
 	    if (cp->color == CP_COLOR_MULTI && cp->mana_cost_text)
 	      {
+                // Reserve ordinary colored symbols before removing hybrid
+                // contributions from Cards.dat's flattened requirements.
+                unsigned char fixed_symbols[256] = {0};
+                for (const char* p = cp->mana_cost_text; *p; ++p)
+                  if (p[0] == '|' && is_mana_letter[static_cast<unsigned char>(p[1])]
+                      && (p[2] == '|' || p[2] == '\0'))
+                    ++fixed_symbols[static_cast<unsigned char>(p[1])];
+
 		for (const char* p = cp->mana_cost_text; *p; ++p)
 		  if (p[0] == '|' && is_mana_letter[static_cast<unsigned char>(p[1])] && is_mana_letter[static_cast<unsigned char>(p[2])])
 		    {
@@ -1148,31 +1156,24 @@ read_db_guts(void)
 		      for (int j = 1; j <= 2; ++j)
 			switch (p[j])
 			  {
-			    case 'B':	cols |= COLOR_TEST_BLACK;	if (cp->req_black > 0)	--cp->req_black;	break;
-			    case 'U':	cols |= COLOR_TEST_BLUE;	if (cp->req_blue > 0)	--cp->req_blue;		break;
-			    case 'G':	cols |= COLOR_TEST_GREEN;	if (cp->req_green > 0)	--cp->req_green;	break;
-			    case 'R':	cols |= COLOR_TEST_RED;		if (cp->req_red > 0)	--cp->req_red;		break;
-			    case 'W':	cols |= COLOR_TEST_WHITE;	if (cp->req_white > 0)	--cp->req_white;	break;
+			    case 'B':	cols |= COLOR_TEST_BLACK;	if (cp->req_black > fixed_symbols['B'])	--cp->req_black;	break;
+			    case 'U':	cols |= COLOR_TEST_BLUE;	if (cp->req_blue > fixed_symbols['U'])	--cp->req_blue;		break;
+			    case 'G':	cols |= COLOR_TEST_GREEN;	if (cp->req_green > fixed_symbols['G'])	--cp->req_green;	break;
+			    case 'R':	cols |= COLOR_TEST_RED;		if (cp->req_red > fixed_symbols['R'])	--cp->req_red;		break;
+			    case 'W':	cols |= COLOR_TEST_WHITE;	if (cp->req_white > fixed_symbols['W'])	--cp->req_white;	break;
 			    default:
 			      fatal("%s: can't parse hybrid mana cost (\"%s\"->\"%c%c%c\")", cp->full_name, cp->mana_cost_text, p[0], p[1], p[2]);
 			      break;
 			  }
 
-		      // This works only because all hybrid_t values exactly match one of the subset of color_test_t's that can be constructed above
-		      hybrid_t hy = static_cast<hybrid_t>(cols);
-
-		      if (++cp->req_hybrid == 1)
-			{
-			  if ((cols & ~COLOR_TEST_ANY_COLORED)
-			      || num_bits_set(cols & COLOR_TEST_ANY_COLORED) != 2)
-			    fatal("%s: invalid hybrid mana cost (\"%s\"->\"%c%c%c\", 0x%x)", cp->full_name,
-				  cp->mana_cost_text, p[0], p[1], p[2], cols);
-			  cp->hybrid_type = hy;
-			}
-		      else if (cp->hybrid_type != hy)
-			fatal("%s: mixed hybrid mana cost (\"%s\"->\"%c%c%c\", 0x%x, previously 0x%x)", cp->full_name,
-			      cp->mana_cost_text, p[0], p[1], p[2], hy, cp->hybrid_type);
-
+              // The deck filters and cost statistics need the aggregate color
+              // mask and symbol count, including costs with different pairs.
+              if ((cols & ~COLOR_TEST_ANY_COLORED)
+                  || num_bits_set(cols & COLOR_TEST_ANY_COLORED) != 2)
+                fatal("%s: invalid hybrid mana cost (\"%s\"->\"%c%c%c\", 0x%x)", cp->full_name,
+                      cp->mana_cost_text, p[0], p[1], p[2], cols);
+              ++cp->req_hybrid;
+              cp->hybrid_type |= static_cast<unsigned int>(cols);
 		      p += 2;
 		    }
 	      }
@@ -7781,7 +7782,7 @@ check_filters(csvid_t csvid)
 
 	color_test_t cols;
 	if (cp->req_hybrid > 0)
-	  cols = static_cast<color_test_t>(cp->hybrid_type);	// This works because all hybrid_t values exactly match a color_test_t
+	  cols = static_cast<color_test_t>(cp->hybrid_type);	// Aggregate color mask of all hybrid symbols
 	else
 	  cols = COLOR_TEST_0;
 
