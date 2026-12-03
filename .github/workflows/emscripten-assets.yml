@@ -37,8 +37,8 @@ jobs:
           aws s3 sync "s3://${SOURCE_BUCKET}/" "${GITHUB_WORKSPACE}/assets" \
             --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
             --region auto \
-            --exclude "[cC][aA][rR][dD][aA][rR][tT][mM][aA][nN][aA][lL][iI][nN][kK]/*" \
-            --exclude "[mM][oO][dD][sS]/*" \
+            --exclude "cardartmanalink/*" \
+            --exclude "mods/*" \
             --no-progress --only-show-errors
           test -s "${GITHUB_WORKSPACE}/assets/cards.dat"
           python3 -c 'import os; assert not any(name.casefold() == "cardartmanalink" for name in os.listdir("assets")), "CardArtManalink must not be downloaded"'

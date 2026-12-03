@@ -85,8 +85,8 @@ $excludePatterns = @(
     "*/spr800/*",
     "*/statwin/*",
     # Stream individual card art and campaign ZIPs separately from the base bundle.
-    "*/[cC][aA][rR][dD][aA][rR][tT][mM][aA][nN][aA][lL][iI][nN][kK]/*",
-    "*/[mM][oO][dD][sS]/*"
+    "*/cardartmanalink/*",
+    "*/mods/*"
 )
 
 $arguments = @(
@@ -108,9 +108,24 @@ Write-Host "Writing:"
 Write-Host "  $dataFile"
 Write-Host "  $loaderFile"
 
-& $Python @arguments
-if ($LASTEXITCODE -ne 0) {
-    throw "file_packager.py failed with exit code $LASTEXITCODE"
+# PowerShell on Unix expands wildcard arguments when splatting to native
+# commands. Pass each pattern literally so file_packager applies exclusions.
+$packagerStartInfo = [System.Diagnostics.ProcessStartInfo]::new()
+$packagerStartInfo.FileName = $Python
+$packagerStartInfo.UseShellExecute = $false
+foreach ($argument in $arguments) {
+    $packagerStartInfo.ArgumentList.Add([string]$argument)
+}
+$packagerProcess = [System.Diagnostics.Process]::Start($packagerStartInfo)
+try {
+    $packagerProcess.WaitForExit()
+    $packagerExitCode = $packagerProcess.ExitCode
+}
+finally {
+    $packagerProcess.Dispose()
+}
+if ($packagerExitCode -ne 0) {
+    throw "file_packager.py failed with exit code $packagerExitCode"
 }
 
 $data = Get-Item -LiteralPath $dataFile
