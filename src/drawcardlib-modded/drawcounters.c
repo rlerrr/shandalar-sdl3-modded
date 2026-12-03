@@ -11,6 +11,9 @@ int suppress_next_counters = 0;
 void
 draw_special_counters(HDC hdc, const RECT* rect, int player, int card)
 {
+  if (!ensure_card_images_ready())
+    return;
+
   // magic.exe:0x4d3a00
 
   if (!hdc || !rect)
@@ -129,7 +132,7 @@ get_special_counter_rect(RECT* rect_dest, const RECT* rect_src, int num)
   if (!rect_dest)
 	return;
 
-  if (!rect_src || num <= 0)
+  if (!rect_src || num <= 0 || !ensure_card_images_ready())
 	{
 	  SetRect(rect_dest, 0, 0, 0, 0);
 	  return;
@@ -172,6 +175,9 @@ get_special_counter_rect(RECT* rect_dest, const RECT* rect_src, int num)
 void
 draw_standard_counters(HDC hdc, const RECT* rect, int player, int card)
 {
+  if (!ensure_card_images_ready())
+    return;
+
   if (!hdc || !rect)
 	return;
 

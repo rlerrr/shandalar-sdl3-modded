@@ -4,6 +4,56 @@
 
 #include "drawcardlib.h"
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+
+EM_ASYNC_JS(int, wait_for_shared_card_assets, (), {
+  // Standalone deckbuilder builds have their own startup preload.
+  const pending = Module['shandalarAssetBundlePromise'];
+  if (!pending || Module['shandalarAssetBundleReady']) return 1;
+  if (Module.setStatus) Module.setStatus("Loading card assets...");
+  try {
+    await pending;
+    if (Module.setStatus) Module.setStatus("");
+    return 1;
+  } catch (error) {
+    console.error("Card drawing needs the Shandalar asset bundle:", error);
+    if (Module.setStatus) Module.setStatus("Could not load card assets. Reload to retry.");
+    return 0;
+  }
+});
+#endif
+
+enum { CARD_IMAGES_UNINITIALIZED, CARD_IMAGES_LOADING, CARD_IMAGES_READY, CARD_IMAGES_FAILED };
+static int card_images_state = CARD_IMAGES_UNINITIALIZED;
+
+int
+ensure_card_images_ready(void)
+{
+  if (card_images_state == CARD_IMAGES_READY)
+    return 1;
+  // Asyncify can yield back to browser callbacks. Never start a second load.
+  if (card_images_state != CARD_IMAGES_UNINITIALIZED)
+    return 0;
+
+  card_images_state = CARD_IMAGES_LOADING;
+#ifdef __EMSCRIPTEN__
+  if (!wait_for_shared_card_assets())
+    {
+      card_images_state = CARD_IMAGES_FAILED;
+      return 0;
+    }
+#endif
+  if (!prepare_fonts_and_imgs())
+    {
+      del_fonts_and_imgs();
+      card_images_state = CARD_IMAGES_FAILED;
+      return 0;
+    }
+  card_images_state = CARD_IMAGES_READY;
+  return 1;
+}
+
 char card_coded[30000/8];
 char* set_legacy_effect_name_addr;
 static card_instance_t (*host_displayed_cards)[151];
@@ -254,6 +304,7 @@ del_resources(void)
   DestroyAllSmallArts();
 
   del_fonts_and_imgs();
+  card_images_state = CARD_IMAGES_UNINITIALIZED;
 
   del_obj((HGDIOBJ*)(&palette));
   close_gdiplus();
@@ -344,7 +395,10 @@ initialize(void)
 	}
 
   int result = read_cfg();
-  result &= prepare_fonts_and_imgs();	// deliberately not && - always call both
+#ifndef __EMSCRIPTEN__
+  // Browser builds prepare these on first use, after the shared bundle mounts.
+  result &= ensure_card_images_ready(); // deliberately not && - always call both
+#endif
 
   if (!result)
 	del_resources();
@@ -1312,6 +1366,9 @@ select_frame(const card_ptr_t* cp, const Rarities* r, int player, int card)
 int
 get_frame_type(const card_ptr_t* cp)
 {
+  if (!ensure_card_images_ready())
+    return -1;
+
   const Rarities* r = get_rarity(cp->id);
   PicHandleNames framenum = select_frame(cp, r, -1, -1);
   if (framenum >= FRAME_MODERN_MIN && framenum < FRAME_MODERN_DFC_BACK_NYX_MAX)
@@ -1584,6 +1641,9 @@ int
 DrawSmallCardTitle(HDC hdc, const RECT* dest_rect, const char* card_title, int color, int controlled_by_owner,
 				   const card_ptr_t* cp, int player, int card)
 {
+  if (!ensure_card_images_ready())
+    return 0;
+
   EnterCriticalSection(critical_section_for_drawing);
 #pragma message "This needs multiple injections so we can figure out which config to use."
   PicHandleNames framenum;
@@ -1636,6 +1696,9 @@ DrawSmallCardEx(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int versio
 {
   if (!hdc || !card_rect || !cp)
 	return 0;
+
+  if (!ensure_card_images_ready())
+    return 0;
 
   // player and card are only valid if mode == 73
 

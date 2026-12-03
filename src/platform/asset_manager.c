@@ -421,13 +421,3 @@ void shandalar_assets_update(void)
   }
 }
 const char *shandalar_assets_last_error(void) { return g_last_error; }
-
-ShandalarAssetState shandalar_assets_prefetch_small_art_cat(void)
-{
-  return shandalar_assets_prefetch("CardArt/SmallArt.cat");
-}
-
-ShandalarAssetState shandalar_assets_prefetch_med_art_cat(void)
-{
-  return shandalar_assets_prefetch("CardArt/MedArt.cat");
-}

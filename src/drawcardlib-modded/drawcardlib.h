@@ -495,6 +495,8 @@ int prepare_fonts_and_imgs(void);
 int read_cfg(void);
 
 /**************** In drawcardlib.c ****************/
+// Call before acquiring drawing locks: browser builds may wait for the shared bundle.
+int ensure_card_images_ready(void);
 void del_obj(HGDIOBJ* obj);
 void draw_rect_outline(HDC hdc, const RECT* rect, COLORREF color);
 void draw_text_with_shadow(HDC hdc, RECT* rect, const TextWithShadow* tws, COLORREF override_color, const char* str, int len);	// override_color, len == -1 for default

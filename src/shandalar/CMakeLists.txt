@@ -195,9 +195,6 @@ if(EMSCRIPTEN)
       duelpalall.tr
       duel.plogpal
       cards.dat
-      cardart/manasymbols.pic
-      cardart/cardsets.pic
-      cardart/cardback.pic
       sound/kwalkl.wav
       sound/kwalkr.wav
       sound/bwalkl.wav
@@ -234,19 +231,6 @@ if(EMSCRIPTEN)
       Rarity.csv
       prompts.txt
       Text.res
-      cardart/damage.pic
-      cardart/cardcounters.pic
-      cardart/abilities.pic
-      cardart/manastripes.pic
-      cardart/summon.pic
-      cardart/dying.pic
-      cardart/target.pic
-      cardart/canttarget.pic
-      cardart/willuntap.pic
-      DuelSounds/DRAW.WAV
-      DuelSounds/DISCARD.WAV
-      DuelSounds/BUTTON.WAV
-      DuelSounds/CANCEL.WAV
     )
     # Keep every eagerly loaded renderer frame in the shared deck manifest.
     # Adventure art, music, portraits, and resolution-specific sprites use

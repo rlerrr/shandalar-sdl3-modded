@@ -1755,6 +1755,9 @@ DrawCardBack(HDC hdc, const RECT* dest_rect,
   if (!hdc || !dest_rect)
 	return 0;
 
+  if (!ensure_card_images_ready())
+    return 0;
+
   EnterCriticalSection(critical_section_for_drawing);
 
   if ((intptr_t)hdc == -1 && (intptr_t)dest_rect == -1 && (mode & 0xFFFFFF00) == 0x7D260A00)
@@ -1804,6 +1807,9 @@ DrawFullCardEx(HDC hdc, const RECT* dest_rect, const card_ptr_t* cp, int pic_ver
    * draw the border normally.  In both cases, BYTE2() is a counter_t, and BYTE3() is a number of counters. */
   if (!hdc || !dest_rect || !cp)
 	return 0;
+
+  if (!ensure_card_images_ready())
+    return 0;
 
   (void)illus;
 

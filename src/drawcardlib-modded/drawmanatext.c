@@ -604,6 +604,9 @@ draw_mana_text(HDC hdc, const RECT* dest_rect, const char* str, int drawflag, in
 int
 CalcDrawManaText(HDC hdc, const RECT* rect, const char* str)
 {
+  if (!ensure_card_images_ready())
+    return 0;
+
   EnterCriticalSection(critical_section_for_drawing);
   int rval = calc_draw_mana_text(hdc, rect, str, 0, 0, NULL);
   LeaveCriticalSection(critical_section_for_drawing);
@@ -613,6 +616,9 @@ CalcDrawManaText(HDC hdc, const RECT* rect, const char* str)
 int
 DrawManaText(HDC hdc, const RECT* dest_rect, const char* str, int drawflag)
 {
+  if (!ensure_card_images_ready())
+    return 0;
+
   EnterCriticalSection(critical_section_for_drawing);
   int rval = draw_mana_text(hdc, dest_rect, str, drawflag, 0, 0, NULL);
   LeaveCriticalSection(critical_section_for_drawing);

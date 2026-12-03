@@ -21,10 +21,11 @@
 #include <emscripten.h>
 
 EM_JS(void, load_shandalar_asset_bundle, (), {
+  if (Module['shandalarAssetBundlePromise']) return;
   const bundleUrl = Module.locateFile
     ? Module.locateFile("shandalar-assets.js")
     : "./shandalar-assets.js";
-  import(bundleUrl)
+  Module['shandalarAssetBundlePromise'] = import(bundleUrl)
     .then((bundle) => {
       const bundleModule = Object.create(Module);
       bundleModule.setStatus = () => {};
@@ -39,9 +40,15 @@ EM_JS(void, load_shandalar_asset_bundle, (), {
         return createDataFile(parent, name, ...args);
       };
       return bundle.default(bundleModule);
-    })
-    .then(() => console.log("Shandalar asset bundle loaded"))
-    .catch((error) => console.error("Failed to load Shandalar asset bundle:", error));
+    });
+  // Observe failures immediately, while preserving the rejection for card drawing.
+  Module['shandalarAssetBundlePromise'].then(
+    () => {
+      Module['shandalarAssetBundleReady'] = true;
+      console.log("Shandalar asset bundle loaded");
+    },
+    (error) => console.error("Failed to load Shandalar asset bundle:", error)
+  );
 });
 #endif
 
@@ -704,8 +711,6 @@ int main(int argc, char **argv)
     return 1;
 #ifdef __EMSCRIPTEN__
   load_shandalar_asset_bundle();
-  shandalar_assets_prefetch_small_art_cat();
-  shandalar_assets_prefetch_med_art_cat();
 #endif
   global_screen_width = 0x400;
   global_screen_height = 0x300;
