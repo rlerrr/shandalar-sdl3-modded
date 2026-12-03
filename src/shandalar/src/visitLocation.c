@@ -1,6 +1,7 @@
 #include "platform/file_io.h"
 #include "platform/winuser_compat.h"
 #include "platform/cheat_options.h"
+#include "platform/asset_manager.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -1093,6 +1094,7 @@ int OpenTownAdventureStats(AdvMenuControl *control)
 // FUNCTION: SHANDALAR 0x004f0d09
 int RunTownBuyCardsScreen(AdvMenuControl *control)
 {
+  unsigned int art_revision;
   char *accept_scan;   /* -0x134 */
   int deck_slot;       /* -0x130 */
   int accepted;        /* -0x12c */
@@ -1197,6 +1199,7 @@ int RunTownBuyCardsScreen(AdvMenuControl *control)
   AddMenuControlsToContext(&g_buy_cards_done_button_control, 1, menu_context);
 
 redraw_buy_cards_screen:
+  art_revision = shandalar_assets_revision();
   LoadPcxIntoPage(1, "buycards.pic");
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x200, 0x118, g_page0_window_bounds, ScaleUiCoordinateFrom320(0x20), ScaleUiCoordinateFrom320(0x18), ScaleUiCoordinateFrom320(0x100),
                           ScaleUiCoordinateFrom320(0x8c));
@@ -1245,6 +1248,8 @@ redraw_buy_cards_screen:
   {
     selected_idx = -1;
     UpdateMouseSnapshot();
+    if (art_revision != shandalar_assets_revision())
+      goto redraw_buy_cards_screen;
     mouse_x = g_mouse_x_snapshot;
     mouse_y = g_mouse_y_snapshot;
 
@@ -1330,6 +1335,7 @@ static void DrawBuyCardsConfirmButtonText(char *text, int center_x, int center_y
 
 int RunBuyCardsConfirmPrompt(int card_id, int price)
 {
+  unsigned int art_revision = shandalar_assets_revision();
   int key;
   int modal_x;
   int modal_y;
@@ -1373,6 +1379,10 @@ int RunBuyCardsConfirmPrompt(int card_id, int price)
   do
   {
     UpdateMouseSnapshot();
+    if (art_revision != shandalar_assets_revision()) {
+      art_revision = shandalar_assets_revision();
+      DrawAdventureCardSized(card_id, 0x7a, 0x29, 0x4b, 0x70, 1, (char *)&s_empty_buy_card_banner_0058aebc);
+    }
     accept_state = ((accept_x <= g_mouse_x_snapshot) && (g_mouse_x_snapshot <= accept_x + button_w) &&
                     (button_y <= g_mouse_y_snapshot) && (g_mouse_y_snapshot <= button_y + button_h))
                        ? ((g_mouse_button_mask_snapshot & 1U) ? 2 : 1)
@@ -3563,6 +3573,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
   int sorted_index;
   static unsigned int filtered_card_ids[SHANDALAR_CARD_DATABASE_CAPACITY];
   int page_start = 0, page_size, page_count, navigation_y;
+  unsigned int art_revision;
 
   /* [0..2] button colors, [3] menu context */
   int button_colors[4];                /* [ebp-0x150] */
@@ -3656,6 +3667,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
   }
 
 loop:
+  art_revision = shandalar_assets_revision();
   if (needs_redraw != 0)
   {
     CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c), ScaleUiCoordinate(0xb3), ScaleUiCoordinate(0x132),
@@ -3946,6 +3958,10 @@ loop:
   while (1)
   {
     UpdateMouseSnapshot();
+    if (art_revision != shandalar_assets_revision()) {
+      HideMouseCursorNested();
+      goto loop;
+    }
     if (show_done_button != 0 && g_mouse_button_down_mask != 0)
     {
       (void)UpdateMenuControlSelection(g_mouse_x_snapshot, g_mouse_y_snapshot, g_mouse_button_down_mask);
@@ -4281,6 +4297,35 @@ int BuyAnyCardFromTown(int payment_color, int town_index)
   return 0;
 }
 
+/* These displays wait inside a text menu/input loop, rather than owning a
+ * WM_PAINT window. Redraw cards in their original order to retain overlap. */
+static unsigned int s_ante_art_revision;
+static int s_lost_ante_card;
+
+static void RefreshTownAnteArt(void)
+{
+  int i, font_slot;
+  if (s_ante_art_revision == shandalar_assets_revision())
+    return;
+  s_ante_art_revision = shandalar_assets_revision();
+  font_slot = g_page0_window_bounds->font_slot;
+  for (i = 0; i < 3 && global_ante_cards[0][i] != -1; ++i)
+    DrawAdventureCard((int)global_ante_cards[0][i], i * 0x28 + 0x60, i * 3 + 0x80, 1, gs_visit_0077c4f0[0]);
+  DrawAdventureCard((int)global_ante_cards[1][0], 0xe0, 0x40, 1, gs_visit_0077c4f0[1]);
+  g_page0_window_bounds->font_slot = font_slot;
+}
+
+static void RefreshLostAnteArt(void)
+{
+  int font_slot;
+  if (s_ante_art_revision == shandalar_assets_revision())
+    return;
+  s_ante_art_revision = shandalar_assets_revision();
+  font_slot = g_page0_window_bounds->font_slot;
+  DrawAdventureCard(s_lost_ante_card, 0x17, 0x50, 1, gs_visit_0077c4f0[9]);
+  g_page0_window_bounds->font_slot = font_slot;
+}
+
 // FUNCTION: SHANDALAR 0x004eda50
 int VisitTownSlot(int town_index)
 {
@@ -4334,6 +4379,7 @@ int VisitTownSlot(int town_index)
     }
 
     (void)ExitIfNoUsableDeckCards();
+    s_ante_art_revision = shandalar_assets_revision();
     duel_deck_seed = g_town_slots[town_index].world_y;
     for (duel_ante_slot = 0; duel_ante_slot < g_town_slots[town_index].world_x % 3 + 1; duel_ante_slot = duel_ante_slot + 1)
     {
@@ -4415,7 +4461,7 @@ int VisitTownSlot(int town_index)
       strcat(g_ui_message_buffer, gs_visit_0077c4f0[7]);
     }
 
-    if (RunTextMenuAtScaled(g_ui_message_buffer, 0x78, 0x38) == 1)
+    if (RunTextMenuAtScaledWithArtRefresh(g_ui_message_buffer, 0x78, 0x38, RefreshTownAnteArt) == 1)
     {
       g_opponent_starting_card_id_2 = FindCardIndexByCsvid(
           *(&g_dungeon_monster_duel_music_csvids[(duel_wizard_color - 1) * 3] + internal_rand(3)));
@@ -4456,9 +4502,12 @@ int VisitTownSlot(int town_index)
 
           LoadPcxIntoPageOpaque(1, "losedul2.pic");
           StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
+          s_ante_art_revision = shandalar_assets_revision();
+          s_lost_ante_card = ante_card_id;
           DrawAdventureCard(ante_card_id, 0x17, 0x50, 1, gs_visit_0077c4f0[9]);
           ClearInputAndWaitForMouseRelease();
-          WaitForInputEventUnlessBlocked();
+          if (g_duel_ai_mode_state != 1 && g_duel_active == 0)
+            WaitForInputEventWithArtRefresh(RefreshLostAnteArt);
           RemoveCardFromDeckById((unsigned int)ante_card_id);
         }
       }

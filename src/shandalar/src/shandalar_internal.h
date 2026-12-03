@@ -392,6 +392,9 @@ unsigned int WaitForInputEventUnlessBlocked(void);
 int UpdateMenuControlSelection(int mouse_x, int mouse_y, int allow_activate_on_click);
 unsigned int PeekQueuedKeyInput(void);
 unsigned int WaitForInputEvent(void);
+unsigned int WaitForInputEventWithArtRefresh(void (*refresh_art)(void));
+int RunTextMenuAtScaledWithArtRefresh(char *menu_text, int x, unsigned int y,
+                                    void (*refresh_art)(void));
 int ApproximateDistance(int delta_x, int delta_y);
 void ClearInputAndWaitForMouseRelease(void);
 void ClearQueuedKeyInput(void);

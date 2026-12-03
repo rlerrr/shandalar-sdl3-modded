@@ -9,12 +9,14 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_card_art.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
 #include "shandalar_global_strings.h"
 #include "facemaker/src/facemaker_types.h"
 #include <drawcardlib/src/pic.h>
 #include "drawcardlib/Drawcardlib.h"
+#include "platform/asset_manager.h"
 
 #pragma intrinsic(memset)
 
@@ -331,16 +333,8 @@ void DrawAdventureCard(int card_index, int x, int y, int full_card, char *banner
   saved_dc = SaveDC(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC);
   IntersectClipRect(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, clip.left, clip.top, clip.right, clip.bottom);
 
-  if (full_card != 0)
-  {
-    DrawFullCard(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
-                 &global_raw_cards_storage[global_cards_data[card_index].id], 0, 1, 1, gs_illus_00789130);
-  }
-  else
-  {
-    DrawSmallCard(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
-                  &global_raw_cards_storage[global_cards_data[card_index].id], 0, 1);
-  }
+  adventure_card_art_draw(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
+                          &global_raw_cards_storage[global_cards_data[card_index].id], full_card, gs_illus_00789130);
 
   RestoreDC(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, saved_dc);
 
@@ -383,16 +377,8 @@ void DrawAdventureCardSized(int card_index, int x, int y, int width, int height,
   saved_dc = SaveDC(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC);
   IntersectClipRect(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, clip.left, clip.top, clip.right, clip.bottom);
 
-  if (full_card != 0)
-  {
-    DrawFullCard(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
-                 &global_raw_cards_storage[global_cards_data[card_index].id], 0, 1, 1, gs_illus_00789130);
-  }
-  else
-  {
-    DrawSmallCard(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
-                  &global_raw_cards_storage[global_cards_data[card_index].id], 0, 1);
-  }
+  adventure_card_art_draw(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, &clip,
+                          &global_raw_cards_storage[global_cards_data[card_index].id], full_card, gs_illus_00789130);
 
   RestoreDC(g_graphics_pages[g_page0_window_bounds->page_number]->hTempDC, saved_dc);
 
@@ -966,6 +952,7 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
   AdvMenuRect clip_save_page4;    // ebp - 0x78
   AdvMenuRect clip_save_page0;    // ebp - 0x68
   int saved_page0;                // ebp - 0x58
+  unsigned int art_revision = shandalar_assets_revision();
   AdvMenuRect saved_clip_page0;   // ebp - 0x54
 
   AdvMenuRect saved_clip_page4; // ebp - 0x44
@@ -1194,6 +1181,14 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
   while (g_adv_menu_selected_value == -1)
   {
     UpdateMouseSnapshot();
+    if (art_revision != shandalar_assets_revision()) {
+      art_revision = shandalar_assets_revision();
+      for (i = 0; i < 3; ++i) {
+        int card = (&g_castle_dungeon_slots[dungeon_index].card_slot_1)[i];
+        if (card != -1)
+          DrawAdventureCard(card, i * 0x29 + 0xa0, ((i == 0) ? 8 : 0) + i * 4 + 0x76, 1, "");
+      }
+    }
     UpdateMenuControlSelection(g_mouse_x_snapshot, g_mouse_y_snapshot, g_mouse_button_down_mask);
   }
 

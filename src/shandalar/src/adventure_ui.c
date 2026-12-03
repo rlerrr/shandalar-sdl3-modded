@@ -1,5 +1,6 @@
 #include "platform/winuser_compat.h"
 #include "platform/cheat_options.h"
+#include "platform/asset_manager.h"
 
 #include <ctype.h>
 #include <stdio.h>
@@ -31,6 +32,7 @@
 #include <drawcardlib/src/pic.h>
 
 static unsigned int g_ui_tick_wall_base;
+static int run_text_menu_core(char *menu_text, int clear_input_before_show, void (*refresh_art)(void));
 
 // FUNCTION: SHANDALAR 0x005501fe
 int ScaleUiCoordinate(int value)
@@ -54,9 +56,24 @@ int RunTextMenuAtScaled(char *menu_text, int x_320_scale, unsigned int y_200_sca
                        (int)((y_200_scale - (y_200_scale & 1)) * global_screen_height) / 200 + (y_200_scale & 1));
 }
 
+int RunTextMenuAtScaledWithArtRefresh(char *menu_text, int x, unsigned int y,
+                                    void (*refresh_art)(void))
+{
+  g_text_menu_left = (global_screen_width * x) / 0x140;
+  g_text_menu_top = (int)((y - (y & 1)) * global_screen_height) / 200 + (y & 1);
+  g_text_menu_initial_selection = -1;
+  return run_text_menu_core(menu_text, 1, refresh_art);
+}
+
 // FUNCTION: SHANDALAR 0x00412c37
 int RunTextMenuCore(char *menu_text, int clear_input_before_show)
 {
+  return run_text_menu_core(menu_text, clear_input_before_show, NULL);
+}
+
+static int run_text_menu_core(char *menu_text, int clear_input_before_show, void (*refresh_art)(void))
+{
+  unsigned int art_revision = shandalar_assets_revision();
   int selected_menu_entry;
   int key_code;
   int current_menu_entry;
@@ -159,6 +176,11 @@ int RunTextMenuCore(char *menu_text, int clear_input_before_show)
     }
 
     UpdateMouseSnapshot();
+    if (refresh_art && art_revision != shandalar_assets_revision()) {
+      art_revision = shandalar_assets_revision();
+      refresh_art();
+      DrawTextMenu(menu_text, selected_menu_entry);
+    }
     if ((g_mouse_button_mask_snapshot != 0) || (mouse_active != 0))
     {
       g_text_menu_mouse_active = 1;

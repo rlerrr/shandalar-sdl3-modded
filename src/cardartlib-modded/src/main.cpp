@@ -9,6 +9,7 @@
 #include <SDL3_image/SDL_image.h>
 #include "platform/file_io.h"
 #include "platform/cards_dat.h"
+#include "platform/asset_manager.h"
 #include <vector>
 
 #ifndef _MSC_VER
@@ -21,6 +22,11 @@ static char** idToName;
 static size_t numberOfCards = 0;
 static CRITICAL_SECTION crit;
 static bool images_counted = false;
+
+#ifdef __EMSCRIPTEN__
+/* A missing remote image must not generate another GET on every paint. */
+static std::unordered_map<std::string, Uint64> failed_art;
+#endif
 
 static card_ptr_t* cards_ptr_shandalar_dll = NULL;
 
@@ -214,8 +220,35 @@ int LoadBigArt(int id, int version, LONG width, int height) {
 	if (!images_counted)
 		count_images();
 	std::string path = idToNameFun(id, version);
+	if (path.empty()) {
+		LeaveCriticalSection(&crit);
+		return 0;
+	}
 	std::unordered_map<std::string, SDL_Surface*>::const_iterator it = cache->find(path);
 	if (it == cache->end()) {
+#ifdef __EMSCRIPTEN__
+		const Uint64 now = SDL_GetTicks();
+		auto failed = failed_art.find(path);
+		if (failed != failed_art.end() && now < failed->second) {
+			LeaveCriticalSection(&crit);
+			return 0;
+		}
+		ShandalarAssetState state = shandalar_assets_state(path.c_str());
+		if (state == SHANDALAR_ASSET_ERROR) {
+			failed_art[path] = now + 30000;
+			LeaveCriticalSection(&crit);
+			return 0;
+		}
+		/* Do not enter legacy_io's blocking fopen until the complete file (or
+		 * a ZIP override) is available. Pending requests are deduplicated by
+		 * the asset manager; a full request pool is retried on the next paint. */
+		if (state != SHANDALAR_ASSET_READY &&
+			shandalar_assets_prefetch(path.c_str()) != SHANDALAR_ASSET_READY) {
+			LeaveCriticalSection(&crit);
+			return 0;
+		}
+		failed_art.erase(path);
+#endif
 		SDL_IOStream *io = shandalar_open_file_io(path.c_str(), "rb");
 		if (!io) {
 			LeaveCriticalSection(&crit);

@@ -10,6 +10,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_card_art.h"
 #include "magic/src/global_state.h"
 #include "magic/src/game_support.h"
 #include "magic/src/global_strings.h"
@@ -529,6 +530,8 @@ void ShowCardImageOrUpdatePreview(uint card_index, undefined4 text_color, char *
 // FUNCTION: SHANDALAR 0x005307dd
 void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
 {
+  AdventureCardArtScene art_scene;
+  int menu_choice;
   int card_spacing;
   int rarity_index;
   uint selected_card_id;
@@ -536,6 +539,7 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
   int loop_index;
   int creature_type;
 
+  adventure_card_art_begin(&art_scene);
   for (loop_index = 0; loop_index < ante_card_count; loop_index = loop_index + 1)
   {
     do
@@ -570,7 +574,9 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
     sprintf(g_ui_message_buffer, gs_monsterlair_0074cff0[3], BuildCreatureNameWithArticle(creature_type));
   }
   strcat(g_ui_message_buffer, gs_monsterlair_0074cff0[4]);
-  if (RunTextMenuAt(g_ui_message_buffer, 0x5a, 100) == 1)
+  menu_choice = RunTextMenuAt(g_ui_message_buffer, 0x5a, 100);
+  adventure_card_art_end(&art_scene);
+  if (menu_choice == 1)
   {
     selected_card_id = FindCardIndexByCsvid(g_shandalar_monster_definitions[creature_type].deck_number);
     LoadCreatureDuelDeck(creature_type, selected_card_id, 0, -1);
@@ -588,6 +594,7 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
       PlayDuelMusic(1);
       StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
+      adventure_card_art_begin(&art_scene);
       for (loop_index = 0; loop_index < ante_card_count; loop_index = loop_index + 1)
       {
         card_spacing = 300 / (ante_card_count + 1);
@@ -604,6 +611,7 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
       }
       g_page0_window_bounds->font_slot = 4;
       RunTextMenuAtScaled(gs_monsterlair_0074cff0[5], 0x40, 0x96);
+      adventure_card_art_end(&art_scene);
     }
     sound_stop(0x10);
   }
@@ -612,6 +620,7 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
 // FUNCTION: SHANDALAR 0x00534530
 bool RunCardRiddleChallenge(void)
 {
+  AdventureCardArtScene art_scene;
   int landwalk_index;   // ebp - 0x50
   int attempts;         // ebp - 0x4c
   uint selected_card;   // ebp - 0x48
@@ -793,6 +802,7 @@ find_riddle_candidate:
       }
     }
     EnsureAdvfac64Loaded(1);
+    adventure_card_art_begin(&art_scene);
     if (correct_answer == menu_selection)
     {
       ShowCardImageOrUpdatePreview(selected_card, 0xce, gs_riddle_0077cf20[5], 1);
@@ -802,6 +812,7 @@ find_riddle_candidate:
       ShowCardImageOrUpdatePreview(selected_card, 0xbc, gs_riddle_0077cf20[6], 1);
     }
     WaitForInputEventUnlessBlocked();
+    adventure_card_art_end(&art_scene);
     return (correct_answer == menu_selection);
   }
 
@@ -958,6 +969,7 @@ find_riddle_candidate:
   }
   menu_selection = RunTextMenuAt(g_ui_message_buffer, 0x50, 100);
   EnsureAdvfac64Loaded(1);
+  adventure_card_art_begin(&art_scene);
   if (correct_answer == menu_selection)
   {
     ShowCardImageOrUpdatePreview(choice_cards[correct_answer], 0xce, gs_riddle_0077cf20[5], 1);
@@ -967,6 +979,7 @@ find_riddle_candidate:
     ShowCardImageOrUpdatePreview(choice_cards[correct_answer], 0xbc, gs_riddle_0077cf20[0x10], 1);
   }
   WaitForInputEventUnlessBlocked();
+  adventure_card_art_end(&art_scene);
 
   return menu_selection == correct_answer;
 }
@@ -1250,6 +1263,8 @@ retry:
 end:
   if (reward_card != -1)
   {
+    AdventureCardArtScene art_scene;
+    adventure_card_art_begin(&art_scene);
     if ((global_cards_data[reward_card].type & 2) != 0)
     {
       PlaySoundEffectOnChannel("x:DuelSounds\\summon.wav", 0xf, 100, 100, 0);
@@ -1311,6 +1326,7 @@ end:
       deck[card_or_deck_index] = adventure_deck_set_available(deck[card_or_deck_index], 1, _currentDeck);
     }
     WaitForInputEventUnlessBlocked();
+    adventure_card_art_end(&art_scene);
   }
 }
 
@@ -1465,6 +1481,7 @@ undefined4 BuildQuestStatusMessage(void)
 // FUNCTION: SHANDALAR 0x004f2ec0
 int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
 {
+  AdventureCardArtScene art_scene;
   int iVar7;             // ebp - 0x90c
   int iVar8;             // ebp - 0x908
   int scratch_values[7]; // ebp - 0x904
@@ -1695,6 +1712,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
   g_page0_window_bounds->font_slot = 1;
   FreeSpriteBlob(creature_name_plaque_sprite);
   sprintf(g_ui_message_buffer, gs_encounter_preduel_0077f0d0[2], GetCreatureName(creature_type));
+  adventure_card_art_begin(&art_scene);
   if ((g_duel_ai_mode_state == 0) && (g_shandalar_monster_definitions[creature_type].encounter_type != '\v'))
   {
     DrawAdventureCard(global_ante_cards[1][0], 0xe8, 0x18, 1, "");
@@ -1923,6 +1941,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
         SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
         AnimatePaletteToColor(0, g_default_palette_fade_steps);
         LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
+        adventure_card_art_end(&art_scene);
         selected_card_id = show_deck(g_active_player, global_library[1], 500,
                                      gs_encounter_preduel_0077f0d0[0x23], 1, (char *)&g_preduel_card_list_selection);
         if (global_library[1][selected_card_id] != -1)
@@ -1969,6 +1988,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
             RunTextMenuAt(g_ui_message_buffer, 0x5a, 0x6e);
             SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
             AnimatePaletteToColor(0, g_default_palette_fade_steps);
+            adventure_card_art_end(&art_scene);
             ShowWorldMapScreen(0);
             AnimatePaletteToColor(0, g_default_palette_fade_steps);
             ClearGraphicsPageWithPaletteColor(0, 0);
@@ -1989,10 +2009,12 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
           {
             SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
             AnimatePaletteToColor(0, g_default_palette_fade_steps);
+            adventure_card_art_end(&art_scene);
             RevealRandomCastleDungeonClue(monster_color + -1);
           }
           else
           {
+            adventure_card_art_end(&art_scene);
             ShowDungeonClueDetailScreen(monster_color + -1);
           }
         }
@@ -2038,16 +2060,20 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
 
     if (concede_option_index == menu_choice)
     {
+      adventure_card_art_end(&art_scene);
       if (RunCardRiddleChallenge() == 0)
       {
         PlayDuelMusic(2);
         strcpy(g_ui_message_buffer, gs_encounter_preduel_0077f0d0[0x28]);
+        adventure_card_art_end(&art_scene);
         LoadPcxIntoPage(1, "losedul2.pic");
         StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                                 global_screen_height);
+        adventure_card_art_begin(&art_scene);
         DrawAdventureCard(global_ante_cards[0][0], 0x17, 0x50, 1, g_ui_message_buffer);
         ClearInputAndWaitForMouseRelease();
         WaitForInputEventUnlessBlocked();
+        adventure_card_art_end(&art_scene);
         RemoveCardFromDeckById(global_ante_cards[0][0]);
       }
       else
@@ -2060,6 +2086,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
       ClearGraphicsPageWithPaletteColor(0, 0);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
+      adventure_card_art_end(&art_scene);
       return 0;
     }
     if (bribe_option_index == menu_choice)
@@ -2069,6 +2096,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
       AnimatePaletteToColor(0, g_default_palette_fade_steps);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
+      adventure_card_art_end(&art_scene);
       return 0;
     }
   }
@@ -2101,6 +2129,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
     StopWorldLocationMusic();
   }
 LAB_4F4BB2:
+  adventure_card_art_end(&art_scene);
   prompt_counter = 0;
   for (loop_index = 0; loop_index < 1000; loop_index = loop_index + 1)
   {
@@ -2291,6 +2320,7 @@ LAB_4F4BB2:
       StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
       reward_card_spacing = 300 / (int)(menu_option_count + 1);
+      adventure_card_art_begin(&art_scene);
       for (slot_index = 0; slot_index < (int)menu_option_count; slot_index = slot_index + 1)
       {
         scratch_values[6] = GetCardRarity(reward_card_ids[slot_index]) + -1;
@@ -2361,6 +2391,7 @@ LAB_4F4BB2:
         strcat(g_ui_message_buffer, gs_encounter_postduel_0077f050[5]);
         RandomlyClearDungeonRuleFlag();
         slot_index = RunTextMenuAtScaled(g_ui_message_buffer, 0x40, 0x7c);
+        adventure_card_art_end(&art_scene);
         if (slot_index != 0)
         {
           RevealRandomCastleDungeonClue(hint_dungeon_index);
@@ -2387,6 +2418,7 @@ LAB_4F4BB2:
         g_page0_window_bounds->font_slot = 5;
         DrawTextAt(g_page0_window_bounds, 0xff, 0x140, 0x15e, gs_encounter_postduel_0077f050[6]);
         WaitForInputEventUnlessBlocked();
+        adventure_card_art_end(&art_scene);
         for (slot_index = 0; (int)menu_option_count > slot_index; slot_index = slot_index + 1)
         {
           deck_or_card_index = AddCardToDeckSorted(reward_card_ids[slot_index]);
@@ -2447,6 +2479,7 @@ LAB_4F4BB2:
       }
       if (reward_flags != 0)
       {
+        adventure_card_art_begin(&art_scene);
         PlaySoundEffectOnChannel("x:sound\\treasure.wav", 0xf, 100, 100, 0);
         LoadPcxIntoPage(1, "winbak02.pic");
         StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
@@ -2581,6 +2614,7 @@ LAB_4F4BB2:
         strcpy(g_ui_message_buffer, gs_encounter_postduel_0077f050[0x17]);
         DrawTextAt(g_page0_window_bounds, reward_text_color, reward_text_x, reward_text_y, "%s", g_ui_message_buffer);
         WaitForInputEventUnlessBlocked();
+        adventure_card_art_end(&art_scene);
         ForceReloadAdvfac64(1);
         selected_card_id = RunCardBrowser(gs_encounter_postduel_0077f050[0x19], 0, 0xffffffff, 1, 0);
         while (selected_card_id == 0xffffffff)
@@ -2599,6 +2633,7 @@ LAB_4F4BB2:
         strcpy(g_ui_message_buffer, gs_encounter_postduel_0077f050[0x18]);
         DrawTextAt(g_page0_window_bounds, reward_text_color, reward_text_x, reward_text_y, "%s", g_ui_message_buffer);
         WaitForInputEventUnlessBlocked();
+        adventure_card_art_end(&art_scene);
         ForceReloadAdvfac64(1);
         for (slot_index = 0; slot_index < 500; slot_index = slot_index + 1)
         {
@@ -2628,6 +2663,7 @@ LAB_4F4BB2:
       {
         WaitForInputEventUnlessBlocked();
       }
+      adventure_card_art_end(&art_scene);
       if (internal_rand(0x40 / (g_shandalar_difficulty + 1)) < creature_strength)
       {
         g_opponent_deck_color_filter_by_color[monster_color] = g_deck_color_bitmap;
@@ -2653,9 +2689,11 @@ LAB_4F4BB2:
         continue;
       }
       strcpy(g_ui_message_buffer, gs_encounter_postduel_0077f050[0x1b]);
+      adventure_card_art_begin(&art_scene);
       DrawAdventureCard(ante_card_id, 0x17, 0x50, 1, g_ui_message_buffer);
       ClearInputAndWaitForMouseRelease();
       WaitForInputEventUnlessBlocked();
+      adventure_card_art_end(&art_scene);
       RemoveCardFromDeckById(ante_card_id);
     }
   }
@@ -2684,6 +2722,7 @@ LAB_4F4BB2:
   }
 
 LAB_004f683f:
+  adventure_card_art_end(&art_scene);
   LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
   SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
   LoadPcxIntoPageNoPalette("advfac64.pic");

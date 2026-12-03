@@ -36,6 +36,7 @@ add_custom_target(shandalar_version_header_target
 add_library(shandalar_duel_engine STATIC
   src/shandalar.c
   src/adventure_input.c
+  src/adventure_card_art.c
   src/adventure_main_menu.c
   src/adventure_new_game.c
   src/card_pool.c

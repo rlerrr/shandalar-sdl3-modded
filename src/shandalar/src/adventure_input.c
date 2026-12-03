@@ -13,6 +13,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_card_art.h"
 #include "magic/src/global_duel_ui_ids.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
@@ -974,6 +975,7 @@ void UpdateMouseSnapshot(void)
 #ifdef MODERN_FIXES
   shandalar_host_pump();
 #endif
+  adventure_card_art_refresh();
   if (g_legacy_mouse_active != 0)
   {
     g_mouse_button_mask_snapshot = ConsumeMouseButtonReleaseMask() | g_mouse_button_down_mask;
@@ -1217,7 +1219,7 @@ int UpdateMenuControlSelection(int mouse_x, int mouse_y, int allow_activate_on_c
 }
 
 // FUNCTION: SHANDALAR 0x004ed005
-unsigned int WaitForInputEvent(void)
+unsigned int WaitForInputEventWithArtRefresh(void (*refresh_art)(void))
 {
   int has_queued_key;
 
@@ -1231,6 +1233,8 @@ unsigned int WaitForInputEvent(void)
 #else
     UpdateMouseSnapshot();
 #endif
+    if (refresh_art)
+      refresh_art();
   } while (g_mouse_button_mask_snapshot == 0 && !HasQueuedKeyInput());
 
   has_queued_key = g_mouse_button_mask_snapshot;
@@ -1241,6 +1245,11 @@ unsigned int WaitForInputEvent(void)
 
   ClearInputAndWaitForMouseRelease();
   return has_queued_key;
+}
+
+unsigned int WaitForInputEvent(void)
+{
+  return WaitForInputEventWithArtRefresh(NULL);
 }
 
 // FUNCTION: SHANDALAR 0x005597ca

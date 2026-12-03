@@ -10,6 +10,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_card_art.h"
 #include "magic/src/global_other.h"
 #include "magic/src/global_state.h"
 #include "magic/src/game_support.h"
@@ -405,8 +406,13 @@ int RunCastleDungeonBoard(int dungeon_index)
   } while (board_state < 2);
   g_dungeon_runtime_state.player_y = g_dungeon_runtime_state.player_y + -1;
   RevealDungeonCellAndNeighbors(g_dungeon_runtime_state.player_x, g_dungeon_runtime_state.player_y);
-  DrawCastleDungeonBoard(0, 1, dungeon_index);
-  WaitForInputEventUnlessBlocked();
+  {
+    AdventureCardArtScene art_scene;
+    adventure_card_art_begin(&art_scene);
+    DrawCastleDungeonBoard(0, 1, dungeon_index);
+    WaitForInputEventUnlessBlocked();
+    adventure_card_art_end(&art_scene);
+  }
   DrawCastleDungeonBoard(0, 0, dungeon_index);
   next_ambient_ticks = internal_rand(0x5a) + 0x5a;
   ConsumeUiTickCount();
@@ -586,14 +592,17 @@ int RunCastleDungeonBoard(int dungeon_index)
 
               if ((&g_castle_dungeon_slots[dungeon_index].card_slot_1)[event_code] != -1)
               {
+                AdventureCardArtScene art_scene;
                 PlaySoundEffectOnChannel("x:sound\\findcard.wav", 0xf, 100, 100, 0);
                 TransitionPcxToScreenRandomTiles8("staceybk.pic");
                 AddJournalEntry(JOURNAL_ENTRY_DUNGEON_TREASURE,
                                 (&g_castle_dungeon_slots[dungeon_index].card_slot_1)[event_code] | 0x10000);
+                adventure_card_art_begin(&art_scene);
                 DrawAdventureCardSized((&g_castle_dungeon_slots[dungeon_index].card_slot_1)[event_code], 0x22, 0x53, 0x4b, 0x70, 1, "");
                 DrawTextAt(g_page0_window_bounds, 0x1b, 0x90, 0x93, gs_dungeon_0077f000[3]);
                 ClearInputAndWaitForMouseRelease();
                 WaitForInputEventUnlessBlocked();
+                adventure_card_art_end(&art_scene);
                 DrawCastleDungeonBoard(0, 0, dungeon_index);
                 result = AddCardToDeckSorted((&g_castle_dungeon_slots[dungeon_index].card_slot_1)[event_code]);
                 deck[result] = adventure_deck_set_available(deck[result], 1, _currentDeck);
@@ -887,6 +896,7 @@ int RunDungeonMonsterDuel(int dungeon_index, int monster_slot, int final_battle)
   {
     for (deck_index = 0; deck_index < 0x10; deck_index = deck_index + 1)
     {
+      AdventureCardArtScene art_scene;
       if (global_ante_cards[0][deck_index] == -1)
       {
         continue;
@@ -895,11 +905,13 @@ int RunDungeonMonsterDuel(int dungeon_index, int monster_slot, int final_battle)
       LoadPcxIntoPage(1, "losedul2.pic");
       StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
+      adventure_card_art_begin(&art_scene);
       DrawAdventureCard(global_ante_cards[0][0],
                         internal_rand(ScaleUiCoordinate(10)) + deck_index * 0x62 + 0x21,
                         internal_rand(ScaleUiCoordinate(10)) + 0x50, 1, g_ui_message_buffer);
       ClearInputAndWaitForMouseRelease();
       WaitForInputEventUnlessBlocked();
+      adventure_card_art_end(&art_scene);
       RemoveCardFromDeckById(global_ante_cards[0][deck_index]);
     }
   }

@@ -1,4 +1,5 @@
 #include "platform/winuser_compat.h"
+#include "platform/asset_manager.h"
 
 #include <string.h>
 
@@ -21,6 +22,17 @@ static UINT g_accelerator_resource_id;
 static int g_icon_sentinel;
 static int g_cursor_sentinel;
 static HCURSOR g_current_cursor;
+static unsigned int g_asset_revision;
+
+static void invalidate_asset_windows(HWND parent)
+{
+  HWND child;
+  for (child = GetWindow(parent, GW_CHILD); child;
+       child = GetWindow(child, GW_HWNDNEXT)) {
+    InvalidateRect(child, NULL, FALSE);
+    invalidate_asset_windows(child);
+  }
+}
 
 BOOL GetCursorPos(POINT *point)
 {
@@ -136,6 +148,13 @@ void shandalar_win32_runtime_tick(void)
 {
   uint64_t now = SDL_GetTicks();
   size_t i;
+  unsigned int revision = shandalar_assets_revision();
+  if (revision != g_asset_revision) {
+    g_asset_revision = revision;
+    /* Queue paints rather than drawing in the fetch callback, which can run
+     * while Asyncify has suspended another paint or dialog operation. */
+    invalidate_asset_windows(GetDesktopWindow());
+  }
   for (i = 0; i < MAX_COMPAT_TIMERS; ++i) {
     CompatTimer *timer = &g_timers[i];
     if (!timer->active)

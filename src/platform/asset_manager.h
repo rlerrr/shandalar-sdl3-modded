@@ -21,6 +21,9 @@ ShandalarAssetState shandalar_assets_fetch_blocking(const char *relative_path);
 ShandalarAssetState shandalar_assets_state(const char *relative_path);
 int shandalar_assets_is_ready(const char *relative_path);
 void shandalar_assets_update(void);
+/* Changes when a download finishes, after any successful write/validation.
+ * Failures also wake consumers waiting for a free request slot. */
+unsigned int shandalar_assets_revision(void);
 const char *shandalar_assets_last_error(void);
 
 ShandalarAssetState shandalar_assets_prefetch_facemaker_art(void);

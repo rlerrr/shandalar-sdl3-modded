@@ -30,6 +30,9 @@ static int g_fetch_enabled = 1;
 void shandalar_assets_set_fetch_enabled(int enabled) { g_fetch_enabled = enabled; }
 static char g_last_error[512];
 static AssetRequest g_requests[ASSET_REQUEST_LIMIT];
+static unsigned int g_asset_revision;
+
+unsigned int shandalar_assets_revision(void) { return g_asset_revision; }
 
 #ifdef __EMSCRIPTEN__
 static void lowercase_path(char *path);
@@ -309,6 +312,7 @@ static void fetch_succeeded(emscripten_fetch_t *fetch)
       }
     }
   }
+  ++g_asset_revision;
   emscripten_fetch_close(fetch);
 }
 
@@ -318,6 +322,7 @@ static void fetch_failed(emscripten_fetch_t *fetch)
   if (request)
     request->state = SHANDALAR_ASSET_ERROR;
   snprintf(g_last_error, sizeof(g_last_error), "failed to fetch %s: HTTP %d", fetch->url, fetch->status);
+  ++g_asset_revision;
   emscripten_fetch_close(fetch);
 }
 #endif
@@ -355,7 +360,11 @@ ShandalarAssetState shandalar_assets_prefetch(const char *relative_path)
     attr.onerror = fetch_failed;
     attr.userData = request;
     request->state = SHANDALAR_ASSET_PENDING;
-    emscripten_fetch(&attr, url);
+    if (!emscripten_fetch(&attr, url))
+    {
+      request->state = SHANDALAR_ASSET_ERROR;
+      snprintf(g_last_error, sizeof(g_last_error), "could not start fetch for %s", url);
+    }
     return request->state;
   }
 #else
