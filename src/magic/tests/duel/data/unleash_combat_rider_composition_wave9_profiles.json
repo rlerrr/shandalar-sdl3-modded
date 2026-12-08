@@ -71,7 +71,6 @@
           "callback": "card_dark_reveler",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 1864,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "0c0fd975c90727287da8d404bf7aea530035a88087f8079bb48c0c03b738cc68",
           "body": "int card_dark_reveler(int player, int card, event_t event){\n  /* Dead Reveler\t|2|B\n   * Creature - Zombie 2/3\n   * Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.) */\n\n\t// dead reveler\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -88,7 +87,6 @@
           "line": 16088,
           "row": "  { 0, \"Bloodfray Giant\", 12670, 2, -1, 16, { 2, 2, 0 }, 4, 3, 0, 0, manalinkeh_card_dark_reveler, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 1140: Bloodfray Giant */",
           "intrinsic_keyword_mask": 128,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -185,7 +183,6 @@
           "callback": "card_carnival_hellsteed",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 4006,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "197ee21621cf955ce3bdbdf6f699e3764f387e74ed833210c8f42c1bbfe79778",
           "body": "int card_carnival_hellsteed(int player, int card, event_t event){\n/* CARD_ID_CARNIVAL_HELLSTEED\t12674\nCarnival Hellsteed\t|4|B|R\nCreature - Nightmare Horse 5/4\nFirst strike, haste\nUnleash (You may have this creature enter the battlefield with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)*/\n\n\thaste(player, card, event);\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -202,7 +199,6 @@
           "line": 16455,
           "row": "  { 0, \"Carnival Hellsteed\", 12674, 2, -1, 18, { 2, 4, 0 }, 5, 4, 0, 0, manalinkeh_card_carnival_hellsteed, 0x00000100u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 1507: Carnival Hellsteed */",
           "intrinsic_keyword_mask": 256,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -294,7 +290,6 @@
           "callback": "card_chaos_imps",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 2496,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "1aef3dab65eda4c2f47420f1f3e43cc2c795ef7e1d6030a1f27c8a10639c54ef",
           "body": "int card_chaos_imps(int player, int card, event_t event){\n/* Chaos Imps\t|4|R|R\nCreature - Imp 6/5\nFlying\nUnleash (You may have this creature enter the battlefield with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.)\n~ has trample as long as it has a +1/+1 counter on it. */\n\n\tif( event == EVENT_ABILITIES && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) ){\n\t\tif( count_1_1_counters(player, card) ){\n\t\t\tevent_result |= KEYWORD_TRAMPLE;\n\t\t}\n\t}\n\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -311,7 +306,6 @@
           "line": 16610,
           "row": "  { 0, \"Chaos Imps\", 12678, 2, -1, 16, { 2, 4, 0 }, 6, 5, 0, 0, manalinkeh_card_chaos_imps, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 1662: Chaos Imps */",
           "intrinsic_keyword_mask": 32,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -409,7 +403,6 @@
           "callback": "card_exava_rakdos_blood_witch",
           "path": "src/manalinkeh/cards/dragons_maze.c",
           "line": 1578,
-          "source_sha256": "4bf21d6cfb585130742e5e81bbecc9ccd7e58833d27803352849e9537ea76fa1",
           "callback_sha256": "ae71653ada8a3ede17375aca581f372e9ac1e6b7971fa5cda581ec66b483a9fe",
           "body": "int card_exava_rakdos_blood_witch(int player, int card, event_t event){\n\n\t/* Exava, Rakdos Blood Witch\t|2|B|R\n\t * Legendary Creature - Human Cleric 3/3\n\t * First strike, haste\n\t * Unleash\n\t * Each other creature you control with a +1/+1 counter on it has haste. */\n\n\thaste(player, card, event);\n\n\tcheck_legend_rule(player, card, event);\n\n\tunleash(player, card, event);\n\n\tif( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){\n\t\tif( event == EVENT_ABILITIES && affected_card_controller == player &&\n\t\t\tis_what(affected_card_controller, affected_card, TYPE_CREATURE) &&\n\t\t\tcount_1_1_counters(affected_card_controller, affected_card) >= 1 )\n\t\t{\n\t\t\thaste(affected_card_controller, affected_card, event);\n\t\t}\n\t}\n\n\treturn 0;\n}",
           "actual_primary_stub": false,
@@ -426,7 +419,6 @@
           "line": 18125,
           "row": "  { 0, \"Exava, Rakdos Blood Witch\", 13147, 2, 14, 18, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_exava_rakdos_blood_witch, 0x00000100u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 3177: Exava, Rakdos Blood Witch */",
           "intrinsic_keyword_mask": 256,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -518,7 +510,6 @@
           "callback": "card_dark_reveler",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 1864,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "0c0fd975c90727287da8d404bf7aea530035a88087f8079bb48c0c03b738cc68",
           "body": "int card_dark_reveler(int player, int card, event_t event){\n  /* Dead Reveler\t|2|B\n   * Creature - Zombie 2/3\n   * Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.) */\n\n\t// dead reveler\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -535,7 +526,6 @@
           "line": 22573,
           "row": "  { 0, \"Rakdos Drake\", 13200, 2, -1, 2, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_dark_reveler, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 7625: Rakdos Drake */",
           "intrinsic_keyword_mask": 32,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -626,7 +616,6 @@
           "callback": "card_dark_reveler",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 1864,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "0c0fd975c90727287da8d404bf7aea530035a88087f8079bb48c0c03b738cc68",
           "body": "int card_dark_reveler(int player, int card, event_t event){\n  /* Dead Reveler\t|2|B\n   * Creature - Zombie 2/3\n   * Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.) */\n\n\t// dead reveler\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -643,7 +632,6 @@
           "line": 24178,
           "row": "  { 0, \"Splatter Thug\", 12835, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_dark_reveler, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 9230: Splatter Thug */",
           "intrinsic_keyword_mask": 256,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {
@@ -734,7 +722,6 @@
           "callback": "card_thrill_kill_assassin",
           "path": "src/manalinkeh/cards/return_to_ravnica.c",
           "line": 2371,
-          "source_sha256": "4b90b5bd603948f956bb1817aec2fdc23c8048d64dcb1a6e31f611c9a77dade7",
           "callback_sha256": "07c19a88b3fffdf3b2206dadb6330aa310fce617e92346334557acd8e283367a",
           "body": "int card_thrill_kill_assassin(int player, int card, event_t event){\n  /* Thrill-Kill Assassin\t|1|B\n   * Creature - Human Assassin 1/2\n   * Deathtouch\n   * Unleash (You may have this creature enter with a +1/+1 counter on it. It can't block as long as it has a +1/+1 counter on it.) */\n\n\tdeathtouch(player, card, event);\n\treturn unleash(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -751,7 +738,6 @@
           "line": 24904,
           "row": "  { 0, \"Thrill-Kill Assassin\", 12852, 2, -1, 2, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_thrill_kill_assassin, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 9956: Thrill-Kill Assassin */",
           "intrinsic_keyword_mask": 0,
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831",
           "qualification": "Exact per-card intrinsic scalar/keyword row; shared callback comment scalars are not substituted for this identity."
         },
         "plan": {

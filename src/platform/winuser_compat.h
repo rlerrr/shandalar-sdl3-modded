@@ -397,6 +397,8 @@ typedef struct tagMINMAXINFO {
 #define CB_GETEDITSEL 0x0140
 #define CB_LIMITTEXT 0x0141
 #define CB_SETEDITSEL 0x0142
+#define CB_ERR (-1)
+#define CB_ERRSPACE (-2)
 #define CB_ADDSTRING 0x0143
 #define CB_DELETESTRING 0x0144
 #define CB_DIR 0x0145

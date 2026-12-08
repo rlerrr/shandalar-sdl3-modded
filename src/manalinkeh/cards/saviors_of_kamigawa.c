@@ -1,9 +1,6 @@
 #include "manalink.h"
 
-static int card_choice_of_damnation_impl(int player, int card, event_t event);
-
 // Global functions
-
 static int sweep(int player, int card, int subtype){
 
 	target_definition_t td;
@@ -39,41 +36,41 @@ static int sweep(int player, int card, int subtype){
 	return amount;
 }
 
-int epic_legacy(int player, int card, event_t event)
-{
-  /* Epic (For the rest of the game, you can't cast spells. At the beginning of each of your
-   * upkeeps, copy this spell except for its epic ability.)*/
-  int card_added = generate_reserved_token_by_id(player, CARD_ID_SPECIAL_EFFECT);
-  card_instance_t *instance = get_card_instance(player, card_added);
-  instance->targets[0].player = player;
-  instance->targets[0].card = SE_TYPE_CANT_BE_PLAYED | SE_EPIC;
-  instance->targets[1].player =
-      TYPE_CREATURE | TYPE_ENCHANTMENT | TYPE_ARTIFACT | TYPE_SPELL | TARGET_TYPE_PLANESWALKER;
-  instance->targets[1].card = get_internal_card_id_from_csv_id(get_id(player, card));
-  put_into_play(player, card_added);
-  create_card_name_legacy(player, card_added, get_id(player, card));
-  return card_added;
+int epic_legacy(int player, int card, event_t event){
+	/* Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)*/
+	int card_added = generate_reserved_token_by_id(player, CARD_ID_SPECIAL_EFFECT);
+	card_instance_t *instance = get_card_instance(player, card_added);
+	instance->targets[0].player = player;
+	instance->targets[0].card = SE_TYPE_CANT_BE_PLAYED | SE_EPIC;
+	instance->targets[1].player = TYPE_CREATURE | TYPE_ENCHANTMENT | TYPE_ARTIFACT | TYPE_SPELL | TARGET_TYPE_PLANESWALKER;
+	instance->targets[1].card = get_internal_card_id_from_csv_id(get_id(player, card));
+	put_into_play(player, card_added);
+	create_card_name_legacy(player, card_added, get_id(player, card));
+	return card_added;
 }
 
-// cards
 
-int card_adamaro_first_to_desire(int player, int card, event_t event)
-{
-  /* Adamaro, First to Desire	|1|R|R
+
+// cards
+int card_adamaro_first_to_desire(int player, int card, event_t event){
+	/* Adamaro, First to Desire	|1|R|R
 	 * Legendary Creature - Spirit 100/100
 	 * ~'s power and toughness are each equal to the number of cards in the hand of the opponent with the most cards in hand. */
 
-  check_legend_rule(player, card, event);
-  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1)
-    set_characteristic_pt(hand_count[1-player]);
-  return 0;
+	check_legend_rule(player, card, event);
+
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		set_characteristic_pt(hand_count[1-player]);
+	}
+
+	return 0;
 }
 
 int card_akki_drillmaster(int player, int card, event_t event){
-/* CARD_ID_AKKI_DRILLMASTER	7598
-Akki Drillmaster	|2|R
-Creature - Goblin Shaman 2/2
-|T: Target creature gains haste until end of turn. */
+	/* CARD_ID_AKKI_DRILLMASTER	7598
+	Akki Drillmaster	|2|R
+	Creature - Goblin Shaman 2/2
+	|T: Target creature gains haste until end of turn. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -123,12 +120,12 @@ Creature - Goblin Shaman 2/2
 }
 
 int card_akuta_born_from_ashes(int player, int card, event_t event){
-/* CARD_ID_AKUTA_BORN_OF_ASH	7600
-Akuta, Born of Ash	|2|B|B
-Legendary Creature - Spirit 3/2
-Haste
-At the beginning of your upkeep, if you have more cards in hand than each opponent, you may sacrifice |Ha Swamp.
-If you do, return ~ from your graveyard to the battlefield. */
+	/* CARD_ID_AKUTA_BORN_OF_ASH	7600
+	Akuta, Born of Ash	|2|B|B
+	Legendary Creature - Spirit 3/2
+	Haste
+	At the beginning of your upkeep, if you have more cards in hand than each opponent, you may sacrifice |Ha Swamp.
+	If you do, return ~ from your graveyard to the battlefield. */
 
 	check_legend_rule(player, card, event);
 
@@ -220,12 +217,12 @@ int card_arashi_the_sky_asunder(int player, int card, event_t event){
 }
 
 int card_aether_shockwave(int player, int card, event_t event){
-/* CARD_ID_AETHER_SHOCKWAVE	7604
-Aether Shockwave	|3|W
-Instant
-Choose one -
-* Tap all Spirits.
-* Tap all non-Spirit creatures. */
+	/* CARD_ID_AETHER_SHOCKWAVE	7604
+	Aether Shockwave	|3|W
+	Instant
+	Choose one -
+	* Tap all Spirits.
+	* Tap all non-Spirit creatures. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
@@ -248,7 +245,7 @@ Choose one -
 		test.type = choice == 0 ? TYPE_PERMANENT : TYPE_CREATURE;
 		test.subtype_flag = choice == 0 ? MATCH : DOESNT_MATCH;
 
-		new_manipulate_all(player, card, ANYBODY, &test, ACT_TAP);
+		new_manipulate_all(player, card, 2, &test, ACT_TAP);
 
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -260,59 +257,53 @@ Choose one -
 
 // blood clock --> umbilicus
 
-int card_bounteous_kirin(int player, int card, event_t event)
-{
-  /* CARD_ID_BOUNTEOUS_KIRIN	7608
-  Bounteous Kirin	|5|G|G
-  Legendary Creature - Kirin Spirit 4/4
-  Flying
-  Whenever you cast a Spirit or Arcane spell, you may gain life equal to that spell's converted mana
-  cost. */
+int card_bounteous_kirin(int player, int card, event_t event){
+	/* CARD_ID_BOUNTEOUS_KIRIN	7608
+	Bounteous Kirin	|5|G|G
+	Legendary Creature - Kirin Spirit 4/4
+	Flying
+	Whenever you cast a Spirit or Arcane spell, you may gain life equal to that spell's converted mana cost. */
 
-  check_legend_rule(player, card, event);
+	check_legend_rule(player, card, event);
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    gain_life(player, get_cmc(trigger_cause_controller, trigger_cause));
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		gain_life(player, get_cmc(trigger_cause_controller, trigger_cause));
+	}
 
-  return 0;
+	return 0;
 }
 
 // captive flame --> Ghitu war cry
 
-int card_celestial_kirin(int player, int card, event_t event)
-{
-  /* CARD_ID_CELESTIAL_KIRIN	7612
-  Celestial Kirin	|2|W|W
-  Legendary Creature - Kirin Spirit 3/3
-  Flying
-  Whenever you cast a Spirit or Arcane spell, destroy all permanents with that spell's converted
-  mana cost. */
+int card_celestial_kirin(int player, int card, event_t event){
+	/* CARD_ID_CELESTIAL_KIRIN	7612
+	Celestial Kirin	|2|W|W
+	Legendary Creature - Kirin Spirit 3/3
+	Flying
+	Whenever you cast a Spirit or Arcane spell, destroy all permanents with that spell's converted mana cost. */
 
-  check_legend_rule(player, card, event);
+	check_legend_rule(player, card, event);
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (event == EVENT_SPA)
-  {
-    test_definition_t test;
-    default_test_definition(&test, TYPE_PERMANENT);
-    test.cmc = get_cmc(trigger_cause_controller, trigger_cause);
+	if( event == EVENT_SP_ABILITY ){ 
+		test_definition_t test;
+		default_test_definition(&test, TYPE_PERMANENT);
+		test.cmc = get_cmc(trigger_cause_controller, trigger_cause);
 
-    new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_DESTROY);
-  }
+		new_manipulate_all(player, card, 2, &test, ACT_KILL_DESTROY);
+	}
 
-  return 0;
+	return 0;
 }
 
 ARCANE(card_charge_across_the_araba){
-/* CARD_ID_CHARGE_ACROSS_THE_ARABA	7613
-Charge Across the Araba	|4|W
-Instant - Arcane
-Sweep - Return any number of |H1Plains you control to their owner's hand. Creatures you control get +1/+1 until end of turn for each |H2Plains returned this way.*/
+	/* CARD_ID_CHARGE_ACROSS_THE_ARABA	7613
+	Charge Across the Araba	|4|W
+	Instant - Arcane
+	Sweep - Return any number of |H1Plains you control to their owner's hand. Creatures you control get +1/+1 until end of turn for each |H2Plains returned this way.*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int amount = sweep(player, card, SUBTYPE_PLAINS);
@@ -322,147 +313,97 @@ Sweep - Return any number of |H1Plains you control to their owner's hand. Creatu
 	return basic_spell(player, card, event);
 }
 
-int card_choice_of_damnation(int player, int card, event_t event){
-  /* Choice of Damnations |5|B
-   * Sorcery - Arcane
-   * Target opponent chooses a number.
-   * You may have that player lose that much life.
-   * If you don't, that player sacrifices all but that many permanents. */
+ARCANE(card_choice_of_damnation){
+	/*
+	Choice of Damnations |5|B
+	Sorcery - Arcane
+	Target opponent chooses a number.
+	You may have that player lose that much life.
+	If you don't, that player sacrifices all but that many permanents.
+	*/
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-	return arcane(player, card, event, card_choice_of_damnation_impl);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			int amount = 0;
+			if( instance->targets[0].player != AI ){
+				amount = choose_a_number(instance->targets[0].player, "Choose a number.", life[player]);
+			}
+			else{
+				amount = count_subtype(instance->targets[0].player, TYPE_PERMANENT, -1);
+				while( amount >= life[instance->targets[0].player] && amount > 0){
+						amount--;
+				}
+			}
+			char buffer[100];
+			snprintf(buffer, 100, "Opponent chooses %d.", amount );
+			do_dialog(player, player, card, -1, -1, buffer, 0);
+
+			int ai_choice = 0;
+			int total_permanents_of_opponent = count_subtype(instance->targets[0].player, TYPE_PERMANENT, -1);
+			if( life[instance->targets[0].player] - amount >= 6 && total_permanents_of_opponent-amount < 4 ){
+				ai_choice = 1;
+			}
+			snprintf(buffer, 100, " Opponent loses %d life\n Opponent sacrifices all but %d permanents", amount, amount );
+			int choice = do_dialog(player, player, card, -1, -1, buffer, ai_choice);
+			if( choice == 0 ){
+				lose_life(instance->targets[0].player, amount);
+			}
+			else{
+				test_definition_t test;
+				default_test_definition(&test, TYPE_PERMANENT);
+				test.qty = total_permanents_of_opponent - amount;
+				new_sacrifice(player, card, instance->targets[0].player, SAC_CAUSED | SAC_NO_CANCEL, &test);
+			}
+		}
+	}
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x20b13b0; original cards/saviors_of_kamigawa.c:316. */
-static int card_choice_of_damnation_impl(int player, int card, event_t event)
-{
-  /* Choice of Damnations	|5|B
-   * Sorcery - Arcane
-   * Target opponent chooses a number. You may have that player lose that much life. If you don't, that player sacrifices all but that many permanents of their choice. */
+int card_cloudhoof_kirin(int player, int card, event_t event){
+	/* CARD_ID_CLOUDHOOF_KIRIN	7615
+	Cloudhoof Kirin	|3|U|U
+	Legendary Creature - Kirin Spirit 4/4
+	Flying
+	Whenever you cast a Spirit or Arcane spell, you may have target player put the top X cards of his or her library into his or her graveyard,
+	  where X is that spell's converted mana cost. */
 
-  card_instance_t *instance;
-  int target_or_permanent_count;
-  size_t chosen_number;
-  unsigned int sacrifice_priority;
-  target_definition_t td;
-  char buffer[100];
-  test_definition_t test;
+	check_legend_rule(player, card, event);
 
-  if (event != EVENT_CAN_CAST)
-  {
-    if (event == EVENT_CAST_SPELL)
-    {
-      if (card != affected_card)
-      {
-        return 0;
-      }
-      if (player != affected_card_controller)
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-      {
-        default_target_definition(player, card, &td, 2);
-        td.zone = TARGET_ZONE_PLAYERS;
-        instance = get_card_instance(player, card);
-        if ((event == EVENT_RESOLVE_SPELL) &&
-            (target_or_permanent_count = valid_target(&td), target_or_permanent_count != 0))
-        {
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-          target_or_permanent_count = instance->targets[0].player;
-          if (target_or_permanent_count == 1)
-          {
-            chosen_number = count_subtype(1, 0x47, -1);
-            for (; (0 < (int)chosen_number &&
-                    (life[instance->targets[0].player] <= (int)chosen_number));
-                 chosen_number = chosen_number - 1)
-            {
-            }
-          }
-          else
-          {
-            chosen_number =
-                choose_a_number(target_or_permanent_count, "Choose a number.", life[player]);
-          }
-          snprintf(buffer, 100, "Opponent chooses %d.", chosen_number);
-          do_dialog(player, player, card, -1, -1, buffer, 0);
-          target_or_permanent_count = count_subtype(instance->targets[0].player, 0x47, -1);
-          sacrifice_priority = 0;
-          if (5 < (int)(life[instance->targets[0].player] - chosen_number))
-          {
-            sacrifice_priority =
-                (unsigned int)((int)(target_or_permanent_count - chosen_number) < 4);
-          }
-          snprintf(buffer, 100,
-                   " Opponent loses %d life\n Opponent sacrifices all but %d permanents",
-                   chosen_number);
-          if (do_dialog(player, player, card, -1, -1, buffer, sacrifice_priority) == 0)
-          {
-            lose_life(instance->targets[0].player, chosen_number);
-          }
-          else
-          {
-            default_test_definition(&test, 0x47);
-            test.qty = (short)target_or_permanent_count - (short)chosen_number;
-            new_sacrifice(player, card, instance->targets[0].player, SAC_CAUSED | SAC_NO_CANCEL,
-                          &test);
-          }
-        }
-        return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
-      }
-      if (event != EVENT_CHANGE_TARGET)
-      {
-        return 0;
-      }
-    }
-  }
-  default_target_definition(player, card, &td, 2);
-  td.zone = TARGET_ZONE_PLAYERS;
-  get_card_instance(player, card);
-  return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
-}
+	if( event == EVENT_SP_ABILITY ){ 
+		int amount = get_cmc(trigger_cause_controller, trigger_cause);
 
-int card_cloudhoof_kirin(int player, int card, event_t event)
-{
-  /* CARD_ID_CLOUDHOOF_KIRIN	7615
-  Cloudhoof Kirin	|3|U|U
-  Legendary Creature - Kirin Spirit 4/4
-  Flying
-  Whenever you cast a Spirit or Arcane spell, you may have target player put the top X cards of his
-  or her library into his or her graveyard, where X is that spell's converted mana cost. */
+		target_definition_t td;
+		default_target_definition(player, card, &td, 0);
+		td.zone = TARGET_ZONE_PLAYERS;
 
-  check_legend_rule(player, card, event);
+		card_instance_t *instance = get_card_instance(player, card);
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+		if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
+			mill(instance->targets[0].player, amount);
+		}
+		instance->number_of_targets = 0;
+	}
 
-  if (event == EVENT_SPA)
-  {
-    int amount = get_cmc(trigger_cause_controller, trigger_cause);
-
-    target_definition_t td;
-    default_target_definition(player, card, &td, 0);
-    td.zone = TARGET_ZONE_PLAYERS;
-
-    card_instance_t *instance = get_card_instance(player, card);
-
-    if (can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0))
-    {
-      mill(instance->targets[0].player, amount);
-    }
-    instance->number_of_targets = 0;
-  }
-
-  return 0;
+	return 0;
 }
 
 ARCANE(card_death_denied)
 {
-/* CARD_ID_DEATH_DENIED	7619
-Death Denied	|X|B|B
-Instant - Arcane
-Return X target creature cards from your graveyard to your hand. */
+	/* CARD_ID_DEATH_DENIED	7619
+	Death Denied	|X|B|B
+	Instant - Arcane
+	Return X target creature cards from your graveyard to your hand. */
 
 	if (event == EVENT_CAN_CAST){
 		test_definition_t test;
@@ -546,11 +487,11 @@ Return X target creature cards from your graveyard to your hand. */
 }
 
 ARCANE(card_death_of_a_thousand_stings){
-/* CARD_ID_DEATH_OF_A_THOUSAND_STINGS	7620
-Death of a Thousand Stings	|4|B
-Instant - Arcane
-Target player loses 1 life and you gain 1 life.
-At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return ~ from your graveyard to your hand. */
+	/* CARD_ID_DEATH_OF_A_THOUSAND_STINGS	7620
+	Death of a Thousand Stings	|4|B
+	Instant - Arcane
+	Target player loses 1 life and you gain 1 life.
+	At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return ~ from your graveyard to your hand. */
 
 	if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP ){
 		if( hand_count[player] > hand_count[1-player] ){
@@ -599,17 +540,19 @@ ARCANE(card_gaze_of_adamaro)
   default_target_definition(player, card, &td, 0);
   td.zone = TARGET_ZONE_PLAYERS;
 
-  if (event == EVENT_RESOLVE_SPELL && valid_target(&td))
-	damage_target0(player, card, hand_count[get_card_instance(player, card)->targets[0].player]);
+  if (event == EVENT_RESOLVE_SPELL )
+	  if( valid_target(&td) ){
+		damage_target0(player, card, hand_count[get_card_instance(player, card)->targets[0].player]);
+	  }
 
   return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
 int card_descendant_of_kiyomaro(int player, int card, event_t event){
-/* CARD_ID_DESCENDANT_OF_KIYOMARO	7624
-Descendant of Kiyomaro	|1|W|W
-Creature - Human Soldier 2/3
-As long as you have more cards in hand than each opponent, ~ gets +1/+2 and has "Whenever this creature deals combat damage, you gain 3 life." */
+	/* CARD_ID_DESCENDANT_OF_KIYOMARO	7624
+	Descendant of Kiyomaro	|1|W|W
+	Creature - Human Soldier 2/3
+	As long as you have more cards in hand than each opponent, ~ gets +1/+2 and has "Whenever this creature deals combat damage, you gain 3 life." */
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( hand_count[player] > hand_count[1-player] ){
@@ -634,29 +577,29 @@ As long as you have more cards in hand than each opponent, ~ gets +1/+2 and has 
 }
 
 int card_descendant_of_masumaro(int player, int card, event_t event){
-/* CARD_ID_DESCENDANT_OF_MASUMARO	7625
-Descendant of Masumaro	|2|G
-Creature - Human Monk 1/1
-At the beginning of your upkeep, put a +1/+1 counter on ~ for each card in your hand, then remove a +1/+1 counter from ~ for each card in target opponent's hand.*/
+	/* CARD_ID_DESCENDANT_OF_MASUMARO	7625
+	Descendant of Masumaro	|2|G
+	Creature - Human Monk 1/1
+	At the beginning of your upkeep, put a +1/+1 counter on ~ for each card in your hand, then remove a +1/+1 counter from ~ for each card in target opponent's hand.*/
 
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		add_counters(player, card, player, card, COUNTER_P1_P1, hand_count[player]);
+		add_1_1_counters(player, card, player, card, hand_count[player]);
 		int amount = hand_count[1-player];
 		if( amount > count_1_1_counters(player, card) ){
 			amount = count_1_1_counters(player, card);
 		}
-		remove_counters(player, card, player, card, COUNTER_P1_P1, amount);
+		remove_1_1_counters(player, card, player, card, amount);
 	}
 	return 0;
 }
 
 int card_descendant_of_soramaro(int player, int card, event_t event){
-/* CARD_ID_DESCENDANT_OF_SORAMARO	7626
-Descendant of Soramaro	|3|U
-Creature - Human Wizard 2/3
-|1|U: Look at the top X cards of your library, where X is the number of cards in your hand, then put them back in any order. */
+	/* CARD_ID_DESCENDANT_OF_SORAMARO	7626
+	Descendant of Soramaro	|3|U
+	Creature - Human Wizard 2/3
+	|1|U: Look at the top X cards of your library, where X is the number of cards in your hand, then put them back in any order. */
 
 	if( event == EVENT_ACTIVATE ){
 		if( hand_count[player] >= 3 ){
@@ -677,10 +620,10 @@ Creature - Human Wizard 2/3
 }
 
 int card_ebony_owl_netsuke(int player, int card, event_t event){
-/* CARD_ID_EBONY_OWL_NETSUKE	7629
-Ebony Owl Netsuke	|2
-Artifact
-At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, ~ deals 4 damage to him or her. */
+	/* CARD_ID_EBONY_OWL_NETSUKE	7629
+	Ebony Owl Netsuke	|2
+	Artifact
+	At the beginning of each opponent's upkeep, if that player has seven or more cards in hand, ~ deals 4 damage to him or her. */
 
 	upkeep_trigger_ability(player, card, event, 1-player);
 
@@ -693,11 +636,11 @@ At the beginning of each opponent's upkeep, if that player has seven or more car
 }
 
 int card_eiganjo_free_riders(int player, int card, event_t event){
-/* CARD_ID_EIGANJO_FREE_RIDERS	7630
-Eiganjo Free-Riders	|3|W
-Creature - Human Soldier 3/4
-Flying
-At the beginning of your upkeep, return a |Swhite creature you control to its owner's hand. */
+	/* CARD_ID_EIGANJO_FREE_RIDERS	7630
+	Eiganjo Free-Riders	|3|W
+	Creature - Human Soldier 3/4
+	Flying
+	At the beginning of your upkeep, return a |Swhite creature you control to its owner's hand. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -725,62 +668,48 @@ At the beginning of your upkeep, return a |Swhite creature you control to its ow
 	return 0;
 }
 
-#ifndef SHANDALAR
-static int reveal_top_library_type_cards_put_in_hand_rest_bottom_library_any_order(int player, int card,
-                                                                                     int type, int cards_to_look)
-{
-  int *deck = deck_ptr[player];
-  show_deck(current_turn, deck, cards_to_look, "Here's the revealed cards", 0, gs_done_008b40e0);
-  show_deck(current_turn ^ 1, deck, cards_to_look, "Here's the revealed cards", 0, gs_done_008b40e0);
-  int amount = MIN(cards_to_look, count_deck(player));
-  for (int pos = amount - 1; pos >= 0; --pos)
-    if (is_what(-1, deck[pos], type))
-    {
-      add_card_to_hand(player, deck[pos]);
-      remove_card_from_deck(player, pos);
-      --amount;
-    }
-  if (amount > 0)
-    put_top_x_on_bottom(player, player, amount);
-  return 0;
+static int reveal_top_library_type_cards_put_in_hand_rest_bottom_library_any_order(int player, int card, int type, int cards_to_look){
+	/* Reveal the top "cards_to_look" cards of your library. Put all [type] cards revealed this way into your hand and the rest on the
+	 * bottom of your library in any order. */
+
+	int result = 0;
+	APNAP(p, {show_deck(p, deck_ptr[player], cards_to_look, "Here's the revealed cards", 0, str_Done );};);
+	int count = count_deck(player);
+	int amount = MIN(count, cards_to_look);
+	if (amount <= 0)
+	return 0;
+
+	int i, *deck = deck_ptr[player];
+	for (i = amount - 1; i >= 0; --i){
+			if( is_what(-1, deck[i], type) ){
+				add_card_to_hand(player, deck[i]);
+				remove_card_from_deck(player, i);
+				result++;
+				amount--;
+			}
+	}
+	if( amount > 0 ){
+		put_top_x_on_bottom(player, player, amount);
+	}
+
+	return result;
 }
-#endif
 
-int card_elder_pine_of_jukai(int player, int card, event_t event)
-{
-  /* CARD_ID_ELDER_PINE_OF_JUKAI	7631
-  Elder Pine of Jukai	|2|G
-  Creature - Spirit 2/1
-  Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library.
-  Put all land cards revealed this way into your hand and the rest on the bottom of your library in
-  any order. Soulshift 2 (When this creature dies, you may return target Spirit card with converted
-  mana cost 2 or less from your graveyard to your hand.) */
+int card_elder_pine_of_jukai(int player, int card, event_t event){
+	/* CARD_ID_ELDER_PINE_OF_JUKAI	7631
+	Elder Pine of Jukai	|2|G
+	Creature - Spirit 2/1
+	Whenever you cast a Spirit or Arcane spell, reveal the top three cards of your library.
+	Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order.
+	Soulshift 2 (When this creature dies, you may return target Spirit card with converted mana cost 2 or less from your graveyard to your hand.) */
 
-  arcane_spirit_spell_trigger(player, card, event, 2);
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (event == EVENT_SPA)
-  {
-    show_deck(current_turn, deck_ptr[player], 3, "Here's the revealed cards", 0, gs_done_008b40e0);
-    show_deck(current_turn ^ 1, deck_ptr[player], 3, "Here's the revealed cards", 0, gs_done_008b40e0);
-    int amount = MIN(3, count_deck(player));
-    if (amount > 0)
-    {
-      int *deck = deck_ptr[player];
-      for (int i = amount - 1; i >= 0; --i)
-      {
-        if (is_what(-1, deck[i], TYPE_LAND))
-        {
-          add_card_to_hand(player, deck[i]);
-          remove_card_from_deck(player, i);
-          --amount;
-        }
-      }
-      if (amount > 0)
-        put_top_x_on_bottom(player, player, amount);
-    }
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		reveal_top_library_type_cards_put_in_hand_rest_bottom_library_any_order(player, card, TYPE_LAND, 3);
+	}
 
-  return soulshift(player, card, event, 2, 1);
+	return soulshift(player, card, event, 2, 1);
 }
 
 int card_endless_swarm(int player, int card, event_t event){
@@ -801,11 +730,11 @@ int card_endless_swarm(int player, int card, event_t event){
 }
 
 int card_enduring_ideal(int player, int card, event_t event){
-/* CARD_ID_ENDURING_IDEAL	7633
-Enduring Ideal	|5|W|W
-Sorcery
-Search your library for an enchantment card and put it onto the battlefield. Then shuffle your library.
-Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)*/
+	/* CARD_ID_ENDURING_IDEAL	7633
+	Enduring Ideal	|5|W|W
+	Sorcery
+	Search your library for an enchantment card and put it onto the battlefield. Then shuffle your library.
+	Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.)*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
@@ -860,13 +789,13 @@ int card_erayos_essence(int player, int card, event_t event)
 }
 
 int card_eternal_dominion(int player, int card, event_t event){
-/* CARD_ID_ETERNAL_DOMINION	7636
-Eternal Dominion	|7|U|U|U
-Sorcery
-Search target opponent's library for an artifact, creature, enchantment, or land card. Put that card onto the battlefield under your control.
-Then that player shuffles his or her library.
-Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.
-You may choose a new target for the copy.) */
+	/* CARD_ID_ETERNAL_DOMINION	7636
+	Eternal Dominion	|7|U|U|U
+	Sorcery
+	Search target opponent's library for an artifact, creature, enchantment, or land card. Put that card onto the battlefield under your control.
+	Then that player shuffles his or her library.
+	Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.
+	You may choose a new target for the copy.) */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -895,13 +824,13 @@ You may choose a new target for the copy.) */
 
 static int card_evermind_impl(int player, int card, event_t event)
 {
-/* CARD_ID_EVERMIND	7637
-Evermind	""
-Instant - Arcane
-(Nonexistent mana costs can't be paid.)
-Draw a card.
-Splice onto Arcane |1|U (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost.
-If you do, add this card's effects to that spell.)*/
+	/* CARD_ID_EVERMIND	7637
+	Evermind	""
+	Instant - Arcane
+	(Nonexistent mana costs can't be paid.)
+	Draw a card.
+	Splice onto Arcane |1|U (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost.
+	If you do, add this card's effects to that spell.)*/
 
   if (event == EVENT_CAN_CAST)
 	return 1;
@@ -911,17 +840,8 @@ If you do, add this card's effects to that spell.)*/
 
   return 0;
 }
-
 int card_evermind(int player, int card, event_t event)
 {
-  /* CARD_ID_EVERMIND	7637
-   * Evermind	""
-   * Instant - Arcane
-   * (Nonexistent mana costs can't be paid.)
-   * Draw a card.
-   * Splice onto Arcane |1|U (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost.
-   * If you do, add this card's effects to that spell.) */
-
   // Nonexistent mana costs can't be paid
   if (event == EVENT_CAN_CAST && !played_for_free(player, card))
 	return 0;
@@ -929,11 +849,11 @@ int card_evermind(int player, int card, event_t event)
 }
 
 ARCANE(card_exile_into_darkness){
-/* CARD_ID_EXILE_INTO_DARKNESS	7638
-Exile into Darkness	|4|B
-Sorcery
-Target player sacrifices a creature with converted mana cost 3 or less.
-At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return ~ from your graveyard to your hand. */
+	/* CARD_ID_EXILE_INTO_DARKNESS	7638
+	Exile into Darkness	|4|B
+	Sorcery
+	Target player sacrifices a creature with converted mana cost 3 or less.
+	At the beginning of your upkeep, if you have more cards in hand than each opponent, you may return ~ from your graveyard to your hand. */
 
 	if( event == EVENT_GRAVEYARD_ABILITY_UPKEEP ){
 		if( hand_count[player] > hand_count[1-player] ){
@@ -970,10 +890,10 @@ At the beginning of your upkeep, if you have more cards in hand than each oppone
 }
 
 int card_feral_lightning(int player, int card, event_t event){
-/* CARD_ID_FERAL_LIGHTNING	7639
-Feral Lightning	|3|R|R|R
-Sorcery
-Create three 3/1 |Sred Elemental creature tokens with haste. Exile them at the beginning of the next end step. */
+	/* CARD_ID_FERAL_LIGHTNING	7639
+	Feral Lightning	|3|R|R|R
+	Sorcery
+	Create three 3/1 |Sred Elemental creature tokens with haste. Exile them at the beginning of the next end step. */
 
 	if( event == EVENT_RESOLVE_SPELL){
 		token_generation_t token;
@@ -981,7 +901,7 @@ Create three 3/1 |Sred Elemental creature tokens with haste. Exile them at the b
 		token.qty = 3;
 		token.pow = 3;
 		token.tou = 1;
-		token.special_code_on_generation = haste_and_remove_token_at_end_of_next_turn;
+		token.special_code_on_generation = &haste_and_remove_token_at_end_of_next_turn;
 		generate_token(&token);
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -990,10 +910,10 @@ Create three 3/1 |Sred Elemental creature tokens with haste. Exile them at the b
 }
 
 ARCANE(card_footsteps_of_the_goryo){
-/* CARD_ID_FOOTSTEPS_OF_THE_GORYO	7641
-Footsteps of the Goryo	|2|B
-Sorcery - Arcane
-Return target creature card from your graveyard to the battlefield. Sacrifice that creature at the beginning of the next end step. */
+	/* CARD_ID_FOOTSTEPS_OF_THE_GORYO	7641
+	Footsteps of the Goryo	|2|B
+	Sorcery - Arcane
+	Return target creature card from your graveyard to the battlefield. Sacrifice that creature at the beginning of the next end step. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1020,95 +940,64 @@ Return target creature card from your graveyard to the battlefield. Sacrifice th
 	return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);
 }
 
-/* ManalinkEh 2022: 0x20b3030; original cards/saviors_of_kamigawa.c:943. */
-int card_freed_from_the_real(int player, int card, event_t event)
-{
-  /* Freed from the Real	|2|U
-   * Enchantment - Aura
-   * Enchant creature
-   * |U: Tap enchanted creature.
-   * |U: Untap enchanted creature. */
+int card_freed_from_the_real(int player, int card, event_t event){
+	/* CARD_ID_FREED_FROM_THE_REAL	7642
+	Freed from the Real	|2|U
+	Enchantment - Aura
+	Enchant creature
+	|U: Tap enchanted creature.
+	|U: Untap enchanted creature. */
 
-  enum
-  {
-    CHOICE_UNTAP_ENCHANTED_CRIT = 1,
-    CHOICE_TAP_ENCHANTED_CRIT = 2
-  };
+	card_instance_t* instance = get_card_instance(player, card);
 
-  card_instance_t *instance;
-  card_instance_t *aura_in_play;
-  int result;
-  int argument1;
-  uint32_t untap_priority;
+	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 && !is_humiliated(player, card, AL_NM_NL_ACT)){
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
 
-  instance = get_card_instance(player, card);
-  aura_in_play = in_play(player, card);
-  if (!(((aura_in_play == NULL) || (aura_in_play = get_card_instance(player, card),
-                                    aura_in_play->damage_target_player < '\0')) ||
-        (result = is_humiliated(player, card, AL_NM_NL_ACT), result != 0)))
-  {
+		if( event == EVENT_CAN_ACTIVATE ){
+			if( instance->damage_target_player > -1 ){
+				return generic_activated_ability(player, card, event, 0, MANACOST_U(1), 0, NULL, NULL);
+			}
+		}
 
-    argument1 = (int)instance->damage_target_player;
-    result = instance->damage_target_card;
-    if ((-1 < instance->damage_target_player) && (event == EVENT_CAN_ACTIVATE))
-    {
-      return generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, 0, 0, 1, 0, 0, 0, 0,
-                                       NULL, NULL);
-    }
-    if (event == EVENT_ACTIVATE)
-    {
+		enum{
+			CHOICE_UNTAP_ENCHANTED_CRIT = 1,
+			CHOICE_TAP_ENCHANTED_CRIT
+		};
 
-      instance->info_slot = 0;
-      result = is_tapped(argument1, result);
-      untap_priority = 0;
-      if (result != 0)
-      {
-        untap_priority = 10;
-      }
-      result = dialog_impl(player, card, EVENT_ACTIVATE, DLG_RANDOM, "Untap enchanted creature", 1,
-                           untap_priority, "Tap enchanted creature", 1, 10, 0, 0, 0, 0);
-      if (result == 0)
-      {
-        spell_fizzled = 1;
-        return 0;
-      }
-      return generic_activated_ability(player, card, EVENT_ACTIVATE, 0, 0, 0, 1, 0, 0, 0, 0, NULL,
-                                       NULL);
-    }
-    if (event == EVENT_RESOLVE_ACTIVATION)
-    {
+	    if( event == EVENT_ACTIVATE ){
+		    instance->info_slot = 0;
+			int choice = DIALOG(player, card, event, DLG_RANDOM,
+							"Untap enchanted creature", 1, is_tapped(p, c) ? 10 : 0,
+							"Tap enchanted creature", 1, 10);
 
-      if (instance->info_slot == CHOICE_UNTAP_ENCHANTED_CRIT)
-      {
-        untap_card(argument1, result);
-      }
-      else if (instance->info_slot == CHOICE_TAP_ENCHANTED_CRIT)
-      {
-        tap_card(argument1, result);
-      }
-    }
-  }
+			if( ! choice ){
+				spell_fizzled = 1;
+				return 0;
+			}
+				return generic_activated_ability(player, card, event, 0, MANACOST_U(1), 0, NULL, NULL);
+		}
 
-  if (event == EVENT_CAN_CAST)
-    return vanilla_aura(player, card, event, 2);
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-      return vanilla_aura(player, card, event, 2);
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) ||
-           ((event == EVENT_CAN_CHANGE_TARGET || (event == EVENT_CHANGE_TARGET))))
-    return vanilla_aura(player, card, event, 2);
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			int choice = instance->info_slot;
+			if(choice == CHOICE_UNTAP_ENCHANTED_CRIT){
+			   untap_card(instance->damage_target_player, instance->damage_target_card);
+			}
+			if(choice == CHOICE_TAP_ENCHANTED_CRIT){
+				tap_card(instance->damage_target_player, instance->damage_target_card);
+			}
+		}
+	}
 
-  if (((event & ~EVENT_SET_LEGACY_EFFECT_NAME) != EVENT_CAN_MOVE_AURA) &&
-      (((((2 < (uint32_t)(event - EVENT_POWER) && (event != EVENT_RESOLVE_MOVING_AURA)) &&
-          (event != EVENT_CHANGE_TYPE)) &&
-         ((event != EVENT_SET_COLOR && (event != EVENT_GET_SELECTED_CARD)))) &&
-        (event != EVENT_STATIC_EFFECTS))))
-  {
-    return 0;
-  }
-  return vanilla_aura(player, card, event, 2);
+	if( ! IS_AURA_EVENT(player, card, event) ){
+		return 0;
+	}
+	if( ! IS_GAA_EVENT(event) ){
+	return vanilla_aura(player, card, event, ANYBODY);
+	}
+
+	return vanilla_aura(player, card, event, ANYBODY);
+
 }
 
 int card_ghost_lit_nourisher(int player, int card, event_t event){
@@ -1279,36 +1168,33 @@ int card_ghost_lit_stalker(int player, int card, event_t event){
 
 // hand of cruelty / honor --> devoted retainer
 
-int card_haru_onna(int player, int card, event_t event)
-{
-  /* CARD_ID_HARU_ONNA	7655
-  Haru-Onna	|3|G
-  Creature - Spirit 2/1
-  When ~ enters the battlefield, draw a card.
-  Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
+int card_haru_onna(int player, int card, event_t event){
+	/* CARD_ID_HARU_ONNA	7655
+	Haru-Onna	|3|G
+	Creature - Spirit 2/1
+	When ~ enters the battlefield, draw a card.
+	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (event == EVENT_ETB_ABILITY)
-  {
-    draw_cards(player, 1);
-  }
+	if( event == EVENT_ETB_ABILITY ){
+		draw_cards(player, 1);
+	}
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    bounce_permanent(player, card);
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		bounce_permanent(player, card);
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_hidetsugus_second_rite(int player, int card, event_t event){
-/* CARD_ID_HIDETSUGUS_SECOND_RITE	7656
-Hidetsugu's Second Rite	|3|R
-Instant
-If target player has exactly 10 life, ~ deals 10 damage to that player. */
+	/* CARD_ID_HIDETSUGUS_SECOND_RITE	7656
+	Hidetsugu's Second Rite	|3|R
+	Instant
+	If target player has exactly 10 life, ~ deals 10 damage to that player. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1357,11 +1243,12 @@ static int homura_human_ascendant_flip_legacy(int player, int card, event_t even
 	return 0;
 }
 
+
 int card_homuras_essence(int player, int card, event_t event){
-/* CARD_ID_HOMURAS_ESSENCE	7658
-Homura's Essence	|4|R|R
-Legendary Enchantment
-Creatures you control get +2/+2 and have flying and "|R: This creature gets +1/+0 until end of turn." */
+	/* CARD_ID_HOMURAS_ESSENCE	7658
+	Homura's Essence	|4|R|R
+	Legendary Enchantment
+	Creatures you control get +2/+2 and have flying and "|R: This creature gets +1/+0 until end of turn." */
 
 	check_legend_rule(player, card, event);
 
@@ -1374,27 +1261,35 @@ Creatures you control get +2/+2 and have flying and "|R: This creature gets +1/+
 
 	boost_creature_type(player, card, event, -1, 2, 2, KEYWORD_FLYING, BCT_CONTROLLER_ONLY | BCT_INCLUDE_SELF);
 
-	if (!IS_GAA_EVENT(event)){ return global_enchantment(player, card, event); }
+		if( ! IS_GAA_EVENT(event) ){
+		return global_enchantment(player, card, event);
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.allowed_controller = td.preferred_controller = player;
-	if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td)){
-		pump_until_eot_merge_previous(instance->parent_controller, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 1, 0);
+	td.preferred_controller = td.allowed_controller = player;
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( valid_target(&td) ){
+			pump_until_eot_merge_previous(instance->parent_controller, instance->parent_card,
+											instance->targets[0].player, instance->targets[0].card, 1, 0);
+		}
 	}
+
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_R(1), 0, &td, "TARGET_CREATURE_YOU_CONTROL");
 }
 
 int card_homura_human_ascendant(int player, int card, event_t event)
 {
-/* CARD_ID_HOMURA_HUMAN_ASCENDANT	7657
-Homura, Human Ascendant	|4|R|R
-Legendary Creature - Human Monk 4/4
-~ can't block.
-When ~ dies, return it to the battlefield flipped.
---FLIP--
-~'s Essence
-Legendary Enchantment
-Creatures you control get +2/+2 and have flying and "|R: This creature gets +1/+0 until end of turn." */
+	/* CARD_ID_HOMURA_HUMAN_ASCENDANT	7657
+	Homura, Human Ascendant	|4|R|R
+	Legendary Creature - Human Monk 4/4
+	~ can't block.
+	When ~ dies, return it to the battlefield flipped.
+	--FLIP--
+	~'s Essence
+	Legendary Enchantment
+	Creatures you control get +2/+2 and have flying and "|R: This creature gets +1/+0 until end of turn." */
 
   check_legend_rule(player, card, event);
 
@@ -1430,10 +1325,10 @@ static int effect_ideas(int player, int card, event_t event){
 }
 
 ARCANE(card_ideas_unbound){
-/* CARD_ID_IDEAS_UNBOUND	7659
-Ideas Unbound	|U|U
-Sorcery - Arcane
-Draw three cards. Discard three cards at the beginning of the next end step. */
+	/* CARD_ID_IDEAS_UNBOUND	7659
+	Ideas Unbound	|U|U
+	Sorcery - Arcane
+	Draw three cards. Discard three cards at the beginning of the next end step. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (count_subtype(player, TYPE_LAND, -1) * 8);
@@ -1448,11 +1343,11 @@ Draw three cards. Discard three cards at the beginning of the next end step. */
 }
 
 int card_iizuka_the_restless(int player, int card, event_t event){
-/* CARD_ID_IIZUKA_THE_RUTHLESS	7660
-Iizuka the Ruthless	|3|R|R
-Legendary Creature - Human Samurai 3/3
-Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
-|2|R, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn. */
+	/* CARD_ID_IIZUKA_THE_RUTHLESS	7660
+	Iizuka the Ruthless	|3|R|R
+	Legendary Creature - Human Samurai 3/3
+	Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until end of turn.)
+	|2|R, Sacrifice a Samurai: Samurai creatures you control gain double strike until end of turn. */
 
 	check_legend_rule(player, card, event);
 
@@ -1475,11 +1370,11 @@ Bushido 2 (Whenever this creature blocks or becomes blocked, it gets +2/+2 until
 
 int card_iname_as_one(int player, int card, event_t event)
 {
-  /* Iname as One	|8|B|B|G|G
-   * Legendary Creature - Spirit 8/8
-   * When ~ enters the battlefield, if you cast it from your hand, you may search your library for a Spirit permanent card,
-   * 	put it onto the battlefield, then shuffle your library.
-   * When ~ dies, you may exile it. If you do, return target Spirit permanent card from your graveyard to the battlefield. */
+	/* Iname as One	|8|B|B|G|G
+	* Legendary Creature - Spirit 8/8
+	* When ~ enters the battlefield, if you cast it from your hand, you may search your library for a Spirit permanent card,
+	* 	put it onto the battlefield, then shuffle your library.
+	* When ~ dies, you may exile it. If you do, return target Spirit permanent card from your graveyard to the battlefield. */
 
 	check_legend_rule(player, card, event);
 
@@ -1522,52 +1417,48 @@ int card_iname_as_one(int player, int card, event_t event)
 	return 0;
 }
 
-int card_infernal_kirin(int player, int card, event_t event)
-{
-  /* CARD_ID_INFERNAL_KIRIN	7662
-  Infernal Kirin	|2|B|B
-  Legendary Creature - Kirin Spirit 3/3
-  Flying
-  Whenever you cast a Spirit or Arcane spell, target player reveals his or her hand and discards all
-  cards with that spell's converted mana cost. */
+int card_infernal_kirin(int player, int card, event_t event){
+	/* CARD_ID_INFERNAL_KIRIN	7662
+	Infernal Kirin	|2|B|B
+	Legendary Creature - Kirin Spirit 3/3
+	Flying
+	Whenever you cast a Spirit or Arcane spell, target player reveals his or her hand and discards all cards with that spell's converted mana cost. */
 
-  check_legend_rule(player, card, event);
+	check_legend_rule(player, card, event);
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (event == EVENT_SPA)
-  {
-    int amount = get_cmc(trigger_cause_controller, trigger_cause);
+	if( event == EVENT_SP_ABILITY ){ 
+		int amount = get_cmc(trigger_cause_controller, trigger_cause);
 
-    target_definition_t td;
-    default_target_definition(player, card, &td, TYPE_CREATURE);
-    td.zone = TARGET_ZONE_PLAYERS;
-    td.allow_cancel = 0;
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.allow_cancel = 0;
 
-    card_instance_t *instance = get_card_instance(player, card);
+		card_instance_t *instance = get_card_instance(player, card);
 
-    if (can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0))
-    {
-      ec_definition_t ec;
-      default_ec_definition(instance->targets[0].player, player, &ec);
-      ec.effect = EC_ALL_WHICH_MATCH_CRITERIA | EC_DISCARD;
+		if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
+			ec_definition_t ec;
+			default_ec_definition(instance->targets[0].player, player, &ec);
+			ec.effect = EC_ALL_WHICH_MATCH_CRITERIA | EC_DISCARD;
 
-      test_definition_t this_test;
-      default_test_definition(&this_test, TYPE_ANY);
-      this_test.cmc = amount;
-      new_effect_coercion(&ec, &this_test);
-    }
-    instance->number_of_targets = 0;
-  }
+			test_definition_t this_test;
+			default_test_definition(&this_test, TYPE_ANY);
+			this_test.cmc = amount;
+			new_effect_coercion(&ec, &this_test);
+		}
+		instance->number_of_targets = 0;
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_ivory_crane_netsuke(int player, int card, event_t event){
-/* CARD_ID_IVORY_CRANE_NETSUKE	7667
-Ivory Crane Netsuke	|2
-Artifact
-At the beginning of your upkeep, if you have seven or more cards in hand, you gain 4 life. */
+	/* CARD_ID_IVORY_CRANE_NETSUKE	7667
+	Ivory Crane Netsuke	|2
+	Artifact
+	At the beginning of your upkeep, if you have seven or more cards in hand, you gain 4 life. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -1633,27 +1524,23 @@ int card_jiwari_the_earth_aflame(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST_XR(-1, 1), 0, &td, "TARGET_CREATURE");
 }
 
-int card_kagemaro_first_to_suffer(int player, int card, event_t event)
-{
-  /* Kagemaro, First to Suffer	|3|B|B
-   * Legendary Creature - Demon Spirit 100/100
-   * ~'s power and toughness are each equal to the number of cards in your hand.
-   * |B, Sacrifice Kagemaro: All creatures get -X/-X until end of turn, where X is the number of cards in your hand. */
+int card_kagemaro_first_to_suffer(int player, int card, event_t event){
+	/* Kagemaro, First to Suffer	|3|B|B
+	 * Legendary Creature - Demon Spirit 100/100
+	 * ~'s power and toughness are each equal to the number of cards in your hand.
+	 * |B, Sacrifice ~: All creatures get -X/-X until end of turn, where X is the number of cards in your hand. */
 
-  check_legend_rule(player, card, event);
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    APNAP(p, {
-      pump_subtype_until_eot(player, card, p, -1, -hand_count[player], -hand_count[player], 0, 0);
-    });
-  }
-  else if (((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-            (affected_card_controller == player)) &&
-           (player != -1))
-  {
-    set_characteristic_pt(hand_count[player]);
-  }
-  return generic_activated_ability(player, card, event, 8, 0, 1, 0, 0, 0, 0, 0, NULL, NULL);
+	check_legend_rule(player, card, event);
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		APNAP(p, { pump_subtype_until_eot(player, card, p, -1, -hand_count[player], -hand_count[player], 0, 0); };);
+	}
+
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		set_characteristic_pt(hand_count[player]);
+	}
+
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_B(1), 0, NULL, NULL);
 }
 
 static void store_iid_on_kaho(int player, int card, int iid){
@@ -1700,15 +1587,11 @@ static int retrieve_stored_iid_from_kaho(int player, int card, int arr[]){
 	return ac;
 }
 
-int card_kaho_minamo_hystorian(int player, int card, event_t event){
-  /* Kaho, Minamo Historian	|2|U|U
-   * Legendary Creature - Human Wizard 2/2
-   * When Kaho enters, search your library for up to three instant cards, exile them, then shuffle.
-   * |X, |T: You may cast a spell with mana value X from among cards exiled with Kaho without paying its mana cost. */
 
-/* Legendary Creature - Human Wizard 2/2
- * When ~ enters the battlefield, search your library for up to three instant cards and exile them. Then shuffle your library.
- * |X, |T: You may cast a card with converted mana cost X exiled with ~ without paying its mana cost. */
+int card_kaho_minamo_hystorian(int player, int card, event_t event){
+	/* Legendary Creature - Human Wizard 2/2
+	 * When ~ enters the battlefield, search your library for up to three instant cards and exile them. Then shuffle your library.
+	 * |X, |T: You may cast a card with converted mana cost X exiled with ~ without paying its mana cost. */
 
 	check_legend_rule(player, card, event);
 
@@ -1898,11 +1781,13 @@ int card_kaho_minamo_hystorian(int player, int card, event_t event){
 	return 0;
 }
 
+// Kami of Empty Graves --> card_gibbering_kami
+
 int card_kami_of_the_crescent_moon(int player, int card, event_t event)
 {
-  /* Kami of the Crescent Moon	|U|U
-   * Legendary Creature - Spirit 1/3
-   * At the beginning of each player's draw step, that player draws an additional card. */
+	/* Kami of the Crescent Moon	|U|U
+	* Legendary Creature - Spirit 1/3
+	* At the beginning of each player's draw step, that player draws an additional card. */
 
 	check_legend_rule(player, card, event);
 
@@ -1914,11 +1799,11 @@ int card_kami_of_the_crescent_moon(int player, int card, event_t event)
 }
 
 int card_kami_of_the_tender_garden(int player, int card, event_t event){
-/* CARD_ID_KAMI_OF_THE_TENDED_GARDEN	7673
-Kami of the Tended Garden	|3|G
-Creature - Spirit 4/4
-At the beginning of your upkeep, sacrifice ~ unless you pay |G.
-Soulshift 3 (When this creature dies, you may return target Spirit card with converted mana cost 3 or less from your graveyard to your hand.) */
+	/* CARD_ID_KAMI_OF_THE_TENDED_GARDEN	7673
+	Kami of the Tended Garden	|3|G
+	Creature - Spirit 4/4
+	At the beginning of your upkeep, sacrifice ~ unless you pay |G.
+	Soulshift 3 (When this creature dies, you may return target Spirit card with converted mana cost 3 or less from your graveyard to your hand.) */
 
 	basic_upkeep(player, card, event, 0, 0, 0, 1, 0, 0);
 
@@ -1926,11 +1811,11 @@ Soulshift 3 (When this creature dies, you may return target Spirit card with con
 }
 
 int card_kashi_tribe_elite(int player, int card, event_t event){
-/* CARD_ID_KASHI_TRIBE_ELITE	7674
-Kashi-Tribe Elite	|1|G|G
-Creature - Snake Warrior 2/3
-Legendary Snakes you control have shroud. (They can't be the targets of spells or abilities.)
-Whenever ~ deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step. */
+	/* CARD_ID_KASHI_TRIBE_ELITE	7674
+	Kashi-Tribe Elite	|1|G|G
+	Creature - Snake Warrior 2/3
+	Legendary Snakes you control have shroud. (They can't be the targets of spells or abilities.)
+	Whenever ~ deals combat damage to a creature, tap that creature and it doesn't untap during its controller's next untap step. */
 
 	if( event == EVENT_ABILITIES && affected_card_controller == player &&
 		! is_humiliated(player, card, AL_STATIC) &&
@@ -1944,10 +1829,10 @@ Whenever ~ deals combat damage to a creature, tap that creature and it doesn't u
 }
 
 int card_kitaki_wars_wage(int player, int card, event_t event){
-/* CARD_ID_KATAKI_WARS_WAGE	7675
-Kataki, War's Wage	|1|W
-Legendary Creature - Spirit 2/1
-All artifacts have "At the beginning of your upkeep, sacrifice this artifact unless you pay |1." */
+	/* CARD_ID_KATAKI_WARS_WAGE	7675
+	Kataki, War's Wage	|1|W
+	Legendary Creature - Spirit 2/1
+	All artifacts have "At the beginning of your upkeep, sacrifice this artifact unless you pay |1." */
 
 	check_legend_rule(player, card, event);
 
@@ -1962,60 +1847,60 @@ All artifacts have "At the beginning of your upkeep, sacrifice this artifact unl
 					int choice = do_dialog(p, player, card, p, i, " Pay 1\n Sacrifice this artifact", 0);
 					if( choice == 0 ){
 						charge_mana_multi(p, 1, 0, 0, 0, 0, 0);
-						choice = spell_fizzled;
+						if( spell_fizzled == 1 ){
+							choice = 1;
+						}
 					}
-					if( choice != 1 ){
-						continue;
+					if( choice == 1 ){
+						kill_card( p, i, KILL_SACRIFICE );
 					}
 				}
-				kill_card(p, i, KILL_SACRIFICE);
+				else{
+					kill_card( p, i, KILL_SACRIFICE );
+				}
 			}
 		}
 	}
 	return 0;
 }
 
-int card_kemuri_onna(int player, int card, event_t event)
-{
-  /* CARD_ID_KEMURI_ONNA	7676
-  Kemuri-Onna	|4|B
-  Creature - Spirit 3/3
-  When ~ enters the battlefield, target player discards a card.
-  Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
+int card_kemuri_onna(int player, int card, event_t event){
+	/* CARD_ID_KEMURI_ONNA	7676
+	Kemuri-Onna	|4|B
+	Creature - Spirit 3/3
+	When ~ enters the battlefield, target player discards a card.
+	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (event == EVENT_ETB_ABILITY)
-  {
-    target_definition_t td;
-    default_target_definition(player, card, &td, TYPE_CREATURE);
-    td.zone = TARGET_ZONE_PLAYERS;
-    td.allow_cancel = 0;
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.allow_cancel = 0;
 
-    card_instance_t *instance = get_card_instance(player, card);
+		card_instance_t *instance = get_card_instance(player, card);
 
-    if (can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0))
-    {
-      discard(instance->targets[0].player, 0, player);
-    }
-    instance->number_of_targets = 0;
-  }
+		if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
+			discard(instance->targets[0].player, 0, player);
+		}
+		instance->number_of_targets = 0;
+	}
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    bounce_permanent(player, card);
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		bounce_permanent(player, card);
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_kikus_shadow(int player, int card, event_t event){
-/* CARD_ID_KIKUS_SHADOW	7677
-Kiku's Shadow	|B|B
-Sorcery
-Target creature deals damage to itself equal to its power. */
+	/* CARD_ID_KIKUS_SHADOW	7677
+	Kiku's Shadow	|B|B
+	Sorcery
+	Target creature deals damage to itself equal to its power. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2037,72 +1922,59 @@ Target creature deals damage to itself equal to its power. */
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
-int card_kiri_onna(int player, int card, event_t event)
-{
-  /* CARD_ID_KIRI_ONNA	7678
-  Kiri-Onna	|4|U
-  Creature - Spirit 2/2
-  When ~ enters the battlefield, return target creature to its owner's hand.
-  Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
+int card_kiri_onna(int player, int card, event_t event){
+	/* CARD_ID_KIRI_ONNA	7678
+	Kiri-Onna	|4|U
+	Creature - Spirit 2/2
+	When ~ enters the battlefield, return target creature to its owner's hand.
+	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    bounce_permanent(player, card);
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		bounce_permanent(player, card);
+	}
 
-  return card_man_o_war(player, card, event);
+	return card_man_o_war(player, card, event);
 }
 
-int card_kiyomaro_first_to_stand(int player, int card, event_t event)
-{
-  /* The base-characteristic query has an owner but no battlefield slot. */
+int card_kiyomaro_first_to_stand(int player, int card, event_t event){
+  /* Base-characteristic queries have an owner but no battlefield slot. */
   if (card == -1) {
     if (player >= 0 && (event == EVENT_POWER || event == EVENT_TOUGHNESS))
       set_characteristic_pt(hand_count[player]);
     return 0;
   }
 
-  /* Kiyomaro, First to Stand	|3|W|W
-   * Legendary Creature - Spirit 100/100
-   * ~'s power and toughness are each equal to the number of cards in your hand.
-   * As long as you have four or more cards in hand, Kiyomaro has vigilance.
-   * Whenever Kiyomaro deals damage, if you have seven or more cards in hand, you gain 7 life. */
+	/* Kiyomaro, First to Stand	|3|W|W
+	 * Legendary Creature - Spirit 100/100
+	 * ~'s power and toughness are each equal to the number of cards in your hand.
+	 * As long as you have four or more cards in hand, ~ has vigilance.
+	 * Whenever ~ deals damage, if you have seven or more cards in hand, you gain 7 life. */
 
-  card_instance_t *instance;
-  int result;
-  check_legend_rule(player, card, event);
-  instance = in_play(player, card);
-  if ((instance != NULL) && (3 < hand_count[player]))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      vigilance(player, card, event);
-    }
-    if (6 < hand_count[player])
-    {
-      result = damage_dealt_by_me(player, card, event, DDBM_MAY_DAMAGE_PLANESWALKER);
-      if (result != 0)
-      {
-        gain_life(player, 7);
-      }
-    }
-  }
-  if (((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-       (affected_card_controller == player)) &&
-      (player != -1))
-  {
-    set_characteristic_pt(hand_count[player]);
-  }
-  return 0;
+	check_legend_rule(player, card, event);
+
+	if( in_play(player, card) && hand_count[player] >= 4 ){
+		if( !is_humiliated(player, card, AL_STATIC) )
+			vigilance(player, card, event);
+		if( hand_count[player] >= 7 ){
+			if( damage_dealt_by_me(player, card, event, DDBM_MAY_DAMAGE_PLANESWALKER) ){
+				gain_life(player, 7);
+			}
+		}
+	}
+
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		set_characteristic_pt(hand_count[player]);
+	}
+
+	return 0;
 }
 
 int card_kuon_essence(int player, int card, event_t event){
-  /* Kuon's Essence	""
-   * Legendary Enchantment
-   * At the beginning of each player's upkeep, that player sacrifices a creature of their choice. */
+	/* Kuon's Essence	|B|B|B(null-expansion)
+	Legendary Enchantment
+	At the beginning of each player's upkeep, that player sacrifices a creature. */
 
 	check_legend_rule(player, card, event);
 
@@ -2118,10 +1990,14 @@ int card_kuon_essence(int player, int card, event_t event){
 }
 
 int card_kuon_ogre_ascendant(int player, int card, event_t event){
-
-	/* Kuon, Ogre Ascendant	|B|B|B [Kuon's Essence]
-	 * Legendary Creature - Ogre Monk 2/4
-	 * At the beginning of the end step, if three or more creatures died this turn, flip ~. */
+	/* CARD_ID_KUON_OGRE_ASCENDANT	7683
+	Kuon, Ogre Ascendant	|B|B|B
+	Legendary Creature - Ogre Monk 2/4
+	At the beginning of the end step, if three or more creatures died this turn, flip ~.
+	--FLIP--
+	~'s Essence
+	Legendary Enchantment
+	At the beginning of each player's upkeep, that player sacrifices a creature. */
 
 	double_faced_card(player, card, event);
 
@@ -2135,10 +2011,11 @@ int card_kuon_ogre_ascendant(int player, int card, event_t event){
 }
 
 int card_kuros_taken(int player, int card, event_t event){
-  /* Kuro's Taken	|1|B
-   * Creature - Rat Samurai 1/1
-   * Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
-   * |1|B: Regenerate this creature. */
+	/* CARD_ID_KUROS_TAKEN	7685
+	Kuro's Taken	|1|B
+	Creature - Rat Samurai 1/1
+	Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)
+	|1|B: Regenerate ~. */
 
 	bushido(player, card, event, 1);
 
@@ -2147,10 +2024,10 @@ int card_kuros_taken(int player, int card, event_t event){
 
 int card_maga_traitor_to_mortals(int player, int card, event_t event){
 
-  /* Maga, Traitor to Mortals	|X|B|B|B
-   * Legendary Creature - Human Wizard 0/0
-   * ~ enters the battlefield with X +1/+1 counters on it.
-   * When ~ enters the battlefield, target player loses life equal to the number of +1/+1 counters on it. */
+	/* Maga, Traitor to Mortals	|X|B|B|B
+	* Legendary Creature - Human Wizard 0/0
+	* ~ enters the battlefield with X +1/+1 counters on it.
+	* When ~ enters the battlefield, target player loses life equal to the number of +1/+1 counters on it. */
 
 	check_legend_rule(player, card, event);
 
@@ -2263,26 +2140,26 @@ int card_manriki_gusari(int player, int card, event_t event){
 	return 0;
 }
 
-int card_masumaro_first_to_live(int player, int card, event_t event)
-{
-  /* Masumaro, First to Live	|3|G|G|G
-   * Legendary Creature - Spirit 100/100
-   * ~'s power and toughness are each equal to twice the number of cards in your hand. */
+int card_masumaro_first_to_live(int player, int card, event_t event){
+	/* Masumaro, First to Live	|3|G|G|G
+	 * Legendary Creature - Spirit 100/100
+	 * ~'s power and toughness are each equal to twice the number of cards in your hand. */
 
-  check_legend_rule(player, card, event);
-  if (((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-       (affected_card_controller == player)) &&
-      (player != -1))
-  {
-    set_characteristic_pt(hand_count[player] * 2);
-  }
-  return 0;
+	check_legend_rule(player, card, event);
+
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		set_characteristic_pt(2 * hand_count[player]);
+	}
+
+	return 0;
 }
 
+
 int card_meishin_the_mind_cage(int player, int card, event_t event){
-  /* Meishin, the Mind Cage	|4|U|U|U
-   * Legendary Enchantment
-   * All creatures get -X/-0, where X is the number of cards in your hand. */
+	/* CARD_ID_MEISHIN_THE_MIND_CAGE	7692
+	Meishin, the Mind Cage	|4|U|U|U
+	Legendary Enchantment
+	All creatures get -X/-0, where X is the number of cards in your hand. */
 
 	check_legend_rule(player, card, event);
 
@@ -2292,9 +2169,11 @@ int card_meishin_the_mind_cage(int player, int card, event_t event){
 }
 
 int card_michiko_konda_truth_seeker(int player, int card, event_t event){
-  /* Michiko Konda, Truth Seeker |3|W
-   * Legendary Creature — Human Advisor 2/2
-   * Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent. */
+	/*
+	Michiko Konda, Truth Seeker |3|W
+	Legendary Creature - Human Advisor 2/2
+	Whenever a source an opponent controls deals damage to you, that player sacrifices a permanent.
+	*/
 
 	check_legend_rule(player, card, event);
 
@@ -2443,10 +2322,10 @@ int card_miren_the_moaning_well(int player, int card, event_t event){
 }
 
 int card_molting_skin(int player, int card, event_t event){
-/* CARD_ID_MOLTING_SKIN	7697
-Molting Skin	|2|G
-Enchantment
-Return ~ to its owner's hand: Regenerate target creature. */
+	/* CARD_ID_MOLTING_SKIN	7697
+	Molting Skin	|2|G
+	Enchantment
+	Return ~ to its owner's hand: Regenerate target creature. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
@@ -2482,84 +2361,62 @@ Return ~ to its owner's hand: Regenerate target creature. */
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x20b6fd0; original cards/saviors_of_kamigawa.c:2353. */
-int card_moonbow_llusionist(int player, int card, event_t event)
-{
-  /* Moonbow Illusionist	|2|U
-   * Creature - Moonfolk Wizard 2/1
-   * Flying
-   * |2, Return a land you control to its owner's hand: Target land becomes the basic land type of your choice until end of turn. */
+int card_moonbow_llusionist(int player, int card, event_t event){
+	/* CARD_ID_MOONBOW_ILLUSIONIST	7698
+	Moonbow Illusionist	|2|U
+	Creature - Moonfolk Wizard 2/1
+	Flying
+	|2, Return a land you control to its owner's hand: Target land becomes the basic land type of your choice until end of turn. */
 
-  card_instance_t *instance;
-  int returned_land_or_chosen_type;
-  target_definition_t td;
-  target_definition_t td2;
+	if( IS_GAA_EVENT(event) ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_LAND);
 
-  if ((event == EVENT_CAN_ACTIVATE) || (event == EVENT_ACTIVATE))
-  {
-    default_target_definition(player, card, &td, 1);
-    default_target_definition(player, card, &td2, 1);
-    td2.allowed_controller = player;
-    td2.preferred_controller = player;
-    td2.illegal_abilities = 0;
-    instance = get_card_instance(player, card);
-    if (event == EVENT_CAN_ACTIVATE)
-    {
-      if (can_target(&td2) != 0)
-      {
-        return generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 4, 2, 0, 0, 0, 0, 0, 0,
-                                         &td, NULL);
-      }
-    }
-    else
-    {
-      instance->number_of_targets = '\0';
-      returned_land_or_chosen_type =
-          charge_mana_for_activated_ability(player, card, 2, 0, 0, 0, 0, 0);
-      if ((returned_land_or_chosen_type != 0) &&
-          (returned_land_or_chosen_type = new_pick_target(
-               &td2, "Select a land you control return it to its owner\'s hand.", 0, 0x81),
-           returned_land_or_chosen_type != 0))
-      {
-        returned_land_or_chosen_type = instance->targets[0].card;
-        instance->number_of_targets = '\0';
-        if (new_pick_target(&td,
-                            "Select target land it becomes the basic land type of your choice.", 0,
-                            0x80) != 0)
-        {
-          bounce_permanent(player, returned_land_or_chosen_type);
-        }
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_ACTIVATION) || (event == EVENT_CLEANUP))
-  {
-    default_target_definition(player, card, &td, 1);
-    default_target_definition(player, card, &td2, 1);
-    td2.allowed_controller = player;
-    td2.preferred_controller = player;
-    td2.illegal_abilities = 0;
-    instance = get_card_instance(player, card);
-    if ((event == EVENT_RESOLVE_ACTIVATION) &&
-        (returned_land_or_chosen_type = valid_target(&td), returned_land_or_chosen_type != 0))
-    {
-      returned_land_or_chosen_type = recorded_rand(player, 5);
-      returned_land_or_chosen_type = choose_a_land(player, returned_land_or_chosen_type + 1);
-      instance =
-          get_card_instance(player, create_targetted_legacy_effect(player, card, fx_change_landtype,
-                                                                   instance->targets[0].player,
-                                                                   instance->targets[0].card));
-      instance->targets[1].player = returned_land_or_chosen_type;
-    }
-  }
-  return 0;
+		target_definition_t td2;
+		default_target_definition(player, card, &td2, TYPE_LAND);
+		td2.preferred_controller = td2.allowed_controller = player;
+		td2.illegal_abilities = 0;
+
+		card_instance_t *inst = get_card_instance(player, card);
+
+		if( event == EVENT_CAN_ACTIVATE ){
+			if( can_target(&td2) ){
+				return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(2), 0, &td, NULL);
+			}
+		}
+
+		if( event == EVENT_ACTIVATE ){
+			inst->number_of_targets = 0;
+			if( charge_mana_for_activated_ability(player, card, MANACOST_X(2)) ){
+				if( new_pick_target(&td2, "Select a land you control return it to its owner's hand.", 0, 1 | GS_LITERAL_PROMPT) ){
+					int land = inst->targets[0].card;
+					inst->number_of_targets = 0;
+					if( new_pick_target(&td, "Select target land it becomes the basic land type of your choice.", 0, 0 | GS_LITERAL_PROMPT) ){
+						bounce_permanent(player, land);
+					}
+				}
+			}
+		}
+
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			if( valid_target(&td) ){
+				int color = choose_a_land(player, COLOR_BLACK + recorded_rand(player, COLOR_WHITE - COLOR_BLACK + 1));
+				int leg = create_targetted_legacy_effect(player, card, &fx_change_landtype, inst->targets[0].player, inst->targets[0].card);
+				card_instance_t* legacy = get_card_instance(player, leg);
+				legacy->targets[1].player = color;
+			}
+		}
+	}
+
+	return 0;
 }
 
 ARCANE(card_murmurs_from_beyond){
-  /* Murmurs from Beyond |2|U
-   * Instant � Arcane
-   * Reveal the top three cards of your library. An opponent chooses one of them. Put that card into your graveyard and the rest into your hand. */
-
+	/*
+	Murmurs from Beyond |2|U
+	Instant - Arcane
+	Reveal the top three cards of your library. An opponent chooses one of them. Put that card into your graveyard and the rest into your hand.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (current_turn == 1-player ? 48 : 24);
 	}
@@ -2567,7 +2424,7 @@ ARCANE(card_murmurs_from_beyond){
 	if( event == EVENT_RESOLVE_SPELL ){
 		int amount = MIN(3, count_deck(player));
 		if( amount ){
-			show_deck(player, deck_ptr[player], amount, "Murmurs from Beyond revealed...", 0, gs_done_008b40e0 );
+			show_deck(player, deck_ptr[player], amount, "Murmurs from Beyond revealed...", 0, str_Done );
 
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_ANY, "Select a card.");
@@ -2587,10 +2444,12 @@ ARCANE(card_murmurs_from_beyond){
 }
 
 int card_neverending_torment(int player, int card, event_t event){
-  /* Neverending Torment	|4|B|B
-   * Sorcery
-   * Search target player's library for X cards, where X is the number of cards in your hand, and exile them. Then that player shuffles.
-   * Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability. You may choose a new target for the copy.) */
+	/* CARD_ID_NEVERENDING_TORMENT	7701
+	Neverending Torment	|4|B|B
+	Sorcery
+	Search target player's library for X cards, where X is the number of cards in your hand, and exile them. Then that player shuffles their library.
+	Epic (For the rest of the game, you can't cast spells. At the beginning of each of your upkeeps, copy this spell except for its epic ability.
+	You may choose a new target for the copy.) */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2620,36 +2479,37 @@ int card_neverending_torment(int player, int card, event_t event){
 }
 
 int card_nightsoil_kami(int player, int card, event_t event){
-  /* Nightsoil Kami	|4|G|G
-   * Creature - Spirit 6/4
-   * Soulshift 5 (When this creature dies, you may return target Spirit card with mana value 5 or less from your graveyard to your hand.) */
+	/* CARD_ID_NIGHTSOIL_KAMI	7702
+	Nightsoil Kami	|4|G|G
+	Creature - Spirit 6/4
+	Soulshift 5 (When this creature dies, you may return target Spirit card with converted mana cost 5 or less from your graveyard to your hand.) */
 
 	return soulshift(player, card, event, 5, 1);
 }
 
-int card_nikko_onna(int player, int card, event_t event)
-{
-  /* Nikko-Onna	|2|W
-   * Creature - Spirit 2/2
-   * When this creature enters, destroy target enchantment.
-   * Whenever you cast a Spirit or Arcane spell, you may return this creature to its owner's hand. */
+int card_nikko_onna(int player, int card, event_t event){
+	/* CARD_ID_NIKKO_ONNA	7703
+	Nikko-Onna	|2|W
+	Creature - Spirit 2/2
+	When ~ enters the battlefield, destroy target enchantment.
+	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    bounce_permanent(player, card);
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		bounce_permanent(player, card);
+	}
 
-  return card_monk_realist(player, card, event);
+	return card_monk_realist(player, card, event);
 }
 
 int card_o_naginata(int player, int card, event_t event){
-  /* O-Naginata	|1
-   * Artifact - Equipment
-   * This Equipment can be attached only to a creature with power 3 or greater.
-   * Equipped creature gets +3/+0 and has trample.
-   * Equip |2 (|2: Attach to target creature you control. Equip only as a sorcery.) */
+	/* CARD_ID_O_NAGINATA	7704
+	O-Naginata	|1
+	Artifact - Equipment
+	~ can be attached only to a creature with power 3 or greater.
+	Equipped creature gets +3/+0 and has trample.
+	Equip |2 (|2: Attach to target creature you control. Equip only as a sorcery.) */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return vanilla_equipment(player, card, event, 2, 3, 0, KEYWORD_TRAMPLE, 0);
@@ -2739,10 +2599,11 @@ int card_oboro_palace_in_the_clouds(int player, int card, event_t event){
 }
 
 int card_oni_of_the_wild_places(int player, int card, event_t event){
-  /* Oni of Wild Places	|5|R
-   * Creature - Demon Spirit 6/5
-   * Haste
-   * At the beginning of your upkeep, return a red creature you control to its owner's hand. */
+	/* CARD_ID_ONI_OF_WILD_PLACES	7710
+	Oni of Wild Places	|5|R
+	Creature - Demon Spirit 6/5
+	Haste
+	At the beginning of your upkeep, return a |Sred creature you control to its owner's hand. */
 
 	haste(player, card, event);
 
@@ -2785,9 +2646,11 @@ int card_oppressive_will(int player, int card, event_t event){
 }
 
 int card_overwhelming_intellect(int player, int card, event_t event){
-  /* Overwhelming Intellect |4|U|U
-   * Instant
-   * Counter target creature spell. Draw cards equal to that spell's converted mana cost. */
+	/*
+	Overwhelming Intellect |4|U|U
+	Instant
+	Counter target creature spell. Draw cards equal to that spell's converted mana cost.
+	*/
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2810,9 +2673,11 @@ int card_overwhelming_intellect(int player, int card, event_t event){
 }
 
 int card_pains_reward(int player, int card, event_t event){
-  /* Pain's Reward	|2|B
-   * Sorcery
-   * Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid. The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards. */
+	/* CARD_ID_PAINS_REWARD	7713
+	Pain's Reward	|2|B
+	Sorcery
+	Each player may bid life. You start the bidding with a bid of any number. In turn order, each player may top the high bid.
+	The bidding ends if the high bid stands. The high bidder loses life equal to the high bid and draws four cards. */
 
 	if(event == EVENT_RESOLVE_SPELL ){
 			int life_bid[2] = {0, 0};
@@ -2889,11 +2754,10 @@ int card_pains_reward(int player, int card, event_t event){
 }
 
 ARCANE(card_path_of_angers_flame){
-  /* Path of Anger's Flame	|2|R
-   * Instant - Arcane
-   * Creatures you control get +2/+0 until end of turn. */
-
-	// Creatures you control get +2/+0 until end of turn.
+	/* CARD_ID_PATH_OF_ANGERS_FLAME	7714
+	Path of Anger's Flame	|2|R
+	Instant - Arcane
+	Creatures you control get +2/+0 until end of turn. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		pump_subtype_until_eot(player, card, player, -1, 2, 0, 0, 0);
@@ -2903,10 +2767,11 @@ ARCANE(card_path_of_angers_flame){
 }
 
 int card_pithing_needle(int player, int card, event_t event){
-  /* Pithing Needle	|1
-   * Artifact
-   * As this artifact enters, choose a card name.
-   * Activated abilities of sources with the chosen name can't be activated unless they're mana abilities. */
+	/* CARD_ID_PITHING_NEEDLE	7715
+	Pithing Needle	|1
+	Artifact
+	As ~ enters the battlefield, choose a card name.
+	Activated abilities of sources with the chosen name can't be activated unless they're mana abilities. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		target_definition_t td;
@@ -2942,30 +2807,37 @@ int card_promise_of_the_bunrei(int player, int card, event_t event){
 }
 
 int card_promised_kannushi(int player, int card, event_t event){
-  /* Promised Kannushi	|G
-   * Creature - Human Druid 1/1
-   * Soulshift 7 (When this creature dies, you may return target Spirit card with mana value 7 or less from your graveyard to your hand.) */
+	/* CARD_ID_PROMISED_KANNUSHI	7719
+	Promised Kannushi	|G
+	Creature - Human Druid 1/1
+	Soulshift 7 (When this creature dies, you may return target Spirit card with converted mana cost 7 or less from your graveyard to your hand.) */
 
 	return soulshift(player, card, event, 7, 1);
 }
 
 int card_raving_oni_slave(int player, int card, event_t event){
-  /* Raving Oni-Slave	|1|B
-   * Creature - Ogre Warrior 3/3
-   * When this creature enters or leaves the battlefield, you lose 3 life if you don't control a Demon. */
+	/* CARD_ID_RAVING_ONI_SLAVE	7722
+	Raving Oni-Slave	|1|B
+	Creature - Ogre Warrior 3/3
+	When ~ enters the battlefield or leaves the battlefield, you lose 3 life if you don't control a Demon. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 	leaves_play(player, card, event, 1, 1);
-	if ((event == EVENT_ETB_ABILITY || event == EVENT_LEAVES_PLAY_ABILITY) && !check_battlefield_for_subtype(player, TYPE_PERMANENT, SUBTYPE_DEMON)){
-		lose_life(player, 3);
+
+	if( event == EVENT_ETB_ABILITY || event == EVENT_LEAVES_PLAY_ABILITY ){
+		if( ! check_battlefield_for_subtype(player, TYPE_PERMANENT, SUBTYPE_DEMON) ){
+			lose_life(player, 3);
+		}
 	}
+
 	return 0;
 }
 
 int card_razorjaw_oni(int player, int card, event_t event){
-  /* Razorjaw Oni	|3|B
-   * Creature - Demon Spirit 4/5
-   * Black creatures can't block. */
+	/* CARD_ID_RAZORJAW_ONI	7723
+	Razorjaw Oni	|3|B
+	Creature - Demon Spirit 4/5
+	|SBlack creatures can't block. */
 
 	if( event == EVENT_BLOCK_LEGALITY && ! is_humiliated(player, card, AL_STATIC) ){
 		if( get_color(affected_card_controller, affected_card) & get_sleighted_color_test(player, card, COLOR_TEST_BLACK) ){
@@ -2977,31 +2849,33 @@ int card_razorjaw_oni(int player, int card, event_t event){
 }
 
 int card_reki_the_history_of_kamigawa(int player, int card, event_t event){
-  /* Reki, the History of Kamigawa	|2|G
-   * Legendary Creature - Human Shaman 1/2
-   * Whenever you cast a legendary spell, draw a card. */
+	/* CARD_ID_REKI_THE_HISTORY_OF_KAMIGAWA	7724
+	Reki, the History of Kamigawa	|2|G
+	Legendary Creature - Human Shaman 1/2
+	Whenever you cast a legendary spell, draw a card. */
 
 	check_legend_rule(player, card, event);
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card)){
+
+	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
 		test.subtype = SUBTYPE_LEGEND;
-		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_NONE, &test, player, card);
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);	
 	}
-	if (event == EVENT_SPA){
+
+	if( event == EVENT_SP_ABILITY ) 
 		draw_cards(player, 1);
-	}
+	
 	return 0;
 }
 
 ARCANE(card_rending_vines){
-  /* Rending Vines	|1|G|G
-   * Instant - Arcane
-   * Destroy target artifact or enchantment if its mana value is less than or equal to the number of cards in your hand.
-   * Draw a card. */
+	/* CARD_ID_RENDING_VINES	7725
+	Rending Vines	|1|G|G
+	Instant - Arcane
+	Destroy target artifact or enchantment if its converted mana cost is less than or equal to the number of cards in your hand.
+	Draw a card. */
 
-	// Destroy target artifact or enchantment if its converted mana cost is less than or equal to the number of cards in your hand.
-	// Draw a card.
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -3037,9 +2911,10 @@ ARCANE(card_rending_vines){
 
 int card_reverence(int player, int card, event_t event)
 {
-  /* Reverence	|2|W|W
-   * Enchantment
-   * Creatures with power 2 or less can't attack you. */
+	/* CARD_ID_REVERENCE	7726
+	Reverence	|2|W|W
+	Enchantment
+	Creatures with power 2 or less can't attack you. */
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( event == EVENT_ATTACK_LEGALITY && affected_card_controller != player &&
@@ -3053,9 +2928,10 @@ int card_reverence(int player, int card, event_t event)
 }
 
 int card_rune_tails_essence(int player, int card, event_t event){
-  /* Rune-Tail's Essence	""
-   * Legendary Enchantment
-   * Prevent all damage that would be dealt to creatures you control. */
+	/* CARD_ID_RUNE_TAILS_ESSENCE	7729
+	Rune-Tail's Essence	|2|W(null-expansion)
+	Legendary Enchantment
+	Prevent all damage that would be dealt to creatures you control. */
 
 	check_legend_rule(player, card, event);
 
@@ -3076,9 +2952,14 @@ int card_rune_tails_essence(int player, int card, event_t event){
 }
 
 int card_rune_tail_kitsune_ascendant(int player, int card, event_t event){
-  /* Rune-Tail, Kitsune Ascendant	|2|W
-   * Legendary Creature - Fox Monk 2/2
-   * When you have 30 or more life, flip Rune-Tail. */
+	/* CARD_ID_RUNE_TAIL_KITSUNE_ASCENDANT	7728
+	Rune-Tail, Kitsune Ascendant	|2|W
+	Legendary Creature - Fox Monk 2/2
+	When you have 30 or more life, flip ~.
+	--FLIP--
+	~'s Essence
+	Legendary Enchantment
+	Prevent all damage that would be dealt to creatures you control. */
 
 	check_legend_rule(player, card, event);
 
@@ -3119,7 +3000,8 @@ int card_sakashima_the_impostor(int player, int card, event_t event)
 {
 	/* Sakashima the Impostor	|2|U|U	0x20064a7
 	 * Legendary Creature - Human Rogue 3/1
-	 * You may have ~ enter the battlefield as a copy of any creature on the battlefield, except its name is ~, it's legendary in addition to its other types, and it has "|2|U|U: Return this creature to its owner's hand at the beginning of the next end step." */
+	 * You may have ~ enter the battlefield as a copy of any creature on the battlefield, except its name is ~,
+	   it's legendary in addition to its other types, and it has "|2|U|U: Return this creature to its owner's hand at the beginning of the next end step." */
   check_legend_rule(player, card, event);
 
   if (enters_the_battlefield_as_copy_of_any_creature(player, card, event))
@@ -3133,9 +3015,10 @@ int card_sakashima_the_impostor(int player, int card, event_t event)
 
 int card_sakura_tribe_scout(int player, int card, event_t event)
 {
-  /* Sakura-Tribe Scout	|G
-   * Creature - Snake Shaman Scout 1/1
-   * |T: You may put a land card from your hand onto the battlefield. */
+	/* CARD_ID_SAKURA_TRIBE_SCOUT	7732
+	Sakura-Tribe Scout	|G
+	Creature - Snake Shaman Scout 1/1
+	|T: You may put a land card from your hand onto the battlefield. */
 
 	if( event == EVENT_ACTIVATE ){
 		test_definition_t test;
@@ -3176,10 +3059,10 @@ int card_sakura_tribe_scout(int player, int card, event_t event)
 }
 
 int card_sasayas_essence(int player, int card, event_t event){
-/* CARD_ID_SASAYAS_ESSENCE	7734
-Sasaya's Essence	|1|G|G
-Legendary Enchantment
-Whenever a land you control is tapped for mana, for each other land you control with the same name, add one mana to your mana pool of any type that land produced.*/
+	/* CARD_ID_SASAYAS_ESSENCE	7734
+	Sasaya's Essence	|1|G|G
+	Legendary Enchantment
+	Whenever a land you control is tapped for mana, for each other land you control with the same name, add one mana to your mana pool of any type that land produced.*/
 
 	check_legend_rule(player, card, event);
 
@@ -3243,10 +3126,16 @@ Whenever a land you control is tapped for mana, for each other land you control 
 }
 
 int card_sasaya_orochi_ascendant(int player, int card, event_t event){
-  /* Sasaya, Orochi Ascendant |1|G|G
-   * Legendary Creature — Snake Monk 2/3
-   * Reveal your hand: If you have seven or more land cards in your hand, flip Sasaya, Orochi Ascendant. */
-
+	/*
+	CARD_ID_SASAYA_OROCHI_ASCENDANT	7733
+	Sasaya, Orochi Ascendant	|1|G|G
+	Legendary Creature - Snake Monk 2/3
+	Reveal your hand: If you have seven or more land cards in your hand, flip ~.
+	--FLIP--
+	~'s Essence
+	Legendary Enchantment
+	Whenever a land you control is tapped for mana, add an additional one mana of any type that land produced for each other land you control with the same name as it.
+	*/
 	check_legend_rule(player, card, event);
 
 	double_faced_card(player, card, event);
@@ -3299,10 +3188,10 @@ int card_seed_the_land(int player, int card, event_t event){
 }
 
 int card_seek_the_horizon(int player, int card, event_t event){
-/* CARD_ID_SEEK_THE_HORIZON	7738
-Seek the Horizon	|3|G
-Sorcery
-Search your library for up to three basic land cards, reveal them, and put them into your hand. Then shuffle your library. */
+	/* CARD_ID_SEEK_THE_HORIZON	7738
+	Seek the Horizon	|3|G
+	Sorcery
+	Search your library for up to three basic land cards, reveal them, and put them into your hand. Then shuffle your library. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (count_deck(player) >= 20 ? 48 : -48);
@@ -3322,12 +3211,12 @@ Search your library for up to three basic land cards, reveal them, and put them 
 }
 
 int card_sekki_seasons_guide(int player, int card, event_t event){
-/* Sekki, Seasons' Guide	|5|G|G|G
- * Legendary Creature - Spirit 0/0
- * ~ enters the battlefield with eight +1/+1 counters on it.
- * If damage would be dealt to Sekki, prevent that damage, remove that many +1/+1 counters from Sekki, and put that many
- *		1/1 colorless Spirit creature tokens onto the battlefield.
- * Sacrifice eight Spirits: Return Sekki from your graveyard to the battlefield. */
+	/* CARD_ID_SEKKI_SEASONS_GUIDE	7739
+	Sekki, Seasons' Guide	|5|G|G|G
+	Legendary Creature - Spirit 0/0
+	~ enters the battlefield with eight +1/+1 counters on it.
+	If damage would be dealt to ~, prevent that damage, remove that many +1/+1 counters from ~, and create that many 1/1 colorless Spirit creature tokens.
+	Sacrifice eight Spirits: Return ~ from your graveyard to the battlefield. */
 
 	enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, 8);
 
@@ -3372,7 +3261,7 @@ int card_sekki_seasons_guide(int player, int card, event_t event){
 				damage->info_slot > 0 && count_1_1_counters(player, card) > 0 ){
 				int amount = MIN(damage->info_slot, count_1_1_counters(player, card));
 				prevent_damage(affected_card_controller, affected_card, amount);
-				remove_counters(player, card, player, card, COUNTER_P1_P1, amount);
+				remove_1_1_counters(player, card, player, card, amount);
 				generate_tokens_by_id(player, card, CARD_ID_SPIRIT, amount);
 			}
 		}
@@ -3418,10 +3307,10 @@ int card_shinen_of_lifes_roar(int player, int card, event_t event){
 }
 
 int card_sink_into_takenuma(int player, int card, event_t event){
-/* CARD_ID_SINK_INTO_TAKENUMA	7747
-Sink into Takenuma	|3|B
-Sorcery - Arcane
-Sweep - Return any number of |H1Swamps you control to their owner's hand. Target player discards a card for each |H2Swamp returned this way. */
+	/* CARD_ID_SINK_INTO_TAKENUMA	7747
+	Sink into Takenuma	|3|B
+	Sorcery - Arcane
+	Sweep - Return any number of |H1Swamps you control to their owner's hand. Target player discards a card for each |H2Swamp returned this way. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -3449,11 +3338,11 @@ Sweep - Return any number of |H1Swamps you control to their owner's hand. Target
 }
 
 int card_skull_collector(int player, int card, event_t event){
-/* CARD_ID_SKULL_COLLECTOR	7748
-Skull Collector	|1|B|B
-Creature - Ogre Warrior 3/3
-At the beginning of your upkeep, return a |Sblack creature you control to its owner's hand.
-|1|B: Regenerate ~. */
+	/* CARD_ID_SKULL_COLLECTOR	7748
+	Skull Collector	|1|B|B
+	Creature - Ogre Warrior 3/3
+	At the beginning of your upkeep, return a |Sblack creature you control to its owner's hand.
+	|1|B: Regenerate ~. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -3480,117 +3369,84 @@ At the beginning of your upkeep, return a |Sblack creature you control to its ow
 	return regeneration(player, card, event, MANACOST_XB(1, 1));
 }
 
-int card_skyfire_kirin(int player, int card, event_t event)
-{
-  /* CARD_ID_SKYFIRE_KIRIN	7749
-  Skyfire Kirin	|2|R|R
-  Legendary Creature - Kirin Spirit 3/3
-  Flying
-  Whenever you cast a Spirit or Arcane spell, you may gain control of target creature with that
-  spell's converted mana cost until end of turn. */
+int card_skyfire_kirin(int player, int card, event_t event){
+	/* CARD_ID_SKYFIRE_KIRIN	7749
+	Skyfire Kirin	|2|R|R
+	Legendary Creature - Kirin Spirit 3/3
+	Flying
+	Whenever you cast a Spirit or Arcane spell, you may gain control of target creature with that spell's converted mana cost until end of turn. */
 
-  check_legend_rule(player, card, event);
+	check_legend_rule(player, card, event);
 
-  arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
+	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-  if (event == EVENT_SPA)
-  {
-    int cmc = get_cmc(trigger_cause_controller, trigger_cause);
+	if( event == EVENT_SP_ABILITY ){ 
+		int cmc = get_cmc(trigger_cause_controller, trigger_cause);
 
-    target_definition_t td;
-    default_target_definition(player, card, &td, TYPE_CREATURE);
-    td.extra = cmc;
-    td.special = TARGET_SPECIAL_CMC_EQUAL;
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.extra = cmc;
+		td.special = TARGET_SPECIAL_CMC_EQUAL;
 
-    card_instance_t *instance = get_card_instance(player, card);
+		card_instance_t *instance = get_card_instance(player, card);
 
-    if (can_target(&td))
-    {
-      char msg[100];
-      scnprintf(msg, 100, "Select target creature with CMC %d.", cmc);
-      if (new_pick_target(&td, msg, 0, GS_LITERAL_PROMPT))
-      {
-        gain_control_until_eot(player, card, instance->targets[0].player,
-                               instance->targets[0].card);
-      }
-      instance->number_of_targets = 0;
-    }
-  }
+		if( can_target(&td) ){
+			char msg[100];
+			scnprintf(msg, 100, "Select target creature with CMC %d.", cmc);
+			if( new_pick_target(&td, msg, 0, GS_LITERAL_PROMPT) ){
+				gain_control_until_eot(player, card, instance->targets[0].player, instance->targets[0].card);
+			}
+			instance->number_of_targets = 0;
+		}
+	}
 
-  return 0;
+	return 0;
 }
 
-int card_soramaro_first_to_dream(int player, int card, event_t event)
-{
-  /* Soramaro, First to Dream	|4|U|U
-   * Legendary Creature - Spirit 100/100
-   * Flying
-   * ~'s power and toughness are each equal to the number of cards in your hand.
-   * |4, Return a land you control to its owner's hand: Draw a card. */
+int card_soramaro_first_to_dream(int player, int card, event_t event){
+	/* Soramaro, First to Dream	|4|U|U
+	 * Legendary Creature - Spirit 100/100
+	 * Flying
+	 * ~'s power and toughness are each equal to the number of cards in your hand.
+	 * |4, Return a land you control to its owner's hand: Draw a card. */
 
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
+	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		set_characteristic_pt(hand_count[player]);
+	}
 
-  if ((uint32_t)(event - EVENT_POWER) < 2)
-  {
-    if (((card == affected_card) && (affected_card_controller == player)) && (player != -1))
-    {
-      set_characteristic_pt(hand_count[player]);
-    }
-  }
-  else
-  {
-    if ((event == EVENT_CAN_ACTIVATE) || (event == EVENT_ACTIVATE))
-    {
-      default_target_definition(player, card, &td, 1);
-      td.preferred_controller = player;
-      td.allowed_controller = player;
-      td.illegal_abilities = 0;
-      instance = get_card_instance(player, card);
-      if (event == EVENT_CAN_ACTIVATE)
-      {
-        result = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 4, 4, 0, 0, 0, 0, 0, 0,
-                                           &td, NULL);
-        return result;
-      }
-      if (event == EVENT_ACTIVATE)
-      {
-        if ((1 - player == current_turn) && (0x17 < current_phase))
-        {
-          result = count_subtype(player, 1, -1);
-          ai_modifier = ai_modifier + result * 8;
-        }
-        generic_activated_ability(player, card, EVENT_ACTIVATE, 6, 4, 0, 0, 0, 0, 0, 0, &td,
-                                  "Select a land you control.");
-        if (spell_fizzled == 1)
-        {
-          return 0;
-        }
-        bounce_permanent(instance->targets[0].player, instance->targets[0].card);
-        instance->number_of_targets = '\0';
-        return 0;
-      }
-    }
-    else
-    {
-      if ((event != EVENT_RESOLVE_ACTIVATION) && (event != EVENT_CLEANUP))
-      {
-        return 0;
-      }
-      default_target_definition(player, card, &td, 1);
-      td.preferred_controller = player;
-      td.allowed_controller = player;
-      td.illegal_abilities = 0;
-      get_card_instance(player, card);
-    }
-    if (event == EVENT_RESOLVE_ACTIVATION)
-    {
-      draw_cards(player, 1);
-      return 0;
-    }
-  }
-  return 0;
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_LAND );
+	td.preferred_controller = player;
+	td.allowed_controller = player;
+	td.illegal_abilities = 0;
+
+	card_instance_t *instance= get_card_instance(player, card);
+
+	if( event == EVENT_CAN_ACTIVATE ){
+		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(4), 0, &td, NULL);
+	}
+
+	if( event == EVENT_ACTIVATE ){
+		if( current_turn == 1-player && current_phase >= PHASE_AFTER_BLOCKING ){
+			ai_modifier += (count_subtype(player, TYPE_LAND, -1) * 8);
+		}
+		generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(4), 0,
+									&td, "Select a land you control.");
+		if( spell_fizzled != 1 ){
+			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
+			instance->number_of_targets = 0;
+		}
+	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		draw_cards(player, 1);
+	}
+
+	return 0;
 }
 
 ARCANE_WITH_SPLICE(card_spiritual_visit, MANACOST_W(1)){
@@ -3609,10 +3465,10 @@ ARCANE_WITH_SPLICE(card_spiritual_visit, MANACOST_W(1)){
 // stampeding serow --> stampeding wildebeest
 
 ARCANE(card_sunder_from_within){
-/* CARD_ID_SUNDER_FROM_WITHIN	7757
-Sunder from Within	|2|R|R
-Sorcery - Arcane
-Destroy target artifact or land. */
+	/* CARD_ID_SUNDER_FROM_WITHIN	7757
+	Sunder from Within	|2|R|R
+	Sorcery - Arcane
+	Destroy target artifact or land. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -3631,10 +3487,10 @@ Destroy target artifact or land. */
 }
 
 int card_thoughts_of_ruin(int player, int card, event_t event){
-/* CARD_ID_THOUGHTS_OF_RUIN	7758
-Thoughts of Ruin	|2|R|R
-Sorcery
-Each player sacrifices a land for each card in your hand. */
+	/* CARD_ID_THOUGHTS_OF_RUIN	7758
+	Thoughts of Ruin	|2|R|R
+	Sorcery
+	Each player sacrifices a land for each card in your hand. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
@@ -3649,21 +3505,22 @@ Each player sacrifices a land for each card in your hand. */
 }
 
 int card_urami(int player, int card, event_t event){
-/* CARD_ID_URAMI	17504
-Urami	""(token)
-Legendary Creature - Demon Spirit 5/5
-Flying */
+	/* CARD_ID_URAMI	17504
+	Urami	""(token)
+	Legendary Creature - Demon Spirit 5/5
+	Flying */
 
 	check_legend_rule(player, card, event);
 	return 0;
 }
 
+
 int card_tomb_of_urami(int player, int card, event_t event){
-/* Tomb of Urami	""
- * Legendary Land
- * |T: Add |B to your mana pool. ~ deals 1 damage to you if you don't control an Ogre.
- * |2|B|B, |T, Sacrifice all lands you control: Put a legendary 5/5 |Sblack Demon Spirit creature token with flying named Urami
- *		onto the battlefield. */
+	/* Tomb of Urami	""
+	 * Legendary Land
+	 * |T: Add |B to your mana pool. ~ deals 1 damage to you if you don't control an Ogre.
+	 * |2|B|B, |T, Sacrifice all lands you control: Put a legendary 5/5 |Sblack Demon Spirit creature token with flying named Urami
+	 *		onto the battlefield. */
 
 	check_legend_rule(player, card, event);
 
@@ -3712,7 +3569,7 @@ int card_tomb_of_urami(int player, int card, event_t event){
 			if( spell_fizzled != 1 ){
 				test_definition_t test;
 				default_test_definition(&test, TYPE_LAND);
-				new_manipulate_all(player, card, player, &test, KILL_SACRIFICE);
+				new_manipulate_all(player, card, player, &test, ACT_KILL_SACRIFICE);
 			}
 			else{
 				remove_state(player, card, STATE_TAPPED);
@@ -3730,11 +3587,11 @@ int card_tomb_of_urami(int player, int card, event_t event){
 }
 
 int card_trusted_advisor(int player, int card, event_t event){
-/* CARD_ID_TRUSTED_ADVISOR	7761
-Trusted Advisor	|U
-Creature - Human Advisor 1/2
-Your maximum hand size is increased by two.
-At the beginning of your upkeep, return a |Sblue creature you control to its owner's hand. */
+	/* CARD_ID_TRUSTED_ADVISOR	7761
+	Trusted Advisor	|U
+	Creature - Human Advisor 1/2
+	Your maximum hand size is increased by two.
+	At the beginning of your upkeep, return a |Sblue creature you control to its owner's hand. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -3767,10 +3624,10 @@ At the beginning of your upkeep, return a |Sblue creature you control to its own
 
 int card_twincast(int player, int card, event_t event)
 {
-/* CARD_ID_TWINCAST	1271
-Twincast	|U|U
-Instant
-Copy target instant or sorcery spell. You may choose new targets for the copy. */
+	/* CARD_ID_TWINCAST	1271
+	Twincast	|U|U
+	Instant
+	Copy target instant or sorcery spell. You may choose new targets for the copy. */
 
   int rval = twincast(player, card, event, NULL, NULL);
 
@@ -3809,7 +3666,7 @@ int card_undying_flame(int player, int card, event_t event){
 					count++;
 			}
 			if( found ){
-				show_deck(player, deck, count+1, "Cards revealed by Undying Flame", 0, gs_done_008b40e0 );
+				show_deck(player, deck, count+1, "Cards revealed by Undying Flame", 0, str_Done );
 				dmg = get_cmc_by_id( cards_data[deck[count]].id);
 				while( count > -1 ){
 						rfg_card_in_deck(player, count);
@@ -3859,10 +3716,10 @@ static int wine_of_blood_and_iron_legacy(int player, int card, event_t event){
 }
 
 int card_wine_of_blood_and_iron(int player, int card, event_t event){
-  /* Wine of Blood and Iron |3
-   * Artifact, 3 (3)
-   * {4}: Target creature gets +X/+0 until end of turn, where X is its power. Sacrifice Wine of Blood and Iron at the beginning of
-   * 	the next end step. */
+	/*
+	Wine of Blood and Iron |3
+	Artifact, 3 (3)
+	{4}: Target creature gets +X/+0 until end of turn, where X is its power. Sacrifice ~ at the beginning of the next end step. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -3891,20 +3748,19 @@ int card_wine_of_blood_and_iron(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(4), 0, &td, "TARGET_CREATURE");
 }
 
-int card_yuki_onna(int player, int card, event_t event)
-{
-  /* CARD_ID_YUKI_ONNA	7764
-  Yuki-Onna	|3|R
-  Creature - Spirit 3/1
-  When ~ enters the battlefield, destroy target artifact.
-  Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
+int card_yuki_onna(int player, int card, event_t event){
+	/* CARD_ID_YUKI_ONNA	7764
+	Yuki-Onna	|3|R
+	Creature - Spirit 3/1
+	When ~ enters the battlefield, destroy target artifact.
+	Whenever you cast a Spirit or Arcane spell, you may return ~ to its owner's hand. */
 
-  sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);
+	sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);	
 
-  if (event == EVENT_SPA)
-  {
-    bounce_permanent(player, card);
-  }
+	if( event == EVENT_SP_ABILITY ){ 
+		bounce_permanent(player, card);
+	}
 
-  return card_uktabi_orangutan(player, card, event);
+	return card_uktabi_orangutan(player, card, event);
 }
+

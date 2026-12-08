@@ -31,9 +31,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/invasion.c",
-        "sha256": "01481c7ff0032d9cb5b4491f8c73ff115d644bc367949f79f83386ef3f2f32a1",
         "symbol": "card_blurred_mangoose",
-        "line": 1273
+        "line": 1061
       }
     },
     "Great Sable Stag": {
@@ -67,9 +66,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/zendikar.c",
-        "sha256": "e97877480b7610ffc703f29d79dfc73c0be1d7e130b680627147b6da0c1932f1",
         "symbol": "card_terra_stomper",
-        "line": 1868
+        "line": 1753
       }
     },
     "Scragnoth": {
@@ -103,9 +101,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/zendikar.c",
-        "sha256": "e97877480b7610ffc703f29d79dfc73c0be1d7e130b680627147b6da0c1932f1",
         "symbol": "card_terra_stomper",
-        "line": 1868
+        "line": 1753
       }
     },
     "Terra Stomper": {
@@ -139,9 +136,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/zendikar.c",
-        "sha256": "e97877480b7610ffc703f29d79dfc73c0be1d7e130b680627147b6da0c1932f1",
         "symbol": "card_terra_stomper",
-        "line": 1868
+        "line": 1753
       }
     },
     "Skylasher": {
@@ -177,9 +173,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dragons_maze.c",
-        "sha256": "4bf21d6cfb585130742e5e81bbecc9ccd7e58833d27803352849e9537ea76fa1",
         "symbol": "card_skylasher",
-        "line": 1100
+        "line": 1102
       }
     },
     "Carnage Tyrant": {
@@ -214,9 +209,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/ixalan.c",
-        "sha256": "dec0b8ce6b01ed24f4797a886221752fec13ab0c15bda86ecea2e1c110ae8738",
         "symbol": "card_carnage_tyrant",
-        "line": 2227
+        "line": 1721
       }
     }
   },

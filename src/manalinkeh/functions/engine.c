@@ -200,61 +200,95 @@ void hook_helper_for_startduel(void)
 /* ManalinkEh 2022: 0x26a9b30; original functions/engine.c:1401. */
 void count_mana(void)
 {
-  for (int color = 0; color < 8; ++color)
-  {
-    raw_mana_available[1][color] = 0;
-    raw_mana_available[0][color] = 0;
-    mana_color_override[1][color] = color;
-    mana_color_override[0][color] = color;
-    mana_quantity_override[1][color] = -1;
-    mana_quantity_override[0][color] = -1;
-  }
-  raw_mana_available_hex[0][0] = -1;
-  raw_mana_may_be_spent_as_color[1][0] = -1;
-  raw_mana_may_be_spent_as_color[0][0] = -1;
-  raw_mana_available_hex[1][0] = -1;
-  mana_colors_added[1] = 0;
-  mana_colors_added[0] = 0;
-  multi_mana_transmutation[1][1] = 0;
-  multi_mana_transmutation[0][1] = 0;
-  multi_mana_transmutation[1][0] = 0;
-  multi_mana_transmutation[0][0] = 0;
+	color_t c;
+	for (c = COLOR_COLORLESS; c <= COLOR_ANY; ++c)
+	{
+		//	global_cost_mod[c] = 0;//old variable for card Gloom
+		raw_mana_available[0][c] = raw_mana_available[1][c] = 0;
+		mana_color_override[0][c] = mana_color_override[1][c] = c;
+		mana_quantity_override[0][c] = mana_quantity_override[1][c] = -1;
+	}
+	raw_mana_available_hex[0][0] = raw_mana_available_hex[1][0] = -1;
+	raw_mana_may_be_spent_as_color[0][0] = raw_mana_may_be_spent_as_color[1][0] = -1;
+	mana_colors_added[0] = mana_colors_added[1] = 0;
+	multi_mana_transmutation[0][0] = multi_mana_transmutation[1][0] = multi_mana_transmutation[0][1] = multi_mana_transmutation[1][1] = 0;
 
-  int capacity = active_cards_count[0];
-  if (capacity < active_cards_count[1])
-    capacity = active_cards_count[1];
-  int mana_sources[2][capacity];
-  memset(mana_sources, 0xff, sizeof(mana_sources));
-  int source_counts[2] = {0, 0};
-  for (int player = 0; player < 2; ++player)
-  {
-    remove_special_flags2(player, -1, 0x40);
-    dispatch_event(player, 0, EVENT_MODIFY_MANA_PROD);
-    for (int card = 0; card < active_cards_count[player]; ++card)
-    {
-      card_instance_t *instance = in_play(player, card);
-      if (instance != NULL)
-      {
-        if ((cards_data[instance->internal_card_id].extra_ability & 0x1000) != 0)
-          mana_sources[player][source_counts[player]++] = card;
-        uint16_t csvid = cards_data[instance->internal_card_id].id;
-        if (csvid == CARD_ID_GLOOM || (csvid == CARD_ID_SUNGLASSES_OF_URZA && (instance->state & 0x10) == 0))
-          dispatch_event_to_single_card(player, card, EVENT_COUNT_MANA, -1, -1);
-      }
-      instance = in_hand(player, card);
-      if (instance != NULL)
-      {
-        uint16_t csvid = cards_data[instance->internal_card_id].id;
-        if (csvid == CARD_ID_ELVISH_SPIRIT_GUIDE || csvid == CARD_ID_SIMIAN_SPIRIT_GUIDE)
-          dispatch_event_to_single_card(player, card, EVENT_COUNT_MANA, -1, -1);
-      }
-    }
-    if (is_id_in_grave(player, 0x176c) != 0 && ((uint32_t)player_bits[player] & 0x02000000U) == 0)
-      mana_colors_added[player] |= 0x28;
-  }
-  for (int player = 0; player < 2; ++player)
-    for (int source = 0; source < source_counts[player]; ++source)
-      dispatch_event(player, mana_sources[player][source], EVENT_COUNT_MANA);
+	int player, card, mana_sources[2][MAX(active_cards_count[0], active_cards_count[1])], ms_count_0 = 0, ms_count_1 = 0;
+	memset( mana_sources, -1, sizeof(mana_sources) );
+
+	for (player = 0; player <= 1; ++player)
+	{
+		remove_special_flags2(player, -1, SF2_CONTAMINATION);
+		dispatch_event(player, 0, EVENT_MODIFY_MANA_PROD);
+
+		for (card = 0; card < active_cards_count[player]; ++card)
+		{
+			card_instance_t* inst = in_play(player, card);
+			if ( inst )
+			{
+				if ((cards_data[inst->internal_card_id].extra_ability & EA_MANA_SOURCE) /*&& !(inst->state & STATE_TAPPED)*/)
+				{
+					if( player == 0 ){
+						mana_sources[0][ms_count_0] = card;
+						ms_count_0++;
+					}
+					else{
+						mana_sources[1][ms_count_1] = card;
+						ms_count_1++;
+					}
+				}
+				switch (cards_data[inst->internal_card_id].id)
+				{
+
+					case CARD_ID_SUNGLASSES_OF_URZA:
+						if( !(inst->state & STATE_TAPPED))
+							dispatch_event_to_single_card(player, card, EVENT_COUNT_MANA, -1, -1);
+						break;
+
+					case CARD_ID_GLOOM:
+						dispatch_event_to_single_card(player, card, EVENT_COUNT_MANA, -1, -1);
+						break;
+
+					default: break;
+				}
+			}
+			inst = in_hand(player, card);
+			if (inst)
+			{
+				if (cards_data[inst->internal_card_id].id == CARD_ID_ELVISH_SPIRIT_GUIDE ||
+					cards_data[inst->internal_card_id].id == CARD_ID_SIMIAN_SPIRIT_GUIDE)
+				{
+					dispatch_event_to_single_card(player, card, EVENT_COUNT_MANA, -1, -1);
+				}
+			}
+		}
+
+		if (is_id_in_grave(player, CARD_ID_RIFTSTONE_PORTAL ) && !(player_bits[player] & PB_GY_ABILITIES_DISABLED))
+			mana_colors_added[player] |= COLOR_TEST_GREEN | COLOR_TEST_WHITE;
+	}
+
+	int src;
+	for(src=0;src<ms_count_0;src++)
+		dispatch_event(0, mana_sources[0][src], EVENT_COUNT_MANA);
+	for(src=0;src<ms_count_1;src++)
+		dispatch_event(1, mana_sources[1][src], EVENT_COUNT_MANA);
+
+  // Part of the exe function. No cards still have code_pointer 0x413c80 or 0x422360, so the rest of this does nada; comment it out
+#if 0
+  if (event_flags & EA_FELLWAR_STONE)
+    for (int player = 0; player <= 1; ++player)
+      for (int card = 0; card < active_cards_count[player]; ++card)
+        {
+          card_instance_t* inst = get_card_instance(player, card);
+          if (inst->internal_card_id != -1
+              && (cards_data[inst->internal_card_id].code_pointer == 0x413c80   // asm_card_star_compass()
+                  || cards_data[inst->internal_card_id].code_pointer == 0x422360)       // asm_card_fellwar_stone()
+              && in_play_or_in_play_and_invisible(player, card)
+              && !(inst->state & STATE_TAPPED))
+            dispatch_event_to_single_card(player, card, EVENT_VARIABLE_MANA_SRC, -1, -1);
+        }
+#endif
+	return;
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
@@ -262,27 +296,27 @@ void count_mana(void)
 /* ManalinkEh 2022: 0x26abfd0; original functions/engine.c:2502. */
 void undeclare_attacker(int player, int card)
 {
-  card_instance_t *inst = get_card_instance(player, card);
-  inst->state &= ~STATE_ATTACKING;
-  if (inst->blocking == 0xff)
-    return;
-  inst->blocking = 0xff;
+  card_instance_t* inst = get_card_instance(player, card);
 
-  int band_base = -1;
-  int num_banded = 0;
-  for (int c = 0; c < active_cards_count[player]; ++c)
-  {
-    card_instance_t *banded = in_play(player, c);
-    if (banded && (banded->state & STATE_ATTACKING) && card == (unsigned int)banded->blocking)
+  inst->state &= ~STATE_ATTACKING;
+  if (inst->blocking != 0xFF)
     {
-      banded->blocking = (uint8_t)c;
-      if (band_base == -1)
-        band_base = c;
-      ++num_banded;
+      inst->blocking = 0xFF;
+      int band_base = -1;
+      int num_banded = 0;
+      for (int c = 0; c < active_cards_count[player]; ++c)
+	if ((inst = in_play(player, c)))
+	  if ((inst->state & STATE_ATTACKING)
+	      && inst->blocking == card)
+	    {
+	      if (band_base == -1)
+		band_base = c;
+	      inst->blocking = c;
+	      ++num_banded;
+	    }
+      if (num_banded == 1)	// was a band of two, so the other card is unbanded, not in a band of one
+	get_card_instance(player, band_base)->blocking = 0xFF;
     }
-  }
-  if (num_banded == 1)
-    get_card_instance(player, band_base)->blocking = 0xff;
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
@@ -304,18 +338,26 @@ static int qsort_cardvalue_ascending(const void *lhs, const void *rhs)
 /* ManalinkEh 2022: 0x26adb20; original functions/engine.c:3232. */
 int is_being_cast(int player, int card)
 {
-  card_instance_t *inst = get_card_instance(player, card);
-  if (!inst)
-    return 0;
-  if (inst->internal_card_id == damage_card)
-    return inst->targets[7].player & 2;
-  if (on_stack(player, card))
-    return inst->internal_card_id != activation_card;
-  if (in_hand(player, card))
-    return (land_can_be_played & 0x400000) == 0;
-  if (!in_play(player, card))
-    return 0;
-  return is_what(player, card, 199) == 0;
+	card_instance_t* inst = get_card_instance(player, card);
+	if (!inst)
+		return 0;
+
+	if (inst->internal_card_id == damage_card)	// Source of damage was from a spell that was cast, as determined by this function
+		return (inst->targets[7].player & 2);
+
+	if (on_stack(player, card))
+		return inst->internal_card_id != activation_card;
+
+	if (in_hand(player, card))
+		return !(land_can_be_played & LCBP_ACTIVATING_FROM_HAND);	// Also set for activated abilities from the graveyard in the current implementation
+
+	if (in_play(player, card))
+		return !(is_what(player, card, TYPE_PERMANENT | TYPE_EFFECT));
+
+	if (inst->token_status & STATUS_TRIGGER_CARD)
+		return 0;
+
+	return 0;
 }
 
 #ifndef SHANDALAR
@@ -323,33 +365,39 @@ int is_being_cast(int player, int card)
 STATIC_ASSERT(offsetof(card_data_t, cc) + 1 == 0x2c, spell_cost_x_byte);
 STATIC_ASSERT(offsetof(card_data_t, type) == 0x28, spell_cost_type_byte);
 /* ManalinkEh 2022: 0x26a9420; original functions/engine.c:710. */
-int create_legacy_activate_from_iid(int player, int iid, CardFunction func_ptr, int t_player,
-                                    int t_card)
+int create_legacy_activate_from_iid(int player, int iid, int (*func_ptr)(int, int, event_t), int t_player, int t_card)
 {
-  int card = add_card_to_hand(player, LEGACY_EFFECT_ACTIVATED);
-  if (card != -1)
-  {
-    card_instance_t *legacy = get_card_instance(player, card);
-    --hand_count[player];
-    legacy->state = player == 1 ? 0x1002 : 2;
-    uint8_t color = cards_data[iid].color;
-    legacy->damage_source_player = player;
-    legacy->color = color;
-    legacy->initial_color = color;
-    legacy->card_color = color;
-    legacy->mana_color = color;
-    int csvid = (uint16_t)cards_data[iid].id;
-    legacy->damage_source_card = card;
-    legacy->display_pic_csv_id = csvid;
-    int num_pics = cards_ptr[csvid]->num_pics;
-    legacy->display_pic_num = num_pics > 1 ? internal_rand(num_pics) : 0;
-    legacy->damage_target_player = t_player;
-    legacy->damage_target_card = t_card;
-    if (t_player != -1 && t_card != -1)
-      get_card_instance(t_player, t_card)->regen_status |= 0x1f000000;
-    legacy->info_slot_fn = func_ptr;
-  }
-  return card;
+  int legacy_card = add_card_to_hand(player, LEGACY_EFFECT_ACTIVATED);
+  if (legacy_card == -1)
+	return -1;
+
+  card_instance_t* legacy = get_card_instance(player, legacy_card);
+  legacy->state = (player == 1) ? STATE_IN_PLAY | STATE_OWNED_BY_OPPONENT : STATE_IN_PLAY;
+  --hand_count[player];
+
+  card_data_t* cd = &cards_data[iid];
+  legacy->mana_color = legacy->card_color = legacy->initial_color = legacy->color = cd->color;
+  legacy->damage_source_player = player;
+  legacy->damage_source_card = legacy_card;
+
+  int csvid = cards_data[iid].id;
+
+  legacy->display_pic_csv_id = csvid;
+  int num_pics = cards_ptr[csvid]->num_pics;
+  legacy->display_pic_num = num_pics <= 1 ? 0 : internal_rand(num_pics);
+
+  legacy->damage_target_player = t_player;
+  legacy->damage_target_card = t_card;
+
+  if (t_player != -1 && t_card != -1)
+	{
+	  card_instance_t* attached_to = get_card_instance(t_player, t_card);
+	  attached_to->regen_status |= KEYWORD_RECALC_ALL;
+	}
+
+  legacy->info_slot_fn = func_ptr;
+
+  return legacy_card;
 }
 
 #endif
@@ -619,151 +667,143 @@ int charge_spell_cost(card_data_t *cd, int player, int card)
 /* ManalinkEh 2022: 0x26aa220; original functions/engine.c:1955. */
 int minimum_blockers(int player, int card)
 {
-  if (check_for_special_ability(player, card, 0x80000))
-    return 3;
-  return check_for_special_ability(player, card, 0x10000) != 0 ? 2 : 1;
+	if( check_for_special_ability(player, card, SP_KEYWORD_MINBLOCKERS_3) )
+		return 3;
+	if( check_for_special_ability(player, card, SP_KEYWORD_MENACE) )
+		return 2;
+	return 1;
 }
 
 #endif
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x26aa280; original functions/engine.c:1965. */
-static int is_legal_block_impl2(int blocking_player, int blocking_card, int blocked_player,
-                         int blocked_card, keyword_t abils, int landwalks)
+static int is_legal_block_impl2(int blocking_player, int blocking_card, int blocked_player, int blocked_card, keyword_t abils, int landwalks)
 {
-  card_instance_t *blocking = get_card_instance(blocking_player, blocking_card);
-  if (blocking->internal_card_id < 0)
-    return 0;
-  uint32_t state = blocking->state;
-  if (!(cards_data[blocking->internal_card_id].type & TYPE_CREATURE) && !(state & 0x2000000))
-    return 0;
-  uint32_t illegal_state = 0x800008 | ((card_flags[blocking_player] & CFLAGS_MASAKO) ? 0 : 0x10);
-  if (state & illegal_state)
-    return 0;
-  if (state & 4)
-  {
-    if (!(get_special_abilities_by_instance(blocking) & 8))
-      return 0;
-    state = blocking->state;
-  }
-  if (!(state & 2))
-    return 0;
-  if ((abils & KEYWORD_FLYING) &&
-      !(get_abilities(blocking_player, blocking_card, EVENT_ABILITIES, -1) & 0x420))
-    return 0;
-  if ((abils & KEYWORD_PROT_COLORED) &&
-      (((uint32_t)get_color(blocking_player, blocking_card) << 10) & abils & KEYWORD_PROT_COLORED))
-    return 0;
+  // 0x434f90
+  card_instance_t* blocking_inst = get_card_instance(blocking_player, blocking_card);
+  if (blocking_inst->internal_card_id < 0
+	  || !((cards_data[blocking_inst->internal_card_id].type & TYPE_CREATURE) || (blocking_inst->state & STATE_NONCREATURE_CAN_BLOCK))
+	  || blocking_inst->state & (STATE_OUBLIETTED|STATE_BLOCKING|((card_flags[blocking_player] & CFLAGS_MASAKO) ? 0 : STATE_TAPPED))
+	  || ((blocking_inst->state & STATE_ATTACKING) && !(get_special_abilities_by_instance(blocking_inst) & SP_KEYWORD_VIGILANCE))
+	  || !(blocking_inst->state & STATE_IN_PLAY)
+	  || ((abils & KEYWORD_FLYING) && !(get_abilities(blocking_player, blocking_card, EVENT_ABILITIES, -1) & (KEYWORD_REACH|KEYWORD_FLYING))))
+	return 0;
+
+  if (abils & KEYWORD_PROT_COLORED)
+	{
+	  int colorbits = get_color(blocking_player, blocking_card);
+	  colorbits <<= 10;	// COLOR_TEST_BLACK => KEYWORD_PROT_BLACK
+	  if (colorbits & abils & KEYWORD_PROT_COLORED)
+		return 0;
+	}
   if (abils & KEYWORD_PROT_CREATURES)
+	return 0;
+
+  if (is_what(blocking_player, blocking_card, TYPE_ARTIFACT)
+	  && (abils & KEYWORD_PROT_ARTIFACTS))
+	return 0;
+
+  if (has_protection_from_impl(blocked_player, blocked_card, blocking_player, blocking_card, IPF_BLOCK, abils))
+	return 0;
+
+  if (abils & landwalks & KEYWORD_BASIC_LANDWALK)
+	{
+	  if ((abils & landwalks & KEYWORD_SWAMPWALK) && !(player_bits[blocked_player] & PB_SWAMPWALK_DISABLED))
+		return 0;
+
+	  if ((abils & landwalks & KEYWORD_ISLANDWALK) && !(player_bits[blocked_player] & PB_ISLANDWALK_DISABLED))
+		return 0;
+
+	  if ((abils & landwalks & KEYWORD_FORESTWALK) && !(player_bits[blocked_player] & PB_FORESTWALK_DISABLED))
+		return 0;
+
+	  if ((abils & landwalks & KEYWORD_MOUNTAINWALK) && !(player_bits[blocked_player] & PB_MOUNTAINWALK_DISABLED))
+		return 0;
+
+	  if ((abils & landwalks & KEYWORD_PLAINSWALK) && !(player_bits[blocked_player] & PB_PLAINSWALK_DISABLED))
+		return 0;
+	}
+
+  // Begin additions
+  card_instance_t* blocked_inst = get_card_instance(blocked_player, blocked_card);
+  int sp_keywords_blocked = is_humiliated(blocked_player, blocked_card, AL_KEY) ? 0 : blocked_inst->ext->sp_keywords;
+  int sp_keywords_blocking = is_humiliated(blocking_player, blocking_card, AL_KEY) ? 0 : blocking_inst->ext->sp_keywords;
+
+  if (sp_keywords_blocking & SP_KEYWORD_CANNOT_BLOCK)
+	return 0;
+  if (sp_keywords_blocked & SP_KEYWORD_UNBLOCKABLE)
+	return 0;
+  if ((sp_keywords_blocked & SP_KEYWORD_SHADOW) && !(sp_keywords_blocking & (SP_KEYWORD_SHADOW | SP_KEYWORD_SHADOW_HOSER)))
+	return 0;
+  if (!(sp_keywords_blocked & SP_KEYWORD_SHADOW) && (sp_keywords_blocking & SP_KEYWORD_SHADOW))
+	return 0;
+  if ((sp_keywords_blocked & SP_KEYWORD_HORSEMANSHIP) && !(sp_keywords_blocking & SP_KEYWORD_HORSEMANSHIP))
+	return 0;
+  if ((sp_keywords_blocked & SP_KEYWORD_FEAR)
+	  && !((get_color(blocking_player, blocking_card) & COLOR_TEST_BLACK) || is_what(blocking_player, blocking_card, TYPE_ARTIFACT)))	// Intentionally not sleightable
+	return 0;
+  if ((sp_keywords_blocked & SP_KEYWORD_INTIMIDATE)
+	  && !(has_my_colors(blocking_player, blocking_card, blocked_player, blocked_card) || is_what(blocking_player, blocking_card, TYPE_ARTIFACT)))
+	return 0;
+  if ((sp_keywords_blocked & SP_KEYWORD_SKULK)
+	  && get_power(blocking_player, blocking_card) > get_power(blocked_player, blocked_card))
+	return 0;
+
+  if ((sp_keywords_blocked & SP_KEYWORD_MAXBLOCKERS_1)
+      && ((sp_keywords_blocked & SP_KEYWORD_MENACE) || (sp_keywords_blocked & SP_KEYWORD_MINBLOCKERS_3)))
     return 0;
-  if (is_what(blocking_player, blocking_card, TYPE_ARTIFACT) && (abils & KEYWORD_PROT_ARTIFACTS))
-    return 0;
-  if (has_protection_from_impl(blocked_player, blocked_card, blocking_player, blocking_card,
-                               IPF_BLOCK, abils))
-    return 0;
-  uint32_t walks = abils & landwalks;
-  if (walks & KEYWORD_BASIC_LANDWALK)
-  {
-    if ((walks & KEYWORD_SWAMPWALK) && !(player_bits[blocked_player] & 0x400))
-      return 0;
-    if ((walks & KEYWORD_ISLANDWALK) && !(player_bits[blocked_player] & 0x800))
-      return 0;
-    if ((walks & KEYWORD_FORESTWALK) && !(player_bits[blocked_player] & 0x1000))
-      return 0;
-    if ((walks & KEYWORD_MOUNTAINWALK) && !(player_bits[blocked_player] & 0x2000))
-      return 0;
-    if ((walks & KEYWORD_PLAINSWALK) && !(player_bits[blocked_player] & 0x4000))
-      return 0;
-  }
-  card_instance_t *blocked = get_card_instance(blocked_player, blocked_card);
-  uint32_t blocked_sp = is_humiliated(blocked_player, blocked_card, AL_KEY)
-                            ? 0
-                            : blocked->ext->sp_keywords;
-  uint32_t blocking_sp = is_humiliated(blocking_player, blocking_card, AL_KEY)
-                             ? 0
-                             : blocking->ext->sp_keywords;
-  if (blocking_sp & 0x20)
-    return 0;
-  if (blocked_sp & 0x10)
-    return 0;
-  if (blocked_sp & 0x100)
-  {
-    if (!(blocking_sp & 0x8000100))
-      return 0;
-  }
-  else if (blocking_sp & 0x100)
-    return 0;
-  if ((blocked_sp & 0x40000000) && !(blocking_sp & 0x40000000))
-    return 0;
-  if ((blocked_sp & 1) && !(get_color(blocking_player, blocking_card) & 2) &&
-      !is_what(blocking_player, blocking_card, TYPE_ARTIFACT))
-    return 0;
-  if ((blocked_sp & 0x2000000) &&
-      !has_my_colors(blocking_player, blocking_card, blocked_player, blocked_card) &&
-      !is_what(blocking_player, blocking_card, TYPE_ARTIFACT))
-    return 0;
-  if (blocked_sp & 0x20000)
-  {
-    int blocking_power = get_power(blocking_player, blocking_card);
-    int blocked_power = get_power(blocked_player, blocked_card);
-    if (blocked_power < blocking_power)
-      return 0;
-  }
-  if (blocked_sp & 0x200000)
-  {
-    if (blocked_sp & 0x90000)
-      return 0;
-    if (dispatch_event_with_attacker(blocking_player, blocking_card, EVENT_BLOCK_LEGALITY,
-                                     blocked_player, blocked_card) < 1)
-      return -1;
-    return 0;
-  }
-  if (dispatch_event_with_attacker(blocking_player, blocking_card, EVENT_BLOCK_LEGALITY,
-                                   blocked_player, blocked_card) < 1)
-    return minimum_blockers(blocked_player, blocked_card);
-  return 0;
+  // End additions
+
+  int result = dispatch_event_with_attacker(blocking_player, blocking_card, EVENT_BLOCK_LEGALITY, blocked_player, blocked_card);
+
+  if (result > 0)
+	return 0;
+
+  if (sp_keywords_blocked & SP_KEYWORD_MAXBLOCKERS_1)
+	return -1;
+  else
+	return minimum_blockers(blocked_player, blocked_card);
 }
 
 #endif
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x26ab5a0; original functions/engine.c:2053. */
-int is_legal_block_impl(int blocking_player, int blocking_card, int blocked_player,
-                             int blocked_card, keyword_t abils, int ignored_previously_landwalks)
+int is_legal_block_impl(int blocking_player, int blocking_card, int blocked_player, int blocked_card,
+		    keyword_t abils, int ignored_previously_landwalks)
 {
-  int min_blk = is_legal_block_impl2(blocking_player, blocking_card, blocked_player, blocked_card,
-                                     abils, ignored_previously_landwalks);
-  if ((uint32_t)min_blk > 1)
-  {
-    if (min_blk < 2)
+  int min_blk = is_legal_block_impl2(blocking_player, blocking_card, blocked_player, blocked_card, abils, ignored_previously_landwalks);
+  if (min_blk == 0 || min_blk == 1)
+    return min_blk;
+
+  card_instance_t* blocking_inst;
+  if (min_blk > 1)
     {
-      for (int c = 0; c < active_cards_count[blocking_player]; ++c)
-      {
-        if (c == blocking_card)
-          continue;
-        card_instance_t *inst = in_play(blocking_player, c);
-        if (inst && inst->blocking == (uint32_t)blocked_card)
-          return 0;
-      }
+      // attacker with menace/min-blockers-3, otherwise blockable
+      int c, total_blockers = 1;
+      for (c = 0; c < active_cards_count[blocking_player]; ++c)
+	if (c != blocking_card
+	    && (blocking_inst = in_play(blocking_player, c))
+	    && (blocking_inst->blocking == blocked_card
+		|| is_legal_block_impl2(blocking_player, c, blocked_player, blocked_card, abils, ignored_previously_landwalks))
+	    && ++total_blockers >= min_blk)
+	  return 1;
+
+      return 0;
+    }
+  else
+    {
+      // attacker with max-blockers-1, otherwise blockable
+	  int c;
+      for (c = 0; c < active_cards_count[blocking_player]; ++c)
+	if (c != blocking_card
+	    && (blocking_inst = in_play(blocking_player, c))
+	    && blocking_inst->blocking == blocked_card)
+	  return 0;
+
       return 1;
     }
-    int total_blockers = 1;
-    for (int c = 0; c < active_cards_count[blocking_player]; ++c)
-    {
-      if (c == blocking_card)
-        continue;
-      card_instance_t *inst = in_play(blocking_player, c);
-      if (inst && (inst->blocking == (uint32_t)blocked_card ||
-                   is_legal_block_impl2(blocking_player, c, blocked_player, blocked_card, abils,
-                                        ignored_previously_landwalks)))
-      {
-        if (++total_blockers >= min_blk)
-          return 1;
-      }
-    }
-    return 0;
-  }
-  return min_blk;
 }
 
 #endif
@@ -787,39 +827,35 @@ int is_legal_block(int blocking_player, int blocking_card, int blocked_player,
 /* ManalinkEh 2022: 0x26aa700; original functions/engine.c:2237. */
 static void enforce_minimum_blockers(void)
 {
-  int atk = current_turn, def = 1 - atk;
-  int num_blocking[151] = {0};
-  for (int c = 0; c < active_cards_count[def]; ++c)
-  {
-    card_instance_t *inst = in_play(def, c);
-    if (inst && inst->blocking < 151)
-      ++num_blocking[inst->blocking];
-  }
-  for (unsigned int c = 0; (int)c < active_cards_count[atk]; ++c)
-  {
-    card_instance_t *inst = in_play(atk, c);
-    if (inst && (inst->state & 4) && num_blocking[c] > 0)
-    {
-      int count = num_blocking[c];
-      if (count < minimum_blockers(atk, c) ||
-          (check_for_special_ability(atk, c, 0x200000) && count > 1))
-      {
-        for (int b = 0; b < active_cards_count[def]; ++b)
-        {
-          inst = in_play(def, b);
-          if (inst && inst->blocking == c)
-          {
-            --count;
-            inst->blocking = 255;
-            inst->state &= 0xffff7ff7;
-            num_blocking[c] = count;
-          }
-        }
-        if (count != 0)
-          backtrace_and_abort("functions/engine.c:2266\nnum_blocking[c] == 0");
-      }
-    }
-  }
+  // Enforce minimum blockers
+	int num_blocking[(sizeof(card_ext[0]) / sizeof(card_ext[0][0]) - 1) + 1];
+	memset(num_blocking, 0, sizeof(num_blocking));
+	card_instance_t* inst;
+	int atk = current_turn;
+	int def = 1-atk;
+
+	int b;
+	for (b = 0; b < active_cards_count[def]; ++b)
+		if ((inst = in_play(def, b)) && inst->blocking <= (sizeof(card_ext[0]) / sizeof(card_ext[0][0]) - 1))
+			++num_blocking[inst->blocking];
+
+	int c;
+	for (c = 0; c < active_cards_count[atk]; ++c)
+		if ((inst = in_play(atk, c)) && (inst->state & STATE_ATTACKING)
+			&& num_blocking[c] > 0
+			&& (minimum_blockers(atk, c) > num_blocking[c]
+			|| (check_for_special_ability(atk, c, SP_KEYWORD_MAXBLOCKERS_1)
+			&& num_blocking[c] > 1)))
+		{
+			for (b = 0; b < active_cards_count[def]; ++b)
+				if ((inst = in_play(def, b)) && inst->blocking == c)
+				{
+					inst->blocking = 0xff;
+					inst->state &= ~(STATE_BLOCKING | STATE_UNKNOWN8000);
+					--num_blocking[c];
+				}
+			ASSERT(num_blocking[c] == 0);
+		}
 }
 
 #ifdef MANALINKEH_STATIC
@@ -2936,13 +2972,32 @@ int manalinkeh_finish_announced_spell(int player, int card)
 /* ManalinkEh 2022: 0x26b0480; original functions/engine.c:3905. */
 int is_a_tappable_mana_source(int player, int card)
 {
-  card_instance_t *instance = in_play(player, card);
+  // 0x43a280
+
+#if 0	// Exe version
+  card_instance_t* instance;
+  card_data_t* cd;
+  if (!(instance = in_play(player, card)))
+	return 0;
+  if (!((cd = &cards_data[instance->internal_card_id])->extra_ability & EA_MANA_SOURCE))
+	return 0;
+  if (instance->state & STATE_TAPPED)
+	return 0;
+  if ((instance->state & STATE_SUMMON_SICK) && (cd->type & TYPE_CREATURE))
+	return 0;
+  return 1;
+#else
+  // Begin additions
+  card_instance_t* instance = in_play(player, card);
   if (instance && (cards_data[instance->internal_card_id].extra_ability & EA_MANA_SOURCE))
-  {
-    dispatch_event_with_attacker_to_one_card(player, card, EVENT_CAN_ACTIVATE, 1 - player, -1);
-    return event_rval;
-  }
-  return 0;
+	{
+	  dispatch_event_with_attacker_to_one_card(player, card, EVENT_CAN_ACTIVATE, 1-player, -1);
+	  return event_rval;
+	}
+  else
+	return 0;
+  // End additions
+#endif
 }
 
 #endif
@@ -2951,28 +3006,30 @@ int is_a_tappable_mana_source(int player, int card)
 /* ManalinkEh 2022: 0x26b0500; original functions/engine.c:3959. */
 void force_activation_for_mana(int player, int card, color_test_t colors)
 {
-  if (stack_size < 32)
-    put_card_or_activation_onto_stack_impl(player, card, EVENT_RESOLVE_ACTIVATION, player, 0);
+  put_card_or_activation_onto_stack(player, card, EVENT_RESOLVE_ACTIVATION, player, 0);
   needed_mana_colors = colors;
   tapped_for_mana_color = -1;
   int was_tapped = is_tapped(player, card);
-  event_activate_then_duplicate_into_stack(player, card, EVENT_ACTIVATE, 1 - player, -1);
+  event_activate_then_duplicate_into_stack(player, card, EVENT_ACTIVATE, 1-player, -1);	// Yeah, the one that says "do not call directly".  I'm calling it directly because I'm duplicating the exe function it fixes.
   needed_mana_colors = 0;
   if (cancel == 1)
-  {
-    cancel = 0;
-    obliterate_top_card_of_stack();
-  }
+	{
+	  cancel = 0;
+	  obliterate_top_card_of_stack();
+	}
   else
-  {
-    if (was_tapped || !is_tapped(player, card))
-      dispatch_event(player, card, EVENT_PLAY_ABILITY);
-    else
-    {
-      dispatch_event(player, card, EVENT_TAP_CARD);
-      dispatch_event(player, card, EVENT_TAPPED_TO_PLAY_ABILITY);
-      dispatch_trigger2(player, TRIGGER_TAP_CARD, gs_prompt_specialfephase_7, 1, player, card);
-    }
+	{
+	  if (was_tapped || !is_tapped(player, card))
+		dispatch_event(player, card, EVENT_PLAY_ABILITY);
+	  else
+		{
+		  dispatch_event(player, card, EVENT_TAP_CARD);
+		  dispatch_event(player, card, EVENT_TAPPED_TO_PLAY_ABILITY);
+		  //begin additions
+		  dispatch_trigger2(player, TRIGGER_TAP_CARD, gs_prompt_specialfephase_7, 1, player, card);	// PROMPT_SPECIALFEPHASE[7]
+		  //end additions
+
+		}
     play_sound_effect(WAV_TAP);
     resolve_top_card_on_stack();
     TENTATIVE_reassess_all_cards();
@@ -2985,7 +3042,23 @@ void force_activation_for_mana(int player, int card, color_test_t colors)
 /* ManalinkEh 2022: 0x26b0650; original functions/engine.c:3937. */
 void tap_card_for_mana(int player, int card)
 {
+#if 0	// Exe version
+  needed_mana_colors = COLOR_TEST_ANY_COLORED;
+  tapped_for_mana_color = -1;
+  dispatch_event_with_attacker_to_one_card(player, card, EVENT_ACTIVATE, 1-player, -1);
+  if (cancel == 1)
+	cancel = 0;
+  else
+	{
+	  if (get_card_instance(player, card)->state & STATE_TAPPED)
+		dispatch_event(player, card, EVENT_TAP_CARD);
+	  resolve_damage_cards_and_prevent_damage();
+	  regenerate_or_graveyard_triggers();
+	}
+  needed_mana_colors = 0;
+#else
   force_activation_for_mana(player, card, COLOR_TEST_COLORLESS);
+#endif
 }
 
 #endif
@@ -2999,102 +3072,108 @@ int override_xx;
 /* ManalinkEh 2022: 0x26a8700; original functions/engine.c:8. */
 void count_colors_of_lands_in_play(void)
 {
+  // 0x4725C0
+
+  /* Essentially rewritten, as the exe version was poorly treated by previous injections.  It included such gems as counting Blinking Spirit like a Bayou, and
+   * similarly for about a dozen other random Homelands/Ice Age cards.  It's more reliable to just query the card instead of checking id by id anyway. */
 
   int i;
   for (i = 0; i < 8; ++i)
-  {
-    basiclandtypes_controlled[0][i] = 0;
-    basiclandtypes_controlled[1][i] = 0;
-    landsofcolor_controlled[0][i] = 0;
-    landsofcolor_controlled[1][i] = 0;
-  }
+	{
+	  basiclandtypes_controlled[0][i] = 0;
+	  basiclandtypes_controlled[1][i] = 0;
+	  landsofcolor_controlled[0][i] = 0;
+	  landsofcolor_controlled[1][i] = 0;
+	}
 
   colors_of_lands_in_play[0] = 0;
   colors_of_lands_in_play[1] = 0;
 
   int player, card;
   for (player = 0; player < 2; ++player)
-    for (card = 0; card < active_cards_count[player]; ++card)
-      if (in_play(player, card) && is_what(player, card, TYPE_LAND))
-      {
-        card_instance_t *instance = get_card_instance(player, card);
+	for (card = 0; card < active_cards_count[player]; ++card)
+	  if (in_play(player, card) && is_what(player, card, TYPE_LAND))
+		{
+		  card_instance_t* instance = get_card_instance(player, card);
 
-        int colors = instance->card_color | mana_colors_added[player];
-        int basics;
+		  int colors = instance->card_color | mana_colors_added[player];
+		  int basics;
 
-        ++landsofcolor_controlled[player][COLOR_ANY];
-        ++basiclandtypes_controlled[player][COLOR_ANY];
+		  ++landsofcolor_controlled[player][COLOR_ANY];
+		  ++basiclandtypes_controlled[player][COLOR_ANY];
 
-        if (check_special_flags2(player, card, SF2_PRISMATIC_OMEN))
-        {
-          colors |= COLOR_TEST_ANY_COLORED;
-          basics = COLOR_TEST_ANY_COLORED;
-        }
-        else
-        {
-          basics = 0;
+		  if (check_special_flags2(player, card, SF2_PRISMATIC_OMEN))
+			{
+			  colors |= COLOR_TEST_ANY_COLORED;
+			  basics = COLOR_TEST_ANY_COLORED;
+			}
+		  else
+			{
+			  basics = 0;
 
-          if (has_subtype(player, card, SUBTYPE_SWAMP))
-            basics |= COLOR_TEST_BLACK;
-          if (has_subtype(player, card, SUBTYPE_ISLAND))
-            basics |= COLOR_TEST_BLUE;
-          if (has_subtype(player, card, SUBTYPE_FOREST))
-            basics |= COLOR_TEST_GREEN;
-          if (has_subtype(player, card, SUBTYPE_MOUNTAIN))
-            basics |= COLOR_TEST_RED;
-          if (has_subtype(player, card, SUBTYPE_PLAINS))
-            basics |= COLOR_TEST_WHITE;
+			  if (has_subtype(player, card, SUBTYPE_SWAMP))
+				basics |= COLOR_TEST_BLACK;
+			  if (has_subtype(player, card, SUBTYPE_ISLAND))
+				basics |= COLOR_TEST_BLUE;
+			  if (has_subtype(player, card, SUBTYPE_FOREST))
+				basics |= COLOR_TEST_GREEN;
+			  if (has_subtype(player, card, SUBTYPE_MOUNTAIN))
+				basics |= COLOR_TEST_RED;
+			  if (has_subtype(player, card, SUBTYPE_PLAINS))
+				basics |= COLOR_TEST_WHITE;
 
-          colors |= basics;
-        }
+			  colors |= basics;
+			}
 
-        if (check_special_flags2(player, card, SF2_CONTAMINATION))
-          colors = COLOR_TEST_BLACK;
+		  if (check_special_flags2(player, card, SF2_CONTAMINATION))
+			colors = COLOR_TEST_BLACK;
 
-        if (colors & COLOR_TEST_BLACK)
-          ++landsofcolor_controlled[player][COLOR_BLACK];
-        if (basics & COLOR_TEST_BLACK)
-          ++basiclandtypes_controlled[player][COLOR_BLACK];
+		  if (colors & COLOR_TEST_BLACK)
+			++landsofcolor_controlled[player][COLOR_BLACK];
+		  if (basics & COLOR_TEST_BLACK)
+			++basiclandtypes_controlled[player][COLOR_BLACK];
 
-        if (colors & COLOR_TEST_BLUE)
-          ++landsofcolor_controlled[player][COLOR_BLUE];
-        if (basics & COLOR_TEST_BLUE)
-          ++basiclandtypes_controlled[player][COLOR_BLUE];
+		  if (colors & COLOR_TEST_BLUE)
+			++landsofcolor_controlled[player][COLOR_BLUE];
+		  if (basics & COLOR_TEST_BLUE)
+			++basiclandtypes_controlled[player][COLOR_BLUE];
 
-        if (colors & COLOR_TEST_GREEN)
-          ++landsofcolor_controlled[player][COLOR_GREEN];
-        if (basics & COLOR_TEST_GREEN)
-          ++basiclandtypes_controlled[player][COLOR_GREEN];
+		  if (colors & COLOR_TEST_GREEN)
+			++landsofcolor_controlled[player][COLOR_GREEN];
+		  if (basics & COLOR_TEST_GREEN)
+			++basiclandtypes_controlled[player][COLOR_GREEN];
 
-        if (colors & COLOR_TEST_RED)
-          ++landsofcolor_controlled[player][COLOR_RED];
-        if (basics & COLOR_TEST_RED)
-          ++basiclandtypes_controlled[player][COLOR_RED];
+		  if (colors & COLOR_TEST_RED)
+			++landsofcolor_controlled[player][COLOR_RED];
+		  if (basics & COLOR_TEST_RED)
+			++basiclandtypes_controlled[player][COLOR_RED];
 
-        if (colors & COLOR_TEST_WHITE)
-          ++landsofcolor_controlled[player][COLOR_WHITE];
-        if (basics & COLOR_TEST_WHITE)
-          ++basiclandtypes_controlled[player][COLOR_WHITE];
+		  if (colors & COLOR_TEST_WHITE)
+			++landsofcolor_controlled[player][COLOR_WHITE];
+		  if (basics & COLOR_TEST_WHITE)
+			++basiclandtypes_controlled[player][COLOR_WHITE];
 
-        if (colors & COLOR_TEST_ARTIFACT)
-          ++landsofcolor_controlled[player][COLOR_ARTIFACT];
+		  if (colors & COLOR_TEST_ARTIFACT)
+			++landsofcolor_controlled[player][COLOR_ARTIFACT];
 
-        if (!(colors & (COLOR_TEST_ANY_COLORED | COLOR_TEST_ARTIFACT)))
-          ++landsofcolor_controlled[player][COLOR_COLORLESS];
+		  if (!(colors & (COLOR_TEST_ANY_COLORED | COLOR_TEST_ARTIFACT)))
+			++landsofcolor_controlled[player][COLOR_COLORLESS];
 
-        if (!(basics & COLOR_TEST_ANY_COLORED))
-          ++basiclandtypes_controlled[player][COLOR_COLORLESS];
+		  if (!(basics & COLOR_TEST_ANY_COLORED))
+			++basiclandtypes_controlled[player][COLOR_COLORLESS];
 
-        colors_of_lands_in_play[player] |= colors;
-      }
+		  colors_of_lands_in_play[player] |= colors;
+		}
 
   colors_of_lands_in_play[0] &= COLOR_TEST_ANY_COLORED;
   colors_of_lands_in_play[1] &= COLOR_TEST_ANY_COLORED;
 
-  if ((player_bits[current_turn] & PB_COUNT_TOTAL_PLAYABLE_LANDS) &&
-      (land_can_be_played & LCBP_LAND_HAS_BEEN_PLAYED) &&
-      lands_played < total_playable_lands(current_turn))
-    land_can_be_played &= ~LCBP_LAND_HAS_BEEN_PLAYED;
+  /* This is called both from recalculate_all_cards_in_play() and from reassess_all_cards(); in the latter, it's before the checks for whether cards are
+   * playable.  So this is a handy spot to check this, less wasteful than doing so continuously, and always gets done in time. */
+  if ((player_bits[current_turn] & PB_COUNT_TOTAL_PLAYABLE_LANDS)
+	  && (land_can_be_played & LCBP_LAND_HAS_BEEN_PLAYED)
+	  && lands_played < total_playable_lands(current_turn))
+	land_can_be_played &= ~LCBP_LAND_HAS_BEEN_PLAYED;
 }
 
 #endif
@@ -3103,45 +3182,50 @@ void count_colors_of_lands_in_play(void)
 /* ManalinkEh 2022: 0x26a9e40; original functions/engine.c:120. */
 void recalculate_all_cards_in_play(void)
 {
-  memset(card_counts, 0, sizeof(card_counts));
-  player_bits[0] &= 0xf0c0000fu;
-  player_bits[1] &= 0xf0c0000fu;
-  memset(card_flags, 0, sizeof(card_flags));
-  memset(add_to_die_rolls, 0, sizeof(add_to_die_rolls));
-  memset(roll_extra_dice, 0, sizeof(roll_extra_dice));
+  // Original at 0x4351C0
 
-  for (int i = 0; i < 15; ++i)
-  {
-    added_subtypes_not_in_play[1][i].subtype = SUBTYPE_INVALID;
-    added_subtypes_not_in_play[0][i].subtype = SUBTYPE_INVALID;
-    added_subtypes_not_in_play[1][i].added_forced = 0;
-    added_subtypes_not_in_play[0][i].added_forced = 0;
+  player_bits[0] &= ~PB_RESET_ON_RECALC_MASK;
+  player_bits[1] &= ~PB_RESET_ON_RECALC_MASK;
+
+  int disabling_mask = PB_HAND_ABILITIES_DISABLED | PB_GY_ABILITIES_DISABLED;
+
+  memset(card_counts, 0, sizeof(card_counts));
+  card_flags[0] = card_flags[1] = 0;
+  add_to_die_rolls[0] = add_to_die_rolls[1] = 0;
+  roll_extra_dice[0] = roll_extra_dice[1] = 0;
+  int i;
+  for(i=0;i<15;i++){
+	  added_subtypes_not_in_play[0][i].subtype = added_subtypes_not_in_play[1][i].subtype = SUBTYPE_INVALID;
+	  added_subtypes_not_in_play[0][i].added_forced = added_subtypes_not_in_play[1][i].added_forced = 0;
   }
+
+  player_bits[0] &= ~disabling_mask;
+  player_bits[1] &= ~disabling_mask;
 
   minimize_nondraining_mana();
 
   int p, c;
 
   for (p = 0; p < 2; ++p)
-  {
-    card_instance_t *instance = get_card_instance(p, 0);
-    for (c = 0; c < active_cards_count[p]; ++c, ++instance)
-    {
-      if (instance->internal_card_id == -1)
-        continue;
-      if ((instance->state & (STATE_OUBLIETTED | STATE_IN_PLAY)) != STATE_IN_PLAY)
-      {
-        reset_subtypes_from_instance(instance, instance->internal_card_id);
-        continue;
-      }
-      instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
-      get_abilities(p, c, EVENT_CHANGE_TYPE, -1);
-      instance->regen_status |= KEYWORD_RECALC_SET_COLOR | KEYWORD_RECALC_ABILITIES |
-                                KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS;
-      get_abilities(p, c, EVENT_SET_COLOR, -1);
-      get_abilities(p, c, EVENT_ABILITIES, -1);
-    }
-  }
+	{
+	  card_instance_t* instance = get_card_instance(p, 0);
+	  for (c = 0; c < active_cards_count[p]; ++c, ++instance)
+		if (instance->internal_card_id != -1)
+		{
+		  if ((instance->state & (STATE_OUBLIETTED|STATE_IN_PLAY)) == STATE_IN_PLAY)	// These two (almost) equivalent to in_play(), which also excludes cards with STATE_INVISIBLE set
+			{
+			  // Original order here: regen status gets all five recalc flags; SET_COLOR; CHANGE_TYPE.  Abilities not forced to recalc.
+			  instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
+			  get_abilities(p, c, EVENT_CHANGE_TYPE, -1);
+			  instance->regen_status |= KEYWORD_RECALC_SET_COLOR|KEYWORD_RECALC_ABILITIES|KEYWORD_RECALC_POWER|KEYWORD_RECALC_TOUGHNESS;
+			  get_abilities(p, c, EVENT_SET_COLOR, -1);
+			  get_abilities(p, c, EVENT_ABILITIES, -1);
+			}
+		  else{
+			  reset_subtypes(instance, instance->internal_card_id);
+		  }
+		}
+	}
 
   count_colors_of_lands_in_play();
 
@@ -3150,44 +3234,45 @@ void recalculate_all_cards_in_play(void)
   player_bits[0] &= ~PB_HAND_REVEALED;
   player_bits[1] &= ~PB_HAND_REVEALED;
 
-  card_instance_t *instance;
+  card_instance_t* instance;
   for (p = 0; p < 2; ++p)
-    for (c = 0; c < active_cards_count[p]; ++c)
-      if ((instance = in_play(p, c)))
-      {
-        if (is_what(p, c, TYPE_CREATURE))
-        {
-          get_abilities(p, c, EVENT_TOUGHNESS, -1);
-          if (instance->internal_card_id == -1)
-            continue;
-          get_abilities(p, c, EVENT_POWER, -1);
+	for (c = 0; c < active_cards_count[p]; ++c)
+	  if ((instance = in_play(p, c)))
+		{
+		  if (is_what(p, c, TYPE_CREATURE))
+			{
+			  get_abilities(p, c, EVENT_TOUGHNESS, -1);
+			  if (instance->internal_card_id == -1)	// destroyed during get_abilities by lethal damage or toughness < 0
+				continue;
+			  get_abilities(p, c, EVENT_POWER, -1);
         }
 
-        if (instance->counters_byte > 0 && instance->counters_m1m1 > 0 &&
-            is_what(p, c, TYPE_PERMANENT) &&
-            !(instance->toughness <= 0 && is_what(p, c, TYPE_CREATURE)))
-        {
-          int n = MIN(instance->counters_byte, instance->counters_m1m1);
+        if (instance->counters_byte > 0 && instance->counters_m1m1 > 0 && is_what(p, c, TYPE_PERMANENT)
+			  && !(instance->toughness <= 0 && is_what(p, c, TYPE_CREATURE)))
+			{
+			  int n = MIN(instance->counters_byte, instance->counters_m1m1);
           instance->counters_byte -= n;
           instance->counters_m1m1 -= n;
-        }
+			}
 
-        dispatch_event_with_attacker_to_one_card(p, c, EVENT_STATIC_EFFECTS, 1 - p, -1);
-      }
+		  /* There may well be a better place for this.  recalculate_all_cards_in_play() is called, at least, after a card or effect card resolves, a turn
+		   * begins, at the end of untap, the start of the main phase, and when a permanent is killed. */
+		  dispatch_event_with_attacker_to_one_card(p, c, EVENT_STATIC_EFFECTS, 1-p, -1);
+		}
 
-  if (ai_is_speculating == 0)
-  {
-    if (!(player_bits[0] & PB_HAND_REVEALED) != !(g_duel_state_008cfd20 & (1 << 0)))
-    {
-      if (player_bits[0] & PB_HAND_REVEALED)
+  if (ai_is_speculating == 0)	// Usually only checked for != 1.  Makes a difference during startup, I think.
+	{
+	  if (!(player_bits[0] & PB_HAND_REVEALED) != !(g_duel_state_008cfd20 & (1 << 0)))
+		{
+		  if (player_bits[0] & PB_HAND_REVEALED)
         g_duel_state_008cfd20 |= 1 << 0;
       else
         g_duel_state_008cfd20 &= ~(1 << 0);
-    }
+		}
 
-    if (!(player_bits[1] & PB_HAND_REVEALED) != !(g_duel_state_008cfd20 & (1 << 1)))
-    {
-      if (player_bits[1] & PB_HAND_REVEALED)
+	  if (!(player_bits[1] & PB_HAND_REVEALED) != !(g_duel_state_008cfd20 & (1 << 1)))
+		{
+		  if (player_bits[1] & PB_HAND_REVEALED)
         g_duel_state_008cfd20 |= 1 << 1;
       else
         g_duel_state_008cfd20 &= ~(1 << 1);
@@ -3218,132 +3303,175 @@ void phase_changed(int player, int new_phase)
 /* ManalinkEh 2022: 0x26a8c00; original functions/engine.c:443. */
 int effect_asterisk(int player, int card, event_t event)
 {
-
-  card_instance_t *instance = get_card_instance(player, card);
-  if (!affect_me(instance->damage_target_player, instance->damage_target_card) ||
-      affected_card == -1 ||
-      !((event == EVENT_POWER && (instance->eot_toughness & ASTERISK_AFFECTS_POWER)) ||
-        (event == EVENT_TOUGHNESS && (instance->eot_toughness & ASTERISK_AFFECTS_TOUGHNESS))))
-    return 0;
+  // 0x4a1bb0
+  card_instance_t* instance = get_card_instance(player, card);
+  if (!affect_me(instance->damage_target_player, instance->damage_target_card)
+	  || affected_card == -1
+	  || !((event == EVENT_POWER && (instance->eot_toughness & ASTERISK_AFFECTS_POWER))
+		   || (event == EVENT_TOUGHNESS && (instance->eot_toughness & ASTERISK_AFFECTS_TOUGHNESS))))
+	return 0;
 
   int p, c;
   int tp = instance->damage_target_player, tc = instance->damage_target_card;
   int modifier = 0;
   int count_who = instance->eot_toughness & (ASTERISK_COUNT_CONTROLLER | ASTERISK_COUNT_OPPONENT);
-  int category =
-      instance->eot_toughness &
-      (ASTERISK_SUBTYPE_OF_INFO_SLOT | ASTERISK_HAND_COUNT |
-       ASTERISK_CREATURES_IN_GRAVEYARD_PLUS_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT |
-       ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_MIN1_OF_INFO_SLOT | ASTERISK_NONWALL_CREATURES |
-       ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT | ASTERISK_IID_OF_INFO_SLOT |
-       ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT);
+  int category = instance->eot_toughness & (ASTERISK_SUBTYPE_OF_INFO_SLOT
+											|ASTERISK_HAND_COUNT
+											|ASTERISK_CREATURES_IN_GRAVEYARD_PLUS_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT
+											|ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_MIN1_OF_INFO_SLOT
+											|ASTERISK_NONWALL_CREATURES
+											|ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT
+											|ASTERISK_IID_OF_INFO_SLOT
+											|ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT);
 
   switch (category)
-  {
-  case ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT:
+	{
+	  case ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT:
+		/* Dakkon Blackblade 0x403840 (replaced in C): ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT
+		 *                                             |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                                             |ASTERISK_COUNT_CONTROLLER
+		 *                                             info_slot = COLOR_ANY */
+		/* People of the Woods 0x42a910: ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT
+		 *                               |ASTERISK_AFFECTS_TOUGHNESS
+		 *                               |ASTERISK_COUNT_CONTROLLER
+		 *                               info_slot = COLOR_GREEN, token_status |= STATUS_BASICLAND_DEPENDANT */
+		/* Nightmare 0x4c5450 (replaced in C): ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT
+		 *                                     |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                                     |ASTERISK_COUNT_CONTROLLER
+		 *                                     info_slot = COLOR_BLACK, token_status |= STATUS_BASICLAND_DEPENDANT */
+		/* Angry Mob 0x4c54c0: ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT
+		 *                     |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                     |ASTERISK_COUNT_OPPONENT (set only during controller's turn)
+		 *                     info_slot = COLOR_BLACK */
+		/* Gaea's Liege 0x4c5570: ASTERISK_BASICLAND_TYPES_OF_INFO_SLOT
+		 *                        |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                        |ASTERISK_COUNT_OPPONENT (set only while STATE_ATTACKING)
+		 *                        |ASTERISK_COUNT_CONTROLLER (set only while not STATE_ATTACKING)
+		 *                        info_slot = COLOR_GREEN */
+		if (instance->eot_toughness & ASTERISK_COUNT_CONTROLLER)
+		  modifier += basiclandtypes_controlled[tp][get_hacked_color(tp, tc, instance->info_slot)];
 
-    if (instance->eot_toughness & ASTERISK_COUNT_CONTROLLER)
-      modifier += basiclandtypes_controlled[tp][get_hacked_color(tp, tc, instance->info_slot)];
+		if (instance->eot_toughness & ASTERISK_COUNT_OPPONENT)
+		  modifier += basiclandtypes_controlled[1 - tp][get_hacked_color(tp, tc, instance->info_slot)];
 
-    if (instance->eot_toughness & ASTERISK_COUNT_OPPONENT)
-      modifier += basiclandtypes_controlled[1 - tp][get_hacked_color(tp, tc, instance->info_slot)];
+		break;
 
-    break;
+	  case ASTERISK_IID_OF_INFO_SLOT:
+		/* Beast of Burden 0x403c00: ASTERISK_TYPE_OF_INFO_SLOT__MUST_ALSO_SET_IID_OF_INFO_SLOT|ASTERISK_IID_OF_INFO_SLOT
+		 *                           |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                           |ASTERISK_COUNT_OPPONENT|ASTERISK_COUNT_CONTROLLER
+		 *                           info_slot = TYPE_CREATURE */
+		/* Gaea's Avenger 0x452cd0: ASTERISK_TYPE_OF_INFO_SLOT__MUST_ALSO_SET_IID_OF_INFO_SLOT|ASTERISK_IID_OF_INFO_SLOT
+		 *                          |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                          |ASTERISK_COUNT_OPPONENT
+		 *                          info_slot = TYPE_ARTIFACT */
+		/* Plague Rats 0x4c5790: ASTERISK_IID_OF_INFO_SLOT
+		 *                           |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                           |ASTERISK_COUNT_OPPONENT|ASTERISK_COUNT_CONTROLLER
+		 *                           info_slot = (creature's internal_card_id) */
+		for (p = 0; p < 2; ++p)
+		  if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
+			for (c = 0; c < active_cards_count[p]; ++c)
+			  if (in_play(p, c))
+				{
+				  if (instance->eot_toughness & ASTERISK_TYPE_OF_INFO_SLOT__MUST_ALSO_SET_IID_OF_INFO_SLOT)
+					{
+					  if (is_what(p, c, instance->info_slot))
+						++modifier;
+					}
+				  else if (get_id(p, c) == cards_data[instance->info_slot].id)
+					++modifier;
+				}
+		break;
 
-  case ASTERISK_IID_OF_INFO_SLOT:
+	  case ASTERISK_NONWALL_CREATURES:
+		/* Keldon Warlord 0x4c57f0: ASTERISK_NONWALL_CREATURES
+		 *                          |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                          |ASTERISK_COUNT_CONTROLLER */
+		for (p = 0; p < 2; ++p)
+		  if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
+			for (c = 0; c < active_cards_count[p]; ++c)
+			  if (in_play(p, c) && is_what(p, c, TYPE_CREATURE) && !has_subtype(p, c, SUBTYPE_WALL))
+				++modifier;
+		break;
 
-    for (p = 0; p < 2; ++p)
-      if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
-        for (c = 0; c < active_cards_count[p]; ++c)
-          if (in_play(p, c))
-          {
-            if (instance->eot_toughness &
-                ASTERISK_TYPE_OF_INFO_SLOT__MUST_ALSO_SET_IID_OF_INFO_SLOT)
-            {
-              if (is_what(p, c, instance->info_slot))
-                ++modifier;
-            }
-            else if (get_id(p, c) == cards_data[instance->info_slot].id)
-              ++modifier;
-          }
-    break;
+	  case ASTERISK_CREATURES_IN_GRAVEYARD_PLUS_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT:
+		/* Lhurgoyf 0x40df80: ASTERISK_CREATURES_IN_GRAVEYARD_PLUS_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT
+		 *                    |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                    |ASTERISK_COUNT_OPPONENT|ASTERISK_COUNT_CONTROLLER
+		 *                    info_slot = 0x100 */
+		for (p = 0; p < 2; ++p)
+		  if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
+			for (c = 0; c < 500; ++c)
+			  {
+				int iid = get_grave(p)[c];
+				if (iid >= 0 && is_what(-1, iid, TYPE_CREATURE))
+				  ++modifier;
+			  }
 
-  case ASTERISK_NONWALL_CREATURES:
+		if (event == EVENT_POWER)
+		  modifier += BYTE0(instance->info_slot);
+		else
+		  modifier += BYTE1(instance->info_slot);
+		break;
 
-    for (p = 0; p < 2; ++p)
-      if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
-        for (c = 0; c < active_cards_count[p]; ++c)
-          if (in_play(p, c) && is_what(p, c, TYPE_CREATURE) && !has_subtype(p, c, SUBTYPE_WALL))
-            ++modifier;
-    break;
+	  case ASTERISK_HAND_COUNT:
+		/* Maro 0x40e4a0 (replaced in C): ASTERISK_HAND_COUNT
+		 *                                |ASTERISK_AFFECTS_TOUGHNESS|ASTERISK_AFFECTS_POWER
+		 *                                |ASTERISK_COUNT_CONTROLLER
+		 *                                info_slot = 0 */
+		if (count_who & ASTERISK_COUNT_CONTROLLER)
+		  modifier += hand_count[player];
+		if (count_who & ASTERISK_COUNT_OPPONENT)
+		  modifier += hand_count[1-player];
+		break;
 
-  case ASTERISK_CREATURES_IN_GRAVEYARD_PLUS_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT:
+	  case ASTERISK_SUBTYPE_OF_INFO_SLOT:
+		/* Swarm of Rats 0x4140f0: ASTERISK_SUBTYPE_OF_INFO_SLOT
+		 *                         |ASTERISK_AFFECTS_POWER
+		 *                         |ASTERISK_COUNT_CONTROLLER
+		 *                         info_slot = SUBTYPE_RAT */
+		for (p = 0; p < 2; ++p)
+		  if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
+			for (c = 0; c < active_cards_count[p]; ++c)
+			  if (in_play(p, c) && has_subtype(p, c, from_hardcodedsubtype_to_subtype(instance->info_slot)))
+				++modifier;
+		break;
 
-    for (p = 0; p < 2; ++p)
-      if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
-        for (c = 0; c < 500; ++c)
-        {
-          int iid = get_grave(p)[c];
-          if (iid >= 0 && is_what(-1, iid, TYPE_CREATURE))
-            ++modifier;
-        }
+	  case ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT:
+		// Unused
+		if (event == EVENT_POWER)
+		  modifier = BYTE0(instance->info_slot);
+		else
+		  modifier = BYTE1(instance->info_slot);
+		break;
 
-    if (event == EVENT_POWER)
-      modifier += BYTE0(instance->info_slot);
-    else
-      modifier += BYTE1(instance->info_slot);
-    break;
-
-  case ASTERISK_HAND_COUNT:
-
-    if (count_who & ASTERISK_COUNT_CONTROLLER)
-      modifier += hand_count[player];
-    if (count_who & ASTERISK_COUNT_OPPONENT)
-      modifier += hand_count[1 - player];
-    break;
-
-  case ASTERISK_SUBTYPE_OF_INFO_SLOT:
-
-    for (p = 0; p < 2; ++p)
-      if (count_who & (p == tp ? ASTERISK_COUNT_CONTROLLER : ASTERISK_COUNT_OPPONENT))
-        for (c = 0; c < active_cards_count[p]; ++c)
-          if (in_play(p, c) &&
-              has_subtype(p, c, from_hardcodedsubtype_to_subtype(instance->info_slot)))
-            ++modifier;
-    break;
-
-  case ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_OF_INFO_SLOT:
-
-    if (event == EVENT_POWER)
-      modifier = BYTE0(instance->info_slot);
-    else
-      modifier = BYTE1(instance->info_slot);
-    break;
-
-  case ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_MIN1_OF_INFO_SLOT:
-
-    if (event == EVENT_POWER)
-      modifier = BYTE0(instance->info_slot);
-    else
-    {
-      modifier = BYTE1(instance->info_slot);
-      if (event_result + modifier < 1)
-      {
-        if (event_result > 1)
-          modifier = 1 - event_result;
-        else
-          modifier = 0;
-      }
-    }
-    break;
-  }
+	  case ASTERISK_POWER_IN_BYTE0_TOUGHNESS_IN_BYTE1_MIN1_OF_INFO_SLOT:
+		// Unused
+		if (event == EVENT_POWER)
+		  modifier = BYTE0(instance->info_slot);
+		else
+		  {
+			modifier = BYTE1(instance->info_slot);
+			if (event_result + modifier < 1)
+			  {
+				if (event_result > 1)
+				  modifier = 1 - event_result;
+				else
+				  modifier = 0;
+			  }
+		  }
+		break;
+	}
 
   event_result += modifier;
 
+  /* counter_power/toughness on the effect card, not what it's attached to.  The Sorceress Queen effect looks for this effect when determining the attached
+   * card's characteristic-defining power/toughness. */
   if (event == EVENT_POWER)
-    instance->counter_power = modifier;
+	instance->counter_power = modifier;
   else
-    instance->counter_toughness = modifier;
+	instance->counter_toughness = modifier;
 
   return 0;
 }
@@ -3450,9 +3578,9 @@ int create_legacy_effect_from_iid(int player, int iid, int (*func_ptr)(int, int,
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x26a9520; original functions/engine.c:747. */
-void format_manacost_into_global_allpurpose_buffer(int ignored, int *mana_cost_array,
-                                                        int x_so_far, int max_x)
+void format_manacost_into_global_allpurpose_buffer(int ignored, int* mana_cost_array, int x_so_far, int max_x)
 {
+  // 0x42f1f0
 
   char intro[300];
   intro[0] = 0;
@@ -3460,72 +3588,72 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int *mana_cost_a
   if (stack_size > 0)
 
     format_stack_action_text(intro, stack_data[stack_size - 1].generating_event,
-                stack_cards[stack_size - 1].player, stack_cards[stack_size - 1].card);
+												 stack_cards[stack_size - 1].player, stack_cards[stack_size - 1].card);
 
   char str[100];
   str[0] = 0;
-  char *p = str;
+  char* p = str;
 
   if (mana_cost_array[COLOR_COLORLESS] == -1 || mana_cost_array[COLOR_ARTIFACT] == -1)
-  {
+	{
+	  // Begin additions
+	  int our_xx = hack_xx;
+	  const char* cost;
+	  if (hack_xx == 1
+		  && stack_size > 0
+		  && stack_data[stack_size - 1].generating_event == EVENT_RESOLVE_SPELL
+		  && (cost = cards_ptr[get_id(stack_cards[stack_size - 1].player, stack_cards[stack_size - 1].card)]->mana_cost_text)
+		  && strstr(cost, "|X|X"))
+		{
+		  our_xx = 2;
+		  if (strstr(cost, "|X|X|X"))
+			our_xx = 3;
+		}
 
-    int our_xx = hack_xx;
-    const char *cost;
-    if (hack_xx == 1 && stack_size > 0 &&
-        stack_data[stack_size - 1].generating_event == EVENT_RESOLVE_SPELL &&
-        (cost =
-             cards_ptr[get_id(stack_cards[stack_size - 1].player, stack_cards[stack_size - 1].card)]
-                 ->mana_cost_text) &&
-        strstr(cost, "|X|X"))
-    {
-      our_xx = 2;
-      if (strstr(cost, "|X|X|X"))
-        our_xx = 3;
-    }
+	  if( override_xx )		// For cases in which an alternate cost has a different number of |X's (see card Fall of the Titans); caller's responsibility to restore
+		our_xx = override_xx;
 
-    if (override_xx != 0)
-      our_xx = override_xx;
+	  int divisor = our_xx == 2 ? 2 : our_xx == 3 ? 3 : 1;
+	  const char* fmt = divisor == 1 ? "|X" : divisor == 2 ? "|X|X" : "|X|X|X";
+	  // End additions
 
-    int divisor = our_xx == 2 ? 2 : our_xx == 3 ? 3 : 1;
-    const char *fmt = divisor == 1 ? "|X" : divisor == 2 ? "|X|X" : "|X|X|X";
-
-    if (max_x == -1)
-      p += sprintf(p, gs_prompt_grabmana_1, fmt, x_so_far / divisor);
-    else if (max_x > x_so_far)
-      p += sprintf(p, gs_prompt_grabmana_2, fmt, x_so_far / divisor, max_x / divisor);
-  }
+	  if (max_x == -1)
+		p += sprintf(p, gs_prompt_grabmana_1, fmt, x_so_far / divisor);
+	  else if (max_x > x_so_far)
+		p += sprintf(p, gs_prompt_grabmana_2, fmt, x_so_far / divisor, max_x / divisor);
+	}
   else if (mana_cost_array[COLOR_COLORLESS] || mana_cost_array[COLOR_ARTIFACT])
-  {
-    int generic = mana_cost_array[COLOR_COLORLESS] + mana_cost_array[COLOR_ARTIFACT];
-    if (generic > 20)
-      while (generic >= 10)
-      {
-        p += sprintf(p, "|10");
-        generic -= 10;
-      }
+	{
+	  int generic = mana_cost_array[COLOR_COLORLESS] + mana_cost_array[COLOR_ARTIFACT];
+	  if (generic > 20)
+		while (generic >= 10)
+		  {
+			p += sprintf(p, "|10");
+			generic -= 10;
+		  }
 
-    if (generic)
-      p += sprintf(p, "|%d", generic);
-  }
+	  if (generic)
+		p += sprintf(p, "|%d", generic);
+	}
 
   char mana_symbol[3] = {'|', 'B', 0};
-  const char *mana_colors = "XBUGRW";
+  const char* mana_colors = "XBUGRW";
   int i, j;
   for (i = COLOR_BLACK; i <= COLOR_WHITE; ++i)
-    if (mana_cost_array[i])
-    {
-      mana_symbol[1] = mana_colors[i];
+	if (mana_cost_array[i])
+	  {
+		mana_symbol[1] = mana_colors[i];
 
-      if (mana_cost_array[i] == -1)
-      {
-        if (max_x == -1)
-          p += sprintf(p, gs_prompt_grabmana_1, mana_symbol, x_so_far);
-        else if (max_x > x_so_far)
-          p += sprintf(p, gs_prompt_grabmana_2, mana_symbol, x_so_far, max_x);
-      }
-      else
-        for (j = 0; mana_cost_array[i] > j; ++j)
-          p += sprintf(p, "%s", mana_symbol);
+		if (mana_cost_array[i] == -1)
+		  {
+			if (max_x == -1)
+			  p += sprintf(p, gs_prompt_grabmana_1, mana_symbol, x_so_far);
+			else if (max_x > x_so_far)
+			  p += sprintf(p, gs_prompt_grabmana_2, mana_symbol, x_so_far, max_x);
+		  }
+		else
+		  for (j = 0; mana_cost_array[i] > j; ++j)
+			p += sprintf(p, "%s", mana_symbol);
     }
 
   p = global_all_purpose_buffer;
@@ -3539,40 +3667,39 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int *mana_cost_a
 /* ManalinkEh 2022: 0x26a98c0; original functions/engine.c:1320. */
 int autotap_mana_source(int player, int card)
 {
-  card_instance_t *inst = get_card_instance(player, card);
+  card_instance_t* inst = get_card_instance(player, card);
   if (inst->state & STATE_TAPPED)
     return 0;
 
   if ((inst->state & STATE_SUMMONSICK_NOTAP) && is_what(player, card, TYPE_CREATURE))
-    return 0;
+	return 0;
 
   int old_land_can_be_played = land_can_be_played;
   land_can_be_played |= LCBP_CHARGING_MANA;
 
   int old_pay_mana[8], old_x_value, old_max_x_value;
 
-  int *old_charge_mana_addr_of_x_value = charge_mana_addr_of_x_value;
+  int* old_charge_mana_addr_of_x_value = charge_mana_addr_of_x_value;
   charge_mana_addr_of_x_value = &old_x_value;
   int (*old_charge_mana_addr_of_pay_mana_xbugrw)[8] = charge_mana_addr_of_pay_mana_xbugrw;
   charge_mana_addr_of_pay_mana_xbugrw = &old_pay_mana;
-  int *old_charge_mana_addr_of_max_x_value = charge_mana_addr_of_max_x_value;
+  int* old_charge_mana_addr_of_max_x_value = charge_mana_addr_of_max_x_value;
   charge_mana_addr_of_max_x_value = &old_max_x_value;
 
-  old_x_value = x_value;
+  old_x_value = x_value;                              // inject before this
   x_value = 0;
   old_max_x_value = max_x_value;
   max_x_value = -1;
 
   int c;
   for (c = 0; c < 8; ++c)
-  {
-    old_pay_mana[c] = pay_mana_xbugrwaU[c];
-    pay_mana_xbugrwaU[c] = 0;
-  }
+	{
+	  old_pay_mana[c] = pay_mana_xbugrwaU[c];
+	  pay_mana_xbugrwaU[c] = 0;
+	}
 
-  if (stack_size < 32)
-    put_card_or_activation_onto_stack_impl(player, card, EVENT_RESOLVE_ACTIVATION, player, 0);
-  needed_mana_colors = payment_calculate_needed_mana_colors(old_pay_mana);
+  put_card_or_activation_onto_stack(player, card, EVENT_RESOLVE_ACTIVATION, player, 0);
+  needed_mana_colors = get_required_mana_color_mask(old_pay_mana);
   tapped_for_mana_color = -1;
   int was_tapped = inst->state & STATE_TAPPED;
 
@@ -3585,22 +3712,24 @@ int autotap_mana_source(int player, int card)
 
   int rval;
   if (cancel == 1)
-  {
-    cancel = 0;
-    obliterate_top_card_of_stack();
-    rval = 0;
-  }
+	{
+	  cancel = 0;
+	  obliterate_top_card_of_stack();
+	  rval = 0;
+	}
   else
-  {
-    land_can_be_played &= ~LCBP_CHARGING_MANA;
+	{
+	  land_can_be_played &= ~LCBP_CHARGING_MANA;
 
-    if (!was_tapped && (inst->state & STATE_TAPPED))
-    {
-      dispatch_event(player, card, EVENT_TAP_CARD);
-      dispatch_trigger2(player, TRIGGER_TAP_CARD, gs_prompt_specialfephase_7, 1, player, card);
-    }
-    play_sound_effect(WAV_TAP);
-    payment_resolve_top_card_on_stack();
+	  if (!was_tapped && (inst->state & STATE_TAPPED)){
+		  dispatch_event(player, card, EVENT_TAP_CARD);
+		  //begin additions
+		  dispatch_trigger2(player, TRIGGER_TAP_CARD, gs_prompt_specialfephase_7, 1, player, card);	// PROMPT_SPECIALFEPHASE[7]
+		  //end additions
+		}
+
+	  play_sound_effect(WAV_TAP);
+	  resolve_top_card_on_stack();
 
     rval = 1;
   }
@@ -3617,7 +3746,7 @@ int autotap_mana_source(int player, int card)
   max_x_value = old_max_x_value;
 
   for (c = 0; c < 8; ++c)
-    pay_mana_xbugrwaU[c] = old_pay_mana[c];
+	pay_mana_xbugrwaU[c] = old_pay_mana[c];
 
   land_can_be_played = old_land_can_be_played;
 
@@ -3897,20 +4026,23 @@ int can_attack(int player, int card)
 #ifndef SHANDALAR
 static int any_can_block(int player)
 {
-  int defender = 1 - player;
-  for (int attacker = 0; attacker < active_cards_count[player]; ++attacker)
-  {
-    if (!(get_card_instance(player, attacker)->state & STATE_ATTACKING))
-      continue;
-    for (int blocker = 0; blocker < active_cards_count[defender]; ++blocker)
-    {
-      card_instance_t *inst = get_card_instance(defender, blocker);
-      uint32_t mask = 10 | ((card_flags[defender] & CFLAGS_MASAKO) ? 0 : 0x10);
-      if ((inst->state & mask) == 2 && is_legal_block(defender, blocker, player, attacker))
-        return 1;
-    }
-  }
-  return 0;
+	// 0x434E70
+	int i;
+	for(i=0;i<active_cards_count[1-player];i++){
+		if ( get_card_instance(1-player, i)->state & STATE_ATTACKING)
+		{
+			int j;
+			for(j=0;j<active_cards_count[player];j++){
+				card_instance_t* def_inst = get_card_instance(player, j);
+				if ( (def_inst->state & (STATE_IN_PLAY | STATE_BLOCKING | ((card_flags[player] & CFLAGS_MASAKO) ? STATE_0 : STATE_TAPPED))) == STATE_IN_PLAY &&
+						is_legal_block(player, j, 1-player, i) )
+				{
+					return 1;
+				}
+			}
+		}
+	}
+	return 0;
 }
 
 #endif
@@ -3982,7 +4114,8 @@ int card_instances_should_be_displayed_identically(card_instance_t *inst1,
 /* ManalinkEh 2022: 0x26b07b0; original functions/engine.c:4026. */
 int determine_start_duel_winner(void)
 {
-
+  // Replacement for the last part of start_duel().
+  // This isn't actually reached most of the time - I think it never is, but that's difficult to prove.  Usually, lose_the_game() calls ExitThread() instead.
   int lost0 = life[0] <= 0 || POISON_COUNTERS(0) >= 10;
   int lost1 = life[1] <= 0 || POISON_COUNTERS(1) >= 10;
 
@@ -4026,56 +4159,60 @@ int is_anyone_dead(void)
 /* ManalinkEh 2022: 0x26b08d0; original functions/engine.c:256. */
 int untap_phase(int player)
 {
+  // Reset globals that are reset each turn
+  your_spells_cant_be_countered_by_color[0] = your_spells_cant_be_countered_by_color[1] = 0;
 
-
-  memset(your_spells_cant_be_countered_by_color, 0, sizeof(your_spells_cant_be_countered_by_color));
-
+  // Return 1 to skip the rest of the turn (without even a cleanup step!).  The exe only does this if a player dies.
   player_bits[0] &= ~PB_SEND_EVENT_UNTAP_CARD_TO_ALL;
   player_bits[1] &= ~PB_SEND_EVENT_UNTAP_CARD_TO_ALL;
-  event_flags &= ~EF_ATTACKER_CHOOSES_BLOCKERS;
-  dispatch_event(player, 0, EVENT_BEGIN_TURN);
+  event_flags &= ~EF_ATTACKER_CHOOSES_BLOCKERS;	// Should get zerod at end of turn, but might as well be sure.
+  dispatch_event(player, 0, EVENT_BEGIN_TURN);	// even if untap step will end up being skipped
 
   if (trace_mode & 2)
-  {
-    char buf[200];
-    sprintf(buf, "%d: Entering Untap Phase.\n", ++g_duel_trace_counter);
+	{
+	  char buf[200];
+	  sprintf(buf, "%d: Entering Untap Phase.\n", ++g_duel_trace_counter);
     append_to_trace_txt(buf);
   }
 
-  card_instance_t *instance;
+  card_instance_t* instance;
 
-  int shimmering_lands = 0;
-  int curse_flag = 0;
-  int skip = 0;
-  int p, c;
+  // Effects that make a specific player skip his next untap phase.  Also check for Shimmer here.
+  int shimmering_lands = 0, curse_flag = 0;
+  int p, c, skip = 0;
   for (p = 0; p < 2; ++p)
-    for (c = 0; c < active_cards_count[p]; ++c)
-      if ((instance = in_play(p, c)))
-      {
-        if (p == player)
-          instance->state &= ~STATE_SUMMON_SICK_BACKUP;
-        if (instance->internal_card_id == LEGACY_EFFECT_CUSTOM &&
+	for (c = 0; c < active_cards_count[p]; ++c)
+	  if ((instance = in_play(p, c)))
+		{
+		  if( p == player )
+			{
+			  instance->state &= ~STATE_SUMMON_SICK_BACKUP;
+			}
+		  if (instance->internal_card_id == LEGACY_EFFECT_CUSTOM &&
             instance->info_slot == (intptr_t)target_player_skips_untap &&
             instance->targets[0].player == player && !skip)
-        {
-          kill_card(p, c, KILL_EXILE);
-          skip = 1;
-        }
-        else if (cards_data[instance->internal_card_id].id == CARD_ID_SHIMMER)
-        {
-          shimmering_lands |= instance->info_slot;
-        }
-        else if (p == 1 - player &&
-                 (cards_data[instance->internal_card_id].id == CARD_ID_TEFERIS_CURSE ||
-                  cards_data[instance->internal_card_id].id == CARD_ID_CLOAK_OF_INVISIBILITY) &&
-                 instance->damage_target_player == player)
-          curse_flag = 1;
-      }
+			{
+			  kill_card(p, c, KILL_EXILE);
+			  skip = 1;
+			}
+		  else if (cards_data[instance->internal_card_id].id == CARD_ID_SHIMMER){
+			shimmering_lands |= instance->info_slot;
+		  }
+		  else if (p == 1-player && (cards_data[instance->internal_card_id].id == CARD_ID_TEFERIS_CURSE ||
+			cards_data[instance->internal_card_id].id == CARD_ID_CLOAK_OF_INVISIBILITY) && instance->damage_target_player == player)
+		  {
+			curse_flag = 1;
+		  }
+		}
 
-  if (skip || check_battlefield_for_id(2, CARD_ID_STASIS) ||
-      check_battlefield_for_id(2, CARD_ID_THE_EON_FOG) ||
-      check_battlefield_for_id(2, CARD_ID_SANDS_OF_TIME))
-    return 0;
+  if( skip )
+	return 0;
+
+  // Permanents that make everyone skip their untap phase
+  if (check_battlefield_for_id(2, CARD_ID_STASIS)
+	  || check_battlefield_for_id(2, CARD_ID_THE_EON_FOG)
+	  || check_battlefield_for_id(2, CARD_ID_SANDS_OF_TIME))
+	return 0;
 
   untap_phasing(player, shimmering_lands, curse_flag);
 
@@ -4083,29 +4220,31 @@ int untap_phase(int player)
 
   int untapped[151] = {0};
   for (c = 0; c < active_cards_count[player]; ++c)
-    if ((instance = in_play(player, c)))
-    {
-      if ((instance->untap_status & 3) == 3)
-      {
+	if ((instance = in_play(player, c)))
+	  {
+		if ((instance->untap_status & 3) == 3)
+		  {
+			// Begin additions
+			untapped[c] = 1;
+			// End additions
+			instance->state &= ~STATE_TAPPED;
+		  }
 
-        untapped[c] = 1;
+		// This is done in a separate loop in the exe; I don't think that's necessary.
+		SET_BYTE0(instance->untap_status) = 0;
+	  }
 
-        instance->state &= ~STATE_TAPPED;
-      }
-
-      SET_BYTE0(instance->untap_status) = 0;
-    }
-
+  // Begin additions
   count_colors_of_lands_in_play();
   count_mana();
 
   for (c = 0; c < active_cards_count[player]; ++c)
-    if (untapped[c])
-    {
-      if (player_bits[player] & PB_SEND_EVENT_UNTAP_CARD_TO_ALL)
-        dispatch_event(player, c, EVENT_UNTAP_CARD);
-      else
-        dispatch_event_with_attacker_to_one_card(player, c, EVENT_UNTAP_CARD, 1 - player, -1);
+	if (untapped[c])
+	  {
+		if (player_bits[player] & PB_SEND_EVENT_UNTAP_CARD_TO_ALL)
+		  dispatch_event(player, c, EVENT_UNTAP_CARD);
+		else
+		  dispatch_event_with_attacker_to_one_card(player, c, EVENT_UNTAP_CARD, 1-player, -1);
     }
 
   recalculate_all_cards_in_play();
@@ -4205,53 +4344,54 @@ int sub_495BE0(int plr)
   int i;
 
   if (plr == -1)
-  {
-    for (i = 0; i < 500; ++i)
-      if (Deck[i] != -1 && !(Deck[i] & 0x88000))
-      {
-        color_test_t cols = cards_data[Deck[i] & 0x7FFF].color;
-        if (cols & COLOR_TEST_BLACK)
-          ++num_per_col[COLOR_BLACK];
-        if (cols & COLOR_TEST_WHITE)
-          ++num_per_col[COLOR_WHITE];
-        if (cols & COLOR_TEST_GREEN)
-          ++num_per_col[COLOR_GREEN];
-        if (cols & COLOR_TEST_RED)
-          ++num_per_col[COLOR_RED];
-        if (cols & COLOR_TEST_BLUE)
-          ++num_per_col[COLOR_BLUE];
-      }
-  }
+	{
+	  for (i = 0; i < 500; ++i)
+		if (Deck[i] != -1 && !(Deck[i] & 0x88000))	// 0x8000 = offered as ante; 0x80000 = not in current deck (moved from 0x4000)
+		  {
+			color_test_t cols = cards_data[Deck[i] & 0x7FFF].color;
+			if (cols & COLOR_TEST_BLACK)
+			  ++num_per_col[COLOR_BLACK];
+			if (cols & COLOR_TEST_WHITE)
+			  ++num_per_col[COLOR_WHITE];
+			if (cols & COLOR_TEST_GREEN)
+			  ++num_per_col[COLOR_GREEN];
+			if (cols & COLOR_TEST_RED)
+			  ++num_per_col[COLOR_RED];
+			if (cols & COLOR_TEST_BLUE)
+			  ++num_per_col[COLOR_BLUE];
+		  }
+	}
   else
-  {
-    for (i = 0; i < 200; ++i)
-    {
-      csvid_t csvid = initial_library[plr][i].csvid;
-      int num = initial_library[plr][i].numcards;
-      if (csvid != -1 && num > 0)
-      {
-        color_test_t cols = cards_data[get_internal_card_id_from_csv_id(csvid)].color;
-        if (cols & COLOR_TEST_BLACK)
-          num_per_col[COLOR_BLACK] += num;
-        if (cols & COLOR_TEST_WHITE)
-          num_per_col[COLOR_WHITE] += num;
-        if (cols & COLOR_TEST_GREEN)
-          num_per_col[COLOR_GREEN] += num;
-        if (cols & COLOR_TEST_RED)
-          num_per_col[COLOR_RED] += num;
-        if (cols & COLOR_TEST_BLUE)
-          num_per_col[COLOR_BLUE] += num;
-      }
-    }
-  }
+	{
+	  for (i = 0; i < 200; ++i)
+		{
+		  csvid_t csvid = initial_library[plr][i].csvid;
+		  int num = initial_library[plr][i].numcards;
+		  if (csvid != -1 && num > 0)
+			{
+			  color_test_t cols = cards_data[get_internal_card_id_from_csv_id(csvid)].color;
+			  if (cols & COLOR_TEST_BLACK)
+				num_per_col[COLOR_BLACK] += num;
+			  if (cols & COLOR_TEST_WHITE)
+				num_per_col[COLOR_WHITE] += num;
+			  if (cols & COLOR_TEST_GREEN)
+				num_per_col[COLOR_GREEN] += num;
+			  if (cols & COLOR_TEST_RED)
+				num_per_col[COLOR_RED] += num;
+			  if (cols & COLOR_TEST_BLUE)
+				num_per_col[COLOR_BLUE] += num;
+			}
+		}
+	}
 
+  // Not quite the same as the original, which checks in the order black, white, green, red, blue, for no apparent reason.  The order matters for ties.
   int highest_idx = 0, highest_num = -1;
   for (i = COLOR_BLACK; i <= COLOR_WHITE; ++i)
-    if (num_per_col[i] > highest_num)
-    {
-      highest_idx = i;
-      highest_num = num_per_col[i];
-    }
+	if (num_per_col[i] > highest_num)
+	  {
+		highest_idx = i;
+		highest_num = num_per_col[i];
+	  }
 
   return highest_idx;
 }

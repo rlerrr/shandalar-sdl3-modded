@@ -157,7 +157,8 @@ static int scheme_dance_pathetic_marionette(int player, int card, event_t event)
 {
   /* Dance, Pathetic Marionette	""
    * Scheme
-   * When you set this scheme in motion, each opponent reveals cards from the top of their library until they reveal a creature card. Choose one of the revealed creature cards and put it onto the battlefield under your control. Put all other cards revealed this way into their owners' graveyards. */
+   * When you set this scheme in motion, each opponent reveals cards from the top of their library until they reveal a creature card.
+     Choose one of the revealed creature cards and put it onto the battlefield under your control. Put all other cards revealed this way into their owners' graveyards. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -171,7 +172,7 @@ static int scheme_dance_pathetic_marionette(int player, int card, event_t event)
 		--c;
 
 	  if (c >= 0)
-		show_deck(HUMAN, deck_ptr[1-player], c + 1, "Revealed these cards", 0, gs_done_008b40e0);
+		show_deck(HUMAN, deck_ptr[1-player], c + 1, "Revealed these cards", 0, str_Done);
 
 	  if (iid != -1)
 		remove_card_from_deck(1-player, c);
@@ -191,7 +192,8 @@ static int scheme_dance_pathetic_marionette(int player, int card, event_t event)
 
 /* Drench the Soil in Their Blood	""
  * Scheme
- * When you set this scheme in motion, after this main phase, there is an additional combat phase followed by an additional main phase. Creatures you control gain vigilance until end of turn. */
+ * When you set this scheme in motion, after this main phase, there is an additional combat phase followed by an additional main phase.
+   Creatures you control gain vigilance until end of turn. */
 // Additional combats don't really work in Manalink
 
 static int scheme_embrace_my_diabolical_vision(int player, int card, event_t event)
@@ -238,7 +240,8 @@ static int scheme_every_last_vestige_shall_rot(int player, int card, event_t eve
 {
   /* Every Last Vestige Shall Rot	""
    * Scheme
-   * When you set this scheme in motion, you may pay |X. If you do, put each nonland permanent target player controls with converted mana cost X or less on the bottom of its owner's library. */
+   * When you set this scheme in motion, you may pay |X.
+     If you do, put each nonland permanent target player controls with converted mana cost X or less on the bottom of its owner's library. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	{
@@ -270,7 +273,8 @@ static int scheme_evil_comes_to_fruition(int player, int card, event_t event)
 {
   /* Evil Comes to Fruition	""
    * Scheme
-   * When you set this scheme in motion, create seven 0/1 |Sgreen Plant creature tokens. If you control ten or more lands, create seven 3/3 |Sgreen Elemental creature tokens instead. */
+   * When you set this scheme in motion, create seven 0/1 |Sgreen Plant creature tokens.
+     If you control ten or more lands, create seven 3/3 |Sgreen Elemental creature tokens instead. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -295,7 +299,8 @@ static int scheme_feed_the_machine(int player, int card, event_t event)
 {
   /* Feed the Machine	""
    * Scheme
-   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, the player sacrifices two creatures. If the player chooses others, each of your other opponents sacrifices a creature. */
+   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, the player sacrifices two creatures.
+     If the player chooses others, each of your other opponents sacrifices a creature. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	impose_sacrifice(player, card, 1-player, 2, TYPE_CREATURE, 0, 0, 0, 0, 0, 0, 0, -1, 0);
@@ -314,27 +319,25 @@ static int scheme_i_call_on_the_ancient_magics(int player, int card, event_t eve
 {
   /* I Call on the Ancient Magics	""
    * Scheme
-   * When you set this scheme in motion, each other player searches their library for a card,
-   * reveals it, and puts it into their hand. Then you search your library for two cards and put
-   * them into your hand. Each player shuffles their library. */
+   * When you set this scheme in motion, each other player searches their library for a card, reveals it, and puts it into their hand.
+     Then you search your library for two cards and put them into your hand. Each player shuffles their library. */
 
   if (event == EVENT_SET_IN_MOTION)
-  {
-    test_definition_t test;
-    default_test_definition(&test, 0);
-    test.no_shuffle = 1;
+	{
+	  test_definition_t test;
+	  default_test_definition(&test, 0);
+	  test.no_shuffle = 1;
 
-    int card_added = new_global_tutor(1 - player, 1 - player, TUTOR_FROM_DECK, TUTOR_HAND, 0,
-                                      AI_MAX_VALUE, &test);
-    if (card_added >= 0)
-      reveal_card(1 - player, card_added, -1, -1);
+	  int card_added = new_global_tutor(1-player, 1-player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+	  if (card_added > -1)
+		reveal_card(1-player, card_added, -1, -1);
 
-    test.qty = 2;
-    new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+	  test.qty = 2;
+	  new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
 
-    shuffle(player);
-    shuffle(1 - player);
-  }
+	  shuffle(player);
+	  shuffle(1-player);
+	}
   return 0;
 }
 
@@ -427,7 +430,8 @@ static int scheme_into_the_earthen_maw(int player, int card, event_t event)
 {
   /* Into the Earthen Maw	""
    * Scheme
-   * When you set this scheme in motion, exile up to one target creature with flying, up to one target creature without flying, and all cards from up to one target opponent's graveyard. */
+   * When you set this scheme in motion, exile up to one target creature with flying, up to one target creature without flying,
+     and all cards from up to one target opponent's graveyard. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -532,7 +536,8 @@ static int scheme_may_civilization_collapse(int player, int card, event_t event)
 {
   /* May Civilization Collapse	""
    * Scheme
-   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player sacrifices two lands. If the player chooses others, each of your other opponents sacrifices a land. */
+   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player sacrifices two lands.
+     If the player chooses others, each of your other opponents sacrifices a land. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	impose_sacrifice(player, card, 1-player, 2, TYPE_LAND, 0, 0, 0, 0, 0, 0, 0, -1, 0);
@@ -548,7 +553,8 @@ static int scheme_my_crushing_masterstroke(int player, int card, event_t event)
 {
   /* My Crushing Masterstroke	""
    * Scheme
-   * When you set this scheme in motion, gain control of all nonland permanents your opponents control until end of turn. Untap those permanents. They gain haste until end of turn. Each of them attacks its owner this turn if able. */
+   * When you set this scheme in motion, gain control of all nonland permanents your opponents control until end of turn. Untap those permanents.
+     They gain haste until end of turn. Each of them attacks its owner this turn if able. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -638,25 +644,24 @@ static int effect_my_undead_horde_awakens_target(int player, int card, event_t e
 static int effect_my_undead_horde_awakens(int player, int card, event_t event)
 {
   if (current_turn == player && eot_trigger(player, card, event))
-  {
-    test_definition_t test;
-    new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
-    int result =
-        new_global_tutor(player, 1 - player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
-    if (result >= 0)
-    {
-      card_instance_t *instance = get_card_instance(player, card);
-      int leg = create_archenemy_legacy(
-          instance->damage_source_player, instance->damage_source_card,
-          CARD_ID_MY_UNDEAD_HORDE_AWAKENS, &effect_my_undead_horde_awakens_target, player, result);
-      if (leg != -1)
-      {
-        card_instance_t *legacy = get_card_instance(player, leg);
-        legacy->targets[1].player = player;
-        legacy->targets[1].card = card;
-      }
-    }
-  }
+	{
+	  test_definition_t test;
+	  new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card.");
+	  int result = new_global_tutor(player, 1-player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
+	  if (result > -1)
+		{
+		  card_instance_t* instance = get_card_instance(player, card);
+		  int leg = create_archenemy_legacy(instance->damage_source_player, instance->damage_source_card,
+											CARD_ID_MY_UNDEAD_HORDE_AWAKENS, &effect_my_undead_horde_awakens_target,
+											player, result);
+		  if (leg != -1)
+			{
+			  card_instance_t* legacy = get_card_instance(player, leg);
+			  legacy->targets[1].player = player;
+			  legacy->targets[1].card = card;
+			}
+		}
+	}
 
   return 0;
 }
@@ -676,7 +681,8 @@ static int scheme_my_wish_is_your_command(int player, int card, event_t event)
 {
   /* My Wish Is Your Command	""
    * Scheme
-   * When you set this scheme in motion, each opponent reveals their hand. You may choose a noncreature, nonland card revealed this way and cast it without paying its mana cost. */
+   * When you set this scheme in motion, each opponent reveals their hand.
+     You may choose a noncreature, nonland card revealed this way and cast it without paying its mana cost. */
 
   if (event == EVENT_SET_IN_MOTION && hand_count[1-player] > 0)
 	{
@@ -694,7 +700,8 @@ static int scheme_nature_demands_an_offering(int player, int card, event_t event
 {
   /* Nature Demands an Offering	""
    * Scheme
-   * When you set this scheme in motion, target opponent chooses a creature you don't control and puts it on top of its owner's library, then repeats this process for an artifact, an enchantment, and a land. Then the owner of each permanent chosen this way shuffles their library. */
+   * When you set this scheme in motion, target opponent chooses a creature you don't control and puts it on top of its owner's library,
+     then repeats this process for an artifact, an enchantment, and a land. Then the owner of each permanent chosen this way shuffles their library. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	{
@@ -924,7 +931,8 @@ static int scheme_surrender_your_thoughts(int player, int card, event_t event)
 {
   /* Surrender Your Thoughts	""
    * Scheme
-   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, that player discards four cards. If the player chooses others, each of your other opponents discards two cards. */
+   * When you set this scheme in motion, target opponent chooses self or others.
+     If that player chooses self, that player discards four cards. If the player chooses others, each of your other opponents discards two cards. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	new_multidiscard(1-player, 4, 0, player);
@@ -935,7 +943,8 @@ static int scheme_the_dead_shall_serve(int player, int card, event_t event)
 {
   /* The Dead Shall Serve	""
    * Scheme
-   * When you set this scheme in motion, for each opponent, put up to one target creature card from that player's graveyard onto the battlefield under your control. Each of those creatures attacks its owner each combat if able. */
+   * When you set this scheme in motion, for each opponent, put up to one target creature card from that player's graveyard onto the battlefield under your control.
+     Each of those creatures attacks its owner each combat if able. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -958,7 +967,8 @@ static int scheme_the_fate_of_the_flammable(int player, int card, event_t event)
 {
   /* The Fate of the Flammable	""
    * Scheme
-   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, this scheme deals 6 damage to that player. If the player chooses others, this scheme deals 3 damage to each of your other opponents. */
+   * When you set this scheme in motion, target opponent chooses self or others. If that player chooses self, this scheme deals 6 damage to that player.
+     If the player chooses others, this scheme deals 3 damage to each of your other opponents. */
 
   if (event == EVENT_SET_IN_MOTION && target_opponent(player, card))
 	damage_player(1-player, 6, player, card);
@@ -1083,7 +1093,8 @@ static int scheme_which_of_you_burns_brightest(int player, int card, event_t eve
 {
   /* Which of You Burns Brightest?	""
    * Scheme
-   * When you set this scheme in motion, you may pay |X. If you do, this scheme deals X damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls. */
+   * When you set this scheme in motion, you may pay |X.
+     If you do, this scheme deals X damage to target opponent or planeswalker and each creature that player or that planeswalker's controller controls. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -1130,12 +1141,13 @@ static int scheme_your_fate_is_thrice_sealed(int player, int card, event_t event
 {
   /* Your Fate Is Thrice Sealed	""
    * Scheme
-   * When you set this scheme in motion, reveal the top three cards of your library. Put all land cards revealed this way onto the battlefield and the rest into your hand. */
+   * When you set this scheme in motion, reveal the top three cards of your library.
+     Put all land cards revealed this way onto the battlefield and the rest into your hand. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
 	  if (player == HUMAN)
-		show_deck(1-player, deck_ptr[player], 3, "Opponent reveals these cards", 0, gs_done_008b40e0);
+		show_deck(1-player, deck_ptr[player], 3, "Opponent reveals these cards", 0, str_Done);
 
 	  int* deck = deck_ptr[player];
 	  int k, iids[3];
@@ -1156,24 +1168,20 @@ static int scheme_your_fate_is_thrice_sealed(int player, int card, event_t event
 
 static int effect_your_inescapable_doom(int player, int card, event_t event)
 {
-  int result;
-  if (current_turn == player)
-  {
-    result = eot_trigger(player, card, event);
-    if (result != 0)
-    {
-      add_counters(player, card, player, card, COUNTER_DOOM, 1);
-      result = count_counters(player, card, COUNTER_DOOM);
-      damage_player(1 - player, result, player, card);
-    }
-  }
+  if (player == current_turn && eot_trigger(player, card, event))
+	{
+	  add_counter(player, card, player, card, COUNTER_DOOM);
+	  damage_player(1-player, count_counters(player, card, COUNTER_DOOM), player, card);
+	}
+
   return 0;
 }
 static int scheme_your_inescapable_doom(int player, int card, event_t event)
 {
   /* Your Inescapable Doom	""
    * Ongoing Scheme
-   * At the beginning of your end step, put a doom counter on this scheme, then this scheme deals damage equal to the number of doom counters on it to the opponent with the highest life total among your opponents.
+   * At the beginning of your end step, put a doom counter on this scheme,
+     then this scheme deals damage equal to the number of doom counters on it to the opponent with the highest life total among your opponents.
    * If two or more players are tied for highest life total, you choose one. */
 
   if (event == EVENT_SET_IN_MOTION)
@@ -1210,7 +1218,8 @@ static int scheme_your_will_is_not_your_own(int player, int card, event_t event)
 {
   /* Your Will Is Not Your Own	""
    * Scheme
-   * When you set this scheme in motion, gain control of target creature an opponent controls until end of turn. Untap that creature. It gets +3/+3 and gains trample and haste until end of turn. */
+   * When you set this scheme in motion, gain control of target creature an opponent controls until end of turn.
+     Untap that creature. It gets +3/+3 and gains trample and haste until end of turn. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -1406,7 +1415,7 @@ int card_archenemy(int player, int card, event_t event)
    * info_slot: &1: Check for The Pieces Are Coming Together effects during EVENT_MODIFY_COST_GLOBAL
    *            &2: A scheme was set in motion at the start of this turn's precombat main phase
    *            &4: A scheme was set in motion via activating the card
-   * special_infos: 88 if an activateable Archenemy's Power challenge reward; else 0
+   * special_infos: 88 if an activateable ~'s Power challenge reward; else 0
    */
   card_instance_t* instance = get_card_instance(player, card);
 

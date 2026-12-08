@@ -26,7 +26,7 @@
         "handler": "manalinkeh_card_darkwater_egg",
         "kind": "card"
       },
-      "compiled_source": "src/manalinkeh/cards/odissey.c"
+      "compiled_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Mossfire Egg": {
       "oracle": {
@@ -52,7 +52,7 @@
         "handler": "manalinkeh_card_mossfire_egg",
         "kind": "card"
       },
-      "compiled_source": "src/manalinkeh/cards/odissey.c"
+      "compiled_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Shadowblood Egg": {
       "oracle": {
@@ -78,7 +78,7 @@
         "handler": "manalinkeh_card_shadowblood_egg",
         "kind": "card"
       },
-      "compiled_source": "src/manalinkeh/cards/odissey.c"
+      "compiled_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Skycloud Egg": {
       "oracle": {
@@ -104,7 +104,7 @@
         "handler": "manalinkeh_card_skycloud_eGG",
         "kind": "card"
       },
-      "compiled_source": "src/manalinkeh/cards/odissey.c"
+      "compiled_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Sungrass Egg": {
       "oracle": {
@@ -130,7 +130,7 @@
         "handler": "manalinkeh_card_sungrass_egg",
         "kind": "card"
       },
-      "compiled_source": "src/manalinkeh/cards/odissey.c"
+      "compiled_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Chromatic Sphere": {
       "oracle": {

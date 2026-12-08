@@ -23,9 +23,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/the_dark.c",
-        "sha256": "ae6ab4577044567c895fe73ecc6ac44f4cc671b73bd09aa75f83f2864c265e6b",
         "symbol": "card_stone_calendar",
-        "line": 3594
+        "line": 3389
       }
     },
     "Helm of Awakening": {
@@ -51,9 +50,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842",
         "symbol": "card_helm_of_awakening",
-        "line": 1797
+        "line": 1680
       }
     },
     "Urza's Filter": {
@@ -79,9 +77,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/invasion.c",
-        "sha256": "01481c7ff0032d9cb5b4491f8c73ff115d644bc367949f79f83386ef3f2f32a1",
         "symbol": "card_urzas_filter",
-        "line": 4420
+        "line": 4184
       }
     },
     "Krosan Drover": {
@@ -113,9 +110,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/scourge.c",
-        "sha256": "d94ca719852509b6836b89263bc0360d2b7ce2a65a49ce9d651d76ffff19fba0",
         "symbol": "card_krosan_drover",
-        "line": 1765
+        "line": 1620
       }
     },
     "Arcane Melee": {
@@ -145,9 +141,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/avacyn_restored.c",
-        "sha256": "687e809a1c0a137b55210360fff23178082e267d6f4970499655ef6ea4d44bce",
         "symbol": "card_arcane_melee",
-        "line": 1277
+        "line": 1240
       }
     },
     "Warden of Evos Isle": {
@@ -181,9 +176,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef",
         "symbol": "card_warden_of_evos_isle",
-        "line": 809
+        "line": 772
       }
     },
     "Herald of Kozilek": {
@@ -216,9 +210,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/battle_for_zendikar.c",
-        "sha256": "aff5dde7eebeb6b76c017e7dcaaf8f46e60466487eaffa20d3a383776cf832e6",
         "symbol": "card_herald_of_kozilek",
-        "line": 4398
+        "line": 4411
       }
     }
   },

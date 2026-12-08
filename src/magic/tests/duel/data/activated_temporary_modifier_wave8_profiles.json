@@ -75,8 +75,8 @@
           "probe_dialog": null
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c",
-      "input_source_line": 4231,
+      "input_source": "src/manalinkeh/cards/odyssey.c",
+      "input_source_line": 4161,
       "handler": "manalinkeh_card_patrol_hound"
     },
     "Boros Guildmage": {
@@ -1417,8 +1417,8 @@
           "sacrifice_before_target": true
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c",
-      "input_source_line": 3898
+      "input_source": "src/manalinkeh/cards/odyssey.c",
+      "input_source_line": 3854
     },
     "Oxidda Daredevil": {
       "csvid": 11327,

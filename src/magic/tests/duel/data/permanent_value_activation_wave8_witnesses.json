@@ -1074,9 +1074,9 @@
     },
     "Sadistic Hypnotist": {
       "csvid": 5681,
-      "source_path": "src/manalinkeh/cards/odissey.c",
+      "source_path": "src/manalinkeh/cards/odyssey.c",
       "source_function": "card_sadistic_hypnotist",
-      "source_function_sha256": "444334c1558268b0094d618ccba9eed7adb7ebd03eb81c2c6ad8ad5e734073b2",
+      "source_function_sha256": "78ea4d7a833a6d82615839e305be1117ea61451f9b5f74ba5022201dce1f424e",
       "abilities": {
         "0": {
           "params": {

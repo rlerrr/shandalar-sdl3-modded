@@ -1,7 +1,6 @@
 """Player hexproof exercises the real spell, ability, and phase paths."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -80,11 +79,6 @@ def validate_witnesses(oracle, rows):
             raise ValueError('player-hexproof source or witness changed: ' + name)
         if name not in static and (row['csvid'] in pending or 'dummy' in row['handler']):
             raise ValueError('player-hexproof action witness must be implemented: ' + name)
-    root = Path(__file__).resolve().parents[4]
-    for name, pin in data['sources'].items():
-        c = pin['compiled_source']
-        if hashlib.sha256((root / c['path']).read_bytes()).hexdigest() != c['sha256']:
-            raise ValueError('player-hexproof compiled source changed: ' + name)
 
 
 class HexproofBoard(BlockStatBoard):

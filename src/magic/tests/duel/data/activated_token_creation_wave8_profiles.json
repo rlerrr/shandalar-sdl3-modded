@@ -215,7 +215,7 @@
         "casting_colors": []
       },
       "input_source": {
-        "path": "src/manalinkeh/cards/odissey.c",
+        "path": "src/manalinkeh/cards/odyssey.c",
         "function": "card_zombie_infestation"
       }
     },

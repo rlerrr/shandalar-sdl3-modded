@@ -968,3 +968,12 @@ selection. All ordinary decisions still require consumption. This input path
 does not relax `must_select` or card eligibility. Forced-action counts are part
 of the caller-owned test snapshots. Exact public-recovery reveal notices are
 acknowledged automatically; gameplay dialogs remain scripted.
+
+Source paths, handler names, line references and captured callback bodies in
+recipe profiles are descriptive evidence. Authoring validation does not hash
+current C/C++ files or require their bytes to remain unchanged: ordinary card
+fixes do not need profile repinning. Oracle records, registry identities, typed
+recipe parameters, variant selection and scenario assertions remain validated.
+Captured artifact and Oracle hashes retain their existing integrity role.
+`test_source_metadata.py` checks that witness validation does not read engine
+source bytes and still rejects changed Oracle records and handler bindings.

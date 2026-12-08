@@ -33,7 +33,7 @@ int card_illusions_of_grandeur(int player, int card, event_t event){
         gain_life(player, 20);
     }
 
-    if( leaves_play(player, card, event, RESOLVE_TRIGGER_MANDATORY, 1) ){
+    if( leaves_play(player, card, event) ){
         lose_life(player, 20);
     }
 

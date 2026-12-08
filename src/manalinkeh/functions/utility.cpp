@@ -6,7 +6,8 @@
 
 #include "manalink.h"
 
-iid_t csvid_t::iid() const
+iid_t
+csvid_t::iid(void) const
 {
   return iid_t(get_internal_card_id_from_csv_id(raw));
 }

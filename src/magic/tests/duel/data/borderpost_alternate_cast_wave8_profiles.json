@@ -42,8 +42,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
         "symbol": "card_fieldmist_borderpost",
-        "line": 1116,
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4"
+        "line": 1092
       }
     },
     "Firewild Borderpost": {
@@ -87,8 +86,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
         "symbol": "card_fieldmist_borderpost",
-        "line": 1116,
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4"
+        "line": 1092
       }
     },
     "Mistvein Borderpost": {
@@ -132,8 +130,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
         "symbol": "card_fieldmist_borderpost",
-        "line": 1116,
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4"
+        "line": 1092
       }
     },
     "Veinfire Borderpost": {
@@ -177,8 +174,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
         "symbol": "card_fieldmist_borderpost",
-        "line": 1116,
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4"
+        "line": 1092
       }
     },
     "Wildfield Borderpost": {
@@ -222,8 +218,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
         "symbol": "card_fieldmist_borderpost",
-        "line": 1116,
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4"
+        "line": 1092
       }
     }
   },

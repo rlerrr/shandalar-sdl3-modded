@@ -96,100 +96,84 @@ void planeswalk_to(int player, int target_plane, int override){
 	}
 }
 
-static void casting_the_planar_dice(int player, int card, int result)
-{
-  int cp = get_actual_plane(player);
-  if (cp < 0)
-    return;
-  if (player == AI)
-    do_dialog(HUMAN, player, card, -1, -1, "Opponent is casting the Planar Dice.", 0);
-  if (result == 1)
-  {
-    int np = get_new_plane(cp);
-    card_ptr_t *c = cards_ptr[cp];
-    card_ptr_t *c1 = cards_ptr[np];
-    char buffer[100];
-    scnprintf(buffer, 100, "Planeswalking away from %s\nto %s", c->name, c1->name);
-    do_dialog(HUMAN, player, card, -1, -1, buffer, 0);
-    int se_card = check_for_special_effect_card(player, CARD_ID_ELOREN_WILDS);
-    kill_card(player, se_card, KILL_EXILE);
-    planeswalk_to(player, np, 0);
-    return;
-  }
-  /* The native non-walk path performs these additional ID lookups. */
-  if (get_id(player, card) != CARD_ID_PLANECHASE)
-    get_id(player, card);
-  bool chaos = result == 6;
-  if (!chaos)
-  {
-    int id = get_id(player, card);
-    chaos = result == 5 && id != CARD_ID_PLANECHASE;
-  }
-  if (chaos)
-  {
-    card_ptr_t *c = cards_ptr[cp];
-    char buffer[100];
-    scnprintf(buffer, 100, "The power of %s\nis unleashed!", c->name);
-    do_dialog(HUMAN, player, card, -1, -1, buffer, 0);
-    int plane = locate_id(player, cp);
-    if (plane >= 0)
-    {
-      card_instance_t *instance = get_card_instance(player, plane);
-      CardFunction ptFunction = cards_data[instance->internal_card_id].code_pointer;
-      ptFunction(player, plane, EVENT_CHAOS);
-    }
-  }
-  else
-    do_dialog(HUMAN, player, card, -1, -1, "Nothing happened.", 0);
+static void casting_the_planar_dice( int player, int card, int result){
+	int cp = get_actual_plane(player);
+	if( cp > -1 ){
+		if( player == AI  ){
+			do_dialog(HUMAN, player, card, -1, -1, "Opponent is casting the Planar Dice.", 0);
+		}
+		if( result == 1 || ((get_id(player, card) == CARD_ID_PLANECHASE || get_id(player, card) == CARD_ID_FRACTURED_POWERSTONE) && result == 1)){
+			int np = get_new_plane(cp);
+			card_ptr_t* c = cards_ptr[ cp  ];
+			card_ptr_t* c1 = cards_ptr[ np  ];
+			char buffer[100];
+			scnprintf(buffer, 100, "Planeswalking away from %s\nto %s", c->name, c1->name);
+			do_dialog(HUMAN, player, card, -1, -1, buffer, 0);
+			int se_card = check_for_special_effect_card(player, CARD_ID_ELOREN_WILDS);
+			if( result > -1 ){
+				kill_card(player, se_card, KILL_EXILE);
+			}
+			planeswalk_to(player, np, 0);
+		}
+		else if( result == 6 || (get_id(player, card) != CARD_ID_PLANECHASE && result == 5) ){
+				card_ptr_t* c = cards_ptr[ cp  ];
+				char buffer[100];
+				scnprintf(buffer, 100, "The power of %s\nis unleashed!", c->name);
+				do_dialog(HUMAN, player, card, -1, -1, buffer, 0);
+				int plane = locate_id(player, cp);
+				if( plane > -1 ){
+					card_instance_t *instance = get_card_instance(player, plane);
+					CardFunction ptFunction = cards_data[instance->internal_card_id].code_pointer;
+					ptFunction(player, plane, EVENT_CHAOS);
+				}
+		}
+		else{
+			 do_dialog(HUMAN, player, card, -1, -1, "Nothing happened.", 0);
+		}
+	}
 }
 
-static int generic_plane(int player, int card, event_t event)
-{
-  card_instance_t *instance;
-  int result;
+static int generic_plane(int player, int card, event_t event){
 
-  instance = get_card_instance(player, card);
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    result = get_special_infos(player, card);
-    if ((result != 0x58) &&
-        (result = can_sorcery_be_played(player, EVENT_CAN_ACTIVATE), result != 0))
-    {
-      result = count_counters(player, card, COUNTER_VORTEX);
-      result = has_mana(player, 0, result);
-      return (unsigned int)(result != 0);
-    }
-  }
-  else if (event == EVENT_ACTIVATE)
-  {
-    if (current_phase == 0x1e)
-    {
-      ai_modifier = ai_modifier + 0x32;
-    }
-    result = count_counters(player, card, COUNTER_VORTEX);
-    charge_mana(player, COLOR_COLORLESS, result);
-    if (spell_fizzled != 1)
-    {
-      add_counters(player, card, player, card, COUNTER_VORTEX, 1);
-      result = internal_rand(6);
-      instance->info_slot = (result + 1);
-    }
-  }
-  else if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    if (0 < instance->info_slot)
-    {
-      casting_the_planar_dice(instance->parent_controller, instance->parent_card,
-                              instance->info_slot);
-    }
-  }
-  else if (event == EVENT_CLEANUP)
-  {
-    remove_all_counters(player, card, player, card, COUNTER_VORTEX);
-    return 0;
-  }
-  return 0;
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_ACTIVATE ){
+		if( get_special_infos(player, card) == 88 ){
+			return 0;
+		}
+		int result = 0;
+		if( can_sorcery_be_played(player, event) && has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) ){
+			result = 1;
+		}
+		return result;
+	}
+
+	if( event == EVENT_ACTIVATE ){
+		if( current_phase == PHASE_MAIN2 ){
+			ai_modifier+=50;
+		}
+		int amount = count_counters(player, card, COUNTER_VORTEX);
+		charge_mana(player, COLOR_COLORLESS, amount);
+		if( spell_fizzled != 1 ){
+			add_counter(player, card, player, card, COUNTER_VORTEX);
+			int cc = internal_rand(6)+1;
+			instance->info_slot = cc;
+		}
+	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if (instance->info_slot > 0){
+			casting_the_planar_dice(instance->parent_controller, instance->parent_card, instance->info_slot);
+		}
+	}
+
+	if( event == EVENT_CLEANUP ){
+		remove_all_counters(player, card, player, card, COUNTER_VORTEX);
+	}
+
+	return 0;
 }
+
 
 int card_planechase(int player, int card, event_t event){
 
@@ -198,39 +182,47 @@ int card_planechase(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
+
 // Planechase 2012
 
 // white
 int card_felidar_umbra(int player, int card, event_t event){
-/* CARD_ID_FELIDAR_UMBRA	12523
-Felidar Umbra	|1|W
-Enchantment - Aura
-Enchant creature
-Enchanted creature has lifelink.
-|1|W: Attach ~ to target creature you control.
-Totem armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.) */
+	/* CARD_ID_FELIDAR_UMBRA	12523
+	Felidar Umbra	|1|W
+	Enchantment - Aura
+	Enchant creature
+	Enchanted creature has lifelink.
+	|1|W: Attach ~ to target creature you control.
+	Totem armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.) */
 
-	if (IS_GAA_EVENT(event)){
+    if( IS_GAA_EVENT(event) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allowed_controller = td.preferred_controller = player;
-		card_instance_t* instance = get_card_instance(player, card);
-		if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_XW(1, 1), 0, &td, "Select target creature you control to attach this.");
+
+		card_instance_t *instance = get_card_instance(player, card);
+
+		if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		    return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_XW(1, 1), 0,
+		                                                            &td, "Select target creature you control to attach this.");
 		}
-		if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td)){
-			attach_aura_to_target(player, instance->parent_card, event, instance->targets[0].player, instance->targets[0].card);
-		}
+
+	    if( event == EVENT_RESOLVE_ACTIVATION ){
+		    if( valid_target(&td) ){
+			    attach_aura_to_target(player, instance->parent_card, event,
+									   instance->targets[0].player, instance->targets[0].card);
+		    }
+	    }
 	}
 	return totem_armor(player, card, event, 0, 0, 0, SP_KEYWORD_LIFELINK);
 }
 
 int card_illusory_angel(int player, int card, event_t event){
-/* CARD_ID_ILLUSORY_ANGEL	12525
-Illusory Angel	|2|U
-Creature - Angel Illusion 4/4
-Flying
-Cast ~ only if you've cast another spell this turn. */
+	/* CARD_ID_ILLUSORY_ANGEL	12525
+	Illusory Angel	|2|U
+	Creature - Angel Illusion 4/4
+	Flying
+	Cast ~ only if you've cast another spell this turn. */
 
 	if( event == EVENT_MODIFY_COST && get_specific_storm_count(player) < 1 ){
 		infinite_casting_cost();
@@ -269,10 +261,10 @@ int card_beetleback_chief(int player, int card, event_t event ){
 
 int card_mass_mutiny(int player, int card, event_t event)
 {
-  /* Mass Mutiny	|3|R|R
-   * Sorcery
-   * For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of
-   * turn. */
+	/* Mass Mutiny	|3|R|R
+	* Sorcery
+	* For each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures.
+		They gain haste until end of turn. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -302,7 +294,8 @@ int card_preyseizer_dragon(int player, int card, event_t event)
 	 * Devour 2
 	 * Whenever ~ attacks, it deals damage to any target equal to the number of +1/+1 counters on ~. */
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
+	if ( event == EVENT_DAT_ABILITY )
+	{
 		int amt = count_1_1_counters(player, card);
 
 		target_definition_t td;
@@ -365,11 +358,11 @@ int card_dreampod_druid(int player, int card, event_t event )
 // gold
 
 int card_baleful_strix(int player, int card, event_t event ){
-/* CARD_ID_BALEFUL_STRIX	12516
-Baleful Strix	|U|B
-Artifact Creature - Bird 1/1
-Flying, deathtouch
-When ~ enters the battlefield, draw a card. */
+	/* CARD_ID_BALEFUL_STRIX	12516
+	Baleful Strix	|U|B
+	Artifact Creature - Bird 1/1
+	Flying, deathtouch
+	When ~ enters the battlefield, draw a card. */
 
 	deathtouch(player, card, event);
 
@@ -398,12 +391,12 @@ int card_dragonlair_spider(int player, int card, event_t event ){
 // elderwood scion --> skipped (impossible)
 
 int card_etherium_horn_sorcerer(int player, int card, event_t event ){
-/* CARD_ID_ETHERIUM_HORN_SORCERER	12522
-Etherium-Horn Sorcerer	|4|U|R
-Artifact Creature - Minotaur Wizard 3/6
-|1|U|R: Return ~ to its owner's hand.
-Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.
-You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order.) */
+	/* CARD_ID_ETHERIUM_HORN_SORCERER	12522
+	Etherium-Horn Sorcerer	|4|U|R
+	Artifact Creature - Minotaur Wizard 3/6
+	|1|U|R: Return ~ to its owner's hand.
+	Cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.
+	You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order.) */
 
 	cascade(player, card, event);
 
@@ -416,34 +409,34 @@ You may cast it without paying its mana cost. Put the exiled cards on the bottom
 }
 
 int card_indrik_umbra(int player, int card, event_t event){
-/* CARD_ID_INDRIK_UMBRA	12526
-Indrik Umbra	|4|G|W
-Enchantment - Aura
-Enchant creature
-Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.
-Totem armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.) */
+	/* CARD_ID_INDRIK_UMBRA	12526
+	Indrik Umbra	|4|G|W
+	Enchantment - Aura
+	Enchant creature
+	Enchanted creature gets +4/+4 and has first strike, and all creatures able to block it do so.
+	Totem armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.) */
 
 	return totem_armor(player, card, event, 4, 4, KEYWORD_FIRST_STRIKE, SP_KEYWORD_LURE);
 }
 
 int card_krond_the_dawn_clad(int player, int card, event_t event)
 {
-/* CARD_ID_KROND_THE_DAWN_CLAD	12527
-Krond the Dawn-Clad	|G|G|G|W|W|W
-Legendary Creature - Archon 6/6
-Flying, vigilance
-Whenever ~ attacks, if it's enchanted, exile target permanent. */
+	/* CARD_ID_KROND_THE_DAWN_CLAD	12527
+	Krond the Dawn-Clad	|G|G|G|W|W|W
+	Legendary Creature - Archon 6/6
+	Flying, vigilance
+	Whenever ~ attacks, if it's enchanted, exile target permanent. */
 
   check_legend_rule(player, card, event);
 
   vigilance(player, card, event);
 
-  // Whenever ~ attacks, if it's enchanted, exile target permanent.
-  store_attackers(player, card, event, 0, player, card, NULL);
-  if (xtrigger_condition() == XTRIGGER_ATTACKING && is_enchanted(player, card)){
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-  }
-  if (event == EVENT_DAT_ABILITY)
+	// Whenever ~ attacks, if it's enchanted, exile target permanent.
+	store_attackers(player, card, event, 0, player, card, NULL);
+	if ( xtrigger_condition() == XTRIGGER_ATTACKING && is_enchanted(player, card) )
+		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+
+	if ( event == EVENT_DAT_ABILITY )
 	{
 	  target_definition_t td;
 	  default_target_definition(player, card, &td, TYPE_PERMANENT );
@@ -461,16 +454,17 @@ Whenever ~ attacks, if it's enchanted, exile target permanent. */
 }
 
 int card_maeltrom_wanderer(int player, int card, event_t event){
-/* CARD_ID_MAELSTROM_WANDERER	12528
-Maelstrom Wanderer	|5|U|R|G
-Legendary Creature - Elemental 7/5
-Creatures you control have haste.
-Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.
-You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order. Then do it again.) */
+	/* CARD_ID_MAELSTROM_WANDERER	12528
+	Maelstrom Wanderer	|5|U|R|G
+	Legendary Creature - Elemental 7/5
+	Creatures you control have haste.
+	Cascade, cascade (When you cast this spell, exile cards from the top of your library until you exile a nonland card that costs less.
+	You may cast it without paying its mana cost. Put the exiled cards on the bottom of your library in a random order. Then do it again.) */
 
 	check_legend_rule(player, card, event);
-
+	
 	multicascade(player, card, event, 2);
+
 	if( event == EVENT_ABILITIES && is_what(affected_card_controller, affected_card, TYPE_CREATURE) && ! is_humiliated(player, card, AL_STATIC) ){
 		if( affected_card_controller == player && in_play(affected_card_controller, affected_card) ){
 			haste(player, affected_card, event);
@@ -558,55 +552,38 @@ int card_thromok_the_insatiable(int player, int card, event_t event ){
 		add_state(player, card, STATE_OUBLIETTED);
 		int result = devouring(player, card);
 		remove_state(player, card, STATE_OUBLIETTED);
-		add_counters(player, card, player, card, COUNTER_P1_P1, result * result);
+		add_1_1_counters(player, card, player, card, result * result);
 	}
 
 	return 0;
 }
 
-int card_vela_the_night_clad(int player, int card, event_t event)
-{
-  /* CARD_ID_VELA_THE_NIGHT_CLAD	12536
-   * Vela the Night-Clad	|4|U|B
-   * Legendary Creature - Human Wizard 4/4
-   * Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
-   * Other creatures you control have intimidate.
-   * Whenever ~ or another creature you control leaves the battlefield, each opponent loses 1 life. */
+int card_vela_the_night_clad(int player, int card, event_t event ){
+	/* CARD_ID_VELA_THE_NIGHT_CLAD	12536
+	Vela the Night-Clad	|4|U|B
+	Legendary Creature - Human Wizard 4/4
+	Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)
+	Other creatures you control have intimidate.
+	Whenever ~ or another creature you control leaves the battlefield, each opponent loses 1 life. */
 
-  test_definition_t test;
-  check_legend_rule(player, card, event);
-  if (event == EVENT_ABILITIES)
-  {
-    if (((affected_card_controller == player) && (is_what(player, affected_card, 2) != 0)) &&
-        (is_humiliated(player, card, AL_STATIC) == 0))
-    {
-      intimidate(affected_card_controller, affected_card, EVENT_ABILITIES);
-    }
-    leaves_play(player, card, EVENT_ABILITIES, 1, 1);
-    if (trigger_condition != TRIGGER_LEAVE_PLAY)
-    {
-      return 0;
-    }
-  }
-  else
-  {
-    leaves_play(player, card, event, 1, 1);
-  }
-  if (trigger_condition == TRIGGER_LEAVE_PLAY &&
-      (((card == affected_card) && (player == affected_card_controller)) &&
-       ((trigger_cause_controller == player &&
-         ((trigger_cause != card && (reason_for_trigger_controller == player)))))) &&
-      (is_humiliated(player, card, AL_TRIG) == 0))
-  {
-    default_test_definition(&test, 2);
-    test_leaves_play(player, card, event, player, &test, 1, 1);
-  }
-  if (event != EVENT_LEAVES_PLAY_ABILITY)
-  {
-    return 0;
-  }
-  lose_life(1 - player, 1);
-  return 0;
+	check_legend_rule(player, card, event);
+
+	if (event == EVENT_ABILITIES
+		&& affected_card_controller == player
+		&& is_what(affected_card_controller, affected_card, TYPE_CREATURE)
+		&& !is_humiliated(player, card, AL_STATIC)){
+		intimidate(affected_card_controller, affected_card, event);
+	}
+	leaves_play(player, card, event, 1, 1);
+	if( trigger_condition == TRIGGER_LEAVE_PLAY && affect_me(player, card) && trigger_cause_controller == player && trigger_cause != card && reason_for_trigger_controller == player&& ! is_humiliated(player, card, AL_TRIG) ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test_leaves_play(player, card, event, player, &test, 1, 1);
+	}
+	if( event == EVENT_LEAVES_PLAY_ABILITY )
+		lose_life(1-player, 1);
+
+	return 0;
 }
 
 // artifacts
@@ -665,12 +642,12 @@ int card_fractured_powerstone(int player, int card, event_t event){
 }
 
 int card_sai_of_the_shinobi(int player, int card, event_t event){
-/* CARD_ID_SAI_OF_THE_SHINOBI	12531
-Sai of the Shinobi	|1
-Artifact - Equipment
-Equipped creature gets +1/+1.
-Whenever a creature enters the battlefield under your control, you may attach ~ to it.
-Equip |2 */
+	/* CARD_ID_SAI_OF_THE_SHINOBI	12531
+	Sai of the Shinobi	|1
+	Artifact - Equipment
+	Equipped creature gets +1/+1.
+	Whenever a creature enters the battlefield under your control, you may attach ~ to it.
+	Equip |2 */
 
 	etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);
 
@@ -684,11 +661,11 @@ Equip |2 */
 // Plane cards
 
 int card_academy_at_tolaria_west(int player, int card, event_t event){
-/* CARD_ID_ACADEMY_AT_TOLARIA_WEST	14714
-*** Academy at Tolaria West	""
-Plane - Dominaria
-At the beginning of your end step, if you have no cards in hand, draw seven cards.
-Whenever you roll |A, discard your hand. */
+	/* CARD_ID_ACADEMY_AT_TOLARIA_WEST	14714
+	*** Academy at Tolaria West	""
+	Plane - Dominaria
+	At the beginning of your end step, if you have no cards in hand, draw seven cards.
+	Whenever you roll |A, discard your hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -720,77 +697,60 @@ static int agyrem_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-static int agyrem_gfp_ability(int player, int card, event_t event)
-{
+static int agyrem_gfp_ability(int player, int card, event_t event){
 
-  if (event == EVENT_GRAVEYARD_FROM_PLAY && in_play(affected_card_controller, affected_card))
-  {
-    if (is_this_dying(affected_card_controller, affected_card) &&
-        is_what(affected_card_controller, affected_card, TYPE_CREATURE) &&
-        !check_for_death_trigger_removal(affected_card_controller, affected_card))
-    {
-      card_instance_t *instance = get_card_instance(player, card);
-      if (instance->targets[11].player < 0)
-      {
-        instance->targets[11].player = 0;
-      }
-      int pos = instance->targets[11].player;
-      if (pos < 10)
-      {
-        instance->targets[pos].player = 0;
-        SET_BYTE0(instance->targets[pos].player) =
-            get_owner(affected_card_controller, affected_card);
-        instance->targets[pos].card =
-            get_original_internal_card_id(affected_card_controller, affected_card);
-        if (get_color(affected_card_controller, affected_card) & COLOR_TEST_WHITE)
-        {
-          SET_BYTE1(instance->targets[pos].player) = 1;
-        }
-        instance->targets[11].player++;
-      }
-    }
-  }
+	if( event == EVENT_GRAVEYARD_FROM_PLAY && in_play(affected_card_controller, affected_card) ){
+		if( is_this_dying(affected_card_controller, affected_card) && is_what(affected_card_controller, affected_card, TYPE_CREATURE) && !check_for_death_trigger_removal(affected_card_controller, affected_card) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			if( instance->targets[11].player < 0 ){
+				instance->targets[11].player = 0;
+			}
+			int pos = instance->targets[11].player;
+			if( pos < 10 ){
+				instance->targets[pos].player = 0;
+				SET_BYTE0(instance->targets[pos].player) = get_owner(affected_card_controller, affected_card);
+				instance->targets[pos].card = get_original_internal_card_id(affected_card_controller, affected_card);
+				if( get_color(affected_card_controller, affected_card) & COLOR_TEST_WHITE ){
+					SET_BYTE1(instance->targets[pos].player) = 1;
+				}
+				instance->targets[11].player++;
+			}
+		}
+	}
 
-  if (trigger_condition == TRIGGER_GRAVEYARD_FROM_PLAY && reason_for_trigger_controller == player)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
-    int p = instance->damage_target_player;
-    int c = instance->damage_target_card;
-    if (affect_me(p, c) && trigger_cause_controller == p && trigger_cause == c &&
-        instance->targets[11].player > 0)
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result |= RESOLVE_TRIGGER_MANDATORY;
-      }
-      else if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        int i;
-        for (i = 0; i < 10; i++)
-        {
-          if (instance->targets[i].player > -1)
-          {
-            int legacy = create_legacy_effect(player, card, &agyrem_legacy);
-            card_instance_t *leg = get_card_instance(player, legacy);
-            leg->targets[0].player = instance->targets[i].player;
-            leg->targets[0].card = instance->targets[i].card;
-            instance->targets[i].player = instance->targets[i].card = -1;
-          }
-        }
-      }
-    }
-  }
+	if( trigger_condition == TRIGGER_GRAVEYARD_FROM_PLAY && reason_for_trigger_controller == player ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+		if( affect_me(p, c) && trigger_cause_controller == p && trigger_cause == c && instance->targets[11].player > 0 ){
+			if(event == EVENT_TRIGGER){
+				event_result |= RESOLVE_TRIGGER_MANDATORY;
+			}
+			else if(event == EVENT_RESOLVE_TRIGGER){
+					int i;
+					for(i=0; i<10; i++){
+						if( instance->targets[i].player > -1 ){
+							int legacy = create_legacy_effect(player, card, &agyrem_legacy);
+							card_instance_t *leg = get_card_instance(player, legacy);
+							leg->targets[0].player = instance->targets[i].player;
+							leg->targets[0].card = instance->targets[i].card;
+							instance->targets[i].player = instance->targets[i].card = -1;
+						}
+					}
+			}
+		}
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_agyrem(int player, int card, event_t event){
-/* CARD_ID_AGYREM	14715
-*** Agyrem	""
-Plane - Ravnica
-Whenever a |Swhite creature dies, return it to the battlefield under its owner's control at the beginning of the next end step.
-Whenever a non|Swhite creature dies, return it to its owner's hand at the beginning of the next end step.
-Whenever you roll |A, creatures can't attack you until a player planeswalks. */
+	/* CARD_ID_AGYREM	14715
+	*** Agyrem	""
+	Plane - Ravnica
+	Whenever a |Swhite creature dies, return it to the battlefield under its owner's control at the beginning of the next end step.
+	Whenever a non|Swhite creature dies, return it to its owner's hand at the beginning of the next end step.
+	Whenever you roll |A, creatures can't attack you until a player planeswalks. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -819,85 +779,67 @@ static int effect_indestructible_as_long_as_has_divinity_counter(int player, int
 
   return 0;
 }
-int card_bant(int player, int card, event_t event)
-{
-  /* CARD_ID_BANT	14716
-   * ** Bant	""
-   * Plane - Alara
-   * All creatures have exalted. (Whenever a creature attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents its controller controls.)
-   * Whenever you roll |A, put a divinity counter on target |Sgreen, |Swhite, or |Sblue creature.
-   * That creature has indestructible for as long as it has a divinity counter on it. */
+int card_bant(int player, int card, event_t event){
+	/* CARD_ID_BANT	14716
+	*** Bant	""
+	Plane - Alara
+	All creatures have exalted. (Whenever a creature attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents its controller controls.)
+	Whenever you roll |A, put a divinity counter on target |Sgreen, |Swhite, or |Sblue creature.
+	That creature has indestructible for as long as it has a divinity counter on it. */
 
-  int c;
-  int chaos_target_available;
-  int eligible_or_humiliated;
-  card_instance_t *instance;
-  unsigned int card_00;
-  int exalted_count;
-  target_definition_t td;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  store_attackers(player, card, event, DAT_STORE_IN_TARGETS_3 | DAT_ATTACKS_ALONE | DAT_TRACK, 2,
-                  -1, NULL);
-  dat_ability(player, card, event,
-              DAT_STORE_IN_TARGETS_3 | DAT_TRACK | DAT_RESOLVE_TRIGGER_MANDATORY, 1);
-  if (event == EVENT_DAT_ABILITY)
-  {
-    instance = get_card_instance(player, card);
-    card_00 = (unsigned int)(unsigned char)instance->targets[2].player;
-    instance = in_play(current_turn, card_00);
-    if ((instance != NULL) && (0 < active_cards_count[current_turn]))
-    {
-      exalted_count = 0;
-      c = 0;
-      do
-      {
-        if ((instance = in_play(current_turn, c),
-             instance == NULL || (eligible_or_humiliated = is_what(current_turn, c, 2),
-                                  eligible_or_humiliated == 0)))
-        {
-          c = c + 1;
-          continue;
-        }
-        eligible_or_humiliated = is_humiliated(current_turn, c, AL_TRIG);
-        exalted_count = exalted_count + (unsigned int)(eligible_or_humiliated == 0);
-        c = c + 1;
-      } while (c < active_cards_count[current_turn]);
-      if (0 < exalted_count)
-      {
-        pump_until_eot(player, card, current_turn, card_00, exalted_count, exalted_count);
-      }
-    }
-  }
-  else if (event == EVENT_CHAOS)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    td.required_color = 0x2c;
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    chaos_target_available = can_target(&td);
-    if ((chaos_target_available != 0) &&
-        (chaos_target_available =
-             new_pick_target(&td, "Select target green, white or blue creature.", 0, 0x80),
-         chaos_target_available != 0))
-    {
-      add_counters(player, card, instance->targets[0].player, instance->targets[0].card,
-                   COUNTER_DIVINITY, 1);
-      create_targetted_legacy_effect(player, card,
-                                     effect_indestructible_as_long_as_has_divinity_counter,
-                                     instance->targets[0].player, instance->targets[0].card);
-    }
-    instance->number_of_targets = '\0';
-  }
-  return generic_plane(player, card, event);
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	// All creatures have exalted.
+
+	/* Planes use targets[1] *and* info_slot.  Fortunately, targets[3] for alternate main storage and targets[2] for tracking are free.  DAT_TRACK is normally
+	 * incompatible with DAT_STORE_IN_TARGETS_3, but we get away with it since DAT_ATTACKS_ALONE means we'll never store more than 1 attacking index. */
+	store_attackers(player, card, event, DAT_ATTACKS_ALONE | DAT_STORE_IN_TARGETS_3 | DAT_TRACK, ANYBODY, -1, NULL);
+	dat_ability(player, card, event, DAT_TRACK | DAT_STORE_IN_TARGETS_3 | DAT_RESOLVE_TRIGGER_MANDATORY, 1);
+	if ( event == EVENT_DAT_ABILITY )
+	{
+		card_instance_t* instance = get_card_instance(player, card);
+		int attacker = BYTE0(instance->targets[2].player);
+		if (in_play(current_turn, attacker)){
+			int c, amount = 0;
+			for (c = 0; c < active_cards_count[current_turn]; ++c){
+				if (in_play(current_turn, c) && is_what(current_turn, c, TYPE_CREATURE) && !is_humiliated(current_turn, c, AL_TRIG)){
+					++amount;
+				}
+			}
+			if (amount > 0){
+				pump_until_eot(player, card, current_turn, attacker, amount, amount);
+			}
+		}
+	}
+
+	/* Whenever you roll |C, put a divinity counter on target |Sgreen, |Swhite, or |Sblue creature. That creature is indestructible as long as it has a divinity
+	 * counter on it. */
+	if( event == EVENT_CHAOS ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.preferred_controller = player;
+		td.required_color = COLOR_TEST_BLUE | COLOR_TEST_GREEN | COLOR_TEST_WHITE;
+		td.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance( player, card );
+
+		if( can_target(&td) && new_pick_target(&td, "Select target green, white or blue creature.", 0, GS_LITERAL_PROMPT) ){
+			add_counter(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_DIVINITY);
+			create_targetted_legacy_effect(player, card, effect_indestructible_as_long_as_has_divinity_counter,
+										   instance->targets[0].player, instance->targets[0].card);
+		}
+		instance->number_of_targets = 0;
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_cliffside_market(int player, int card, event_t event){
-/* CARD_ID_CLIFFSIDE_MARKET	14717
-*** Cliffside Market	""
-Plane - Mercadia
-When you planeswalk to Cliffside Market or at the beginning of your upkeep, you may exchange life totals with target player.
-Whenever you roll |A, exchange control of two target permanents that share a card type. */
+	/* CARD_ID_CLIFFSIDE_MARKET	14717
+	*** Cliffside Market	""
+	Plane - Mercadia
+	When you planeswalk to Cliffside Market or at the beginning of your upkeep, you may exchange life totals with target player.
+	Whenever you roll |A, exchange control of two target permanents that share a card type. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -958,11 +900,11 @@ Whenever you roll |A, exchange control of two target permanents that share a car
 }
 
 int card_eloren_wilds(int player, int card, event_t event){
-/* CARD_ID_ELOREN_WILDS	14718
-*** Eloren Wilds	""
-Plane - Shandalar
-Whenever a player taps a permanent for mana, that player adds one mana to his or her mana pool of any type that permanent produced.
-Whenever you roll |A, target player can't cast spells until a player planeswalks. */
+	/* CARD_ID_ELOREN_WILDS	14718
+	*** Eloren Wilds	""
+	Plane - Shandalar
+	Whenever a player taps a permanent for mana, that player adds one mana to his or her mana pool of any type that permanent produced.
+	Whenever you roll |A, target player can't cast spells until a player planeswalks. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -988,60 +930,49 @@ Whenever you roll |A, target player can't cast spells until a player planeswalks
 	return generic_plane(player, card, event);
 }
 
-int card_feeding_grounds(int player, int card, event_t event)
-{
-  /* CARD_ID_FEEDING_GROUNDS	14719
-   * ** Feeding Grounds	""
-   * Plane - Muraganda
-   * |SRed spells cost |1 less to cast.
-   * |SGreen spells cost |1 less to cast.
-   * Whenever you roll |A, put X +1/+1 counters on target creature, where X is that creature's converted mana cost. */
+int card_feeding_grounds(int player, int card, event_t event){
+	/* CARD_ID_FEEDING_GROUNDS	14719
+	*** Feeding Grounds	""
+	Plane - Muraganda
+	|SRed spells cost |1 less to cast.
+	|SGreen spells cost |1 less to cast.
+	Whenever you roll |A, put X +1/+1 counters on target creature, where X is that creature's converted mana cost. */
 
-  int result;
-  unsigned int spell_color;
-  card_instance_t *instance;
-  target_definition_t td;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_CHAOS)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    result = can_target(&td);
-    if (result != 0)
-    {
-      result = pick_target(&td, "TARGET_CREATURE");
-      if (result != 0)
-      {
-        result = get_cmc(instance->targets[0].player, instance->targets[0].card);
-        add_counters(player, card, instance->targets[0].player, instance->targets[0].card,
-                     COUNTER_P1_P1, result);
-      }
-    }
-    instance->number_of_targets = '\0';
-  }
-  else if ((event == EVENT_MODIFY_COST_GLOBAL) && (affected_card_controller == player))
-  {
-    spell_color = get_color(player, affected_card);
-    if ((spell_color & 8) != 0)
-    {
-      COST_COLORLESS = COST_COLORLESS + -1;
-    }
-    spell_color = get_color(affected_card_controller, affected_card);
-    if ((spell_color & 0x10) != 0)
-    {
-      COST_COLORLESS = COST_COLORLESS + -1;
-    }
-  }
-  return generic_plane(player, card, event);
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	if( event == EVENT_CHAOS ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.preferred_controller = player;
+		td.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance( player, card );
+
+		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
+			add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card,
+							get_cmc(instance->targets[0].player, instance->targets[0].card));
+		}
+		instance->number_of_targets = 0;
+	}
+
+	if( event == EVENT_MODIFY_COST_GLOBAL && affected_card_controller == player ){
+		if( get_color(affected_card_controller, affected_card) & COLOR_TEST_GREEN ){
+			COST_COLORLESS--;
+		}
+		if( get_color(affected_card_controller, affected_card) & COLOR_TEST_RED ){
+			COST_COLORLESS--;
+		}
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_fields_of_summer(int player, int card, event_t event){
-  /* Fields of Summer	""
-   * Plane - Moag
-   * Whenever a player casts a spell, that player may gain 2 life.
-   * Whenever chaos ensues, you may gain 10 life. */
+	/* CARD_ID_FIELDS_OF_SUMMER	14720
+	*** Fields of Summer	""
+	Plane - Moag
+	Whenever a player casts a spell, that player may gain 2 life.
+	Whenever you roll |A, you may gain 10 life. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1080,10 +1011,13 @@ int card_goldmeadow2(int player, int card, event_t event){
 }
 
 int card_grixis(int player, int card, event_t event){
-  /* Grixis	""
-   * Plane - Alara
-   * Blue, black, and/or red creature cards in your graveyard have unearth. The unearth cost is equal to the card's mana cost. (Pay the card's mana cost: Return it to the battlefield. The creature gains haste. Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
-   * Whenever chaos ensues, put target creature card from a graveyard onto the battlefield under your control. */
+	/* CARD_ID_GRIXIS	14723
+	*** Grixis	""
+	Plane - Alara
+	|SBlue, |Sblack, and/or |Sred creature cards in your graveyard have unearth. The unearth cost is equal to the card's mana cost.
+	(Pay the card's mana cost: Return it to the battlefield. The creature gains haste.
+	Exile it at the beginning of the next end step or if it would leave the battlefield. Unearth only as a sorcery.)
+	Whenever you roll |A, put target creature card from a graveyard onto the battlefield under your control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1215,7 +1149,7 @@ int card_isle_of_vesuva(int player, int card, event_t event){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
 			this_test.id = get_id(instance->targets[0].player, instance->targets[0].card);
-			new_manipulate_all(player, card, 2, &this_test, KILL_DESTROY);
+			new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		}
 		instance->number_of_targets = 0;
 	}
@@ -1253,10 +1187,11 @@ static int izzet_steam_maze_legacy(int player, int card, event_t event){
 }
 
 int card_izzet_steam_maze(int player, int card, event_t event){
-  /* Izzet Steam Maze	""
-   * Plane - Ravnica
-   * Whenever a player casts an instant or sorcery spell, that player copies it. The player may choose new targets for the copy.
-   * Whenever chaos ensues, instant and sorcery spells you cast this turn cost |3 less to cast. */
+	/* CARD_ID_IZZET_STEAM_MAZE	14726
+	*** Izzet Steam Maze	""
+	Plane - Ravnica
+	Whenever a player casts an instant or sorcery spell, that player copies it. The player may choose new targets for the copy.
+	Whenever you roll |A, instant and sorcery spells you cast this turn cost |3 less to cast. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1278,10 +1213,11 @@ int card_izzet_steam_maze(int player, int card, event_t event){
 }
 
 int card_krosa2(int player, int card, event_t event){
-  /* Krosa	""
-   * Plane - Dominaria
-   * All creatures get +2/+2.
-   * Whenever chaos ensues, you may add |W|U|B|R|G. */
+	/* CARD_ID_KROSA	14727
+	*** Krosa	""
+	Plane - Dominaria
+	All creatures get +2/+2.
+	Whenever you roll |A, you may add |W|U|B|R|G. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1295,10 +1231,11 @@ int card_krosa2(int player, int card, event_t event){
 }
 
 int card_lethe_lake(int player, int card, event_t event){
-  /* Lethe Lake	""
-   * Plane - Arkhos
-   * At the beginning of your upkeep, mill ten cards.
-   * Whenever chaos ensues, target player mills ten cards. */
+	/* CARD_ID_LETHE_LAKE	14728
+	*** Lethe Lake	""
+	Plane - Arkhos
+	At the beginning of your upkeep, put the top ten cards of your library into your graveyard.
+	Whenever you roll |A, target player puts the top ten cards of their library into their graveyard. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1332,10 +1269,11 @@ int card_lethe_lake(int player, int card, event_t event){
 }
 
 int card_llanowar2(int player, int card, event_t event){
-  /* Llanowar	""
-   * Plane - Dominaria
-   * All creatures have "|T: Add |G|G."
-   * Whenever chaos ensues, untap all creatures you control. */
+	/* CARD_ID_LLANOWAR	14729
+	*** Llanowar	""
+	Plane - Dominaria
+	All creatures have "|T: Add |G|G."
+	Whenever you roll |A, untap all creatures you control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1380,10 +1318,11 @@ int card_llanowar2(int player, int card, event_t event){
 }
 
 int card_minamo2(int player, int card, event_t event){
-  /* Minamo	""
-   * Plane - Kamigawa
-   * Whenever a player casts a spell, that player may draw a card.
-   * Whenever chaos ensues, each player may return a blue card from their graveyard to their hand. */
+	/* CARD_ID_MINAMO	14730
+	*** Minamo	""
+	Plane - Kamigawa
+	Whenever a player casts a spell, that player may draw a card.
+	Whenever you roll |A, each player may return a |Sblue card from their graveyard to their hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1412,8 +1351,8 @@ int card_minamo2(int player, int card, event_t event){
 int card_naar_isle(int player, int card, event_t event){
 	/* *** Naar Isle	""	0x200a827
 	 * Plane - Wildfire
-	 * At the beginning of your upkeep, put a flame counter on Naar Isle, then Naar Isle deals damage to you equal to the number of flame counters on it.
-	 * Whenever you roll |A, Naar Isle deals 3 damage to target player or planeswalker. */
+	 * At the beginning of your upkeep, put a flame counter on ~, then ~ deals damage to you equal to the number of flame counters on it.
+	 * Whenever you roll |A, ~ deals 3 damage to target player or planeswalker. */
 	vanguard_card(player, card, event, 7, 20, 0);
 
 	if( event == EVENT_CHAOS ){
@@ -1435,7 +1374,7 @@ int card_naar_isle(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		add_counters(player, card, player, card, COUNTER_FLAME, 1);
+		add_counter(player, card, player, card, COUNTER_FLAME);
 		damage_player(player, count_counters(player, card, COUNTER_FLAME), player, card);
 	}
 
@@ -1447,10 +1386,11 @@ int card_naar_isle(int player, int card, event_t event){
 }
 
 int card_naya2(int player, int card, event_t event){
-  /* Naya	""
-   * Plane - Alara
-   * You may play any number of lands on each of your turns.
-   * Whenever chaos ensues, target red, green, or white creature you control gets +1/+1 until end of turn for each land you control. */
+	/* CARD_ID_NAYA	14733
+	*** Naya	""
+	Plane - Alara
+	You may play any number of lands on each of your turns.
+	Whenever you roll |A, target |Sred, |Sgreen, or |Swhite creature you control gets +1/+1 until end of turn for each land you control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1519,7 +1459,7 @@ int card_otaria(int player, int card, event_t event){
 			charge_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX));
 			if( spell_fizzled != 1 ){
 				instance->info_slot = internal_rand(6)+1;
-				add_counters(player, card, player, card, COUNTER_VORTEX, 1);
+				add_counter(player, card, player, card, COUNTER_VORTEX);
 			}
 		}
 		else if( choice == 1 ){
@@ -1558,11 +1498,12 @@ int card_otaria(int player, int card, event_t event){
 }
 
 int card_panopticon(int player, int card, event_t event){
-  /* Panopticon	""
-   * Plane - Mirrodin
-   * When you planeswalk to ~, draw a card.
-   * At the beginning of your draw step, draw an additional card.
-   * Whenever chaos ensues, draw a card. */
+	/* CARD_ID_PANOPTICON	14735
+	*** Panopticon	""
+	Plane - Mirrodin
+	When you planeswalk to ~, draw a card.
+	At the beginning of your draw step, draw an additional card.
+	Whenever you roll |A, draw a card. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1578,10 +1519,12 @@ int card_panopticon(int player, int card, event_t event){
 }
 
 int card_pools_of_becoming(int player, int card, event_t event){
-  /* Pools of Becoming	""
-   * Plane - Bolas's Meditation Realm
-   * At the beginning of your end step, put the cards in your hand on the bottom of your library in any order, then draw that many cards.
-   * Whenever chaos ensues, reveal the top three cards of your planar deck. Each of the revealed cards' chaos abilities triggers. Then put the revealed cards on the bottom of your planar deck in any order. */
+	/* CARD_ID_POOLS_OF_BECOMING	14736
+	*** Pools of Becoming	""
+	Plane - Bolas's Meditation Realm
+	At the beginning of your end step, put the cards in your hand on the bottom of your library in any order, then draw that many cards.
+	Whenever you roll |A, reveal the top three cards of your planar deck. Each of the revealed cards' |A abilities triggers.
+	Then put the revealed cards on the bottom of your planar deck in any order. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1619,66 +1562,53 @@ int card_pools_of_becoming(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_ravens_run(int player, int card, event_t event)
-{
-  /* Raven's Run	""
-   * Plane - Shadowmoor
-   * All creatures have wither. (They deal damage to creatures in the form of -1/-1 counters.)
-   * Whenever chaos ensues, put a -1/-1 counter on target creature, two -1/-1 counters on another target creature, and three -1/-1 counters on a third target creature. */
+int card_ravens_run(int player, int card, event_t event){
+	/* CARD_ID_RAVENS_RUN	14737
+	*** Raven's Run	""
+	Plane - Shadowmoor
+	All creatures have wither. (They deal damage to creatures in the form of -1/-1 counters.)
+	Whenever you roll |A, put a -1/-1 counter on target creature, two -1/-1 counters on another target creature, and three -1/-1 counters on a third target creature.*/
 
-  target_t *target_player_entry;
-  target_t *target_card_entry;
-  int target_index_or_result;
-  card_instance_t *instance;
-  target_definition_t td;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_CHAOS)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    target_index_or_result = target_available(player, card, &td);
-    if (2 < target_index_or_result)
-    {
-      instance->number_of_targets = '\0';
-      target_index_or_result = 0;
-      while (target_index_or_result != 3)
-      {
-        if (new_pick_target(&td, "TARGET_CREATURE", target_index_or_result, 0) != 0)
-        {
-          target_card_entry = instance->targets + target_index_or_result;
-          target_player_entry = instance->targets + target_index_or_result;
-          target_index_or_result = target_index_or_result + 1;
-          state_untargettable(target_player_entry->player, target_card_entry->card, 1);
-        }
-      }
-      target_index_or_result = 3;
-      do
-      {
-        state_untargettable(instance->targets[target_index_or_result].player,
-                            instance->targets[target_index_or_result].card, 0);
-        add_counters(player, card, instance->targets[target_index_or_result].player,
-                     instance->targets[target_index_or_result].card, COUNTER_M1_M1,
-                     target_index_or_result);
-        target_index_or_result = target_index_or_result + -1;
-      } while (target_index_or_result != 0);
-    }
-    instance->number_of_targets = '\0';
-  }
-  else if ((event == EVENT_ABILITIES) &&
-           (target_index_or_result = is_what(affected_card_controller, affected_card, 2),
-            target_index_or_result != 0))
-  {
-    wither(affected_card_controller, affected_card, EVENT_ABILITIES);
-  }
-  return generic_plane(player, card, event);
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	if( event == EVENT_CHAOS ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance( player, card );
+
+		if( target_available(player, card, &td) > 2 ){
+			instance->number_of_targets = 0;
+			int trgs = 0;
+			while( trgs < 3 ){
+					if( new_pick_target(&td, "TARGET_CREATURE", trgs, 0) ){
+						state_untargettable(instance->targets[trgs].player, instance->targets[trgs].card, 1);
+						trgs++;
+					}
+			}
+			while( trgs > 0 ){
+					state_untargettable(instance->targets[trgs].player, instance->targets[trgs].card, 0);
+					add_minus1_minus1_counters(player, card, instance->targets[trgs].player, instance->targets[trgs].card, trgs);
+					trgs--;
+			}
+		}
+		instance->number_of_targets = 0;
+	}
+
+	if (event == EVENT_ABILITIES && is_what(affected_card_controller, affected_card, TYPE_CREATURE)){
+		wither(affected_card_controller, affected_card, event);
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_sanctum_of_serra(int player, int card, event_t event){
-  /* Sanctum of Serra	""
-   * Plane - Serra's Realm
-   * When you planeswalk away from ~, destroy all nonland permanents.
-   * Whenever chaos ensues, you may have your life total become 20. */
+	/* CARD_ID_SANCTUM_OF_SERRA	14738
+	*** Sanctum of Serra	""
+	Plane - Serra's Realm
+	When you planeswalk away from ~, destroy all nonland permanents.
+	Whenever you roll |A, you may have your life total become 20. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1686,7 +1616,7 @@ int card_sanctum_of_serra(int player, int card, event_t event){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_LAND);
 		this_test.type_flag = 1;
-		new_manipulate_all(player, card, 2, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 	}
 
 	if( event == EVENT_CHAOS ){
@@ -1743,147 +1673,118 @@ int card_sea_of_sand(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_shiv2(int player, int card, event_t event)
-{
+int card_shiv2(int player, int card, event_t event){
 
-  /* *** Shiv	""
-   * Plane - Dominaria
-   * All creatures have "|R: This creature gets +1/+0 until end of turn."
-   * Whenever you roll |C, put a 5/5 |Sred Dragon creature token with flying onto the battlefield.
-   */
+	/* *** Shiv	""
+	 * Plane - Dominaria
+	 * All creatures have "|R: This creature gets +1/+0 until end of turn."
+	 * Whenever you roll |C, put a 5/5 |Sred Dragon creature token with flying onto the battlefield. */
 
-  vanguard_card(player, card, event, 7, 20, 0);
+	vanguard_card(player, card, event, 7, 20, 0);
 
-  if (event == EVENT_CHAOS)
-  {
-    token_generation_t token;
-    default_token_definition(player, card, CARD_ID_DRAGON, &token);
-    token.color_forced = COLOR_TEST_RED;
-    token.pow = 5;
-    token.tou = 5;
-    generate_token(&token);
-  }
+	if( event == EVENT_CHAOS ){
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_DRAGON, &token);
+		token.color_forced = COLOR_TEST_RED;
+		token.pow = 5;
+		token.tou = 5;
+		generate_token(&token);
+	}
 
-  if (!IS_GAA_EVENT(event))
-  {
-    return generic_plane(player, card, event);
-  }
+	if( ! IS_GAA_EVENT(event) ){
+		return generic_plane(player, card, event);
+	}
 
-  target_definition_t td;
-  default_target_definition(player, card, &td, TYPE_CREATURE);
-  td.allowed_controller = player;
-  td.preferred_controller = player;
-  td.illegal_abilities = 0;
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.allowed_controller = player;
+	td.preferred_controller = player;
+	td.illegal_abilities = 0;
 
-  card_instance_t *instance = get_card_instance(player, card);
+	card_instance_t *instance = get_card_instance(player, card);
 
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    if (has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) &&
-        can_sorcery_be_played(player, event))
-    {
-      return 1;
-    }
-    if (has_mana(player, COLOR_RED, 1))
-    {
-      int count = 0;
-      while (count < active_cards_count[player])
-      {
-        if (in_play(player, count) && is_what(player, count, TYPE_CREATURE) &&
-            can_use_activated_abilities(player, count))
-        {
-          return 1;
-        }
-        count++;
-      }
-    }
-  }
+	if( event == EVENT_CAN_ACTIVATE ){
+		if( has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) && can_sorcery_be_played(player, event) ){
+			return 1;
+		}
+		if( has_mana(player, COLOR_RED, 1) ){
+			int count = 0;
+			while( count < active_cards_count[player] ){
+					if( in_play(player, count) && is_what(player, count, TYPE_CREATURE) && can_use_activated_abilities(player, count) ){
+						return 1;
+					}
+					count++;
+			}
+		}
+	}
 
-  if (event == EVENT_ACTIVATE)
-  {
-    instance->number_of_targets = 0;
-    int choice = 0;
-    int pump = 0;
-    if (has_mana(player, COLOR_RED, 1))
-    {
-      int count = 0;
-      while (count < active_cards_count[player])
-      {
-        if (in_play(player, count) && is_what(player, count, TYPE_CREATURE) &&
-            can_use_activated_abilities(player, count))
-        {
-          pump = 1;
-          break;
-        }
-        count++;
-      }
-    }
-    if (has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) &&
-        can_sorcery_be_played(player, event))
-    {
-      if (pump == 1)
-      {
-        choice = do_dialog(player, player, card, -1, -1,
-                           " Cast the Planar Dice\n Pump a creature\n Cancel", 1);
-      }
-    }
-    else
-    {
-      choice = 1;
-    }
-    if (choice == 0)
-    {
-      charge_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX));
-      if (spell_fizzled != 1)
-      {
-        instance->info_slot = internal_rand(6) + 1;
-        add_counters(player, card, player, card, COUNTER_VORTEX, 1);
-      }
-    }
-    else if (choice == 1)
-    {
-      charge_mana(player, COLOR_RED, 1);
-      if (spell_fizzled != 1 && pick_target(&td, "TARGET_CREATURE"))
-      {
-        instance->number_of_targets = 1;
-        if (!can_use_activated_abilities(player, instance->targets[0].card))
-        {
-          spell_fizzled = 1;
-          return 0;
-        }
-        instance->info_slot = 10;
-      }
-    }
-    else
-    {
-      spell_fizzled = 1;
-    }
-  }
+	if( event == EVENT_ACTIVATE ){
+		instance->number_of_targets = 0;
+		int choice = 0;
+		int pump = 0;
+		if( has_mana(player, COLOR_RED, 1) ){
+			int count = 0;
+			while( count < active_cards_count[player] ){
+					if( in_play(player, count) && is_what(player, count, TYPE_CREATURE) && can_use_activated_abilities(player, count) ){
+						pump = 1;
+						break;
+					}
+					count++;
+			}
+		}
+		if( has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX))  && can_sorcery_be_played(player, event) ){
+			if( pump == 1 ){
+				choice = do_dialog(player, player, card, -1, -1, " Cast the Planar Dice\n Pump a creature\n Cancel", 1);
+			}
+		}
+		else{
+			choice = 1;
+		}
+		if( choice == 0 ){
+			charge_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX));
+			if( spell_fizzled != 1 ){
+				instance->info_slot = internal_rand(6)+1;
+				add_counter(player, card, player, card, COUNTER_VORTEX);
+			}
+		}
+		else if( choice == 1 ){
+				charge_mana(player, COLOR_RED, 1);
+				if( spell_fizzled != 1 && pick_target(&td, "TARGET_CREATURE") ){
+					instance->number_of_targets = 1;
+					if( !can_use_activated_abilities(player, instance->targets[0].card) ){
+						spell_fizzled = 1;
+					}
+					else{
+						 instance->info_slot = 10;
+					}
+				}
+		}
+		else{
+			spell_fizzled = 1;
+		}
+	}
 
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    if (instance->info_slot == 10)
-    {
-      if (valid_target(&td))
-      {
-        pump_until_eot(player, instance->parent_card, player, instance->targets[0].card, 1, 0);
-      }
-    }
-    else
-    {
-      casting_the_planar_dice(player, instance->parent_card, instance->info_slot);
-    }
-  }
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( instance->info_slot == 10 ){
+			if( valid_target(&td)  ){
+				pump_until_eot(player, instance->parent_card, player, instance->targets[0].card, 1, 0);
+			}
+		}
+		else{
+			casting_the_planar_dice(player, instance->parent_card, instance->info_slot);
+		}
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_skybreen(int player, int card, event_t event){
-  /* Skybreen	""
-   * Plane - Kaldheim
-   * Players play with the top card of their libraries revealed.
-   * Spells that share a card type with the top card of a library can't be cast.
-   * Whenever chaos ensues, target player loses life equal to the number of cards in their hand. */
+	/* CARD_ID_SKYBREEN	14741
+	*** Skybreen	""
+	Plane - Kaldheim
+	Players play with the top card of their libraries revealed.
+	Spells that share a card type with the top card of a library can't be cast.
+	Whenever you roll |A, target player loses life equal to the number of cards in their hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1916,10 +1817,11 @@ int card_skybreen(int player, int card, event_t event){
 }
 
 int card_sokenzan(int player, int card, event_t event){
-  /* Sokenzan	""
-   * Plane - Kamigawa
-   * All creatures get +1/+1 and have haste.
-   * Whenever chaos ensues, untap all creatures that attacked this turn. If it's a main phase, there is an additional combat phase after this phase, followed by an additional main phase. */
+	/* CARD_ID_SOKENZAN	14742
+	*** Sokenzan	""
+	Plane - Kamigawa
+	All creatures get +1/+1 and have haste.
+	Whenever you roll |A, untap all creatures that attacked this turn. After this main phase, there is an additional combat phase followed by an additional main phase.*/
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1967,10 +1869,11 @@ int card_stronghold_furnace(int player, int card, event_t event){
 }
 
 int card_tazeem(int player, int card, event_t event){
-  /* Tazeem	""
-   * Plane - Zendikar
-   * Creatures can't block.
-   * Whenever chaos ensues, draw a card for each land you control. */
+	/* CARD_ID_TAZEEM	14836
+	*** Tazeem	""
+	Plane - Zendikar
+	Creatures can't block.
+	Whenever you roll |A, draw a card for each land you control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -1997,12 +1900,14 @@ static int aether_flues_effect(int player, int card){
 }
 
 int card_the_aether_flues(int player, int card, event_t event){
-  /* The Aether Flues	""
-   * Plane - Iquatana
-   * When you planeswalk to ~ and at the beginning of your upkeep, you may sacrifice a creature. If you do, reveal cards from the top of your library until you reveal a creature card, put that card onto the battlefield, then shuffle all other cards revealed this way into your library.
-   * Whenever chaos ensues, you may put a creature card from your hand onto the battlefield. */
+	/* CARD_ID_THE_AETHER_FLUES	14744
+	*** The Aether Flues	""
+	Plane - Iquatana
+	When you planeswalk to The Aether Flues or at the beginning of your upkeep, you may sacrifice a creature.
+	If you do, reveal cards from the top of your library until you reveal a creature card, put that card onto the battlefield,
+	  then shuffle all other cards revealed this way into your library.
+	Whenever you roll |A, you may put a creature card from your hand onto the battlefield. */
 
-//The Aether Flues
 	vanguard_card(player, card, event, 7, 20, 0);
 
 	if( event == EVENT_PLANESWALK_IN ){
@@ -2037,10 +1942,11 @@ int card_the_aether_flues(int player, int card, event_t event){
 // the dark barony --> skipped
 
 int card_the_eon_fog(int player, int card, event_t event){
-  /* The Eon Fog	""
-   * Plane - Equilor
-   * Players skip their untap steps.
-   * Whenever chaos ensues, untap all permanents you control. */
+	/* CARD_ID_THE_EON_FOG	14746
+	*** The Eon Fog	""
+	Plane - Equilor
+	Players skip their untap steps.
+	Whenever you roll |A, untap all permanents you control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2087,10 +1993,11 @@ int card_the_fourth_sphere(int player, int card, event_t event){
 }
 
 int card_the_great_forest(int player, int card, event_t event){
-  /* The Great Forest	""
-   * Plane - Lorwyn
-   * Each creature assigns combat damage equal to its toughness rather than its power.
-   * Whenever chaos ensues, creatures you control get +0/+2 and gain trample until end of turn. */
+	/* CARD_ID_THE_GREAT_FOREST	14748
+	*** The Great Forest	""
+	Plane - Lorwyn
+	Each creature assigns combat damage equal to its toughness rather than its power.
+	Whenever you roll |A, creatures you control get +0/+2 and gain trample until end of turn. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2112,10 +2019,11 @@ int card_the_great_forest(int player, int card, event_t event){
 }
 
 int card_the_hippodrome(int player, int card, event_t event){
-  /* The Hippodrome	""
-   * Plane - Segovia
-   * All creatures get -5/-0.
-   * Whenever chaos ensues, you may destroy target creature if its power is 0 or less. */
+	/* CARD_ID_THE_HIPPODROME	14749
+	*** The Hippodrome	""
+	Plane - Segovia
+	All creatures get -5/-0.
+	Whenever you roll |A, you may destroy target creature if its power is 0 or less. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2140,7 +2048,7 @@ int card_the_hippodrome(int player, int card, event_t event){
 static void the_maelstrom_effect(int player){
 	int *deck = deck_ptr[player];
 	if( deck[0] != -1 ){
-		show_deck(player, deck, 1, "Here's the first card of deck", 0, gs_done_008b40e0 );
+		show_deck(player, deck, 1, "Here's the first card of deck", 0, str_Done );
 		if( cards_data[deck[0]].type & TYPE_PERMANENT ){
 			put_into_play_a_card_from_deck(player, player, 0);
 		}
@@ -2151,11 +2059,14 @@ static void the_maelstrom_effect(int player){
 	}
 }
 
+
 int card_the_maelstrom(int player, int card, event_t event){
-  /* The Maelstrom	""
-   * Plane - Alara
-   * When you planeswalk to ~ and at the beginning of your upkeep, you may reveal the top card of your library. If a permanent card is revealed this way, you may put it onto the battlefield. If you revealed a card but didn't put it onto the battlefield, put it on the bottom of your library.
-   * Whenever chaos ensues, return target permanent card from your graveyard to the battlefield. */
+	/* CARD_ID_THE_MAELSTROM	14750
+	*** The Maelstrom	""
+	Plane - Alara
+	When you planeswalk to ~ or at the beginning of your upkeep, you may reveal the top card of your library. If it's a permanent card,
+	   you may put it onto the battlefield. If you revealed a card but didn't put it onto the battlefield, put it on the bottom of your library.
+	Whenever you roll |A, return target permanent card from your graveyard to the battlefield. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2188,10 +2099,11 @@ int card_the_maelstrom(int player, int card, event_t event){
 }
 
 int card_turri_island(int player, int card, event_t event){
-  /* Turri Island	""
-   * Plane - Ir
-   * Creature spells cost |2 less to cast.
-   * Whenever chaos ensues, reveal the top three cards of your library. Put all creature cards revealed this way into your hand and the rest into your graveyard. */
+	/* CARD_ID_TURRI_ISLAND	14751
+	*** Turri Island	""
+	Plane - Ir
+	Creature spells cost |2 less to cast.
+	Whenever you roll |A, reveal the top three cards of your library. Put all creature cards revealed this way into your hand and the rest into your graveyard.*/
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2208,7 +2120,7 @@ int card_turri_island(int player, int card, event_t event){
 			amount = count_deck(player);
 		}
 		if( amount > 0 ){
-			show_deck( HUMAN, deck, amount, "Cards revealed by Turri Island.", 0, gs_done_008b40e0 );
+			show_deck( HUMAN, deck, amount, "Cards revealed by Turri Island.", 0, str_Done );
 			while( amount > 0 ){
 					if( is_what(-1, deck[0], TYPE_CREATURE) ){
 						add_card_to_hand(player, deck[0]);
@@ -2227,10 +2139,11 @@ int card_turri_island(int player, int card, event_t event){
 }
 
 int card_undercity_reaches(int player, int card, event_t event){
-  /* Undercity Reaches	""
-   * Plane - Ravnica
-   * Whenever a creature deals combat damage to a player, its controller may draw a card.
-   * Whenever chaos ensues, you have no maximum hand size for the rest of the game. */
+	/* CARD_ID_UNDERCITY_REACHES	14752
+	*** Undercity Reaches	""
+	Plane - Ravnica
+	Whenever a creature deals combat damage to a player, its controller may draw a card.
+	Whenever you roll |A, you have no maximum hand size for the rest of the game. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2273,10 +2186,12 @@ int card_undercity_reaches(int player, int card, event_t event){
 }
 
 int card_velis_vel(int player, int card, event_t event){
-  /* Velis Vel	""
-   * Plane - Lorwyn
-   * Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it. (For example, if two Elemental Shamans and an Elemental Spirit are on the battlefield, each gets +2/+2.)
-   * Whenever chaos ensues, target creature gains all creature types until end of turn. */
+	/* CARD_ID_VELIS_VEL	14753
+	*** Velis Vel	""
+	Plane - Lorwyn
+	Each creature gets +1/+1 for each other creature on the battlefield that shares at least one creature type with it.
+	(For example, if two Elemental Shamans and an Elemental Spirit are on the battlefield, each gets +2/+2.)
+	Whenever you roll |A, target creature gains all creature types until end of turn. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2309,7 +2224,7 @@ int card_velis_vel(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance( player, card );
 
 		if( can_target(&td) && new_pick_target(&td, "TARGET_CREATURE", 0, 0) ){
-			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, KEYWORD_PROT_INTERRUPTS, 0);
+			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, KEYWORD_CHANGELING, 0);
 		}
 		instance->number_of_targets = 0;
 	}
@@ -2325,15 +2240,15 @@ int card_aretopolis(int player, int card, event_t event){
 
 	/* *** Aretopolis	""
 	 * Plane - Kephalai
-	 * When you planeswalk to Aretopolis or at the beginning of your upkeep, put a scroll counter on Aretopolis, then you gain life equal to the number of
+	 * When you planeswalk to ~ or at the beginning of your upkeep, put a scroll counter on ~, then you gain life equal to the number of
 	 * scroll counters on it.
-	 * When Aretopolis has ten or more scroll counters on it, planeswalk.
-	 * Whenever you roll |C, put a scroll counter on Aretopolis, then draw cards equal to the number of scroll counters on it. */
+	 * When ~ has ten or more scroll counters on it, planeswalk.
+	 * Whenever you roll |C, put a scroll counter on ~, then draw cards equal to the number of scroll counters on it. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
 	if( event == EVENT_PLANESWALK_IN ){
-		add_counters(player, card, player, card, COUNTER_SCROLL, 1);
+		add_counter(player, card, player, card, COUNTER_SCROLL);
 		gain_life(player, count_counters(player, card, COUNTER_SCROLL));
 	}
 
@@ -2342,7 +2257,7 @@ int card_aretopolis(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		add_counters(player, card, player, card, COUNTER_SCROLL, 1);
+		add_counter(player, card, player, card, COUNTER_SCROLL);
 		gain_life(player, count_counters(player, card, COUNTER_SCROLL));
 		if( count_counters(player, card, COUNTER_SCROLL) >= 10 ){
 			planeswalk_to(player, get_new_plane(get_actual_plane(player)), 0);
@@ -2350,7 +2265,7 @@ int card_aretopolis(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CHAOS ){
-		add_counters(player, card, player, card, COUNTER_SCROLL, 1);
+		add_counter(player, card, player, card, COUNTER_SCROLL);
 		draw_cards(player, count_counters(player, card, COUNTER_SCROLL));
 	}
 
@@ -2364,10 +2279,11 @@ int card_aretopolis(int player, int card, event_t event){
 // astral arena --> skipped
 
 int card_bloodhill_bastion(int player, int card, event_t event){
-  /* Bloodhill Bastion	""
-   * Plane - Equilor
-   * Whenever a creature enters, it gains double strike and haste until end of turn.
-   * Whenever chaos ensues, exile target nontoken creature you control, then return it to the battlefield under your control. */
+	/* CARD_ID_BLOODHILL_BASTION	14757
+	*** Bloodhill Bastion	""
+	Plane - Equilor
+	Whenever a creature enters the battlefield, it gains double strike and haste until end of turn.
+	Whenever you roll |A, exile target nontoken creature you control, then return it to the battlefield under your control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2396,10 +2312,11 @@ int card_bloodhill_bastion(int player, int card, event_t event){
 }
 
 int card_edge_of_malacol(int player, int card, event_t event){
-  /* Edge of Malacol	""
-   * Plane - Belenon
-   * If a creature you control would untap during your untap step, put two +1/+1 counters on it instead.
-   * Whenever chaos ensues, untap each creature you control. */
+	/* CARD_ID_EDGE_OF_MALACOL	14758
+	*** Edge of Malacol	""
+	Plane - Belenon
+	If a creature you control would untap during your untap step, put two +1/+1 counters on it instead.
+	Whenever you roll |A, untap each creature you control. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2408,7 +2325,7 @@ int card_edge_of_malacol(int player, int card, event_t event){
 	  ){
 		card_instance_t *instance= get_card_instance(affected_card_controller, affected_card);
 		instance->untap_status &= ~3;
-		add_counters(player, card, affected_card_controller, affected_card, COUNTER_P1_P1, 2);
+		add_1_1_counters(player, card, affected_card_controller, affected_card, 2);
 	}
 
 	if( event == EVENT_CHAOS ){
@@ -2421,10 +2338,12 @@ int card_edge_of_malacol(int player, int card, event_t event){
 }
 
 int card_furnace_layer(int player, int card, event_t event){
-  /* Furnace Layer	""
-   * Plane - New Phyrexia
-   * When you planeswalk to ~ and at the beginning of your upkeep, select target player at random. That player discards a card. If that player discards a land card this way, they lose 3 life.
-   * Whenever chaos ensues, you may destroy target nonland permanent. */
+	/* CARD_ID_FURNACE_LAYER	14759
+	*** Furnace Layer	""
+	Plane - New Phyrexia
+	When you planeswalk to ~ or at the beginning of your upkeep, select target player at random. That player discards a card.
+	If that player discards a land card this way, he or she loses 3 life.
+	Whenever you roll |A, you may destroy target nonland permanent. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2495,123 +2414,77 @@ int card_gavony(int player, int card, event_t event){
 
 // glen elendra -> skipped
 
-int card_grand_ossuary(int player, int card, event_t event)
-{
-  /* ** Grand Ossuary	""
-   * Plane - Ravnica
-   * Whenever a creature dies, its controller distributes a number of +1/+1 counters equal to its power among any number of target creatures
-   * 		he or she controls.
-   * Whenever you roll |C, each player exiles all creatures he or she controls and puts X 1/1 |Sgreen Saproling creature tokens onto
-   * 		the battlefield, where X is the total power of the creatures he or she exiled this way. Then planeswalk. */
+int card_grand_ossuary(int player, int card, event_t event){
+	/* *** Grand Ossuary	""
+	 * Plane - Ravnica
+	 * Whenever a creature dies, its controller distributes a number of +1/+1 counters equal to its power among any number of target creatures
+	 *		he or she controls.
+	 * Whenever you roll |C, each player exiles all creatures he or she controls and puts X 1/1 |Sgreen Saproling creature tokens onto
+	 *		the battlefield, where X is the total power of the creatures he or she exiled this way. Then planeswalk. */
 
-  int32_t dying_controller;
-  int card_00;
-  unsigned int death_count_or_turn_offset;
-  int power_or_result;
-  card_instance_t *instance;
-  int32_t counters_remaining;
-  unsigned int t_player;
-  target_t *death_cursor;
-  card_instance_t *plane;
+	vanguard_card(player, card, event, 7, 20, 0);
 
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_GRAVEYARD_FROM_PLAY)
-  {
-    instance = in_play(affected_card_controller, affected_card);
-    if ((((instance != NULL) &&
-          (power_or_result = is_this_dying(affected_card_controller, affected_card),
-           power_or_result != 0)) &&
-         (power_or_result = is_what(affected_card_controller, affected_card, 2),
-          power_or_result != 0)) &&
-        (power_or_result = check_for_death_trigger_removal(affected_card_controller, affected_card),
-         power_or_result == 0))
-    {
-      instance = get_card_instance(player, card);
-      death_count_or_turn_offset = instance->targets[0xb].player;
-      if ((int)death_count_or_turn_offset < 0)
-      {
-        instance->targets[0xb].player = 0;
-        death_count_or_turn_offset = 0;
-      }
-      else
-      {
-        death_count_or_turn_offset = death_count_or_turn_offset & 0xff;
-      }
-      if (death_count_or_turn_offset <= 9)
-      {
-        card_00 = affected_card;
-        power_or_result = affected_card_controller;
-        instance->targets[death_count_or_turn_offset].player = affected_card_controller;
-        power_or_result = get_power(power_or_result, card_00);
-        instance->targets[death_count_or_turn_offset].card = power_or_result;
-        *(char *)&instance->targets[0xb].player = (char)instance->targets[0xb].player + '\x01';
-      }
-    }
-  }
-  death_count_or_turn_offset = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (death_count_or_turn_offset == 0 && event == EVENT_GRAVEYARD_FROM_PLAY)
-    return generic_plane(player, card, event);
-  if (death_count_or_turn_offset != 0)
-  {
-    plane = get_card_instance(player, card);
-    death_count_or_turn_offset = death_count_or_turn_offset & 0xff;
-    if (death_count_or_turn_offset == 0 && event == EVENT_GRAVEYARD_FROM_PLAY)
-      return generic_plane(player, card, event);
-    if (death_count_or_turn_offset != 0)
-    {
-      death_cursor = plane->targets;
-      do
-      {
-        dying_controller = death_cursor->player;
-        counters_remaining = death_cursor->card;
-        target_definition_t td;
-        char msg[100];
-        default_target_definition(player, card, &td, 2);
-        td.allow_cancel = 0;
-        td.who_chooses = dying_controller;
-        td.allowed_controller = dying_controller;
-        td.preferred_controller = dying_controller;
-        while (counters_remaining != 0)
-        {
-          if (can_target(&td) == 0)
-            break;
-          scnprintf(msg, 100,
-                    "Select target creature you control (%d counter%s left to distribute).",
-                    counters_remaining, counters_remaining > 1 ? "s" : "");
-          if (new_pick_target(&td, msg, 0, 0x80) != 0)
-          {
-            counters_remaining = counters_remaining - 1;
-            add_counters(player, card, plane->targets[0].player, plane->targets[0].card,
-                         COUNTER_P1_P1, 1);
-            plane->number_of_targets = '\0';
-          }
-        }
-        death_cursor = death_cursor + 1;
-      } while (death_cursor != plane->targets + death_count_or_turn_offset);
-    }
-  }
-  if (event == EVENT_CHAOS)
-  {
-    token_generation_t token;
-    default_token_definition(player, card, CARD_ID_SAPROLING, &token);
-    death_count_or_turn_offset = 0;
-    do
-    {
-      power_or_result = current_turn;
-      test_definition_t this_test;
-      default_test_definition(&this_test, TYPE_CREATURE);
-      t_player = power_or_result ^ death_count_or_turn_offset;
-      power_or_result =
-          check_battlefield_for_special_card(player, card, t_player, 0x40, &this_test);
-      death_count_or_turn_offset = death_count_or_turn_offset + 1;
-      new_manipulate_all(player, card, t_player, &this_test, ACT_KILL_REMOVE);
-      token.qty = (uint8_t)power_or_result;
-      token.t_player = t_player;
-      generate_token(&token);
-    } while (death_count_or_turn_offset != 2);
-    planeswalk_to(player, get_new_plane(get_actual_plane(player)), 0);
-  }
-  return generic_plane(player, card, event);
+	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
+		if( in_play(affected_card_controller, affected_card) && is_this_dying(affected_card_controller, affected_card) ){
+			if( is_what(affected_card_controller, affected_card, TYPE_CREATURE) && !check_for_death_trigger_removal(affected_card_controller, affected_card) ){
+				card_instance_t *instance = get_card_instance( player, card );
+				if( instance->targets[11].player < 0 ){
+					instance->targets[11].player = 0;
+				}
+				int pos = BYTE0(instance->targets[11].player);
+				if( pos < 10 ){
+					instance->targets[pos].player = affected_card_controller;
+					instance->targets[pos].card = get_power(affected_card_controller, affected_card); 	 // Not a permanent, don't honor Teysa Karlov
+					SET_BYTE0(instance->targets[11].player)++;
+				}
+			}
+		}
+	}
+
+	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( result ){
+		card_instance_t *instance = get_card_instance( player, card );
+		int amount = BYTE0(result);
+		int i;
+		for(i=0; i<amount; i++){
+			int t_player = instance->targets[i].player;
+			int qty = instance->targets[i].card;
+
+			target_definition_t td;
+			default_target_definition(player, card, &td, TYPE_CREATURE);
+			td.allowed_controller = td.preferred_controller = t_player;
+			td.who_chooses = t_player;
+			td.allow_cancel = 0;
+
+			while( qty && can_target(&td) ){
+					char msg[100];
+					scnprintf(msg, 100, "Select target creature you control (%d counter%s left to distribute).", qty, qty > 1 ? "s" : "");
+					if( new_pick_target(&td, msg, 0, GS_LITERAL_PROMPT) ){
+						add_1_1_counter(player, card, instance->targets[0].player, instance->targets[0].card);
+						instance->number_of_targets = 0;
+						qty--;
+					}
+			}
+		}
+	}
+
+	if( event == EVENT_CHAOS ){
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_SAPROLING, &token);
+		APNAP(p,{
+					test_definition_t this_test;
+					default_test_definition(&this_test, TYPE_CREATURE);
+					int sapro = check_battlefield_for_special_card(player, card, p, CBFSC_GET_TOTAL_POW, &this_test);
+					new_manipulate_all(player, card, p, &this_test, ACT_KILL_EXILE);
+					token.t_player = p;
+					token.qty = sapro;
+					generate_token(&token);
+				}
+		);
+		planeswalk_to(player, get_new_plane(get_actual_plane(player)), 0);
+	}
+
+	return generic_plane(player, card, event);
 }
 
 static void gotd_effect(int player){
@@ -2621,10 +2494,12 @@ static void gotd_effect(int player){
 }
 
 int card_grove_of_the_dreampods(int player, int card, event_t event){
-  /* Grove of the Dreampods	""
-   * Plane - Fabacin
-   * When you planeswalk to ~ and at the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature card. Put that card onto the battlefield and the rest on the bottom of your library in a random order.
-   * Whenever chaos ensues, return target creature card from your graveyard to the battlefield. */
+	/* CARD_ID_GROVE_OF_THE_DREAMPODS	14763
+	*** Grove of the Dreampods	""
+	Plane - Fabacin
+	When you planeswalk to ~ or at the beginning of your upkeep, reveal cards from the top of your library until you reveal a creature card.
+	Put that card onto the battlefield and the rest on the bottom of your library in a random order.
+	Whenever you roll |A, return target creature card from your graveyard to the battlefield. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2657,10 +2532,11 @@ int card_grove_of_the_dreampods(int player, int card, event_t event){
 }
 
 int card_hedron_fields_of_agadeem(int player, int card, event_t event){
-  /* Hedron Fields of Agadeem	""
-   * Plane - Zendikar
-   * Creatures with power 7 or greater can't attack or block.
-   * Whenever chaos ensues, create a 7/7 colorless Eldrazi creature token with annihilator 1. (Whenever it attacks, defending player sacrifices a permanent of their choice.) */
+	/* CARD_ID_HEDRON_FIELDS_OF_AGADEEM	14764
+	*** Hedron Fields of Agadeem	""
+	Plane - Zendikar
+	Creatures with power 7 or greater can't attack or block.
+	Whenever you roll |A, create a 7/7 colorless Eldrazi creature token with annihilator 1. (Whenever it attacks, defending player sacrifices a permanent.) */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2679,52 +2555,44 @@ int card_hedron_fields_of_agadeem(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_jund2(int player, int card, event_t event)
-{
-  /* ** Jund	""
-   * Plane - Alara
-   * Whenever a player casts a |Sblack, |Sred, or |Sgreen creature spell, it gains devour 5.
-   * Whenever you roll |C, put two 1/1 |Sred Goblin creature tokens onto the battlefield. */
+int card_jund2(int player, int card, event_t event){
+	/* *** Jund	""
+	 * Plane - Alara
+	 * Whenever a player casts a |Sblack, |Sred, or |Sgreen creature spell, it gains devour 5.
+	 * Whenever you roll |C, put two 1/1 |Sred Goblin creature tokens onto the battlefield. */
 
-  int result;
-  test_definition_t test;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_CHAOS)
-  {
-    generate_tokens_by_id(player, card, CARD_ID_GOBLIN, 2);
-  }
-  if ((((trigger_condition == TRIGGER_COMES_INTO_PLAY) && (card == affected_card)) &&
-       (player == affected_card_controller)) &&
-      (reason_for_trigger_controller == player))
-  {
-    default_test_definition(&test, 2);
-    test.color = 0x1a;
-    result = new_make_test_in_play(trigger_cause_controller, trigger_cause, -1, &test);
-    if (result != 0)
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result = event_result | 2;
-      }
-      else if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        add_state(trigger_cause_controller, trigger_cause, 0x800000);
-        result = devouring(trigger_cause_controller, trigger_cause);
-        remove_state(trigger_cause_controller, trigger_cause, 0x800000);
-        add_counters(player, card, trigger_cause_controller, trigger_cause,
-                                 COUNTER_P1_P1, result * 5);
-      }
-    }
-  }
-  result = generic_plane(player, card, event);
-  return result;
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	if( event == EVENT_CHAOS ){
+		generate_tokens_by_id(player, card, CARD_ID_GOBLIN, 2);
+	}
+
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) && reason_for_trigger_controller == player ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.color = COLOR_TEST_BLACK | COLOR_TEST_GREEN | COLOR_TEST_RED;
+		if( new_make_test_in_play(trigger_cause_controller, trigger_cause, -1, &test) ){
+			if(event == EVENT_TRIGGER){
+				event_result |= RESOLVE_TRIGGER_MANDATORY;
+			}
+			else if(event == EVENT_RESOLVE_TRIGGER){
+					add_state(trigger_cause_controller, trigger_cause, STATE_OUBLIETTED);
+					int result = devouring(trigger_cause_controller, trigger_cause);
+					remove_state(trigger_cause_controller, trigger_cause, STATE_OUBLIETTED);
+					add_1_1_counters(player, card, trigger_cause_controller, trigger_cause, 5*result);
+			}
+		}
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_kessig2(int player, int card, event_t event){
-  /* Kessig	""
-   * Plane - Innistrad
-   * Prevent all combat damage that would be dealt by non-Werewolf creatures.
-   * Whenever chaos ensues, each creature you control gets +2/+2, gains trample, and becomes a Werewolf in addition to its other types until end of turn. */
+	/* CARD_ID_KESSIG	14766
+	*** Kessig	""
+	Plane - Innistrad
+	Prevent all combat damage that would be dealt by non-Werewolf creatures.
+	Whenever you roll |A, each creature you control gets +2/+2, gains trample, and becomes a Werewolf in addition to its other types until end of turn.*/
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2761,10 +2629,12 @@ int card_kessig2(int player, int card, event_t event){
 }
 
 int card_kharasha_foothills(int player, int card, event_t event){
-  /* Kharasha Foothills	""
-   * Plane - Mongseng
-   * Whenever a creature you control attacks a player, for each other opponent, you may create a token that's a copy of that creature, tapped and attacking that opponent. Exile those tokens at the beginning of the next end step.
-   * Whenever chaos ensues, you may sacrifice any number of creatures. If you do, ~ deals that much damage to target creature. */
+	/* CARD_ID_KHARASHA_FOOTHILLS	14767
+	*** Kharasha Foothills	""
+	Plane - Mongseng
+	Whenever a creature you control attacks a player, for each other opponent, you may create a token that's a copy of that creature,
+	   tapped and attacking that opponent. Exile those tokens at the beginning of the next end step.
+	Whenever you roll |A, you may sacrifice any number of creatures. If you do, ~ deals that much damage to target creature. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2809,17 +2679,17 @@ int card_kharasha_foothills(int player, int card, event_t event){
 int card_kilnspire_district(int player, int card, event_t event){
 	/* *** Kilnspire District	""	0x200a8d6
 	 * Plane - Ravnica
-	 * When you planeswalk to Kilnspire District or at the beginning of your precombat main phase, put a charge counter on Kilnspire District, then add |R for each charge counter on it.
-	 * Whenever you roll |A, you may pay |X. If you do, Kilnspire District deals X damage to any target. */
+	 * When you planeswalk to ~ or at the beginning of your precombat main phase, put a charge counter on Kilnspire District, then add |R for each charge counter on it.
+	 * Whenever you roll |A, you may pay |X. If you do, ~ deals X damage to any target. */
 	vanguard_card(player, card, event, 7, 20, 0);
 
 	if( event == EVENT_PLANESWALK_IN ){
-		add_counters(player, card, player, card, COUNTER_CHARGE, 1);
+		add_counter(player, card, player, card, COUNTER_CHARGE);
 		produce_mana(player, COLOR_RED, count_counters(player, card, COUNTER_CHARGE));
 	}
 
 	if( beginning_of_phase(player, card, event, player, -1, PHASE_MAIN1) ){
-		add_counters(player, card, player, card, COUNTER_CHARGE, 1);
+		add_counter(player, card, player, card, COUNTER_CHARGE);
 		produce_mana(player, COLOR_RED, count_counters(player, card, COUNTER_CHARGE));
 	}
 
@@ -2904,61 +2774,51 @@ int card_lair_of_the_ashen_idol(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_mount_keralia(int player, int card, event_t event)
-{
-  /* Mount Keralia	""
-   * Plane - Regatha
-   * At the beginning of your end step, put a pressure counter on Mount Keralia.
-   * When you planeswalk away from Mount Keralia, it deals damage equal to the number of pressure counters on it to each creature and
-   * 		each planeswalker.
-   * Whenever you roll |C, prevent all damage that planes named Mount Keralia would deal this game to permanents you control. */
+int card_mount_keralia(int player, int card, event_t event){
+	/* Mount Keralia	""
+	 * Plane - Regatha
+	 * At the beginning of your end step, put a pressure counter on ~.
+	 * When you planeswalk away from ~, it deals damage equal to the number of pressure counters on it to each creature and
+	 *		each planeswalker.
+	 * Whenever you roll |C, prevent all damage that planes named ~ would deal this game to permanents you control. */
 
-  int count;
-  int scan_card_or_result;
-  card_instance_t *instance;
-  unsigned int player_00;
-  unsigned int turn_offset;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_CHAOS)
-  {
-    create_id_legacy(player, card, -1, -1, 0);
-  }
-  else if (event == EVENT_PLANESWALK_OUT)
-  {
-    count = count_counters(player, card, COUNTER_PRESSURE);
-    turn_offset = 0;
-    do
-    {
-      player_00 = turn_offset ^ current_turn;
-      scan_card_or_result = check_for_id_legacy(player_00, get_id(player, card));
-      if ((scan_card_or_result == 0) &&
-          (scan_card_or_result = active_cards_count[player_00] + -1, -1 < scan_card_or_result))
-      {
-        do
-        {
-          instance = in_play(player_00, scan_card_or_result);
-          if ((instance != NULL) && (is_what(player_00, scan_card_or_result, 0x102) != 0))
-          {
-            damage_creature(player_00, scan_card_or_result, count, player, card);
-          }
-          scan_card_or_result = scan_card_or_result + -1;
-        } while (scan_card_or_result != -1);
-      }
-      turn_offset = turn_offset + 1;
-    } while (turn_offset != 2);
-  }
-  if (eot_trigger(player, card, event) != 0)
-  {
-    add_counters(player, card, player, card, COUNTER_PRESSURE, 1);
-  }
-  return generic_plane(player, card, event);
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	if( event == EVENT_CHAOS ){
+		create_id_legacy(player, card, -1, -1, 0);
+	}
+
+	if( event == EVENT_PLANESWALK_OUT ){
+		int amount = count_counters(player, card, COUNTER_PRESSURE);
+		APNAP(p,{
+					if( ! check_for_id_legacy(p, get_id(player, card)) ){
+						int count = active_cards_count[p]-1;
+						while( count > -1 ){
+								if( in_play(p, count) ){
+									if( is_what(p, count, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER) ){
+										damage_creature(p, count, amount, player, card);
+									}
+								}
+								count--;
+						}
+					}
+				}
+		);
+	}
+
+	if( eot_trigger(player, card, event) ){
+		add_counter(player, card, player, card, COUNTER_PRESSURE);
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_nephalia2(int player, int card, event_t event){
-  /* Nephalia	""
-   * Plane - Innistrad
-   * At the beginning of your end step, mill seven cards. Then return a card at random from your graveyard to your hand.
-   * Whenever chaos ensues, return target card from your graveyard to your hand. */
+	/* CARD_ID_NEPHALIA	14771
+	*** Nephalia	""
+	Plane - Innistrad
+	At the beginning of your end step, put the top seven cards of your library into your graveyard. Then return a card at random from your graveyard to your hand.
+	Whenever you roll |A, return target card from your graveyard to your hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -2989,50 +2849,44 @@ int card_nephalia2(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_norns_dominion(int player, int card, event_t event)
-{
-  /* Norn's Dominion	""
-   * Plane - New Phyrexia
-   * When you planeswalk away from Norn's Dominion, destroy each nonland permanent without a fate counter on it, then remove all fate counters from all
-   * permanents.
-   * Whenever you roll |C, you may put a fate counter on target permanent. */
+int card_norns_dominion(int player, int card, event_t event){
 
-  int result;
-  card_instance_t *instance;
-  target_definition_t td;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_PLANESWALK_OUT)
-  {
-    oblivion_stone_effect();
-  }
-  else if (event == EVENT_CHAOS)
-  {
-    default_target_definition(player, card, &td, 0x47);
-    td.illegal_type = TYPE_LAND;
-    td.preferred_controller = player;
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    result = can_target(&td);
-    if (result != 0)
-    {
-      result = new_pick_target(&td, "Select target nonland permanent.", 0, 0x80);
-      if (result != 0)
-      {
-        add_counters(player, card, instance->targets[0].player,
-                                 instance->targets[0].card, COUNTER_FATE, 1);
-      }
-    }
-    instance->number_of_targets = '\0';
-  }
-  result = generic_plane(player, card, event);
-  return result;
+	/* Norn's Dominion	""
+	 * Plane - New Phyrexia
+	 * When you planeswalk away from ~, destroy each nonland permanent without a fate counter on it, then remove all fate counters from all
+	 *   permanents.
+	 * Whenever you roll |C, you may put a fate counter on target permanent. */
+
+	vanguard_card(player, card, event, 7, 20, 0);
+
+	if( event == EVENT_PLANESWALK_OUT ){
+		oblivion_stone_effect();
+	}
+
+	if(  event == EVENT_CHAOS  ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_PERMANENT);
+		td.illegal_type = TYPE_LAND;
+		td.preferred_controller = player;
+		td.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance( player, card );
+
+		if( can_target(&td) && new_pick_target(&td, "Select target nonland permanent.", 0, GS_LITERAL_PROMPT) ){
+			add_counter(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_FATE);
+		}
+		instance->number_of_targets = 0;
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_onakke_catacomb(int player, int card, event_t event){
-  /* Onakke Catacomb	""
-   * Plane - Shandalar
-   * All creatures are black and have deathtouch.
-   * Whenever chaos ensues, creatures you control get +1/+0 and gain first strike until end of turn. */
+	/* CARD_ID_ONAKKE_CATACOMB	14773
+	*** Onakke Catacomb	""
+	Plane - Shandalar
+	All creatures are |Sblack and have deathtouch.
+	Whenever you roll |A, creatures you control get +1/+0 and gain first strike until end of turn. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3055,7 +2909,8 @@ int card_orochi_colony(int player, int card, event_t event){
 
 	/* Orochi Colony	""
 	 * Plane - Kamigawa
-	 * Whenever a creature you control deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle your library.
+	 * Whenever a creature you control deals combat damage to a player, you may search your library for a basic land card, put it onto the battlefield tapped,
+	    then shuffle your library.
 	 * Whenever you roll |C, target creature is unblockable this turn. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
@@ -3082,10 +2937,11 @@ int card_orochi_colony(int player, int card, event_t event){
 }
 
 int card_orzhova2(int player, int card, event_t event){
-  /* Orzhova	""
-   * Plane - Ravnica
-   * When you planeswalk away from ~, each player returns all creature cards from their graveyard to the battlefield.
-   * Whenever chaos ensues, for each opponent, exile up to one target creature card from that player's graveyard. */
+	/* CARD_ID_ORZHOVA	14775
+	*** Orzhova	""
+	Plane - Ravnica
+	When you planeswalk away from Orzhova, each player returns all creature cards from his or her graveyard to the battlefield.
+	Whenever you roll |A, for each opponent, exile up to one target creature card from that player's graveyard. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3107,11 +2963,12 @@ int card_orzhova2(int player, int card, event_t event){
 }
 
 int card_prahv(int player, int card, event_t event){
-  /* Prahv	""
-   * Plane - Ravnica
-   * If you cast a spell this turn, you can't attack with creatures.
-   * If you attacked with creatures this turn, you can't cast spells.
-   * Whenever chaos ensues, you gain life equal to the number of cards in your hand. */
+	/* CARD_ID_PRAHV	14776
+	*** Prahv	""
+	Plane - Ravnica
+	If you cast a spell this turn, you can't attack with creatures.
+	If you attacked with creatures this turn, you can't cast spells.
+	Whenever you roll |A, you gain life equal to the number of cards in your hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3151,10 +3008,12 @@ int card_prahv(int player, int card, event_t event){
 }
 
 int card_quicksilver_sea(int player, int card, event_t event){
-  /* Quicksilver Sea	""
-   * Plane - Mirrodin
-   * When you planeswalk to ~ and at the beginning of your upkeep, scry 4. (Look at the top four cards of your library, then put any number of them on the bottom and the rest on top in any order.)
-   * Whenever chaos ensues, reveal the top card of your library. You may play it without paying its mana cost. */
+	/* CARD_ID_QUICKSILVER_SEA	14777
+	*** Quicksilver Sea	""
+	Plane - Mirrodin
+	When you planeswalk to ~ or at the beginning of your upkeep, scry 4. (Look at the top four cards of your library,
+	   then put any number of them on the bottom of your library and the rest on top in any order.)
+	Whenever you roll |A, reveal the top card of your library. You may play it without paying its mana cost. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3173,7 +3032,7 @@ int card_quicksilver_sea(int player, int card, event_t event){
 	if( event == EVENT_CHAOS ){
 		int *deck = deck_ptr[player];
 		if( deck[0] != -1 ){
-			if( show_deck( player, deck, 1, "Click on the card if you wish to play it", 0, gs_done_008b40e0 ) != -1 &&
+			if( show_deck( player, deck, 1, "Click on the card if you wish to play it", 0, str_Done ) != -1 &&
 				can_legally_play_iid(player, deck[0]) )
 			{
 				play_card_in_deck_for_free(player, player, 0);
@@ -3189,11 +3048,12 @@ int card_quicksilver_sea(int player, int card, event_t event){
 }
 
 int card_selesnya_loft_gardens(int player, int card, event_t event){
-  /* Selesnya Loft Gardens	""
-   * Plane - Ravnica
-   * If an effect would create one or more tokens, it creates twice that many of those tokens instead.
-   * If an effect would put one or more counters on a permanent, it puts twice that many of those counters on that permanent instead.
-   * Whenever chaos ensues, until end of turn, whenever you tap a land for mana, add one mana of any type that land produced. */
+	/* CARD_ID_SELESNYA_LOFT_GARDENS	14778
+	*** Selesnya Loft Gardens	""
+	Plane - Ravnica
+	If an effect would create one or more tokens, it creates twice that many of those tokens instead.
+	If an effect would put one or more counters on a permanent, it puts twice that many of those counters on that permanent instead.
+	Whenever you roll |A, until end of turn, whenever you tap a land for mana, add one mana to your mana pool of any type that land produced. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3215,7 +3075,7 @@ int card_selesnya_loft_gardens(int player, int card, event_t event){
 }
 
 static int stensia_legacy(int player, int card, event_t event){
-// Used mainly for comparison purposes
+	// Used mainly for comparison purposes
 
 	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
@@ -3229,7 +3089,7 @@ static int check_for_stensia_legacy(int player, int card){
 	for(c=0; c<active_cards_count[player]; c++){
 		if( in_play(player, c) && is_what(player, c, TYPE_EFFECT) ){
 			card_instance_t *inst = get_card_instance(player, c);
-			if( inst->info_slot == (intptr_t)stensia_legacy ){
+			if( inst->info_slot_fn == stensia_legacy ){
 				if( inst->damage_target_player == player && inst->damage_target_card == card ){
 					return 1;
 				}
@@ -3239,186 +3099,126 @@ static int check_for_stensia_legacy(int player, int card){
 	return 0;
 }
 
-static int stensia_chaos_legacy(int player, int card, event_t event)
-{
-  if (in_play(player, card) && get_card_instance(player, card)->damage_target_player != -1)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
-    int p = instance->damage_target_player, c = instance->damage_target_card;
-    target_definition_t td;
-    default_target_definition(p, c, &td, TARGET_TYPE_PLANESWALKER);
-    td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-    if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE)
-      return generic_activated_ability(p, c, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0,
-                                       &td, "TARGET_PLAYER_OR_PLANESWALKER");
-    if (event == EVENT_RESOLVE_ACTIVATION)
-    {
-      if (validate_target(p, c, &td, 0))
-        damage_target0(p, c, 1);
-      return 0;
-    }
-  }
-  if (event == EVENT_CLEANUP)
-    kill_card(player, card, KILL_EXILE);
-  return 0;
+static int stensia_chaos_legacy(int player, int card, event_t event){
+
+	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player != -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
+
+		int t_player = instance->damage_target_player;
+		int t_card = instance->damage_target_card;
+
+		target_definition_t td1;
+		default_target_definition(t_player, t_card, &td1, TARGET_TYPE_PLANESWALKER);
+		td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+
+		if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE){
+			return generic_activated_ability(t_player, t_card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td1, "TARGET_PLAYER_OR_PLANESWALKER");
+		}
+
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			if( validate_target(t_player, t_card, &td1, 0) ){
+				damage_target0(t_player, t_card, 1);
+			}
+		}
+	}
+
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+
+	return 0;
 }
 
-int card_stensia(int player, int card, event_t event)
-{
-  /* ** Stensia	""	0x200a90d
-   * Plane - Innistrad
-   * Whenever a creature deals damage to one or more players for the first time each turn, put a +1/+1 counter on it.
-   * Whenever you roll |A, each creature you control gains "|T: This creature deals 1 damage to target player or planeswalker" until end of turn. */
+int card_stensia(int player, int card, event_t event){
+	/* *** Stensia	""	0x200a90d
+	 * Plane - Innistrad
+	 * Whenever a creature deals damage to one or more players for the first time each turn, put a +1/+1 counter on it.
+	 * Whenever you roll |A, each creature you control gains "|T: This creature deals 1 damage to target player or planeswalker" until end of turn. */
+	vanguard_card(player, card, event, 7, 20, 0);
 
-  card_instance_t *instance;
-  int source_card_or_result;
-  int source_player_or_result;
-  card_instance_t *candidate_or_plane;
-  target_t *source_cursor;
-  target_t *next_source;
-  int card_00;
-  int i;
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event == EVENT_DEAL_DAMAGE)
-  {
-    instance = get_card_instance(affected_card_controller, affected_card);
-    if ((((instance->internal_card_id == damage_card) && (0 < instance->info_slot)) &&
-         (instance->damage_target_card == -1)) &&
-        (((instance->damage_source_player == player &&
-           (source_card_or_result = damage_is_to_planeswalker(instance),
-            source_card_or_result == 0)) &&
-          (source_card_or_result =
-               is_what((int)instance->damage_source_player, instance->damage_source_card, 2),
-           source_card_or_result != 0))))
-    {
-      source_player_or_result = (int)instance->damage_source_player;
-      source_card_or_result = instance->damage_source_card;
-      bool source_recorded = false;
-      if (active_cards_count[source_player_or_result] > 0)
-      {
-        card_00 = 0;
-        do
-        {
-          candidate_or_plane = in_play(source_player_or_result, card_00);
-          if (candidate_or_plane != NULL && is_what(source_player_or_result, card_00, 0x80) != 0 &&
-              (candidate_or_plane = get_card_instance(source_player_or_result, card_00),
-               candidate_or_plane->info_slot_fn == stensia_legacy) &&
-              source_player_or_result == candidate_or_plane->damage_target_player &&
-              source_card_or_result == candidate_or_plane->damage_target_card)
-          {
-            source_recorded = true;
-            break;
-          }
-          card_00 = card_00 + 1;
-        } while (card_00 < active_cards_count[source_player_or_result]);
-      }
-      if (!source_recorded)
-      {
-        candidate_or_plane = get_card_instance(player, card);
-        source_card_or_result = candidate_or_plane->targets[0x10].player;
-        if (source_card_or_result < 0)
-        {
-          candidate_or_plane->targets[0x10].player = 0;
-          source_card_or_result = 0;
-        }
-        else
-        {
-          if (source_card_or_result > 0)
-          {
-            i = 0;
-            do
-            {
-              if (candidate_or_plane->targets[i].player == (int)instance->damage_source_player &&
-                  candidate_or_plane->targets[i].card == instance->damage_source_card)
-              {
-                source_recorded = true;
-                break;
-              }
-              i = i + 1;
-            } while (source_card_or_result != i);
-          }
-          if (source_card_or_result > 9)
-            source_recorded = true;
-        }
-        if (!source_recorded)
-        {
-          candidate_or_plane->targets[source_card_or_result].player =
-              (int)instance->damage_source_player;
-          candidate_or_plane->targets[source_card_or_result].card = instance->damage_source_card;
-          candidate_or_plane->targets[0x10].player = candidate_or_plane->targets[0x10].player + 1;
-        }
-      }
-    }
-  }
-  instance = get_card_instance(player, card);
-  if (instance->targets[0x10].player > 0 && trigger_condition == TRIGGER_DEAL_DAMAGE)
-  {
-    if (((card == affected_card) && (player == affected_card_controller)) &&
-        (reason_for_trigger_controller == player))
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        event_result = event_result | 2;
-        return generic_plane(player, card, event);
-      }
-      if (event == EVENT_RESOLVE_TRIGGER)
-      {
-        instance = get_card_instance(player, card);
-        source_card_or_result = instance->targets[0x10].player;
-        instance->targets[0x10].player = 0;
-        if (0 < source_card_or_result)
-        {
-          source_cursor = instance->targets;
-          do
-          {
-            next_source = source_cursor + 1;
-            add_counters(player, card, source_cursor->player, source_cursor->card, COUNTER_P1_P1,
-                         1);
-            add_status(player,
-                       create_targetted_legacy_effect(player, card, stensia_legacy,
-                                                      source_cursor->player, source_cursor->card),
-                       0x10000);
-            source_cursor = next_source;
-          } while (next_source != instance->targets + source_card_or_result);
-        }
-        return generic_plane(player, card, event);
-      }
-    }
-  }
-  if ((event == EVENT_CHAOS) &&
-      (source_card_or_result = active_cards_count[player] + -1, -1 < source_card_or_result))
-  {
-    do
-    {
-      instance = in_play(player, source_card_or_result);
-      if ((instance != NULL) &&
-          (source_player_or_result = is_what(player, source_card_or_result, 2),
-           source_player_or_result != 0))
-      {
-        create_targetted_legacy_activate(player, card, stensia_chaos_legacy, player,
-                                         source_card_or_result);
-      }
-      source_card_or_result = source_card_or_result + -1;
-    } while (source_card_or_result != -1);
-  }
-  return generic_plane(player, card, event);
+	if( event == EVENT_DEAL_DAMAGE ){
+		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
+		if( damage->internal_card_id == damage_card && damage->info_slot > 0 ){
+			if( damage->damage_target_card == -1 && damage->damage_source_player == player && ! damage_is_to_planeswalker(damage) ){
+				if( is_what(damage->damage_source_player, damage->damage_source_card, TYPE_CREATURE) &&
+					! check_for_stensia_legacy(damage->damage_source_player, damage->damage_source_card) )
+				{
+					card_instance_t *instance = get_card_instance( player, card );
+					if( instance->targets[16].player < 0 ){
+						instance->targets[16].player = 0;
+					}
+					int good = 1;
+					int pos = instance->targets[16].player;
+					if( pos > 0 ){
+						int i;
+						for(i=0; i<pos; i++){
+							if( instance->targets[i].player == damage->damage_source_player &&
+								instance->targets[i].card == damage->damage_source_card )
+							{
+								good = 0;
+								break;
+							}
+						}
+					}
+					if( good && pos < 10 ){
+						instance->targets[pos].player = damage->damage_source_player;
+						instance->targets[pos].card = damage->damage_source_card;
+						instance->targets[16].player++;
+					}
+				}
+			}
+		}
+	}
+
+	if( get_card_instance( player, card )->targets[16].player > 0 && trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) &&
+		reason_for_trigger_controller == player ){
+		if(event == EVENT_TRIGGER){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		}
+		else if(event == EVENT_RESOLVE_TRIGGER){
+				card_instance_t *instance = get_card_instance( player, card );
+				int amount = instance->targets[16].player;
+				instance->targets[16].player = 0;
+				int i;
+				for(i=0;i<amount;i++){
+					add_1_1_counter(player, card, instance->targets[i].player, instance->targets[i].card);
+					int legacy = create_targetted_legacy_effect(player, card, &stensia_legacy,
+																instance->targets[i].player, instance->targets[i].card);
+					add_status(player, legacy, STATUS_INVISIBLE_FX);
+				}
+		}
+	}
+
+	if( event == EVENT_CHAOS ){
+		int c;
+		for(c=active_cards_count[player]-1; c > -1; c--){
+			if( in_play(player, c) && is_what(player, c, TYPE_CREATURE) ){
+				create_targetted_legacy_activate(player, card, &stensia_chaos_legacy, player, c);
+			}
+		}
+	}
+
+	return generic_plane(player, card, event);
 }
 
 int card_takenuma2(int player, int card, event_t event){
-  /* Takenuma	""
-   * Plane - Kamigawa
-   * Whenever a creature leaves the battlefield, its controller draws a card.
-   * Whenever chaos ensues, return target creature you control to its owner's hand. */
+	/* CARD_ID_TAKENUMA	14780
+	*** Takenuma	""
+	Plane - Kamigawa
+	Whenever a creature leaves the battlefield, its controller draws a card.
+	Whenever you roll |A, return target creature you control to its owner's hand. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
-	if (trigger_condition == TRIGGER_LEAVE_PLAY && affect_me(player, card) && reason_for_trigger_controller == player){
+	if( trigger_condition == TRIGGER_LEAVE_PLAY && affect_me( player, card) && reason_for_trigger_controller == player ){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_CREATURE);
 		test_leaves_play(player, card, event, ANYBODY, &test, 1, 1);
 	}
-	if (event == EVENT_LEAVES_PLAY_ABILITY){ draw_cards(trigger_cause_controller, 1); }
-	else if( event == EVENT_CHAOS ){
+	if( event == EVENT_LEAVES_PLAY_ABILITY )
+		draw_cards(trigger_cause_controller, 1);
+
+	if( event == EVENT_CHAOS ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allow_cancel = 0;
@@ -3434,135 +3234,95 @@ int card_takenuma2(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int card_talon_gates(int player, int card, event_t event)
-{
-  /* Talon Gates	""
-   * Plane - Dominaria
-   * Any time you could cast a sorcery, you may exile a nonland card from your hand with X time counters on it, where X is its converted
-   * 		mana cost. If the exiled card doesn't have suspend, it gains suspend.
-   * Whenever you roll |C, remove two time counters from each suspended card you own. */
+int card_talon_gates(int player, int card, event_t event){
 
-  enum
-  {
-    CHOICE_PLANAR_DICE = 1,
-    CHOICE_SUSPEND = 2
-  };
+	/* Talon Gates	""
+	 * Plane - Dominaria
+	 * Any time you could cast a sorcery, you may exile a nonland card from your hand with X time counters on it, where X is its converted
+	 *		mana cost. If the exiled card doesn't have suspend, it gains suspend.
+	 * Whenever you roll |C, remove two time counters from each suspended card you own. */
 
-  int choice;
-  card_instance_t *instance;
-  int choice_or_selected_card;
-  int selected_cmc_or_next_card;
-  test_definition_t *suspend_test;
-  test_definition_t test;
+	vanguard_card(player, card, event, 7, 20, 0);
 
-  vanguard_card(player, card, event, 7, 0x14, 0);
-  if (event != EVENT_CHAOS)
-  {
-    if ((event == EVENT_CAN_ACTIVATE) || (event == EVENT_ACTIVATE))
-    {
-      new_default_test_definition(&test, 1, "Select a nonland card to Suspend.");
-      test.type_flag = 1;
-      test.zone = 0x100;
-      instance = get_card_instance(player, card);
-      if (event == EVENT_CAN_ACTIVATE)
-      {
-        if (can_sorcery_be_played(player, EVENT_CAN_ACTIVATE) == 0)
-        {
-          return 0;
-        }
-        choice_or_selected_card = count_counters(player, card, COUNTER_VORTEX);
-        if (has_mana(player, 0, choice_or_selected_card) == 0)
-        {
-          return check_battlefield_for_special_card(player, card, player, 0, &test);
-        }
-        return 1;
-      }
-    }
-    else
-    {
-      if ((event != EVENT_RESOLVE_ACTIVATION) && (event != EVENT_CLEANUP))
-        return generic_plane(player, card, event);
-      new_default_test_definition(&test, 1, "Select a nonland card to Suspend.");
-      test.type_flag = 1;
-      test.zone = 0x100;
-      instance = get_card_instance(player, card);
-    }
-    suspend_test = &test;
-    if (event == EVENT_ACTIVATE)
-    {
-      choice_or_selected_card = has_mana(player, 0, count_counters(player, card, COUNTER_VORTEX));
-      choice = dialog_impl(
-          player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, "Cast the Planar Dice",
-          choice_or_selected_card, 1, "Suspend a card",
-          check_battlefield_for_special_card(player, card, player, 0, suspend_test), 1, 0, 0, 0, 0);
-      if (choice == 0)
-      {
-        spell_fizzled = 1;
-        return 0;
-      }
-      instance->targets[1].player = choice;
-      if (choice == CHOICE_PLANAR_DICE)
-      {
-        charge_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX));
-        if (spell_fizzled != 1)
-        {
-          choice_or_selected_card = internal_rand(6);
-          instance->info_slot = (choice_or_selected_card + 1);
-          add_counters(player, card, player, card, COUNTER_VORTEX, 1);
-        }
-      }
-    }
-    else if (event == EVENT_RESOLVE_ACTIVATION)
-    {
-      choice_or_selected_card = instance->targets[1].player;
-      if (choice_or_selected_card == 2)
-      {
-        choice_or_selected_card = new_select_a_card(player, player, 4, 0, 1, -1, suspend_test);
-        if (-1 < choice_or_selected_card)
-        {
-          selected_cmc_or_next_card = get_cmc(player, choice_or_selected_card);
-          suspend_a_card(instance->parent_controller, instance->parent_card, player,
-                         choice_or_selected_card, selected_cmc_or_next_card);
-        }
-        choice_or_selected_card = instance->targets[1].player;
-      }
-      if (choice_or_selected_card == 1)
-      {
-        casting_the_planar_dice(instance->parent_controller, instance->parent_card,
-                                instance->info_slot);
-        return 0;
-      }
-    }
-    return 0;
-  }
-  if (0 < active_cards_count[player])
-  {
-    choice_or_selected_card = 0;
-    do
-    {
-      while ((instance = in_play(player, choice_or_selected_card),
-              instance == NULL || (((instance->internal_card_id != LEGACY_EFFECT_CUSTOM ||
-                                     (instance->info_slot_fn != generic_suspend_legacy)) &&
-                                    (cards_data[instance->internal_card_id].id != CARD_ID_GREATER_GARGADON_SUSPENDED)))))
-      {
-        choice_or_selected_card = choice_or_selected_card + 1;
-        if (active_cards_count[player] <= choice_or_selected_card)
-          return generic_plane(player, card, event);
-      }
-      selected_cmc_or_next_card = choice_or_selected_card + 1;
-      remove_counters(player, card, player, choice_or_selected_card, COUNTER_TIME, 2);
-      choice_or_selected_card = selected_cmc_or_next_card;
-    } while (selected_cmc_or_next_card < active_cards_count[player]);
-  }
-  return generic_plane(player, card, event);
+	if( event == EVENT_CHAOS){
+		card_instance_t* inst;
+		int c;
+		for (c = 0; c < active_cards_count[player]; ++c){
+			if ((inst = in_play(player, c))
+				&& ((inst->internal_card_id == LEGACY_EFFECT_CUSTOM && inst->info_slot_fn == generic_suspend_legacy)
+					|| cards_data[inst->internal_card_id].id == CARD_ID_GREATER_GARGADON_SUSPENDED))
+				remove_counters(player, card, player, c, COUNTER_TIME, 2);
+		}
+	}
+
+	if( ! IS_GAA_EVENT(event) ){
+		return generic_plane(player, card, event);
+	}
+
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_LAND, "Select a nonland card to Suspend.");
+	test.type_flag = DOESNT_MATCH;
+	test.zone = TARGET_ZONE_HAND;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	enum{
+		CHOICE_PLANAR_DICE = 1,
+		CHOICE_SUSPEND
+	};
+
+	if( event == EVENT_CAN_ACTIVATE && can_sorcery_be_played(player, event) ){
+		if( has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) ){
+			return 1;
+		}
+		return check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &test);
+	}
+
+	if( event == EVENT_ACTIVATE){
+		int abils[3] = {
+						0,
+						has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)),
+						check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &test)
+		};
+		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
+							"Cast the Planar Dice", abils[1], 1,
+							"Suspend a card", abils[2], 1);
+		if( ! choice ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		instance->targets[1].player = choice;
+		if( choice == CHOICE_PLANAR_DICE ){
+			charge_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX));
+			if( spell_fizzled != 1 ){
+				instance->info_slot = internal_rand(6)+1;
+				add_counter(player, card, player, card, COUNTER_VORTEX);
+			}
+		}
+	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION){
+		if( instance->targets[1].player == CHOICE_SUSPEND ){
+			int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MAX_VALUE, -1, &test);
+			if( selected > -1 ){
+				suspend_a_card(instance->parent_controller, instance->parent_card, player, selected, get_cmc(player, selected));
+			}
+		}
+		if( instance->targets[1].player == CHOICE_PLANAR_DICE ){
+			casting_the_planar_dice(instance->parent_controller, instance->parent_card, instance->info_slot);
+		}
+	}
+
+	return 0;
 }
 
 int card_the_zephyr_maze(int player, int card, event_t event){
-  /* The Zephyr Maze	""
-   * Plane - Kyneth
-   * Creatures with flying get +2/+0.
-   * Creatures without flying get -2/-0.
-   * Whenever chaos ensues, target creature gains flying until end of turn. */
+	/* CARD_ID_THE_ZEPHYR_MAZE	14782
+	*** The Zephyr Maze	""
+	Plane - Kyneth
+	Creatures with flying get +2/+0.
+	Creatures without flying get -2/-0.
+	Whenever you roll |A, target creature gains flying until end of turn. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3595,10 +3355,12 @@ int card_the_zephyr_maze(int player, int card, event_t event){
 // trails of the mage-ring --> skipped
 
 int card_truga_jungle(int player, int card, event_t event){
-  /* Truga Jungle	""
-   * Plane - Ergamon
-   * All lands have "|T: Add one mana of any color."
-   * Whenever chaos ensues, reveal the top three cards of your library. Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order. */
+	/* CARD_ID_TRUGA_JUNGLE	14784
+	*** Truga Jungle	""
+	Plane - Ergamon
+	All lands have "|T: Add one mana of any color to your mana pool."
+	Whenever you roll |A, reveal the top three cards of your library.
+	Put all land cards revealed this way into your hand and the rest on the bottom of your library in any order. */
 
 	vanguard_card(player, card, event, 7, 20, 0);
 
@@ -3639,7 +3401,7 @@ int card_truga_jungle(int player, int card, event_t event){
 			max = count_deck(player);
 		}
 		if( max > 0 ){
-			show_deck( HUMAN, deck, 3, "Cards revealed by Truga Jungle", 0, gs_done_008b40e0 );
+			show_deck( HUMAN, deck, 3, "Cards revealed by Truga Jungle", 0, str_Done );
 			int i;
 			int rev = max;
 			for(i=0; i<rev; i++){
@@ -3658,126 +3420,97 @@ int card_truga_jungle(int player, int card, event_t event){
 	return generic_plane(player, card, event);
 }
 
-int reveal_top_card_both_player(int player, int card, event_t event);
-int card_windriddle_palaces(int player, int card, event_t event)
-{
+int card_windriddle_palaces(int player, int card, event_t event){
 
-  /* Windriddle Palaces	""
-   * Plane - Belenon
-   * Players play with the top card of their libraries revealed.
-   * You may play the top card of any player's library.
-   * Whenever you roll |C, each player puts the top card of his or her library into his or her
-   * graveyard. */
+	/* Windriddle Palaces	""
+	 * Plane - Belenon
+	 * Players play with the top card of their libraries revealed.
+	 * You may play the top card of any player's library.
+	 * Whenever you roll |C, each player puts the top card of his or her library into his or her graveyard. */
 
-  reveal_top_card(player, card, event);
-  vanguard_card(player, card, event, 7, 20, 0);
+	reveal_top_card(player, card, event);
 
-  if (event == EVENT_CHAOS)
-  {
-    mill(player, 1);
-    mill(1 - player, 1);
-  }
+	vanguard_card(player, card, event, 7, 20, 0);
 
-  if (!IS_GAA_EVENT(event))
-  {
-    return generic_plane(player, card, event);
-  }
+	if( event == EVENT_CHAOS ){
+		mill(player, 1);
+		mill(1-player, 1);
+	}
 
-  int *deck_player = deck_ptr[player];
-  int *deck_opp = deck_ptr[1 - player];
+	if( ! IS_GAA_EVENT(event) ){
+		return generic_plane(player, card, event);
+	}
 
-  card_instance_t *instance = get_card_instance(player, card);
+	int *deck_player = deck_ptr[player];
+	int *deck_opp = deck_ptr[1-player];
 
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    if (has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) &&
-        can_sorcery_be_played(player, event))
-    {
-      return 1;
-    }
-    if (deck_player[0] != -1)
-    {
-      if (can_legally_play_iid_now(player, deck_player[0], event) &&
-          has_mana_to_cast_id(player, event, cards_data[deck_player[0]].id))
-      {
-        return 1;
-      }
-    }
-    if (deck_opp[0] != -1)
-    {
-      if (can_legally_play_iid_now(player, deck_opp[0], event) &&
-          has_mana_to_cast_id(player, event, cards_data[deck_opp[0]].id))
-      {
-        return 1;
-      }
-    }
-  }
+	card_instance_t *instance = get_card_instance( player, card );
 
-  if (event == EVENT_ACTIVATE)
-  {
-    int abils[4] = {0};
-    if (has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) &&
-        can_sorcery_be_played(player, event))
-    {
-      abils[1] = 1;
-    }
-    if (deck_player[0] != -1)
-    {
-      if (can_legally_play_iid_now(player, deck_player[0], event) &&
-          has_mana_to_cast_id(player, event, cards_data[deck_player[0]].id))
-      {
-        abils[2] = 1;
-      }
-    }
-    if (deck_opp[0] != -1)
-    {
-      if (can_legally_play_iid_now(player, deck_opp[0], event) &&
-          has_mana_to_cast_id(player, event, cards_data[deck_opp[0]].id))
-      {
-        abils[3] = 1;
-      }
-    }
-    int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE, "Cast the Planar Dice",
-                        abils[1], 1, "Play the first card of your deck", abils[2], 1,
-                        "Play the first card of opp. deck", abils[3], 1);
-    if (!choice)
-    {
-      spell_fizzled = 1;
-      return 0;
-    }
-    instance->targets[1].player = choice;
-    if (choice == 1)
-    {
-      return generic_plane(player, card, event);
-    }
-    if (choice == 2)
-    {
-      if (charge_mana_from_id(player, -1, event, cards_data[deck_player[0]].id))
-      {
-        play_card_in_deck_for_free(player, player, 0);
-        cant_be_responded_to = 1;
-      }
-    }
-    if (choice == 3)
-    {
-      charge_mana_from_id(player, -1, event, cards_data[deck_opp[0]].id);
-      if (spell_fizzled != 1)
-      {
-        play_card_in_deck_for_free(player, 1 - player, 0);
-        cant_be_responded_to = 1;
-      }
-    }
-  }
+	if( event == EVENT_CAN_ACTIVATE ){
+		if( has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) && can_sorcery_be_played(player, event) ){
+			return 1;
+		}
+		if( deck_player[0] != -1 ){
+			if( can_legally_play_iid_now(player, deck_player[0], event) && has_mana_to_cast_id(player, event, cards_data[deck_player[0]].id) ){
+				return 1;
+			}
+		}
+		if( deck_opp[0] != -1 ){
+			if( can_legally_play_iid_now(player, deck_opp[0], event) && has_mana_to_cast_id(player, event, cards_data[deck_opp[0]].id) ){
+				return 1;
+			}
+		}
+	}
 
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    if (instance->targets[1].player == 1)
-    {
-      casting_the_planar_dice(player, instance->parent_card, instance->info_slot);
-    }
-  }
+	if(event == EVENT_ACTIVATE ){
+		int abils[4] = {0};
+		if( has_mana(player, COLOR_COLORLESS, count_counters(player, card, COUNTER_VORTEX)) && can_sorcery_be_played(player, event) ){
+			abils[1] = 1;
+		}
+		if( deck_player[0] != -1 ){
+			if( can_legally_play_iid_now(player, deck_player[0], event) && has_mana_to_cast_id(player, event, cards_data[deck_player[0]].id) ){
+				abils[2] = 1;
+			}
+		}
+		if( deck_opp[0] != -1 ){
+			if( can_legally_play_iid_now(player, deck_opp[0], event) && has_mana_to_cast_id(player, event, cards_data[deck_opp[0]].id) ){
+				abils[3] = 1;
+			}
+		}
+		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
+							"Cast the Planar Dice", abils[1], 1,
+							"Play the first card of your deck", abils[2], 1,
+							"Play the first card of opp. deck", abils[3], 1);
+		if( ! choice ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		instance->targets[1].player = choice;
+		if( choice == 1 ){
+			return generic_plane(player, card, event);
+		}
+		if( choice == 2 ){
+			if (charge_mana_from_id(player, -1, event, cards_data[deck_player[0]].id)){
+				play_card_in_deck_for_free(player, player, 0);
+				cant_be_responded_to = 1;
+			}
+		}
+		if( choice == 3 ){
+			charge_mana_from_id(player, -1, event, cards_data[deck_opp[0]].id);
+			if( spell_fizzled != 1 ){
+				play_card_in_deck_for_free(player, 1-player, 0);
+				cant_be_responded_to = 1;
+			}
+		}
+	}
 
-  return 0;
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( instance->targets[1].player == 1){
+			casting_the_planar_dice(player, instance->parent_card, instance->info_slot);
+		}
+	}
+
+	return 0;
 }
 
 /*

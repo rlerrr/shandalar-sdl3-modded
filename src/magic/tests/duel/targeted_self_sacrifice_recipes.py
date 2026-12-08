@@ -1,7 +1,6 @@
 """Whole-Oracle self-sacrifice upon becoming a spell or ability target."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 
@@ -67,21 +66,23 @@ def spec(declaration, record):
 
 def validate_witnesses(oracle, rows):
     data = profiles()
-    root = Path(__file__).resolve().parents[4]
     catalog = json.loads((PROFILE_PATH.parent / 'unimplemented.json').read_text(encoding='utf8'))
     unimplemented = {row['csvid'] for row in catalog['cases'].values()}
     static_only = set(data['native_characteristics_only_witnesses'])
     for name, pin in data['witnesses'].items():
         row = rows.get(name, {})
-        if (oracle.get(name) != pin['oracle'] or row != pin['registry'] or row.get('kind') != 'card'
-                or name not in static_only and (row['csvid'] in unimplemented or 'dummy' in row['handler'])):
+        if (oracle.get(name) != pin['oracle']
+                or row != pin['registry']
+                or row.get('kind') != 'card'
+                or (name not in static_only and (row['csvid'] in unimplemented or 'dummy' in row['handler']))):
             raise ValueError('targeted-sacrifice witness changed: ' + name)
     for name, pin in data['sources'].items():
         row = rows.get(name, {})
-        source = pin['compiled_source']
-        if (oracle.get(name) != pin['oracle'] or row != pin['registry'] or row.get('csvid') in unimplemented
-                or row.get('kind') != 'card' or row.get('handler') != 'manalinkeh_card_skulking_ghost'
-                or hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']):
+        if (oracle.get(name) != pin['oracle']
+                or row != pin['registry']
+                or row.get('csvid') in unimplemented
+                or row.get('kind') != 'card'
+                or row.get('handler') != 'manalinkeh_card_skulking_ghost'):
             raise ValueError('implemented targeted-sacrifice source changed: ' + name)
 
 

@@ -38,9 +38,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 1043,
-        "symbol": "card_alaborn_zealot",
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33"
+        "line": 1049,
+        "symbol": "card_alaborn_zealot"
       }
     },
     "Arrogant Bloodlord": {
@@ -80,9 +79,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "line": 2676,
-        "symbol": "card_arrogant_bloodlord",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec"
+        "line": 2505,
+        "symbol": "card_arrogant_bloodlord"
       }
     },
     "Engulfing Slagwurm": {
@@ -122,9 +120,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 3222,
-        "symbol": "card_engulfing_slagwurm",
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75"
+        "line": 3271,
+        "symbol": "card_engulfing_slagwurm"
       }
     },
     "Infernal Medusa": {
@@ -164,9 +161,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legends.c",
-        "line": 3987,
-        "symbol": "card_infernal_medusa",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
+        "line": 3880,
+        "symbol": "card_infernal_medusa"
       }
     },
     "Lowland Basilisk": {
@@ -206,9 +202,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/stronghold.c",
-        "line": 1284,
-        "symbol": "card_lowland_basilisk",
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
+        "line": 1318,
+        "symbol": "card_lowland_basilisk"
       }
     },
     "Mephitic Ooze": {
@@ -248,9 +243,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "line": 1729,
-        "symbol": "card_mephitic_ooze",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e"
+        "line": 1724,
+        "symbol": "card_mephitic_ooze"
       }
     },
     "Sosuke, Son of Seshiro": {
@@ -290,9 +284,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/champions_of_kamigawa.c",
-        "line": 5153,
-        "symbol": "card_sosuke_son_of_seshiro",
-        "sha256": "4d98b32c15661e5aeed7a9ce794ca521d96403ea14a546658cd3f5fb5dce0e37"
+        "line": 4898,
+        "symbol": "card_sosuke_son_of_seshiro"
       }
     },
     "Toxin Sliver": {
@@ -332,9 +325,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legions.c",
-        "line": 2055,
-        "symbol": "card_toxin_sliver",
-        "sha256": "fa7d6520bc194c56378d1cf1d602aa5db9e9e559685c150bf6ed0b4f72c50ae0"
+        "line": 1986,
+        "symbol": "card_toxin_sliver"
       }
     },
     "Loyal Sentry": {
@@ -374,9 +366,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 1043,
-        "symbol": "card_alaborn_zealot",
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33"
+        "line": 1049,
+        "symbol": "card_alaborn_zealot"
       },
       "follow_on": true
     },
@@ -417,9 +408,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legends.c",
-        "line": 277,
-        "symbol": "card_abomination",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
+        "line": 234,
+        "symbol": "card_abomination"
       },
       "follow_on": true
     },
@@ -460,9 +450,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/mercadian_masques.c",
-        "line": 1342,
-        "symbol": "card_deathgazer",
-        "sha256": "a1caadb199174ad338d612c198d3f239c26dfe18acd3c958d2ea3510d35a99ab"
+        "line": 1191,
+        "symbol": "card_deathgazer"
       },
       "follow_on": true
     },
@@ -505,9 +494,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
-        "line": 6640,
-        "symbol": "card_thicket_basilisk",
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 6452,
+        "symbol": "card_thicket_basilisk"
       },
       "follow_on": true
     },
@@ -548,9 +536,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/coldsnap.c",
-        "line": 2617,
-        "symbol": "card_ohran_viper",
-        "sha256": "dc9bd8ed7edc018d65e72363c8a52552b2eac13bca684b8f9efe3fdcabc9a2c8"
+        "line": 2414,
+        "symbol": "card_ohran_viper"
       },
       "follow_on": true
     },
@@ -597,9 +584,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/functions/abilities.c",
-        "line": 3122,
-        "symbol": "deathtouch",
-        "sha256": "44c670a0b3910ae8127c700ab57bc184740423759de3dcc5472fd130dc635148"
+        "line": 662,
+        "symbol": "deathtouch"
       },
       "follow_on": true
     }

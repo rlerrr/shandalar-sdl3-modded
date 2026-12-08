@@ -81,10 +81,10 @@ class Guards(unittest.TestCase):
   lab=self.scene(m.LAB,'mana');self.assertTrue(any(v[:2]==('activate','source') for v in lab.steps))
   spirit=self.scene(m.SPIRIT,'recast');self.assertTrue(any(v[:2]==('cast','again') for v in spirit.steps))
 
- def test_calibrated_ai_information_and_land_selector(self):
+ def test_spirit_resolution_has_no_recovered_debug_dialog(self):
   for cid,mode in ((m.SPIRIT,'return'),(m.SPIRIT,'tapped'),(m.SPIRIT,'recast'),(m.SPIRIT,'foreign_source')):
    s=self.scene(cid,mode,0 if mode=='foreign_source' else 1)
-   self.assertEqual(sum(v[0]=='choose_dialog' and v[4]==1 and v[5]==0 for v in s.steps),1)
+   self.assertEqual(sum(v[0]=='choose_dialog' and v[4]==1 and v[5]==0 for v in s.steps),0)
  def test_short_fee_has_no_ready_producer(self):
   for p in (0,1):
    s=self.scene(m.ROUTES,'short_fee',p)

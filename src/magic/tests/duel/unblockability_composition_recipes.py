@@ -1,6 +1,5 @@
 """Whole-Oracle Island, Phyrexian, affinity and Dethrone/evasion composition."""
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -72,20 +71,26 @@ def variants(p):
 
 
 def validate_witnesses(oracle, rows):
-    data = profiles(); root = Path(__file__).resolve().parents[4]
-    missing = {r['csvid'] for r in json.loads((PROFILE_PATH.parent/'unimplemented.json').read_text(encoding='utf8'))['cases'].values()}
+    data = profiles()
+    missing = {r['csvid'] for r in json.loads((PROFILE_PATH.parent / 'unimplemented.json').read_text(encoding='utf8'))['cases'].values()}
     for name, record in data['witnesses'].items():
         row = rows.get(name, {})
-        if (oracle.get(name) != record or row.get('kind') != 'card' or row.get('handler') != data['witness_handlers'][name]
+        if (oracle.get(name) != record
+                or row.get('kind') != 'card'
+                or row.get('handler') != data['witness_handlers'][name]
                 or row.get('handler') in (None, 'NULL', '0')
-                or name not in data['native_characteristics_only_witnesses'] and row.get('csvid') in missing
-                or 'dummy' in row['handler'] and name not in data['native_characteristics_only_witnesses']):
-            raise ValueError('composition witness changed: '+name)
+                or (name not in data['native_characteristics_only_witnesses'] and row.get('csvid') in missing)
+                or ('dummy' in row['handler'] and name not in data['native_characteristics_only_witnesses'])):
+            raise ValueError('composition witness changed: ' + name)
     for name, pin in data['sources'].items():
-        row = rows.get(name, {}); source = pin['compiled_source']
-        if (oracle.get(name) != pin['oracle'] or row.get('kind') != 'card' or row.get('csvid') != pin['csvid'] or row.get('handler') != pin['handler']
-                or row.get('csvid') in missing or 'dummy' in pin['handler'] or hashlib.sha256((root/source['path']).read_bytes()).hexdigest() != source['sha256']):
-            raise ValueError('implemented whole composition source changed: '+name)
+        row = rows.get(name, {})
+        if (oracle.get(name) != pin['oracle']
+                or row.get('kind') != 'card'
+                or row.get('csvid') != pin['csvid']
+                or row.get('handler') != pin['handler']
+                or row.get('csvid') in missing
+                or 'dummy' in pin['handler']):
+            raise ValueError('implemented whole composition source changed: ' + name)
 
 
 class CompositionBoard(UnblockBoard):

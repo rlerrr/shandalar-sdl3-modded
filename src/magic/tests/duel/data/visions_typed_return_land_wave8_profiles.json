@@ -37,8 +37,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_coral_atoll",
-        "line": 434,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 388
       }
     },
     "Dormant Volcano": {
@@ -77,8 +76,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_dormant_volcano",
-        "line": 686,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 604
       }
     },
     "Everglades": {
@@ -117,8 +115,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_everglades",
-        "line": 982,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 870
       }
     },
     "Jungle Basin": {
@@ -157,8 +154,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_jungle_basin",
-        "line": 2026,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 1910
       }
     },
     "Karoo": {
@@ -197,8 +193,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_karoo",
-        "line": 2087,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 1971
       }
     }
   },

@@ -31,9 +31,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dragons_of_tarkir.c",
-        "sha256": "14dd8202d63ea181932903c78f51988cb9d8a63d877549ea66d50c9b829c29ef",
         "symbol": "card_silumgar_spell_eater",
-        "line": 1560
+        "line": 1540
       }
     },
     "Stratus Dancer": {
@@ -68,9 +67,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dragons_of_tarkir.c",
-        "sha256": "14dd8202d63ea181932903c78f51988cb9d8a63d877549ea66d50c9b829c29ef",
         "symbol": "card_stratus_dancer",
-        "line": 1651
+        "line": 1631
       }
     },
     "Kheru Spellsnatcher": {
@@ -104,9 +102,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/khans_of_tarkir.c",
-        "sha256": "5029c2f100745690cc2b99df89484e2be27def5f7112a410226f1fb893b36067",
         "symbol": "card_khero_spellsnatcher",
-        "line": 958
+        "line": 961
       }
     },
     "Voidmage Apprentice": {
@@ -140,9 +137,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legions.c",
-        "sha256": "fa7d6520bc194c56378d1cf1d602aa5db9e9e559685c150bf6ed0b4f72c50ae0",
         "symbol": "card_voidmage_apprentice",
-        "line": 2109
+        "line": 2040
       }
     }
   },

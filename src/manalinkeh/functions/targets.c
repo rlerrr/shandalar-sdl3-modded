@@ -1,6 +1,26 @@
 #include "manalink.h"
+static int has_misc_protection_from(int protected_player, int protected_card, int from_player, int from_card, is_protected_from_mode_t new_protection_mode, int allow_granted_protection);
 #include "platform/file_io.h"
 #include "magic/src/duel_host.h"
+
+/* Shared production path exercised by target_predicate_test on native and Wasm. */
+static const char* invoke_target_predicate(intptr_t extra, int who_chooses,
+                                          int tgt_player, int tgt_card,
+                                          int player, int card)
+{
+  typedef const char *(*Predicate)(int, int, int, int, int);
+  STATIC_ASSERT(sizeof(intptr_t) == sizeof(Predicate), Predicate_type_must_fit_extra);
+  Predicate predicate = (Predicate)extra;
+  if (player != -1 && card != -1) {
+    card_instance_t *instance = get_card_instance(player, card);
+    if (instance->internal_card_id == activation_card) {
+      player = instance->parent_controller;
+      card = instance->parent_card;
+    }
+  }
+  return predicate(who_chooses, tgt_player, tgt_card, player, card);
+}
+
 
 static int get_protections_from_part(int player, int card);
 
@@ -169,59 +189,29 @@ int read_auto_target_file = 0;
 // (player/card) targets 1-player in its targets[0] and returns nonzero, else returns 0.
 
 /* ManalinkEh 2022: 0x265d540; original functions/targets.c:16. */
-keyword_t color_to_protection(color_t color) { return (color & 0x3e) << 10; }
+keyword_t color_to_protection(color_t color){
+	return (color & COLOR_TEST_ANY_COLORED) << 10;
+}
 
 /* ManalinkEh 2022: 0x265d580; original functions/targets.c:107. */
-int has_protection_from_impl(int protected_player, int protected_card, int from_player,
-    int from_card, is_protected_from_mode_t new_protection_mode, keyword_t keywords)
+int has_protection_from_impl(int protected_player, int protected_card, int from_player, int from_card, is_protected_from_mode_t new_protection_mode, keyword_t keywords)
 {
-  keyword_t protection_types = KEYWORD_PROT_CREATURES | KEYWORD_PROT_SORCERIES |
-      KEYWORD_PROT_INSTANTS | KEYWORD_PRISTINE;
-  if ((keywords & protection_types) && from_card != -1 && from_player != -1 &&
-      (keywords & protection_types & get_protections_from_part(from_player, from_card)))
-    return 1;
-  uint32_t initial_event_result = (uint32_t)new_protection_mode << 24;
-  if (protected_card < 0)
-  {
-    if (!(player_bits[protected_player] & PB_PROTECTION))
-      return 0;
-  }
-  else
-  {
-    card_instance_t *instance = get_card_instance(protected_player, protected_card);
-    sp_keyword2_t abilities = instance->ext->sp_keywords2;
-    if (!(abilities & (SP_KEYWORD2_PROT_MISC | SP_KEYWORD2_GRANTED_PROT_MISC)) &&
-        (!(abilities & SP_KEYWORD2_HEXPROOF_MISC) || new_protection_mode != IPF_TARGET ||
-         from_player == protected_player))
-      return 0;
-    if (!(abilities & SP_KEYWORD2_GRANTED_PROT_MISC))
-    {
-      if (is_humiliated(protected_player, protected_card, AL_STATIC))
-        return 0;
-      return (uint32_t)dispatch_event_arbitrary_to_one_card_with_initial_event_result(
-          protected_player, protected_card, EVENT_PROT_MISC, protected_player, protected_card,
-          from_player, from_card, initial_event_result) & 0xffffffU;
-    }
-  }
-  return (uint32_t)dispatch_event_with_attacker_and_initial_event_result(protected_player,
-      protected_card, EVENT_PROT_MISC, from_player, from_card, initial_event_result) & 0xffffffU;
+  keywords &= (KEYWORD_PRISTINE | KEYWORD_PROT_CREATURES | KEYWORD_PROT_SORCERIES | KEYWORD_PROT_INSTANTS);
+  if( keywords && (keywords & get_protections_from(from_player, from_card)) )
+	return 1;
+
+  return has_misc_protection_from(protected_player, protected_card, from_player, from_card, new_protection_mode, 1);
 }
 
 /* ManalinkEh 2022: 0x265d6c0; original functions/targets.c:116. */
-int is_protected_from(int protected_player, int protected_card, int from_player, int from_card,
-                           is_protected_from_mode_t new_protection_mode)
+int is_protected_from(int protected_player, int protected_card, int from_player, int from_card, is_protected_from_mode_t new_protection_mode)
 {
-  keyword_t keywords;
-  int result;
-
-  keywords = KEYWORD_0;
-  if (-1 < protected_card)
-  {
-    keywords = get_abilities(protected_player, protected_card, EVENT_ABILITIES, -1);
-  }
-  result = has_protection_from_impl(protected_player, protected_card, from_player, from_card,
-                                    new_protection_mode, keywords);
-  return result;
+	  keyword_t kw;
+	  if (protected_card >= 0)
+		kw = get_abilities(protected_player, protected_card, EVENT_ABILITIES, -1);
+	  else	// Targeting a player
+		kw = KEYWORD_0;
+	return has_protection_from_impl(protected_player, protected_card, from_player, from_card, new_protection_mode, kw);
 }
 
 void give_shroud_to_player(int player, int card, event_t event){
@@ -237,44 +227,34 @@ void give_hexproof_to_player(int player, int card, event_t event){
 /* ManalinkEh 2022: 0x2661490; original functions/targets.c:1795. */
 int choose_player(int player, int card, int preferred_controller, int allow_cancel)
 {
-  card_instance_t *instance;
-  int result;
-  target_t chosen_player;
-  target_definition_t td;
+  card_instance_t* instance = get_card_instance(player, card);
 
-  instance = get_card_instance(player, card);
+  target_definition_t td;
   default_target_definition(player, card, &td, 0);
-  td.preferred_controller = preferred_controller;
   td.zone = TARGET_ZONE_PLAYERS;
+  td.preferred_controller = preferred_controller;
   td.allow_cancel = allow_cancel;
   td.illegal_abilities = 0;
-  result = duh_mode(player);
-  if (result != 0)
-  {
-    instance->number_of_targets = '\x01';
-    instance->targets[0].player = preferred_controller;
-    instance->targets[0].card = -1;
-    result = would_validate_target(td.player, td.card, &td, 0);
-    if (result != 0)
-    {
-      return 1;
-    }
-    if ((allow_cancel & 1U) != 0)
-    {
-      spell_fizzled = 1;
-      return 0;
-    }
-  }
-  instance->number_of_targets = '\0';
-  result = can_target(&td);
-  if (result != 0)
-  {
-    select_target(player, card, &td, "Choose a player.", &chosen_player);
-  }
-  if (chosen_player.card != -1)
-  {
-    backtrace_and_abort("functions/targets.c:1824\nchosen_player.card == -1");
-  }
+
+  if (duh_mode(player))
+	{
+	  instance->targets[0].player = preferred_controller;
+	  instance->targets[0].card = -1;
+	  instance->number_of_targets = 1;
+	  if (would_valid_target(&td))
+		return 1;
+	  else if (allow_cancel & 1)
+		{
+		  cancel = 1;
+		  return 0;
+		}
+	}
+
+  instance->number_of_targets = 0;
+  target_t chosen_player;
+  if( can_target(&td))
+		select_target(player, card, &td, "Choose a player.", &chosen_player);
+  ASSERT(chosen_player.card == -1);
   return chosen_player.player;
 }
 
@@ -285,7 +265,7 @@ int is_protected_from_me(int player, int card, int t_player, int t_card){
 
 	card_instance_t *instance = get_card_instance(player, card);
 	int clr = instance->card_color;
-	if( get_id(t_player, t_card) == CARD_ID_GAEAS_REVENGE && !(clr & COLOR_TEST_GREEN) ){
+	if( get_id(t_player, t_card) == CARD_ID_GAEAS_REVENGE && (clr & COLOR_TEST_GREEN) ){
 		return 1;
 	}
 
@@ -310,13 +290,7 @@ int is_protected_from_me(int player, int card, int t_player, int t_card){
 	  ){
 		return 1;
 	}
-	/*
-	if( is_what(t_player, t_card, TYPE_CREATURE) && check_special_flags2(t_player, t_card, SF2_DENSE_FOLIAGE) && is_what(player, card, TYPE_SPELL) &&
-		! is_what(player, card, TYPE_PERMANENT)
-	  ){
-		return 1;
-	}
-	*/
+
 	if( player != t_player && get_id(t_player, t_card) == CARD_ID_FIENDSLAYER_PALADIN && ((clr & COLOR_TEST_BLACK) || (clr & COLOR_TEST_RED)) ){
 		return 1;
 	}
@@ -325,20 +299,17 @@ int is_protected_from_me(int player, int card, int t_player, int t_card){
 
 // Populates arr with array of unique creatures controlled by controller_of_target targeted by (player,card), then returns it.
 /* ManalinkEh 2022: 0x2661860; original functions/targets.c:2034. */
-int can_legally_target(int targeting_player, int targeting_card, target_t *targeted)
-{
-  card_instance_t *instance = get_card_instance(targeting_player, targeting_card);
-  if (!instance->number_of_targets)
-    return 0;
-  int selected_card = targeted->card;
-  instance->targets[9].player = targeted->player;
-  instance->targets[9].card = selected_card;
-  set_special_flags2(targeting_player, targeting_card, SF2_SPELLSKITE);
-  int result = call_card_function(targeting_player, targeting_card, EVENT_CAN_CAST);
-  instance->targets[9].player = -1;
-  instance->targets[9].card = -1;
-  remove_special_flags2(targeting_player, targeting_card, SF2_SPELLSKITE);
-  return result;
+int can_legally_target(int targeting_player, int targeting_card, target_t* targeted){
+	card_instance_t* eff = get_card_instance(targeting_player, targeting_card);
+	if( eff->number_of_targets == 0 )
+		return 0; //"must have at least 1 target"
+	eff->targets[9] = *targeted;
+	set_special_flags2(targeting_player, targeting_card, SF2_SPELLSKITE);
+	int rvalue = call_card_function(targeting_player, targeting_card, EVENT_CAN_CAST);
+	eff->targets[9].player = -1;
+	eff->targets[9].card = -1;
+	remove_special_flags2(targeting_player, targeting_card, SF2_SPELLSKITE);
+	return rvalue;
 }
 
 int target_me(int t_player, int t_card, int player, int card)
@@ -465,7 +436,7 @@ const target_t* any_becomes_target(int player, int card, event_t event, int cont
 {
   static target_t arr[20];
 
-  if (!in_play(player, card) || is_humiliated(player, card, AL_TRIG))
+  if (!in_play(player, card) || (is_humiliated(player, card, AL_TRIG)))
 	return NULL;
 
   if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && player == reason_for_trigger_controller)
@@ -515,7 +486,7 @@ int attached_creature_gains_sacrifice_when_becomes_target(int player, int card, 
   if ((instance = in_play(player, card))
 	  && instance->damage_target_card >= 0
 	  && in_play(instance->damage_target_player, instance->damage_target_card)
-	  && !is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG)
+	  && !(is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG))
 	  && becomes_target_of_spell_or_effect(player, card, event, instance->damage_target_player, instance->damage_target_card, ANYBODY))
 	{
 	  kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
@@ -534,7 +505,7 @@ int kill_attachment_when_creature_is_targeted(int player, int card, event_t even
   if (in_play(player, card)
 	  && instance->damage_target_card >= 0
 	  && in_play(instance->damage_target_player, instance->damage_target_card)
-	  && !is_humiliated(player, card, AL_TRIG)
+	  && !(is_humiliated(player, card, AL_TRIG))
 	  && becomes_target_of_spell_or_effect(player, card, event, instance->damage_target_player, instance->damage_target_card, ANYBODY))
 	{
 	  kill_card(player, card, kill_code);
@@ -549,7 +520,7 @@ int kill_attachment_when_creature_is_targeted_by_spell(int player, int card, eve
   if (in_play(player, card)
 	  && instance->damage_target_card >= 0
 	  && in_play(instance->damage_target_player, instance->damage_target_card)
-	  && !is_humiliated(player, card, AL_TRIG)
+	  && !(is_humiliated(player, card, AL_TRIG))
 	  && becomes_target_of_spell(player, card, event, instance->damage_target_player, instance->damage_target_card, ANYBODY, RESOLVE_TRIGGER_MANDATORY))
 	{
 	  kill_card(player, card, kill_code);
@@ -592,76 +563,133 @@ static int get_protections_from_part(int player, int card)
 }
 
 /* ManalinkEh 2022: 0x265d550; original functions/targets.c:21. */
-int get_protections_from(int player, int card)
+int
+get_protections_from(int player, int card)
 {
-  int result;
+  // Original at 0x401E20
 
-  if ((player != -1) && (card != -1))
-  {
-    result = get_protections_from_part(player, card);
-    return result;
-  }
-  return 0;
+  if( card == -1  )
+	return KEYWORD_0;
+
+  if( player == -1 )	// Separating player & card because there may come a day we need to check properties of a player for protection
+	return KEYWORD_0;
+
+  int kw = KEYWORD_SHROUD;	// everything that targets calls get_protections_from(); everything that doesn't, doesn't.
+
+  card_instance_t* instance = get_card_instance(player, card);
+  int iid;
+  while (instance->internal_card_id == activation_card)
+	{
+	  player = instance->parent_controller;
+	  card = instance->parent_card;
+	  instance = get_card_instance(player, card);
+	}
+
+  if (instance->internal_card_id == -1)
+	iid = instance->backup_internal_card_id;
+  else
+	iid = instance->internal_card_id;
+
+  uint8_t typ = cards_data[iid].type;
+
+  if (typ & TYPE_SORCERY)
+	kw |= KEYWORD_PROT_SORCERIES;
+
+  if ((typ & (TYPE_INSTANT | TYPE_INTERRUPT))		// protection from instants also protects from old-style interrupts
+	  && !(typ & (TYPE_PERMANENT | TYPE_SORCERY)))	// ... but not from permanents with flash, or instant-speed sorceries
+	kw |= KEYWORD_PROT_INSTANTS;
+
+  if (typ & TYPE_CREATURE)
+	kw |= KEYWORD_PROT_CREATURES;
+
+  if (typ & TYPE_LAND)
+	kw |= KEYWORD_PROT_LANDS;
+
+  if (typ & TYPE_ARTIFACT)
+	kw |= KEYWORD_PROT_ARTIFACTS;
+
+  kw |= (get_color(player, card) & COLOR_TEST_ANY_COLORED) << 10;
+
+  /* We'll use these globals if one of the targeting frontends called by the exe - real_validate_target(), real_select_target(), real_target_available() is
+   * called with KEYWORD_SHROUD set in illegal abilities; that doesn't happen any other way than through an immediately-preceeding call to
+   * get_protections_from(). */
+  hack_gpf_player = player;
+  hack_gpf_card = card;
+
+  return kw;
 }
 
-static int has_misc_protection_from(int protected_player, int protected_card, int from_player,
-                                    int from_card, is_protected_from_mode_t new_protection_mode,
-                                    int allow_granted_protection)
+static int has_misc_protection_from(int protected_player, int protected_card, int from_player, int from_card, is_protected_from_mode_t new_protection_mode, int allow_granted_protection)
 {
-  uint32_t initial = (uint32_t)new_protection_mode << 24;
-  if (protected_card < 0)
-  {
-    if (!(player_bits[protected_player] & PB_PROTECTION))
-      return 0;
-  }
-  else
-  {
-    uint32_t flags = get_card_instance(protected_player, protected_card)->ext->sp_keywords2;
-    int granted = allow_granted_protection && (flags & SP_KEYWORD2_GRANTED_PROT_MISC);
-    if (!(flags & SP_KEYWORD2_PROT_MISC) &&
-        (!(flags & 4) || new_protection_mode != IPF_TARGET || from_player == protected_player) && !granted)
-      return 0;
-    if (!granted)
+  int granted_prot_misc, prot_misc;
+  if (protected_card >= 0)
     {
-      if (is_humiliated(protected_player, protected_card, AL_STATIC))
-        return 0;
-      return dispatch_event_arbitrary_to_one_card_with_initial_event_result(
-          protected_player, protected_card, EVENT_PROT_MISC, protected_player, protected_card,
-          from_player, from_card, (int)initial) & 0xffffff;
+      card_instance_t* inst = get_card_instance(protected_player, protected_card);
+      granted_prot_misc = inst->ext->sp_keywords2 & SP_KEYWORD2_GRANTED_PROT_MISC;
+      prot_misc = ((inst->ext->sp_keywords2 & SP_KEYWORD2_PROT_MISC)
+		   || ((inst->ext->sp_keywords2 & SP_KEYWORD2_HEXPROOF_MISC) && new_protection_mode == IPF_TARGET && protected_player != from_player));
     }
-  }
-  return dispatch_event_with_attacker_and_initial_event_result(
-      protected_player, protected_card, EVENT_PROT_MISC, from_player, from_card, (int)initial) & 0xffffff;
+  else
+    {
+      granted_prot_misc = player_bits[protected_player] & PB_PROTECTION;
+      prot_misc = 0;
+    }
+
+  int initial_event_result = (new_protection_mode << 24);
+  if (allow_granted_protection && granted_prot_misc)
+    return dispatch_event_with_attacker_and_initial_event_result(protected_player, protected_card, EVENT_PROT_MISC,	// affected_player, affected_card, event,
+					from_player, from_card,																			// attacking_card_controller, attacking card,
+					initial_event_result) & 0x00FFFFFF;																// initial_event_result
+  else if (prot_misc && !is_humiliated(protected_player, protected_card, AL_STATIC)){
+     return dispatch_event_arbitrary_to_one_card_with_initial_event_result(protected_player, protected_card, EVENT_PROT_MISC,
+				      protected_player, protected_card,
+				      from_player, from_card,
+				      new_protection_mode << 24) & 0x00FFFFFF;
+	}
+	return 0;
 }
 
 /* ManalinkEh 2022: 0x265d1a0; original functions/targets.c:217. */
-static int target_match_type(card_instance_t *tgt_instance, int tgt_player, int tgt_card,
-    int special, int type)
+static int target_match_type(card_instance_t* tgt_instance, int tgt_player, int tgt_card, int special, int type)
 {
-  int iid = tgt_instance->internal_card_id;
-  int matches;
+  // int internal_id = (special & TARGET_SPECIAL_0x200) ? (int)tgt_instance->original_internal_card_id : tgt_instance->internal_card_id;
+  // TARGET_SPECIAL_0x200 set for Vesuvan Doppelganger, Copy Artifact, and the exe version of clone - it really should be the target's current type under modern rules so ignore
+  int internal_id = tgt_instance->internal_card_id;
+
   if (special & TARGET_SPECIAL_EFFECT_CARD)
-  {
-    matches = is_what(-1, tgt_instance->original_internal_card_id, type & 0x1ff);
-    type |= TYPE_EFFECT;
-  }
+	{
+	  if (is_what(-1, tgt_instance->original_internal_card_id, type & (TYPE_ANY | TARGET_TYPE_PLANESWALKER)))
+		return 1;
+
+	  type |= TYPE_EFFECT;
+	}
   else
-    matches = is_what(tgt_player, tgt_card, type & 0x1ff);
-  if (matches || ((type & TARGET_TYPE_TOKEN) && is_token(tgt_player, tgt_card)) ||
-      ((type & TARGET_TYPE_NONCREATURE_CAN_BLOCK) &&
-       (tgt_instance->state & STATE_NONCREATURE_CAN_BLOCK)))
-    return 1;
-  if (type & TYPE_EFFECT)
-  {
-    uint32_t id_word = cards_data[iid].id | 0;
-    if (((id_word - 0x387U) & 0xfffdU) == 0)
-      return 1;
-  }
-  if ((type & TARGET_TYPE_DAMAGE_LEGACY) && cards_data[iid].id == 0x385)
-    return 1;
-  if ((type & TARGET_TYPE_HACK_SLEIGHT_LEGACY) && cards_data[iid].id == 0x386)
-    return 1;
-  return (type & TARGET_TYPE_DRAW_CARD_LEGACY) && cards_data[iid].id == 0x388;
+	{
+	  if (is_what(tgt_player, tgt_card, type & (TYPE_ANY | TARGET_TYPE_PLANESWALKER)))
+		return 1;
+	}
+
+  if ((type & TARGET_TYPE_TOKEN) && is_token(tgt_player, tgt_card))
+	return 1;
+
+  if ((type & TARGET_TYPE_NONCREATURE_CAN_BLOCK) && (tgt_instance->state & STATE_NONCREATURE_CAN_BLOCK))
+	return 1;
+
+  if ((type & TYPE_EFFECT)
+	  && (cards_data[internal_id].id == 903	// various "ability" legacy (Stoning / TakeAbility / Noattack)
+		  || cards_data[internal_id].id == 905))	// "hunting" legacy from Aswan Jaguar ability
+	return 1;
+
+  if ((type & TARGET_TYPE_DAMAGE_LEGACY) && cards_data[internal_id].id == 901)
+	return 1;
+
+  if ((type & TARGET_TYPE_HACK_SLEIGHT_LEGACY) && cards_data[internal_id].id == 902)
+	return 1;
+
+  if ((type & TARGET_TYPE_DRAW_CARD_LEGACY) && cards_data[internal_id].id == 904)
+	return 1;
+
+  return 0;
 }
 
 /* ManalinkEh 2022: 0x265d720; original functions/targets.c:260. */
@@ -874,21 +902,7 @@ static int validate_target_impl(int player, int card, int tgt_player, int tgt_ca
       if (extra == -1 || extra == 0)
         backtrace_and_abort("functions/targets.c:450\nextra != -1 && extra != 0");
 
-      typedef const char *(*Predicate)(int, int, int, int, int);
-      STATIC_ASSERT(sizeof(intptr_t) == sizeof(Predicate), Predicate_type_must_fit_extra);
-
-      Predicate predicate = (Predicate)extra;
-      int p = player, c = card;
-      if (p != -1 && c != -1)
-      {
-        card_instance_t *instance = get_card_instance(p, c);
-        if (instance->internal_card_id == activation_card)
-        {
-          p = instance->parent_controller;
-          c = instance->parent_card;
-        }
-      }
-      const char *err = predicate(who_chooses, tgt_player, tgt_card, p, c);
+      const char *err = invoke_target_predicate(extra, who_chooses, tgt_player, tgt_card, player, card);
       if (err)
         FAIL_STR(err);
     }
@@ -1252,30 +1266,39 @@ epilog:
 }
 
 /* ManalinkEh 2022: 0x265fcf0; original functions/targets.c:840. */
-int real_validate_target(int tgt_player, int tgt_card, char *return_error_str, int who_chooses,
-                         int allowed_controller, int preferred_controller, int zone,
-                         int required_type, int illegal_type, int required_abilities,
-                         int illegal_abilities, int required_color, int illegal_color, intptr_t extra,
-                         int required_subtype, int power_requirement, int toughness_requirement,
-                         int special, int required_state, int illegal_state)
+int
+real_validate_target(int tgt_player, int tgt_card, char* return_error_str,
+					 int who_chooses, int allowed_controller, int preferred_controller, int zone,
+					 int required_type, int illegal_type, int required_abilities, int illegal_abilities,
+					 int required_color, int illegal_color, intptr_t extra,
+                         int required_subtype, int power_requirement, int toughness_requirement, int special, int required_state,
+					 int illegal_state)
 {
-  int source_player = hack_gpf_player;
-  int source_card = hack_gpf_card;
-  unsigned int flags = 0;
-  if (!(illegal_abilities & KEYWORD_SHROUD))
-    source_player = source_card = -1;
-  else if (source_player >= 0 && source_card >= 0)
-  {
-    if (has_subtype(source_player, source_card, SUBTYPE_AURA))
-      flags = 2;
-    if (has_subtype(source_player, source_card, SUBTYPE_EQUIPMENT))
-      flags |= 4;
-  }
-  return validate_target_impl(
-      source_player, source_card, tgt_player, tgt_card, return_error_str, who_chooses,
-      allowed_controller, preferred_controller, zone, required_type, illegal_type,
-      required_abilities, illegal_abilities, required_color, illegal_color, extra, required_subtype,
-      power_requirement, toughness_requirement, special, required_state, illegal_state, flags);
+  // Call only from the exe, which already sets preferred_controller properly.
+
+  int player, card, flags = TARGET_FLAG0;
+  if (illegal_abilities & KEYWORD_SHROUD)
+	{
+	  player = hack_gpf_player;
+	  card = hack_gpf_card;
+	  if( player >= 0 && card >= 0 )
+		{
+		  if( has_subtype(player, card, SUBTYPE_AURA) )
+			flags |= TARGET_FLAG_FROM_AURA;	// When called from exe, these will never need to use TARGET_FLAG_IGNORE_SHROUD
+		  if( has_subtype(player, card, SUBTYPE_EQUIPMENT) )
+			flags |= TARGET_FLAG_FROM_EQUIP;
+		}
+	}
+  else
+	player = card = -1;
+
+  return validate_target_impl(player, card,
+							  tgt_player, tgt_card, return_error_str,
+							  who_chooses, allowed_controller, preferred_controller, zone,
+							  required_type, illegal_type, required_abilities, illegal_abilities,
+							  required_color, illegal_color, extra, required_subtype,
+							  power_requirement, toughness_requirement, special, required_state,
+							  illegal_state, flags);
 }
 
 /* ManalinkEh 2022: 0x265ef60; original functions/targets.c:875. */
@@ -1347,35 +1370,37 @@ static int target_available_impl(int player, int card, int *return_count,
 }
 
 /* ManalinkEh 2022: 0x265fe80; original functions/targets.c:970. */
-int real_target_available(int *return_count, int test_damage_target_or_source, int who_chooses,
-                          int allowed_controller, int preferred_controller, int zone,
-                          int required_type, int illegal_type, int required_abilities,
-                          int illegal_abilities, int required_color, int illegal_color, intptr_t extra,
-                          int required_subtype, int power_requirement, int toughness_requirement,
-                          int special, int required_state, int illegal_state)
+int
+real_target_available(int* return_count, int test_damage_target_or_source,
+					  int who_chooses, int allowed_controller, int preferred_controller, int zone,
+					  int required_type, int illegal_type, int required_abilities, int illegal_abilities,
+					  int required_color, int illegal_color, intptr_t extra,
+                          int required_subtype, int power_requirement, int toughness_requirement, int special, int required_state,
+					  int illegal_state)
 {
-  int source_player = hack_gpf_player;
-  int source_card = hack_gpf_card;
-  unsigned int flags = 0;
-  if (!(illegal_abilities & KEYWORD_SHROUD))
-    source_player = source_card = -1;
-  else if (source_player >= 0 && source_card >= 0)
-  {
-    if (has_subtype(source_player, source_card, SUBTYPE_AURA))
-      flags = 2;
-    if (has_subtype(source_player, source_card, SUBTYPE_EQUIPMENT))
-      flags |= 4;
-  }
-  if ((unsigned int)test_damage_target_or_source < 3)
-  {
-    return target_available_impl(
-        source_player, source_card, return_count, test_damage_target_or_source, who_chooses,
-        allowed_controller, preferred_controller, zone, required_type, illegal_type,
-        required_abilities, illegal_abilities, required_color, illegal_color, extra,
-        required_subtype, power_requirement, toughness_requirement, special, required_state,
-        illegal_state, flags);
-  }
-  return 0;
+  int player, card, flags = TARGET_FLAG0;
+  if (illegal_abilities & KEYWORD_SHROUD)
+	{
+	  player = hack_gpf_player;
+	  card = hack_gpf_card;
+	  if( player >= 0 && card >= 0 )
+		{
+		  if( has_subtype(player, card, SUBTYPE_AURA) )
+			flags |= TARGET_FLAG_FROM_AURA;
+		  if( has_subtype(player, card, SUBTYPE_EQUIPMENT) )
+			flags |= TARGET_FLAG_FROM_EQUIP;
+		}
+	}
+  else
+	player = card = -1;
+
+  return target_available_impl(player, card,
+							   return_count, test_damage_target_or_source,
+							   who_chooses, allowed_controller, preferred_controller, zone,
+							   required_type, illegal_type, required_abilities, illegal_abilities,
+							   required_color, illegal_color, extra, required_subtype,
+							   power_requirement, toughness_requirement, special, required_state,
+							   illegal_state, flags);
 }
 
 #endif
@@ -1383,40 +1408,39 @@ int real_target_available(int *return_count, int test_damage_target_or_source, i
 #ifndef SHANDALAR
 
 /* ManalinkEh 2022: 0x265f1f0; original functions/targets.c:1003. */
-static int target_available_maybe_force(
-    int player, int card, int *return_count, int test_damage_target_or_source,
-    int who_chooses, int allowed_controller, int preferred_controller, int zone,
-    int required_type, int illegal_type, int required_abilities, int illegal_abilities,
-    int required_color, int illegal_color, intptr_t extra, int required_subtype, int power_requirement,
-    int toughness_requirement, int special, int required_state, int illegal_state, int flags,
-    int allow_cancel)
+static int
+target_available_maybe_force(int player, int card,
+							 int* return_count, int test_damage_target_or_source,
+							 int who_chooses, int allowed_controller, int preferred_controller, int zone,
+							 int required_type, int illegal_type, int required_abilities, int illegal_abilities,
+							 int required_color, int illegal_color, intptr_t extra, int required_subtype, int power_requirement, int toughness_requirement, int special, int required_state,
+							 int illegal_state, int flags,
+							 int allow_cancel)
 {
-  int result;
+  int result = target_available_impl(player, card,
+									 return_count, test_damage_target_or_source,
+									 who_chooses, allowed_controller, preferred_controller, zone,
+									 required_type, illegal_type, required_abilities, illegal_abilities,
+									 required_color, illegal_color, extra, required_subtype,
+									 power_requirement, toughness_requirement, special, required_state,
+									 illegal_state, flags);
 
-  result = target_available_impl(
-      player, card, return_count, test_damage_target_or_source, who_chooses, allowed_controller, preferred_controller, zone,
-      required_type, illegal_type, required_abilities, illegal_abilities, required_color,
-      illegal_color, extra, required_subtype, power_requirement, toughness_requirement, special,
-      required_state, illegal_state, flags);
-  if (((result == 0) && ((allow_cancel & 1U) == 0)) &&
-      ((who_chooses == 1 || (ai_is_speculating == 1))))
-  {
-    result = 0;
-    if ((allowed_controller & 2U) != 0)
-    {
-      if ((preferred_controller & 2U) == 0)
-      {
-        result = target_available_impl(
-            player, card, return_count, test_damage_target_or_source, who_chooses, allowed_controller,
-            preferred_controller ^ 1, zone, required_type, illegal_type, required_abilities,
-            illegal_abilities, required_color, illegal_color, extra, required_subtype,
-            power_requirement, toughness_requirement, special, required_state, illegal_state,
-            flags);
-        return result;
-      }
-      result = 0;
-    }
-  }
+  if (!result && !(allow_cancel & 1)
+	  && (who_chooses == AI || ai_is_speculating == 1)
+	  && (allowed_controller & 2)
+	  && !(preferred_controller & 2))
+	{
+	  // Perhaps better to not check result, and always add to return_count.
+	  preferred_controller ^= 1;
+	  result = target_available_impl(player, card,
+									 return_count, test_damage_target_or_source,
+									 who_chooses, allowed_controller, preferred_controller, zone,
+									 required_type, illegal_type, required_abilities, illegal_abilities,
+									 required_color, illegal_color, extra, required_subtype,
+									 power_requirement, toughness_requirement, special, required_state,
+									 illegal_state, flags);
+	}
+
   return result;
 }
 
@@ -1712,167 +1736,103 @@ static int select_target_maybe_force(
 }
 
 /* ManalinkEh 2022: 0x2660010; original functions/targets.c:1295. */
-int real_select_target(int who_chooses, int allowed_controller, int preferred_controller, int zone,
-                       int required_type, int illegal_type, int required_abilities,
-                       int illegal_abilities, int required_color, int illegal_color, intptr_t extra,
-                       int required_subtype, int power_requirement, int toughness_requirement,
-                       int special, int required_state, int illegal_state, const char *prompt,
-                       int allow_cancel, target_t *ret_tgt)
+int
+real_select_target(int who_chooses, int allowed_controller, int preferred_controller, int zone,
+				   int required_type, int illegal_type, int required_abilities, int illegal_abilities,
+				   int required_color, int illegal_color, intptr_t extra,
+                       int required_subtype, int power_requirement, int toughness_requirement, int special, int required_state,
+				   int illegal_state,
+				   const char* prompt, int allow_cancel, target_t* ret_tgt)
 {
-  int source_player = hack_gpf_player;
-  int source_card = hack_gpf_card;
-  unsigned int flags = 0;
-  if (!(illegal_abilities & KEYWORD_SHROUD))
-    source_player = source_card = -1;
-  else if (source_player >= 0 && source_card >= 0)
-  {
-    if (has_subtype(source_player, source_card, SUBTYPE_AURA))
-      flags = 2;
-    if (has_subtype(source_player, source_card, SUBTYPE_EQUIPMENT))
-      flags |= 4;
-  }
-  return select_target_maybe_force(
-      source_player, source_card, who_chooses, allowed_controller, preferred_controller, zone,
-      required_type, illegal_type, required_abilities, illegal_abilities, required_color,
-      illegal_color, extra, required_subtype, power_requirement, toughness_requirement, special,
-      required_state, illegal_state, flags, prompt, allow_cancel, ret_tgt);
+  int player, card, flags = TARGET_FLAG0;
+  if (illegal_abilities & KEYWORD_SHROUD)
+	{
+	  player = hack_gpf_player;
+	  card = hack_gpf_card;
+	  if( player >= 0 && card >= 0 )
+		{
+		  if( has_subtype(player, card, SUBTYPE_AURA) )
+			flags |= TARGET_FLAG_FROM_AURA;
+		  if( has_subtype(player, card, SUBTYPE_EQUIPMENT) )
+			flags |= TARGET_FLAG_FROM_EQUIP;
+		}
+	}
+  else
+	player = card = -1;
+
+  return select_target_maybe_force(player, card,
+								   who_chooses, allowed_controller, preferred_controller, zone,
+								   required_type, illegal_type, required_abilities, illegal_abilities,
+								   required_color, illegal_color, extra, required_subtype,
+								   power_requirement, toughness_requirement, special, required_state,
+								   illegal_state, flags,
+								   prompt, allow_cancel, ret_tgt);
 }
 
 /* ManalinkEh 2022: 0x26601a0; original functions/targets.c:1332. */
 void base_target_definition(int player, int card, target_definition_t *td, int type)
 {
-  td->who_chooses = player;
-  td->preferred_controller = 1 - player;
-  td->player = player;
-  td->allowed_controller = 2;
-  td->zone = 0x200;
-  td->required_type = type;
-  td->illegal_type = 0;
-  td->required_abilities = 0;
-  td->illegal_abilities = 0;
-  td->required_color = 0;
-  td->illegal_color = 0;
-  td->extra = -1;
-  td->required_subtype = -1;
-  td->power_requirement = -1;
+  td->who_chooses           = player;
+  td->allowed_controller    = 2;
+  td->preferred_controller  = 1 - player;
+  td->zone                  = TARGET_ZONE_IN_PLAY;
+  td->required_type         = type;
+  td->illegal_type          = TYPE_NONE;
+  td->required_abilities    = KEYWORD_0;
+  td->illegal_abilities     = KEYWORD_0;
+  td->required_color        = COLOR_TEST_0;
+  td->illegal_color         = COLOR_TEST_0;
+  td->extra                 = -1;
+  td->required_subtype      = -1;
+  td->power_requirement     = -1;
   td->toughness_requirement = -1;
-  td->special = 0;
-  td->required_state = 0;
-  td->illegal_state = 0;
-  td->allow_cancel = 1;
-  td->card = card;
-  td->flags = 0;
-  return;
+  td->special               = 0;
+  td->required_state        = TARGET_STATE_0;
+  td->illegal_state         = TARGET_STATE_0;
+  td->allow_cancel          = 1;
+  td->player                = player;
+  td->card                  = card;
+  td->flags                 = TARGET_FLAG0;
 }
 
 /* ManalinkEh 2022: 0x2660240; original functions/targets.c:1357. */
-void default_target_definition(int player, int card, target_definition_t *td, int type)
+void default_target_definition(int player, int card, target_definition_t* td, int type)
 {
-  int result;
-  td->preferred_controller = 1 - player;
-  td->who_chooses = player;
-  td->allowed_controller = 2;
-  td->zone = 0x200;
-  td->required_type = type;
-  td->illegal_type = 0;
-  td->required_abilities = 0;
-  td->illegal_abilities = 0;
-  td->required_color = 0;
-  td->illegal_color = 0;
-  td->extra = -1;
-  td->required_subtype = -1;
-  td->power_requirement = -1;
-  td->toughness_requirement = -1;
-  td->special = 0;
-  td->required_state = 0;
-  td->illegal_state = 0;
-  td->allow_cancel = 1;
-  td->player = player;
-  td->card = card;
-  td->flags = 0;
-  if ((player != -1) && (card != -1))
-  {
-    result = get_protections_from_part(player, card);
-    td->illegal_abilities = result;
-    return;
-  }
-  td->illegal_abilities = 0;
-  return;
+  base_target_definition(player, card, td, type);
+  td->illegal_abilities = get_protections_from(player, card);
 }
 
 /* ManalinkEh 2022: 0x2660300; original functions/targets.c:1364. */
-void opponent_or_pw_target_definition(int player, int card, target_definition_t *td)
+void opponent_or_pw_target_definition(int player, int card, target_definition_t* td)
 {
-  default_target_definition(player, card, td, 0x100);
-  td->zone = 0x1200;
-  td->special = 0x2000000;
-  return;
+  default_target_definition(player, card, td, TARGET_TYPE_PLANESWALKER);
+  td->zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+  td->special = TARGET_SPECIAL_OPPONENT;
 }
 
 /* ManalinkEh 2022: 0x2660340; original functions/targets.c:1371. */
-void counterspell_target_definition(int player, int card, target_definition_t *td,
-                                         int type)
+void counterspell_target_definition(int player, int card, target_definition_t* td, int type)
 {
-  td->who_chooses = player;
-  td->preferred_controller = 1 - player;
-  td->player = player;
-  td->allowed_controller = 2;
-  td->required_type = type;
-  td->illegal_type = 0;
-  td->required_abilities = 0;
-  td->illegal_abilities = 0;
-  td->required_color = 0;
-  td->illegal_color = 0;
-  td->extra = -1;
-  td->required_subtype = -1;
-  td->power_requirement = -1;
-  td->toughness_requirement = -1;
-  td->required_state = 0;
-  td->illegal_state = 0;
-  td->allow_cancel = 1;
-  td->card = card;
-  td->flags = 0;
+  base_target_definition(player, card, td, type);
   td->zone = 0;
-  td->special = 2;
-  return;
+  td->special = TARGET_SPECIAL_SPELL_ON_STACK;
 }
 
 /* ManalinkEh 2022: 0x26603e0; original functions/targets.c:1378. */
-void counter_activated_target_definition(int player, int card, target_definition_t *td,
-                                              int type)
+void counter_activated_target_definition(int player, int card, target_definition_t* td, int type)
 {
-  td->who_chooses = player;
-  td->preferred_controller = 1 - player;
-  td->player = player;
-  td->allowed_controller = 2;
-  td->required_type = type;
-  td->illegal_type = 0;
-  td->required_abilities = 0;
-  td->illegal_abilities = 0;
-  td->required_color = 0;
-  td->illegal_color = 0;
-  td->extra = -1;
-  td->required_subtype = -1;
-  td->power_requirement = -1;
-  td->toughness_requirement = -1;
-  td->required_state = 0;
-  td->illegal_state = 0;
-  td->allow_cancel = 1;
-  td->card = card;
-  td->flags = 0;
+  base_target_definition(player, card, td, type);
   td->zone = 0;
-  td->special = 0x20000;
-  return;
+  td->special = TARGET_SPECIAL_EFFECT_CARD;
 }
 
 /* ManalinkEh 2022: 0x2660480; original functions/targets.c:1385. */
-void counter_triggered_target_definition(int player, int card, target_definition_t *td,
-                                              int type)
+void counter_triggered_target_definition(int player, int card, target_definition_t* td, int type)
 {
+  //  base_target_definition(player, card, td, type);
   default_target_definition(player, card, td, type);
   td->zone = 0;
-  td->special = 0x8000000;
-  return;
+  td->special = TARGET_SPECIAL_NOT_SPELL_ON_STACK;
 }
 
 /* ManalinkEh 2022: 0x26604c0; original functions/targets.c:1393. */
@@ -1898,101 +1858,123 @@ int can_target(target_definition_t *td)
 /* ManalinkEh 2022: 0x2660570; original functions/targets.c:1419. */
 int target_available(int player, int card, target_definition_t *td)
 {
-  int count;
-  count = 0;
-  target_available_maybe_force(player, card, &count, 0, td->who_chooses, td->allowed_controller,
-      td->preferred_controller, td->zone, td->required_type, td->illegal_type,
-      td->required_abilities, td->illegal_abilities, td->required_color, td->illegal_color,
-      td->extra, td->required_subtype, td->power_requirement, td->toughness_requirement, td->special,
-      td->required_state, td->illegal_state, td->flags, td->allow_cancel);
+  int count = 0;
+  target_available_maybe_force(player, card,
+							   &count,
+							   0,
+							   td->who_chooses,
+							   td->allowed_controller,
+							   td->preferred_controller,
+							   td->zone,
+							   td->required_type,
+							   td->illegal_type,
+							   td->required_abilities,
+							   td->illegal_abilities,
+							   td->required_color,
+							   td->illegal_color,
+							   td->extra,
+							   td->required_subtype,
+							   td->power_requirement,
+							   td->toughness_requirement,
+							   td->special,
+							   td->required_state,
+							   td->illegal_state,
+							   td->flags,
+							   td->allow_cancel);
   return count;
 }
 
 /* ManalinkEh 2022: 0x2660620; original functions/targets.c:1700. */
-int pick_next_target_noload_arbitrary(target_definition_t *td, const char *prompt,
-                                           int player, int card)
+int pick_next_target_noload_arbitrary(target_definition_t *td, const char *prompt, int player, int card)
 {
-  card_instance_t *instance;
-  int result;
+  card_instance_t* instance = get_card_instance(player, card);
 
-  instance = get_card_instance(player, card);
-  result = select_target_maybe_force(
-      td->player, td->card, td->who_chooses, td->allowed_controller, td->preferred_controller,
-      td->zone, td->required_type, td->illegal_type, td->required_abilities, td->illegal_abilities,
-      td->required_color, td->illegal_color, td->extra, td->required_subtype, td->power_requirement,
-      td->toughness_requirement, td->special, td->required_state, td->illegal_state, td->flags,
-      prompt, td->allow_cancel, instance->targets + instance->number_of_targets);
-  if (result != 0)
-  {
-    instance->number_of_targets = instance->number_of_targets + '\x01';
-    return result;
-  }
-  spell_fizzled = 1;
-  return 0;
+  int result = select_target_maybe_force(td->player, td->card,
+										 td->who_chooses, td->allowed_controller, td->preferred_controller, td->zone,
+										 td->required_type, td->illegal_type, td->required_abilities, td->illegal_abilities,
+										 td->required_color, td->illegal_color, td->extra, td->required_subtype,
+										 td->power_requirement, td->toughness_requirement, td->special, td->required_state,
+										 td->illegal_state, td->flags,
+										 prompt, td->allow_cancel, &instance->targets[instance->number_of_targets]);
+
+  if (result)
+	++instance->number_of_targets;
+  else
+	spell_fizzled = 1;
+
+  return result;
 }
 
 /* ManalinkEh 2022: 0x2660710; original functions/targets.c:1692. */
-int pick_next_target_arbitrary(target_definition_t *td, const char *prompt, int player,
-                                    int card)
+int pick_next_target_arbitrary(target_definition_t *td, const char *prompt, int player, int card)
 {
-  int result;
-  load_text(NULL, prompt);
-  result = pick_next_target_noload_arbitrary(td, text_lines[0], player, card);
-  return result;
+  load_text(0, prompt);
+  return pick_next_target_noload_arbitrary(td, text_lines[0], player, card);
 }
 
 #endif
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x2660750; original functions/targets.c:1895. */
-int would_validate_arbitrary_target(target_definition_t *td, int tgt_player, int tgt_card)
-{
-  int result;
-  target_card = tgt_card;
-  target_controller = tgt_player;
-  result = validate_target_impl(
-      td->player, td->card, tgt_player, tgt_card, NULL, td->who_chooses, td->allowed_controller,
-      td->preferred_controller, td->zone, td->required_type, td->illegal_type,
-      td->required_abilities, td->illegal_abilities, td->required_color, td->illegal_color,
-      td->extra, td->required_subtype, td->power_requirement, td->toughness_requirement,
-      td->special, td->required_state, td->illegal_state, td->flags);
-  return result;
+int would_validate_arbitrary_target(target_definition_t* td, int tgt_player, int tgt_card){
+	target_controller = tgt_player;
+	target_card = tgt_card;
+
+	return validate_target_impl(td->player, td->card,
+								target_controller, target_card, NULL,
+								td->who_chooses, td->allowed_controller, td->preferred_controller, td->zone,
+								td->required_type, td->illegal_type, td->required_abilities, td->illegal_abilities,
+								td->required_color, td->illegal_color, td->extra, td->required_subtype,
+								td->power_requirement, td->toughness_requirement, td->special, td->required_state,
+								td->illegal_state, td->flags);
 }
 
 /* ManalinkEh 2022: 0x2660810; original functions/targets.c:1888. */
-int validate_arbitrary_target(target_definition_t *td, int tgt_player, int tgt_card)
-{
-  int32_t saved_preferred;
-  int result;
-
-  saved_preferred = td->preferred_controller;
-  td->preferred_controller = td->allowed_controller;
-  result = would_validate_arbitrary_target(td, tgt_player, tgt_card);
-  td->preferred_controller = saved_preferred;
-  return result;
+int validate_arbitrary_target(target_definition_t* td, int tgt_player, int tgt_card){
+	int32_t old_preferred_controller = td->preferred_controller;
+	td->preferred_controller = td->allowed_controller;
+	int rval = would_validate_arbitrary_target(td, tgt_player, tgt_card);
+	td->preferred_controller = old_preferred_controller;
+	return rval;
 }
 
 /* ManalinkEh 2022: 0x2660850; original functions/targets.c:1915. */
-int would_validate_target(int player, int card, target_definition_t *td,
-                               int target_number)
-{
-  card_instance_t *instance;
-  int result;
+int would_validate_target(int player, int card, target_definition_t *td, int target_number){
 
-  instance = get_card_instance(player, card);
-  if ((int)(unsigned int)instance->number_of_targets <= target_number)
-  {
-    target_number = 0;
-  }
-  target_controller = instance->targets[target_number].player;
-  target_card = instance->targets[target_number].card;
-  result = validate_target_impl(
-      player, card, target_controller, target_card, NULL, td->who_chooses, td->allowed_controller,
-      td->preferred_controller, td->zone, td->required_type, td->illegal_type,
-      td->required_abilities, td->illegal_abilities, td->required_color, td->illegal_color,
-      td->extra, td->required_subtype, td->power_requirement, td->toughness_requirement,
-      td->special, td->required_state, td->illegal_state, td->flags);
-  return result;
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if(target_number > instance->number_of_targets - 1){
+		target_number = 0;
+	}
+
+	target_controller = instance->targets[target_number].player;
+	target_card = instance->targets[target_number].card;
+
+	int result = validate_target_impl(player, card,
+									target_controller,
+									target_card,
+									NULL,
+									td->who_chooses,
+									td->allowed_controller,
+									td->preferred_controller,
+									td->zone,
+									td->required_type,
+									td->illegal_type,
+									td->required_abilities,
+									td->illegal_abilities,
+									td->required_color,
+									td->illegal_color,
+									td->extra,
+									td->required_subtype,
+									td->power_requirement,
+									td->toughness_requirement,
+									td->special,
+									td->required_state,
+									td->illegal_state,
+									td->flags
+									);
+
+	return result;
 }
 
 /* ManalinkEh 2022: 0x2660930; original functions/targets.c:1447. */
@@ -2081,122 +2063,95 @@ int choose_default_target(int player, int card, target_definition_t *td)
 }
 
 /* ManalinkEh 2022: 0x2660bb0; original functions/targets.c:1722. */
-int select_target(int player, int card, target_definition_t *td, const char *prompt,
-                       target_t *ret_location)
-{
-  int result;
-  card_instance_t *instance;
+int select_target(int player, int card, target_definition_t *td, const char *prompt, target_t *ret_location){
+	card_instance_t* instance;
+	if (card < -500){	// Tired of this mangling number_of_targets.
+		instance = NULL;
+		card += 1000;
+		ASSERT(ret_location);
+	} else {
+		instance = get_card_instance(player, card);
+		if (ret_location == NULL){
+			ret_location = &(instance->targets[0]);
+		}
 
-  if (card < -500)
-  {
-    card = card + 1000;
-    instance = NULL;
-    if (ret_location == NULL)
-    {
-      backtrace_and_abort("functions/targets.c:1727\nret_location");
-    }
-  }
-  else
-  {
-    instance = get_card_instance(player, card);
-    if (ret_location == NULL)
-    {
-      ret_location = instance->targets;
-    }
-    result = check_special_flags(player, card, 0x20000000);
-    if ((result != 0) && (ret_location->player != -1))
-    {
-      return 1;
-    }
-    result = choose_default_target(player, card, td);
-    if (result != 0)
-    {
-      return 1;
-    }
-  }
-  result = check_special_flags(player, card, 0x20000000);
-  if ((result == 0) || (ret_location->player == -1))
-  {
-    result = select_target_maybe_force(
-        player, card, td->who_chooses, td->allowed_controller, td->preferred_controller, td->zone,
-        td->required_type, td->illegal_type, td->required_abilities, td->illegal_abilities,
-        td->required_color, td->illegal_color, td->extra, td->required_subtype,
-        td->power_requirement, td->toughness_requirement, td->special, td->required_state,
-        td->illegal_state, td->flags, prompt, td->allow_cancel, ret_location);
-    if (result == 0)
-    {
-      return 0;
-    }
-    if (instance != NULL)
-    {
-      instance->number_of_targets = instance->number_of_targets + '\x01';
-    }
-  }
-  return 1;
+		if( check_special_flags(player, card, SF_TARGETS_ALREADY_SET) && ret_location->player != -1 ){
+			return 1;
+		}
+
+		if (choose_default_target(player, card, td)){
+			return 1;
+		}
+	}
+
+	if( check_special_flags(player, card, SF_TARGETS_ALREADY_SET) && ret_location->player != -1 ){
+		return 1;
+	}
+
+	int result = select_target_maybe_force(player, card,
+										   td->who_chooses, td->allowed_controller, td->preferred_controller, td->zone,
+										   td->required_type, td->illegal_type, td->required_abilities, td->illegal_abilities,
+										   td->required_color, td->illegal_color, td->extra, td->required_subtype,
+										   td->power_requirement, td->toughness_requirement, td->special, td->required_state,
+										   td->illegal_state, td->flags,
+										   prompt, td->allow_cancel, ret_location);
+	if (result){
+		if (instance){
+			instance->number_of_targets++;
+		}
+		return 1;
+	}
+
+	return 0;
 }
 
 /* ManalinkEh 2022: 0x2660d50; original functions/targets.c:1520. */
-int pick_target(target_definition_t *td, const char *prompt)
-{
-  int result;
-
-  load_text(NULL, prompt);
-  result = select_target(td->player, td->card, td, text_lines[0], NULL);
-  if (result == 0)
-  {
-    spell_fizzled = 1;
-  }
-  return result;
+int pick_target(target_definition_t *td, const char *prompt ){
+	load_text(0, prompt);
+	int result = select_target(td->player, td->card, td, text_lines[0], NULL);
+	if( ! result ){
+		spell_fizzled = 1;
+	}
+	return result;
 }
 
 /* ManalinkEh 2022: 0x2660db0; original functions/targets.c:1531. */
-int new_pick_target(target_definition_t *td, const char *prompt, int ret_location,
-                         int mode)
-{
-  card_instance_t *instance;
-  int result;
+int new_pick_target(target_definition_t *td, const char *prompt, int ret_location, int mode ){
+	// Mode:	1<<0 --> Set "spell_fizzled" to 1 if no target is chosen
+	//			1<<7 (GS_LITERAL_PROMPT) --> Allow the use of a custom prompt text
 
-  instance = get_card_instance(td->player, td->card);
-  if (ret_location == -1)
-  {
-    ret_location = (int)instance->number_of_targets;
-  }
-  if ((mode & 0x80U) == 0)
-  {
-    load_text(NULL, prompt);
-    prompt = text_lines[0];
-  }
-  result = select_target(td->player, td->card, td, prompt, instance->targets + ret_location);
-  if ((result == 0) && ((mode & 1U) != 0))
-  {
-    spell_fizzled = 1;
-  }
-  return result;
+	card_instance_t *instance = get_card_instance(td->player, td->card);
+	if( ret_location == -1 ){
+		ret_location = instance->number_of_targets;
+	}
+	if( !(mode & GS_LITERAL_PROMPT) ){
+		load_text(0, prompt);
+		prompt = text_lines[0];
+	}
+	int result = select_target(td->player, td->card, td, prompt, &(instance->targets[ret_location]));
+	if( ! result && (mode & 1) ){
+		spell_fizzled = 1;
+	}
+	return result;
 }
 
 /* ManalinkEh 2022: 0x2660e50; original functions/targets.c:1552. */
-int pick_next_target_noload(target_definition_t *td, const char *prompt)
-{
-  card_instance_t *instance;
-  int result;
-
-  instance = get_card_instance(td->player, td->card);
-  result = select_target(td->player, td->card, td, prompt,
-                              instance->targets + instance->number_of_targets);
-  if (result == 0)
-  {
-    spell_fizzled = 1;
-  }
-  return result;
+int pick_next_target_noload(target_definition_t *td, const char *prompt){
+	card_instance_t* instance = get_card_instance(td->player, td->card);
+	int result = select_target(td->player, td->card, td, prompt, &instance->targets[instance->number_of_targets]);
+	if (!result){
+		spell_fizzled = 1;
+	}
+	return result;
 }
 
 /* ManalinkEh 2022: 0x2660eb0; original functions/targets.c:1562. */
-int pick_up_to_n_targets_noload(target_definition_t *td, const char *prompt, int num)
+int pick_up_to_n_targets_noload(target_definition_t* td, const char* prompt, int num)
 {
   if (num <= 0)
-    return 0;
+	return 0;
 
-  card_instance_t *instance = get_card_instance(td->player, td->card);
+  card_instance_t* instance = get_card_instance(td->player, td->card);
   instance->number_of_targets = 0;
 
   int len = strlen(prompt) + 50;
@@ -2205,116 +2160,112 @@ int pick_up_to_n_targets_noload(target_definition_t *td, const char *prompt, int
 
   char fmt[100];
   if (IS_AI(td->who_chooses))
-    strcpy(fmt, "%s %d %d");
+	strcpy(fmt, "%s %d %d");
   else
-  {
-    load_text(0, "TARGET_COUNT");
-    strcpy(fmt, (td->allow_cancel & 2) ? text_lines[1] : text_lines[0]);
-  }
+	{
+	  load_text(0, "TARGET_COUNT");
+	  strcpy(fmt, (td->allow_cancel & 2)
+			 ? text_lines[1]	// "%s (%d of up to %d)"
+			 : text_lines[0]);	// "%s (%d of %d)"
+	}
 
   int already_chose_player[2] = {0};
   target_t tgt;
 
   int i, picked_cancel = 0;
   for (i = 0; i < num && can_target(td); ++i)
-  {
-    if (!IS_AI(td->who_chooses))
-      scnprintf(prompt_w_count, len, fmt, prompt, i + 1, num);
+	{
+	  if (!IS_AI(td->who_chooses))
+		scnprintf(prompt_w_count, len, fmt, prompt, i + 1, num);
 
-    if (select_target(td->player, td->card - 1000, td, prompt_w_count, &tgt))
-    {
-      if (tgt.card != -1)
-        get_card_instance(tgt.player, tgt.card)->state |= STATE_TARGETTED | STATE_CANNOT_TARGET;
-      else if (!already_chose_player[tgt.player])
-        already_chose_player[tgt.player] = 1;
-      else
-      {
-        if (!IS_AI(td->who_chooses))
-        {
-          load_text(0, "FIREBALL");
-          display_error_message(text_lines[1]);
-        }
-        --i;
-        continue;
-      }
+	  if (select_target(td->player, td->card - 1000, td, prompt_w_count, &tgt))
+		{
+		  if (tgt.card != -1)
+			get_card_instance(tgt.player, tgt.card)->state |= STATE_TARGETTED | STATE_CANNOT_TARGET;
+		  else if (!already_chose_player[tgt.player])
+			already_chose_player[tgt.player] = 1;
+		  else
+			{
+			  if (!IS_AI(td->who_chooses))	// handles both speculation and AI
+				{
+				  load_text(0, "FIREBALL");
+				  display_error_message(text_lines[1]);	// "Illegal target (may only target once)."
+				}
+			  --i;
+			  continue;
+			}
 
-      instance->targets[i] = tgt;
-      ++instance->number_of_targets;
-    }
-    else
-    {
-      picked_cancel = tgt.card == -1;
-      break;
-    }
-  }
+		  instance->targets[i] = tgt;	// struct copy
+		  ++instance->number_of_targets;
+		}
+	  else
+		{
+		  picked_cancel = tgt.card == -1;
+		  break;
+		}
+	}
 
   for (i = 0; i < instance->number_of_targets; ++i)
-    if (instance->targets[i].card != -1)
-      get_card_instance(instance->targets[i].player, instance->targets[i].card)->state &=
-          ~(STATE_TARGETTED | STATE_CANNOT_TARGET);
+	if (instance->targets[i].card != -1)
+	  get_card_instance(instance->targets[i].player, instance->targets[i].card)->state &= ~(STATE_TARGETTED | STATE_CANNOT_TARGET);
 
   if (picked_cancel)
-  {
-    instance->number_of_targets = 0;
-    spell_fizzled = 1;
-  }
+	{
+	  instance->number_of_targets = 0;
+	  cancel = 1;
+	}
 
   return instance->number_of_targets;
 }
 
 /* ManalinkEh 2022: 0x2661180; original functions/targets.c:1636. */
-int pick_up_to_n_targets(target_definition_t *td, const char *prompt, int num)
+int pick_up_to_n_targets(target_definition_t* td, const char* prompt, int num)
 {
-  int result;
   char loaded[300];
   if (ai_is_speculating == 1)
-  {
-    loaded[0] = '\0';
-  }
+	loaded[0] = 0;
   else
-  {
-    load_text(NULL, prompt);
-    scnprintf(loaded, 300, "%s", text_lines[0]);
-  }
-  result = pick_up_to_n_targets_noload(td, loaded, num);
-  return result;
+	{
+	  load_text(0, prompt);
+	  scnprintf(loaded, 300, "%s", text_lines[0]);
+	}
+  return pick_up_to_n_targets_noload(td, loaded, num);
 }
 
 /* ManalinkEh 2022: 0x2661200; original functions/targets.c:1653. */
-int mark_up_to_n_targets_noload(target_definition_t *td, const char *prompt, int num,
-                                char (*marked)[151])
+int mark_up_to_n_targets_noload(target_definition_t* td, const char* prompt, int num, char (*marked)[151])
 {
   if (num == 0)
-    return 0;
+	return 0;
   if (num < 0)
-    num = 500;
+	num = 500;
 
   target_t tgt;
 
   int p, c, i, picked_cancel = 0, num_tgts = 0;
   for (i = 0; i < num && can_target(td); ++i)
-    if (select_target(td->player, td->card - 1000, td, prompt, &tgt))
-    {
-      ++num_tgts;
-      marked[tgt.player][tgt.card] = 1;
-      get_card_instance(tgt.player, tgt.card)->state |= STATE_TARGETTED | STATE_CANNOT_TARGET;
-    }
-    else
-    {
-      picked_cancel = tgt.card == -1;
-      break;
-    }
+	if (select_target(td->player, td->card - 1000, td, prompt, &tgt))
+	  {
+		++num_tgts;
+		marked[tgt.player][tgt.card] = 1;
+		get_card_instance(tgt.player, tgt.card)->state |= STATE_TARGETTED | STATE_CANNOT_TARGET;
+	  }
+	else
+	  {
+		picked_cancel = tgt.card == -1;
+		break;
+	  }
 
   for (p = 0; p <= 1; ++p)
-    for (c = 0; c < active_cards_count[p]; ++c)
-      if (marked[p][c])
-        get_card_instance(p, c)->state &= ~(STATE_TARGETTED | STATE_CANNOT_TARGET);
+	for (c = 0; c < active_cards_count[p]; ++c)
+	  if (marked[p][c])
+		get_card_instance(p, c)->state &= ~(STATE_TARGETTED | STATE_CANNOT_TARGET);
 
   if (picked_cancel)
-  {
-    num_tgts = 0;
-    spell_fizzled = 1;
-  }
+	{
+	  num_tgts = 0;
+	  cancel = 1;
+	}
 
   return num_tgts;
 }
@@ -2322,160 +2273,183 @@ int mark_up_to_n_targets_noload(target_definition_t *td, const char *prompt, int
 /* ManalinkEh 2022: 0x2661390; original functions/targets.c:1766. */
 int pick_player_duh(int player, int card, int preferred_controller, int allow_cancel)
 {
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
+  card_instance_t* instance = get_card_instance(player, card);
 
-  instance = get_card_instance(player, card);
+  target_definition_t td;
   default_target_definition(player, card, &td, 0);
-  td.preferred_controller = preferred_controller;
   td.zone = TARGET_ZONE_PLAYERS;
+  td.preferred_controller = preferred_controller;
   td.allow_cancel = allow_cancel;
-  result = duh_mode(player);
-  if (result != 0)
-  {
-    instance->number_of_targets = '\x01';
-    instance->targets[0].player = preferred_controller;
-    instance->targets[0].card = -1;
-    result = would_validate_target(td.player, td.card, &td, 0);
-    if (result != 0)
-    {
-      return 1;
-    }
-    if ((allow_cancel & 1U) != 0)
-    {
-      spell_fizzled = 1;
-      return 0;
-    }
-  }
-  instance->number_of_targets = '\0';
-  result = can_target(&td);
-  if (result == 0)
-  {
-    return 0;
-  }
-  result = pick_target(&td, "TARGET_PLAYER");
-  return (unsigned int)(result != 0);
+
+  if (duh_mode(player))
+	{
+	  instance->targets[0].player = preferred_controller;
+	  instance->targets[0].card = -1;
+	  instance->number_of_targets = 1;
+	  if (would_valid_target(&td))
+		return 1;
+	  else if (allow_cancel & 1)
+		{
+		  cancel = 1;
+		  return 0;
+		}
+	}
+
+  instance->number_of_targets = 0;
+  return can_target(&td) && pick_target(&td, "TARGET_PLAYER");
 }
 
 /* ManalinkEh 2022: 0x26615c0; original functions/targets.c:1829. */
 int target_opponent(int player, int card)
 {
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
+  card_instance_t* instance = get_card_instance(player, card);
 
-  instance = get_card_instance(player, card);
+  target_definition_t td;
   default_target_definition(player, card, &td, 0);
-  td.preferred_controller = 1 - player;
-  td.allow_cancel = 0;
-  instance->number_of_targets = '\x01';
-  instance->targets[0].player = td.preferred_controller;
-  instance->targets[0].card = -1;
   td.zone = TARGET_ZONE_PLAYERS;
-  result = would_validate_target(td.player, td.card, &td, 0);
-  if (result == 0)
-  {
-    instance->targets[0].player = -1;
-    instance->number_of_targets = '\0';
-    spell_fizzled = 1;
-    return 0;
-  }
-  return 1;
+  td.preferred_controller = 1-player;
+  td.allow_cancel = 0;
+
+  instance->targets[0].player = 1-player;
+  instance->targets[0].card = -1;
+  instance->number_of_targets = 1;
+
+  if (would_valid_target(&td))
+	return 1;
+  else
+	{
+	  instance->targets[0].player = -1;
+	  instance->number_of_targets = 0;
+	  cancel = 1;
+	  return 0;
+	}
 }
 
 /* ManalinkEh 2022: 0x2661670; original functions/targets.c:1856. */
 int opponent_is_valid_target(int player, int card)
 {
-  card_instance_t *instance = get_card_instance(player, card);
+  card_instance_t* instance = get_card_instance(player, card);
+
   target_definition_t td;
   default_target_definition(player, card, &td, 0);
-  td.allow_cancel = 0;
-  uint8_t saved_count = instance->number_of_targets;
-  td.preferred_controller = 1 - player;
-  instance->number_of_targets = 1;
-  target_t saved_target = instance->targets[0];
-  instance->targets[0].player = td.preferred_controller;
-  instance->targets[0].card = -1;
   td.zone = TARGET_ZONE_PLAYERS;
-  int result = would_validate_target(td.player, td.card, &td, 0);
-  instance->targets[0] = saved_target;
-  instance->number_of_targets = saved_count;
-  return result;
+  td.preferred_controller = 1-player;
+  td.allow_cancel = 0;
+
+  target_t old_t0 = instance->targets[0];	// struct copy
+  int old_num_tgt = instance->number_of_targets;
+
+  instance->targets[0].player = 1-player;
+  instance->targets[0].card = -1;
+  instance->number_of_targets = 1;
+
+  int rval = would_valid_target(&td);
+
+  instance->targets[0] = old_t0;	// struct copy
+  instance->number_of_targets = old_num_tgt;
+
+  return rval;
 }
 
 /* ManalinkEh 2022: 0x2661750; original functions/targets.c:1881. */
-int valid_target(target_definition_t *td)
-{
-  int32_t saved_preferred;
-  int result;
-
-  saved_preferred = td->preferred_controller;
-  td->preferred_controller = td->allowed_controller;
-  result = would_validate_target(td->player, td->card, td, 0);
-  td->preferred_controller = saved_preferred;
-  return result;
+int valid_target(target_definition_t *td ){
+	return validate_target(td->player, td->card, td, 0);
 }
 
 /* ManalinkEh 2022: 0x2661360; original functions/targets.c:1884. */
-int would_valid_target(target_definition_t *td)
-{
-  int result;
-  result = would_validate_target(td->player, td->card, td, 0);
-  return result;
+int would_valid_target(target_definition_t *td ){
+	return would_validate_target(td->player, td->card, td, 0);
 }
 
 /* ManalinkEh 2022: 0x2661710; original functions/targets.c:1908. */
-int validate_target(int player, int card, target_definition_t *td, int target_number)
-{
-  int32_t saved_preferred;
-  int result;
-
-  saved_preferred = td->preferred_controller;
-  td->preferred_controller = td->allowed_controller;
-  result = would_validate_target(player, card, td, target_number);
-  td->preferred_controller = saved_preferred;
-  return result;
+int validate_target(int player, int card, target_definition_t *td, int target_number){
+	int32_t old_preferred_controller = td->preferred_controller;
+	td->preferred_controller = td->allowed_controller;
+	int rval = would_validate_target(player, card, td, target_number);
+	td->preferred_controller = old_preferred_controller;
+	return rval;
 }
 
 #endif
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x2661790; original functions/targets.c:1953. */
-int autoselect_target(int player, int card, int i, int j, int k, int who_chooses,
-                           int allowed_controller, int preferred_controller, int zone,
-                           int required_type, int illegal_type, int required_abilities,
-                           int illegal_abilities, int required_color, int illegal_color, intptr_t extra,
-                           int required_subtype, int power_requirement, int toughness_requirement,
-                           int special, int required_state, int illegal_state, int flags,
-                           int prompt, int allow_cancel, int ret_location)
-{
-  int result;
-  target_definition_t td;
+int autoselect_target( int player, int card, int i, int j, int k, int who_chooses,
+	int allowed_controller,
+	int preferred_controller,
+	int zone,
+	int required_type,
+	int illegal_type,
+	int required_abilities,
+	int illegal_abilities,
+	int required_color, int illegal_color, intptr_t extra,
+                           int required_subtype, int power_requirement,
+	int toughness_requirement,
+	int special,
+	int required_state,
+	int illegal_state,
+	int flags,
+	int prompt,
+	int allow_cancel,
+	int ret_location
+	){
 
-  if (who_chooses != 1)
-  {
-    default_target_definition(player, card, &td, 0xff);
-    td.allowed_controller = allowed_controller;
-    td.preferred_controller = preferred_controller;
-    td.zone = zone;
-    td.required_type = required_type;
-    td.illegal_type = illegal_type;
-    td.required_color = required_color;
-    td.illegal_color = illegal_color;
-    td.extra = extra;
-    td.required_subtype = required_subtype;
-    td.power_requirement = power_requirement;
-    td.toughness_requirement = toughness_requirement;
-    td.special = special;
-    td.required_state = required_state;
-    td.illegal_state = illegal_state;
-    td.allow_cancel = allow_cancel;
-    td.flags = flags;
-    result = choose_default_target(player, card, &td);
-    return (unsigned int)(result != 0);
-  }
-  return 0;
+	if( who_chooses == 1 ){
+		return 0;
+	}
+
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_ANY);
+	td.allowed_controller = allowed_controller;
+	td.preferred_controller = preferred_controller;
+	td.zone = zone;
+	td.required_type = required_type;
+	td.illegal_type = illegal_type;
+	td.required_color = required_color;
+	td.illegal_color = illegal_color;
+	td.extra = extra;
+	td.required_subtype = required_subtype;
+	td.power_requirement = power_requirement;
+	td.toughness_requirement = toughness_requirement;
+	td.special = special;
+	td.required_state = required_state;
+	td.illegal_state = illegal_state;
+	td.allow_cancel = allow_cancel;
+	td.flags = flags;
+
+	if( choose_default_target(player, card, &td) ){
+		//card_instance_t *instance = get_card_instance(player, card);
+		//gain_life(HUMAN, instance->targets[0].player+1);
+		//raw_set_poison(HUMAN, 2 + instance->targets[0].card);
+		return 1;
+	}
+	else{
+		//spell_fizzled = 1;
+		return 0;
+	}
+
+
+	return 0;
+	char buffer[1500];
+	snprintf(buffer, 1500, "player %d\ncard %d\ni %d\nj %d\nk %d\nwho_chooses %d\n allowed_controller %d\n preferred_controller, %d\n zone, %d\n required_type,%d\n illegal_type, %d\n required_abilities, %d\n illegal_abilities, %d\n allow_cancel, %d\n ret_location %d\n",
+	player, card,
+	i,
+	j,
+	k,
+	who_chooses,
+	allowed_controller,
+	preferred_controller,
+	zone,
+	required_type,
+	illegal_type,
+	required_abilities,
+	illegal_abilities,
+	allow_cancel,
+	ret_location
+	 );
+	do_dialog(0, 0, 0, -1, -1, buffer, 0);
+	return 0;
 }
 
 #endif
@@ -2483,41 +2457,35 @@ int autoselect_target(int player, int card, int i, int j, int k, int who_chooses
 #ifndef SHANDALAR
 /* Recovered October 2022 inline card mechanics; original native callers contain the expansions. */
 /* ManalinkEh 2022: 0x2661a70; original functions/targets.c:2092. */
-target_t *becomes_target_of_subtype_spell(int player, int card, event_t event, int t_player,
-                                               int t_card, int controlled_by,
-                                               resolve_trigger_t trigger_mode,
-                                               int targeting_subtype)
+const target_t* becomes_target_of_subtype_spell(int player, int card, event_t event, int t_player, int t_card, int controlled_by, resolve_trigger_t trigger_mode, int targeting_subtype)
 {
   static target_t rval;
-  int result;
-  if (trigger_condition != TRIGGER_SPELL_CAST)
-  {
-    return NULL;
-  }
-  if ((((((card == affected_card) && (player == affected_card_controller)) &&
-         (reason_for_trigger_controller == player)) &&
-        ((controlled_by == 2 || (trigger_cause_controller == controlled_by)))) &&
-       (((unsigned int)event - (unsigned int)EVENT_TRIGGER < 2U &&
-         ((result = target_me(t_player, t_card, trigger_cause_controller, trigger_cause),
-           result != 0 &&
-               (result = is_what(trigger_cause_controller, trigger_cause, TYPE_LAND | TYPE_EFFECT),
-                result == 0)))))) &&
-      (result = has_subtype(trigger_cause_controller, trigger_cause, targeting_subtype),
-       result != 0))
-  {
-    if (event != EVENT_TRIGGER)
-    {
-      rval.player = trigger_cause_controller;
-      rval.card = trigger_cause;
-      return &rval;
-    }
-    if (trigger_mode == RESOLVE_TRIGGER_DUH)
-    {
-      result = duh_mode(player);
-      trigger_mode = (result != 0) + RESOLVE_TRIGGER_OPTIONAL;
-    }
-    event_result = event_result | trigger_mode;
-  }
+  if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && player == reason_for_trigger_controller
+	  && (controlled_by == ANYBODY || trigger_cause_controller == controlled_by))
+	{
+	  if (event != EVENT_TRIGGER && event != EVENT_RESOLVE_TRIGGER)
+		return NULL;
+
+	  if (target_me(t_player, t_card, trigger_cause_controller, trigger_cause) && !is_what(trigger_cause_controller, trigger_cause, TYPE_LAND | TYPE_EFFECT)
+		  && has_subtype(trigger_cause_controller, trigger_cause, targeting_subtype) )
+		{
+		  if (event == EVENT_TRIGGER)
+			{
+			  if (trigger_mode == RESOLVE_TRIGGER_DUH)
+				trigger_mode = duh_mode(player) ? RESOLVE_TRIGGER_MANDATORY : RESOLVE_TRIGGER_OPTIONAL;
+
+			  event_result |= trigger_mode;
+			  return NULL;
+			}
+		  else // event == EVENT_RESOLVE_TRIGGER;
+			{
+			  rval.player = trigger_cause_controller;
+			  rval.card = trigger_cause;
+			  return &rval;
+			}
+		}
+	}
+
   return NULL;
 }
 #endif

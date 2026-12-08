@@ -4,6 +4,11 @@
 #include "manalink.h"
 #include "../graveyard_deaths.h"
 
+/* Capacities of the canonical source-owned extension banks. */
+#define EXT_MAX_INFO (sizeof(((card_ext_t*)0)->inst_info_data) / sizeof(inst_info_t))
+#define EXT_MAX_STORED_IDS (sizeof(((card_ext_t*)0)->inst_stored_iids) / sizeof(inst_stored_iid_t))
+static inst_info_t info_outofline(card_instance_t* inst, int cid);
+
 /* Canonical recovered helper declarations. */
 card_data_t *get_card_data(int player, int card);
 int counterspell_resolve_unless_pay_x(int player, int card, target_definition_t *td,
@@ -252,10 +257,8 @@ void create_card_instance(int player, unsigned int iid, int card)
 
   card_instance_t* instance = get_card_instance(player, card);
   memcpy(instance, &card_instance_template, sizeof(card_instance_t));
-  /* Recovered 2022 extension fragment: create_card_instance @ 0x26b2b50. */
   instance->ext = &card_ext[player][card];
-  memcpy(instance->ext, &card_ext_template, sizeof(*instance->ext));
-  /* End recovered 2022 extension fragment: create_card_instance. */
+  memcpy(instance->ext, &card_ext_template, sizeof(card_ext_t));
 
   instance->backup_internal_card_id = instance->original_internal_card_id = instance->internal_card_id = iid;
 
@@ -321,13 +324,12 @@ void create_card_instance(int player, unsigned int iid, int card)
 }
 
 int add_card_to_hand_exe(int player, int iid);
-int add_card_to_hand(int player, int iid)
-{
-  ++hand_count[player];
-  int card_added = add_card_to_hand_exe(player, iid);
-  if (card_added >= 0)
-    reset_subtypes_from_instance(get_card_instance(player, card_added), iid);
-  return card_added;
+int add_card_to_hand(int player, int iid){
+	++hand_count[player];
+	int card_added = add_card_to_hand_exe(player, iid);
+	if( card_added > -1 )
+		reset_subtypes(get_card_instance(player, card_added), iid);
+	return card_added;
 }
 
 void show_backtrace(const char*, const char*);
@@ -384,7 +386,7 @@ card_instance_t* in_play(int player, int card)
 
 card_instance_t* in_hand(int player, int card){
 	card_instance_t* instance = get_card_instance(player, card);
-	if( ! ( instance->state & STATE_INVISIBLE ) && ! ( instance->state & STATE_IN_PLAY )  ){
+	if( ! ( instance->state & STATE_INVISIBLE ) && ! ( instance->state & STATE_IN_PLAY ) ){
 		int id = instance->internal_card_id;
 		if( id > -1 ){
 			return instance;
@@ -448,13 +450,13 @@ int get_internal_card_id_from_csv_id(int csvid)
 	return get_internal_card_id_from_csv_id_impl(csvid);
 }
 
-card_data_t *get_card_data(int player, int card)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  int iid = instance->internal_card_id;
-  if (iid == -1)
-    iid = instance->backup_internal_card_id;
-  return &cards_data[iid];
+card_data_t* get_card_data(int player, int card){
+	card_instance_t* instance = get_card_instance(player, card);
+	int iid = instance->internal_card_id;
+	if (iid == -1){
+		iid = instance->backup_internal_card_id;
+	}
+	return &cards_data[iid];
 }
 
 int get_id(int player, int card){
@@ -576,21 +578,22 @@ void obliterate_top_card_of_grave(int player)
 {
   int top = count_graveyard(player) - 1;
   if (top >= 0)
-    {
-      int type = cards_data[graveyard_ptr_mutable[player][top]].type;
-      dispatch_event_with_initial_event_result(player, graveyard_source[player][top], EVENT_REMOVED_FROM_GRAVEYARD,
-                                               ((type & TYPE_CREATURE) << 16) | ((type & TYPE_SPELL) << 8) | 1);
-      graveyard_ptr_mutable[player][top] = -1;
-      graveyard_source[player][top] = -1;
-    }
+	{
+	  int num_cards = 1, num_spells = cards_data[get_grave(player)[top]].type & TYPE_SPELL, num_creatures = cards_data[get_grave(player)[top]].type & TYPE_CREATURE;
+	  dispatch_event_with_initial_event_result(player, graveyard_source[player][top], EVENT_REMOVED_FROM_GRAVEYARD, num_cards | (num_spells << 8) | (num_creatures << 16));
+
+	  graveyard_ptr_mutable[player][top] = -1;
+	  graveyard_source[player][top] = -1;
+	}
 }
 
 // The primary function the exe uses to remove a card from a player's graveyard.  Does not put the card anywhere else.
 void remove_card_from_grave(int player, int position)
 {
-  int type = cards_data[graveyard_ptr_mutable[player][position]].type;
-  dispatch_event_with_initial_event_result(player, graveyard_source[player][position], EVENT_REMOVED_FROM_GRAVEYARD,
-                                           ((type & TYPE_CREATURE) << 16) | ((type & TYPE_SPELL) << 8) | 1);
+  int num_cards = 1, num_spells = cards_data[get_grave(player)[position]].type & TYPE_SPELL, num_creatures = cards_data[get_grave(player)[position]].type & TYPE_CREATURE;
+  dispatch_event_with_initial_event_result(player, graveyard_source[player][position], EVENT_REMOVED_FROM_GRAVEYARD, num_cards | (num_spells << 8) | (num_creatures << 16));
+
+  // 0x477f30
   obliterate_card_from_deck_impl(graveyard_ptr_mutable[player], position);
   obliterate_card_from_deck_impl(graveyard_source[player], position);
 }
@@ -605,47 +608,89 @@ int is_hydra_head(int player, int card){
 
 void bounce_permanent(int player, int card)
 {
-  card_instance_t* instance = get_card_instance(player, card);
-  if (instance->internal_card_id == -1)
-    return;
-  int was_in_play = in_play(player, card) != NULL;
-  if (was_in_play)
-    dispatch_trigger2(current_turn, TRIGGER_LEAVE_PLAY, "Card leaving play", 0, player, card);
-  instance->internal_card_id = -1;
-  destroy_attached_auras_and_obliterate_card(player, card);
-  int owner = get_owner(player, card);
-  int csvid = cards_data[instance->original_internal_card_id].id;
-  int card_added = -1;
-  if (!(instance->token_status & STATUS_TOKEN))
-    {
-      if (csvid == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES || csvid == CARD_ID_CHITTERING_HOST
-          || csvid == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP)
-        {
-          int csvida, csvidb;
-          unmeld(csvid, &csvida, &csvidb);
-          card_added = add_card_to_hand(owner, get_internal_card_id_from_csv_id(csvida));
-          add_card_to_hand(owner, get_internal_card_id_from_csv_id(csvidb));
-        }
-      else
-        card_added = add_card_to_hand(owner, instance->original_internal_card_id);
-    }
-  call_sub_437E20_unless_ai_is_speculating();
-  if (was_in_play)
-    dispatch_trigger2(current_turn, TRIGGER_BOUNCE_PERMANENT, "Permanent to hand", 0, owner, card_added);
-  if (card_added != -1)
-    {
-      if (csvid == CARD_ID_WARPED_DEVOTION)
-        discard(owner, 0, owner);
-      else if (csvid == CARD_ID_STORMFRONT_RIDERS)
-        {
-          token_generation_t token;
-          default_token_definition(player, card, CARD_ID_SOLDIER, &token);
-          token.tou = token.pow = 1;
-          token.color_forced = COLOR_TEST_WHITE;
-          token.no_sleight = 1;
-          generate_token(&token);
-        }
-    }
+	// Hack for "hydra heads"
+	if( is_hydra_head(player, card) ){
+		kill_card(player, card, KILL_BURY);
+		return;
+	}
+
+	// 0x4A650
+
+	card_instance_t* instance = get_card_instance(player, card);
+
+	if( instance->internal_card_id == -1 )
+		return;
+
+	int was_in_play = in_play(player, card) != NULL;
+
+	// str_card_leaving_play is a cached string of PROMPT_SPECIALFEPHASE[1]: "Card leaving play"
+	if( was_in_play )
+		dispatch_trigger2(current_turn, TRIGGER_LEAVE_PLAY, "Card leaving play", 0, player, card);
+
+
+	instance->internal_card_id = -1;      // a prerequisite for destroy_attached_auras_and_obliterate_card()
+	destroy_attached_auras_and_obliterate_card(player, card);
+
+	int card_added = -1;
+	int owner = get_owner(player, card);
+	int csvid = cards_data[instance->original_internal_card_id].id;
+	if (!(instance->token_status & STATUS_TOKEN))
+	{
+		if( IS_MELDED(csvid) ){
+			int csvida, csvidb;
+			unmeld(csvid, &csvida, &csvidb);
+			card_added = add_card_to_hand(owner, get_internal_card_id_from_csv_id(csvida));
+			add_card_to_hand(owner, get_internal_card_id_from_csv_id(csvidb));
+		}
+		else{
+			card_added = add_card_to_hand(owner, instance->original_internal_card_id);
+		// ++hand_count[owner];  Removed, since the non-exe version of add_card_to_hand() will do it for us
+		}
+	}
+	call_sub_437E20_unless_ai_is_speculating();   // redisplay
+
+	// str_permanent_to_hand is a cached string of PROMPT_SPECIALFEPHASE[16]: "Permanent to hand"
+	//dispatch_trigger2(current_turn, TRIGGER_BOUNCE_PERMANENT, str_permanent_to_hand, 0, owner, card_added);
+	if(was_in_play)
+		dispatch_trigger2(current_turn, TRIGGER_BOUNCE_PERMANENT, "Permanent to hand", 0, owner, card_added);
+
+	//Hack for cards that will trigger if bounced to hand
+	if( card_added == -1 ){
+		return;
+	}
+
+	switch( csvid ){
+			case CARD_ID_WARPED_DEVOTION:
+				discard(owner, 0, owner);
+				break;
+
+			/*
+			case CARD_ID_AZORIUS_AETHERMAGE:
+			{
+				if( has_mana(owner, COLOR_COLORLESS, 1) ){
+					if( charge_mana_while_resolving(owner, card_added, EVENT_RESOLVE_TRIGGER, owner, COLOR_COLORLESS, 1) ){
+						draw_cards(owner, 1);
+					}
+				}
+				break;
+			}
+			*/
+
+			case CARD_ID_STORMFRONT_RIDERS:
+			{
+				token_generation_t token;
+				default_token_definition(player, card, CARD_ID_SOLDIER, &token);
+				token.pow = token.tou = 1;
+				token.color_forced = COLOR_TEST_WHITE;
+				token.no_sleight = 1;
+				generate_token(&token);
+				break;
+			}
+
+			default:
+				break;
+	}
+
 }
 
 int can_draw_cards_as_cost(int player, int amount)
@@ -782,60 +827,65 @@ int draw_cards(int player, int amount){
 	return draw_cards_exe(player, amount);
 }
 
-int draw_some_cards_if_you_want(int player, int card, int t_player, int howmany)
-{
-  int mode = (1 << 0) | (1 << 2);
-  int ai_choice = 0;
-  char buffer[100];
-  int pos = scnprintf(buffer, 100, " Draw %d card", howmany);
-  if (howmany == 1)
-    pos = scnprintf(buffer, 100, " Draw a card");
-  else
-    {
-      if (howmany < 1)
-        return 0;
-      pos += scnprintf(buffer + pos, 100 - pos, "s");
-      pos += scnprintf(buffer + pos, 100 - pos, "\n Choose the number of cards to draw");
-      mode |= 1 << 1;
-      if (t_player == AI)
-        {
-          int amount = count_deck(t_player);
-          if (amount < 10)
-            ai_choice = 2;
-          else
-            {
-              int b_howmany = howmany;
-              while (amount - b_howmany < 10)
-                --b_howmany;
-              if (b_howmany > 0)
-                {
-                  howmany = b_howmany;
-                  ai_choice = 1;
-                }
-              else
-                ai_choice = 2;
-            }
-        }
-    }
-  scnprintf(buffer + pos, 100 - pos, "\n Do not draw");
-  int choice = do_dialog(t_player, player, card, -1, -1, buffer, ai_choice);
-  while (!((1 << choice) & mode))
-    ++choice;
-  if (choice == 0 || (choice == 1 && player == AI))
-    {
-      draw_cards(t_player, howmany);
-      return howmany;
-    }
-  if (choice == 1)
-    {
-      int ctd = choose_a_number(t_player, "How many cards you'll draw ?", howmany);
-      if (ctd >= 0 && ctd <= howmany)
-        {
-          draw_cards(t_player, ctd);
-          return howmany;
-        }
-    }
-  return 0;
+int draw_some_cards_if_you_want(int player, int card, int t_player, int howmany){
+	int mode = (1<<0) | (1<<2);
+	int ai_choice = 0;
+	char buffer[100];
+	int pos = scnprintf(buffer, 100, " Draw %d card", howmany);
+	if(howmany == 1)
+		pos = scnprintf(buffer, 100, " Draw a card");
+	if(howmany < 1){
+		return 0;
+	}
+	if( howmany > 1 ){
+		pos += scnprintf(buffer + pos, 100-pos, "s");
+		pos += scnprintf(buffer + pos, 100-pos, "\n Choose the number of cards to draw");
+		mode |= (1<<1);
+		if( t_player == AI ){
+			int amount = count_deck(t_player);
+			if( amount < 10 ){
+				ai_choice = 2;
+			}
+			else{
+				int b_howmany = howmany;
+				while( amount - b_howmany < 10 ){
+						b_howmany--;
+				}
+				if( b_howmany > 0 ){
+					howmany = b_howmany;
+					ai_choice = 1;
+				}
+				else{
+					ai_choice = 2;
+				}
+			}
+		}
+	}
+	pos += scnprintf(buffer + pos, 100-pos, "\n Do not draw");
+
+	int choice = do_dialog(t_player, player, card, -1, -1, buffer, ai_choice);
+	while( !((1<<choice) & mode) ){
+			choice++;
+	}
+	if( choice == 0 ){
+		draw_cards(t_player, howmany);
+		return howmany;
+	}
+	if( choice == 1 ){
+		if( player == AI ){
+			draw_cards(t_player, howmany);
+			return howmany;
+		}
+		else{
+			int ctd = choose_a_number(t_player, "How many cards you'll draw ?", howmany);
+			if( ctd < 0 || ctd > howmany ){
+				return 0;
+			}
+			draw_cards(t_player, ctd);
+			return howmany;
+		}
+	}
+	return 0;
 }
 
 int draw_up_to_n_cards(int player, int maximum)
@@ -886,55 +936,63 @@ int from_graveyard_to_deck(int player, int selected, int action){
 }
 
 void real_put_on_top_of_deck(int player, int card);
-void put_on_top_of_deck(int player, int card)
-{
-  if (player >= 0 && card >= 0 && in_hand(player, card))
-    --hand_count[player];
-  if (get_id(player, card) == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES
-      || get_id(player, card) == CARD_ID_CHITTERING_HOST
-      || get_id(player, card) == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP)
-    {
-      int csvida, csvidb;
-      unmeld(get_id(player, card), &csvida, &csvidb);
-      real_put_on_top_of_deck(player, card);
-      remove_card_from_deck(player, 0);
-      int carda = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvida));
-      int cardb = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvidb));
-      hand_count[player] -= 2;
-      real_put_on_top_of_deck(player, carda);
-      card = cardb;
-    }
-  real_put_on_top_of_deck(player, card);
+void put_on_top_of_deck(int player, int card){
+	// Hack for "hydra heads"
+	if( is_hydra_head(player, card) ){
+		kill_card(player, card, KILL_BURY);
+	}
+	else{
+		if (player >= 0 && card >= 0 && in_hand(player, card)){
+			--hand_count[player];
+		}
+		if( IS_MELDED(get_id(player, card)) ){
+			int csvida, csvidb;
+			unmeld(get_id(player, card), &csvida, &csvidb);
+			real_put_on_top_of_deck(player, card);
+			remove_card_from_deck(player, 0);
+			int carda = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvida));
+			int cardb = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvidb));
+			hand_count[player] -= 2;
+			real_put_on_top_of_deck(player, carda);
+			real_put_on_top_of_deck(player, cardb);
+		}
+		else{
+			real_put_on_top_of_deck(player, card);
+		}
+	}
 }
 
-void put_on_bottom_of_deck(int player, int card)
-{
-  if (player >= 0 && card >= 0 && in_hand(player, card))
-    --hand_count[player];
-  int melded = get_id(player, card) == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES
-               || get_id(player, card) == CARD_ID_CHITTERING_HOST
-               || get_id(player, card) == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP;
-  if (melded)
-    {
-      int csvida, csvidb;
-      unmeld(get_id(player, card), &csvida, &csvidb);
-      real_put_on_top_of_deck(player, card);
-      remove_card_from_deck(player, 0);
-      int carda = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvida));
-      int cardb = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvidb));
-      hand_count[player] -= 2;
-      real_put_on_top_of_deck(player, carda);
-      real_put_on_top_of_deck(player, cardb);
-    }
-  else
-    real_put_on_top_of_deck(player, card);
-  if (!(get_card_instance(player, card)->token_status & (STATUS_TOKEN | STATUS_OBLITERATED)))
-    {
-      int owner = is_stolen(player, card) ? 1 - player : player;
-      if (melded)
-        put_card_in_deck_to_bottom(owner, 0);
-      put_card_in_deck_to_bottom(owner, 0);
-    }
+void put_on_bottom_of_deck(int player, int card){
+	if( is_hydra_head(player, card) ){
+		kill_card(player, card, KILL_BURY);
+	} else {
+		if (player >= 0 && card >= 0 && in_hand(player, card)){
+			--hand_count[player];
+		}
+		if( IS_MELDED(get_id(player, card)) ){
+			int csvida, csvidb;
+			unmeld(get_id(player, card), &csvida, &csvidb);
+			real_put_on_top_of_deck(player, card);
+			remove_card_from_deck(player, 0);
+			int carda = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvida));
+			int cardb = add_card_to_hand(player, get_internal_card_id_from_csv_id(csvidb));
+			hand_count[player] -= 2;
+			real_put_on_top_of_deck(player, carda);
+			real_put_on_top_of_deck(player, cardb);
+			if (!(get_card_instance(player, card)->token_status & (STATUS_TOKEN | STATUS_OBLITERATED))){	// and so is on top of owner's library
+				int owner = is_stolen(player, card) ? 1-player : player;
+				put_top_card_of_deck_to_bottom(owner);
+				put_top_card_of_deck_to_bottom(owner);
+			}
+		}
+		else{
+			real_put_on_top_of_deck(player, card);
+			if (!(get_card_instance(player, card)->token_status & (STATUS_TOKEN | STATUS_OBLITERATED))){	// and so is on top of owner's library
+				int owner = is_stolen(player, card) ? 1-player : player;
+				put_top_card_of_deck_to_bottom(owner);
+			}
+		}
+	}
 }
 
 /* Moves the card on top of player's library to the bottom, and returns its internal_card_id (or -1 if library is empty).  Equivalent to
@@ -974,30 +1032,29 @@ void put_iid_under_the_first_x_cards_of_library(int player, int iid, int pos)
 	deck[pos] = iid;
 }
 
-void put_permanent_under_the_first_x_card_of_its_owners_library(int player, int card, int pos)
-{
-  if (get_card_instance(player, card)->token_status & STATUS_TOKEN)
-    {
-      obliterate_card(player, card);
-      return;
-    }
-  int owner = get_owner(player, card);
-  int iid = get_card_instance(player, card)->original_internal_card_id;
-  int csvid = cards_data[iid].id;
-  if (csvid == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES || csvid == CARD_ID_CHITTERING_HOST
-      || csvid == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP)
-    {
-      int csvida, csvidb;
-      obliterate_card(player, card);
-      unmeld(csvid, &csvida, &csvidb);
-      put_iid_under_the_first_x_cards_of_library(owner, get_internal_card_id_from_csv_id(csvida), pos);
-      put_iid_under_the_first_x_cards_of_library(owner, get_internal_card_id_from_csv_id(csvidb), pos + 1);
-    }
-  else
-    {
-      obliterate_card(player, card);
-      put_iid_under_the_first_x_cards_of_library(owner, iid, pos);
-    }
+void put_permanent_under_the_first_x_card_of_its_owners_library(int player, int card, int pos){
+	if (get_card_instance(player, card)->token_status & STATUS_TOKEN){
+		// deliberately not is_token(), since we want this for unearthed creatures too
+		obliterate_card(player, card);
+	}
+	else {
+		int owner = get_owner(player, card);
+		card_instance_t *trg = get_card_instance(player, card);
+		int int_id = trg->original_internal_card_id;
+		int csvida, csvidb, melded = 0;
+		if( IS_MELDED(cards_data[int_id].id) ){
+			melded = 1;
+			unmeld(cards_data[int_id].id, &csvida, &csvidb);
+		}
+		obliterate_card(player, card);
+		if( melded ){
+			put_iid_under_the_first_x_cards_of_library(owner, get_internal_card_id_from_csv_id(csvida), pos);
+			put_iid_under_the_first_x_cards_of_library(owner, get_internal_card_id_from_csv_id(csvidb), pos+1);
+		}
+		else{
+			put_iid_under_the_first_x_cards_of_library(owner, int_id, pos);
+		}
+	}
 }
 
 void shuffle_into_library(int player, int card)
@@ -1043,162 +1100,119 @@ int reshuffle_hand_into_deck(int player, int avoid_shuffle){
 	return amount;
 }
 
-void reshuffle_all_into_deck(int player, int mode)
-{
-  // 0 --> normal mode
-  // 1 --> "Restart the game" mode (Karn Liberated)
-  // 2 --> put everything back to deck but don't reshuffle.
-  int edh_general_iid = -1;
-  int commander_found = 0;
-  int count = active_cards_count[player] - 1;
-  int planes[active_cards_count[player]];
-  int pc = 0;
-  while (count > -1)
-  {
-    if (in_play(player, count))
-    {
-      if (is_what(player, count, TYPE_PERMANENT))
-      {
-        if (check_special_flags2(player, count, SF2_COMMANDER))
-        {
-          if (player >= 0)
-            kill_card(player, count, KILL_EXILE);
-          commander_found = 1;
-        }
-        else
-        {
-          put_on_top_of_deck(player, count);
-        }
-      }
-      else
-      {
-        if ((mode & 1))
-        {
-          if (get_id(player, count) == CARD_ID_ELDER_DRAGON_HIGHLANDER)
-          {
-            remove_counters(player, count, player, count, COUNTER_VORTEX,
-                                        count_counters(player, count, COUNTER_VORTEX));
-            if (get_card_instance(player, count)->targets[3].player != 0)
-            {
-              get_card_instance(player, count)->targets[3].player = 0;
-              if (!commander_found)
-              {
-                edh_general_iid = get_card_instance(player, count)->info_slot;
-              }
-            }
-          }
-          if (is_plane_card(get_id(player, count)))
-          {
-            remove_counters(player, count, player, count, COUNTER_VORTEX,
-                                        count_counters(player, count, COUNTER_VORTEX));
-            planes[pc] = count;
-            pc++;
-          }
-          if (get_id(player, count) == CARD_ID_MOUNT_KERALIA)
-          {
-            remove_counters(player, count, player, count, COUNTER_PRESSURE,
-                                        count_counters(player, count, COUNTER_PRESSURE));
-          }
-          if (get_id(player, count) == CARD_ID_NAAR_ISLE)
-          {
-            remove_counters(player, count, player, count, COUNTER_FLAME,
-                                        count_counters(player, count, COUNTER_FLAME));
-          }
-          if (get_id(player, count) == CARD_ID_ARETOPOLIS)
-          {
-            remove_counters(player, count, player, count, COUNTER_SCROLL,
-                                        count_counters(player, count, COUNTER_SCROLL));
-          }
-          if (get_id(player, count) == CARD_ID_KILNSPIRE_DISTRICT)
-          {
-            remove_counters(player, count, player, count, COUNTER_CHARGE,
-                                        count_counters(player, count, COUNTER_CHARGE));
-          }
-          int kill_effect = 1;
-          if (cards_data[get_original_internal_card_id(player, count)].cc[2] != 0)
-          {
-            kill_effect = 0;
-          }
-          if (get_id(player, count) == CARD_ID_RULES_ENGINE)
-          {
-            kill_effect = 0;
-          }
-          card_instance_t *instance = get_card_instance(player, count);
-          if (instance->damage_target_player > -1)
-          {
-            if (cards_data[get_original_internal_card_id(instance->damage_target_player,
-                                                         instance->damage_target_card)]
-                    .cc[2] != 0)
-            {
-              kill_effect = 0;
-            }
-            if (get_id(instance->damage_target_player, instance->damage_target_card) ==
-                CARD_ID_RULES_ENGINE)
-            {
-              kill_effect = 0;
-            }
-          }
-          if (kill_effect)
-          {
-            if (player >= 0)
-              kill_card(player, count, KILL_EXILE);
-          }
-        }
-      }
-    }
-    else if (in_hand(player, count))
-    {
-      put_on_top_of_deck(player, count);
-    }
-    count--;
-  }
+void reshuffle_all_into_deck(int player, int mode){
+	// 0 --> normal mode
+	// 1 --> "Restart the game" mode (Karn Liberated)
+	// 2 --> put everything back to deck but don't reshuffle.
+	int edh_general_iid = -1;
+	int commander_found = 0;
+	int count = active_cards_count[player]-1;
+	int planes[active_cards_count[player]];
+	int pc = 0;
+	while( count > -1 ){
+			if( in_play(player, count) ){
+				if( is_what(player, count, TYPE_PERMANENT) ){
+					if( check_special_flags2(player, count, SF2_COMMANDER) ){
+						kill_card(player, count, KILL_EXILE);
+						commander_found = 1;
+					}
+					else{
+						put_on_top_of_deck(player, count);
+					}
+				}
+				else{
+					if( (mode & 1) ){
+						if( get_id(player, count) == CARD_ID_ELDER_DRAGON_HIGHLANDER ){
+							remove_counters(player, count, player, count, COUNTER_VORTEX, count_counters(player, count, COUNTER_VORTEX));
+							if( get_card_instance(player, count)->targets[3].player != 0 ){
+								get_card_instance(player, count)->targets[3].player = 0;
+								if( ! commander_found ){
+									edh_general_iid = get_card_instance(player, count)->info_slot;
+								}
+							}
+						}
+						if( is_plane_card(get_id(player, count)) ){
+							remove_counters(player, count, player, count, COUNTER_VORTEX, count_counters(player, count, COUNTER_VORTEX));
+							planes[pc] = count;
+							pc++;
+						}
+						if( get_id(player, count) == CARD_ID_MOUNT_KERALIA ){
+							remove_counters(player, count, player, count, COUNTER_PRESSURE, count_counters(player, count, COUNTER_PRESSURE));
+						}
+						if( get_id(player, count) == CARD_ID_NAAR_ISLE ){
+							remove_counters(player, count, player, count, COUNTER_FLAME, count_counters(player, count, COUNTER_FLAME));
+						}
+						if( get_id(player, count) == CARD_ID_ARETOPOLIS ){
+							remove_counters(player, count, player, count, COUNTER_SCROLL, count_counters(player, count, COUNTER_SCROLL));
+						}
+						if( get_id(player, count) == CARD_ID_KILNSPIRE_DISTRICT ){
+							remove_counters(player, count, player, count, COUNTER_CHARGE, count_counters(player, count, COUNTER_CHARGE));
+						}
+						int kill_effect = 1;
+						if( cards_data[get_original_internal_card_id(player, count)].cc[2] != 0 ){
+							kill_effect = 0;
+						}
+						if( get_id(player, count) == CARD_ID_RULES_ENGINE ){
+							kill_effect = 0;
+						}
+						card_instance_t *instance = get_card_instance( player, count);
+						if( instance->damage_target_player > -1 ){
+							if( cards_data[get_original_internal_card_id(instance->damage_target_player, instance->damage_target_card)].cc[2] != 0 ){
+								kill_effect = 0;
+							}
+							if( get_id(instance->damage_target_player, instance->damage_target_card) == CARD_ID_RULES_ENGINE ){
+								kill_effect = 0;
+							}
+						}
+						if( kill_effect ){
+							kill_card(player, count, KILL_EXILE);
+						}
+					}
+				}
+			}
+			else if( in_hand(player, count) ){
+					 put_on_top_of_deck(player, count);
+			}
+			count--;
+	 }
 
-  const int *grave = get_grave(player);
-  int *deck = deck_ptr[player];
+	const int *grave = get_grave(player);
+	int *deck = deck_ptr[player];
 
-  count = count_graveyard(player) - 1;
-  while (count > -1)
-  {
-    int put_into_deck = 1;
-    if (!commander_found && edh_general_iid != -1 && grave[count] == edh_general_iid)
-    {
-      if (!check_rfg(player, cards_data[edh_general_iid].id))
-      {
-        rfg_card_from_grave(player, count);
-        put_into_deck = 0;
-        commander_found = 1;
-      }
-    }
-    if (put_into_deck)
-    {
-      deck[count_deck(player)] = grave[count];
-      remove_card_from_grave(player, count);
-    }
-    count--;
-  }
-  if (!commander_found && edh_general_iid != -1)
-  {
-    count = 0;
-    while (deck_ptr[player][count] != -1)
-    {
-      if (deck_ptr[player][count] == edh_general_iid)
-      {
-        rfg_card_in_deck(player, count);
-        break;
-      }
-      count++;
-    }
-  }
-  if (!(mode & 2))
-  {
-    shuffle(player);
-  }
-  count = 0;
-  while (count < pc)
-  {
-    call_card_function(player, planes[count], EVENT_PLANESWALK_IN);
-    count++;
-  }
+	count = count_graveyard(player)-1;
+	while( count > -1 ){
+			int put_into_deck = 1;
+			if( ! commander_found && edh_general_iid != -1 && grave[count] == edh_general_iid ){
+				if( ! check_rfg(player, cards_data[edh_general_iid].id) ){
+					rfg_card_from_grave(player, count);
+					put_into_deck = 0;
+					commander_found = 1;
+				}
+			}
+			if( put_into_deck ){
+				deck[ count_deck(player) ] = grave[count];
+				remove_card_from_grave(player, count);
+			}
+			count--;
+	}
+	if( ! commander_found && edh_general_iid != -1 ){
+		count = 0;
+		while( deck_ptr[player][count] != -1 ){
+				if( deck_ptr[player][count] == edh_general_iid ){
+					rfg_card_in_deck(player, count);
+					break;
+				}
+				count++;
+		}
+	}
+	if( ! (mode & 2) ){
+		shuffle(player);
+	}
+	count = 0;
+	while( count < pc ){
+			call_card_function(player, planes[count], EVENT_PLANESWALK_IN);
+			count++;
+	}
 }
 
 /***************
@@ -1361,7 +1375,7 @@ int destroy_attached_auras_and_obliterate_card(int player, int card)
 													 * http://www.slightlymagic.net/forum/tracker.php?t=987 */
 				  }
 				else if (!(instance->internal_card_id == LEGACY_EFFECT_CUSTOM
-						   && instance->info_slot == (intptr_t)effect_this_dies))
+						   && instance->info_slot_fn == effect_this_dies))
 				  {
 					auras_to_destroy[count].player = p;
 					auras_to_destroy[count].card = c;
@@ -1373,88 +1387,66 @@ int destroy_attached_auras_and_obliterate_card(int player, int card)
 		  }
 
   for (--count; count >= 0; --count)
-	if (auras_to_destroy[count].player >= 0 && auras_to_destroy[count].card >= 0)
-	  kill_card(auras_to_destroy[count].player, auras_to_destroy[count].card, KILL_STATE_BASED_ACTION);
+	kill_card(auras_to_destroy[count].player, auras_to_destroy[count].card, KILL_STATE_BASED_ACTION);
 
   instance = get_card_instance(player, card);
-  if (ai_is_speculating != 1)
-    {
-      instance->counter_toughness = 0;
-      instance->damage_on_card = 0;
-      instance->counter_power = 0;
-      instance->blocking = 255;
-    }
+  if( ai_is_speculating != 1 ){
+	  instance->damage_on_card = 0;
+	  instance->counter_toughness = 0;
+	  instance->counter_power = 0;
+	  instance->blocking = -1;
+	}
 
   return -1;	// Not directly used by the original exe, but sometimes seen by asm-coded cards (like Allay) via through bounce_permanent() (which also is void in the original exe)
 }
 
-void real_counter_a_spell(int player, int card, int to_counter_player, int to_counter_card)
-{
-  if (pre_counterspell(player, card, to_counter_player, to_counter_card)
-      && to_counter_player >= 0 && to_counter_card >= 0)
-    kill_card_impl(to_counter_player, to_counter_card, KILL_STATE_BASED_ACTION, 2);
+void real_counter_a_spell(int player, int card, int to_counter_player, int to_counter_card){
+
+	if( pre_counterspell(player, card, to_counter_player, to_counter_card) )
+		kill_card_impl(to_counter_player, to_counter_card, KILL_STATE_BASED_ACTION, 2);
+
 }
 
 // Returns 0 if didn't validate, 1 if validated but didn't pay (so spell was countered), 2 if validated and paid (so spell wasn't countered).
-int counterspell_resolve_unless_pay_x(int player, int card, target_definition_t *td, int target_num,
-                                      int x)
+int counterspell_resolve_unless_pay_x(int player, int card, target_definition_t* td /*optional*/, int target_num, int x)
 {
-  int card_00;
-  int result;
-  card_instance_t *instance;
-  kill_t kill_mode;
-  int countered;
-  char options[40];
-
-  kill_mode = KILL_STATE_BASED_ACTION;
+  int kill_code = KILL_STATE_BASED_ACTION;
   if (target_num < 0)
-  {
-    kill_mode = KILL_EXILE;
-    target_num = 0;
-  }
-  result = counterspell_validate(player, card, td, target_num);
-  countered = 0;
-  if (result != 0)
-  {
-    if (x < 1)
-    {
-      return 2;
-    }
-    sprintf(options, " Pay %d\n Decline", x);
-    instance = get_card_instance(player, card);
-    result = has_mana(instance->targets[target_num].player, 7, x);
-    if (((result != 0) && (result = instance->targets[target_num].player,
-                           result = do_dialog(result, player, card, result,
-                                              instance->targets[target_num].card, options, 0),
-                           result == 0)) &&
-        (result =
-             charge_mana_while_resolving(player, card, EVENT_RESOLVE_SPELL,
-                                         instance->targets[target_num].player, COLOR_COLORLESS, x),
-         result != 0))
-    {
-      return 2;
-    }
-    result = pre_counterspell(player, card, instance->targets[target_num].player,
-                              instance->targets[target_num].card);
-    countered = 0;
-    if (result != 0)
-    {
-      result = instance->targets[target_num].player;
-      card_00 = instance->targets[target_num].card;
-      if ((-1 < result) && (-1 < card_00))
-      {
-        kill_card_impl(result, card_00, kill_mode, 2);
-      }
-      result = is_what(player, card, 0x20);
-      countered = 1;
-      if (result == 0)
-      {
-        countered = 1;
-        play_sound_effect(WAV_INTERUPT);
-      }
-    }
-  }
-  return countered;
+	{
+	  // A bletcherous special case for Syncopate and Spell Shrivel.
+	  kill_code = KILL_EXILE;
+	  target_num = 0;
+	}
+
+  if (counterspell_validate(player, card, td, target_num))
+	{
+		if (x <= 0){
+			return 2;
+		}
+
+		char options[40];
+		sprintf(options, " Pay %d\n Decline", x);
+
+		card_instance_t* instance = get_card_instance(player, card);
+
+		if (has_mana(instance->targets[target_num].player, COLOR_ANY, x)
+		  && do_dialog(instance->targets[target_num].player, player, card,
+					   instance->targets[target_num].player, instance->targets[target_num].card, options, 0) == 0
+		  && charge_mana_while_resolving(player, card, EVENT_RESOLVE_SPELL, instance->targets[target_num].player, COLOR_COLORLESS, x)
+		  ){
+			return 2;
+		}
+
+		if( pre_counterspell(player, card, instance->targets[target_num].player, instance->targets[target_num].card) ){
+			kill_card_impl(instance->targets[target_num].player, instance->targets[target_num].card, kill_code, 2);
+			if( ! is_what(player, card, TYPE_INTERRUPT) ){
+				play_sound_effect(WAV_INTERUPT);
+			}
+			return 1;
+		}
+	}
+
+  return 0;
 }
 
 #define CASES_GY_FROM_ANYWHERE_REPLACE_SHUFFLE	\
@@ -1679,51 +1671,48 @@ int ante_top_card_of_library(int player)
 ***********/
 
 // Exiles the card at position pos in deck to player's exile zone.
-static int rfg_card_from_deck_impl(int player, int* deck, int pos)
-{
-  int iid = deck[pos];
-  if (iid != -1)
-    {
-      int* rfg = rfg_ptr[player];
-      int rfg_pos = count_rfg(player);
-      iid = deck[pos];
-      rfg[rfg_pos] = iid;
-      if (iid != -1)
-        obliterate_card_from_deck_impl(deck, pos);
-      play_sound_effect(WAV_DESTROY);
-      dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
-    }
-  return iid;
+static int rfg_card_from_deck_impl(int player, int* deck, int pos){
+	if (deck[pos] == -1){
+		return -1;
+	}
+
+	int id = rfg_ptr[player][count_rfg(player)] = deck[pos];
+
+	obliterate_card_from_deck_impl(deck, pos);
+
+	play_sound_effect(WAV_DESTROY);	// The exile sound effect, despite its name
+
+	dispatch_event(player, id, EVENT_CARD_TO_EXILE);
+
+	return id;
 }
 
 // Exile the card at position grave_id in player's graveyard.
 int rfg_card_from_grave(int player, int grave_id)
 {
-  if ((unsigned int)grave_id >= 500)
-    return -1;
-  int iid = graveyard_ptr_mutable[player][grave_id];
-  int num_spells = cards_data[iid].type & 0x38;
-  int num_creatures = cards_data[iid].type & 2;
-  int num_cards = 1;
-  dispatch_event_with_initial_event_result(player, iid, EVENT_REMOVED_FROM_GRAVEYARD,
-      (num_spells << 8) | (num_creatures << 16) | num_cards);
-  if (graveyard_source[player][grave_id] != -1)
-    obliterate_card_from_deck_impl(graveyard_source[player], grave_id);
-  iid = rfg_card_from_deck_impl(player, graveyard_ptr_mutable[player], grave_id);
-  for (int c = 0; c < active_cards_count[player]; ++c)
-  {
-    if (in_play(player, c))
-    {
-      card_instance_t *instance = get_card_instance(player, c);
-      if (cards_data[instance->original_internal_card_id].id != CARD_ID_SAKASHIMA_THE_IMPOSTOR &&
-          cards_data[instance->internal_card_id].id == CARD_ID_RAKSHASA_VIZIER &&
-          !is_humiliated(player, c, AL_TRIG))
-        add_counters(player, c, player, c, COUNTER_P1_P1, 1);
-    }
-  }
-  if (is_what(-1, iid, TYPE_CREATURE))
-    ereboss_titan_effect(1 - player);
-  return iid;
+	if (grave_id < 0 || grave_id >= 500){
+		return -1;
+	}
+
+	int num_cards = 1, num_spells = cards_data[get_grave(player)[grave_id]].type & TYPE_SPELL, num_creatures = cards_data[get_grave(player)[grave_id]].type & TYPE_CREATURE;
+	dispatch_event_with_initial_event_result(player, get_grave(player)[grave_id], EVENT_REMOVED_FROM_GRAVEYARD, num_cards |(num_spells << 8) | (num_creatures << 16));
+
+	obliterate_card_from_deck_impl(graveyard_source[player], grave_id);
+	int iid = rfg_card_from_deck_impl(player, graveyard_ptr_mutable[player], grave_id);
+
+	// Rakshasa Vizier effect.
+	int c;
+	for(c=0; c<active_cards_count[player]; c++){
+		if( in_play(player, c) && get_id(player, c) == CARD_ID_RAKSHASA_VIZIER && ! is_humiliated(player, c, AL_TRIG) ){
+			add_1_1_counter(player, c, player, c);
+		}
+	}
+
+	if( is_what(-1, iid, TYPE_CREATURE) ){
+		ereboss_titan_effect(1-player);
+	}
+
+	return iid;
 }
 
 // Exile an arbitrary player/card.  Works for cards on the stack, in play, or oublietted, not just in hand, despite the name.
@@ -1743,73 +1732,44 @@ int rfg_card_in_deck(int player, int pos){
 }
 
 // Exiles every card in the 500-card array deck to player's exile zone.
-static int rfg_whole_deck_impl(int player, int* deck)
-{
-  int* rfg = rfg_ptr[player];
-  int deck_pos = 0;
-  int rfg_pos = 0;
-  for (; deck_pos < 500 && deck[deck_pos] != -1; ++deck_pos)
-    {
-      int iid = deck[deck_pos];
-      while (rfg[rfg_pos] != -1)
-        ++rfg_pos;
-      if (rfg_pos >= 500)
-        break;
-      rfg[rfg_pos] = iid;
-      deck[deck_pos] = -1;
-      dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
-    }
-  if (deck_pos > 0)
-    play_sound_effect(WAV_DESTROY);
-  return deck_pos;
+static int rfg_whole_deck_impl(int player, int* deck){
+	int* rfg = rfg_ptr[player];
+	int deck_pos, rfg_pos = 0, num_exiled = 0;
+	for (deck_pos = 0; deck_pos < 500 && deck[deck_pos] != -1; ++deck_pos){
+		while (rfg[rfg_pos] != -1){
+			++rfg_pos;
+		}
+		if (rfg_pos >= 500){
+			break;
+		}
+		int iid = rfg[rfg_pos] = deck[deck_pos];
+		deck[deck_pos] = -1;
+		++num_exiled;
+		dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
+	}
+	if (num_exiled > 0){
+		play_sound_effect(WAV_DESTROY);    // The exile sound effect, despite its name
+	}
+	return num_exiled;
 }
 
 // Exile player's entire graveyard.
 int rfg_whole_graveyard(int player)
 {
-  int c;
-  int num_cards;
-  int *deck;
-  int exiled_count;
-  int instant_sorcery_count;
-  unsigned int graveyard_count;
-  card_instance_t *instance;
-  int source_player;
-  int source_index;
-
-  num_cards = count_graveyard_by_type(player, 2);
-  instant_sorcery_count = count_graveyard_by_type(player, 0x38);
-  graveyard_count = count_graveyard(player);
-  dispatch_event_with_initial_event_result(
-      player, graveyard_source[player][0], EVENT_REMOVED_FROM_GRAVEYARD,
-      instant_sorcery_count << 8 | num_cards << 0x10 | graveyard_count);
-  deck = graveyard_ptr_mutable[player];
-  for (source_player = 0; source_player < 2; ++source_player)
-    for (source_index = 0; source_index < 500; ++source_index)
-      graveyard_source[source_player][source_index] = -1;
-  exiled_count = rfg_whole_deck_impl(player, deck);
-  if (0 < active_cards_count[player])
-  {
-    c = 0;
-    do
-    {
-      instance = in_play(player, c);
-      if (instance != NULL)
-      {
-        instance = get_card_instance(player, c);
-        if ((cards_data[instance->original_internal_card_id].id != CARD_ID_SAKASHIMA_THE_IMPOSTOR) &&
-            (cards_data[instance->internal_card_id].id == CARD_ID_RAKSHASA_VIZIER))
-        {
-          if (is_humiliated(player, c, AL_TRIG) == 0)
-          {
-            add_counters(player, c, player, c, COUNTER_P1_P1, exiled_count);
-          }
-        }
-      }
-      c = c + 1;
-    } while (c < active_cards_count[player]);
-  }
-  return exiled_count;
+	int num_creatures = count_graveyard_by_type(player, TYPE_CREATURE);
+	int num_spells = count_graveyard_by_type(player, TYPE_SPELL);
+	int num_cards = count_graveyard(player);
+	dispatch_event_with_initial_event_result(player, graveyard_source[player][0], EVENT_REMOVED_FROM_GRAVEYARD, num_cards | (num_spells << 8) | (num_creatures << 16));
+	memset(graveyard_source, -1, sizeof(graveyard_source));
+	int result = rfg_whole_deck_impl(player, graveyard_ptr_mutable[player]);
+	// Rakshasa Vizier effect.
+	int c;
+	for(c=0; c<active_cards_count[player]; c++){
+		if( in_play(player, c) && get_id(player, c) == CARD_ID_RAKSHASA_VIZIER && ! is_humiliated(player, c, AL_TRIG) ){
+			add_1_1_counters(player, c, player, c, result);
+		}
+	}
+	return result;
 }
 
 // Exile player's entire library.
@@ -1819,28 +1779,28 @@ int rfg_whole_library(int player)
 }
 
 // Exile the top number cards of player's library.
-void rfg_top_n_cards_of_deck(int player, int number)
-{
-  if (number < 1)
-    return;
-  int* rfg = rfg_ptr[player];
-  int* deck = deck_ptr[player];
-  int rfg_pos = 0;
-  int any_exiled = 0;
-  for (int deck_pos = 0; deck_pos < number && deck[deck_pos] != -1; ++deck_pos)
-    {
-      int iid = deck[deck_pos];
-      while (rfg[rfg_pos] != -1)
-        ++rfg_pos;
-      if (rfg_pos >= 500)
-        break;
-      rfg[rfg_pos] = iid;
-      remove_card_from_deck(player, 0);
-      dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
-      any_exiled = 1;
-    }
-  if (any_exiled)
-    play_sound_effect(WAV_DESTROY);
+void rfg_top_n_cards_of_deck(int player, int number){
+	if (number > 0){
+		int* rfg = rfg_ptr[player];
+		int* deck = deck_ptr[player];
+		int deck_pos, rfg_pos = 0, any_exiled = 0;
+		for (deck_pos = 0; deck_pos < number && deck[deck_pos] != -1; ++deck_pos){
+			while (rfg[rfg_pos] != -1){
+				++rfg_pos;
+			}
+			if (rfg_pos >= 500){
+				break;
+			}
+			int iid = rfg[rfg_pos] = deck[deck_pos];
+			any_exiled = 1;
+			obliterate_top_card_of_deck(player);
+			dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
+		}
+	//	obliterate_top_n_cards_of_deck(player, number);
+		if (any_exiled){
+			play_sound_effect(WAV_DESTROY);    // The exile sound effect, despite its name
+		}
+	}
 }
 
 // Add a card with internal_card_id iid to player's exile zone.  Does not remove it from anywhere else first.  Returns its position in rfg_ptr[player].
@@ -1850,6 +1810,7 @@ int add_card_to_rfg(int player, int iid)
   int pos = count_rfg(player);
   rfg[pos] = iid;
   dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
+
   return pos;
 }
 
@@ -1919,19 +1880,22 @@ int rfg_target_permanent(int player, int card){
 * Higher-level manipulation *
 ****************************/
 
-int put_into_play_a_card_from_deck(int player, int t_player, int deck_position)
-{
-  int* deck = deck_ptr[t_player];
-  if (is_what(-1, deck[deck_position], TYPE_CREATURE)
-      && grafdiggers_cages(player, TYPE_CREATURE, TUTOR_FROM_DECK))
-    return -1;
-  int card_added = add_card_to_hand(player, deck[deck_position]);
-  remove_card_from_deck(t_player, deck_position);
-  if (t_player != player)
-    get_card_instance(player, card_added)->state ^= STATE_OWNED_BY_OPPONENT;
-  set_special_flags(player, card_added, SF_PLAYED_FROM_DECK);
-  put_into_play(player, card_added);
-  return card_added;
+int put_into_play_a_card_from_deck(int player, int t_player, int deck_position){
+	 int *deck = deck_ptr[t_player];
+	 if( is_what(-1, deck[deck_position], TYPE_CREATURE) && grafdiggers_cages(player, TYPE_CREATURE, TUTOR_FROM_DECK) ){
+		return -1;
+	 }
+
+	 int card_added = add_card_to_hand(player, deck[deck_position]);
+	 remove_card_from_deck(t_player, deck_position);
+	 if( player != t_player ){
+		 card_instance_t *instance = get_card_instance(player, card_added);
+		 instance->state ^= STATE_OWNED_BY_OPPONENT;
+	 }
+	 set_special_flags(player, card_added, SF_PLAYED_FROM_DECK);
+	 put_into_play(player, card_added);
+
+	 return card_added;
 }
 
 static int effect_replace_self_mill(int player, int card, event_t event)
@@ -2002,8 +1966,13 @@ static int effect_self_mill(int player, int card, event_t event)
    * targets[0].card: graveyard_source[][] value
    * display_pic_csv_id: csvid */
 
-  if ((player_bits[player] & PB_GY_ABILITIES_DISABLED) && event != EVENT_END_TRIGGER)
-    return 0;
+  /* Yixlid Jailer:
+   * If an ability triggers when the object that has it is put into a graveyard from anywhere other than the battlefield, such as Krosan Tusker or Narcomoeba,
+   * that ability triggers from the graveyard. Yixlid Jailer stops those abilities from triggering at all. This includes abilities that trigger when a card is
+   * put into a graveyard "from anywhere," even if that card was on the battlefield. (2021-03-19) */
+
+  if( (player_bits[player] & PB_GY_ABILITIES_DISABLED) && event != EVENT_END_TRIGGER )
+	  return 0;
 
   enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED | ENABLE_XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
   if ((xtrigger_condition() == XTRIGGER_MILLED || xtrigger_condition() == XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY)
@@ -2037,23 +2006,6 @@ static int effect_self_mill(int player, int card, event_t event)
 				reanimate_permanent(player, -1, player, pos, REANIMATE_DEFAULT);
 			  }
 			break;
-
-      case CARD_ID_CREEPING_CHILL:
-        if (xtrigger_condition() == XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY)
-          return 0;
-        pos = find_in_graveyard_by_source(player, instance->targets[0].card, instance->targets[0].player);
-        if (pos == -1)
-          kill_card(player, card, KILL_EXILE);
-        else if (event == EVENT_TRIGGER)
-          event_result |= duh_mode(player) ? RESOLVE_TRIGGER_MANDATORY : RESOLVE_TRIGGER_OPTIONAL;
-        else if (event == EVENT_RESOLVE_TRIGGER)
-        {
-          damage_player(1-player, 3, player, card);
-          gain_life(player, 3);
-          rfg_card_from_grave(player, pos);
-          kill_card(player, card, KILL_EXILE);
-        }
-        break;
 
 		  case CASES_GY_FROM_ANYWHERE_TRIGGER_SHUFFLE:
 			// When ~ is put into a graveyard from anywhere, shuffle it into its owner's library.
@@ -2106,6 +2058,24 @@ static int effect_self_mill(int player, int card, event_t event)
 			  }
 			break;
 
+		  case CARD_ID_CREEPING_CHILL:
+			// When ~ is put into your graveyard from your library, you may exile it. If you do, ~ deals 3 damage to each opponent and you gain 3 life.
+			if (xtrigger_condition() == XTRIGGER_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY)
+			  return 0;
+			pos = find_in_graveyard_by_source(player, instance->targets[0].card, instance->targets[0].player);
+			if (pos == -1)	// not in graveyard anymore
+				kill_card(player, card, KILL_EXILE);
+			else if (event == EVENT_TRIGGER)
+			  event_result |= RESOLVE_TRIGGER_AI(player);
+			else if (event == EVENT_RESOLVE_TRIGGER)
+			  {
+				damage_player(1-player, 3, player, card);
+				gain_life(player, 3);
+				rfg_card_from_grave(player, pos);
+				kill_card(player, card, KILL_EXILE);
+			  }
+			break;
+
 		  default:
 			abort();
 		}
@@ -2119,464 +2089,445 @@ milled_t* cards_milled = NULL;
 int num_cards_milled = 0;
 void special_mill(int player, int card, int source_csvid, int orig_t_player, int amount)
 {
-  if (amount <= 0)
-    return;
+	if (amount <= 0)
+		return;
 
-  int mill_from_bottom =
-      (source_csvid == CARD_ID_CELLAR_DOOR || source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN) ? 1
-                                                                                             : 0;
-  int number[2] = {0, 0};
-  if (orig_t_player == ANYBODY)
-    number[0] = number[1] = amount;
-  else if (orig_t_player == 0 || orig_t_player == 1)
-    number[orig_t_player] = amount;
-  else
-    return;
-  if (enable_xtrigger_flags & ENABLE_XTRIGGER_REPLACE_MILL)
-  {
-    int old_replace_milled = replace_milled;
-    for (int apnap = 0; apnap < 2; ++apnap)
-    {
-      int p = current_turn ^ apnap;
-      if (number[p] > 0)
-      {
-        replace_milled = number[p];
-        char prompt[100];
-        if (ai_is_speculating == 1)
-          prompt[0] = 0;
-        else
-          scnprintf(prompt, 100, "%s milling %d cards", p == 0 ? "You" : g_duel_message_text,
-                    number[p]);
-        dispatch_xtrigger2(p, XTRIGGER_REPLACE_MILL_CARDS, prompt, 0, p, 0);
-        number[p] = MAX(0, replace_milled);
-      }
-    }
-    replace_milled = old_replace_milled;
-  }
-  int gyruda_iids[5][8];
-  int gyruda_slots_filled = 0;
-  for (int apnap = 0; apnap < 2; ++apnap)
-  {
-    int k = current_turn ^ apnap;
-    if (orig_t_player == k || orig_t_player == ANYBODY)
-    {
-      int t_player = k;
-      int *deck = deck_ptr[t_player];
+	int mill_from_bottom = (source_csvid == CARD_ID_CELLAR_DOOR || source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN) ? 1 : 0;
+	int gyruda_iids[5][8], gyruda_slots_filled = 0;
 
-      milled_t local_milled[number[k] + 1];
+	int number[2];
+	switch (orig_t_player){
+		case 0:
+			number[0] = amount;
+			number[1] = 0;
+			break;
 
-      int gy_position_hint = count_graveyard(t_player) - 1;
-      int i, local_num_cards_milled = 0;
-      int replaced = 0;
-      if (number[k] <= 0)
-        return;
-      for (i = 0; i < number[k] && deck[0] != -1; ++i)
-      {
-        int deck_pos = mill_from_bottom ? count_deck(t_player) - 1 : 0;
-        int iid = deck[deck_pos];
-        int csvid = cards_data[iid].id;
+		case 1:
+			number[0] = 0;
+			number[1] = amount;
+			break;
 
-        // Cards that have "When this card would be put into your graveyard from your library"
-        // replacement effects
-        switch (csvid)
-        {
-        case CASES_GY_FROM_ANYWHERE_REPLACE_SHUFFLE:
-          enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_MILL;
-          create_legacy_effect_from_iid(t_player, iid, effect_replace_self_mill, -1, -1);
-          break;
-        }
-        if (enable_xtrigger_flags & ENABLE_XTRIGGER_REPLACE_MILL)
-        {
-          int old_replace_milled = replace_milled;
-          replace_milled = 0;
+		case ANYBODY:
+			number[0] = number[1] = amount;
+			break;
 
-          char prompt[100];
-          if (ai_is_speculating == 1)
-            prompt[0] = 0;
-          else
-            scnprintf(prompt, 100, "Milling %s", cards_ptr[cards_data[iid].id]->full_name);
+		default: return;
+	}
 
-          dispatch_xtrigger2(t_player, XTRIGGER_REPLACE_MILL, prompt, 0, t_player, deck_pos);
+	if (enable_xtrigger_flags & ENABLE_XTRIGGER_REPLACE_MILL){
+		int old_replace_milled = replace_milled;
+		APNAP(p,
+			if (number[p] > 0){
+				replace_milled = number[p];
 
-          replaced = replace_milled;
-          replace_milled = old_replace_milled;
-        }
+				char prompt[100];
+				if (ai_is_speculating == 1)
+					prompt[0] = 0;
+				else
+					scnprintf(prompt, 100, "%s milling %d cards", p == 0 ? "You" : opponent_name, number[p]);
 
-        /* Part of the milling effect, not a separate trigger.  Unlike Helm of Obedience,
-         * it happens even if the library-to-graveyard effect is replaced, so long
-         * as the card is moved to a public zone. */
-        if (source_csvid == CARD_ID_CELLAR_DOOR && (replaced != 2) &&
-            is_what(-1, iid, TYPE_CREATURE))
-          generate_token_by_id(player, card, CARD_ID_ZOMBIE);
+					dispatch_xtrigger2(p, XTRIGGER_REPLACE_MILL_CARDS, prompt, 0, p, 0);
 
-        if (source_csvid == CARD_ID_DREAD_SUMMONS && (replaced != 2) &&
-            is_what(-1, iid, TYPE_CREATURE))
-        {
-          token_generation_t token;
-          default_token_definition(player, card, CARD_ID_ZOMBIE, &token);
-          token.action = TOKEN_ACTION_TAPPED;
-          generate_token(&token);
-        }
+					number[p] = MAX(0, replace_milled);
+			});
+		replace_milled = old_replace_milled;
+	}
 
-        if (replaced)
-        {
-          if (source_csvid == CARD_ID_HELM_OF_OBEDIENCE ||
-              source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN)
-            i--; // Here, i is counting number of cards put into the graveyard this way
-          // Native Gyruda leaves this player's milling loop at the first replacement.
-          if (source_csvid == CARD_ID_GYRUDA_DOOM_OF_DEPTHS)
-          {
-            if (local_num_cards_milled > 0)
-              goto collect_gyruda;
-            goto dispatch_milled;
-          }
-          continue;
-        }
+	APNAP(p,{
+		int replaced = 0;
+		if( orig_t_player == p || orig_t_player == ANYBODY ){
+			int t_player = p;
+			int* deck = deck_ptr[t_player];
 
-        gy_position_hint = raw_put_iid_on_top_of_graveyard_impl(
-            t_player, iid, gy_position_hint, GENERATE_GRAVEYARD_SOURCE_VALUE(0, 255));
-        remove_card_from_deck(t_player, deck_pos);
+			milled_t local_milled[number[p] + 1];
 
-        local_milled[local_num_cards_milled].internal_card_id = iid;
-        local_milled[local_num_cards_milled].position = gy_position_hint;
-        local_milled[local_num_cards_milled].source = graveyard_source[t_player][gy_position_hint];
+			int gy_position_hint = count_graveyard(t_player) - 1;
+			int i, local_num_cards_milled = 0;
+			for (i = 0; i < number[p] && deck[0] != -1; ++i){
+				int deck_pos = mill_from_bottom ? count_deck(t_player) - 1 : 0;
+				int iid = deck[deck_pos];
+				int csvid = cards_data[iid].id;
 
-        ++local_num_cards_milled;
+				// Cards that have "When this card would be put into your graveyard from your library" replacement effects
+				switch (csvid){
+						case CASES_GY_FROM_ANYWHERE_REPLACE_SHUFFLE:
+							enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_MILL;
+							create_legacy_effect_from_iid(t_player, iid, effect_replace_self_mill, -1, -1);
+							break;
+				}
+				if (enable_xtrigger_flags & ENABLE_XTRIGGER_REPLACE_MILL){
+					int old_replace_milled = replace_milled;
+					replace_milled = 0;
 
-        // Cards that have "When this card is put into your graveyard from your library" triggers
-        switch (csvid)
-        {
-        case CASES_GY_FROM_ANYWHERE_TRIGGER_SHUFFLE:
-        case CASES_GY_FROM_ANYWHERE_TRIGGER_SHUFFLE_WHOLE_GY:
-        case CARD_ID_GAEAS_BLESSING:
-        case CARD_ID_NARCOMOEBA:
-        case CARD_ID_CREEPING_CHILL:
-          enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
-          int leg = create_legacy_effect_from_iid(t_player, iid, effect_self_mill, -1, -1);
-          card_instance_t *legacy = get_card_instance(t_player, leg);
-          legacy->targets[0].player = gy_position_hint;
-          legacy->targets[0].card = graveyard_source[t_player][gy_position_hint];
-          legacy->eot_toughness =
-              2; // Always show the second alternate text if the text has alternates
-          break;
-        }
+					char prompt[100];
+					if (ai_is_speculating == 1)
+						prompt[0] = 0;
+					else
+						scnprintf(prompt, 100, "Milling %s", cards_ptr[cards_data[iid].id]->full_name);
 
-        if (source_csvid == CARD_ID_HELM_OF_OBEDIENCE && (cards_data[iid].type & TYPE_CREATURE))
-        {
-          reanimate_permanent(player, card, t_player, gy_position_hint, REANIMATE_DEFAULT);
-          kill_card(player, card, KILL_SACRIFICE);
-          break;
-        }
+					dispatch_xtrigger2(t_player, XTRIGGER_REPLACE_MILL, prompt, 0, t_player, deck_pos);
 
-        if (source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN &&
-            (cards_data[iid].type & TYPE_CREATURE) &&
-            get_base_power_iid(t_player, iid) <= get_power(player, card))
-        {
-          reanimate_permanent(player, card, t_player, gy_position_hint, REANIMATE_DEFAULT);
-        }
-      }
+					replaced = replace_milled;
+					replace_milled = old_replace_milled;
+				}
 
-      if (local_num_cards_milled <= 0)
-        return;
+				/* Part of the milling effect, not a separate trigger.  Unlike Helm of Obedience,
+				* it happens even if the library-to-graveyard effect is replaced, so long
+				* as the card is moved to a public zone. */
+				if (source_csvid == CARD_ID_CELLAR_DOOR && (replaced != 2) && is_what(-1, iid, TYPE_CREATURE))
+					generate_token_by_id(player, card, CARD_ID_ZOMBIE);
 
-      play_sound_effect(WAV_DISCARD); // Same as exe Millstone and other exe milling effects do,
-                                      // though I'd prefer it was different from the discard sound
+				if (source_csvid == CARD_ID_DREAD_SUMMONS && (replaced != 2) && is_what(-1, iid, TYPE_CREATURE)){
+					token_generation_t token;
+					default_token_definition(player, card, CARD_ID_ZOMBIE, &token);
+					token.action = TOKEN_ACTION_TAPPED;
+					generate_token(&token);
+				}
 
-      if (source_csvid ==
-          CARD_ID_JACES_MINDSEEKER) // Part of resolution, so happens before normal mill triggers
-      {
-        int iids[local_num_cards_milled], indices[local_num_cards_milled], num = 0;
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if (local_milled[i].position !=
-              -1) // update positions, just in case a replcaement trigger (or, more likely,
-                  // something misbehaving) somehow caused other cards in graveyard to shift
-            local_milled[i].position = find_in_graveyard_by_source(
-                1 - player, local_milled[i].source, local_milled[i].position);
-          if (local_milled[i].position != -1) // still in graveyard?
-          {
-            iids[num] = local_milled[i].internal_card_id;
-            indices[num] = i;
-            ++num;
-          }
-        }
+				if (replaced){
+					if(source_csvid == CARD_ID_HELM_OF_OBEDIENCE || source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN)
+						i--;	// Here, i is counting number of cards put into the graveyard this way
+					if(source_csvid == CARD_ID_GYRUDA_DOOM_OF_DEPTHS)
+						goto gyruda;
+					continue;
+				}
 
-        if (num > 0)
-        {
-          test_definition_t test;
-          new_default_test_definition(&test, TYPE_SPELL,
-                                      "Select an instant or sorcery card to play.");
+				gy_position_hint = raw_put_iid_on_top_of_graveyard_impl(t_player, iid, gy_position_hint, GENERATE_GRAVEYARD_SOURCE_VALUE(0, 255));
+				remove_card_from_deck(t_player, deck_pos);
 
-          int chosen =
-              select_card_from_zone(player, 1 - player, iids, num, 0, AI_MAX_CMC, -1, &test);
-          if (chosen != -1)
-            play_card_in_grave_for_free(player, 1 - player, local_milled[indices[chosen]].position);
-        }
-      }
+				local_milled[local_num_cards_milled].internal_card_id = iid;
+				local_milled[local_num_cards_milled].position = gy_position_hint;
+				local_milled[local_num_cards_milled].source = graveyard_source[t_player][gy_position_hint];
 
-      if (source_csvid ==
-          CARD_ID_STITCHER_GERALF) // Part of resolution, so happens before normal mill triggers
-      {
-        card_instance_t *instance = get_card_instance(player, card);
-        if (instance->targets[1].player < 2)
-        {
-          while (instance->targets[1].player < 2)
-          {
-            int iids[local_num_cards_milled], indices[local_num_cards_milled], num = 0;
-            for (i = 0; i < local_num_cards_milled; ++i)
-            {
-              if (local_milled[i].position !=
-                  -1) // update positions, just in case a replacement trigger (or, more likely,
-                      // something misbehaving) somehow caused other cards in graveyard to shift
-                local_milled[i].position = find_in_graveyard_by_source(
-                    t_player, local_milled[i].source, local_milled[i].position);
-              if (local_milled[i].position != -1)
-              { // still in graveyard?
-                iids[num] = local_milled[i].internal_card_id;
-                indices[num] = i;
-                ++num;
-              }
-            }
+				++local_num_cards_milled;
 
-            if (num > 0)
-            {
-              test_definition_t test;
-              new_default_test_definition(&test, TYPE_CREATURE, "Select creature card to exile.");
-              int chosen =
-                  select_card_from_zone(player, t_player, iids, num, 0, AI_MAX_CMC, -1, &test);
-              if (chosen != -1)
-              {
-                instance->info_slot += get_base_power_iid(t_player, iids[chosen]);
-                rfg_card_from_grave(t_player, local_milled[indices[chosen]].position);
-                instance->targets[1].player++;
-              }
-              else
-              {
-                break;
-              }
-            }
-            else
-            {
-              break;
-            }
-          }
-        }
-      }
+				// Cards that have "When this card is put into your graveyard from your library" triggers
+				switch (csvid)
+				{
+				  case CASES_GY_FROM_ANYWHERE_TRIGGER_SHUFFLE:
+				  case CASES_GY_FROM_ANYWHERE_TRIGGER_SHUFFLE_WHOLE_GY:
+				  case CARD_ID_GAEAS_BLESSING:
+				  case CARD_ID_NARCOMOEBA:
+				  case CARD_ID_CREEPING_CHILL:
+					enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
+					int leg = create_legacy_effect_from_iid(t_player, iid, effect_self_mill, -1, -1);
+					card_instance_t* legacy = get_card_instance(t_player, leg);
+					legacy->targets[0].player = gy_position_hint;
+					legacy->targets[0].card = graveyard_source[t_player][gy_position_hint];
+					legacy->eot_toughness = 2;	// Always show the second alternate text if the text has alternates
+					break;
+				}
 
-      if (source_csvid ==
-          CARD_ID_HERETICS_PUNISHMENT) // Part of resolution, so happens before normal mill triggers
-      {
-        card_instance_t *instance = get_card_instance(player, card);
-        int iids[local_num_cards_milled], num = 0;
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if (local_milled[i].position !=
-              -1) // update positions, just in case a replacement trigger (or, more likely,
-                  // something misbehaving) somehow caused other cards in graveyard to shift
-            local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source,
-                                                                   local_milled[i].position);
-          if (local_milled[i].position != -1) // still in graveyard?
-          {
-            iids[num] = local_milled[i].internal_card_id;
-            ++num;
-          }
-        }
+				if (source_csvid == CARD_ID_HELM_OF_OBEDIENCE && (cards_data[iid].type & TYPE_CREATURE))
+				{
+					reanimate_permanent(player, card, t_player, gy_position_hint, REANIMATE_DEFAULT);
+					kill_card(player, card, KILL_SACRIFICE);
+					break;
+				}
 
-        if (num > 0)
-        {
-          int q;
-          int max_cmc = 0;
-          for (q = 0; q < num; q++)
-          {
-            if (get_cmc_by_internal_id(iids[q]) > max_cmc)
-            {
-              max_cmc = get_cmc_by_internal_id(iids[q]);
-            }
-          }
-          instance->info_slot = max_cmc;
-        }
-      }
+				if (source_csvid == CARD_ID_GRENZO_DUNGEON_WARDEN && (cards_data[iid].type & TYPE_CREATURE) &&
+					get_base_power_iid(t_player, iid) <= get_power(player, card))
+				{
+					reanimate_permanent(player, card, t_player, gy_position_hint, REANIMATE_DEFAULT);
+				}
+			}
 
-      if (source_csvid == CARD_ID_COMBUSTIBLE_GEARHULK) // Part of resolution, so happens before
-                                                        // normal mill triggers
-      {
-        card_instance_t *instance = get_card_instance(player, card);
-        int iids[local_num_cards_milled], num = 0;
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if (local_milled[i].position !=
-              -1) // update positions, just in case a replacement trigger (or, more likely,
-                  // something misbehaving) somehow caused other cards in graveyard to shift
-            local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source,
-                                                                   local_milled[i].position);
-          if (local_milled[i].position != -1) // still in graveyard?
-          {
-            iids[num] = local_milled[i].internal_card_id;
-            ++num;
-          }
-        }
+			if (local_num_cards_milled <= 0)
+				return;
 
-        if (num > 0)
-        {
-          int q;
-          for (q = 0; q < num; q++)
-          {
-            instance->info_slot += get_cmc_by_internal_id(iids[q]);
-          }
-        }
-      }
+			play_sound_effect(WAV_DISCARD);	// Same as exe Millstone and other exe milling effects do, though I'd prefer it was different from the discard sound
 
-      if (source_csvid == CARD_ID_GORGING_VULTURE || source_csvid == CARD_ID_LOREHOLD_EXCAVATION ||
-          source_csvid == CARD_ID_GRIST_THE_HUNGER_TIDE)
-      {
-        int iids[local_num_cards_milled], num = 0;
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if (local_milled[i].position != -1)
-            local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source,
-                                                                   local_milled[i].position);
-          if (local_milled[i].position != -1)
-            iids[num++] = local_milled[i].internal_card_id;
-        }
-        if (num > 0)
-        {
-          if (source_csvid == CARD_ID_GORGING_VULTURE)
-          {
-            int lifegain = 0;
-            for (i = 0; i < num; ++i)
-              if (cards_data[iids[i]].type & TYPE_CREATURE)
-                ++lifegain;
-            gain_life(player, lifegain);
-          }
-          else if (source_csvid == CARD_ID_LOREHOLD_EXCAVATION)
-          {
-            int lifegain = 0, damage = 0;
-            for (i = 0; i < num; ++i)
-            {
-              if (cards_data[iids[i]].type & TYPE_LAND)
-                ++lifegain;
-              else
-                ++damage;
-            }
-            if (lifegain)
-              gain_life(player, lifegain);
-            if (damage)
-              damage_player(1 - player, 1, player, card);
-          }
-          else
-          {
-            card_instance_t *inst = get_card_instance(player, card);
-            clear_info(inst, CARD_ID_GRIST_THE_HUNGER_TIDE);
-            for (i = 0; i < num; ++i)
-              if (has_subtype_by_id(player, cards_data[iids[i]].id, SUBTYPE_INSECT))
-                set_inst_info(inst, CARD_ID_GRIST_THE_HUNGER_TIDE, 0, 66);
-          }
-        }
-      }
-      if (source_csvid == CARD_ID_ANOWON_THE_RUIN_THIEF)
-      {
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if (local_milled[i].position != -1)
-            local_milled[i].position = find_in_graveyard_by_source(t_player, local_milled[i].source,
-                                                                   local_milled[i].position);
-          if (local_milled[i].position != -1 &&
-              is_what(-1, local_milled[i].internal_card_id, TYPE_CREATURE))
-          {
-            draw_a_card(player);
-            break;
-          }
-        }
-      }
-      if (source_csvid == CARD_ID_GYRUDA_DOOM_OF_DEPTHS)
-      {
-      collect_gyruda:
-        for (i = 0; i < local_num_cards_milled; ++i)
-        {
-          if ((cards_data[local_milled[i].internal_card_id].type & TYPE_CREATURE) &&
-              !(get_cmc_by_internal_id(local_milled[i].internal_card_id) & 1))
-          {
-            if (local_milled[i].position != -1)
-            {
-              local_milled[i].position = find_in_graveyard_by_source(
-                  t_player, local_milled[i].source, local_milled[i].position);
-              if (local_milled[i].position != -1)
-              {
-                gyruda_iids[0][gyruda_slots_filled] = local_milled[i].internal_card_id;
-                gyruda_iids[1][gyruda_slots_filled] = 1;
-                gyruda_iids[2][gyruda_slots_filled] = t_player;
-                gyruda_iids[3][gyruda_slots_filled] = local_milled[i].position;
-                gyruda_iids[4][gyruda_slots_filled++] = local_milled[i].source;
-                continue;
-              }
-            }
-            if (replaced)
-            {
-              local_milled[i].position =
-                  find_iid_in_rfg(t_player, local_milled[i].internal_card_id);
-              if (local_milled[i].position != -1)
-              {
-                gyruda_iids[0][gyruda_slots_filled] = local_milled[i].internal_card_id;
-                gyruda_iids[1][gyruda_slots_filled] = 2;
-                gyruda_iids[2][gyruda_slots_filled] = t_player;
-                gyruda_iids[3][gyruda_slots_filled] = local_milled[i].position;
-                gyruda_iids[4][gyruda_slots_filled++] = -1;
-              }
-            }
-          }
-        }
-      }
-    dispatch_milled:;
+			if (source_csvid == CARD_ID_JACES_MINDSEEKER)	// Part of resolution, so happens before normal mill triggers
+			{
+				int iids[local_num_cards_milled], indices[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replcaement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(1-player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						indices[num] = i;
+						++num;
+					}
+				}
 
-      if (enable_xtrigger_flags & ENABLE_XTRIGGER_MILLED)
-      {
-        milled_t *old_cards_milled = cards_milled;
-        int old_num_cards_milled = num_cards_milled;
-        cards_milled = local_milled;
-        num_cards_milled = local_num_cards_milled;
+				if (num > 0)
+				{
+					test_definition_t test;
+					new_default_test_definition(&test, TYPE_SPELL, "Select an instant or sorcery card to play.");
 
-        char prompt[100];
-        if (ai_is_speculating == 1)
-          prompt[0] = 0;
-        else if (num_cards_milled == 1)
-          scnprintf(prompt, 100, "Milled %s",
-                    cards_ptr[cards_data[local_milled[0].internal_card_id].id]->full_name);
-        else
-          scnprintf(prompt, 100, "Milled %d cards", num_cards_milled);
+					int chosen = select_card_from_zone(player, 1-player, iids, num, 0, AI_MAX_CMC, -1, &test);
+					if (chosen != -1)
+						play_card_in_grave_for_free(player, 1-player, local_milled[indices[chosen]].position);
+				}
+			}
 
-        dispatch_xtrigger2(current_turn, XTRIGGER_MILLED, prompt, 0, t_player, 0);
+			if (source_csvid == CARD_ID_STITCHER_GERALF)	// Part of resolution, so happens before normal mill triggers
+			{
+				card_instance_t* instance = get_card_instance(player, card);
+				if( instance->targets[1].player < 2 ){
+					while( instance->targets[1].player < 2 ){
+						int iids[local_num_cards_milled], indices[local_num_cards_milled], num = 0;
+						for (i = 0; i < local_num_cards_milled; ++i){
+							if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+								local_milled[i].position = find_in_graveyard_by_source(t_player, local_milled[i].source, local_milled[i].position);
+							if (local_milled[i].position != -1){// still in graveyard?
+								iids[num] = local_milled[i].internal_card_id;
+								indices[num] = i;
+								++num;
+							}
+						}
 
-        cards_milled = old_cards_milled;
-        num_cards_milled = old_num_cards_milled;
-      }
-    }
-  }
-  if (gyruda_slots_filled)
-  {
-    test_definition_t test;
-    new_default_test_definition(&test, TYPE_CREATURE, "Select a card to put onto the battlefield.");
-    int selected = select_card_from_zone(player, player, gyruda_iids[0], gyruda_slots_filled, 1,
-                                         AI_MAX_CMC, -1, &test);
-    if (selected != -1)
-    {
-      if (gyruda_iids[1][selected] == 1)
-      {
-        int p = gyruda_iids[2][selected];
-        int pos =
-            find_in_graveyard_by_source(p, gyruda_iids[4][selected], gyruda_iids[3][selected]);
-        if (pos >= 0)
-          reanimate_permanent(player, card, p, pos, REANIMATE_NO_CONTROL_LEGACY);
-      }
-      else if (gyruda_iids[1][selected] == 2 &&
-               find_iid_in_rfg(gyruda_iids[2][selected], gyruda_iids[0][selected]) >= 0)
-      {
-        int added = add_card_to_hand(player, gyruda_iids[0][selected]);
-        if (gyruda_iids[2][selected] != player)
-          add_state(player, added, STATE_OWNED_BY_OPPONENT);
-        put_into_play(player, added);
-      }
-    }
-  }
+						if (num > 0){
+							test_definition_t test;
+							new_default_test_definition(&test, TYPE_CREATURE, "Select creature card to exile.");
+							int chosen = select_card_from_zone(player, t_player, iids, num, 0, AI_MAX_CMC, -1, &test);
+							if (chosen != -1){
+								instance->info_slot+=get_base_power_iid(t_player, iids[chosen]);
+								rfg_card_from_grave(t_player, local_milled[indices[chosen]].position);
+								instance->targets[1].player++;
+							}
+							else{
+								break;
+							}
+						}
+						else{
+							break;
+						}
+					}
+				}
+			}
+
+			if (source_csvid == CARD_ID_HERETICS_PUNISHMENT)	// Part of resolution, so happens before normal mill triggers
+			{
+				card_instance_t* instance = get_card_instance(player, card);
+				int iids[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						++num;
+					}
+				}
+
+				if (num > 0){
+					int q;
+					int max_cmc = 0;
+					for(q=0; q<num ; q++){
+						if( get_cmc_by_internal_id(iids[q]) > max_cmc ){
+							max_cmc = get_cmc_by_internal_id(iids[q]);
+						}
+					}
+					instance->info_slot = max_cmc;
+				}
+			}
+
+			if (source_csvid == CARD_ID_COMBUSTIBLE_GEARHULK)	// Part of resolution, so happens before normal mill triggers
+			{
+				card_instance_t* instance = get_card_instance(player, card);
+				int iids[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						++num;
+					}
+				}
+
+				if (num > 0){
+					int q;
+					for(q=0; q<num ; q++){
+						instance->info_slot += get_cmc_by_internal_id(iids[q]);
+					}
+				}
+			}
+
+			if (source_csvid == CARD_ID_GORGING_VULTURE)
+			{
+				int iids[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						++num;
+					}
+				}
+
+				if (num > 0){
+					int lifegain = 0;
+					for(i=0; i<num ; i++){
+						if( cards_data[iids[i]].type & TYPE_CREATURE ){
+							lifegain++;
+						}
+					}
+					gain_life(player, lifegain);
+				}
+			}
+
+			if (source_csvid == CARD_ID_LOREHOLD_EXCAVATION)
+			{
+				int iids[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						++num;
+					}
+				}
+
+				if (num > 0){
+					int lifegain = 0, damage = 0;
+					for(i=0; i<num ; i++){
+						if( cards_data[iids[i]].type & TYPE_LAND ){
+							lifegain++;
+						}
+						else{
+							damage++;
+						}
+					}
+					if( lifegain )
+						gain_life(player, lifegain);
+					if( damage )
+						damage_player(1-player, 1, player, card);
+				}
+			}
+
+			if (source_csvid == CARD_ID_GRIST_THE_HUNGER_TIDE)
+			{
+				int iids[local_num_cards_milled], num = 0;
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						iids[num] = local_milled[i].internal_card_id;
+						++num;
+					}
+				}
+
+				if (num > 0){
+					DECL_INST();
+					clear_info(inst, CARD_ID_GRIST_THE_HUNGER_TIDE);
+					for(i=0; i<num ; i++){
+						if( has_subtype_by_id(player, cards_data[iids[i]].id, SUBTYPE_INSECT) ){
+							set_inst_info(inst, CARD_ID_GRIST_THE_HUNGER_TIDE, 0, 66);
+						}
+					}
+				}
+			}
+
+			if (source_csvid == CARD_ID_ANOWON_THE_RUIN_THIEF)
+			{
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+						local_milled[i].position = find_in_graveyard_by_source(t_player, local_milled[i].source, local_milled[i].position);
+					if (local_milled[i].position != -1)	// still in graveyard?
+					{
+						if (is_what(-1, local_milled[i].internal_card_id, TYPE_CREATURE))
+						{
+							draw_a_card(player);
+							break;
+						}
+					}
+				}
+			}
+
+			gyruda:;
+			if (source_csvid == CARD_ID_GYRUDA_DOOM_OF_DEPTHS)
+			{
+				// [0] = iid
+				// [1] = 1 -> grave, 2 -> rof
+				// [2] = player
+				// [3] = gy pos or rof pos
+
+				for (i = 0; i < local_num_cards_milled; ++i)
+				{
+					if( cards_data[local_milled[i].internal_card_id].type & TYPE_CREATURE && get_cmc_by_internal_id(local_milled[i].internal_card_id) % 2 == 0 ){
+						if (local_milled[i].position != -1)	// update positions, just in case a replacement trigger (or, more likely, something misbehaving) somehow caused other cards in graveyard to shift
+							local_milled[i].position = find_in_graveyard_by_source(t_player, local_milled[i].source, local_milled[i].position);
+						if (local_milled[i].position != -1)	// still in graveyard?
+						{
+							gyruda_iids[0][gyruda_slots_filled] = local_milled[i].internal_card_id;
+							gyruda_iids[1][gyruda_slots_filled] = 1;
+							gyruda_iids[2][gyruda_slots_filled] = t_player;
+							gyruda_iids[3][gyruda_slots_filled] = local_milled[i].position;
+							gyruda_iids[4][gyruda_slots_filled] = local_milled[i].source;
+							gyruda_slots_filled++;
+
+						}
+						else if ( replaced )
+						{
+							local_milled[i].position = find_iid_in_rfg(t_player, local_milled[i].internal_card_id);
+							if( local_milled[i].position != -1 ){
+								gyruda_iids[0][gyruda_slots_filled] = local_milled[i].internal_card_id;
+								gyruda_iids[1][gyruda_slots_filled] = 2;
+								gyruda_iids[2][gyruda_slots_filled] = t_player;
+								gyruda_iids[3][gyruda_slots_filled] = local_milled[i].position;
+								gyruda_iids[4][gyruda_slots_filled] = -1;
+								gyruda_slots_filled++;
+							}
+						}
+					}
+				}
+			}
+
+			if (enable_xtrigger_flags & ENABLE_XTRIGGER_MILLED)
+			{
+				milled_t* old_cards_milled = cards_milled;
+				int old_num_cards_milled = num_cards_milled;
+				cards_milled = local_milled;
+				num_cards_milled = local_num_cards_milled;
+
+				char prompt[100];
+				if (ai_is_speculating == 1)
+					prompt[0] = 0;
+				else if (num_cards_milled == 1)
+					scnprintf(prompt, 100, "Milled %s", cards_ptr[cards_data[local_milled[0].internal_card_id].id]->full_name);
+				else
+					scnprintf(prompt, 100, "Milled %d cards", num_cards_milled);
+
+				dispatch_xtrigger2(current_turn, XTRIGGER_MILLED, prompt, 0, t_player, 0);
+
+				cards_milled = old_cards_milled;
+				num_cards_milled = old_num_cards_milled;
+			}
+		}
+	});
+	if( gyruda_slots_filled ){
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_CREATURE, "Select a card to put onto the battlefield.");
+		int selected = select_card_from_zone(player, player, gyruda_iids[0], gyruda_slots_filled, 1, AI_MAX_CMC, -1, &test);
+		if( selected != -1 ){
+			int pos;
+			if( gyruda_iids[1][selected] == 1 ){
+				if( (pos = find_in_graveyard_by_source(gyruda_iids[2][selected], gyruda_iids[4][selected], gyruda_iids[3][selected])) >= 0 )
+					reanimate_permanent(player, card, gyruda_iids[2][selected], pos, REANIMATE_NO_CONTROL_LEGACY);
+			}
+			else if( gyruda_iids[1][selected] == 2 ){
+				if( (pos = find_iid_in_rfg(gyruda_iids[2][selected], gyruda_iids[0][selected])) >= 0 ){
+					int card_added = add_card_to_hand(player, gyruda_iids[0][selected]);
+					if( player != gyruda_iids[2][selected] )
+						add_state(player, card_added, STATE_OWNED_BY_OPPONENT);
+					put_into_play(player, card_added);
+				}
+			}
+		}
+	}
 }
 
 void mill(int t_player, int amount)
@@ -2638,17 +2589,29 @@ int whenever_type_is_put_into_graveyard_from_anywhere(int player, int card, even
 * Reanimation *
 **************/
 
-int graveyard_has_shroud(int player)
-{
-  for (int p = 0; p < 2; ++p)
-    for (int c = 0; c < active_cards_count[p]; ++c)
-      if (in_play(p, c))
-        {
-          int id = get_id(p, c);
-          if (id == CARD_ID_UNDERWORLD_CERBERUS || id == CARD_ID_GROUND_SEAL || id == CARD_ID_SILENT_GRAVESTONE)
-            return 1;
-        }
-  return 0;
+int graveyard_has_shroud(int player){
+
+	int i;
+	for(i=0; i<2; i++){
+		int count = 0;
+		while( count < active_cards_count[i] ){
+				if( in_play(i, count) ){
+					int id = get_id(i, count);
+					if( id == CARD_ID_GROUND_SEAL ){
+						return 1;
+					}
+					if( id == CARD_ID_UNDERWORLD_CERBERUS ){
+						return 1;
+					}
+					if( id == CARD_ID_SILENT_GRAVESTONE ){
+						return 1;
+					}
+				}
+				count++;
+		}
+	}
+
+	return 0;
 }
 
 int good_to_put_in_grave(int player, int card){
@@ -2668,285 +2631,230 @@ int good_to_put_in_grave(int player, int card){
 	return 0;
 }
 
-int seek_grave_for_id_to_reanimate(int player, int card, int t_player, int id,
-                                   reanimate_mode_t mode)
-{
-  int count;
-  int *graveyard;
-  int grave_index;
-  int hand_card;
-
-  graveyard = graveyard_ptr_mutable[t_player];
-  count = count_graveyard(t_player);
-  grave_index = count + -1;
-  if (grave_index < 0)
-  {
-    grave_index = -1;
-  }
-  else
-  {
-    do
-    {
-      if ((unsigned int)cards_data[graveyard[grave_index]].id == id)
-      {
-        if (REANIMATEXTRA_RETURN_TO_HAND2 < mode)
-        {
-          return reanimate_permanent(player, card, t_player, grave_index, mode);
-        }
-        if (mode == REANIMATEXTRA_RETURN_TO_HAND2)
-        {
-          hand_card = add_card_to_hand(t_player, graveyard[grave_index]);
-          remove_card_from_grave(t_player, grave_index);
-          return hand_card;
-        }
-        if (mode == REANIMATEXTRA_LEAVE_IN_GRAVEYARD)
-        {
-          return grave_index;
-        }
-        if (mode == REANIMATEXTRA_EXILE_FROM_GRAVEYARD)
-        {
-          rfg_card_from_grave(t_player, grave_index);
-          return -1;
-        }
-        return -1;
-      }
-      grave_index = grave_index + -1;
-    } while (grave_index != -1);
-  }
-  return grave_index;
+int seek_grave_for_id_to_reanimate(int player, int card, int t_player, int id, reanimate_mode_t mode){
+	// mode >= 0: forward to reanimate_permanent
+	//        -1: return to hand, return new card
+	//        -2: leave in graveyard, return position
+	//        -3: exile from graveyard
+	const int *grave = get_grave(t_player);
+	int count = count_graveyard(t_player)-1;
+	int zombo = -1;
+	while( count > -1 ){
+			if( cards_data[grave[count]].id == id ){
+				if (mode >= 0){
+					zombo = reanimate_permanent(player, card, t_player, count, mode);
+				} else if (mode == REANIMATEXTRA_RETURN_TO_HAND2){
+					zombo = add_card_to_hand(t_player, grave[count]);
+					remove_card_from_grave(t_player, count);
+				} else if (mode == REANIMATEXTRA_LEAVE_IN_GRAVEYARD){
+					zombo = count;
+				} else if (mode == REANIMATEXTRA_EXILE_FROM_GRAVEYARD){
+					rfg_card_from_grave(t_player, count);
+				}
+				break;
+			}
+			count--;
+	}
+	return zombo;
 }
 
 /* Chooses a card in t_player's graveyard that matches this_test.  Sets {player,card}->targets[ret_location].player to its location in the graveyard and
  * {player,card}->targets[ret_location].card to its internal_card_id.  Returns the location, or -1 if not chosen.
  * If anything else removes a lower card in the graveyard before the selected card is acted upon, this will fail.
  * Prefer select_target_from_grave_source()/select_target_from_either_grave() and validate_target_from_grave_source() in new code. */
-int new_select_target_from_grave(int player, int card, int t_player, select_grave_t mode,
-                                 int ai_mode, test_definition_t *this_test, int ret_location)
-{
-  int *graveyard;
-  card_instance_t *instance;
-  int result;
-
-  instance = get_card_instance(player, card);
-  result = new_select_a_card(player, t_player,
-                             (((mode & SFG_NOTARGET) == SFG_0) ? 2U : 5U),
-                             mode & SFG_CANNOT_CANCEL, ai_mode, -1, this_test);
-  if (result != -1)
-  {
-    graveyard = graveyard_ptr_mutable[t_player];
-    instance->targets[ret_location].player = result;
-    instance->targets[ret_location].card = graveyard[result];
-  }
-  return result;
+int new_select_target_from_grave(int player, int card, int t_player, select_grave_t mode, int ai_mode, test_definition_t *this_test, int ret_location){
+	card_instance_t *instance = get_card_instance(player, card);
+	int selected = new_select_a_card(player, t_player,
+									 (mode & SFG_NOTARGET) ? TUTOR_FROM_GRAVE_NOTARGET : TUTOR_FROM_GRAVE,
+									 (mode & SFG_CANNOT_CANCEL) ? 1 : 0,
+									 ai_mode, -1, this_test);
+	if( selected != -1 ){
+		const int *grave = get_grave(t_player);
+		instance->targets[ret_location].player = selected;
+		instance->targets[ret_location].card = grave[selected];
+	}
+	return selected;
 }
 
 /* Similar to new_select_target_from_grave(), but puts the graveyard_source[][] value in targets[ret_location].card instead of the internal_card_id, so the card
  * can be found even if it moves within the graveyard by the time it's validated.
  * Returns the internal_card_id, or -1 and sets cancel if not chosen. */
-int select_target_from_grave_source(int player, int card, int t_player, select_grave_t mode,
-                                         int ai_mode, test_definition_t *this_test,
-                                         int ret_location)
+int select_target_from_grave_source(int player, int card, int t_player, select_grave_t mode, int ai_mode, test_definition_t *this_test, int ret_location)
 {
-  int result;
-  card_instance_t *instance;
+  int selected = new_select_a_card(player, t_player,
+								   (mode & SFG_NOTARGET) ? TUTOR_FROM_GRAVE_NOTARGET : TUTOR_FROM_GRAVE,
+								   (mode & SFG_CANNOT_CANCEL) ? 1 : 0,
+								   ai_mode, -1, this_test);
+  if (selected == -1)
+	{
+	  if (!(mode & SFG_NO_SPELL_FIZZLED))
+		cancel = 1;
+	}
+  else
+	{
+	  card_instance_t* instance = get_card_instance(player, card);
+	  instance->targets[ret_location].player = selected;
+	  instance->targets[ret_location].card = graveyard_source[t_player][selected];
+	  selected = get_grave(t_player)[selected];
+	}
 
-  result = new_select_a_card(
-      player, t_player, (((mode & SFG_NOTARGET) == SFG_0) ? 2U : 5U),
-      mode & SFG_CANNOT_CANCEL, ai_mode, -1, this_test);
-  if (result == -1)
-  {
-    if ((mode & SFG_NO_SPELL_FIZZLED) == SFG_0)
-    {
-      spell_fizzled = 1;
-    }
-    return -1;
-  }
-  instance = get_card_instance(player, card);
-  instance->targets[ret_location].player = result;
-  instance->targets[ret_location].card = graveyard_source[t_player][result];
-  return graveyard_ptr_mutable[t_player][result];
+  return selected;
 }
 
 extern const char* hack_override_show_deck_done_button_label;
 /* ManalinkEh 2022: 0x26b2a10; original functions/deck.c:147. */
-void memcpy_inst_and_ext(card_instance_t *dest, const card_instance_t *src)
+void memcpy_inst_and_ext(card_instance_t* dest, const card_instance_t* src)
 {
-  card_ext_t *ext = dest->ext;
-  memcpy(ext, src->ext, sizeof(*ext));
-  memcpy(dest, src, sizeof(*dest));
+  card_ext_t* ext = dest->ext;
+  memcpy(dest->ext, src->ext, sizeof(card_ext_t));
+  memcpy(dest, src, sizeof(card_instance_t));
   dest->ext = ext;
 }
 
 /* ManalinkEh 2022: 0x26b2e90; original functions/deck.c:345. */
-int add_card_to_hand_invisible(int player, int iid)
-{
-  unsigned int saved_state;
-  int card;
-  card_instance_t *instance;
-
-  card = add_card_to_hand(player, iid);
-  if (-1 < card)
-  {
-
-    instance = get_card_instance(player, card);
-    saved_state = instance->state;
-    hand_count[player] = hand_count[player] + -1;
-    instance->state = saved_state | 0x20;
-  }
-  return card;
+int add_card_to_hand_invisible(int player, int iid){
+	int card_added = add_card_to_hand(player, iid);
+	if( card_added > -1 ){
+		card_instance_t* inst = get_card_instance(player, card_added);
+		inst->state |= STATE_INVISIBLE;
+		--hand_count[player];
+	}
+	return card_added;
 }
 
 /* ManalinkEh 2022: 0x26b33d0; original functions/deck.c:417. */
-card_instance_t *on_stack(int player, int card)
-{
-  card_instance_t *instance;
-
-  instance = get_card_instance(player, card);
-  if (((instance->state & (STATE_OUBLIETTED | STATE_INVISIBLE | STATE_IN_PLAY)) == 0x20) &&
-      (-1 < instance->internal_card_id))
-  {
-    return instance;
-  }
-  return NULL;
+card_instance_t* on_stack(int player, int card){
+	card_instance_t* instance = get_card_instance(player, card);
+	if( (instance->state & (STATE_OUBLIETTED|STATE_INVISIBLE|STATE_IN_PLAY)) == STATE_INVISIBLE ){
+		int id = instance->internal_card_id;
+		if( id > -1 ){
+			return instance;
+		}
+	}
+	return NULL;
 }
 
 /* ManalinkEh 2022: 0x26b3680; original functions/deck.c:516. */
-void unmeld(int csvid, int *csvida, int *csvidb)
-{
-  switch (csvid)
-  {
-    case CARD_ID_CHITTERING_HOST:
-      *csvida = CARD_ID_GRAF_RATS;
-      *csvidb = CARD_ID_MIDNIGHT_SCAVENGERS;
-      return;
-    case CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP:
-      *csvida = CARD_ID_HANWEIR_BATTLEMENTS;
-      *csvidb = CARD_ID_HANWEIR_GARRISON;
-      return;
-    case CARD_ID_BRISELA_VOICE_OF_NIGHTMARES:
-      *csvida = CARD_ID_GISELA_THE_BROKEN_BLADE;
-      *csvidb = CARD_ID_BRUNA_THE_FADING_LIGHT;
-      return;
-    default:
-      *csvida = csvid;
-      *csvidb = -1;
-  }
+void unmeld(int csvid, int* csvida, int* csvidb){
+	switch(csvid){
+		case CARD_ID_BRISELA_VOICE_OF_NIGHTMARES:
+		{
+			*csvida = CARD_ID_GISELA_THE_BROKEN_BLADE;
+			*csvidb = CARD_ID_BRUNA_THE_FADING_LIGHT;
+			break;
+		}
+		case CARD_ID_CHITTERING_HOST:
+		{
+			*csvida = CARD_ID_GRAF_RATS;
+			*csvidb = CARD_ID_MIDNIGHT_SCAVENGERS;
+			break;
+		}
+		case CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP:
+		{
+			*csvida = CARD_ID_HANWEIR_BATTLEMENTS;
+			*csvidb = CARD_ID_HANWEIR_GARRISON;
+			break;
+		}
+		default: *csvida = csvid; *csvidb = -1; break;
+	}
 }
 
 /* ManalinkEh 2022: 0x26b36e0; original functions/deck.c:542. */
-int set_inst_info(card_instance_t *inst, int cid, uint32_t data, uint16_t data2)
-{
-  inst_info_t *entries = inst->ext->inst_info_data;
-  int slot;
-  for (slot = 0; slot < 6; ++slot)
-    if ((uint32_t)entries[slot].id == (uint32_t)cid)
-      break;
-  if (slot == 6)
-  {
-    for (slot = 0; slot < 6; ++slot)
-      if (entries[slot].id == 0)
-        break;
-    if (slot == 6)
-      return 0;
-  }
-  entries[slot].id = (uint16_t)cid;
-  entries[slot].data2 = data2;
-  entries[slot].data = data;
-  return 1;
+int set_inst_info(card_instance_t* inst, int cid, uint32_t data, uint16_t data2){
+	int i;
+	card_ext_t* ext = inst->ext;
+	for(i=0;i<EXT_MAX_INFO;i++){
+		if( ext->inst_info_data[i].id == cid ){
+			inst->ext->inst_info_data[i].id = cid;
+			inst->ext->inst_info_data[i].data = data;
+			inst->ext->inst_info_data[i].data2 = data2;
+			return 1;
+		}
+	}
+	for(i=0;i<EXT_MAX_INFO;i++){
+		if( ext->inst_info_data[i].id == 0 ){
+			inst->ext->inst_info_data[i].id = cid;
+			inst->ext->inst_info_data[i].data = data;
+			inst->ext->inst_info_data[i].data2 = data2;
+			return 1;
+		}
+	}
+	return 0;
 }
 
 // Returns all cards matching test in player's graveyard to his hand.  Returns the number of matching cards.
 /* ManalinkEh 2022: 0x26b3740; original functions/deck.c:584. */
-inst_info_t inst_info(card_instance_t *inst, int cid)
-{
-  inst_info_t *entries = inst->ext->inst_info_data;
-  int slot;
-  for (slot = 0; slot < 6; ++slot)
-  {
-    if ((uint32_t)entries[slot].id == (uint32_t)cid)
-      return entries[slot];
-    if (entries[slot].id == 0)
-      break;
-  }
-  if (slot == 6)
-    slot = 5;
-  entries[slot].id = (uint16_t)cid;
-  entries[slot].data2 = 0;
-  entries[slot].data = 0;
-  return entries[slot];
+inst_info_t inst_info(card_instance_t* inst, int cid){
+	if (inst->ext->inst_info_data[0].id == cid)
+		return inst->ext->inst_info_data[0];
+	return info_outofline(inst, cid);
 }
 
 /* ManalinkEh 2022: 0x26b37f0; original functions/deck.c:603. */
-int increment_data(card_instance_t *inst, int cid)
-{
-  inst_info_t initial = inst_info(inst, cid);
-  inst_info_t second = inst_info(inst, cid);
-  return set_inst_info(inst, cid, initial.data + 1u, second.data2);
+int increment_data(card_instance_t* inst, int cid){
+	int init = inst_info(inst, cid).data;
+	int init2 = inst_info(inst, cid).data2;
+	return set_inst_info(inst, cid, init+1, init2);
 }
 
 /* ManalinkEh 2022: 0x26b3870; original functions/deck.c:608. */
-int increment_data2(card_instance_t *inst, int cid)
-{
-  inst_info_t initial = inst_info(inst, cid);
-  inst_info_t second = inst_info(inst, cid);
-  return set_inst_info(inst, cid, initial.data, (uint16_t)(second.data2 + 1));
+int increment_data2(card_instance_t* inst, int cid){
+	int init = inst_info(inst, cid).data;
+	int init2 = inst_info(inst, cid).data2;
+	return set_inst_info(inst, cid, init, init2+1);
 }
 
 /* ManalinkEh 2022: 0x26b38f0; original functions/deck.c:615. */
-void clear_info(card_instance_t *inst, int cid)
+void clear_info(card_instance_t* inst, int cid)
 {
-  inst_info_t *entries = inst->ext->inst_info_data;
-  for (int slot = 0; slot < 6; ++slot)
-  {
-    if (entries[slot].id == 0)
-      return;
-    while ((uint32_t)entries[slot].id == (uint32_t)cid)
-    {
-      if (slot < 5)
-        memmove(&entries[slot], &entries[slot + 1], (5 - slot) * sizeof(*entries));
-      entries[5].id = 0;
-    }
-  }
+	for (int i = 0; i < EXT_MAX_INFO && inst->ext->inst_info_data[i].id != 0; ++i)
+		while (inst->ext->inst_info_data[i].id == cid){
+			if (i < EXT_MAX_INFO - 1)
+				memmove(&inst->ext->inst_info_data[i], &inst->ext->inst_info_data[i+1], sizeof(inst_info_t) * (EXT_MAX_INFO - 1 - i));
+			inst->ext->inst_info_data[EXT_MAX_INFO - 1].id = 0;
+		}
 }
 
 /* ManalinkEh 2022: 0x26b3990; original functions/deck.c:625. */
-int store_iid(card_instance_t *inst, int16_t generating_id, int16_t stored_iid)
-{
-  inst_stored_iid_t *entries = inst->ext->inst_stored_iids;
-  for (int slot = 0; slot < 12; ++slot)
-    if (entries[slot].generating_id == -1)
-    {
-      entries[slot].generating_id = generating_id;
-      entries[slot].stored_iid = stored_iid;
-      return slot;
-    }
-  return -1;
+int store_iid(card_instance_t* inst, int16_t generating_id, int16_t stored_iid){
+	int i;
+	card_ext_t* ext = inst->ext;
+	for(i=0;i<EXT_MAX_STORED_IDS;i++){
+		if( ext->inst_stored_iids[i].generating_id == -1 ){
+			ext->inst_stored_iids[i].generating_id = generating_id;
+			ext->inst_stored_iids[i].stored_iid = stored_iid;
+			return i;
+		}
+	}
+	return -1;
 }
 
 /* ManalinkEh 2022: 0x26b39d0; original functions/deck.c:638. */
-int retrieve_stored_iids(card_instance_t *inst, int16_t generating_id, int16_t *iids)
-{
-  int count = 0;
-  inst_stored_iid_t *entries = inst->ext->inst_stored_iids;
-  for (int slot = 0; slot < 12; ++slot)
-    if (entries[slot].generating_id == generating_id)
-      iids[count++] = entries[slot].stored_iid;
-  return count;
+int retrieve_stored_iids(card_instance_t* inst, int16_t generating_id, int16_t* iids){
+	int i, count = 0;
+	card_ext_t* ext = inst->ext;
+	for(i=0;i<EXT_MAX_STORED_IDS;i++){
+		if( ext->inst_stored_iids[i].generating_id == generating_id ){
+			iids[count] = ext->inst_stored_iids[i].stored_iid;
+			count++;
+		}
+	}
+	return count;
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 void unmeld(int csvid, int *csvida, int *csvidb);
 
 /* ManalinkEh 2022: 0x26b3a10; original functions/deck.c:650. */
-void clear_stored_iids(card_instance_t *inst, int16_t generating_id)
-{
-  inst_stored_iid_t *entries = inst->ext->inst_stored_iids;
-  for (int slot = 0; slot < 12; ++slot)
-    if (entries[slot].generating_id == generating_id)
-    {
-      entries[slot].generating_id = -1;
-      entries[slot].stored_iid = -1;
-    }
+void clear_stored_iids(card_instance_t* inst, int16_t generating_id){
+	int i;
+	card_ext_t* ext = inst->ext;
+	for(i=0;i<EXT_MAX_STORED_IDS;i++){
+		if( ext->inst_stored_iids[i].generating_id == generating_id ){
+			ext->inst_stored_iids[i].generating_id = -1;
+			ext->inst_stored_iids[i].stored_iid = -1;
+		}
+	}
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
@@ -2955,20 +2863,13 @@ void kill_target0(int player, int card, kill_t kill_mode);
 /* ManalinkEh 2022: 0x26b5a30; original functions/deck.c:1544. */
 void kill_target0(int player, int card, kill_t kill_mode)
 {
-  int target_card;
-  int target_player;
-  card_instance_t *instance;
-
-  instance = get_card_instance(player, card);
-  target_card = instance->targets[0].card;
-  target_player = instance->targets[0].player;
-
-  if ((-1 < target_player) && (-1 < target_card))
-  {
-    kill_card_impl(target_player, target_card, kill_mode, 0);
-    return;
-  }
-  return;
+  card_instance_t* instance = get_card_instance(player, card);
+  if (instance->internal_card_id == activation_card)
+	{
+	  player = instance->parent_controller;
+	  card = instance->parent_card;
+	}
+  kill_card(instance->targets[0].player, instance->targets[0].card, kill_mode);
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
@@ -3085,27 +2986,15 @@ int pre_counterspell(int player, int card, int to_counter_player, int to_counter
 }
 
 /* ManalinkEh 2022: 0x26b7650; original functions/deck.c:2108. */
-int count_iid_in_rfg(int player, int iid)
-{
-  int *exile;
-  int exile_index;
-  int matches;
-
-  exile = rfg_ptr[player];
-  exile_index = count_rfg(player);
-  matches = 0;
-  if (-1 < exile_index)
-  {
-    do
-    {
-      if (exile[exile_index] == iid)
-      {
-        matches = matches + 1;
-      }
-      exile_index = exile_index + -1;
-    } while (exile_index != -1);
-  }
-  return matches;
+int count_iid_in_rfg(int player, int iid){
+	int* rfg = rfg_ptr[player];
+	int i, count = 0;
+	for (i = count_rfg(player); i >= 0; --i){
+		if (rfg[i] == iid){
+			count++;
+		}
+	}
+	return count;
 }
 
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
@@ -3113,93 +3002,68 @@ card_instance_t *on_stack(int player, int card);
 
 /* Prompts for a graveyard (if both have a targetable card), then prompts for a card.  Returns -1 and sets cancel if cancelled or there's no targets.
  * Otherwise identical to select_target_from_grave_source(). */
-int select_target_from_either_grave(int player, int card, select_grave_t mode,
-                                    int ai_mode_own_graveyard, int ai_mode_opponent_graveyard,
-                                    test_definition_t *test, int ret_location_graveyard,
-                                    int ret_location_card)
+int select_target_from_either_grave(int player, int card, select_grave_t mode, int ai_mode_own_graveyard, int ai_mode_opponent_graveyard,
+									test_definition_t* test, int ret_location_graveyard, int ret_location_card)
 {
-  int human_grave_count;
-  int ai_grave_count;
-  int selected_card_or_ai_mode;
-  card_instance_t *instance;
-  bool human_grave_available;
-  bool ai_grave_available;
-  select_grave_t card_selection_mode;
-  target_t tgt_gy;
-  target_definition_t td;
+  int p0 = new_special_count_grave(0, test);
+  int p1 = new_special_count_grave(1, test);
 
-  human_grave_count = new_special_count_grave(0, test);
-  ai_grave_count = new_special_count_grave(1, test);
-  human_grave_available = human_grave_count != 0;
-  ai_grave_available = ai_grave_count != 0;
-  card_selection_mode = mode;
-  if (human_grave_available && ai_grave_available)
-  {
-    card_selection_mode = mode & ~SFG_CANNOT_CANCEL;
-  }
-  while (true)
-  {
-    if (human_grave_available && ai_grave_available)
-    {
-      base_target_definition(player, card, &td, 0);
-      td.zone = TARGET_ZONE_PLAYERS;
-      td.allow_cancel = (mode ^ SFG_CANNOT_CANCEL) & SFG_CANNOT_CANCEL;
-      load_text(NULL, "TARGET_GRAVEYARD");
-      if (select_target(player, card + -1000, &td, text_lines[0], &tgt_gy) == 0)
-      {
-        spell_fizzled = 1;
-        return -1;
-      }
-      hack_override_show_deck_done_button_label = "Rechoose GY";
-    }
-    else
-    {
-      if (human_grave_count == 0 && ai_grave_count == 0)
-      {
-        spell_fizzled = 1;
-        return -1;
-      }
-      tgt_gy.player = (int32_t)(human_grave_count == 0);
-    }
-    selected_card_or_ai_mode = ai_mode_opponent_graveyard;
-    if (player == tgt_gy.player)
-    {
-      selected_card_or_ai_mode = ai_mode_own_graveyard;
-    }
-    selected_card_or_ai_mode =
-        select_target_from_grave_source(player, card, tgt_gy.player, card_selection_mode,
-                                        selected_card_or_ai_mode, test, ret_location_card);
-    hack_override_show_deck_done_button_label = NULL;
-    if (selected_card_or_ai_mode != -1)
-    {
-      instance = get_card_instance(player, card);
-      if (-1 < ret_location_graveyard)
-      {
-        instance->targets[ret_location_graveyard].player = tgt_gy.player;
-        instance->targets[ret_location_graveyard].card = -1;
-        return selected_card_or_ai_mode;
-      }
-      return selected_card_or_ai_mode;
-    }
-    if (!human_grave_available || !ai_grave_available)
-    {
-      spell_fizzled = 1;
-      hack_override_show_deck_done_button_label = NULL;
-      return -1;
-    }
-    if (ai_is_speculating == 1)
-      break;
-    if ((player == 1) && (((unsigned char)trace_mode & 2) == 0))
-    {
-      spell_fizzled = 1;
-      hack_override_show_deck_done_button_label = NULL;
-      return -1;
-    }
-    spell_fizzled = 0;
-  }
-  spell_fizzled = 1;
+  target_t tgt_gy;
+
+ rechoose_graveyard:
+  if (p0 && p1)
+	{
+	  target_definition_t td;
+	  base_target_definition(player, card, &td, 0);
+	  td.zone = TARGET_ZONE_PLAYERS;
+	  td.allow_cancel = (mode & SFG_CANNOT_CANCEL) ? 0 : 1;
+
+	  load_text(0, "TARGET_GRAVEYARD");
+	  if (!select_target(player, card-1000, &td, text_lines[0], &tgt_gy))
+		{
+		  cancel = 1;
+		  return -1;
+		}
+	}
+  else if (p0 || p1)
+	tgt_gy.player = (p0 ? 0 : 1);
+  else
+	{
+	  cancel = 1;
+	  return -1;
+	}
+
+  int temp_mode = mode;
+  if (p0 && p1){
+	  hack_override_show_deck_done_button_label = "Rechoose GY";
+	  temp_mode &= ~SFG_CANNOT_CANCEL;
+	}
+  int rval = select_target_from_grave_source(player, card, tgt_gy.player, temp_mode,
+											 tgt_gy.player == player ? ai_mode_own_graveyard : ai_mode_opponent_graveyard,
+											 test, ret_location_card);
   hack_override_show_deck_done_button_label = NULL;
-  return -1;
+
+  if (rval == -1)
+	{
+	  if (p0 && p1 && !IS_AI(player))
+		{
+		  cancel = 0;
+		  goto rechoose_graveyard;
+		}
+	  else
+		cancel = 1;
+	}
+  else
+	{
+	  card_instance_t* instance = get_card_instance(player, card);
+	  if (ret_location_graveyard >= 0)
+		{
+		  instance->targets[ret_location_graveyard].player = tgt_gy.player;
+		  instance->targets[ret_location_graveyard].card = -1;
+		}
+	}
+
+  return rval;
 }
 
 /* Checks to see if get_grave(whose_graveyard)[{player,card}->targets[target_location].player] is still {player,card}->targets[target_location].card.
@@ -3220,26 +3084,24 @@ int validate_target_from_grave(int player, int card, int t_player, int targ_loca
 
 /* Similar to validate_target_from_grave(), but uses the values set in select_target_from_grave_source()/select_target_from_either_grave() to find the selected
  * card even if it's moved within its graveyard.  Returns the position within whose_graveyard's graveyard if the card is still there, else -1. */
-int validate_target_from_grave_source(int player, int card, int whose_graveyard,
-                                      int target_location)
+int validate_target_from_grave_source(int player, int card, int whose_graveyard, int target_location)
 {
   if (graveyard_has_shroud(whose_graveyard))
-    return -1;
+	return -1;
 
-  card_instance_t *instance = get_card_instance(player, card);
+  card_instance_t* instance = get_card_instance(player, card);
 
   if (instance->targets[target_location].card == -1)
-    return -1;
+	return -1;
 
-  int pos = find_in_graveyard_by_source(whose_graveyard, instance->targets[target_location].card,
-                                        (uint16_t)instance->targets[target_location].player);
+  int pos = find_in_graveyard_by_source(whose_graveyard, instance->targets[target_location].card, (instance->targets[target_location].player & 0xFFFF));
 
   if (pos == -1)
-    return -1;
+	return -1;
 
-  instance->targets[target_location].player =
-      (whose_graveyard << 16) | pos; // update position in targets, just in case something looks for
-                                     // it there instead of checking return value
+  instance->targets[target_location].player = pos;	// update position in targets, just in case something looks for it there instead of checking return value
+  instance->targets[target_location].player |= whose_graveyard<<16;
+
 
   return pos;
 }
@@ -3451,53 +3313,32 @@ void whenever_a_card_is_put_into_a_graveyard_from_anywhere_exile_that_card(int p
 /* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int pre_counterspell(int player, int card, int to_counter_player, int to_counter_card);
 
-int count_types_in_grave(int player)
-{
-  int *next_grave_card;
-  unsigned int type_count;
-  type_t card_types;
-  int result;
-  type_t v;
-  int *grave_cursor;
-  int grave_owner;
-
-  grave_owner = 0;
-  type_count = 0;
-  v = TYPE_NONE;
-  do
-  {
-    if ((player == grave_owner) || (player == 2))
-    {
-      grave_cursor = graveyard_ptr_mutable[grave_owner];
-      result = *grave_cursor;
-      while (result != -1)
-      {
-        card_types = get_type(-1, result);
-        v = card_types & (TARGET_TYPE_PLANESWALKER | TYPE_ARTIFACT | TYPE_INSTANT | TYPE_SORCERY |
-                          TYPE_ENCHANTMENT | TYPE_CREATURE | TYPE_LAND) |
-            v;
-        result =
-            has_subtype_by_id(player, (unsigned int)cards_data[*grave_cursor].id, SUBTYPE_TRIBAL);
-        if (result != 0)
-        {
-          v = v | TARGET_TYPE_TOKEN;
-        }
-        next_grave_card = grave_cursor + 1;
-        grave_cursor = grave_cursor + 1;
-        result = *next_grave_card;
-      }
-      type_count = num_bits_set(v);
-      if (7 < (int)type_count)
-      {
-        return type_count;
-      }
-    }
-    grave_owner = grave_owner + 1;
-    if (grave_owner == 2)
-    {
-      return type_count;
-    }
-  } while (true);
+int count_types_in_grave(int player){
+	int i;
+	int result = 0;
+	int pump = 0;
+	for(i=0; i<2; i++ ){
+		if( i == player || player == ANYBODY ){
+			int count = 0;
+			const int *grave = get_grave(i);
+			while( grave[count] != -1 ){
+					/* Whitelist allowable types.  get_type() deliberately reports interrupts as TYPE_INSTANT|TYPE_INTERRUPT, for example.
+					 * It may be made to do the same with other cases in the future.
+					 * It does deal correctly with flash permanents, instant-speed sorceries, enchantments vs. planewalkers, etc., though.
+					 */
+					result |= get_type(-1, grave[count]) & (TYPE_LAND | TYPE_CREATURE | TYPE_ENCHANTMENT | TYPE_SORCERY | TYPE_INSTANT | TYPE_ARTIFACT | TARGET_TYPE_PLANESWALKER);
+					if( has_subtype_by_id(player, cards_data[grave[count]].id, SUBTYPE_TRIBAL) ){
+						result |= TARGET_TYPE_TOKEN;	// this bit known to be free, as we didn't whitelist it above
+					}
+					count++;
+			}
+			pump = num_bits_set(result);
+			if( pump >= 8 ){
+				break;
+			}
+		}
+	}
+	return pump;
 }
 
 #ifndef SHANDALAR
@@ -3525,23 +3366,24 @@ int count_types_in_grave(int player)
 
 #ifndef SHANDALAR
 /* Recovered October 2022 inline mechanics; native callers retain their expansions. */
-static inst_info_t info_outofline(card_instance_t *inst, int cid)
-{
-  inst_info_t *entries = inst->ext->inst_info_data;
-  int slot;
-  for (slot = 0; slot < 6; ++slot)
-  {
-    if ((uint32_t)entries[slot].id == (uint32_t)cid)
-      return entries[slot];
-    if (entries[slot].id == 0)
-      break;
-  }
-  if (slot == 6)
-    slot = 5;
-  entries[slot].id = (uint16_t)cid;
-  entries[slot].data2 = 0;
-  entries[slot].data = 0;
-  return entries[slot];
+static inst_info_t info_outofline(card_instance_t* inst, int cid){
+	for (int i = 0; i < EXT_MAX_INFO; ++i){
+		if (inst->ext->inst_info_data[i].id == cid)
+			return inst->ext->inst_info_data[i];
+
+		if (inst->ext->inst_info_data[i].id == 0){
+			inst->ext->inst_info_data[i].id = cid;
+			inst->ext->inst_info_data[i].data2 = 0;
+			inst->ext->inst_info_data[i].data = 0;
+			return inst->ext->inst_info_data[i];
+		}
+	}
+
+	//fatal("card_aux_t::info_outofline(): out of space");
+	inst->ext->inst_info_data[EXT_MAX_INFO - 1].id = cid;
+	inst->ext->inst_info_data[EXT_MAX_INFO - 1].data2 = 0;
+	inst->ext->inst_info_data[EXT_MAX_INFO - 1].data = 0;
+	return inst->ext->inst_info_data[EXT_MAX_INFO - 1];
 }
 #endif
 
@@ -3564,3 +3406,17 @@ void real_put_on_top_of_deck(int player, int card)
     raw_put_iid_on_top_of_deck(owner, iid);
   call_sub_437E20_unless_ai_is_speculating();
 }
+
+#if 0
+/* Original inactive read-only info lookup. */
+static inst_info_t get_info_outofline(card_instance_t* inst, int cid){
+	for (int i = 1; i < EXT_MAX_INFO; ++i){
+		if (inst->ext->inst_info_data[i].id == cid)
+			return inst->ext->inst_info_data[i];
+		else if (inst->ext->inst_info_data[i].id == 0)
+			break;
+	}
+	inst_info_t zero_info_data = {0, 0, 0};
+	return zero_info_data;
+}
+#endif

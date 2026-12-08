@@ -1,49 +1,35 @@
 #include "manalink.h"
 #include "../graveyard_deaths.h"
 
-/* Canonical recovered helper declarations. */
-void seek_grave_to_reanimate_this_turn(int player, int t_player, int selected_type,
-                                            reanimate_mode_t mode);
-
 #define TOKEN_FLAG (1<<31)
 
-void increase_dead_count(int player, int iid, int is_tok)
-{
-  int card;
-  card_instance_t *instance;
-  target_t *dead_iid_slot;
+void increase_dead_count(int player, int iid, int is_tok){
 
-  card = get_deadbox_card(player);
-  if (-1 < card)
-  {
-    instance = get_card_instance(player, card);
-    if (is_tok != 0)
-    {
-      iid = iid | 0x80000000;
-    }
-    dead_iid_slot = instance->targets;
-    do
-    {
-      if (dead_iid_slot->player == -1)
-      {
-        dead_iid_slot->player = iid;
-        break;
-      }
-      dead_iid_slot = (target_t *)&dead_iid_slot->card;
-    } while (dead_iid_slot <= &instance->targets[0x11].card);
-    hack_silent_counters = hack_silent_counters + 1;
-    add_counters(player, card, player, card, COUNTER_DEATH, 1);
-    if (is_tok == 0)
-    {
-      add_counters(player, card, player, card, COUNTER_CORPSE, 1);
-      hack_silent_counters = hack_silent_counters + -1;
-    }
-    else
-    {
-      hack_silent_counters = hack_silent_counters + -1;
-    }
-  }
-  return;
+	int dbc = get_deadbox_card(player);
+	if( dbc < 0 ){
+		return;
+	}
+	card_instance_t *instance = get_card_instance( player, dbc );
+
+	if (is_tok){
+		iid |= TOKEN_FLAG;
+	}
+
+	int* q;
+	for (q = &instance->targets[0].player; q <= &instance->targets[17].card; ++q){
+		if (*q == -1){
+			*q = iid;
+			break;
+		}
+	}
+
+	++hack_silent_counters;
+	add_counter(player, dbc, player, dbc, COUNTER_DEATH);
+	if( is_tok == 0 ){
+		add_counter(player, dbc, player, dbc, COUNTER_CORPSE);
+	}
+	--hack_silent_counters;
+
 }
 
 int get_dead_count(int player, int mode){
@@ -87,35 +73,26 @@ int get_dead_count(int player, int mode){
 	return amount;
 }
 
-void reset_dead_count(void)
-{
+void reset_dead_count(void){
   memset(graveyard_death_sources, -1, sizeof(graveyard_death_sources));
   graveyard_death_turn = turn_count;
-  int card;
-  card_instance_t *instance;
-  target_t *dead_record;
-  int player;
 
-  player = 0;
-  do
-  {
-    card = get_deadbox_card(player);
-    if (card < 0)
-    {
-      return;
-    }
-    instance = get_card_instance(player, card);
-    remove_all_counters(player, card, player, card, ~COUNTER_P1_P1);
-    dead_record = instance->targets;
-    do
-    {
-      dead_record->player = -1;
-      dead_record->card = -1;
-      dead_record = dead_record + 1;
-    } while (dead_record != instance->targets + 0x12);
-    player = player + 1;
-  } while (player != 2);
-  return;
+	int p;
+	for(p=0; p<2; p++){
+		int dbc = get_deadbox_card(p);
+		if( dbc < 0 ){
+			return;
+		}
+		if( dbc != -1 ){
+			card_instance_t *instance = get_card_instance( p, dbc );
+			remove_all_counters(p, dbc, p, dbc, -1);
+			int i;
+			for(i=0; i<18; i++){
+				instance->targets[i].player = -1;
+				instance->targets[i].card = -1;
+			}
+		}
+	}
 }
 
 int card_deadbox(int player, int card, event_t event){
@@ -202,6 +179,30 @@ int card_deadbox(int player, int card, event_t event){
 	return 0;
 }
 
+void seek_grave_to_reanimate_this_turn(int player, int t_player, int selected_type, reanimate_mode_t mode){
+
+	int non_pw = selected_type & GDC_NONPLANESWALKER;
+	selected_type &= ~(GDC_NONTOKEN | GDC_NONPLANESWALKER);	/* we effectively force nontoken anyway, just in case there's a different nontoken card of the same
+															 * name in the graveyard */
+
+	int p, *q;
+	for(p=0; p<2; p++){
+		if( p == t_player || t_player == 2 ){
+			int dbc = get_deadbox_card(p);
+			if( dbc > -1 ){
+				card_instance_t *instance = get_card_instance( p, dbc );
+				for (q = &instance->targets[0].player; q <= &instance->targets[17].card; ++q){
+					if (*q != -1 && !(*q & TOKEN_FLAG)
+						&& is_what(-1, *q, selected_type)
+						&& !(non_pw && is_planeswalker(-1, *q))){
+						seek_grave_for_id_to_reanimate(player, -1, p, cards_data[*q].id, mode);
+					}
+				}
+			}
+		}
+	}
+}
+
 void reanimate_all_dead_this_turn(int player, int selected_type){
 	return seek_grave_to_reanimate_this_turn(player, player, selected_type, REANIMATE_DEFAULT);
 }
@@ -210,12 +211,8 @@ void return_all_dead_this_turn_to_hand(int player, int selected_type){
 	return seek_grave_to_reanimate_this_turn(player, player, selected_type, REANIMATE_RETURN_TO_HAND);
 }
 
-/* Keep the canonical graveyard identity, rather than an IID or a filtered
-   chooser index. An older copy, a discarded copy, and a later re-entry are
-   different objects even when they have the same printed name. */
 int graveyard_death_sources[2][500];
 int graveyard_death_turn = -1;
-
 void manalinkeh_record_graveyard_death(int player, int source)
 {
   if (graveyard_death_turn != turn_count){
@@ -229,7 +226,6 @@ void manalinkeh_record_graveyard_death(int player, int source)
       return;
     }
 }
-
 static int graveyard_card_died_this_turn(int player, int pos)
 {
   if (graveyard_death_turn != turn_count) return 0;
@@ -237,7 +233,6 @@ static int graveyard_card_died_this_turn(int player, int pos)
     if (graveyard_death_sources[player][i] == graveyard_source[player][pos]) return 1;
   return 0;
 }
-
 int choose_a_dead_this_turn(int player, int card, int t_player, int can_cancel,
                            int ai_selection_mode, test_definition_t *test, int target_pos)
 {
@@ -274,6 +269,7 @@ int choose_a_dead_this_turn(int player, int card, int t_player, int can_cancel,
   return pos;
 }
 
+// This is inaccurate, as there's no way to know if a specific card went into graveyard from play after the exact moment it happens
 int has_type_dead_this_turn_in_grave(int player, test_definition_t *test)
 {
   for (int p = 0; p < 2; ++p){
@@ -284,39 +280,3 @@ int has_type_dead_this_turn_in_grave(int player, test_definition_t *test)
   }
   return 0;
 }
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2671e30; original functions/deadbox.c:179. */
-void seek_grave_to_reanimate_this_turn(int player, int t_player, int selected_type,
-                                       reanimate_mode_t mode)
-{
-  int non_pw = selected_type & 0x40000000U;
-  for (int p = 0; p < 2; ++p)
-  {
-    if (t_player != p && t_player != 2)
-      continue;
-    int dbc = get_deadbox_card(p);
-    if (dbc < 0)
-      continue;
-    card_instance_t *instance = get_card_instance(p, dbc);
-    for (int dead_slot = 0; dead_slot < 36; ++dead_slot)
-    {
-      int iid = dead_slot & 1 ? instance->targets[dead_slot / 2].card
-                              : instance->targets[dead_slot / 2].player;
-      if (iid < 0 || !is_what(-1, iid, selected_type & 0x3fffffff))
-        continue;
-      iid = dead_slot & 1 ? instance->targets[dead_slot / 2].card
-                          : instance->targets[dead_slot / 2].player;
-      if (non_pw)
-      {
-        if (is_planeswalker(-1, iid))
-          continue;
-        iid = dead_slot & 1 ? instance->targets[dead_slot / 2].card
-                            : instance->targets[dead_slot / 2].player;
-      }
-      seek_grave_for_id_to_reanimate(player, -1, p, (unsigned int)cards_data[iid].id, mode);
-    }
-  }
-}
-
-#endif

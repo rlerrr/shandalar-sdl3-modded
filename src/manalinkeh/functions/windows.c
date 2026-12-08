@@ -4,6 +4,8 @@
 #include <SDL3/SDL_timer.h>
 
 #include "manalink.h"
+/* MOK 0x0046c8f0 is owned by magic/src/cardlist.c. */
+extern INT_PTR CALLBACK dlgfunc_show_deck(HWND hwnd, UINT msg, WPARAM wparam_dc, LPARAM lparam_data);
 #include "magic/src/duel_host.h"
 
 EXPANSION_t hack_show_deck_force_expansion;
@@ -194,13 +196,13 @@ static bitset128 get_icons(int player, int card, int is_damage_card)
   bitset128_reset_all(&rval);
 
   if (player < 0 || player > 1 || card < 0 || card >= 150)
-    return rval;
+	return rval;
 
   if (get_setting(SETTING_ABILITY_ICON_MAX) < 0)
-  {
-    bitset128_set_all(&rval);
-    return rval;
-  }
+	{
+	  bitset128_set_all(&rval);
+	  return rval;
+	}
 
   keyword_t kw = 0;
   int spkw = 0;
@@ -208,63 +210,61 @@ static bitset128 get_icons(int player, int card, int is_damage_card)
   int not_valid_card = 0;
   type_t typ;
   {
-    card_instance_t *instance = get_displayed_card_instance(player, card);
+    card_instance_t* instance = get_displayed_card_instance(player, card);
 
     EnterCriticalSection(&critical_section_for_display);
 
     iid_t iid = instance->internal_card_id;
 
-    /* This check is the equivalent of !in_play(player, card), using instance instead of calling
-     * get_card_instance() internally. */
-    if (iid >= 0 &&
-        (instance->state & (STATE_OUBLIETTED | STATE_INVISIBLE | STATE_IN_PLAY)) == STATE_IN_PLAY)
-    {
-      if (is_damage_card == -1) // i.e., caller doesn't know
-        is_damage_card = cards_data[iid].id == 901;
-
-      if (is_damage_card)
+	/* This check is the equivalent of !in_play(player, card), using instance instead of calling get_card_instance()
+	 * internally. */
+    if (iid >= 0
+		  && (instance->state & (STATE_OUBLIETTED|STATE_INVISIBLE|STATE_IN_PLAY)) == STATE_IN_PLAY)
       {
-        spkw = instance->targets[16].card &
-               (SP_KEYWORD_DEATHTOUCH | SP_KEYWORD_LIFELINK | SP_KEYWORD_WITHER);
+		if (is_damage_card == -1)	// i.e., caller doesn't know
+		  is_damage_card = cards_data[iid].id == 901;
 
-        if (instance->regen_status & KEYWORD_INFECT)
-          bitset128_set(&rval, ICON_INFECT);
+		if (is_damage_card)
+		  {
+			spkw = instance->ext->sp_keywords & (SP_KEYWORD_DEATHTOUCH | SP_KEYWORD_LIFELINK | SP_KEYWORD_WITHER);
 
-        if (instance->token_status & STATUS_FIRST_STRIKE_DAMAGE)
-          bitset128_set(&rval, ICON_FIRST_STRIKE);
+			if (instance->regen_status & KEYWORD_INFECT)
+			  bitset128_set(&rval, ICON_INFECT);
 
-        if (instance->token_status & STATUS_TRAMPLE_DAMAGE)
-          bitset128_set(&rval, ICON_TRAMPLE);
+			if (instance->token_status & STATUS_FIRST_STRIKE_DAMAGE)
+			  bitset128_set(&rval, ICON_FIRST_STRIKE);
 
-        typ = TYPE_EFFECT;
+			if (instance->token_status & STATUS_TRAMPLE_DAMAGE)
+			  bitset128_set(&rval, ICON_TRAMPLE);
+
+			typ = TYPE_EFFECT;
+		  }
+		else
+		  {
+			kw = (keyword_t)instance->regen_status;
+			spkw = get_special_abilities_by_instance(instance);
+			if (spkw == -1)
+			  spkw = 0;
+			//untap_status = (untap_status_t)instance->untap_status;
+
+			typ = (type_t)cards_data[iid].type;
+
+			// This is mildly dangerous; cards_data can change during speculation.  But it's rare, and magic.exe already does it lots.
+			// const card_data_t* cd = &cards_data[iid];
+			// if ((typ & (TYPE_INSTANT|TYPE_INTERRUPT)) && (cd->type & TYPE_PERMANENT))
+			// bitset128_set(&rval, ICON_FLASH);	// won't actually show up in Manalink since all icons are suppressed while off battlefield
+
+			if (is_humiliated_by_instance(instance, AL_ALL))
+			  bitset128_set(&rval, ICON_LOST_ABILITIES);
+			else if (!can_use_activated_abilities_by_instance(instance))
+			  bitset128_set(&rval, ICON_CANT_ACTIVATE);
+
+			sf2 = get_special_flags2_by_instance(instance);
+			sf3 = get_special_flags3_by_instance(instance);
+		  }
       }
-      else
-      {
-        kw = (keyword_t)instance->regen_status;
-        spkw = get_special_abilities_by_instance(instance);
-        if (spkw == -1)
-          spkw = 0;
-        // untap_status = (untap_status_t)instance->untap_status;
-
-        typ = (type_t)cards_data[iid].type;
-
-        // This is mildly dangerous; cards_data can change during speculation.  But it's rare, and
-        // magic.exe already does it lots. const card_data_t* cd = &cards_data[iid]; if ((typ &
-        // (TYPE_INSTANT|TYPE_INTERRUPT)) && (cd->type & TYPE_PERMANENT)) bitset128_set(&rval,
-        // ICON_FLASH);	// won't actually show up in Manalink since all icons are suppressed while
-        // off battlefield
-
-        if (is_humiliated_by_instance(instance, AL_ALL))
-          bitset128_set(&rval, ICON_LOST_ABILITIES);
-        else if (!can_use_activated_abilities_by_instance(instance))
-          bitset128_set(&rval, ICON_CANT_ACTIVATE);
-
-        sf2 = get_special_flags2_by_instance(instance);
-        sf3 = get_special_flags3_by_instance(instance);
-      }
-    }
-    else
-      not_valid_card = 1;
+	else
+	  not_valid_card = 1;
 
     LeaveCriticalSection(&critical_section_for_display);
   }
@@ -273,157 +273,155 @@ static bitset128 get_icons(int player, int card, int is_damage_card)
     return rval;
 
   if (kw)
-  {
-    // Infuriating that display order doesn't match keyword order.
-    if (kw & (KEYWORD_FLYING | KEYWORD_REACH | KEYWORD_BANDING | KEYWORD_PROT_CREATURES |
-              KEYWORD_TRAMPLE | KEYWORD_DEFENDER))
     {
-      if (kw & KEYWORD_FLYING)
-        bitset128_set(&rval, ICON_FLYING);
-      if (kw & KEYWORD_REACH)
-        bitset128_set(&rval, ICON_REACH);
-      if (kw & KEYWORD_BANDING)
-        bitset128_set(&rval, ICON_BANDING);
-      if (kw & KEYWORD_TRAMPLE)
-        bitset128_set(&rval, ICON_TRAMPLE);
-      if (kw & KEYWORD_PROT_CREATURES)
-        bitset128_set(&rval, ICON_PROT_CREATURES);
-      if (kw & KEYWORD_DEFENDER)
-        bitset128_set(&rval, ICON_DEFENDER);
+      // Infuriating that display order doesn't match keyword order.
+      if (kw & (KEYWORD_FLYING | KEYWORD_REACH | KEYWORD_BANDING | KEYWORD_PROT_CREATURES | KEYWORD_TRAMPLE | KEYWORD_DEFENDER))
+		{
+		  if (kw & KEYWORD_FLYING)
+			bitset128_set(&rval, ICON_FLYING);
+		  if (kw & KEYWORD_REACH)
+			bitset128_set(&rval, ICON_REACH);
+		  if (kw & KEYWORD_BANDING)
+			bitset128_set(&rval, ICON_BANDING);
+		  if (kw & KEYWORD_TRAMPLE)
+			bitset128_set(&rval, ICON_TRAMPLE);
+		  if (kw & KEYWORD_PROT_CREATURES)
+		  bitset128_set(&rval, ICON_PROT_CREATURES);
+		  if (kw & KEYWORD_DEFENDER)
+			bitset128_set(&rval, ICON_DEFENDER);
+		}
+
+      if (kw & (KEYWORD_REGENERATION | KEYWORD_DOUBLE_STRIKE | KEYWORD_FIRST_STRIKE | KEYWORD_SHROUD | KEYWORD_INFECT))
+		{
+		  if (kw & KEYWORD_DOUBLE_STRIKE)
+			bitset128_set(&rval, ICON_DOUBLE_STRIKE);
+		  else if (kw & KEYWORD_FIRST_STRIKE)
+			bitset128_set(&rval, ICON_FIRST_STRIKE);
+
+		  if (kw & KEYWORD_REGENERATION)
+			bitset128_set(&rval, ICON_REGENERATION);
+		  if (kw & KEYWORD_SHROUD)
+			bitset128_set(&rval, ICON_SHROUD);
+		  if (kw & KEYWORD_INFECT)
+			bitset128_set(&rval, ICON_INFECT);
+		}
+
+      if (kw & KEYWORD_BASIC_LANDWALK)
+		rval.ull[0] |= (kw & KEYWORD_BASIC_LANDWALK) << ICON_SWAMPWALK;	// KEYWORD_SWAMPWALK is the first, so this is right
+
+      if (kw & (KEYWORD_PROT_COLORED | KEYWORD_PROT_ARTIFACTS))
+		rval.ull[0] |= (kw & (KEYWORD_PROT_COLORED | KEYWORD_PROT_ARTIFACTS)) << 4;	// KEYWORD PROT_BLACK 1<<11 to ICON_PROT_BLACK 15
     }
-
-    if (kw & (KEYWORD_REGENERATION | KEYWORD_DOUBLE_STRIKE | KEYWORD_FIRST_STRIKE | KEYWORD_SHROUD |
-              KEYWORD_INFECT))
-    {
-      if (kw & KEYWORD_DOUBLE_STRIKE)
-        bitset128_set(&rval, ICON_DOUBLE_STRIKE);
-      else if (kw & KEYWORD_FIRST_STRIKE)
-        bitset128_set(&rval, ICON_FIRST_STRIKE);
-
-      if (kw & KEYWORD_REGENERATION)
-        bitset128_set(&rval, ICON_REGENERATION);
-      if (kw & KEYWORD_SHROUD)
-        bitset128_set(&rval, ICON_SHROUD);
-      if (kw & KEYWORD_INFECT)
-        bitset128_set(&rval, ICON_INFECT);
-    }
-
-    if (kw & KEYWORD_BASIC_LANDWALK)
-      rval.ull[0] |= (kw & KEYWORD_BASIC_LANDWALK)
-                     << ICON_SWAMPWALK; // KEYWORD_SWAMPWALK is the first, so this is right
-
-    if (kw & (KEYWORD_PROT_COLORED | KEYWORD_PROT_ARTIFACTS))
-      rval.ull[0] |= (kw & (KEYWORD_PROT_COLORED | KEYWORD_PROT_ARTIFACTS))
-                     << 4; // KEYWORD PROT_BLACK 1<<11 to ICON_PROT_BLACK 15
-  }
 
   if (sf3 & SF3_RENOWNED)
-    bitset128_set(&rval, ICON_RENOWNED);
+	bitset128_set(&rval, ICON_RENOWNED);
   if (sf2 & SF2_MONSTROUS)
-    bitset128_set(&rval, ICON_MONSTROUS);
-  if (sf2 & SF2_KATABATIC_WINDS)
-    bitset128_set(&rval, ICON_CANT_ACTIVATE_TAP);
+	bitset128_set(&rval, ICON_MONSTROUS);
+  if ((sf2 & SF2_KATABATIC_WINDS)
+	  && !bitset128_isset(&rval, ICON_CANT_ACTIVATE))
+	bitset128_set(&rval, ICON_CANT_ACTIVATE_TAP);
   if (sf2 & SF2_PAIRED)
-    bitset128_set(&rval, ICON_SOULBOND);
+	bitset128_set(&rval, ICON_SOULBOND);
 
-  if (spkw) // All the icons that can't be shown in Manalink are commented-out in here, too, though
-            // they obviously won't all fit in sp_keyword_t
-  {
-    if (spkw & SP_KEYWORD_VIGILANCE)
-      bitset128_set(&rval, ICON_VIGILANCE);
-    // if (spkw & SP_KEYWORD_MADNESS)	// no bit assigned, and can't display anyway in Manalink
-    // since all icons are suppress while off battlefield bitset128_set(&rval, ICON_MADNESS);
-    if (spkw & SP_KEYWORD_CANNOT_BLOCK)
-      bitset128_set(&rval, ICON_CANT_BLOCK);
-    if (spkw & SP_KEYWORD_UNBLOCKABLE)
-      bitset128_set(&rval, ICON_UNBLOCKABLE);
-    if (spkw & SP_KEYWORD_SHADOW)
-      bitset128_set(&rval, ICON_SHADOW);
-    if (spkw & SP_KEYWORD_HORSEMANSHIP)
-      bitset128_set(&rval, ICON_HORSEMANSHIP);
-    if (spkw & SP_KEYWORD_FEAR)
-      bitset128_set(&rval, ICON_FEAR);
-    if (spkw & SP_KEYWORD_INTIMIDATE)
-      bitset128_set(&rval, ICON_INTIMIDATE);
-    if (spkw & SP_KEYWORD_DEATHTOUCH)
-      bitset128_set(&rval, ICON_DEATHTOUCH);
-    if (spkw & SP_KEYWORD_LIFELINK)
-      bitset128_set(&rval, ICON_LIFELINK);
-    if (spkw & SP_KEYWORD_FLANKING)
-      bitset128_set(&rval, ICON_FLANKING);
-    // if (spkw & SP_KEYWORD_RAMPAGE)	// no bit assigned
-    // bitset128_set(&rval, ICON_RAMPAGE);
-    if (spkw & SP_KEYWORD_BUSHIDO)
-      bitset128_set(&rval, ICON_BUSHIDO);
-    if (spkw & SP_KEYWORD_WITHER)
-      bitset128_set(&rval, ICON_WITHER);
-    // if (spkw & SP_KEYWORD_EXALTED)	// no bit assigned
-    // bitset128_set(&rval, ICON_EXALTED);
-    if (spkw & SP_KEYWORD_INDESTRUCTIBLE)
-      bitset128_set(&rval, ICON_INDESTRUCTIBLE);
-    if (spkw & SP_KEYWORD_HASTE)
-      bitset128_set(&rval, ICON_HASTE);
-    if (spkw & SP_KEYWORD_HEXPROOF)
-      bitset128_set(&rval, ICON_HEXPROOF);
-    // if (spkw & SP_KEYWORD_PROWESS)	// no bit assigned
-    // bitset128_set(&rval, ICON_PROWESS);
-    // if (spkw & SP_KEYWORD_DOESNT_UNTAP)	// no bit assigned
-    // bitset128_set(&rval, ICON_DOESNT_UNTAP);
-    // if (spkw & SP_KEYWORD_PERSIST)	// no bit assigned
-    // bitset128_set(&rval, ICON_PERSIST);
-    // if (spkw & SP_KEYWORD_UNDYING)	// no bit assigned
-    // bitset128_set(&rval, ICON_UNDYING);
-    // if (spkw & SP_KEYWORD_NINJUTSU)	// no bit assigned, and can't display anyway in Manalink
-    // since all icons are suppressed while off battlefield bitset128_set(&rval, ICON_NINJUTSU);
-    // if (spkw & SP_KEYWORD_CANT_BE_COUNTERED)	// no bit assigned, and can't display anyway in
-    // Manalink since all icons are suppressed while off battlefield bitset128_set(&rval,
-    // ICON_CANT_BE_COUNTERED);
-    // if (spkw & (SP_KEYWORD_PROT_MISC | SP_KEYWORD_GRANTED_PROT_MISC))	// no bit assigned
-    // bitset128_set(&rval, ICON_PROT_MISC);
-    if (spkw & SP_KEYWORD_SKULK)
-      bitset128_set(&rval, ICON_SKULK);
-    if (spkw & SP_KEYWORD_MENACE)
-      bitset128_set(&rval, ICON_MENACE);
-    // if (spkw & SP_KEYWORD_MORPH)	// no bit assigned
-    // bitset128_set(&rval, ICON_MORPH);
-    // if (spkw & SP_KEYWORD_MANIFEST)	// no bit assigned.  SF2_FACE_DOWN_DUE_TO_MANIFEST is
-    // closest, but gives away information - it's not set on manifested cards whose front has morph.
-    // bitset128_set(&rval, ICON_MANIFEST);
-    // if (spkw & SP_KEYWORD_DELVE)	// no bit assigned
-    // bitset128_set(&rval, ICON_DELVE);
-    // if (spkw & SP_KEYWORD_IMPROVISE)	// no bit assigned
-    // bitset128_set(&rval, ICON_IMPROVISE);
-    // if (spkw & SP_KEYWORD_CONVOKE)	// no bit assigned
-    // bitset128_set(&rval, ICON_CONVOKE);
-    // if (spkw & SP_KEYWORD_CANT_ATTACK)	// no bit assigned
-    // bitset128_set(&rval, ICON_CANT_ATTACK);
-    // if (spkw & SP_KEYWORD_REBOUND)	// no bit assigned
-    // bitset128_set(&rval, ICON_REBOUND);
-    // if (spkw & SP_KEYWORD_STORM)	// no bit assigned
-    // bitset128_set(&rval, ICON_STORM);
-    // if (spkw & SP_KEYWORD_PROVOKE)	// no bit assigned
-    // bitset128_set(&rval, ICON_PROVOKE);
-    // if (spkw & SP_KEYWORD_REPLICATE)	// no bit assigned
-    // bitset128_set(&rval, ICON_REPLICATE);
-    // if (spkw & SP_KEYWORD_PHASING)	// no bit assigned
-    // bitset128_set(&rval, ICON_PHASING);
-    if (spkw & SP_KEYWORD_SQUIRRELLINK)
-      bitset128_set(&rval, ICON_SQUIRRELLINK);
-    // if (spkw & SP_KEYWORD_SPLIT_SECOND)	// no bit assigned
-    // bitset128_set(&rval, ICON_SPLIT_SECOND);
-    // if (spkw & SP_KEYWORD_HEXPROOF_MONOCOLORED)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_MONOCOLORED);
-    // if (spkw & SP_KEYWORD_HEXPROOF_BLACK)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_BLACK);
-    // if (spkw & SP_KEYWORD_HEXPROOF_BLUE)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_BLUE);
-    // if (spkw & SP_KEYWORD_HEXPROOF_GREEN)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_GREEN);
-    // if (spkw & SP_KEYWORD_HEXPROOF_RED)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_RED);
-    // if (spkw & SP_KEYWORD_HEXPROOF_WHITE)	// no bit assigned
-    // bitset128_set(&rval, ICON_HEXPROOF_WHITE);
-  }
+  if (spkw)	// All the icons that can't be shown in Manalink are commented-out in here, too, though they obviously won't all fit in sp_keyword_t
+    {
+	  if (spkw & SP_KEYWORD_VIGILANCE)
+		bitset128_set(&rval, ICON_VIGILANCE);
+      //if (spkw & SP_KEYWORD_MADNESS)	// no bit assigned, and can't display anyway in Manalink since all icons are suppress while off battlefield
+	  //bitset128_set(&rval, ICON_MADNESS);
+	  if (spkw & SP_KEYWORD_CANNOT_BLOCK)
+		bitset128_set(&rval, ICON_CANT_BLOCK);
+	  if (spkw & SP_KEYWORD_UNBLOCKABLE)
+		bitset128_set(&rval, ICON_UNBLOCKABLE);
+	  if (spkw & SP_KEYWORD_SHADOW)
+		bitset128_set(&rval, ICON_SHADOW);
+	  if (spkw & SP_KEYWORD_HORSEMANSHIP)
+		bitset128_set(&rval, ICON_HORSEMANSHIP);
+	  if (spkw & SP_KEYWORD_FEAR)
+		bitset128_set(&rval, ICON_FEAR);
+	  if (spkw & SP_KEYWORD_INTIMIDATE)
+		bitset128_set(&rval, ICON_INTIMIDATE);
+	  if (spkw & SP_KEYWORD_DEATHTOUCH)
+		bitset128_set(&rval, ICON_DEATHTOUCH);
+	  if (spkw & SP_KEYWORD_LIFELINK)
+		bitset128_set(&rval, ICON_LIFELINK);
+	  if (spkw & SP_KEYWORD_FLANKING)
+		bitset128_set(&rval, ICON_FLANKING);
+	  //if (spkw & SP_KEYWORD_RAMPAGE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_RAMPAGE);
+	  if (spkw & SP_KEYWORD_BUSHIDO)
+		bitset128_set(&rval, ICON_BUSHIDO);
+	  if (spkw & SP_KEYWORD_WITHER)
+		bitset128_set(&rval, ICON_WITHER);
+	  //if (spkw & SP_KEYWORD_EXALTED)	// no bit assigned
+	  //bitset128_set(&rval, ICON_EXALTED);
+	  if (spkw & SP_KEYWORD_INDESTRUCTIBLE)
+		bitset128_set(&rval, ICON_INDESTRUCTIBLE);
+	  if (spkw & SP_KEYWORD_HASTE)
+		bitset128_set(&rval, ICON_HASTE);
+	  if (spkw & SP_KEYWORD_HEXPROOF)
+		bitset128_set(&rval, ICON_HEXPROOF);
+      //if (spkw & SP_KEYWORD_PROWESS)	// no bit assigned
+	  //bitset128_set(&rval, ICON_PROWESS);
+	  //if (spkw & SP_KEYWORD_DOESNT_UNTAP)	// no bit assigned
+	  //bitset128_set(&rval, ICON_DOESNT_UNTAP);
+      //if (spkw & SP_KEYWORD_PERSIST)	// no bit assigned
+	  //bitset128_set(&rval, ICON_PERSIST);
+      //if (spkw & SP_KEYWORD_UNDYING)	// no bit assigned
+	  //bitset128_set(&rval, ICON_UNDYING);
+      //if (spkw & SP_KEYWORD_NINJUTSU)	// no bit assigned, and can't display anyway in Manalink since all icons are suppressed while off battlefield
+	  //bitset128_set(&rval, ICON_NINJUTSU);
+      //if (spkw & SP_KEYWORD_CANT_BE_COUNTERED)	// no bit assigned, and can't display anyway in Manalink since all icons are suppressed while off battlefield
+	  //bitset128_set(&rval, ICON_CANT_BE_COUNTERED);
+      //if (spkw & (SP_KEYWORD_PROT_MISC | SP_KEYWORD_GRANTED_PROT_MISC))	// no bit assigned
+	  //bitset128_set(&rval, ICON_PROT_MISC);
+      if (spkw & SP_KEYWORD_SKULK)
+		bitset128_set(&rval, ICON_SKULK);
+      if (spkw & SP_KEYWORD_MENACE)
+		bitset128_set(&rval, ICON_MENACE);
+	  //if (spkw & SP_KEYWORD_MORPH)	// no bit assigned
+	  //bitset128_set(&rval, ICON_MORPH);
+	  //if (spkw & SP_KEYWORD_MANIFEST)	// no bit assigned.  SF2_FACE_DOWN_DUE_TO_MANIFEST is closest, but gives away information - it's not set on manifested cards whose front has morph.
+	  //bitset128_set(&rval, ICON_MANIFEST);
+	  //if (spkw & SP_KEYWORD_DELVE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_DELVE);
+	  //if (spkw & SP_KEYWORD_IMPROVISE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_IMPROVISE);
+	  //if (spkw & SP_KEYWORD_CONVOKE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_CONVOKE);
+	  //if (spkw & SP_KEYWORD_CANT_ATTACK)	// no bit assigned
+	  //bitset128_set(&rval, ICON_CANT_ATTACK);
+	  //if (spkw & SP_KEYWORD_REBOUND)	// no bit assigned
+	  //bitset128_set(&rval, ICON_REBOUND);
+	  //if (spkw & SP_KEYWORD_STORM)	// no bit assigned
+	  //bitset128_set(&rval, ICON_STORM);
+	  //if (spkw & SP_KEYWORD_PROVOKE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_PROVOKE);
+	  //if (spkw & SP_KEYWORD_REPLICATE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_REPLICATE);
+	  //if (spkw & SP_KEYWORD_PHASING)	// no bit assigned
+	  //bitset128_set(&rval, ICON_PHASING);
+	  if (spkw & SP_KEYWORD_SQUIRRELLINK)	// no bit assigned
+		bitset128_set(&rval, ICON_SQUIRRELLINK);
+	  //if (spkw & SP_KEYWORD_SPLIT_SECOND)	// no bit assigned
+	  //bitset128_set(&rval, ICON_SPLIT_SECOND);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_MONOCOLORED)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_MISC);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_BLACK)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_BLACK);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_BLUE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_BLUE);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_GREEN)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_GREEN);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_RED)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_RED);
+	  //if (spkw & SP_KEYWORD_HEXPROOF_WHITE)	// no bit assigned
+	  //bitset128_set(&rval, ICON_HEXPROOF_WHITE);
+	  //if (spkw & SP_KEYWORD_WARD)	// no bit assigned
+	  //bitset128_set(&rval, ICON_WARD);
+	  //if (spkw & SP_KEYWORD_DECAYED)	// no bit assigned
+	  //bitset128_set(&rval, ICON_DECAYED);
+    }
 
   return rval;
 }
@@ -528,46 +526,40 @@ static void draw_abilities(HDC hdc, RECT* rect, int player, int card, int is_dam
   RestoreDC(hdc, saved_dc);
 }
 
-static int card_instances_will_have_same_icons(card_instance_t *inst1, card_instance_t *inst2)
+static int card_instances_will_have_same_icons(card_instance_t* inst1, card_instance_t* inst2)
 {
-  // By the time we get here, we already know that the cards have the same iid, so no change in
-  // flash.
-  if ((inst1->regen_status ^ inst2->regen_status) &
-      (((KEYWORD_SHROUD << 1) - 1) | KEYWORD_PROT_CREATURES | KEYWORD_DEFENDER | KEYWORD_INFECT |
-       KEYWORD_DOUBLE_STRIKE))
+  // By the time we get here, we already know that the cards have the same iid, so no change in flash.
+  if ((inst1->regen_status ^ inst2->regen_status)
+      & (((KEYWORD_SHROUD<<1)-1) | KEYWORD_PROT_CREATURES | KEYWORD_DEFENDER | KEYWORD_INFECT | KEYWORD_DOUBLE_STRIKE))
     return 0;
 
-  // if ((inst1->untap_status ^ inst2->untap_status) & UNTAP_STATUS_DOESNT_UNTAP)	// no bit
-  // assigned return 0;
+  //if ((inst1->untap_status ^ inst2->untap_status) & UNTAP_STATUS_DOESNT_UNTAP)	// no bit assigned
+  //return 0;
 
   if (is_humiliated_by_instance(inst1, AL_ALL) != is_humiliated_by_instance(inst2, AL_ALL))
-    return 0;
+	return 0;
 
   int spkw1 = get_special_abilities_by_instance(inst1);
   if (spkw1 == -1)
-    spkw1 = 0;
+	spkw1 = 0;
   int spkw2 = get_special_abilities_by_instance(inst2);
   if (spkw2 == -1)
-    spkw2 = 0;
+	spkw2 = 0;
 
-  if ((spkw1 ^ spkw2) &
-      (SP_KEYWORD_VIGILANCE | SP_KEYWORD_CANNOT_BLOCK | SP_KEYWORD_UNBLOCKABLE | SP_KEYWORD_SHADOW |
-       SP_KEYWORD_HORSEMANSHIP | SP_KEYWORD_FEAR | SP_KEYWORD_INTIMIDATE | SP_KEYWORD_DEATHTOUCH |
-       SP_KEYWORD_LIFELINK | SP_KEYWORD_FLANKING | SP_KEYWORD_BUSHIDO | SP_KEYWORD_WITHER |
-       SP_KEYWORD_INDESTRUCTIBLE | SP_KEYWORD_HASTE | SP_KEYWORD_HEXPROOF | SP_KEYWORD_SKULK |
-       SP_KEYWORD_MENACE))
-    return 0;
-
-  if ((get_special_flags3_by_instance(inst1) ^ get_special_flags3_by_instance(inst2)) &
-      SF3_RENOWNED)
-    return 0;
-  if ((get_special_flags2_by_instance(inst1) ^ get_special_flags2_by_instance(inst2)) &
-      SF2_MONSTROUS)
+  if ((spkw1 ^ spkw2) & (SP_KEYWORD_VIGILANCE | SP_KEYWORD_CANNOT_BLOCK | SP_KEYWORD_UNBLOCKABLE | SP_KEYWORD_SHADOW
+						 | SP_KEYWORD_HORSEMANSHIP | SP_KEYWORD_FEAR | SP_KEYWORD_INTIMIDATE | SP_KEYWORD_DEATHTOUCH
+						 | SP_KEYWORD_LIFELINK | SP_KEYWORD_FLANKING | SP_KEYWORD_BUSHIDO | SP_KEYWORD_WITHER
+						 | SP_KEYWORD_INDESTRUCTIBLE | SP_KEYWORD_HASTE | SP_KEYWORD_HEXPROOF | SP_KEYWORD_SKULK
+						 | SP_KEYWORD_MENACE))
     return 0;
 
-  if (can_use_activated_abilities_by_instance(inst1) !=
-      can_use_activated_abilities_by_instance(inst2))
-    return 0;
+  if ((get_special_flags3_by_instance(inst1) ^ get_special_flags3_by_instance(inst2)) & SF3_RENOWNED)
+	return 0;
+  if ((get_special_flags2_by_instance(inst1) ^ get_special_flags2_by_instance(inst2)) & SF2_MONSTROUS)
+	return 0;
+
+  if (can_use_activated_abilities_by_instance(inst1) != can_use_activated_abilities_by_instance(inst2))
+	return 0;
 
   return 1;
 }
@@ -1074,7 +1066,7 @@ LRESULT __stdcall wndproc_CardClass_hook(HWND hwnd, UINT msg, WPARAM wparam, LPA
 /* October 2022 deck-dialog hook: disjoint DWARF body, 0x2657b00/0x2710000. */
 INT_PTR __stdcall dlgproc_show_deck_hook(HWND hdlg, UINT msg, WPARAM wparam, LPARAM lparam)
 {
-  DLGPROC original = (DLGPROC)0x46c8f0;
+  DLGPROC original = dlgfunc_show_deck;
   if (msg == WM_INITDIALOG)
   {
     INT_PTR result = original(hdlg, msg, wparam, lparam);
@@ -1901,8 +1893,8 @@ int get_displayed_pic_num_and_pic_csv_id_of_parent_playercard(target_t* ret_pare
 }
 
 #define path_DuelArt		global_duelart_path
-void load_startduel_assets(HGDIOBJ *a1, COLORREF *a2, HGDIOBJ *a3, HGDIOBJ *a4, HGDIOBJ *a5,
-                           COLORREF *a6, COLORREF *a7)
+void load_startduel_assets(HGDIOBJ* a1, COLORREF* a2, HGDIOBJ* a3, HGDIOBJ* a4, HGDIOBJ* a5, COLORREF* a6,
+						   COLORREF* a7)
 {
   char path[297];
 
@@ -1919,8 +1911,7 @@ void load_startduel_assets(HGDIOBJ *a1, COLORREF *a2, HGDIOBJ *a3, HGDIOBJ *a4, 
   *a7 = 0x10000BF;
 }
 
-void load_startduel_assets2(HGDIOBJ *a1, COLORREF *a2, HGDIOBJ *a3, HGDIOBJ *a4, COLORREF *a5,
-                            COLORREF *a6)
+void load_startduel_assets2(HGDIOBJ* a1, COLORREF* a2, HGDIOBJ* a3, HGDIOBJ* a4, COLORREF* a5, COLORREF* a6)
 {
   char path[297];
 
@@ -1939,8 +1930,8 @@ void load_startduel_assets2(HGDIOBJ *a1, COLORREF *a2, HGDIOBJ *a3, HGDIOBJ *a4,
 #define manalink_CreatePen			CreatePen
 #define manalink_CreateSolidBrush	CreateSolidBrush
 #define manalink_GetStockObject		GetStockObject
-void load_endduel_assets(HGDIOBJ *a1, COLORREF *a2, COLORREF *a3, HBRUSH *a4, HPEN *a5, HPEN *a6,
-                         COLORREF *a7, COLORREF *a8)
+void load_endduel_assets(HGDIOBJ *a1, COLORREF *a2, COLORREF *a3, HBRUSH *a4, HPEN *a5, HPEN *a6, COLORREF *a7,
+						 COLORREF *a8)
 {
   char path[297];
 
@@ -2331,7 +2322,6 @@ int time_in_ms(void)
 void sleepms(int ms)
 {
   Sleep(ms);
-  return;
 }
 
 #endif
@@ -2440,40 +2430,50 @@ LRESULT CALLBACK wndproc_ShowListCard_hook(HWND hwnd, UINT msg, WPARAM wparam, L
 }
 
 /* ManalinkEh 2022: 0x26590a0; original functions/windows.c:2239. */
-void legacy_name_or_text(char *str, int player, int card, event_t event)
+void legacy_name_or_text(char* str, int player, int card, event_t event)
 {
-  if (event != EVENT_SET_LEGACY_EFFECT_NAME && event != EVENT_SET_LEGACY_EFFECT_TEXT)
-    backtrace_and_abort("functions/windows.c:2241\nevent == EVENT_SET_LEGACY_EFFECT_NAME || event "
-                        "== EVENT_SET_LEGACY_EFFECT_TEXT");
-  card_instance_t *instance = get_displayed_card_instance(player, card);
-  int alternative = instance->eot_toughness & 255;
-  if ((instance->eot_toughness & event) && (instance->internal_card_id == LEGACY_EFFECT_CUSTOM ||
-                                            instance->internal_card_id == LEGACY_EFFECT_ACTIVATED))
-  {
-    set_legacy_effect_name_addr = str;
-    instance->info_slot_fn(player, card, event);
-    set_legacy_effect_name_addr[event == EVENT_SET_LEGACY_EFFECT_NAME ? 51 : 399] = 0;
+  ASSERT(event == EVENT_SET_LEGACY_EFFECT_NAME || event == EVENT_SET_LEGACY_EFFECT_TEXT);
+
+  card_instance_t* instance = get_displayed_card_instance(player, card);
+  // These aren't technically the same as EVENT_SET_LEGACY_EFFECT_NAME and EVENT_SET_LEGACY_EFFECT_TEXT, but the numbers are chosen to coincide
+  int call_fn = instance->eot_toughness & event;
+  int alternative = BYTE0(instance->eot_toughness);
+
+  if (call_fn
+	  && (instance->internal_card_id == LEGACY_EFFECT_CUSTOM
+		  || instance->internal_card_id == LEGACY_EFFECT_ACTIVATED))
+	{
+	  set_legacy_effect_name_addr = str;
+	  (*(CardFunction)(instance->info_slot))(player, card, event);
+	  set_legacy_effect_name_addr[event == EVENT_SET_LEGACY_EFFECT_NAME ? 51 : 399] = 0;
   }
-  if ((unsigned)(alternative - 1) < 9)
-    for (char *p = str; *p;)
-    {
-      if (p[0] == '|' && p[1] == '#')
-      {
-        if (atoi(p + 2) == alternative)
-        {
-          char tmp[2000], *q = tmp;
-          p += 3;
-          while (*p && !(p[0] == '|' && p[1] == '#'))
-            *q++ = *p++;
-          *q = 0;
-          strcpy(str, tmp);
-          return;
-        }
-        p += 2;
-      }
-      else
-        ++p;
-    }
+  if (alternative > 0 && alternative <= 9)	// highest currently used is 4
+	{
+	  // The following is the equivalent of copy_string_alternative_by_pipe_hash_digit()
+	  const char *p = str;
+	  while (1)
+		{
+		  while (*p && strncmp(p, "|#", 2))
+			++p;
+
+		  if (!*p)
+			return;	// never found a matching |# code
+
+		  p += 2;
+		  if (atoi(p) == alternative)
+			{
+			  char tmp[2000];
+			  char* q = tmp;
+			  ++p;
+			  while (*p && strncmp(p, "|#", 2))
+				*q++ = *p++;
+
+			  *q = 0;
+			  strcpy(str, tmp);
+			  return;
+			}
+		}
+	}
 }
 
 /* Native October 2022: 0x2659710. */
@@ -2488,86 +2488,93 @@ void legacy_name(char *name, int player, int card)
 
 #ifndef SHANDALAR
 /* Native October 2022: 0x2659740. */
-void effect_card_text_replace_pipe_n(char *buf, int pow, int tgh)
+void effect_card_text_replace_pipe_n(char* buf, int pow, int tgh)
 {
-  /* Mingw doesn't come with posix regex.h, and using c++11's std::regex and std::string (which it
-   * requires) increases object size by a full sixth. That's unacceptable if we only need it for
-   * this function, so suffer through doing it manually. */
+  /* Mingw doesn't come with posix regex.h, and using c++11's std::regex and std::string (which it requires) increases
+   * object size by a full sixth.  That's unacceptable if we only need it for this function, so suffer through doing
+   * it manually. */
 
-  char *begin_repl = strstr(buf, "|n");
-  if (!begin_repl) // No |n to replace
-    return;
+  char* begin_repl = strstr(buf, "|n");
+  if (!begin_repl)	// No |n to replace
+	return;
 
-  // We may have to start replacing earlier than this.  The furthest we have to go back is four
-  // bytes, for "+0/+|n".
+  // We may have to start replacing earlier than this.  The furthest we have to go back is four bytes, for "+0/+|n".
   begin_repl -= 4;
   if (begin_repl < buf)
-    begin_repl = buf;
+	begin_repl = buf;
 
-  /* We have to match "[+-]?\|n/", "/[+-]?\|n", and "[+-]?n" to deal with existing data.  Replace is
-   * complicated slightly by 0's, which have to be properly signed to match the other value. */
-  char *p = begin_repl;
+  /* We have to match "[+-]?\|n/", "/[+-]?\|n", and "[+-]?n" to deal with existing data.  Replace is complicated
+   * slightly by 0's, which have to be properly signed to match the other value. */
+  char* p = begin_repl;
 
-  char replacement[400]; // size of the original buffer
-  char *q = replacement;
+  char replacement[400];	// size of the original buffer
+  char* q = replacement;
   while (*p)
-  {
-    if (!strchr("+-|/\\", *p))
-    {
-      *q++ = *p++;
-      continue;
-    }
+	{
+	  // We only look for sequences starting with +, -, |, and \.
+	  if (!strchr("+-|/\\", *p))
+		{
+		  *q++ = *p++;
+		  continue;
+		}
 
-    // Power
-    if (!strncmp(p, "+|n/", 4) || !strncmp(p, "-|n/", 4) || !strncmp(p, "|n/", 3))
-    {
-      // move p to the / (so it'll match the signed toughness pattern in the next iteration)
-      if (*p == '|')
-        p += 2;
-      else
-        p += 3;
+	  // Power
+	  if (!strncmp(p, "+|n/", 4)
+		  || !strncmp(p, "-|n/", 4)
+		  || !strncmp(p, "|n/", 3))
+		{
+		  // move p to the / (so it'll match the signed toughness pattern in the next iteration)
+		  if (*p == '|')
+			p += 2;
+		  else
+			p += 3;
 
-      if (pow == 0 && tgh < 0)
-        q += sprintf(q, "-0");
-      else
-        q += sprintf(q, "%+d", pow);
-    }
-    // Toughness
-    else if (!strncmp(p, "/+|n", 4) || !strncmp(p, "/-|n", 4) || !strncmp(p, "/|n", 3))
-    {
-      // move p past the end
-      if (*(p + 1) == '|')
-        p += 3;
-      else
-        p += 4;
+		  if (pow == 0 && tgh < 0)
+			q += sprintf(q, "-0");
+		  else
+			q += sprintf(q, "%+d", pow);
+		}
+	  // Toughness
+	  else if (!strncmp(p, "/+|n", 4)
+			   || !strncmp(p, "/-|n", 4)
+			   || !strncmp(p, "/|n", 3))
+		{
+		  // move p past the end
+		  if (*(p+1) == '|')
+			p += 3;
+		  else
+			p += 4;
 
-      if (tgh == 0 && pow < 0)
-        q += sprintf(q, "/-0");
-      else
-        q += sprintf(q, "/%+d", tgh);
-    }
-    else if (!strncmp(p, "|n\\|n", 5))
-    {
-      p += 5;
-      q += sprintf(q, "%d/%d", pow, tgh);
-    }
-    else if (!strncmp(p, "\\|n", 3))
-    {
-      p += 3;
-      q += sprintf(q, "%d", pow);
-    }
-    /* The irritating handful of effects that just have a |n by itself to represent a number, and
-     * shove that number in counter_toughness.  These get an unsigned 0 and positive numbers, which
-     * is why /[+-]|n has to be handled separately above. */
-    else if (!strncmp(p, "|n", 2))
-    {
-      p += 2;
-      q += sprintf(q, "%d", tgh);
-    }
-    // Non-matching
-    else
-      *q++ = *p++;
-  }
+		  if (tgh == 0 && pow < 0)
+			q += sprintf(q, "/-0");
+		  else
+			q += sprintf(q, "/%+d", tgh);
+		}
+	  /* Power and toughness, with no explicit sign for 0 or positive numbers.  Typically for effects that set base
+	   * power and toughness, like Shape Stealer. */
+	  else if (!strncmp(p, "|n\\|n", 5))
+		{
+		  p += 5;
+		  q += sprintf(q, "%d/%d", pow, tgh);
+		}
+	  // Power with no explicit sign for 0 or positive.  Evra, Halcyon Witness is an example.
+	  else if (!strncmp(p, "\\|n", 3))
+		{
+		  p += 3;
+		  q += sprintf(q, "%d", pow);
+		}
+	  /* Toughness, with no explicit sign for 0 or positive.  Used by many cards for a generic number, not necessarily
+	   * toughness, though they still have to set counter_toughness to that value.  Wall of Tombstones is an example
+	   * that's actually toughness; Mana Drain is a non-toughness example. */
+	  else if (!strncmp(p, "|n", 2))
+		{
+		  p += 2;
+		  q += sprintf(q, "%d", tgh);
+		}
+	  // Non-matching
+	  else
+		*q++ = *p++;
+	}
   *q = 0;
 
   strcpy(begin_repl, replacement);
@@ -2577,94 +2584,129 @@ void effect_card_text_replace_pipe_n(char *buf, int pow, int tgh)
 
 #ifndef SHANDALAR
 /* ManalinkEh 2022: 0x265b7c0; original functions/windows.c:2666. */
-void keywords_to_str(char *dest, keyword_t keywords, sp_keyword_t spkeywords)
+void
+keywords_to_str(char* dest, keyword_t keywords, sp_keyword_t spkeywords)
 {
+  // initialize kws_strs[] and spkws_strs[]
   if (!kws_strs[0])
-  {
-    kws_strs[0] = ability_tooltip_names[10];
-    kws_strs[1] = ability_tooltip_names[11];
-    kws_strs[2] = ability_tooltip_names[12];
-    kws_strs[3] = ability_tooltip_names[13];
-    kws_strs[4] = ability_tooltip_names[14];
-    kws_strs[5] = ability_tooltip_names[0];
-    kws_strs[6] = ability_tooltip_names[2];
-    kws_strs[7] = ability_tooltip_names[3];
-    kws_strs[8] = ability_tooltip_names[5];
-    kws_strs[9] = ability_tooltip_names[7];
-    kws_strs[10] = ability_tooltip_names[1];
-    kws_strs[11] = ability_tooltip_names[15];
-    kws_strs[12] = ability_tooltip_names[16];
-    kws_strs[13] = ability_tooltip_names[17];
-    kws_strs[14] = ability_tooltip_names[18];
-    kws_strs[15] = ability_tooltip_names[19];
-    kws_strs[16] = ability_tooltip_names[20];
-    kws_strs[17] = ability_tooltip_names[39];
-    kws_strs[21] = ability_tooltip_names[21];
-    kws_strs[23] = ability_tooltip_names[22];
-    kws_strs[29] = ability_tooltip_names[40];
-    kws_strs[30] = ability_tooltip_names[6];
-    kws_strs[18] = kws_strs[19] = kws_strs[20] = kws_strs[22] = "";
-    kws_strs[24] = kws_strs[25] = kws_strs[26] = kws_strs[27] = kws_strs[28] = kws_strs[31] = "";
-    spkws_strs[0] = ability_tooltip_names[27];
-    spkws_strs[1] = ability_tooltip_names[30];
-    spkws_strs[2] = ability_tooltip_names[37];
-    spkws_strs[3] = ability_tooltip_names[4];
-    spkws_strs[4] = ability_tooltip_names[24];
-    spkws_strs[5] = ability_tooltip_names[23];
-    spkws_strs[6] = ability_tooltip_names[32];
-    spkws_strs[8] = ability_tooltip_names[25];
-    spkws_strs[9] = ability_tooltip_names[29];
-    spkws_strs[11] = ability_tooltip_names[36];
-    spkws_strs[13] = ability_tooltip_names[31];
-    spkws_strs[14] = ability_tooltip_names[34];
-    spkws_strs[15] = ability_tooltip_names[33];
-    spkws_strs[16] = ability_tooltip_names[49];
-    spkws_strs[17] = ability_tooltip_names[48];
-    spkws_strs[23] = ability_tooltip_names[38];
-    spkws_strs[25] = ability_tooltip_names[28];
-    spkws_strs[29] = ability_tooltip_names[66];
-    spkws_strs[30] = ability_tooltip_names[26];
-    spkws_strs[7] = spkws_strs[10] = spkws_strs[12] = "";
-    spkws_strs[18] = spkws_strs[19] = spkws_strs[20] = spkws_strs[21] = spkws_strs[22] = "";
-    spkws_strs[24] = spkws_strs[26] = spkws_strs[27] = spkws_strs[28] = spkws_strs[31] = "";
-  }
-  const char *strs[65];
+	{
+	  kws_strs[0] = ability_tooltip_names[ICON_SWAMPWALK];
+	  kws_strs[1] = ability_tooltip_names[ICON_ISLANDWALK];
+	  kws_strs[2] = ability_tooltip_names[ICON_FORESTWALK];
+	  kws_strs[3] = ability_tooltip_names[ICON_MOUNTAINWALK];
+	  kws_strs[4] = ability_tooltip_names[ICON_PLAINSWALK];
+	  kws_strs[5] = ability_tooltip_names[ICON_FLYING];
+	  kws_strs[6] = ability_tooltip_names[ICON_BANDING];
+	  kws_strs[7] = ability_tooltip_names[ICON_TRAMPLE];
+	  kws_strs[8] = ability_tooltip_names[ICON_FIRST_STRIKE];
+	  kws_strs[9] = ability_tooltip_names[ICON_REGENERATION];
+	  kws_strs[10] = ability_tooltip_names[ICON_REACH];
+	  kws_strs[11] = ability_tooltip_names[ICON_PROT_BLACK];
+	  kws_strs[12] = ability_tooltip_names[ICON_PROT_BLUE];
+	  kws_strs[13] = ability_tooltip_names[ICON_PROT_GREEN];
+	  kws_strs[14] = ability_tooltip_names[ICON_PROT_RED];
+	  kws_strs[15] = ability_tooltip_names[ICON_PROT_WHITE];
+	  kws_strs[16] = ability_tooltip_names[ICON_PROT_ARTIFACTS];
+	  kws_strs[17] = ability_tooltip_names[ICON_SHROUD];
+	  kws_strs[18] = "";	// KEYWORD_PROT_INSTANTS
+	  kws_strs[19] = "";	// KEYWORD_CHANGELING
+	  kws_strs[20] = "";	// KEYWORD_PROT_SORCERIES
+	  kws_strs[21] = ability_tooltip_names[ICON_PROT_CREATURES];
+	  kws_strs[22] = "";	// KEYWORD_PROT_LANDS
+	  kws_strs[23] = ability_tooltip_names[ICON_DEFENDER];
+	  kws_strs[24] = "";	// KEYWORD_RECALC_CHANGE_TYPE
+	  kws_strs[25] = "";	// KEYWORD_RECALC_TOUGHNESS
+	  kws_strs[26] = "";	// KEYWORD_RECALC_POWER
+	  kws_strs[27] = "";	// KEYWORD_RECALC_ABILITIES
+	  kws_strs[28] = "";	// KEYWORD_RECALC_SET_COLOR
+	  kws_strs[29] = ability_tooltip_names[ICON_INFECT];
+	  kws_strs[30] = ability_tooltip_names[ICON_DOUBLE_STRIKE];
+	  kws_strs[31] = "";	// Murk Dweller power adjustment "keyword"
+
+	  spkws_strs[0] = ability_tooltip_names[ICON_FEAR];
+	  spkws_strs[1] = ability_tooltip_names[ICON_LIFELINK];
+	  spkws_strs[2] = ability_tooltip_names[ICON_HASTE];
+	  spkws_strs[3] = ability_tooltip_names[ICON_VIGILANCE];
+	  spkws_strs[4] = ability_tooltip_names[ICON_UNBLOCKABLE];
+	  spkws_strs[5] = ability_tooltip_names[ICON_CANT_BLOCK];
+	  spkws_strs[6] = ability_tooltip_names[ICON_RAMPAGE];
+	  spkws_strs[7] = "";	// SP_KEYWORD_CANNOT_ATTACK
+	  spkws_strs[8] = ability_tooltip_names[ICON_SHADOW];
+	  spkws_strs[9] = ability_tooltip_names[ICON_DEATHTOUCH];
+	  spkws_strs[10] = "";	// SP_KEYWORD_MUST_ATTACK
+	  spkws_strs[11] = ability_tooltip_names[ICON_INDESTRUCTIBLE];
+	  spkws_strs[12] = "";	// SP_KEYWORD_MUST_BE_BLOCKED
+	  spkws_strs[13] = ability_tooltip_names[ICON_FLANKING];
+	  spkws_strs[14] = ability_tooltip_names[ICON_WITHER];
+	  spkws_strs[15] = ability_tooltip_names[ICON_BUSHIDO];
+	  spkws_strs[16] = ability_tooltip_names[ICON_MENACE];
+	  spkws_strs[17] = ability_tooltip_names[ICON_SKULK];
+	  spkws_strs[18] = "";	// SP_KEYWORD_TRAMPLE_OVER_PWS
+	  spkws_strs[19] = "";	// SP_KEYWORD_MINBLOCKERS_3
+	  spkws_strs[20] = "";	// SP_KEYWORD_RFG_WHEN_DAMAGE
+	  spkws_strs[21] = "";	// SP_KEYWORD_MAXBLOCKERS_1
+	  spkws_strs[22] = "";	// SP_KEYWORD_LURE
+	  spkws_strs[23] = ability_tooltip_names[ICON_HEXPROOF];
+	  spkws_strs[24] = "";	// SP_KEYWORD_FREEZE_WHEN_DAMAGE
+	  spkws_strs[25] = ability_tooltip_names[ICON_INTIMIDATE];
+	  spkws_strs[26] = "";	// SP_KEYWORD_MUST_BLOCK
+	  spkws_strs[27] = "";	// SP_KEYWORD_SHADOW_HOSER
+	  spkws_strs[28] = "";	// SP_KEYWORD_DIE_AT_EOT
+	  spkws_strs[29] = ability_tooltip_names[ICON_SQUIRRELLINK];
+	  spkws_strs[30] = ability_tooltip_names[ICON_HORSEMANSHIP];
+	  spkws_strs[31] = "";	// SP_KEYWORD_DOES_NOT_END_AT_EOT
+	}
+
+  unsigned int kw = keywords, kw2 = spkeywords;
+
+  const char* strs[65];	// 2*32+1
   int num_strs = 0;
-  unsigned kw = keywords, kw2 = spkeywords;
-  while (kw)
-  {
-    int bit = __builtin_ffs(kw) - 1;
-    kw &= ~(1u << bit);
-    if (*kws_strs[bit])
-      strs[num_strs++] = kws_strs[bit];
-  }
-  while (kw2)
-  {
-    int bit = __builtin_ffs(kw2) - 1;
-    kw2 &= ~(1u << bit);
-    if (*spkws_strs[bit])
-      strs[num_strs++] = spkws_strs[bit];
-  }
-  if (!num_strs)
-    *dest = 0;
-  else if (num_strs == 1)
-  {
-    strcpy(dest, strs[0]);
-    *dest = tolower((signed char)*dest);
-  }
-  else
-  {
-    sort_ArrayConstCharPtr(strs, num_strs);
-    if (num_strs == 2)
-      sprintf(dest, "%c%s and %c%s", tolower((signed char)*strs[0]), strs[0] + 1,
-              tolower((signed char)*strs[1]), strs[1] + 1);
-    else
+
+  int bit;
+  while ((bit = __builtin_ffs(kw)))
     {
-      for (int i = 0; i < num_strs - 1; ++i)
-        dest += sprintf(dest, "%c%s, ", tolower((signed char)*strs[i]), strs[i] + 1);
-      sprintf(dest, "and %c%s", tolower((signed char)*strs[num_strs - 1]), strs[num_strs - 1] + 1);
+      --bit;
+      kw &= ~(1<<bit);
+
+      if (kws_strs[bit][0])
+		strs[num_strs++] = kws_strs[bit];
     }
-  }
+
+  while ((bit = __builtin_ffs(kw2)))
+    {
+      --bit;
+      kw2 &= ~(1<<bit);
+      if (spkws_strs[bit][0])
+		strs[num_strs++] = spkws_strs[bit];
+    }
+
+  if (num_strs == 0)
+	{
+	  dest[0] = '\0';
+	  return;
+	}
+
+  if (num_strs == 1)
+    {
+      strcpy(dest, strs[0]);
+      dest[0] = tolower(dest[0]);
+      return;
+    }
+
+  sort_ArrayConstCharPtr(strs, num_strs);
+
+  if (num_strs == 2)
+    {
+      sprintf(dest, "%c%s and %c%s",
+			  tolower(strs[0][0]), &strs[0][1],
+			  tolower(strs[1][0]), &strs[1][1]);
+      return;
+    }
+
+  char* p = dest;
+  for (int i = 0; i < num_strs - 1; ++i)
+    p += sprintf(p, "%c%s, ", tolower(strs[i][0]), &strs[i][1]);
+  p += sprintf(p, "and %c%s", tolower(strs[num_strs - 1][0]), &strs[num_strs - 1][1]);
 }
 
 #endif

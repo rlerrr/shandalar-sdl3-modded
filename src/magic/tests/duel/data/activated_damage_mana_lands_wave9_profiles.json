@@ -1728,7 +1728,6 @@
       "callback": {
         "path": "src/manalinkeh/cards/alliances.c",
         "line": 3480,
-        "sha256": "4d2791f016e09bfaea017421bbc397ec702ccac538500ea1311f62a1edb35d47",
         "body_sha256": "49bf3b96d3f8e5cddba69e5bcc9fa8648ddf52d79872a6b9a16759ce948f1ba1",
         "body": "int card_splinter_token(int player, int card, event_t event)\n{\n/*\nCumulative upkeep |G.\nWhen Splinter leaves the battlefield, it deals 1 damage to you and each creature you control.\n*/\n\n\tcumulative_upkeep(player, card, event, MANACOST_G(1));\n\tleaves_play(player, card, event, 1, 1);\n\tif (event == EVENT_LEAVES_PLAY_ABILITY){\n\t\tcard_instance_t* instance = get_card_instance(player, card);\n\t\tif (instance && instance->damage_source_player >= 0 && instance->damage_source_card >= 0 && in_play(instance->damage_source_player, instance->damage_source_card)){\n\t\t\tnew_damage_all(player, card, instance->damage_source_player, 1, NDA_PLAYER_TOO, NULL);\n\t\t}\n\t}\n\treturn 0;\n}"
       }
@@ -1773,7 +1772,6 @@
       "callback": {
         "path": "src/manalinkeh/cards/saviors_of_kamigawa.c",
         "line": 3654,
-        "sha256": "53d8f22c7bc76470a5995fa87129af52af16a65ca5a8067c6faf55f0b95badd4",
         "body_sha256": "6927f2b21cc04a279b32b06663054dbd31210cb3abd955062ac1edbdbed284cc",
         "body": "int card_urami(int player, int card, event_t event){\n/* CARD_ID_URAMI\t17504\nUrami\t\"\"(token)\nLegendary Creature - Demon Spirit 5/5\nFlying */\n\n\tcheck_legend_rule(player, card, event);\n\treturn 0;\n}"
       }

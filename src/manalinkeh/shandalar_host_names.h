@@ -285,6 +285,7 @@ extern int g_duel_generated_internal_card_id_24;
 #define life_gain_draw_count g_lich_active
 #define engine_dynamic_iid_start g_card_count
 #define engine_mana_producer_fixed shandalar_mana_producer_fixed
+#define mana_producer_fixed_exe shandalar_mana_producer_fixed
 #define LEGACY_EFFECT_ACTIVATED_PROTECT g_duel_generated_internal_card_id_24
 #define LEGACY_EFFECT_TIME_WALK g_duel_generated_internal_card_id_0f
 #define send_network_packet TENTATIVE_send_network_result
@@ -377,6 +378,7 @@ extern int g_duel_generated_internal_card_id_24;
 #define islandhome card_sea_serpent
 #define pro_black card_white_knight
 #define u4585f0 resolve_control_aura_conflict
+#define backend_of_control_magic resolve_control_aura_conflict
 #define u4b6860 shandalar_transfer_control
 #define blt_summon_pic shandalar_draw_summoning_overlay
 #define blt_dying_pic shandalar_draw_dying_overlay

@@ -36,9 +36,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e",
         "symbol": "card_dross_golem",
-        "line": 990
+        "line": 974
       }
     },
     "Oxidda Golem": {
@@ -76,9 +75,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e",
         "symbol": "card_oxidda_golem",
-        "line": 1998
+        "line": 1994
       }
     },
     "Razor Golem": {
@@ -116,9 +114,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e",
         "symbol": "card_razor_golem",
-        "line": 2356
+        "line": 2368
       }
     },
     "Spire Golem": {
@@ -156,9 +153,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e",
         "symbol": "card_spire_golem",
-        "line": 2819
+        "line": 2924
       }
     },
     "Tangle Golem": {
@@ -195,9 +191,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e",
         "symbol": "card_tangle_golem",
-        "line": 3222
+        "line": 3290
       }
     },
     "Gate Colossus": {
@@ -236,8 +231,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/ravnica_allegiance.c",
         "symbol": "card_gate_colossus",
-        "line": 1626,
-        "sha256": "06870c24b55bdfcb26384a8a3206324d046e019b576cbf90d320319c06613490"
+        "line": 1623
       }
     }
   },

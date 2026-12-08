@@ -29,9 +29,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_aerial_formation",
-        "line": 911
+        "line": 842
       }
     },
     "Ajani's Presence": {
@@ -63,9 +62,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_ajanis_presence",
-        "line": 113
+        "line": 87
       }
     },
     "Cruel Feeding": {
@@ -97,9 +95,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_cruel_feeding",
-        "line": 1864
+        "line": 1759
       }
     },
     "Phalanx Formation": {
@@ -131,9 +128,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_phalanx_formation",
-        "line": 741
+        "line": 667
       }
     },
     "Rouse the Mob": {
@@ -165,9 +161,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_rouse_the_mob",
-        "line": 2780
+        "line": 2676
       }
     },
     "Hour of Need": {
@@ -199,9 +194,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_hour_of_need",
-        "line": 1167
+        "line": 1098
       }
     }
   },

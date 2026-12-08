@@ -88,3 +88,15 @@ void manalinkeh_restore_runtime_snapshot(const ManalinkRuntimeSnapshot *snapshot
   counters_added = snapshot->added_counters;
   duel_rules_snapshot_restore(snapshot->rules);
 }
+
+/* Compatibility entry point used by unreconciled card callers. */
+void protection_from_creatures(int player, int card, event_t event)
+{
+  unblockable(player, card, event);
+
+  card_instance_t* damage = damage_being_prevented(event);
+  if (damage
+	  && damage->damage_target_card == card && damage->damage_target_player == player
+	  && (damage->targets[3].player & TYPE_CREATURE))
+	damage->info_slot = 0;
+}

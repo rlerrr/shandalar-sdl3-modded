@@ -29,9 +29,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_consign_to_dust",
-        "line": 3034
+        "line": 2930
       }
     },
     "Polymorphous Rush": {
@@ -63,9 +62,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_polymorphous_rush",
-        "line": 1367
+        "line": 1300
       }
     },
     "Silence the Believers": {
@@ -97,9 +95,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_silence_the_believers",
-        "line": 2243
+        "line": 2140
       }
     },
     "Twinflame": {
@@ -131,9 +128,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_twinflame",
-        "line": 2921
+        "line": 2817
       }
     },
     "Kiora's Dismissal": {
@@ -165,9 +161,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3",
         "symbol": "card_kioras_dismissal",
-        "line": 1322
+        "line": 1255
       }
     }
   },

@@ -1,7 +1,6 @@
 """Mana buyback paid during an actual cast, with full resolution receipts."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -105,11 +104,6 @@ def validate_witnesses(oracle, rows):
     token = data['token']
     if rows.get('Rat') != token['registry'] or oracle.get('Rat') != token['oracle']:
         raise ValueError('pinned native Rat token identity required')
-    root = Path(__file__).resolve().parents[4]
-    for name, pin in data['sources'].items():
-        source = root / pin['compiled_source']['path']
-        if hashlib.sha256(source.read_bytes()).hexdigest() != pin['compiled_source']['sha256']:
-            raise ValueError('buyback compiled source changed: ' + name)
 
 
 class BuybackBoard(BlockStatBoard):

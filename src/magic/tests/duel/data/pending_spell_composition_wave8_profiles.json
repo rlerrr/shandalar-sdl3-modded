@@ -32,8 +32,7 @@
         "mana": "{2}{U}{U}"
       },
       "compiled": {
-        "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd"
+        "path": "src/manalinkeh/cards/lorwyn.c"
       }
     },
     "Spring Cleaning": {
@@ -68,8 +67,7 @@
         "mana": "{1}{G}"
       },
       "compiled": {
-        "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd"
+        "path": "src/manalinkeh/cards/lorwyn.c"
       }
     },
     "Titan's Revenge": {
@@ -104,8 +102,7 @@
         "mana": "{X}{R}{R}"
       },
       "compiled": {
-        "path": "src/manalinkeh/cards/morningtide.c",
-        "sha256": "0b7c831927bb584207d35c3fcb0c2e516f71eef364ce1631521bcf54ed794e01"
+        "path": "src/manalinkeh/cards/morningtide.c"
       }
     }
   },

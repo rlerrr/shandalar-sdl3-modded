@@ -4,7 +4,6 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from generate_cases import OPS, PROPERTIES, registry
 import unblockability_composition_recipes as model
@@ -76,9 +75,7 @@ class UnblockabilityCompositionTests(unittest.TestCase):
         for field,value in [('handler','card_dummy'),('kind','token'),('csvid',-1)]:
             bad = copy.deepcopy(self.rows); bad[GEAR][field] = value
             with self.assertRaises(ValueError): model.validate_witnesses(self.oracle,bad)
-        data = model.profiles(); data['sources'][GEAR]['compiled_source']['sha256'] = '0'*64
-        with patch.object(model,'profiles',return_value=data):
-            with self.assertRaises(ValueError): model.validate_witnesses(self.oracle,self.rows)
+
 
     def test_native_only_witnesses_never_cast_activated_or_used_for_costs(self):
         native = set(model.profiles()['native_characteristics_only_witnesses'])

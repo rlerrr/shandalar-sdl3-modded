@@ -7,7 +7,6 @@
 
 static card_instance_t instances[2][4];
 static int damage_card = 1, activation_card = 2;
-static int dmg_source_color;
 static int source_color, source_in_play, source_is_creature, source_attacks_planeswalker;
 
 static card_instance_t* get_card_instance(int player, int card)
@@ -16,6 +15,8 @@ static card_instance_t* in_play(int player, int card)
 { return player >= 0 && card >= 0 && source_in_play ? get_card_instance(player, card) : NULL; }
 static int get_color(int player, int card)
 { (void)player; (void)card; return source_color; }
+static int get_sleighted_color_test(int player, int card, int color)
+{ (void)player; (void)card; return color; }
 static int is_what(int player, int card, int type)
 { (void)player; (void)card; (void)type; return source_is_creature; }
 static int check_special_flags(int player, int card, int flags)
@@ -41,7 +42,7 @@ int main(void)
 {
   card_instance_t* damage = get_card_instance(1, 1);
   /* Keep a real indirect call even in optimized WASM builds. */
-  volatile intptr_t extra = target_predicate_extra(colored_damage_source);
+  volatile intptr_t extra = target_predicate_extra(blue_damage_source);
   memset(instances, 0, sizeof(instances));
   damage->internal_card_id = damage_card;
   damage->damage_target_player = 0;
@@ -49,7 +50,6 @@ int main(void)
   damage->damage_source_player = 1;
   damage->damage_source_card = 0;
   damage->initial_color = COLOR_TEST_BLUE;
-  dmg_source_color = COLOR_TEST_BLUE;
   check(!invoke_target_predicate(extra, 0, 1, 1, 0, 2),
         "CoP Blue must accept blue damage to its controller through the five-argument indirect call");
   damage->initial_color = COLOR_TEST_RED;

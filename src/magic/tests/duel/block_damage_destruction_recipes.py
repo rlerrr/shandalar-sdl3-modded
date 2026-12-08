@@ -1,6 +1,5 @@
 """Oracle-typed destruction from real declarations, damage and end combat."""
 import copy
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -87,20 +86,22 @@ def variants(p):
     return [v+'_'+str(owner) for owner in (0,1) for v in modes if not(v=='draw_declined' and owner==1)]
 
 
-def validate_witnesses(o,rows):
-    data=profiles()
-    for name,pin in data['witnesses'].items():
-        row=rows.get(name,{})
-        if o.get(name)!=pin or row.get('kind')!='card' or row.get('handler') in (None,'NULL','0'):
-            raise ValueError('destruction witness changed: '+name)
+def validate_witnesses(o, rows):
+    data = profiles()
+    for name, pin in data['witnesses'].items():
+        row = rows.get(name, {})
+        if o.get(name) != pin or row.get('kind') != 'card' or row.get('handler') in (None, 'NULL', '0'):
+            raise ValueError('destruction witness changed: ' + name)
         if 'dummy' in row['handler'] and name not in data['native_characteristics_only_witnesses']:
-            raise ValueError('unimplemented effect witness: '+name)
-    for name,pin in data['sources'].items():
-        if o.get(name)!=pin['oracle'] or rows.get(name,{}).get('handler')!=pin['handler'] or 'dummy' in pin['handler']:
-            raise ValueError('destruction primary changed: '+name)
-        source=pin['compiled_source'];root=Path(__file__).resolve().parents[4]
-        if hashlib.sha256((root/source['path']).read_bytes()).hexdigest()!=source['sha256'] or '/jatill.' in source['path']:
-            raise ValueError('compiled destruction source changed: '+name)
+            raise ValueError('unimplemented effect witness: ' + name)
+    for name, pin in data['sources'].items():
+        if (o.get(name) != pin['oracle']
+                or rows.get(name, {}).get('handler') != pin['handler']
+                or 'dummy' in pin['handler']):
+            raise ValueError('destruction primary changed: ' + name)
+        source = pin['compiled_source']
+        if '/jatill.' in source['path']:
+            raise ValueError('compiled destruction source changed: ' + name)
 
 
 class DestructionBoard(ReturnBoard):

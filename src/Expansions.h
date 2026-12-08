@@ -205,6 +205,6 @@ typedef enum
   EXPANSION_LAST = 197,
 /* October 2022 native expansion identifiers: end. */
 	// Beware!  Drawcardlib assumes at most 255 expansions.
-} EXPANSION_t;
+} EXPANSION_t, expansion_t;
 
 #endif

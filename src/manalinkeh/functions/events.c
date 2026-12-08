@@ -16,18 +16,22 @@ int raw_characteristic_pt = 1;    /* 0x02721d60 */
 // A frontend for call_card_fn() where both address and instance should be computed from {player,card}.
 int call_card_function(int player, int card, event_t event)
 {
-  card_instance_t *instance = get_card_instance(player, card);
+  card_instance_t* instance = get_card_instance(player, card);
   int iid = instance->internal_card_id;
   if (iid == -1)
-    iid = instance->backup_internal_card_id;
+	  iid = instance->backup_internal_card_id;
+
   CardFunction fn = cards_data[iid].code_pointer;
-  instance = get_card_instance(player, card);
-  return call_card_fn(fn, instance, player, card, event);
+  return call_card_fn(fn, get_card_instance(player, card), player, card, event);
 }
 
 // A frontend for call_card_fn() where address should be computed from instance.
 int call_card_function_i(card_instance_t* instance, int player, int card, event_t event)
 {
+  int iid = instance->internal_card_id;
+  if (iid == -1)
+	  iid = instance->backup_internal_card_id;
+
   CardFunction fn = cards_data[instance->internal_card_id].code_pointer;
   return call_card_fn(fn, instance, player, card, event);
 }
@@ -191,49 +195,48 @@ void dispatch_event_raw(event_t event)
 }
 
 // dispatch_event() forces the initial value of event_result to 0; this lets you set it arbitrarily.
-int dispatch_event_with_initial_event_result(int new_affected_card_controller,
-                                             int new_affected_card, event_t event,
-                                             int initial_event_result)
+int dispatch_event_with_initial_event_result(int new_affected_card_controller, int new_affected_card,
+											 event_t event,
+											 int initial_event_result)
 {
-  return dispatch_event_with_attacker_and_initial_event_result(
-      new_affected_card_controller, new_affected_card, event, 1 - new_affected_card_controller, -1,
-      initial_event_result);
+  return dispatch_event_with_attacker_and_initial_event_result(new_affected_card_controller, new_affected_card,
+															   event,
+															   1 - new_affected_card_controller, -1,
+															   initial_event_result);
 }
 
 /* dispatch_event() forces attacking_card_controller to 1-player and attacking_card to -1; this lets you set them explicitly.  Returns the value of event_result
  * as set by the cards' functions (before restoring event_result's previous value). */
 int dispatch_event_with_attacker(int new_affected_card_controller, int new_affected_card,
-                                 event_t event, int new_attacking_card_controller,
-                                 int new_attacking_card)
+								 event_t event,
+								 int new_attacking_card_controller, int new_attacking_card)
 {
-  return dispatch_event_with_attacker_and_initial_event_result(
-      new_affected_card_controller, new_affected_card, event, new_attacking_card_controller,
-      new_attacking_card, 0);
+  return dispatch_event_with_attacker_and_initial_event_result(new_affected_card_controller, new_affected_card,
+															   event,
+															   new_attacking_card_controller, new_attacking_card,
+															   0);
 }
 
 /* Identical to dispatch_event_with_attacker(), but only sends the event to (new_affeced_card_controller,new_affected_card).  Differs from a bare
  * call_card_function() in that it preserves affected_card_controller, affected_card, trigger_condition, event_result, etc.  Returns the value of event_result
  * as set by the card function (before restoring event_result's previous value). */
-int dispatch_event_with_attacker_to_one_card(int new_affected_card_controller,
-                                             int new_affected_card, event_t event,
-                                             int new_attacking_card_controller,
-                                             int new_attacking_card)
+int dispatch_event_with_attacker_to_one_card(int new_affected_card_controller, int new_affected_card, event_t event, int new_attacking_card_controller, int new_attacking_card)
 {
-  return dispatch_event_arbitrary_to_one_card_with_initial_event_result(
-      new_affected_card_controller, new_affected_card, event, new_affected_card_controller,
-      new_affected_card, new_attacking_card_controller, new_attacking_card, 0);
+  /* 0x435B50 is almost equivalent, but it returns what the card's function does instead of event_result; plus, has a lot of special-casing for specific events
+   * that we don't need. */
+
+  return dispatch_event_arbitrary_to_one_card(new_affected_card_controller, new_affected_card,
+											  event,
+											  new_affected_card_controller, new_affected_card,
+											  new_attacking_card_controller, new_attacking_card);
 }
 
 int event_rval;
 /* Identical to dispatch_event_with_attacker_to_one_card(), but sends the event to an arbitrary (player, card) pair which can differ from
  * (affected_card_controller, affected_card). */
-int dispatch_event_arbitrary_to_one_card(int player, int card, event_t event,
-                                         int new_affected_card_controller, int new_affected_card,
-                                         int new_attacking_card_controller, int new_attacking_card)
+int dispatch_event_arbitrary_to_one_card(int player, int card, event_t event, int new_affected_card_controller, int new_affected_card, int new_attacking_card_controller, int new_attacking_card)
 {
-  return dispatch_event_arbitrary_to_one_card_with_initial_event_result(
-      player, card, event, new_affected_card_controller, new_affected_card,
-      new_attacking_card_controller, new_attacking_card, 0);
+	return dispatch_event_arbitrary_to_one_card_with_initial_event_result(player, card, event, new_affected_card_controller, new_affected_card, new_attacking_card_controller, new_attacking_card, 0);
 }
 
 /* The semantics of this one are a bit unusual.  Avoid unless you know exactly why you need it. */
@@ -332,57 +335,56 @@ xtrigger_t xtrigger_impl_value_dont_use_directly = 0;
 enable_xtrigger_flags_t enable_xtrigger_flags = 0;
 
 /* ManalinkEh 2022: 0x26cbdb0; original functions/events.c:155. */
-int dispatch_event_with_attacker_and_initial_event_result(int new_affected_card_controller,
-                                                          int new_affected_card, event_t event,
-                                                          int new_attacking_card_controller,
-                                                          int new_attacking_card,
-                                                          int initial_event_result)
+int dispatch_event_with_attacker_and_initial_event_result(int new_affected_card_controller, int new_affected_card,
+														  event_t event,
+														  int new_attacking_card_controller, int new_attacking_card,
+														  int initial_event_result)
 {
-  int result;
-  uint32_t saved_trigger_condition;
-
   push_affected_card_stack();
-  saved_trigger_condition = trigger_condition;
+
   event_result = initial_event_result;
   affected_card_controller = new_affected_card_controller;
   affected_card = new_affected_card;
   attacking_card_controller = new_attacking_card_controller;
   attacking_card = new_attacking_card;
-  if ((1 < (uint32_t)(event - EVENT_TRIGGER)) && (event != EVENT_END_TRIGGER))
-  {
-    trigger_condition = 0xffffffff;
-  }
+
+  int old_trigger_condition = trigger_condition;
+  if (event != EVENT_TRIGGER && event != EVENT_RESOLVE_TRIGGER && event != EVENT_END_TRIGGER)
+	trigger_condition = -1;
+
   dispatch_event_raw(event);
-  result = event_result;
-  trigger_condition = saved_trigger_condition;
+
+  int new_event_result = event_result;
+
+  trigger_condition = old_trigger_condition;
   pop_affected_card_stack();
-  return result;
+
+  return new_event_result;
 }
 
 /* ManalinkEh 2022: 0x26cb5b0; original functions/events.c:223. */
-int dispatch_event_arbitrary_to_one_card_with_initial_event_result(
-    int player, int card, event_t event, int new_affected_card_controller, int new_affected_card,
-    int new_attacking_card_controller, int new_attacking_card, int initial_event_result)
+int dispatch_event_arbitrary_to_one_card_with_initial_event_result(int player, int card, event_t event, int new_affected_card_controller, int new_affected_card, int new_attacking_card_controller, int new_attacking_card, int initial_event_result)
 {
-  int result;
-  uint32_t saved_trigger_condition;
-
   push_affected_card_stack();
-  saved_trigger_condition = trigger_condition;
+
   event_result = initial_event_result;
   affected_card_controller = new_affected_card_controller;
   affected_card = new_affected_card;
   attacking_card_controller = new_attacking_card_controller;
   attacking_card = new_attacking_card;
-  if ((1 < (uint32_t)(event - EVENT_TRIGGER)) && (event != EVENT_END_TRIGGER))
-  {
-    trigger_condition = 0xffffffff;
-  }
+
+  int old_trigger_condition = trigger_condition;
+  if (event != EVENT_TRIGGER && event != EVENT_RESOLVE_TRIGGER && event != EVENT_END_TRIGGER)
+	trigger_condition = -1;
+
   event_rval = call_card_function(player, card, event);
-  result = event_result;
-  trigger_condition = saved_trigger_condition;
+
+  int new_event_result = event_result;
+
+  trigger_condition = old_trigger_condition;
   pop_affected_card_stack();
-  return result;
+
+  return new_event_result;
 }
 
 static void dispatch_trigger_impl(int player, trigger_t trig, xtrigger_t xtrig, const char *prompt,
@@ -1163,27 +1165,23 @@ void set_base_pt(int newval);
 void set_characteristic_pt(int newval);
 
 /* ManalinkEh 2022: 0x26cd650; original functions/events.c:1190. */
-void set_base_pt(int newval)
+void
+set_base_pt(int newval)
 {
-  int old_base_pt;
-
-  old_base_pt = raw_base_pt;
+  event_result += newval - raw_base_pt;
   raw_base_pt = newval;
-  raw_characteristic_pt = raw_characteristic_pt & 0xffffbfff;
-  event_result = (int32_t)((uint32_t)event_result +
-                          ((uint32_t)newval - (uint32_t)old_base_pt));
-  return;
+  raw_characteristic_pt &= ~0x4000;	// if this had a characteristic-defining ability, it's now been overwritten
 }
 
 /* ManalinkEh 2022: 0x26cd690; original functions/events.c:1200. */
-void set_characteristic_pt(int newval)
+void
+set_characteristic_pt(int newval)
 {
-  if ((((unsigned int)raw_characteristic_pt >> 8 & 0xff) & 0x40) != 0)
-  {
-    event_result = event_result + (newval - raw_base_pt);
-    raw_base_pt = newval;
-  }
-  return;
+  if (raw_characteristic_pt & 0x4000)
+    {
+      event_result += newval - raw_base_pt;
+      raw_base_pt = newval;
+    }
 }
 
 void event_activate_then_duplicate_into_stack(int player, int card, int event, int new_attacking_card_controller, int new_attacking_card)
@@ -1340,11 +1338,11 @@ int current_trigger_or_event_is_forced(void)
 	  && ctoe != EVENT_TAP_CARD
 	  && ctoe != EVENT_UNTAP
 	  && ctoe != EVENT_UNTAP_CARD
-	  && ctoe != EVENT_SET_UNTAP_COST
-	  && ctoe != EVENT_SETUP_UPKEEP_COSTS
-	  && ctoe != EVENT_UPKEEP_COSTS_UNPAID
-	  && ctoe != EVENT_CHECK_UPK_PAYMENT
-	  && ctoe != EVENT_CHECK_UNTAP_PAYMENT
+	  && ctoe != 132	//0x84 or -124 - EVENT_SET_UNTAP_COST
+	  && ctoe != 133	//0x85 or -123 - EVENT_SETUP_UPKEEP_COSTS
+	  && ctoe != 134	//0x86 or -122 - EVENT_UPKEEP_COSTS_UNPAID
+	  && ctoe != 135	//0x87 or -121 - EVENT_CHECK_UPK_PAYMENT
+	  && ctoe != 136	//0x88 or -120 - EVENT_CHECK_UNTAP_PAYMENT
 	  && ctoe != EVENT_MUST_ATTACK
 	  && ctoe != EVENT_UNKNOWN8E
 	  && ctoe != EVENT_SHOULD_AI_PLAY
@@ -1390,16 +1388,29 @@ void allow_response_to_trigger(int player, int card)
 
 #ifndef SHANDALAR
 /* Recovered October 2022 inline-only helpers; native code remains in their callers. */
-static int has_ability_counters(int player, int card)
-{
-  /* Extra counter slots share the final target entry in the native layout. */
-  const unsigned char *p = (const unsigned char *)get_card_instance(player, card);
-  return (p[0x51] >= COUNTER_DEATHTOUCH && p[0x51] <= COUNTER_VIGILANCE && p[0]) ||
-         (p[0x104] >= COUNTER_DEATHTOUCH && p[0x104] <= COUNTER_VIGILANCE && p[1]) ||
-         (p[0x105] >= COUNTER_DEATHTOUCH && p[0x105] <= COUNTER_VIGILANCE && p[2]) ||
-         (p[0x106] >= COUNTER_DEATHTOUCH && p[0x106] <= COUNTER_VIGILANCE && p[3]) ||
-         (p[0x107] >= COUNTER_DEATHTOUCH && p[0x107] <= COUNTER_VIGILANCE && p[0x121]) ||
-         (p[0x10a] >= COUNTER_DEATHTOUCH && p[0x10a] <= COUNTER_VIGILANCE && p[0x108]) ||
-         (p[0x10b] >= COUNTER_DEATHTOUCH && p[0x10b] <= COUNTER_VIGILANCE && p[0x109]);
+static int has_ability_counters(int player, int card){
+  card_instance_t* instance = get_card_instance(player, card);
+  if (instance->special_counter_type >= COUNTER_DEATHTOUCH && instance->special_counter_type <= COUNTER_VIGILANCE)
+	if(instance->special_counters)
+		return 1;
+
+  uint8_t* t18 = (void*)(&instance->targets[18].player);
+
+  // Four visible
+  if (t18[0] >= COUNTER_DEATHTOUCH && t18[0] <= COUNTER_VIGILANCE && instance->counters2)
+	return 1;
+  if (t18[1] >= COUNTER_DEATHTOUCH && t18[1] <= COUNTER_VIGILANCE && instance->counters3)
+	return 1;
+  if (t18[2] >= COUNTER_DEATHTOUCH && t18[2] <= COUNTER_VIGILANCE && instance->counters4)
+	return 1;
+  if (t18[3] >= COUNTER_DEATHTOUCH && t18[3] <= COUNTER_VIGILANCE && instance->counters5)
+	return 1;
+  // Two more invisible
+  if (t18[6] >= COUNTER_DEATHTOUCH && t18[6] <= COUNTER_VIGILANCE && t18[4])
+	return 1;
+  if (t18[7] >= COUNTER_DEATHTOUCH && t18[7] <= COUNTER_VIGILANCE && t18[5])
+	return 1;
+
+  return 0;
 }
 #endif

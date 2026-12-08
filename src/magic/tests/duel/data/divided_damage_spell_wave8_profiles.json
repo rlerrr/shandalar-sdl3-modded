@@ -36,8 +36,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/urza_saga.c",
         "symbol": "card_arc_lightning",
-        "line": 427,
-        "sha256": "2df0146b209b143de221fd74dd3ee034f9656562edb45971d4c2f9190fd61ade"
+        "line": 365
       }
     },
     "Flames of the Firebrand": {
@@ -75,8 +74,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m13.c",
         "symbol": "card_flames_of_the_firebrand",
-        "line": 829,
-        "sha256": "e169a29f8a039b86eb6fad25619b9acb2985975e91628819e9850170bfea5c81"
+        "line": 795
       }
     },
     "Forked Bolt": {
@@ -114,8 +112,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
         "symbol": "card_forked_bolt",
-        "line": 3838,
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec"
+        "line": 3584
       }
     },
     "Twin Bolt": {
@@ -153,8 +150,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
         "symbol": "card_forked_bolt",
-        "line": 3838,
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec"
+        "line": 3584
       }
     },
     "Chandra's Pyrohelix": {
@@ -192,8 +188,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
         "symbol": "card_forked_bolt",
-        "line": 3838,
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec"
+        "line": 3584
       }
     },
     "Pyrotechnics": {
@@ -231,8 +226,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/legends.c",
         "symbol": "card_pyrotechnics",
-        "line": 6187,
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
+        "line": 6048
       }
     },
     "Boulderfall": {
@@ -270,8 +264,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/theros.c",
         "symbol": "card_boulderfall",
-        "line": 3121,
-        "sha256": "f5465152c19f8162b38e332d548fca9981da11c7085cfb9c247cd3d3ba1c0924"
+        "line": 3038
       }
     },
     "Fire at Will": {
@@ -313,8 +306,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/eventide.c",
         "symbol": "card_fire_at_will",
-        "line": 1880,
-        "sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e"
+        "line": 1844
       }
     },
     "Aerial Volley": {
@@ -354,8 +346,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/origins.c",
         "symbol": "card_aerial_volley",
-        "line": 3934,
-        "sha256": "4e27ba5f209e7b6dd9187d32bf3ed3d556df381dd0df389ea61399475b738051"
+        "line": 3911
       }
     },
     "Roil's Retribution": {
@@ -395,8 +386,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/battle_for_zendikar.c",
         "symbol": "card_roils_retribution",
-        "line": 1292,
-        "sha256": "aff5dde7eebeb6b76c017e7dcaaf8f46e60466487eaffa20d3a383776cf832e6"
+        "line": 1290
       }
     },
     "Spreading Flames": {
@@ -436,8 +426,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/eldritch_moon.c",
         "symbol": "card_spreading_flames",
-        "line": 4761,
-        "sha256": "5907a2f0676def47548f006a0b112203804fe8a5b1bc42f8712abc394a1eccc8"
+        "line": 4717
       }
     },
     "Deft Dismissal": {
@@ -477,8 +466,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/eventide.c",
         "symbol": "card_fire_at_will",
-        "line": 1880,
-        "sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e"
+        "line": 1844
       }
     }
   },

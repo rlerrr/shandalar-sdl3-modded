@@ -39,9 +39,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/urza_saga.c",
-        "sha256": "2df0146b209b143de221fd74dd3ee034f9656562edb45971d4c2f9190fd61ade",
         "symbol": "card_seasoned_marshal",
-        "line": 4676
+        "line": 4525
       }
     },
     "Alaborn Cavalier": {
@@ -82,9 +81,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/urza_saga.c",
-        "sha256": "2df0146b209b143de221fd74dd3ee034f9656562edb45971d4c2f9190fd61ade",
         "symbol": "card_seasoned_marshal",
-        "line": 4676
+        "line": 4525
       }
     },
     "Flanking Troops": {
@@ -125,9 +123,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/urza_saga.c",
-        "sha256": "2df0146b209b143de221fd74dd3ee034f9656562edb45971d4c2f9190fd61ade",
         "symbol": "card_seasoned_marshal",
-        "line": 4676
+        "line": 4525
       }
     },
     "Niblis of the Urn": {
@@ -170,9 +167,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/urza_saga.c",
-        "sha256": "2df0146b209b143de221fd74dd3ee034f9656562edb45971d4c2f9190fd61ade",
         "symbol": "card_seasoned_marshal",
-        "line": 4676
+        "line": 4525
       }
     },
     "Cho-Arrim Bruiser": {
@@ -215,8 +211,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/mercadian_masques.c",
         "symbol": "card_cho_arrim_bruiser",
-        "line": 1037,
-        "sha256": "a1caadb199174ad338d612c198d3f239c26dfe18acd3c958d2ea3510d35a99ab"
+        "line": 896
       }
     }
   },

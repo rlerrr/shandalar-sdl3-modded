@@ -40,8 +40,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/visions.c",
         "symbol": "card_fallen_askari",
-        "line": 1072,
-        "sha256": "779d8e9064a0ae79ed619ebb25cd803622224fe040016197a0bd2ded5861f842"
+        "line": 963
       }
     },
     "Jolrael's Centaur": {
@@ -84,8 +83,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/mirage.c",
         "symbol": "card_jolraels_centaur",
-        "line": 3284,
-        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
+        "line": 2991
       }
     },
     "Sidewinder Sliver": {
@@ -125,8 +123,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/time_spiral.c",
         "symbol": "card_sidewinder_sliver",
-        "line": 6168,
-        "sha256": "c16649db59add837dc6a3b382999a70690a831fc4d582582db2d9a30102bb845"
+        "line": 5715
       }
     },
     "Cavalry Master": {
@@ -168,8 +165,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/time_spiral.c",
         "symbol": "card_cavalry_master",
-        "line": 927,
-        "sha256": "c16649db59add837dc6a3b382999a70690a831fc4d582582db2d9a30102bb845"
+        "line": 782
       }
     },
     "Jabari's Banner": {
@@ -203,8 +199,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/weatherlight.c",
         "symbol": "card_jabaris_banner",
-        "line": 2474,
-        "sha256": "7002a4fbb7fccd4891416d593caa50bcf3bf225a36c4d4ef90930f27eb0b0937"
+        "line": 2234
       }
     },
     "Sidar Jabari": {
@@ -246,8 +241,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/mirage.c",
         "symbol": "card_sidar_jabari",
-        "line": 5045,
-        "sha256": "2d5ffe72c61dcddcef3729fe0ce279603c1cbc37da8e24f7ec95865ab414031b"
+        "line": 4758
       }
     }
   },

@@ -98,6 +98,15 @@ class AuraProtectionDraft(unittest.TestCase):
             foreign=self.scene(m.CONSECRATE,'foreign_host',p);self.assertEqual(foreign.objects['host']['player'],1-p);self.assertTrue(foreign.live('host')and foreign.live('source'))
             other=self.scene(m.CONSECRATE,'other_land',p);self.assertEqual(other.objects['other_land']['zone'],'graveyard');self.assertTrue(other.live('host'))
             mana=self.scene(m.CONSECRATE,'mana_retained',p);i=next(i for i,s in enumerate(mana.steps)if s==dict(op='activate',ref='host',value=1));self.assertFalse(any(s['op']=='set_mana'for s in mana.steps[i:]));self.assertTrue(mana.tapped['host']);self.assertEqual(mana.mana,[m.ZERO,m.ZERO]);self.assertEqual(mana.objects['spender']['zone'],'graveyard')
+    def test_Consecrate_old_Aura_leaves_before_first_post_resolution_receipt(self):
+        for p in (0,1):
+            b=self.scene(m.CONSECRATE,'existing_aura',p)
+            cast=next(i for i,s in enumerate(b.steps)if s==dict(op='cast',ref='source',value=1))
+            resolved=next(i for i in range(cast+1,len(b.steps))if b.steps[i]['op']=='resolve')
+            next_action=next(i for i in range(resolved+1,len(b.steps))if b.steps[i]['op']=='cast')
+            receipts=b.steps[resolved+1:next_action]
+            self.assertFalse(any(s.get('op')=='require_card'and s.get('ref')=='old_aura'for s in receipts))
+            self.assertIn(dict(op='assert_zone_multiplicity',player=p,zone='graveyard',index=12862,value=1),receipts)
     def test_all_five_color_choices_and_independent_damage_scope(self):
         for mode,color in(('red_prevention',4),('red_excluded',2),('choose_black',1),('choose_green',3),('choose_white',5)):
             b=self.scene(m.CHROMATIC,mode);self.assertEqual([s['value']for s in b.steps if s['op']=='choose_color'],[color]);self.assertEqual(b.marks.get('host',0),0 if color==4 else 3)

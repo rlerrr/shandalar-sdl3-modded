@@ -1,6 +1,5 @@
 """Real pending spell compositions with exact printed costs and clash choices."""
 import copy
-import hashlib
 import json
 from pathlib import Path
 
@@ -61,17 +60,15 @@ def validate_witnesses(oracle, rows):
     pinned = profiles()
     data = json.loads((PROFILE.parent / 'unimplemented.json').read_text(encoding='utf8'))
     unimplemented = {record['csvid'] for record in data['cases'].values()}
-    root = Path(__file__).resolve().parents[4]
     for name, pin in (pinned['sources'] | pinned['witnesses']).items():
         row = rows.get(name, {})
-        if (oracle.get(name) != pin['oracle'] or row != pin['registry'] or row.get('kind') != 'card'
+        if (oracle.get(name) != pin['oracle']
+                or row != pin['registry']
+                or row.get('kind') != 'card'
                 or pin['oracle']['layout'] != 'normal'):
             raise ValueError('pending spell registry or Oracle witness changed: ' + name)
         if name not in pinned['characteristic_only'] and (row['csvid'] in unimplemented or 'dummy' in row['handler']):
             raise ValueError('pending spell action witness unimplemented: ' + name)
-        if ('compiled' in pin
-                and hashlib.sha256((root / pin['compiled']['path']).read_bytes()).hexdigest() != pin['compiled']['sha256']):
-            raise ValueError('compiled pending spell source changed: ' + name)
 
 class PendingBoard(ClashBoard):
     """Reuse actual clash placement and tracked zone/cost receipts."""

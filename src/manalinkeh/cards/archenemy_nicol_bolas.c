@@ -24,29 +24,27 @@ static int scheme_a_reckoning_approaches(int player, int card, event_t event)
 {
   /* A Reckoning Approaches	""
    * Scheme
-   * When you set this scheme in motion, look at the top six cards of your library. You may put a
-   * creature card from among them onto the battlefield. Put the rest on the bottom of your library
-   * in any order. */
+   * When you set this scheme in motion, look at the top six cards of your library. You may put a creature card from among them onto the battlefield.
+     Put the rest on the bottom of your library in any order. */
 
   if (event == EVENT_SET_IN_MOTION)
-  {
-    int n = count_deck(player);
-    n = MIN(n, 6);
-    if (n > 0)
-    {
-      test_definition_t this_test;
-      new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
-      this_test.create_minideck = n;
-      this_test.no_shuffle = 1;
+	{
+	  int n = count_deck(player);
+	  n = MIN(n, 6);
+	  if (n > 0)
+		{
+		  test_definition_t this_test;
+		  new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
+		  this_test.create_minideck = n;
+		  this_test.no_shuffle = 1;
 
-      if (new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_MAX_CMC,
-                           &this_test) >= 0)
-        --n;
+		  if (new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test) > -1)
+			--n;
 
-      if (n > 0)
-        put_top_x_on_bottom(player, player, n);
-    }
-  }
+		  if (n > 0)
+			put_top_x_on_bottom(player, player, n);
+		}
+	}
   return 0;
 }
 
@@ -60,7 +58,8 @@ static int scheme_behold_my_grandeur(int player, int card, event_t event)
   /* Behold My Grandeur	""
    * Scheme
    * When you set this scheme in motion, add |U|B|R.
-   * When you set this scheme in motion, if you control six or more lands, you may search your library for a card with converted mana cost 6 or greater, reveal it, put it into your hand, then shuffle your library. */
+   * When you set this scheme in motion, if you control six or more lands,
+     you may search your library for a card with converted mana cost 6 or greater, reveal it, put it into your hand, then shuffle your library. */
 
   if (event == EVENT_SET_IN_MOTION)
 	{
@@ -95,11 +94,13 @@ static int scheme_behold_my_grandeur(int player, int card, event_t event)
  * Ongoing Scheme
  * As you set this scheme in motion, choose an opponent.
  * Creatures the chosen player controls can't attack you or planeswalkers you control.
- * At the beginning of your opponents' end step, they may tap any number of untapped creatures they control with total power 8 or greater. If they do, abandon this scheme. */
+ * At the beginning of your opponents' end step, they may tap any number of untapped creatures they control with total power 8 or greater.
+   If they do, abandon this scheme. */
 
 /* Choose Your Demise	""
  * Scheme
- * When you set this scheme in motion, look at the top four cards of your library and separate them into a face-down pile and a face-up pile. An opponent chooses one of those piles. Put the cards in that pile into your hand and the rest on the bottom of your library in any order. */
+ * When you set this scheme in motion, look at the top four cards of your library and separate them into a face-down pile and a face-up pile.
+   An opponent chooses one of those piles. Put the cards in that pile into your hand and the rest on the bottom of your library in any order. */
 
 static int effect_delight_in_the_hunt(int player, int card, event_t event)
 {
@@ -160,7 +161,8 @@ static int scheme_for_each_of_you_a_gift(int player, int card, event_t event)
 
 /* Know Evil	""
  * Scheme
- * When you set this scheme in motion, until your next turn, up to one target opponent can't attack with creatures, up to one target opponent can't cast creature spells, and up to one target opponent can't cast noncreature spells. You can't choose any player as a target more than once. */
+ * When you set this scheme in motion, until your next turn, up to one target opponent can't attack with creatures, up to one target opponent can't cast creature spells,
+   and up to one target opponent can't cast noncreature spells. You can't choose any player as a target more than once. */
 
 /* Make Yourself Useful	""
  * Scheme
@@ -225,7 +227,8 @@ static int scheme_pay_tribute_to_me(int player, int card, event_t event)
 
 /* Power Without Equal	""
  * Scheme
- * When you set this scheme in motion, draw three cards. You have no maximum hand size until your next turn. If you control six or more lands, you may cast up to three nonland cards from your hand without paying their mana costs. */
+ * When you set this scheme in motion, draw three cards. You have no maximum hand size until your next turn.
+   If you control six or more lands, you may cast up to three nonland cards from your hand without paying their mana costs. */
 
 static int scheme_the_mighty_will_fall(int player, int card, event_t event)
 {
@@ -293,7 +296,7 @@ static int scheme_whats_yours_is_now_mine(int player, int card, event_t event)
 	  card_instance_t* instance = get_card_instance(player, card);
 	  if (can_target(&td) && pick_target(&td, "TARGET_CREATURE"))
 		{
-		  int leg = gain_control(player, card, instance->targets[0].player, instance->targets[0].card);
+		  int leg = gain_control(player, card, instance->targets[0].player, instance->targets[0].card); // use only if it targets only an opponent's creature
 		  if (leg != -1)
 			{
 			  card_instance_t* legacy = get_card_instance(player, leg);
@@ -314,7 +317,8 @@ static int scheme_whats_yours_is_now_mine(int player, int card, event_t event)
 
 /* When Will You Learn?	""
  * Scheme
- * When you set this scheme in motion, each opponent exiles the top card of their library. You may cast any number of nonland cards exiled this way without paying their mana costs. */
+ * When you set this scheme in motion, each opponent exiles the top card of their library.
+   You may cast any number of nonland cards exiled this way without paying their mana costs. */
 
 int register_archenemy_nicol_bolas_schemes(int* schemes_list)
 {

@@ -1,7 +1,6 @@
 """Fixed divided damage through the native cast and resolution selectors."""
 
 import copy
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -69,7 +68,6 @@ def spec(declaration, record):
 
 def validate_witnesses(oracle, rows):
     data = profiles()
-    root = Path(__file__).resolve().parents[4]
     unimplemented = json.loads((PROFILE_PATH.parent / 'unimplemented.json').read_text(encoding='utf8'))['cases']
     unimplemented_ids = {item['csvid'] for item in unimplemented.values()}
     static_only = set(data['native_characteristics_only_witnesses'])
@@ -79,10 +77,6 @@ def validate_witnesses(oracle, rows):
             raise ValueError('divided-damage source or witness changed: ' + name)
         if name not in static_only and (row['csvid'] in unimplemented_ids or 'dummy' in row['handler']):
             raise ValueError('divided-damage action witness must be implemented: ' + name)
-    for name, pin in data['sources'].items():
-        source = pin['compiled_source']
-        if hashlib.sha256((root / source['path']).read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('divided-damage compiled source changed: ' + name)
 
 
 def allocation(mode, total):

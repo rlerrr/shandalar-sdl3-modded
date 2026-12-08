@@ -32,7 +32,7 @@ ARCADES, GHOUL, GRASP, SPEAKER, BRAIDS, BRASS, PIT = 568, 2939, 1872, 7167, 5495
 BRINK, CALL, CHROMIUM, VULTURES, CONVERSION, HORROR, LARVA = 3974, 6488, 595, 2954, 45, 600, 7032
 SOURCES = {RIFT: 'invasion.c', AKUTA: 'saviors_of_kamigawa.c', ANOWON: 'worldwake.c', ANURID: 'torment.c',
            ARCADES: 'legends.c', GHOUL: 'weatherlight.c', GRASP: 'ice_age.c', SPEAKER: 'champions_of_kamigawa.c',
-           BRAIDS: 'odissey.c', BRASS: 'arabian_nights.c', PIT: 'fallen_empires.c', BRINK: 'urza_legacy.c',
+           BRAIDS: 'odyssey.c', BRASS: 'arabian_nights.c', PIT: 'fallen_empires.c', BRINK: 'urza_legacy.c',
            CALL: 'scourge.c', CHROMIUM: 'legends.c', VULTURES: 'weatherlight.c', CONVERSION: 'unlimited.c',
            HORROR: 'legends.c', LARVA: 'fifth_dawn.c'}
 FOLLOWERS = {

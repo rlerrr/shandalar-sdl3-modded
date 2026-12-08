@@ -1580,6 +1580,7 @@ typedef enum
 	NDA_NOT_TO_ME = 0x4,
 	NDA_EXILE_IF_FATALLY_DAMAGED = 0x8,
 	NDA_CANT_REGENERATE_IF_DEALT_DAMAGE_THIS_WAY = 0x10,
+	NDA_ALL_PWS = 0x20,
 } nda_mode_flags_t;
 
 // Flags for (damage card instance)->targets[3].card
@@ -3283,13 +3284,15 @@ typedef enum
 	ALL_AB_ENABLE	= 0,
 	HUMILIATE_ON	= 1,
 	HUMILIATE_OFF	= 0,
+	HUMILIATE_SET_LEGACY = 1<<1,
+	HUMILIATE_UNTIL_EOT = 1<<2,
 } disable_abilities_and_humiliate_flags_t;
 typedef enum
 {
 	SET_PT_END_AT_EOT 					= 1<<0,
 	SET_PT_END_IF_SOURCE_LEAVES_PLAY 	= 1<<1,
 	SET_PT_END_AT_OWNERS_UPKEEP 		= 1<<2,
-	SET_PT_RESET_SUBTYPES_AT_END 		= 1<<3,
+	SET_PT_CULL_OTHERS_FROM_SAME_SOURCE 		= 1<<3,
 } set_pt_legacy_modes_t;
 typedef enum
 {

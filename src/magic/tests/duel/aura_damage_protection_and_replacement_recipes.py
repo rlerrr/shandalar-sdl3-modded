@@ -258,7 +258,9 @@ class Board(CapturedBoard):
     def stat(self,r,prop):return super().stat(r,prop)
     def attach(self):
         colors=(step('choose_color',player=self.owner,value=self.chosen),)if self.id==CHROMATIC else()
-        self.cast('source',target='host',before_resolve=colors)
+        # Illegal existing Auras leave as part of this resolution's state checks.
+        effect=(lambda:self.set_zone('old_aura','graveyard'))if self.id==CONSECRATE and self.mode=='existing_aura'else None
+        self.cast('source',target='host',before_resolve=colors,effect=effect)
     def host_dies(self,zone='graveyard'):
         self.set_zone('host',zone);self.set_zone('source','graveyard')
     def armor(self):self.set_zone('source','graveyard');self.marks['host']=0
@@ -318,7 +320,7 @@ class Board(CapturedBoard):
         if m in('countered','target_lost'):self.response();return
         if m=='existing_aura':self.cast('old_aura',target='host')
         self.attach()
-        if m=='existing_aura':self.set_zone('old_aura','graveyard');self.state()
+        if m=='existing_aura':self.state()
         if m=='cast_only':return
         if m=='source_removed':self.cast('remove',target='source',effect=lambda:self.set_zone('source','graveyard'))
         if m=='host_removed':self.cast('bounce',target='host',effect=lambda:self.host_dies('hand'));return

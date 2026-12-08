@@ -49,7 +49,7 @@ int card_urzas_bauble(int player, int card, event_t event){
                 }
             }
         }
-        show_deck( player, cards_array, 1, "Card Revealed at Random", 0, gs_done_008b40e0 );
+        show_deck( player, cards_array, 1, "Card Revealed at Random", 0, EXE_STR(ENGINE_DONE_LABEL) );
     }
     return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -170,7 +170,7 @@ int card_goblin_charbelcher(int player, int card, event_t event){
 						i++;
 				}
 				if( deck[i] != -1 ){
-					if( has_subtype_by_id(-1, cards_data[ deck[i] ].id, SUBTYPE_MOUNTAIN) ){
+					if( has_subtype_by_id(cards_data[ deck[i] ].id, SUBTYPE_MOUNTAIN) ){
 						dmg *= 2;
 					}
 				}
@@ -237,7 +237,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 
 	card_ptr_t* c = cards_ptr[ id ];
 	if( cless == -1 ){
-		cless = c->req.req_colorless;
+		cless = c->req_colorless;
 	}
 
 	int clr = get_color_by_id(player, id);
@@ -288,7 +288,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless+=2;
 				}
 
-				if( get_id(i, count) == CARD_ID_BALLYRUSH_BANNERET && (has_subtype_by_id(-1, id, SUBTYPE_SOLDIER) || has_subtype_by_id(-1, id, SUBTYPE_KITHKIN)) ){
+				if( get_id(i, count) == CARD_ID_BALLYRUSH_BANNERET && (has_subtype_by_id(id, SUBTYPE_SOLDIER) || has_subtype_by_id(id, SUBTYPE_KITHKIN)) ){
 					cless--;
 				}
 
@@ -296,11 +296,11 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless+=49;
 				}
 
-				if( get_id(i, count) == CARD_ID_BOSK_BANNERET && (has_subtype_by_id(-1, id, SUBTYPE_TREEFOLK) || has_subtype_by_id(-1, id, SUBTYPE_SHAMAN)) ){
+				if( get_id(i, count) == CARD_ID_BOSK_BANNERET && (has_subtype_by_id(id, SUBTYPE_TREEFOLK) || has_subtype_by_id(id, SUBTYPE_SHAMAN)) ){
 					cless--;
 				}
 
-				if( get_id(i, count) == CARD_ID_BRIGHTHEARTH_BANNERET && (has_subtype_by_id(-1, id, SUBTYPE_ELEMENTAL) || has_subtype_by_id(-1, id, SUBTYPE_WARRIOR)) ){
+				if( get_id(i, count) == CARD_ID_BRIGHTHEARTH_BANNERET && (has_subtype_by_id(id, SUBTYPE_ELEMENTAL) || has_subtype_by_id(id, SUBTYPE_WARRIOR)) ){
 					cless--;
 				}
 
@@ -326,7 +326,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless+=3;
 				}
 
-				if( get_id(i, count) == CARD_ID_DRAGONSPEAKER_SHAMAN && i == player && has_subtype_by_id(-1, id, SUBTYPE_DRAGON) ){
+				if( get_id(i, count) == CARD_ID_DRAGONSPEAKER_SHAMAN && i == player && has_subtype_by_id(id, SUBTYPE_DRAGON) ){
 					cless-=2;
 				}
 
@@ -356,13 +356,13 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					}
 				}
 
-				if( get_id(i, count) == CARD_ID_EYE_OF_UGIN && i == player && has_subtype_by_id(-1, id, SUBTYPE_ELDRAZI) &&
+				if( get_id(i, count) == CARD_ID_EYE_OF_UGIN && i == player && has_subtype_by_id(id, SUBTYPE_ELDRAZI) && 
 					get_color_by_id(player, id) == COLOR_TEST_COLORLESS
 				  ){
 					cless-=2;
 				}
 
-				if( get_id(i, count) == CARD_ID_FROGTOSSER_BANNERET && (has_subtype_by_id(-1, id, SUBTYPE_GOBLIN) || has_subtype_by_id(-1, id, SUBTYPE_ROGUE)) ){
+				if( get_id(i, count) == CARD_ID_FROGTOSSER_BANNERET && (has_subtype_by_id(id, SUBTYPE_GOBLIN) || has_subtype_by_id(id, SUBTYPE_ROGUE)) ){
 					cless--;
 				}
 
@@ -380,7 +380,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless--;
 				}
 
-				if( get_id(i, count) == CARD_ID_GOBLIN_WARCHIEF && i == player && has_subtype_by_id(-1, id, CARD_ID_GOBLIN) ){
+				if( get_id(i, count) == CARD_ID_GOBLIN_WARCHIEF && i == player && has_subtype_by_id(id, CARD_ID_GOBLIN) ){
 					cless--;
 				}
 
@@ -414,7 +414,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 				}
 
 				if( get_id(i, count) == CARD_ID_HERALD_OF_WAR && i == player && 
-					(has_subtype_by_id(-1, id, SUBTYPE_ANGEL) || has_subtype_by_id(-1, id, SUBTYPE_HUMAN))
+					(has_subtype_by_id(id, SUBTYPE_ANGEL) || has_subtype_by_id(id, SUBTYPE_HUMAN))
 				  ){
 					cless-=count_1_1_counters(i, count);
 				}
@@ -473,7 +473,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 				}
 
 				if( get_id(i, count) == CARD_ID_OMNISCIENCE && i == player){
-					cless-=c->req.req_colorless;
+					cless-=c->req_colorless;
 				}
 
 				if( get_id(i, count) == CARD_ID_PEARL_MEDALLION  && i == player && (clr & COLOR_TEST_WHITE) ){
@@ -488,8 +488,8 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless-=get_trap_condition(1-player, TRAP_LIFE_LOST);
 				}
 
-				if( get_id(i, count) == CARD_ID_ROOFTOP_STORM && i == player && has_subtype_by_id(-1, id, CARD_ID_ZOMBIE) ){
-					cless-=c->req.req_colorless;
+				if( get_id(i, count) == CARD_ID_ROOFTOP_STORM && i == player && has_subtype_by_id(id, CARD_ID_ZOMBIE) ){
+					cless-=c->req_colorless;
 				}
 
 				if( get_id(i, count) == CARD_ID_RUBY_MEDALLION  && i == player && (clr & COLOR_TEST_RED) ){
@@ -511,7 +511,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless++;
 				}
 
-				if( get_id(i, count) == CARD_ID_STINKDRINKER_DAREDEVIL && i == player && has_subtype_by_id(-1, id, CARD_ID_GIANT) ){
+				if( get_id(i, count) == CARD_ID_STINKDRINKER_DAREDEVIL && i == player && has_subtype_by_id(id, CARD_ID_GIANT) ){
 					cless-=2;
 				}
 
@@ -519,7 +519,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless--;
 				}
 
-				if( get_id(i, count) == CARD_ID_STONYBROOK_BANNERET && (has_subtype_by_id(-1, id, SUBTYPE_MERFOLK) || has_subtype_by_id(-1, id, SUBTYPE_WIZARD)) ){
+				if( get_id(i, count) == CARD_ID_STONYBROOK_BANNERET && (has_subtype_by_id(id, SUBTYPE_MERFOLK) || has_subtype_by_id(id, SUBTYPE_WIZARD)) ){
 					cless--;
 				}
 
@@ -535,7 +535,7 @@ int get_updated_casting_cost_exc_trinisphere(int player, int card, event_t event
 					cless++;
 				}
 
-				if( get_id(i, count) == CARD_ID_UNDEAD_WARCHIEF && i == player && has_subtype_by_id(-1, id, CARD_ID_ZOMBIE) ){
+				if( get_id(i, count) == CARD_ID_UNDEAD_WARCHIEF && i == player && has_subtype_by_id(id, CARD_ID_ZOMBIE) ){
 					cless--;
 				}
 
@@ -567,7 +567,7 @@ int card_trinisphere(int player, int card, event_t event){
         if( event == EVENT_MODIFY_COST_GLOBAL && ! is_what(affected_card_controller, affected_card, TYPE_LAND) ){
 			int cless = get_updated_casting_cost_exc_trinisphere(affected_card_controller, affected_card, event, -1);
 			card_ptr_t* c = cards_ptr[ get_id(affected_card_controller, affected_card)  ];
-			int cmc = cless + c->req.req_black + c->req.req_blue + c->req.req_green + c->req.req_red + c->req.req_white;
+			int cmc = cless + c->req_black + c->req_blue + c->req_green + c->req_red + c->req_white;
             if( cmc < 3 ){
                 COST_COLORLESS += 3 - cmc;
             }

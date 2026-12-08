@@ -303,7 +303,8 @@ int count_blockers(int player, int event){
 // Returns nonzero if {player,card} is blocking anything.
 int blocking(int player, int card, event_t event){
 
-	if( event == EVENT_DECLARE_BLOCKERS && current_turn != player && get_card_instance(player, card)->blocking < 255){
+	if( event == EVENT_DECLARE_BLOCKERS && current_turn != player && get_card_instance(player, card)->blocking < 255 )
+	{
 		return 1;
 	}
 	return 0;

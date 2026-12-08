@@ -3,12 +3,11 @@
 // Functions
 
 // Cards
-
 int card_acolythe_of_xathrid(int player, int card, event_t event){
-/* CARD_ID_ACOLYTE_OF_XATHRID	10380
-Acolyte of Xathrid	|B
-Creature - Human Cleric 0/1
-|1|B, |T: Target player loses 1 life. */
+	/* CARD_ID_ACOLYTE_OF_XATHRID	10380
+	Acolyte of Xathrid	|B
+	Creature - Human Cleric 0/1
+	|1|B, |T: Target player loses 1 life. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -30,10 +29,10 @@ Creature - Human Cleric 0/1
 }
 
 int card_act_of_treason(int player, int card, event_t event){
-/* CARD_ID_ACT_OF_TREASON	10381
-Act of Treason	|2|R
-Sorcery
-Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and |T this turn.) */
+	/* CARD_ID_ACT_OF_TREASON	10381
+	Act of Treason	|2|R
+	Sorcery
+	Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. (It can attack and |T this turn.) */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -62,49 +61,39 @@ Gain control of target creature until end of turn. Untap that creature. It gains
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
-int effect_must_attack(int player, int card, event_t event)
-{
+int effect_must_attack(int player, int card, event_t event){
 
-  if (get_card_instance(player, card)->damage_target_card > -1)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
-    attack_if_able(instance->damage_target_player, instance->damage_target_card, event);
-  }
+	if( get_card_instance(player, card)->damage_target_card > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
+		attack_if_able(instance->damage_target_player, instance->damage_target_card, event);
+	}
 
-  if (event == EVENT_PHASE_CHANGED && current_phase >= PHASE_MAIN2)
-  {
-    kill_card(player, card, KILL_EXILE);
-  }
+	if( event == EVENT_PHASE_CHANGED && current_phase >= PHASE_MAIN2 ){
+		kill_card(player, card, KILL_EXILE);
+	}
 
-  return 0;
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x24feed0; original cards/m10.c:78. */
-int effect_must_attack_on_next_combat(int player, int card, event_t event)
-{
-  card_instance_t *instance;
-  instance = get_card_instance(player, card);
-  if (-1 < instance->damage_target_card)
-  {
-    instance = get_card_instance(player, card);
-    attack_if_able((int)instance->damage_target_player, instance->damage_target_card, event);
-  }
-  if ((event == EVENT_PHASE_CHANGED) && (0x1d < current_phase))
-  {
-    instance = get_card_instance(player, card);
-    if (instance->damage_target_player == current_turn)
-    {
-      kill_card(player, card, KILL_EXILE);
-    }
-  }
-  return 0;
+int effect_must_attack_on_next_combat(int player, int card, event_t event){
+
+	if( get_card_instance(player, card)->damage_target_card > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
+		attack_if_able(instance->damage_target_player, instance->damage_target_card, event);
+	}
+
+	if( event == EVENT_PHASE_CHANGED && current_phase >= PHASE_MAIN2 && current_turn == get_card_instance(player, card)->damage_target_player ){
+		kill_card(player, card, KILL_EXILE);
+	}
+
+	return 0;
 }
 
 int card_alluring_siren(int player, int card, event_t event){
-/* CARD_ID_ALLURING_SIREN	10382
-Alluring Siren	|1|U
-Creature - Siren 1/1
-|T: Target creature an opponent controls attacks you this turn if able. */
+	/* CARD_ID_ALLURING_SIREN	10382
+	Alluring Siren	|1|U
+	Creature - Siren 1/1
+	|T: Target creature an opponent controls attacks you this turn if able. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -112,8 +101,8 @@ Creature - Siren 1/1
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
-	td.allowed_controller = opp;
-	td.preferred_controller = opp;
+	td.allowed_controller = 1-player;
+	td.preferred_controller = 1-player;
 
 	card_instance_t *instance = get_card_instance( player, card );
 
@@ -149,10 +138,10 @@ int card_ant_queen(int player, int card, event_t event){
 }
 
 int card_awakener_druid(int player, int card, event_t event){
-/* CARD_ID_AWAKENER_DRUID	10385
-Awakener Druid	|2|G
-Creature - Human Druid 1/1
-When ~ enters the battlefield, target |H2Forest becomes a 4/5 |Sgreen Treefolk creature for as long as ~ remains on the battlefield. It's still a land.*/
+	/* CARD_ID_AWAKENER_DRUID	10385
+	Awakener Druid	|2|G
+	Creature - Human Druid 1/1
+	When ~ enters the battlefield, target |H2Forest becomes a 4/5 |Sgreen Treefolk creature for as long as ~ remains on the battlefield. It's still a land.*/
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -164,22 +153,23 @@ When ~ enters the battlefield, target |H2Forest becomes a 4/5 |Sgreen Treefolk c
 
 		card_instance_t *instance = get_card_instance(player, card);
 
-		char prompt[100];
-		int len = scnprintf(prompt, 100, get_hacked_land_text(player, card, "Select target %s you control it", SUBTYPE_FOREST));
-		scnprintf(prompt + len, 100 - len, get_sleighted_color_text(player, card, " becomes a %s Treefolk creature.", COLOR_GREEN));
-		if (can_target(&td) && new_pick_target(&td, prompt, 0, GS_LITERAL_PROMPT)){
-			int legacy = land_animation2(player, card, instance->targets[0].player, instance->targets[0].card, 2, 4, 5, 0, 0,
-				get_sleighted_color_test(player, card, COLOR_TEST_GREEN), NULL);
+		char buffer[100];
+		int pos = scnprintf(buffer, 100, get_hacked_land_text(player, card, "Select target %s you control it", SUBTYPE_FOREST));
+		scnprintf(buffer + pos, 100-pos, get_sleighted_color_text(player, card, " becomes a %s Treefolk creature.", COLOR_GREEN));
+
+		if( can_target(&td) && new_pick_target(&td, buffer, 0, GS_LITERAL_PROMPT|0) ){
+			int clr = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+			int legacy = land_animation2(player, card, instance->targets[0].player, instance->targets[0].card, 2, 4, 5, 0, 0, clr, 0);
 			get_card_instance(player, legacy)->targets[9].player = 1;
 			get_card_instance(player, legacy)->targets[9].card = SUBTYPE_TREEFOLK;
 			instance->targets[9] = instance->targets[0];
+			instance->number_of_targets = 0;
 		}
 		instance->number_of_targets = 0;
 	}
-
 	leaves_play(player, card, event, 0, 0);
-	if (event == EVENT_LEAVES_PLAY_ABILITY){
-		card_instance_t* instance = get_card_instance(player, card);
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){
+		card_instance_t *instance = get_card_instance(player, card);
 		purge_add_force_a_subtype_permanently_legacy(instance->targets[9].player, instance->targets[9].card, 1);
 	}
 
@@ -187,10 +177,10 @@ When ~ enters the battlefield, target |H2Forest becomes a 4/5 |Sgreen Treefolk c
 }
 
 int card_baneslayer_angel(int player, int card, event_t event){
-/* CARD_ID_BANESLAYER_ANGEL	10386
-Baneslayer Angel	|3|W|W
-Creature - Angel 5/5
-Flying, first strike, lifelink, protection from Demons and from Dragons */
+	/* CARD_ID_BANESLAYER_ANGEL	10386
+	Baneslayer Angel	|3|W|W
+	Creature - Angel 5/5
+	Flying, first strike, lifelink, protection from Demons and from Dragons */
 
 	lifelink(player, card, event);
 	protection_from_subtype(player, card, event, SUBTYPE_DEMON);
@@ -199,20 +189,20 @@ Flying, first strike, lifelink, protection from Demons and from Dragons */
 }
 
 int card_berserkers_of_blood_ridge(int player, int card, event_t event){
-/* CARD_ID_BERSERKERS_OF_BLOOD_RIDGE	10387
-Berserkers of Blood Ridge	|4|R
-Creature - Human Berserker 4/4
-~ attacks each turn if able. */
+	/* CARD_ID_BERSERKERS_OF_BLOOD_RIDGE	10387
+	Berserkers of Blood Ridge	|4|R
+	Creature - Human Berserker 4/4
+	~ attacks each turn if able. */
 
 	attack_if_able(player, card, event);
 	return 0;
 }
 
 int card_bountiful_harvest(int player, int card, event_t event){
-/* CARD_ID_BOUNTIFUL_HARVEST	10390
-Bountiful Harvest	|4|G
-Sorcery
-You gain 1 life for each land you control. */
+	/* CARD_ID_BOUNTIFUL_HARVEST	10390
+	Bountiful Harvest	|4|G
+	Sorcery
+	You gain 1 life for each land you control. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		gain_life(player, count_subtype(player, TYPE_LAND, -1));
@@ -222,10 +212,13 @@ You gain 1 life for each land you control. */
 	return basic_spell(player, card, event);
 }
 
+
 int card_burning_inquiry(int player, int card, event_t event){
-  /* Burning Inquiry |R
-   * 	  Sorcery
-   * 	  Each player draws three cards, then discards three cards at random. */
+	/*
+	  Burning Inquiry |R
+	  Sorcery
+	  Each player draws three cards, then discards three cards at random.
+	*/
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		APNAP(p, {
@@ -240,10 +233,10 @@ int card_burning_inquiry(int player, int card, event_t event){
 }
 
 int card_burst_of_speed(int player, int card, event_t event){
-/* CARD_ID_BURST_OF_SPEED	10393
-Burst of Speed	|R
-Sorcery
-Creatures you control gain haste until end of turn. (They can attack and |T even if they just came under your control.) */
+	/* CARD_ID_BURST_OF_SPEED	10393
+	Burst of Speed	|R
+	Sorcery
+	Creatures you control gain haste until end of turn. (They can attack and |T even if they just came under your control.) */
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		pump_subtype_until_eot(player, card, player, -1, 0, 0, 0, SP_KEYWORD_HASTE);
@@ -263,11 +256,12 @@ int card_bramble_creeper(int player, int card, event_t event)
 }
 
 int card_capricious_efreet(int player, int card, event_t event){
-  /* Capricious Efreet |4|R|R
-   * Creature — Efreet 6/4
-   * At the beginning of your upkeep, choose target nonland permanent you control and up to two target nonland permanents you don't control.
-   * Destroy one of them at random. */
-
+	/*
+	Capricious Efreet |4|R|R
+	Creature - Efreet 6/4
+	At the beginning of your upkeep, choose target nonland permanent you control and up to two target nonland permanents you don't control.
+	  Destroy one of them at random.
+	*/
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
@@ -411,11 +405,6 @@ int card_child_of_night(int player, int card, event_t event){
 	/* Ajani's Sunstriker	|W|W
 	 * Creature - Cat Cleric 2/2
 	 * Lifelink (Damage dealt by this creature also causes you to gain that much life.) */
-	/* Archangel of Thune	|3|W|W
-	 * Creature - Angel 3/4
-	 * Flying
-	 * Lifelink (Damage dealt by this creature also causes you to gain that much life.)
-	 * Whenever you gain life, put a +1/+1 counter on each creature you control. */
 	/* Bishop's Soldier	|1|W
 	 * Creature - Vampire Soldier 2/2
 	 * Lifelink */
@@ -456,10 +445,6 @@ int card_child_of_night(int player, int card, event_t event){
 	/* Markov Patrician	|2|B
 	 * Creature - Vampire 3/1
 	 * Lifelink (Damage dealt by this creature also causes you to gain that much life.) */
-	/* Rhox Faithmender	|3|W
-	 * Creature - Rhino Monk 1/5
-	 * Lifelink (Damage dealt by this creature also causes you to gain that much life.)
-	 * If you would gain life, you gain twice that much life instead. */
 	/* Rhox War Monk	|G|W|U
 	 * Creature - Rhino Monk 3/4
 	 * Lifelink */
@@ -478,8 +463,7 @@ int card_child_of_night(int player, int card, event_t event){
 	 * Creature - Cat 1/1
 	 * Lifelink (Damage dealt by this creature also causes you to gain that much life.) */
 
-	/* Archangel of Thune's and Rhox Faithminder's last abilities and Chancellor of the Dross's first ability handled
-	 * elsewhere. */
+	/* Chancellor of the Dross's first ability handled elsewhere. */
 	lifelink(player, card, event);
 
 	return 0;
@@ -536,10 +520,10 @@ int card_deadly_recluse(int player, int card, event_t event){
 }
 
 int card_divine_verdict(int player, int card, event_t event){
-/* CARD_ID_DIVINE_VERDICT	10406
-Divine Verdict	|3|W
-Instant
-Destroy target attacking or blocking creature. */
+	/* CARD_ID_DIVINE_VERDICT	10406
+	Divine Verdict	|3|W
+	Instant
+	Destroy target attacking or blocking creature. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -562,11 +546,11 @@ Destroy target attacking or blocking creature. */
 }
 
 int card_gargoyle_castle(int player, int card, event_t event){
-/* CARD_ID_GARGOYLE_CASTLE	10418
-Gargoyle Castle	""
-Land
-|T: Add |C to your mana pool.
-|5, |T, Sacrifice ~: Create a 3/4 colorless Gargoyle artifact creature token with flying. */
+	/* CARD_ID_GARGOYLE_CASTLE	10418
+	Gargoyle Castle	""
+	Land
+	|T: Add |C to your mana pool.
+	|5, |T, Sacrifice ~: Create a 3/4 colorless Gargoyle artifact creature token with flying. */
 
 	if( ! IS_GAA_EVENT(event) || event == EVENT_CAN_ACTIVATE ){
 		return mana_producer(player, card, event);
@@ -613,21 +597,21 @@ Land
 }
 
 int card_gorgon_flail(int player, int card, event_t event){
-/* CARD_ID_GORGON_FLAIL	10424
-Gorgon Flail	|2
-Artifact - Equipment
-Equipped creature gets +1/+1 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy that creature.)
-Equip |2 (|2: Attach to target creature you control. Equip only as a sorcery.) */
+	/* CARD_ID_GORGON_FLAIL	10424
+	Gorgon Flail	|2
+	Artifact - Equipment
+	Equipped creature gets +1/+1 and has deathtouch. (Any amount of damage it deals to a creature is enough to destroy that creature.)
+	Equip |2 (|2: Attach to target creature you control. Equip only as a sorcery.) */
 
 	return vanilla_equipment(player, card, event, 2, 1, 1, 0, SP_KEYWORD_DEATHTOUCH);
 }
 
 int card_guardian_seraph(int player, int card, event_t event){
-/* CARD_ID_GUARDIAN_SERAPH	10427
-Guardian Seraph	|2|W|W
-Creature - Angel 3/4
-Flying
-If a source an opponent controls would deal damage to you, prevent 1 of that damage. */
+	/* CARD_ID_GUARDIAN_SERAPH	10427
+	Guardian Seraph	|2|W|W
+	Creature - Angel 3/4
+	Flying
+	If a source an opponent controls would deal damage to you, prevent 1 of that damage. */
 
 	if( event == EVENT_PREVENT_DAMAGE && ! is_humiliated(player, card, AL_STATIC) ){
 		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
@@ -694,23 +678,25 @@ int card_harms_way(int player, int card, event_t event){
 }
 
 int card_hive_mind(int player, int card, event_t event){
-/* CARD_ID_HIVE_MIND	10429
-Hive Mind	|5|U
-Enchantment
-Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for his or her copy.*/
+	/* CARD_ID_HIVE_MIND	10429
+	Hive Mind	|5|U
+	Enchantment
+	Whenever a player casts an instant or sorcery spell, each other player copies that spell. Each of those players may choose new targets for his or her copy.*/
 
-	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_SPELL, NULL, player, card);
-	if (event == EVENT_SPA){
+	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_SPELL, NULL, player, card);	
+
+	if( event == EVENT_SP_ABILITY ){ 
 		copy_spell_from_stack(1-trigger_cause_controller, trigger_cause_controller, trigger_cause);
 	}
+
 	return global_enchantment(player, card, event);
 }
 
 int card_honor_of_the_pure( int player, int card, event_t event){
-/* CARD_ID_HONOR_OF_THE_PURE	10430
-Honor of the Pure	|1|W
-Enchantment
-|SWhite creatures you control get +1/+1. */
+	/* CARD_ID_HONOR_OF_THE_PURE	10430
+	Honor of the Pure	|1|W
+	Enchantment
+	|SWhite creatures you control get +1/+1. */
 
 	boost_creature_by_color(player, card, event, COLOR_TEST_WHITE, 1, 1, 0, BCT_CONTROLLER_ONLY | BCT_INCLUDE_SELF);
 
@@ -724,19 +710,19 @@ Enchantment
 // kalonian behemoth --> vanilla
 
 int card_lurking_predators(int player, int card, event_t event){
-/* CARD_ID_LURKING_PREDATORS	10441
-Lurking Predators	|4|G|G
-Enchantment
-Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield.
-Otherwise, you may put that card on the bottom of your library. */
+	/* CARD_ID_LURKING_PREDATORS	10441
+	Lurking Predators	|4|G|G
+	Enchantment
+	Whenever an opponent casts a spell, reveal the top card of your library. If it's a creature card, put it onto the battlefield.
+	Otherwise, you may put that card on the bottom of your library. */
 
-	if (ai_is_speculating != 1){
-		sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
-	}
-	if (event == EVENT_SPA){
+	if( ai_is_speculating !=1 )
+		sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);	
+
+	if( event == EVENT_SP_ABILITY ){ 
 		int *deck = deck_ptr[player];
 		if( deck[0] != -1 ){
-			show_deck( player, deck, 1, "Here's the first card of deck.", 0, gs_done_008b40e0 );
+			show_deck( player, deck, 1, "Here's the first card of deck.", 0, str_Done );
 			if( is_what(-1, deck[0], TYPE_CREATURE) ){
 				put_into_play_a_card_from_deck(player, player, 0);
 			}
@@ -753,12 +739,13 @@ Otherwise, you may put that card on the bottom of your library. */
 }
 
 int card_magebane_armor(int player, int card, event_t event){
-  /* Magebane Armor |3
-   * Artifact — Equipment
-   * Equipped creature gets +2/+4 and loses flying.
-   * Prevent all noncombat damage that would be dealt to equipped creature.
-   * Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.) */
-
+	/*
+	Magebane Armor |3
+	Artifact - Equipment
+	Equipped creature gets +2/+4 and loses flying.
+	Prevent all noncombat damage that would be dealt to equipped creature.
+	Equip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)
+	*/
 	card_instance_t* instance;
 	if( (instance = in_play(player, card)) && is_equipping(player, card) ){
 		int p = instance->damage_target_player;
@@ -777,11 +764,11 @@ int card_magebane_armor(int player, int card, event_t event){
 }
 
 int card_master_of_the_wild_hunt(int player, int card, event_t event){
-/* Master of the Wild Hunt	|2|G|G
- * Creature - Human Shaman 3/3
- * At the beginning of your upkeep, put a 2/2 |Sgreen Wolf creature token onto the battlefield.
- * |T: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature.
- *		That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves. */
+	/* Master of the Wild Hunt	|2|G|G
+	 * Creature - Human Shaman 3/3
+	 * At the beginning of your upkeep, put a 2/2 |Sgreen Wolf creature token onto the battlefield.
+	 * |T: Tap all untapped Wolf creatures you control. Each Wolf tapped this way deals damage equal to its power to target creature.
+	 *		That creature deals damage equal to its power divided as its controller chooses among any number of those Wolves. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -847,11 +834,12 @@ int card_master_of_the_wild_hunt(int player, int card, event_t event){
 }
 
 int card_mirror_of_fate(int player, int card, event_t event){
-  /* Mirror of Fate |5
-   * Artifact
-   * {T}, Sacrifice Mirror of Fate: Choose up to seven face-up exiled cards you own.
-   * 	Exile all the cards from your library, then put the chosen cards on top of your library. */
-
+	/*
+	Mirror of Fate |5
+	Artifact
+	{T}, Sacrifice Mirror of Fate: Choose up to seven face-up exiled cards you own.
+		Exile all the cards from your library, then put the chosen cards on top of your library.
+	*/
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		char msg[100] = "Select a card to put into your deck.";
 		test_definition_t this_test;
@@ -891,10 +879,10 @@ int card_mirror_of_fate(int player, int card, event_t event){
 }
 
 int card_open_the_vaults(int player, int card, event_t event){
-/* CARD_ID_OPEN_THE_VAULTS	10452
-Open the Vaults	|4|W|W
-Sorcery
-Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)*/
+	/* CARD_ID_OPEN_THE_VAULTS	10452
+	Open the Vaults	|4|W|W
+	Sorcery
+	Return all artifact and enchantment cards from all graveyards to the battlefield under their owners' control. (Auras with nothing to enchant remain in graveyards.)*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
@@ -908,10 +896,10 @@ Return all artifact and enchantment cards from all graveyards to the battlefield
 
 int card_palace_guard(int player, int card, event_t event)
 {
-/* CARD_ID_PALACE_GUARD	10453
-Palace Guard	|2|W
-Creature - Human Soldier 1/4
-~ can block any number of creatures. */
+	/* CARD_ID_PALACE_GUARD	10453
+	Palace Guard	|2|W
+	Creature - Human Soldier 1/4
+	~ can block any number of creatures. */
 
 	// 415910
 	creature_can_block_additional(player, card, event, 255);
@@ -920,16 +908,16 @@ Creature - Human Soldier 1/4
 }
 
 int card_planar_cleansing(int player, int card, event_t event){
-/* CARD_ID_PLANAR_CLEANSING	10454
-Planar Cleansing	|3|W|W|W
-Sorcery
-Destroy all nonland permanents. */
+	/* CARD_ID_PLANAR_CLEANSING	10454
+	Planar Cleansing	|3|W|W|W
+	Sorcery
+	Destroy all nonland permanents. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_LAND);
 		this_test.type_flag = 1;
-		new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -937,88 +925,69 @@ Destroy all nonland permanents. */
 }
 
 int card_rhox_pikemaster(int player, int card, event_t event){
-/* CARD_ID_RHOX_PIKEMASTER	10458
-Rhox Pikemaster	|2|W|W
-Creature - Rhino Soldier 3/3
-First strike (This creature deals combat damage before creatures without first strike.)
-Other Soldier creatures you control have first strike. */
+	/* CARD_ID_RHOX_PIKEMASTER	10458
+	Rhox Pikemaster	|2|W|W
+	Creature - Rhino Soldier 3/3
+	First strike (This creature deals combat damage before creatures without first strike.)
+	Other Soldier creatures you control have first strike. */
 
 	boost_creature_type(player, card, event, SUBTYPE_SOLDIER, 0, 0, KEYWORD_FIRST_STRIKE, BCT_CONTROLLER_ONLY);
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2500fb0; original cards/m10.c:937. */
-int card_sanguine_bond(int player, int card, event_t event)
-{
-  /* Sanguine Bond	|3|B|B
-   * Enchantment
-   * Whenever you gain life, target opponent loses that much life. */
-
-  int gained_life;
-  card_instance_t *instance;
-
-  gained_life = trigger_gain_life(player, card, event, player, RESOLVE_TRIGGER_MANDATORY);
-  if (gained_life != 0)
-  {
-    instance = in_play(player, card);
-    if (instance != NULL)
-    {
-      if (check_battlefield_for_id(player, CARD_ID_EXQUISITE_BLOOD) == 0)
-      {
-        lose_life(1 - player, gained_life);
-      }
-      else
-      {
-        lose_the_game(1 - player);
-      }
-    }
-  }
-  return global_enchantment(player, card, event);
+int card_sanguine_bond(int player, int card, event_t event){
+	/* CARD_ID_SANGUINE_BOND	10463
+	 * Sanguine Bond	|3|B|B
+	 * Enchantment
+	 * Whenever you gain life, target opponent loses that much life. */
+	int amount;
+	if( (amount = trigger_gain_life(player, card, event, player, RESOLVE_TRIGGER_MANDATORY)) ){
+		if( in_play(player, card) ){
+			if( check_battlefield_for_id(player, CARD_ID_EXQUISITE_BLOOD) )
+				lose_the_game(1-player);
+			else
+				lose_life(1-player, amount);
+		}
+	}
+	return global_enchantment(player, card, event);
 }
 
-static void sphinx_ambassador_ability(int player, int card, int t_player)
-{
-  /* Search that [t_player] library for a card, then that player names a card. If you searched for a
-   * creature card that isn't the named card, you may put it onto the battlefield under your
-   * control. Then that player shuffles his or her library.
-   */
-  int *deck = deck_ptr[t_player];
-  if (deck[0] != -1)
-  {
-    test_definition_t this_test;
-    new_default_test_definition(&this_test, TYPE_ANY, "Select a card.");
-    if (IS_AI(player))
-    {
-      default_test_definition(&this_test, TYPE_CREATURE);
-    }
-    int selected =
-        new_select_a_card(player, 1 - player, TUTOR_FROM_DECK, 0, AI_MAX_VALUE, -1, &this_test);
-    if (selected != -1)
-    {
-      int csvid = -1;
-      if (!IS_AI(t_player))
-      {
-        test_definition_t test;
-        new_default_test_definition(&test, TYPE_ANY, "Choose a card name.");
-        csvid = new_card_from_list(player, 3, &test);
-      }
-      if (cards_data[deck[selected]].id != csvid && is_what(-1, deck[selected], TYPE_CREATURE))
-      {
-        put_into_play_a_card_from_deck(player, t_player, selected);
-      }
-    }
-    shuffle(1 - player);
-  }
+static void sphinx_ambassador_ability(int player, int card, int t_player){
+	/* Search that [t_player] library for a card, then that player names a card. If you searched for a creature card that isn't the named card,
+	 * you may put it onto the battlefield under your control. Then that player shuffles his or her library.
+	*/
+	int *deck = deck_ptr[t_player];
+	if( deck[0] != -1 ){
+		test_definition_t this_test;
+		new_default_test_definition(&this_test, TYPE_ANY, "Select a card.");
+		if( IS_AI(player) ){
+			default_test_definition(&this_test, TYPE_CREATURE);
+		}
+		int selected = new_select_a_card(player, 1-player, TUTOR_FROM_DECK, 0, AI_MAX_VALUE, -1, &this_test);
+		if( selected != -1 ){
+			int csvid = -1;
+			if( ! IS_AI(t_player) ){
+				test_definition_t test;
+				new_default_test_definition(&test, TYPE_ANY, "Choose a card name.");
+				csvid = new_card_from_list(player, 3, &test);
+			}
+			if( cards_data[deck[selected]].id != csvid && is_what(-1, deck[selected], TYPE_CREATURE) ){
+				put_into_play_a_card_from_deck(player, t_player, selected);
+			}
+		}
+		shuffle(1-player);
+	}
 }
 
 int card_sphinx_ambassador(int player, int card, event_t event){
-  /* Sphinx Ambassador |5|U|U
-   * Creature — Sphinx
-   * Flying
-   * Whenever Sphinx Ambassador deals combat damage to a player, search that player's library for a card,
-   * 	then that player names a card. If you searched for a creature card that isn't the named card, you may put it onto the battlefield
-   * 	under your control. Then that player shuffles his or her library. */
-
+	/*
+	Sphinx Ambassador |5|U|U
+	Creature - Sphinx
+	Flying
+	Whenever ~ deals combat damage to a player, search that player's library for a card,
+		then that player names a card. If you searched for a creature card that isn't the named card, you may put it onto the battlefield
+		under your control. Then that player shuffles his or her library.
+	*/
 	int result = whenever_i_deal_damage_to_a_player(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE);
 	if( result ){
 		int times_damaged[2] = {BYTE0(result), BYTE1(result)};
@@ -1039,7 +1008,6 @@ static const char* target_is_skeleton_vampire_or_zombie(int who_chooses, int pla
   return (has_subtype(player, card, SUBTYPE_SKELETON) || has_subtype(player, card, SUBTYPE_VAMPIRE) || has_subtype(player, card, SUBTYPE_ZOMBIE)
 		  ? NULL : gs_target_error_subtype);	//",subtype"
 }
-
 int card_undead_slayer(int player, int card, event_t event)
 {
   /* Undead Slayer	|2|W
@@ -1065,11 +1033,11 @@ int card_undead_slayer(int player, int card, event_t event)
 }
 
 int card_vampire_nocturnus(int player, int card, event_t event){
-/* CARD_ID_VAMPIRE_NOCTURNUS	10480
-Vampire Nocturnus	|1|B|B|B
-Creature - Vampire 3/3
-Play with the top card of your library revealed.
-As long as the top card of your library is |Sblack, ~ and other Vampire creatures you control get +2/+1 and have flying. */
+	/* CARD_ID_VAMPIRE_NOCTURNUS	10480
+	Vampire Nocturnus	|1|B|B|B
+	Creature - Vampire 3/3
+	Play with the top card of your library revealed.
+	As long as the top card of your library is |Sblack, ~ and other Vampire creatures you control get +2/+1 and have flying. */
 
 	reveal_top_card(player, card, event);
 
@@ -1086,30 +1054,31 @@ As long as the top card of your library is |Sblack, ~ and other Vampire creature
 }
 
 int card_veteran_armorsmith( int player, int card, event_t event){
-/* CARD_ID_VETERAN_ARMORSMITH	10481
-Veteran Armorsmith	|W|W
-Creature - Human Soldier 2/3
-Other Soldier creatures you control get +0/+1. */
+	/* CARD_ID_VETERAN_ARMORSMITH	10481
+	Veteran Armorsmith	|W|W
+	Creature - Human Soldier 2/3
+	Other Soldier creatures you control get +0/+1. */
 
 	return boost_creature_type(player, card, event, SUBTYPE_SOLDIER, 0, 1, 0, BCT_CONTROLLER_ONLY);
 }
 
 int card_veteran_swordsmith( int player, int card, event_t event){
-/* CARD_ID_VETERAN_SWORDSMITH	10482
-Veteran Swordsmith	|2|W
-Creature - Human Soldier 3/2
-Other Soldier creatures you control get +1/+0. */
+	/* CARD_ID_VETERAN_SWORDSMITH	10482
+	Veteran Swordsmith	|2|W
+	Creature - Human Soldier 3/2
+	Other Soldier creatures you control get +1/+0. */
 
 	return boost_creature_type(player, card, event, SUBTYPE_SOLDIER, 1, 0, 0, BCT_CONTROLLER_ONLY);
 }
 
 int card_xathrid_demon(int player, int card, event_t event){
-  /* Xathrid Demon |3|B|B|B
-   * Creature — Demon 7/7
-   * Flying, trample
-   * At the beginning of your upkeep, sacrifice a creature other than Xathrid Demon, then each opponent loses life equal
-   * 	to the sacrificed creature's power. If you can't sacrifice a creature, tap Xathrid Demon and you lose 7 life. */
-
+	/*
+	Xathrid Demon |3|B|B|B
+	Creature - Demon 7/7
+	Flying, trample
+	At the beginning of your upkeep, sacrifice a creature other than ~, then each opponent loses life equal
+		to the sacrificed creature's power. If you can't sacrifice a creature, tap ~ and you lose 7 life.
+	*/
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
@@ -1136,3 +1105,4 @@ int card_xathrid_demon(int player, int card, event_t event){
 
 	return 0;
 }
+

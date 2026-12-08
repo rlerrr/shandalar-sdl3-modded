@@ -567,71 +567,38 @@ int ai_decision_phase(int player, int *phase_code_to_go_to, int *becomes_second_
   return 0;
 }
 
-int can_autotap(int player, int card, autotap_t autotap_flags)
-{
-  enum
-  {
-    QUERY_IS_PLAIN_MANA_PRODUCER = 3
-  };
+int can_autotap(int player, int card, autotap_t autotap_flags){
+	// 0x42fda0
+  card_instance_t* inst = in_play(player, card);
+  if( !inst )
+	return 0;
 
-  card_instance_t *instance;
-  int producer_iid_or_check;
-  unsigned int producer_colors_or_flags;
+  iid_t iid = inst->internal_card_id;
+  color_test_t colors = (inst->card_color & (COLOR_TEST_ANY | COLOR_TEST_ARTIFACT));
 
-  instance = in_play(player, card);
-  if (instance != NULL)
-  {
-    producer_iid_or_check = instance->internal_card_id;
-    producer_colors_or_flags = instance->card_color & 0x7f;
-    if (is_what(player, card, 1) != 0)
-    {
-      producer_colors_or_flags = producer_colors_or_flags | mana_colors_added[player];
-    }
-    if ((producer_colors_or_flags & 0x3f) != 0)
-    {
-      producer_colors_or_flags = cards_data[producer_iid_or_check].extra_ability;
-      if ((producer_colors_or_flags & 0x1000) == 0)
-      {
-        if (is_what(player, card, 1) == 0)
-        {
-          return 0;
-        }
-        if ((*(unsigned char *)(mana_colors_added + player) & 0x3f) == 0)
-        {
-          return 0;
-        }
-        producer_colors_or_flags = cards_data[producer_iid_or_check].extra_ability;
-      }
-      if (((((producer_colors_or_flags & 0x10000) == 0) &&
-            (producer_iid_or_check = can_produce_mana(player, card), producer_iid_or_check != 0)) &&
-           (((autotap_flags & AUTOTAP_NO_BASIC_LANDS) == AUTOTAP_0 ||
-             ((producer_iid_or_check = is_basic_land(player, card),
-               producer_iid_or_check == 0 &&
-                   (producer_iid_or_check = query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER),
-                    producer_iid_or_check == 0)))))) &&
-          ((((autotap_flags & AUTOTAP_NO_NONBASIC_LANDS) == AUTOTAP_0 ||
-             (((producer_iid_or_check = is_what(player, card, 1),
-                producer_iid_or_check == 0 || (producer_iid_or_check = is_basic_land(player, card),
-                                               producer_iid_or_check != 0)) ||
-               (producer_iid_or_check = query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER),
-                producer_iid_or_check != 0)))) &&
-            ((((autotap_flags & AUTOTAP_NO_DONT_AUTO_TAP) == AUTOTAP_0 ||
-               ((instance->state & 0x40000) == 0)) &&
-              (((autotap_flags & AUTOTAP_NO_ARTIFACTS) == AUTOTAP_0 ||
-                ((producer_iid_or_check = is_what(player, card, 0x40),
-                  producer_iid_or_check == 0 ||
-                      (producer_iid_or_check =
-                           query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER),
-                       producer_iid_or_check != 0))))))))))
-      {
-        if ((autotap_flags & AUTOTAP_NO_CREATURES) != AUTOTAP_0)
-        {
-          producer_iid_or_check = is_what(player, card, 2);
-          return (unsigned int)(producer_iid_or_check == 0);
-        }
-        return 1;
-      }
-    }
-  }
-  return 0;
+  if( is_what(player, card, TYPE_LAND) )
+	colors |= mana_colors_added[player];
+
+  if ( !(colors & COLOR_TEST_ANY)
+	|| !((cards_data[iid].extra_ability & EA_MANA_SOURCE) || (is_what(player, card, TYPE_LAND) && (mana_colors_added[player] & COLOR_TEST_ANY)))
+	|| cards_data[iid].extra_ability & EA_PAID_MANASOURCE
+	|| !can_produce_mana(player, card) )
+	return 0;
+
+  if ( (autotap_flags & AUTOTAP_NO_BASIC_LANDS) && (is_basic_land(player, card) || query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER)) )
+	return 0;
+
+  if ( (autotap_flags & AUTOTAP_NO_NONBASIC_LANDS) && is_what(player, card, TYPE_LAND) && !is_basic_land(player, card) && !query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER) )
+	return 0;
+
+  if ( (autotap_flags & AUTOTAP_NO_DONT_AUTO_TAP) && (inst->state & STATE_NO_AUTO_TAPPING) )
+	return 0;
+
+  if ( (autotap_flags & AUTOTAP_NO_ARTIFACTS) && (is_what(player, card, TYPE_ARTIFACT) && !query(player, card, -1, QUERY_IS_PLAIN_MANA_PRODUCER)) )
+	return 0;
+
+  if ( (autotap_flags & AUTOTAP_NO_CREATURES) && is_what(player, card, TYPE_CREATURE) )
+	return 0;
+
+  return 1;
 }

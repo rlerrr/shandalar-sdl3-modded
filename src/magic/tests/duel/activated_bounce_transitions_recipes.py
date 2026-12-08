@@ -22,7 +22,7 @@ GAPS={
  LAB:['Printed {1}{U} bounce is tested independently from the native overfunded mode-discovery path. The normal mana ability is separate; no activation-mode success is inferred from raw can_activate.'],
  SHARD:['Both tax choices are real human dialogs; AI defender strategy is not forced. No between-resolution priority window is claimed.'],
  ROUTES:['The real hand selector chooses a single unique land in the draw-mode control.'],
- SPIRIT:['The native information dialog on resolution is acknowledged without changing its printed zero-cost return.'],
+ SPIRIT:[],
  SEAL:['Target-loss response and countered-activation effects are held for later calibrated expansion.'],
  BOUNCER:['Target-loss response and countered-activation effects are held for later calibrated expansion.'],
 }
@@ -107,7 +107,6 @@ class Scene(Board):
   if self.mode=='tapped':self.tap_source()
   self.activate(ref)
   self.require(ref,'in_play',1)
-  self.emit('choose_dialog',player=self.actor,value=0)
   self.resolve();self.bounce('source',owner)
   if self.mode=='foreign_source':self.move('steal','graveyard')
   if self.mode=='recast':

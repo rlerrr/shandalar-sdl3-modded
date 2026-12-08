@@ -21,7 +21,7 @@ MODES={ENGINE:('create','short_mana','tapped','offturn','source_removed','zero_p
 CONTROLS=((ENGINE,'create',0),(ENGINE,'short_mana',1),(CASTLE,'create',0),(CASTLE,'mana',1),
  (SPARK,'haste_trample',0),(SPARK,'create',1),(NEST,'create',0),(NEST,'foreign_land_legal',1),
  (APP,'keep_token',0),(APP,'sac_token',1),(PACK,'source_leaves',0),(PACK,'deathtouch',1))
-FILES={ENGINE:'mirrodin',CASTLE:'m10',SPARK:'future_sight',NEST:'odissey',APP:'innistrad',PACK:'lorwyn'}
+FILES={ENGINE:'mirrodin',CASTLE:'m10',SPARK:'future_sight',NEST:'odyssey',APP:'innistrad',PACK:'lorwyn'}
 HAND,FIELD,LIBRARY,GRAVE,EXILE=range(5)
 GONE=-1;ZERO=(0,)*6
 BEAR,WURM,FOREST='Grizzly Bears','Scaled Wurm','Forest'

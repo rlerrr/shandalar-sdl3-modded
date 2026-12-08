@@ -37,8 +37,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/stronghold.c",
         "symbol": "card_mogg_flunkies",
-        "line": 1512,
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
+        "line": 1554
       }
     },
     "Jackal Familiar": {
@@ -77,8 +76,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/stronghold.c",
         "symbol": "card_mogg_flunkies",
-        "line": 1512,
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
+        "line": 1554
       }
     },
     "Loyal Pegasus": {
@@ -119,8 +117,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/stronghold.c",
         "symbol": "card_mogg_flunkies",
-        "line": 1512,
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
+        "line": 1554
       }
     },
     "Mogg Flunkies": {
@@ -159,8 +156,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/stronghold.c",
         "symbol": "card_mogg_flunkies",
-        "line": 1512,
-        "sha256": "ec3fcf5f1a83350c765081584ac8423400d623ca3f5cd3340317f3abd0e94101"
+        "line": 1554
       }
     },
     "Sightless Brawler": {
@@ -207,8 +203,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/journey_into_nyx.c",
         "symbol": "card_sightless_brawler",
-        "line": 807,
-        "sha256": "7b00e6514c699cf3ef029f88abac0f8579bbe2846ad94b4097469ac2329ab6a3"
+        "line": 733
       },
       "engine_aura_face": {
         "csvid": 13973,

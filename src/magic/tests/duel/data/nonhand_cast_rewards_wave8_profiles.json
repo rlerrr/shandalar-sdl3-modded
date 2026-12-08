@@ -27,9 +27,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/innistrad.c",
-        "sha256": "c47d29f9fac5619d74df08a83e2f323f9e1b5adde5a4a1f45663f29d8d548087",
         "symbol": "card_burning_vengeance",
-        "line": 3475
+        "line": 3479
       }
     },
     "Secrets of the Dead": {
@@ -59,9 +58,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dark_ascension.c",
-        "sha256": "1b8d1b8f814d74d36ed900f77d19ab9048a234c1e31cb26b74dd69c5170e4242",
         "symbol": "card_secrets_of_the_dead",
-        "line": 1223
+        "line": 1221
       }
     },
     "Harness the Storm": {
@@ -91,9 +89,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/shadows_over_innistrad.c",
-        "sha256": "82e12d667575627cc3694110c1f2c98243d1d1ee7b9eeeed7e0925c01e2e8427",
         "symbol": "card_harness_the_storm",
-        "line": 4650
+        "line": 4474
       }
     },
     "Teshar, Ancestor's Apostle": {
@@ -127,9 +124,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dominaria.c",
-        "sha256": "c157b18fbf3578e0aa95a82101ffdf492310e2f2392ca2583a388b09855f9b2b",
         "symbol": "card_teshar_ancestors_apostle",
-        "line": 4913
+        "line": 3552
       }
     },
     "Artificer's Assistant": {
@@ -164,9 +160,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/dominaria.c",
-        "sha256": "c157b18fbf3578e0aa95a82101ffdf492310e2f2392ca2583a388b09855f9b2b",
         "symbol": "card_artificers_assistant",
-        "line": 360
+        "line": 228
       }
     }
   },

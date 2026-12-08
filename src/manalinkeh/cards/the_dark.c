@@ -60,10 +60,11 @@ static int is_enchanting_a_basic_mountain(int player, int card){
 // Cards
 
 int card_amnesia(int player, int card, event_t event){
-  /* Amnesia |3|U|U|U
-   * 	  Sorcery
-   * 	  Target player reveals his or her hand and discards all nonland cards. */
-
+	/*
+	  Amnesia |3|U|U|U
+	  Sorcery
+	  Target player reveals his or her hand and discards all nonland cards.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -74,19 +75,19 @@ int card_amnesia(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if (event == EVENT_RESOLVE_SPELL){
-		if (valid_target(&td)){
-		reveal_target_player_hand(instance->targets[0].player);
+	if(event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			reveal_target_player_hand(instance->targets[0].player);
 
-		test_definition_t test;
-		default_test_definition(&test, TYPE_LAND);
-		test.type_flag = DOESNT_MATCH;
+			test_definition_t test;
+			default_test_definition(&test, TYPE_LAND);
+			test.type_flag = DOESNT_MATCH;
 
-		ec_definition_t ec;
-		default_ec_definition(instance->targets[0].player, player, &ec);
-		ec.effect = EC_DISCARD | EC_ALL_WHICH_MATCH_CRITERIA;
+			ec_definition_t ec;
+			default_ec_definition(instance->targets[0].player, player, &ec);
+			ec.effect = EC_DISCARD | EC_ALL_WHICH_MATCH_CRITERIA;
 
-		new_effect_coercion(&ec, &test);
+			new_effect_coercion(&ec, &test);
 		}
 
 		kill_card(player, card, KILL_DESTROY);
@@ -94,30 +95,29 @@ int card_amnesia(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
-int card_angry_mob(int player, int card, event_t event)
-{
-  /* Angry Mob	|2|W|W
-   * Creature - Human 2+* /2+*
-   * Trample
-   * During your turn, ~'s power and toughness are each equal to 2 plus the number of Swamps your opponents control. During turns other than yours, ~'s power and toughness are each 2. */
+int card_angry_mob(int player, int card, event_t event){
+	/*
+	  Angry Mob English |2|W|W
+	  Creature - Human 2+x/2+x
+	  Trample
+	  As long as it's your turn, ~'s power and toughness are each equal to 2 plus the number of Swamps your opponents control.
+	  As long as it's not your turn, ~'s power and toughness are each 2.
+	*/
 
-  int result;
-  if (((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-       (affected_card_controller == player)) &&
-      ((player != -1 && (current_turn == player))))
-  {
-    result = get_hacked_subtype(player, card, 0x5009);
-    result = count_subtype(1 - player, 1, result);
-    set_characteristic_pt(result + 2);
-  }
-  return 0;
+	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){
+		if( current_turn == player){
+			set_characteristic_pt(2 + count_subtype(1-player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_SWAMP)));
+		}
+	}
+
+	return 0;
 }
 
 int card_apprentice_wizard(int player, int card, event_t event){
-/* CARD_ID_APPRENTICE_WIZARD	300
-Apprentice Wizard	|1|U|U
-Creature - Human Wizard 0/1
-|U, |T: Add |C|C|C to your mana pool. */
+	/* CARD_ID_APPRENTICE_WIZARD	300
+	Apprentice Wizard	|1|U|U
+	Creature - Human Wizard 0/1
+	|U, |T: Add |C|C|C to your mana pool. */
 
 	// 0x4cad10
 	if (event == EVENT_CAN_ACTIVATE){
@@ -138,10 +138,10 @@ Creature - Human Wizard 0/1
 }
 
 int card_ashes_ot_ashes(int player, int card, event_t event){
-  /* Ashes to Ashes |1|B|B
-   * 	  Sorcery
-   * 	  Exile two target nonartifact creatures. Ashes to Ashes deals 5 damage to you. */
-
+	/*
+	  Ashes to Ashes |1|B|B
+	  Sorcery
+	  Exile two target nonartifact creatures. ~ deals 5 damage to you.*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -170,12 +170,13 @@ int card_ashes_ot_ashes(int player, int card, event_t event){
 }
 
 int card_ball_lightning(int player, int card, event_t event){
-  /* Ball Lightning |R|R|R
-   * 	  Creature - Elemental 6/1
-   * 	  Trample
-   * 	  Haste (This creature can attack and {T} as soon as it comes under your control.)
-   * 	  At the beginning of the end step, sacrifice Ball Lightning. */
-
+	/*
+	  Ball Lightning |R|R|R
+	  Creature - Elemental 6/1
+	  Trample
+	  Haste (This creature can attack and {T} as soon as it comes under your control.)
+	  At the beginning of the end step, sacrifice ~.
+	*/
 	// Used externally
 	haste(player, card, event);
 	if( ! is_humiliated(player, card, AL_TRIG) ){
@@ -209,10 +210,10 @@ int card_banshee2(int player, int card, event_t event){
 
 int card_barls_cage(int player, int card, event_t event)
 {
-/* CARD_ID_BARLS_CAGE	297
-Barl's Cage	|4
-Artifact
-|3: Target creature doesn't untap during its controller's next untap step. */
+	/* CARD_ID_BARLS_CAGE	297
+	Barl's Cage	|4
+	Artifact
+	|3: Target creature doesn't untap during its controller's next untap step. */
 
 	// 0x428330
 	if( ! IS_GAA_EVENT(event) ){
@@ -235,129 +236,101 @@ Artifact
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_X(3), 0, td, "TARGET_CREATURE");
 }
 
-void change_lands_into_new_land_type(int player, int card, event_t event, int orig_basic_land_type,
-                                     int orig_basic_land_type_flag, int basic_land_type_to_become)
-{
-  card_instance_t *instance;
-  int replacement_iid_or_result;
-  card_instance_t *affected_land;
-  unsigned int cached_original_iid;
-  int cache_index;
+void change_lands_into_new_land_type(int player, int card, event_t event, int orig_basic_land_type, int orig_basic_land_type_flag, int basic_land_type_to_become){
 
-  instance = get_card_instance(player, card);
-  if (((event == EVENT_CHANGE_TYPE) &&
-       (replacement_iid_or_result = is_what(affected_card_controller, affected_card, 1),
-        replacement_iid_or_result != 0)) &&
-      (affected_land = in_play(player, card), affected_land != NULL))
-  {
-    if ((orig_basic_land_type_flag & 0x4000U) == 0)
-    {
-      orig_basic_land_type = get_hacked_subtype(player, card, orig_basic_land_type);
-    }
-    if ((orig_basic_land_type_flag & 1U) == 0)
-    {
-      replacement_iid_or_result =
-          has_subtype(affected_card_controller, affected_card, orig_basic_land_type);
-      if (replacement_iid_or_result == 0)
-      {
-        return;
-      }
-    }
-    else
-    {
-      replacement_iid_or_result =
-          has_subtype(affected_card_controller, affected_card, orig_basic_land_type);
-      if (replacement_iid_or_result != 0)
-      {
-        return;
-      }
-    }
-    if (((orig_basic_land_type_flag & 0x2000000U) == 0) ||
-        (replacement_iid_or_result = is_basic_land(affected_card_controller, affected_card),
-         replacement_iid_or_result != 0))
-    {
-      affected_land = get_card_instance(affected_card_controller, affected_card);
-      if ((orig_basic_land_type_flag & 0x4000U) == 0)
-      {
-        basic_land_type_to_become = get_hacked_subtype(player, card, basic_land_type_to_become);
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if (event == EVENT_CHANGE_TYPE && is_what(affected_card_controller, affected_card, TYPE_LAND) && in_play(player, card)){
+		if (!(orig_basic_land_type_flag & TARGET_TYPE_HACK_SLEIGHT_LEGACY)){
+			orig_basic_land_type = get_hacked_subtype(player, card, orig_basic_land_type);
+		}
+
+		int matches = orig_basic_land_type_flag & (MATCH|DOESNT_MATCH);
+		if( matches == MATCH && ! has_subtype(affected_card_controller, affected_card, orig_basic_land_type) ){
+			return;
+		}
+		if( matches == DOESNT_MATCH && has_subtype(affected_card_controller, affected_card, orig_basic_land_type) ){
+			return;
+		}
+
+		if( (orig_basic_land_type_flag & STATUS_BASICLAND_DEPENDANT) && !is_basic_land(affected_card_controller, affected_card) ){
+			return;
+		}
+
+		/* if (is_humiliated(player, card, AL_STATIC)){	//type changing effects such as these apply before ability removal
+			return;
+		} */
+
+		card_instance_t* aff = get_card_instance(affected_card_controller, affected_card);
+
+		if (!(orig_basic_land_type_flag & TARGET_TYPE_HACK_SLEIGHT_LEGACY)){
+			basic_land_type_to_become = get_hacked_subtype(player, card, basic_land_type_to_become);
       }
       force_a_subtype(affected_card_controller, affected_card, basic_land_type_to_become);
-      if (cards_data[event_result].type == '\x01')
-      {
-        event_result = land_into_new_basic_land_type(event_result, basic_land_type_to_become);
-        affected_land->dummy3 = event_result;
-      }
-      else
-      {
-        replacement_iid_or_result = affected_land->dummy3;
-        if ((replacement_iid_or_result < 1) &&
-            ((basic_land_type_to_become != 0x5009 || (replacement_iid_or_result != 0))))
-        {
-          cache_index = 0;
-        }
-        else
-        {
-          cache_index = 0;
-          if (cards_data[replacement_iid_or_result].type == '\x01')
-          {
-            event_result = replacement_iid_or_result;
-            affected_land->regen_status = affected_land->regen_status | 0x1000000;
-            return;
-          }
-        }
-        do
-        {
-          cached_original_iid = instance->targets[cache_index].player;
-          bool create_replacement = cached_original_iid == 0xffffffff;
-          if (!create_replacement)
-          {
-            if ((int)cached_original_iid < 0)
-              cached_original_iid = cached_original_iid & 0x7fffffff;
-            if (event_result == cached_original_iid)
-            {
-              replacement_iid_or_result = instance->targets[cache_index].card;
-              if (replacement_iid_or_result == -1)
-                create_replacement = true;
-              else
-              {
-                event_result = replacement_iid_or_result;
-                affected_land->dummy3 = replacement_iid_or_result;
-                affected_land->regen_status = affected_land->regen_status | 0x1000000;
-                return;
-              }
-            }
-          }
-          if (create_replacement)
-          {
-            if (0xf < cache_index)
-              return;
-            replacement_iid_or_result =
-                land_into_new_basic_land_type(event_result, basic_land_type_to_become);
-            if (replacement_iid_or_result == -1)
-              return;
-            instance->targets[cache_index].player = event_result;
-            if (check_status(affected_card_controller, affected_card, 0x40) != 0)
-              instance->targets[cache_index].player =
-                  instance->targets[cache_index].player | 0x80000000;
-            instance->targets[cache_index].card = replacement_iid_or_result;
-            event_result = replacement_iid_or_result;
-            affected_land->dummy3 = replacement_iid_or_result;
-            affected_land->regen_status = affected_land->regen_status | 0x1000000;
-            return;
-          }
-          cache_index = cache_index + 1;
-        } while (cache_index != 0x10);
-      }
-    }
-  }
-  return;
+      if (cards_data[event_result].type == TYPE_LAND ){
+			event_result = land_into_new_basic_land_type(event_result, basic_land_type_to_become);
+			aff->dummy3 = event_result;
+		}
+		else if( (aff->dummy3 > 0 || (aff->dummy3 == 0 && basic_land_type_to_become == SUBTYPE_SWAMP)/*iid for swamp is 0, which also happens to be the default value for dummy3*/) && cards_data[aff->dummy3].type == TYPE_LAND ){
+			event_result = aff->dummy3;
+			aff->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
+		}
+		else{
+			int newtype = -1;
+			int k;
+			for(k=0; k<16; k++){
+				if( instance->targets[k].player == -1 ){
+					break;
+				}
+				else{
+					int svalue = instance->targets[k].player;
+					if( svalue & (1<<31) ){
+						svalue &= ~(1<<31);
+					}
+					if( svalue == event_result ){
+						newtype = instance->targets[k].card;
+						break;
+					}
+				}
+			}
+			if( newtype == -1 && k < 16 ){
+				newtype = land_into_new_basic_land_type(event_result, basic_land_type_to_become);
+				if (newtype != -1){
+					instance->targets[k].player = event_result;
+					if( check_status(affected_card_controller, affected_card, STATUS_ANIMATED) ){
+						instance->targets[k].player |= (1<<31);
+					}
+					instance->targets[k].card = newtype;
+				}
+			}
+			if( newtype != -1 ){
+				event_result = newtype;
+				aff->dummy3 = event_result;
+				aff->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
+
+			}
+		}
+	}
+	if( event == EVENT_CLEANUP ){
+		int k;
+		for(k=0; k<16; k++){
+			if( instance->targets[k].player > -1 ){
+				if( instance->targets[k].player & (1<<31) ){
+					int q;
+					for(q=k; q<16; q++){
+						instance->targets[q] = instance->targets[q+1];
+					}
+				}
+			}
+		}
+	}
 }
 
 int card_blood_moon(int player, int card, event_t event){
-/* CARD_ID_BLOOD_MOON	299
-Blood Moon	|2|R
-Enchantment
-Nonbasic lands are |H1Mountains. */
+	/* CARD_ID_BLOOD_MOON	299
+	Blood Moon	|2|R
+	Enchantment
+	Nonbasic lands are |H1Mountains. */
 
 	// 0x42BFF0
 
@@ -399,10 +372,10 @@ int blood_of_the_martyr_legacy(int player, int card, event_t event){
 }
 
 int card_blood_of_the_martyr(int player, int card, event_t event){
-/* CARD_ID_BLOOD_OF_THE_MARTYR	301
-Blood of the Martyr	|W|W|W
-Instant
-Until end of turn, if damage would be dealt to any creature, you may have that damage dealt to you instead. */
+	/* CARD_ID_BLOOD_OF_THE_MARTYR	301
+	Blood of the Martyr	|W|W|W
+	Instant
+	Until end of turn, if damage would be dealt to any creature, you may have that damage dealt to you instead. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		create_legacy_effect(player, card, &blood_of_the_martyr_legacy);
@@ -419,10 +392,10 @@ Until end of turn, if damage would be dealt to any creature, you may have that d
 */
 int card_bog_rats(int player, int card, event_t event)
 {
-/* CARD_ID_BOG_RATS	350
-Bog Rats	|B
-Creature - Rat 1/1
-~ can't be blocked by Walls. */
+	/* CARD_ID_BOG_RATS	350
+	Bog Rats	|B
+	Creature - Rat 1/1
+	~ can't be blocked by Walls. */
 
   // 0x429040
   if (event == EVENT_BLOCK_LEGALITY
@@ -435,9 +408,11 @@ Creature - Rat 1/1
 }
 
 int card_bone_flute(int player, int card, event_t event){
-  /* Bone Flute |3
-   * 	  Artifact
-   * 	  {2}, {T}: All creatures get -1/-0 until end of turn. */
+	/*
+	  Bone Flute |3
+	  Artifact
+	  {2}, {T}: All creatures get -1/-0 until end of turn.
+	*/
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -449,9 +424,11 @@ int card_bone_flute(int player, int card, event_t event){
 }
 
 int card_book_of_rass(int player, int card, event_t event){
-  /* Book of Rass |6
-   * 	  Artifact
-   * 	  {2}, Pay 2 life: Draw a card. */
+	/*
+	  Book of Rass |6
+	  Artifact
+	  {2}, Pay 2 life: Draw a card.
+	*/
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		draw_cards(player, 1);
@@ -462,14 +439,14 @@ int card_book_of_rass(int player, int card, event_t event){
 }
 
 int card_brainwash(int player, int card, event_t event){
-  /* Brainwash |W
-   * 	  Enchantment - Aura
-   * 	  Enchant creature
-   * 	  Enchanted creature can't attack unless its controller pays {3}. */
+	/*
+	  Brainwash |W
+	  Enchantment - Aura
+	  Enchant creature
+	  Enchanted creature can't attack unless its controller pays {3}.
+	*/
 
-	if ((event == EVENT_PHASE_CHANGED && current_phase == PHASE_BEFORE_BLOCKING) || event == EVENT_SHOULD_AI_PLAY){ get_card_instance(player, card)->info_slot = 0; }
-
-if (((trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLARE_ATTACKERS && reason_for_trigger_controller == current_turn)
+  if (((trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLARE_ATTACKERS && reason_for_trigger_controller == current_turn)
 	  && affect_me(player, card)))
 	{
 	  card_instance_t* instance = in_play(player, card);
@@ -508,7 +485,15 @@ if (((trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLA
 		event_result = 1;
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){ return 0; }
+  if ((event == EVENT_PHASE_CHANGED && current_phase == PHASE_BEFORE_BLOCKING) || event == EVENT_SHOULD_AI_PLAY)
+	{
+	  get_card_instance(player, card)->info_slot = 0;
+	}
+
+  if( ! IS_AURA_EVENT(player, card, event) )
+	{
+	  return 0;
+	}
 
 	return disabling_aura(player, card, event);
 }
@@ -541,15 +526,18 @@ Creature - Plant Wall 4/5
 Defender
 */
 int card_cave_people(int player, int card, event_t event){
-  /* Cave People |1|R|R
-   * 	  Creature - Human 1/4
-   * 	  Whenever Cave People attacks, it gets +1/-2 until end of turn.
-   * 	  {1}{R}{R}, {T}: Target creature gains mountainwalk until end of turn. */
-
+	/*
+	  Cave People |1|R|R
+	  Creature - Human 1/4
+	  Whenever ~ attacks, it gets +1/-2 until end of turn.
+	  {1}{R}{R}, {T}: Target creature gains mountainwalk until end of turn.
+	*/
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
+	if ( event == EVENT_DAT_ABILITY )
+	{
 		alternate_legacy_text(1, player, pump_until_eot(player, card, player, card, 1, -2));
 	}
+
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -646,8 +634,7 @@ int card_city_of_shadows(int player, int card, event_t event){
 			instance->number_of_targets = 0;
 			add_state(player, card, STATE_TAPPED);
 			generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST0, 0,
-									  &td, "Select target creature you control.");					  
-									  
+									  &td, "Select target creature you control.");
 			if( spell_fizzled == 1 ){
 				remove_state(player, card, STATE_TAPPED);
 			}
@@ -656,17 +643,17 @@ int card_city_of_shadows(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION && instance->info_slot == CHOICE_EXILE ){
-		add_counters(player, card, instance->parent_controller, instance->parent_card, COUNTER_STORAGE, 1);
+		add_counter(player, card, instance->parent_controller, instance->parent_card, COUNTER_STORAGE);
 	}
 
 	return 0;
 }
 
 int card_cleansing2(int player, int card, event_t event){
-/* CARD_ID_CLEANSING	367
-Cleansing	|W|W|W
-Sorcery
-For each land, destroy that land unless any player pays 1 life. */
+	/* CARD_ID_CLEANSING	367
+	Cleansing	|W|W|W
+	Sorcery
+	For each land, destroy that land unless any player pays 1 life. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		APNAP(p, {
@@ -695,10 +682,11 @@ For each land, destroy that land unless any player pays 1 life. */
 }
 
 int card_coal_golem(int player, int card, event_t event){
-  /* Coal Golem |5
-   * 	  Artifact Creature - Golem 3/3
-   * 	  {3}, Sacrifice Coal Golem: Add {R}{R}{R} to your mana pool. */
-
+	/*
+	  Coal Golem |5
+	  Artifact Creature - Golem 3/3
+	  {3}, Sacrifice ~: Add {R}{R}{R} to your mana pool.
+	*/
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(3), 0, NULL, NULL) ){
 			return can_produce_mana(player, card);
@@ -717,10 +705,12 @@ int card_coal_golem(int player, int card, event_t event){
 }
 
 int card_curse_artifact(int player, int card, event_t event){
-  /* Curse Artifact English |2|B|B
-   * 	  Enchantment - Aura
-   * 	  Enchant artifact
-   * 	  At the beginning of the upkeep of enchanted artifact's controller, Curse Artifact deals 2 damage to that player unless he or she sacrifices that artifact. */
+	/*
+	  Curse Artifact English |2|B|B
+	  Enchantment - Aura
+	  Enchant artifact
+	  At the beginning of the upkeep of enchanted artifact's controller, ~ deals 2 damage to that player unless he or she sacrifices that artifact.
+	*/
 
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player != -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -745,7 +735,7 @@ int card_curse_artifact(int player, int card, event_t event){
 		}
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){
+	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
 	}
 
@@ -755,49 +745,40 @@ int card_curse_artifact(int player, int card, event_t event){
 	return targeted_aura(player, card, event, &td, "TARGET_ARTIFACT");
 }
 
-static int dance_of_many_legacy(int player, int card, event_t event)
-{
-  int target_card;
-  int t_card;
-  card_instance_t *instance;
-  int t_player;
-  int target_player;
-  instance = get_card_instance(player, card);
-  if (-1 < instance->damage_target_player)
-  {
-    instance = get_card_instance(player, card);
-    target_player = (int)instance->damage_target_player;
-    target_card = instance->damage_target_card;
-    instance = get_card_instance(target_player, target_card);
-    t_player = (int)instance->damage_source_player;
-    t_card = instance->damage_source_card;
-    other_leaves_play(player, card, t_player, t_card, event, 0, 0);
-    if (event != EVENT_LEAVES_PLAY_ABILITY)
-    {
-      other_leaves_play(player, card, target_player, target_card, event, 0, 0);
-      return 0;
-    }
-    if ((t_player == trigger_cause_controller) && (t_card == trigger_cause))
-    {
-      kill_card(target_player, target_card, KILL_EXILE);
-    }
-    other_leaves_play(player, card, target_player, target_card, EVENT_LEAVES_PLAY_ABILITY, 0, 0);
-    if ((target_player == trigger_cause_controller) && (target_card == trigger_cause))
-    {
-      kill_card(t_player, t_card, KILL_SACRIFICE);
-    }
-  }
-  return 0;
+static int dance_of_many_legacy(int player, int card, event_t event){
+
+	if( get_card_instance(player, card)->damage_target_player > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
+
+		card_instance_t *token = get_card_instance(p, c);
+		int dom_p = token->damage_source_player;
+		int dom_c = token->damage_source_card;
+
+		other_leaves_play(player, card, dom_p, dom_c, event, 0, 0);
+
+		if( event == EVENT_LEAVES_PLAY_ABILITY && trigger_cause_controller == dom_p && trigger_cause == dom_c ){
+			kill_card(p, c, KILL_EXILE);
+		}
+		other_leaves_play(player, card, p, c, event, 0, 0);
+		if( event == EVENT_LEAVES_PLAY_ABILITY && trigger_cause_controller == p && trigger_cause == c ){
+			kill_card(dom_p, dom_c, KILL_SACRIFICE);
+		}
+	}
+
+	return 0;
 }
 
 int card_dance_of_many(int player, int card, event_t event){
-  /* Dance of Many |U|U
-   * Enchantment
-   * When Dance of Many enters the battlefield, put a token that's a copy of target nontoken creature onto the battlefield.
-   * When Dance of Many leaves the battlefield, exile the token.
-   * When the token leaves the battlefield, sacrifice Dance of Many.
-   * At the beginning of your upkeep, sacrifice Dance of Many unless you pay {U}{U}. */
-
+	/*
+	Dance of Many |U|U
+	Enchantment
+	When ~ enters the battlefield, put a token that's a copy of target nontoken creature onto the battlefield.
+	When ~ leaves the battlefield, exile the token.
+	When the token leaves the battlefield, sacrifice ~.
+	At the beginning of your upkeep, sacrifice ~ unless you pay {U}{U}.
+	*/
 	basic_upkeep(player, card, event, MANACOST_U(2));
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
@@ -824,10 +805,10 @@ int card_dance_of_many(int player, int card, event_t event){
 }
 
 int card_dark_heart_of_the_woods(int player, int card, event_t event){
-/* CARD_ID_DARK_HEART_OF_THE_WOOD	298
-Dark Heart of the Wood	|B|G
-Enchantment
-Sacrifice |Ha Forest: You gain 3 life. */
+	/* CARD_ID_DARK_HEART_OF_THE_WOOD	298
+	Dark Heart of the Wood	|B|G
+	Enchantment
+	Sacrifice |Ha Forest: You gain 3 life. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
@@ -877,75 +858,58 @@ Artifact
 }
 
 /* ManalinkEh 2022: 0x2429bd0; original cards/the_dark.c:861. */
-int deep_water_legacy(int player, int card, event_t event)
-{
-  int c;
-  card_instance_t *instance;
-  int land_match;
-  int player_00;
+int deep_water_legacy(int player, int card, event_t event){
+	if( event == EVENT_MODIFY_MANA_PROD ){
+	    int p;
+		for(p=0;p<=1;p++){
+			color_t clr;
+			for (clr = COLOR_COLORLESS; clr <= COLOR_ARTIFACT; ++clr){
+				mana_color_override[p][clr] = COLOR_BLUE;
+				mana_quantity_override[p][clr] = 1;
+			}
+			int c;
+			for(c=0; c<active_cards_count[p]; c++){
+				if( in_play(p, c) && is_what(p, c, TYPE_LAND) && p == player ){
+					set_special_flags2(p, c, SF2_CONTAMINATION);
+				}
+			}
+		}
+	}
 
-  if (event == EVENT_MODIFY_MANA_PROD)
-  {
-
-    player_00 = 0;
-    do
-    {
-
-      for (int color_index = 0; color_index < 7; ++color_index)
-      {
-        mana_color_override[player_00][color_index] = 2;
-        mana_quantity_override[player_00][color_index] = 1;
-      }
-      if (0 < active_cards_count[player_00])
-      {
-        c = 0;
-        do
-        {
-          instance = in_play(player_00, c);
-          if (((instance != NULL) &&
-               (land_match = is_what(player_00, c, 1), player == player_00)) &&
-              (land_match != 0))
-          {
-            set_special_flags2(player_00, c, 0x40);
-          }
-          c = c + 1;
-        } while (c < active_cards_count[player_00]);
-      }
-      player_00 = player_00 + 1;
-    } while (player_00 != 2);
-  }
-  if (eot_trigger(player, card, event) != 0)
-  {
-    kill_card(player, card, KILL_EXILE);
-    cant_be_responded_to = 1;
-    return 0;
-  }
-  return 0;
+	if( eot_trigger(player, card, event) ){
+		kill_card(player, card, KILL_EXILE);
+		cant_be_responded_to = 1;
+	}
+	return 0;
 }
 
 int card_deep_water(int player, int card, event_t event){
-  /* Deep Water English |U|U
-   * 	  Enchantment
-   * 	  {U}: Until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type. */
+	/*
+	  Deep Water |U|U
+	  Enchantment
+	  {U}: Until end of turn, if you tap a land you control for mana, it produces {U} instead of any other type. */
 
-	if (event == EVENT_CAST_SPELL){
-		if (affected_card_controller == player && is_what(player, affected_card, TYPE_LAND)){
-			// The native mana-override path shares this flag with Contamination.
-			set_special_flags2(affected_card_controller, affected_card, SF2_CONTAMINATION);
-		}
-	}else if (event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE){
-		return generic_activated_ability(player, card, event, player == AI ? GAA_ONCE_PER_TURN : 0, MANACOST_U(1), 0, NULL, NULL);
-	}else if (event == EVENT_RESOLVE_ACTIVATION){
-		create_legacy_effect(player, card, deep_water_legacy);
+	if( event == EVENT_CAST_SPELL && affected_card_controller == player && is_what(affected_card_controller, affected_card, TYPE_LAND) )
+		set_special_flags2(affected_card_controller, affected_card, SF2_CONTAMINATION);
+
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		return player == AI ? 	generic_activated_ability(player, card, event, GAA_ONCE_PER_TURN, MANACOST_U(1), 0, NULL, NULL) :
+								generic_activated_ability(player, card, event, 0, MANACOST_U(1), 0, NULL, NULL);
 	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		create_legacy_effect(player, card, &deep_water_legacy);
+	}
+
 	return global_enchantment(player, card, event);
 }
 
 int card_diabolic_machine(int player, int card, event_t event){
-  /* Diabolic Machine |7
-   * 	  Artifact Creature - Construct 4/4
-   * 	  {3}: Regenerate Diabolic Machine. */
-
+	/*
+	  Diabolic Machine |7
+	  Artifact Creature - Construct 4/4
+	  {3}: Regenerate Diabolic Machine.
+	*/
 	return regeneration(player, card, event, MANACOST_X(3));
 }
 
@@ -955,10 +919,11 @@ Creature - Zombie 1/1
 {B}: Regenerate Drowned.
 */
 int card_dust_to_dust(int player, int card, event_t event){
-  /* Dust to Dust |1|W|W
-   * 	  Sorcery
-   * 	  Exile two target artifacts. */
-
+	/*
+	  Dust to Dust |1|W|W
+	  Sorcery
+	  Exile two target artifacts.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -981,10 +946,10 @@ int card_dust_to_dust(int player, int card, event_t event){
 }
 
 int card_eater_of_the_dead(int player, int card, event_t event){
-/* CARD_ID_EATER_OF_THE_DEAD	312
-Eater of the Dead	|4|B
-Creature - Horror 3/4
-|0: If ~ is tapped, exile target creature card from a graveyard and untap ~. */
+	/* CARD_ID_EATER_OF_THE_DEAD	312
+	Eater of the Dead	|4|B
+	Creature - Horror 3/4
+	|0: If ~ is tapped, exile target creature card from a graveyard and untap ~. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -1010,11 +975,11 @@ Creature - Horror 3/4
 }
 
 int card_electric_eel(int player, int card, event_t event){
-/* CARD_ID_ELECTRIC_EEL	933
-Electric Eel	|U
-Creature - Fish 1/1
-When ~ enters the battlefield, it deals 1 damage to you.
-|R|R: ~ gets +2/+0 until end of turn and deals 1 damage to you. */
+	/* CARD_ID_ELECTRIC_EEL	933
+	Electric Eel	|U
+	Creature - Fish 1/1
+	When ~ enters the battlefield, it deals 1 damage to you.
+	|R|R: ~ gets +2/+0 until end of turn and deals 1 damage to you. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1034,9 +999,11 @@ When ~ enters the battlefield, it deals 1 damage to you.
 }
 
 int card_elves_of_the_deep_shadow(int player, int card, event_t event){
-  /* Elves of Deep Shadow |G
-   * 	  Creature - Elf Druid 1/1
-   * 	  {T}: Add {B} to your mana pool. Elves of Deep Shadow deals 1 damage to you. */
+	/*
+	  Elves of Deep Shadow |G
+	  Creature - Elf Druid 1/1
+	  {T}: Add {B} to your mana pool. ~ deals 1 damage to you.
+	*/
 
 	if( event == EVENT_ACTIVATE ){
 		damage_player(player, 1, player, card);
@@ -1047,10 +1014,12 @@ int card_elves_of_the_deep_shadow(int player, int card, event_t event){
 }
 
 int card_erosion(int player, int card, event_t event){
-  /* Erosion English |U|U|U
-   * 	  Enchantment - Aura
-   * 	  Enchant land
-   * 	  At the beginning of the upkeep of enchanted land's controller, destroy that land unless that player pays {1} or 1 life. */
+	/*
+	  Erosion English |U|U|U
+	  Enchantment - Aura
+	  Enchant land
+	  At the beginning of the upkeep of enchanted land's controller, destroy that land unless that player pays {1} or 1 life.
+	*/
 
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player != -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -1080,7 +1049,7 @@ int card_erosion(int player, int card, event_t event){
 		}
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){
+	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
 	}
 
@@ -1101,9 +1070,9 @@ int card_eternal_flame(int player, int card, event_t event){
 	target_definition_t td;
 	opponent_or_pw_target_definition(player, card, &td);
 
-	if (event == EVENT_RESOLVE_SPELL){
+	if( event == EVENT_RESOLVE_SPELL){
 		int amount = count_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN));
-		if (valid_target(&td)){
+		if( valid_target(&td) ){
 			damage_target0(player, card, amount);
 			damage_player(player, (amount+1)/2, player, card);
 		}
@@ -1114,10 +1083,11 @@ int card_eternal_flame(int player, int card, event_t event){
 }
 
 int card_exorcist(int player, int card, event_t event){
-  /* Exorcist |W|W
-   * 	  Creature - Human Cleric 1/1
-   * 	  {1}{W}, {T}: Destroy target black creature. */
-
+	/*
+	  Exorcist |W|W
+	  Creature - Human Cleric 1/1
+	  {1}{W}, {T}: Destroy target black creature.
+	*/
 	if (!IS_GAA_EVENT(event))
 		return 0;
 
@@ -1152,7 +1122,7 @@ int card_fasting(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		add_counters(player, card, player, card, COUNTER_HUNGER, 1);
+		add_counter(player, card, player, card, COUNTER_HUNGER);
 		if( count_counters(player, card, COUNTER_HUNGER) >= 5 ){
 			kill_card(player, card, KILL_DESTROY);
 		}
@@ -1173,10 +1143,10 @@ int card_fasting(int player, int card, event_t event){
 }
 
 int card_fellwar_stone(int player, int card, event_t event){
-/* CARD_ID_FELLWAR_STONE	318
-Fellwar Stone	|2
-Artifact
-|T: Add to your mana pool one mana of any color that a land an opponent controls could produce. */
+	/* CARD_ID_FELLWAR_STONE	318
+	Fellwar Stone	|2
+	Artifact
+	|T: Add to your mana pool one mana of any color that a land an opponent controls could produce. */
 
 	// Used externally
 	// original code : 0x422360.  Also Exotic Orchard / Sylvok Explorer
@@ -1206,11 +1176,11 @@ Artifact
 }
 
 int card_festival(int player, int card, event_t event){
-/* CARD_ID_FESTIVAL	934
-Festival	|W
-Instant
-Cast ~ only during an opponent's upkeep.
-Creatures can't attack this turn. */
+	/* CARD_ID_FESTIVAL	934
+	Festival	|W
+	Instant
+	Cast ~ only during an opponent's upkeep.
+	Creatures can't attack this turn. */
 
 	// Cast ~ only during an opponent's upkeep.
 	if( event == EVENT_CAN_CAST ){
@@ -1228,10 +1198,11 @@ Creatures can't attack this turn. */
 }
 
 int card_fire_and_brimstone(int player, int card, event_t event){
-  /* Fire and Brimstone English |3|W|W
-   * 	  Instant
-   * 	  Fire and Brimstone deals 4 damage to target player who declared an attacking creature this turn and 4 damage to you. */
-
+	/*
+	  Fire and Brimstone English |3|W|W
+	  Instant
+	  ~ deals 4 damage to target player who declared an attacking creature this turn and 4 damage to you.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1272,10 +1243,12 @@ int card_fire_and_brimstone(int player, int card, event_t event){
 }
 
 int card_fire_drake(int player, int card, event_t event){
-  /* Fire Drake English |1|R|R
-   * 	  Creature - Drake 1/2
-   * 	  Flying
-   * 	  {R}: Fire Drake gets +1/+0 until end of turn. Activate this ability only once each turn. */
+	/*
+	  Fire Drake English |1|R|R
+	  Creature - Drake 1/2
+	  Flying
+	  {R}: ~ gets +1/+0 until end of turn. Activate this ability only once each turn.
+	*/
 
 	if(event == EVENT_POW_BOOST ){
 		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_ONCE_PER_TURN, MANACOST_R(1), 0, NULL, NULL) ){
@@ -1291,10 +1264,11 @@ int card_fire_drake(int player, int card, event_t event){
 }
 
 int card_fissure(int player, int card, event_t event){
-  /* Fissure |3|R|R
-   * 	  Instant
-   * 	  Destroy target creature or land. It can't be regenerated. */
-
+	/*
+	  Fissure |3|R|R
+	  Instant
+	  Destroy target creature or land. It can't be regenerated.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1314,9 +1288,11 @@ int card_fissure(int player, int card, event_t event){
 }
 
 int card_flood2(int player, int card, event_t event){
-  /* Flood English |U
-   * 	  Enchantment
-   * 	  {U}{U}: Tap target creature without flying */
+	/*
+	  Flood English |U
+	  Enchantment
+	  {U}{U}: Tap target creature without flying
+	*/
 
 	if( ! IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
@@ -1337,10 +1313,10 @@ int card_flood2(int player, int card, event_t event){
 }
 
 int card_fountain_of_youth(int player, int card, event_t event){
-/* CARD_ID_FOUNTAIN_OF_YOUTH	324
-Fountain of Youth	|0
-Artifact
-|2, |T: You gain 1 life. */
+	/* CARD_ID_FOUNTAIN_OF_YOUTH	324
+	Fountain of Youth	|0
+	Artifact
+	|2, |T: You gain 1 life. */
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		gain_life(player, 1);
@@ -1349,114 +1325,88 @@ Artifact
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_X(2), 0, NULL, NULL);
 }
 
-int card_frankensteins_monster(int player, int card, event_t event)
-{
-  /* Frankenstein's Monster	|X|B|B
-   * Creature - Zombie 0/1
-   * As ~ enters the battlefield, exile X creature cards from your graveyard. If you can't, put ~ into its owner's graveyard instead of onto the
-   * battlefield. For each creature card exiled this way, ~ enters the battlefield with a +2/+0, +1/+1, or +0/+2 counter on it. */
+int card_frankensteins_monster(int player, int card, event_t event){
 
-  int i;
-  card_instance_t *instance;
-  int exiled_count_or_choice;
-  int base_cost_or_creatures;
-  counter_t type;
-  test_definition_t this_test;
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      instance = get_card_instance(player, card);
-      base_cost_or_creatures = count_graveyard_by_type(player, 2);
-      if (base_cost_or_creatures < 1)
-      {
-        if (player == 1)
-        {
-          ai_modifier = ai_modifier + -0x60;
-        }
-      }
-      else
-      {
-        base_cost_or_creatures =
-            true_get_updated_casting_cost(player, card, -1, EVENT_CAST_SPELL, -1);
-        if ((player != 1) &&
-            (exiled_count_or_choice =
-                 do_dialog(player, player, card, -1, -1, " Auto mode\n Manual mode\n Cancel", 0),
-             exiled_count_or_choice != 0))
-        {
-          if (exiled_count_or_choice != 1)
-          {
-            spell_fizzled = 1;
-            return 0;
-          }
-          charge_mana(player, COLOR_COLORLESS, -1);
-          if (spell_fizzled == 1)
-          {
-            return 0;
-          }
-          instance->info_slot = x_value;
-          return 0;
-        }
-        exiled_count_or_choice = count_graveyard_by_type(player, 2);
-        while (true)
-        {
-          if (has_mana(player, 0, exiled_count_or_choice + base_cost_or_creatures) != 0)
-            break;
-          exiled_count_or_choice = exiled_count_or_choice + -1;
-        }
-        charge_mana(player, COLOR_COLORLESS, exiled_count_or_choice + base_cost_or_creatures);
-        if (spell_fizzled != 1)
-        {
-          instance->info_slot = exiled_count_or_choice;
-        }
-      }
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    instance = get_card_instance(player, card);
-    add_state(player, card, 0x800000);
-    new_default_test_definition(&this_test, 2, "Select a creature card.");
-    if (0 < instance->info_slot)
-    {
-      i = 0;
-      do
-      {
-        exiled_count_or_choice = new_global_tutor(player, player, 2, 6, 0, 3, &this_test);
-        if (-1 < exiled_count_or_choice)
-        {
-          if (ai_is_speculating == 1 || (player == 1 && ((unsigned char)trace_mode & 2) == 0))
-          {
-            exiled_count_or_choice = 1;
-            if (i != 0)
-              exiled_count_or_choice = recorded_rand(player, 3);
-          }
-          else
-            exiled_count_or_choice =
-                do_dialog(player, player, card, -1, -1, " +2/+0\n +1/+1\n +0/+2", 1);
-          if (exiled_count_or_choice == 0)
-            type = COUNTER_P2_P0;
-          else if (exiled_count_or_choice == 1)
-            type = COUNTER_P1_P1;
-          else
-            type = COUNTER_P0_P2;
-          add_counters(player, card, player, card, type, 1);
-        }
-        i = i + 1;
-      } while (i < instance->info_slot);
-    }
-    remove_state(player, card, 0x800000);
-    return 0;
-  }
-  return 0;
+	/* Frankenstein's Monster	|X|B|B
+	 * Creature - Zombie 0/1
+	 * As ~ enters the battlefield, exile X creature cards from your graveyard. If you can't, put ~ into its owner's graveyard instead of onto the
+	 * 	battlefield. For each creature card exiled this way, ~ enters the battlefield with a +2/+0, +1/+1, or +0/+2 counter on it. */
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( count_graveyard_by_type(player, TYPE_CREATURE) > 0 ){
+			int choice = 0;
+			int diff = true_get_updated_casting_cost(player, card, -1, event, -1);
+			if( player != AI ){
+				choice = do_dialog(player, player, card, -1, -1, " Auto mode\n Manual mode\n Cancel", 0);
+			}
+			if( choice == 0 ){
+				int max = count_graveyard_by_type(player, TYPE_CREATURE);
+				while( ! has_mana(player, COLOR_COLORLESS, max + diff) ){
+						max--;
+				}
+				charge_mana(player, COLOR_COLORLESS, max + diff);
+				if( spell_fizzled != 1 ){
+					instance->info_slot = max;
+				}
+			}
+			else if( choice == 1 ){
+					charge_mana(player, COLOR_COLORLESS, -1);
+					if( spell_fizzled != 1 ){
+						instance->info_slot = x_value;
+					}
+			}
+			else{
+				spell_fizzled = 1;
+			}
+		}
+		else{
+			if( player == AI ){
+				ai_modifier -= 96;
+			}
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		card_instance_t *instance = get_card_instance(player, card);
+		add_state(player, card, STATE_OUBLIETTED);
+
+		test_definition_t this_test;
+		new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
+
+		int i;
+		for (i = 0; i < instance->info_slot; ++i){
+			if( new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_RFG, 0, AI_MIN_VALUE, &this_test) > -1 ){
+				int choice = 0;
+				if (IS_AI(player)){
+					if (i == 0){
+						choice = 1;
+					} else {
+						choice = recorded_rand(player, 3);
+					}
+				} else {
+					choice = do_dialog(player, player, card, -1, -1, " +2/+0\n +1/+1\n +0/+2", 1);
+				}
+				if( choice == 0 ){
+					add_counter(player, card, player, card, COUNTER_P2_P0);
+				} else if (choice == 1){
+					add_counter(player, card, player, card, COUNTER_P1_P1);
+				} else {
+					add_counter(player, card, player, card, COUNTER_P0_P2);
+				}
+			}
+		}
+		remove_state(player, card, STATE_OUBLIETTED);
+	}
+
+	return 0;
 }
 
 int card_gaeas_touch(int player, int card, event_t event){
-/* CARD_ID_GAEAS_TOUCH	334
-Gaea's Touch	|G|G
-Enchantment
-|0: You may put a basic |H2Forest card from your hand onto the battlefield. Activate this ability only any time you could cast a sorcery and only once each turn.
-Sacrifice ~: Add |G|G to your mana pool. */
+	/* CARD_ID_GAEAS_TOUCH	334
+	Gaea's Touch	|G|G
+	Enchantment
+	|0: You may put a basic |H2Forest card from your hand onto the battlefield. Activate this ability only any time you could cast a sorcery and only once each turn.
+	Sacrifice ~: Add |G|G to your mana pool. */
 
 	if( event == EVENT_COUNT_MANA ){
 		if( affect_me(player, card) && can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) && can_use_activated_abilities(player, card) ){
@@ -1464,13 +1414,8 @@ Sacrifice ~: Add |G|G to your mana pool. */
 		}
 	}
 
-	if (event == EVENT_RESOLVE_SPELL && player == HUMAN){
-        add_state(player, card, STATE_NO_AUTO_TAPPING);
-    }
-
-	if( event == EVENT_CLEANUP ){
-		get_card_instance(player, card)->targets[2].player = 0;
-	}
+	if( event == EVENT_RESOLVE_SPELL && player == HUMAN )
+		add_state(player, card, STATE_NO_AUTO_TAPPING);
 
 	if( ! IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
@@ -1493,16 +1438,15 @@ Sacrifice ~: Add |G|G to your mana pool. */
 		if( can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) && can_use_activated_abilities(player, card) ){
 			return 1;
 		}
-		if( generic_activated_ability(player, card, event, GAA_CAN_SORCERY_BE_PLAYED | GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL)
-			&& (!IS_AI(player) || check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &this_test)) ){
-				return 1;
+		if( generic_activated_ability(player, card, event, GAA_CAN_SORCERY_BE_PLAYED | GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL) ){
+			return (! IS_AI(player) || check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &this_test)) ? 1 : 0;
 		}
 	}
 	if( event == EVENT_ACTIVATE ){
 		int abils[3] = {0, (can_produce_mana(player, card) && can_sacrifice_this_as_cost(player, card) && can_use_activated_abilities(player, card) ? 1 : 0), 0};
 		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL) ){
 			if( can_sorcery_be_played(player, event) && ! paying_mana() &&
-				(!IS_AI(player) || check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &this_test)) )
+				(! IS_AI(player) || check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &this_test)) )
 			{
 				abils[2] = 1;
 			}
@@ -1517,11 +1461,11 @@ Sacrifice ~: Add |G|G to your mana pool. */
 			return 0;
 		}
 		if( choice == CHOICE_SAC_FOR_MANA ){
-			if (generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL)){
-                produce_mana(player, COLOR_GREEN, 2);
-                tapped_for_mana_color = -2;
-                kill_card(player, card, KILL_SACRIFICE);
-            }
+			if( generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL) ){
+				produce_mana(player, COLOR_GREEN, 2);
+				tapped_for_mana_color = -2;
+				kill_card(player, card, KILL_SACRIFICE);
+			}
 		}
 		if( choice == CHOICE_BASIC_FOREST ){
 			return generic_activated_ability(player, card, event, GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL);
@@ -1535,105 +1479,81 @@ Sacrifice ~: Add |G|G to your mana pool. */
 		}
 	}
 
+	if( event == EVENT_CLEANUP )
+	   get_card_instance(player, card)->targets[2].player = 0;
+
 	return 0;
 }
 
 int card_ghost_ship(int player, int card, event_t event){
-  /* Ghost Ship |2|U|U
-   * 	  Creature - Spirit 2/4
-   * 	  Flying
-   * 	  {U}{U}{U}: Regenerate Ghost Ship. */
-
+	/*
+	  Ghost Ship |2|U|U
+	  Creature - Spirit 2/4
+	  Flying
+	  {U}{U}{U}: Regenerate ~.
+	*/
 	return regeneration(player, card, event, MANACOST_U(3));
 }
 
-int card_giant_shark(int player, int card, event_t event)
-{
-  /* CARD_ID_GIANT_SHARK	327
-   * Giant Shark	|5|U
-   * Creature - Fish 4/4
-   * ~ can't attack unless defending player controls |Han Island.
-   * Whenever ~ blocks or becomes blocked by a creature that has been dealt damage this turn, ~ gets +2/+0 and gains trample until end of turn.
-   * When you control no |H1Islands, sacrifice ~. */
+int card_giant_shark(int player, int card, event_t event){
+	/* CARD_ID_GIANT_SHARK	327
+	Giant Shark	|5|U
+	Creature - Fish 4/4
+	~ can't attack unless defending player controls |Han Island.
+	Whenever ~ blocks or becomes blocked by a creature that has been dealt damage this turn, ~ gets +2/+0 and gains trample until end of turn.
+	When you control no |H1Islands, sacrifice ~. */
 
-  unsigned char blocked_card;
-  int result;
-  card_instance_t *instance;
-  int card_00;
-  unsigned int card_01;
-  result = is_humiliated(player, card, AL_STATIC);
-  if (result == 0)
-  {
-    islandhome(player, card, event);
-  }
-  result = is_humiliated(player, card, AL_STATIC);
-  if (result == 0)
-  {
-    instance = get_card_instance(player, card);
-    if (event == EVENT_DECLARE_BLOCKERS)
-    {
-      blocked_card = instance->blocking;
-      if (blocked_card == 0xff)
-      {
-        if ((instance->state & 4) != 0)
-        {
-          result = is_unblocked(player, card);
-          if ((result == 0) && (result = 1 - player, 0 < active_cards_count[result]))
-          {
-            card_00 = 0;
-            do
-            {
-              instance = get_card_instance(result, card_00);
-              if (((unsigned int)instance->blocking == card) && (instance->damage_on_card != 0))
-              {
-                pump_ability_until_eot(player, card, player, card, 2, 0, 0x80, 0);
-              }
-              card_00 = card_00 + 1;
-            } while (card_00 < active_cards_count[result]);
-          }
-        }
-      }
-      else
-      {
-        result = 1 - player;
-        instance = get_card_instance(result, (unsigned int)blocked_card);
-        if (instance->damage_on_card != 0)
-        {
-          pump_ability_until_eot(player, card, player, card, 2, 0, 0x80, 0);
-        }
-        if (0 < active_cards_count[result])
-        {
-          card_01 = 0;
-          do
-          {
-            instance = get_card_instance(result, card_01);
-            if ((((blocked_card != card_01) && ((instance->state & 4) != 0)) &&
-                 (blocked_card == instance->blocking)) &&
-                (instance->damage_on_card != 0))
-            {
-              pump_ability_until_eot(player, card, player, card, 2, 0, 0x80, 0);
-            }
-            card_01 = card_01 + 1;
-          } while ((int)card_01 < active_cards_count[result]);
-        }
-      }
-    }
-  }
-  return 0;
+	if( ! is_humiliated(player, card, AL_STATIC) ){
+
+		islandhome(player, card, event);
+
+	}
+
+	if( ! is_humiliated(player, card, AL_STATIC) ){
+
+		card_instance_t *instance = get_card_instance(player, card);
+
+		if( event == EVENT_DECLARE_BLOCKERS ){
+			if( instance->blocking < 255 ){
+				int leader = instance->blocking;
+				card_instance_t *leader_instance = get_card_instance(1-player, leader);
+				if( leader_instance->damage_on_card > 0 ){
+					pump_ability_until_eot(player, card, player, card, 2, 0, KEYWORD_TRAMPLE, 0);
+				}
+				int i;
+				for( i=0; i<active_cards_count[1-player]; i++ ){
+					card_instance_t *oba_instance = get_card_instance(1-player, i);
+					if( i != leader && oba_instance->state & STATE_ATTACKING && oba_instance->blocking == leader && oba_instance->damage_on_card > 0 ){
+						pump_ability_until_eot(player, card, player, card, 2, 0, KEYWORD_TRAMPLE, 0);
+					}
+				}
+			}
+			else if( instance->state & STATE_ATTACKING && !is_unblocked(player, card) ){
+				int j;
+				for( j=0; j<active_cards_count[1-player]; j++ ){
+					card_instance_t *blocker_instance = get_card_instance(1-player, j);
+					if( blocker_instance->blocking == card && blocker_instance->damage_on_card > 0 ){
+						pump_ability_until_eot(player, card, player, card, 2, 0, KEYWORD_TRAMPLE, 0);
+					}
+				}
+			}
+		}
+	}
+	return 0;
 }
 
 int card_goblin_caves(int player, int card, event_t event){
-/* CARD_ID_GOBLIN_CAVES	329
-Goblin Caves	|1|R|R
-Enchantment - Aura
-Enchant land
-As long as enchanted land is a basic |H2Mountain, Goblin creatures get +0/+2. */
+	/* CARD_ID_GOBLIN_CAVES	329
+	Goblin Caves	|1|R|R
+	Enchantment - Aura
+	Enchant land
+	As long as enchanted land is a basic |H2Mountain, Goblin creatures get +0/+2. */
 
 	if( is_enchanting_a_basic_mountain(player, card) ){
 		boost_creature_type(player, card, event, SUBTYPE_GOBLIN, 0, 2, 0, BCT_INCLUDE_SELF);
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){
+	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
 	}
 
@@ -1649,9 +1569,11 @@ As long as enchanted land is a basic |H2Mountain, Goblin creatures get +0/+2. */
 
 int card_goblin_digging_team(int player, int card, event_t event)
 {
-  /* Goblin Digging Team |R
-   * 	  Creature - Goblin 1/1
-   * 	  {T}, Sacrifice Goblin Digging Team: Destroy target Wall. */
+	/*
+	  Goblin Digging Team |R
+	  Creature - Goblin 1/1
+	  {T}, Sacrifice ~: Destroy target Wall.
+	*/
 
 	if (!IS_GAA_EVENT(event) ){
 		return 0;
@@ -1675,13 +1597,13 @@ Goblin Hero English |2|R --> vanilla
 Creature - Goblin 2/2, 2R (3)
 */
 int card_goblin_rock_sled(int player, int card, event_t event){
-/* CARD_ID_GOBLIN_ROCK_SLED	937
-Goblin Rock Sled	|1|R
-Creature - Goblin 3/1
-Trample
-~ doesn't untap during your untap step if it attacked during your last turn.
-~ can't attack unless defending player controls |Ha Mountain. */
-  // 0x4C90F0
+	/* CARD_ID_GOBLIN_ROCK_SLED	937
+	Goblin Rock Sled	|1|R
+	Creature - Goblin 3/1
+	Trample
+	~ doesn't untap during your untap step if it attacked during your last turn.
+	~ can't attack unless defending player controls |Ha Mountain. */
+	  // 0x4C90F0
 
 	if( event == EVENT_ATTACK_LEGALITY && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) )
 		if (!basiclandtypes_controlled[1-player][get_hacked_color(player, card, COLOR_RED)])
@@ -1698,26 +1620,27 @@ Trample
 }
 
 int card_goblin_shrine(int player, int card, event_t event){
-/* CARD_ID_GOBLIN_SHRINE	938
-Goblin Shrine	|1|R|R
-Enchantment - Aura
-Enchant land
-As long as enchanted land is a basic |H2Mountain, Goblin creatures get +1/+0.
-When ~ leaves the battlefield, it deals 1 damage to each Goblin creature. */
+	/* CARD_ID_GOBLIN_SHRINE	938
+	Goblin Shrine	|1|R|R
+	Enchantment - Aura
+	Enchant land
+	As long as enchanted land is a basic |H2Mountain, Goblin creatures get +1/+0.
+	When ~ leaves the battlefield, it deals 1 damage to each Goblin creature. */
 
 	if( is_enchanting_a_basic_mountain(player, card) ){
 		boost_creature_type(player, card, event, SUBTYPE_GOBLIN, 1, 0, 0, BCT_INCLUDE_SELF);
 	}
 
 	leaves_play(player, card, event, 1, 1);
-	if (event == EVENT_LEAVES_PLAY_ABILITY){
+
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.subtype = SUBTYPE_GOBLIN;
 		new_damage_all(player, card, ANYBODY, 1, 0, &this_test);
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){
+	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
 	}
 
@@ -1732,12 +1655,12 @@ When ~ leaves the battlefield, it deals 1 damage to each Goblin creature. */
 }
 
 int card_goblin_wizard(int player, int card, event_t event){
-/*
-Goblin Wizard |2|R|R
-Creature — Goblin Wizard 1/1
-{T}: You may put a Goblin permanent card from your hand onto the battlefield.
-{R}: Target Goblin gains protection from white until end of turn.
-*/
+	/*
+	Goblin Wizard |2|R|R
+	Creature - Goblin Wizard 1/1
+	{T}: You may put a Goblin permanent card from your hand onto the battlefield.
+	{R}: Target Goblin gains protection from white until end of turn.
+	*/
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -1807,29 +1730,18 @@ Creature — Goblin Wizard 1/1
 }
 
 /* ManalinkEh 2022: 0x242fb80; original cards/the_dark.c:1736. */
-int card_goblins_of_the_flarg(int player, int card, event_t event)
-{
-  /* Goblins of the Flarg	|R
-   * Creature - Goblin Warrior 1/1
-   * Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)
-   * When you control a Dwarf, sacrifice this creature. */
+int card_goblins_of_the_flarg(int player, int card, event_t event){
+	/*
+	Goblins of the Flarg |R
+	Creature - Goblin Warrior 1/1
+	Mountainwalk
+	When you control a Dwarf, sacrifice Goblins of the Flarg.
+	*/
+	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && !is_humiliated(player, card, AL_STATIC) )
+		if( check_battlefield_for_subtype(player, -1, SUBTYPE_DWARF) )
+			kill_card(player, card, KILL_SACRIFICE);
 
-  int result;
-
-  if (((event == EVENT_STATIC_EFFECTS) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      result = check_battlefield_for_subtype(player, -1, 0x36);
-      if (result != 0)
-      {
-        kill_card(player, card, KILL_SACRIFICE);
-      }
-    }
-  }
-  return 0;
+	return 0;
 }
 
 /*
@@ -1838,10 +1750,10 @@ Creature - Goblin Warrior 1/1
 Mountainwalk
 */
 int card_grave_robbers(int player, int card, event_t event){
-/* CARD_ID_GRAVE_ROBBERS	333
-Grave Robbers	|1|B|B
-Creature - Human Rogue 1/1
-|B, |T: Exile target artifact card from a graveyard. You gain 2 life. */
+	/* CARD_ID_GRAVE_ROBBERS	333
+	Grave Robbers	|1|B|B
+	Creature - Human Rogue 1/1
+	|B, |T: Exile target artifact card from a graveyard. You gain 2 life. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -1865,9 +1777,11 @@ Creature - Human Rogue 1/1
 }
 
 int card_hidden_path(int player, int card, event_t event){
-  /* Hidden Path |2|G|G|G|G
-   * 	  Enchantment
-   * 	  Green creatures have forestwalk. */
+	/*
+	  Hidden Path |2|G|G|G|G
+	  Enchantment
+	  Green creatures have forestwalk.
+	*/
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) && player == AI  ){
 		test_definition_t this_test;
@@ -1895,10 +1809,11 @@ int card_hidden_path(int player, int card, event_t event){
 }
 
 int card_holy_light(int player, int card, event_t event){
-  /* Holy Light |2|W
-   * 	  Instant
-   * 	  Nonwhite creatures get -1/-1 until end of turn. */
-
+	/*
+	  Holy Light |2|W
+	  Instant
+	  Nonwhite creatures get -1/-1 until end of turn.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
@@ -1912,10 +1827,11 @@ int card_holy_light(int player, int card, event_t event){
 }
 
 int card_inferno2(int player, int card, event_t event){
-  /* Inferno |5|R|R
-   * 	  Instant
-   * 	  Inferno deals 6 damage to each creature and each player. */
-
+	/*
+	  Inferno |5|R|R
+	  Instant
+	  ~ deals 6 damage to each creature and each player.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		new_damage_all(player, card, ANYBODY, 6, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
 		kill_card(player, card, KILL_DESTROY);
@@ -1925,10 +1841,11 @@ int card_inferno2(int player, int card, event_t event){
 }
 
 int card_inquisition2(int player, int card, event_t event){
-  /* Inquisition |2|B
-   * 	  Sorcery
-   * 	  Target player reveals his or her hand. Inquisition deals damage to that player equal to the number of white cards in his or her hand. */
-
+	/*
+	  Inquisition |2|B
+	  Sorcery
+	  Target player reveals his or her hand. ~ deals damage to that player equal to the number of white cards in his or her hand.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1966,13 +1883,6 @@ First strike
 */
 int card_leviathan(int player, int card, event_t event)
 {
-  /* Leviathan	|5|U|U|U|U
-   * Creature - Leviathan 10/10
-   * Trample
-   * This creature enters tapped and doesn't untap during your untap step.
-   * At the beginning of your upkeep, you may sacrifice two Islands. If you do, untap this creature.
-   * This creature can't attack unless you sacrifice two Islands. (This cost is paid as attackers are declared.) */
-
 #define DECL_TEST(test)																											\
   test_definition_t test;																										\
   new_default_test_definition(&test, TYPE_LAND, get_hacked_land_text(player, card, "Select %a to sacrifice.", SUBTYPE_ISLAND));	\
@@ -2022,117 +1932,74 @@ int card_leviathan(int player, int card, event_t event)
 #undef DECL_TEST
 }
 
-int card_living_armor(int player, int card, event_t event)
-{
-  /* Living Armor	|4
-   * Artifact
-   * |T, Sacrifice ~: Put X +0/+1 counters on target creature, where X is that creature's converted mana cost. */
+int card_living_armor(int player, int card, event_t event){
 
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
+	/* Living Armor	|4
+	 * Artifact
+	 * |T, Sacrifice ~: Put X +0/+1 counters on target creature, where X is that creature's converted mana cost. */
 
-  if (event == EVENT_ACTIVATE)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    get_card_instance(player, card);
-  }
-  else
-  {
-    if ((1 < (uint32_t)(event - EVENT_RESOLVE_ACTIVATION)) && (event != EVENT_CLEANUP))
-    {
-      return 0;
-    }
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    instance = get_card_instance(player, card);
-    if ((event == EVENT_RESOLVE_ACTIVATION) && (result = valid_target(&td), result != 0))
-    {
-      result = get_cmc(instance->targets[0].player, instance->targets[0].card);
-      add_counters(player, card, instance->targets[0].player, instance->targets[0].card,
-                               COUNTER_P0_P1, result);
-    }
-  }
-  result = generic_activated_ability(player, card, event, 0xd, 0, 0, 0, 0, 0, 0, 0, &td,
-                                     "TARGET_CREATURE");
-  return result;
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( valid_target(&td) ){
+			add_counters(player, card, instance->targets[0].player, instance->targets[0].card, COUNTER_P0_P1,
+						 get_cmc(instance->targets[0].player, instance->targets[0].card));
+		}
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_SACRIFICE_ME|GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
 }
 
-int card_lurker(int player, int card, event_t event)
-{
-  /* CARD_ID_LURKER	342
-   * Lurker	|2|G
-   * Creature - Beast 2/3
-   * ~ can't be the target of spells unless it attacked or blocked this turn. */
+int card_lurker(int player, int card, event_t event){
+	/* CARD_ID_LURKER	342
+	Lurker	|2|G
+	Creature - Beast 2/3
+	~ can't be the target of spells unless it attacked or blocked this turn. */
 
-  int result;
-  card_instance_t *instance;
-  special_abilities2(player, card, event, SP_KEYWORD2_PROT_MISC);
-  if (event != EVENT_PROT_MISC)
-  {
-    if ((event == EVENT_DECLARE_ATTACKERS) && (current_turn == player))
-    {
-      instance = get_card_instance(player, card);
-      if ((instance->state & 4) == 0)
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      if ((1 - player != current_turn) || (event != EVENT_DECLARE_BLOCKERS))
-      {
-        if (event != EVENT_CLEANUP)
-        {
-          return 0;
-        }
-        instance = get_card_instance(player, card);
-        instance->targets[1].player = -1;
-        return 0;
-      }
-      instance = get_card_instance(player, card);
-      if (instance->blocking == 0xff)
-      {
-        return 0;
-      }
-    }
-    instance = get_card_instance(player, card);
-    instance->targets[1].player = 0x42;
-    return 0;
-  }
-  if (card != affected_card)
-  {
-    return 0;
-  }
-  if (player != affected_card_controller)
-  {
-    return 0;
-  }
-  instance = get_card_instance(player, card);
-  if (instance->targets[1].player == 0x42)
-  {
-    return 0;
-  }
-  if (((unsigned int)event_result >> 24 & 0xff) != '\x05')
-  {
-    return 0;
-  }
-  result = is_being_cast(attacking_card_controller, attacking_card);
-  if (result == 0)
-  {
-    return 0;
-  }
-  event_result = event_result | 1;
-  return 0;
+	special_abilities2(player, card, event, SP_KEYWORD2_PROT_MISC);
+
+	if( event == EVENT_PROT_MISC && affect_me(player, card) && get_card_instance(player, card)->targets[1].player != 66
+		&& BYTE3(event_result) == IPF_TARGET )
+	{
+		if( is_being_cast(attacking_card_controller, attacking_card) ){
+			event_result |= 1;
+		}
+	}
+
+	if( current_turn == player && event == EVENT_DECLARE_ATTACKERS ){
+		if( get_card_instance(player, card)->state & STATE_ATTACKING ){
+			get_card_instance(player, card)->targets[1].player = 66;
+		}
+	}
+
+	if( current_turn == 1-player && event == EVENT_DECLARE_BLOCKERS ){
+		if( get_card_instance(player, card)->blocking < 255 ){
+			get_card_instance(player, card)->targets[1].player = 66;
+		}
+	}
+
+	if( event == EVENT_CLEANUP ){
+		get_card_instance(player, card)->targets[1].player = -1;
+	}
+
+	return 0;
 }
 
 int card_mana_clash(int player, int card, event_t event){
-  /* Mana Clash |R
-   * 	  Sorcery
-   * 	  You and target opponent each flip a coin.
-   * 	  Mana Clash deals 1 damage to each player whose coin comes up tails.
-   * 	  Repeat this process until both players' coins come up heads on the same flip. */
+	/*
+	  Mana Clash |R
+	  Sorcery
+	  You and target opponent each flip a coin.
+	  ~ deals 1 damage to each player whose coin comes up tails.
+	  Repeat this process until both players' coins come up heads on the same flip.
+	*/
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2163,12 +2030,13 @@ int card_mana_clash(int player, int card, event_t event){
 }
 
 int card_mana_vortex(int player, int card, event_t event){
-  /* Mana Vortex |1|U|U
-   * Enchantment
-   * When you cast Mana Vortex, counter it unless you sacrifice a land.
-   * At the beginning of each player's upkeep, that player sacrifices a land.
-   * When there are no lands on the battlefield, sacrifice Mana Vortex. */
-
+	/*
+	Mana Vortex |1|U|U
+	Enchantment
+	When you cast ~, counter it unless you sacrifice a land.
+	At the beginning of each player's upkeep, that player sacrifices a land.
+	When there are no lands on the battlefield, sacrifice ~.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
@@ -2197,9 +2065,11 @@ int card_mana_vortex(int player, int card, event_t event){
 }
 
 int card_marsh_gas(int player, int card, event_t event){
-  /* Marsh Gas English |B
-   * 	  Instant
-   * 	  All creatures get -2/-0 until end of turn. */
+	/*
+	  Marsh Gas English |B
+	  Instant
+	  All creatures get -2/-0 until end of turn.
+	*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		pump_subtype_until_eot(player, card, ANYBODY, -1, -2, 0, 0, 0);
@@ -2215,10 +2085,11 @@ Creature - Goblin 1/1
 Swampwalk
 */
 int card_marsh_viper(int player, int card, event_t event){
-  /* Marsh Viper English |3|G
-   * 	  Creature - Snake 1/2
-   * 	  Whenever Marsh Viper deals damage to a player, that player gets two poison counters. (A player with ten or more poison counters loses the game.) */
-
+	/*
+	  Marsh Viper English |3|G
+	  Creature - Snake 1/2
+	  Whenever ~ deals damage to a player, that player gets two poison counters. (A player with ten or more poison counters loses the game.)
+	*/
 	int result = whenever_i_deal_damage_to_a_player(player, card, event, 0);
 	if( result ){
 		int times_damaged[2] = {BYTE0(result), BYTE1(result)};
@@ -2228,19 +2099,21 @@ int card_marsh_viper(int player, int card, event_t event){
 }
 
 int card_martyrs_cry(int player, int card, event_t event){
-  /* Martyr's Cry English |W|W
-   * 	  Sorcery
-   * 	  Exile all white creatures. For each creature exiled this way, its controller draws a card. */
+	/*
+	  Martyr's Cry English |W|W
+	  Sorcery
+	  Exile all white creatures. For each creature exiled this way, its controller draws a card.
+	*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
 
-		int amount = new_manipulate_all(player, card, player, &this_test, KILL_EXILE);
+		int amount = new_manipulate_all(player, card, player, &this_test, ACT_KILL_EXILE);
 		draw_cards(player, amount);
 
-		amount = new_manipulate_all(player, card, 1-player, &this_test, KILL_EXILE);
+		amount = new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_EXILE);
 		draw_cards(1-player, amount);
 
 		kill_card(player, card, KILL_DESTROY);
@@ -2276,77 +2149,84 @@ int maze_of_ith_effect(int player, int card, int t_player, int t_card){
 	return create_targetted_legacy_effect( player, card, &maze_of_ith_legacy, t_player, t_card);
 }
 
-int card_maze_of_ith(int player, int card, event_t event)
-{
-  /* CARD_ID_MAZE_OF_ITH	377
-   * Maze of Ith	""
-   * Land
-   * |T: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn. */
+int card_maze_of_ith(int player, int card, event_t event){
+	/* CARD_ID_MAZE_OF_ITH	377
+	Maze of Ith	""
+	Land
+	|T: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn. */
 
-  enum
-  {
-    CHOICE_MANA = 1,
-    CHOICE_ABILITY = 2
-  };
+	// Used externally
+	// original code : 00406100
+
+	if( ! IS_GAA_EVENT(event) ){
+		if( mana_colors_added[player] )
+			return mana_producer(player, card, event);
+		return 0;
+	}
+
+	if( event == EVENT_CAN_ACTIVATE && mana_colors_added[player] )
+		return mana_producer(player, card, event);
 
 
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
 
-  if (event == EVENT_CAN_ACTIVATE && mana_colors_added[player])
-    return mana_producer(player, card, event);
-  if (!IS_GAA_EVENT(event))
-    return mana_colors_added[player] ? mana_producer(player, card, event) : 0;
+	card_instance_t *instance = get_card_instance(player, card);
 
-  target_definition_t td;
-  default_target_definition(player, card, &td, TYPE_CREATURE);
-  td.required_state = TARGET_STATE_ATTACKING;
-  card_instance_t* instance = get_card_instance(player, card);
-  if (event == EVENT_ACTIVATE)
-  {
-    if (!mana_colors_added[player])
-    {
-      instance->info_slot = CHOICE_ABILITY;
-      return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET,
-                                       MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
-    }
-    if (!paying_mana() && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE,
-         GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(1), 0, &td, "TARGET_ATTACKING_CREATURE"))
-    {
-      instance->info_slot = CHOICE_ABILITY;
-      int choice = CHOICE_ABILITY;
-      if (ai_is_speculating != 1 && (player != AI || (trace_mode & 2)))
-        choice = DIALOG(player, card, event, DLG_RANDOM, "Get mana", 1, 1, "Use Ability", 1, 1);
-      if (!choice)
-      {
-        spell_fizzled = 1;
-        return 0;
-      }
-      if (choice == CHOICE_MANA)
-        mana_producer(player, card, event);
-      else if (choice == CHOICE_ABILITY)
-        generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET,
-                                  MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
-    }
-    else
-    {
-      instance->info_slot = CHOICE_MANA;
-      mana_producer(player, card, event);
-    }
-  }
-  else if (event == EVENT_RESOLVE_ACTIVATION && instance->info_slot == CHOICE_ABILITY && validate_target(player, card, &td, 0))
-  {
-    untap_card(instance->targets[0].player, instance->targets[0].card);
-    create_targetted_legacy_effect(player, instance->parent_card, maze_of_ith_legacy,
-                                  instance->targets[0].player, instance->targets[0].card);
-  }
-  return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET,
-                                   MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
+	enum{
+		CHOICE_MANA = 1,
+		CHOICE_ABILITY
+	};
+
+	if( event == EVENT_ACTIVATE ){
+		if( mana_colors_added[player] ){
+			int choice = CHOICE_MANA;
+			if( ! paying_mana() &&
+				generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST_X(1), 0, &td, "TARGET_ATTACKING_CREATURE") )
+			{
+				choice = CHOICE_ABILITY;
+			}
+			instance->info_slot = choice;
+			if( choice == CHOICE_ABILITY && ! IS_AI(player) ){
+				choice = DIALOG(player, card, event, DLG_RANDOM,
+								"Get mana", 1, 1,
+								"Use Ability", 1, 1);
+				if( ! choice ){
+					spell_fizzled = 1;
+					return 0;
+				}
+			}
+			if( choice == CHOICE_MANA ){
+				mana_producer(player, card, event);
+			}
+			if( choice == CHOICE_ABILITY ){
+				generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
+			}
+		}
+		else{
+			instance->info_slot = CHOICE_ABILITY;
+			return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
+		}
+	}
+
+	if(event == EVENT_RESOLVE_ACTIVATION ){
+		if( instance->info_slot == CHOICE_ABILITY ){//resolve activation effects
+			if( validate_target(player, card, &td, 0) ){
+				untap_card(instance->targets[0].player, instance->targets[0].card);
+				maze_of_ith_effect(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card);
+			}
+		}
+	}
+
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_ATTACKING_CREATURE");
 }
 
 int card_merfolk_assassin(int player, int card, event_t event){
-/* CARD_ID_MERFOLK_ASSASSIN	940
-Merfolk Assassin	|U|U
-Creature - Merfolk Assassin 1/2
-|T: Destroy target creature with |H2islandwalk. */
+	/* CARD_ID_MERFOLK_ASSASSIN	940
+	Merfolk Assassin	|U|U
+	Creature - Merfolk Assassin 1/2
+	|T: Destroy target creature with |H2islandwalk. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -2374,10 +2254,12 @@ Creature - Merfolk Assassin 1/2
 }
 
 int card_mind_bomb(int player, int card, event_t event){
-  /* Mind Bomb |U
-   * Sorcery
-   * Each player may discard up to three cards. Mind Bomb deals damage to each player equal to 3 minus the number of cards he or she
-   * 	discarded this way. */
+	/*
+	Mind Bomb |U
+	Sorcery
+	Each player may discard up to three cards. ~ deals damage to each player equal to 3 minus the number of cards he or she
+		discarded this way.
+	*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
@@ -2439,9 +2321,11 @@ int card_miracle_worker(int player, int card, event_t event){
 }
 
 int card_morale(int player, int card, event_t event){
-  /* Morale |1|W|W
-   * 	  Instant
-   * 	  Attacking creatures get +1/+1 until end of turn. */
+	/*
+	  Morale |1|W|W
+	  Instant
+	  Attacking creatures get +1/+1 until end of turn.
+	*/
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
@@ -2455,9 +2339,11 @@ int card_morale(int player, int card, event_t event){
 }
 
 int card_murk_dwellers(int player, int card, event_t event){
-  /* Murk Dwellers |3|B
-   * 	  Creature - Zombie 2/2
-   * 	  Whenever Murk Dwellers attacks and isn't blocked, it gets +2/+0 until end of combat. */
+	/*
+	  Murk Dwellers |3|B
+	  Creature - Zombie 2/2
+	  Whenever ~ attacks and isn't blocked, it gets +2/+0 until end of combat.
+	*/
 
 	if( ! is_humiliated(player, card, AL_TRIG) && event == EVENT_DECLARE_BLOCKERS && is_unblocked(player, card) ){
 		pump_until_eot(player, card, player, card, 2, 0);
@@ -2466,136 +2352,94 @@ int card_murk_dwellers(int player, int card, event_t event){
 	return 0;
 }
 
-int card_nameless_race(int player, int card, event_t event)
-{
-  /* Nameless Race	|3|B
-   * Creature * / *
-   * Trample
-   * As this creature enters, pay any amount of life. The amount you pay can't be more than the total number of white nontoken permanents your opponents control plus the total number of white cards in their graveyards.
-   * ~'s power and toughness are each equal to the life paid as it entered. */
+int card_nameless_race(int player, int card, event_t event){
+	/*
+	Nameless Race |3|B
+	Creature x/x
+	Trample
+	As ~ enters the battlefield, pay any amount of life. The amount you pay can't be more than the total number of white
+		nontoken permanents your opponents control plus the total number of white cards in their graveyards.
+	~'s power and toughness are each equal to the life paid as it entered the battlefield.
+	*/
+	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player > -1 && card > -1 ){
+		set_characteristic_pt(get_card_instance(player, card)->info_slot);
+	}
 
-  int life_payment;
-  int grave_count_or_choice;
-  card_instance_t *instance;
-  int life_margin;
-  char msg[100];
-  test_definition_t this_test;
-  if ((uint32_t)(event - EVENT_POWER) < 2)
-  {
-    if ((((card == affected_card) && (player == affected_card_controller)) && (-1 < player)) &&
-        (-1 < card))
-    {
-      instance = get_card_instance(player, card);
-      set_characteristic_pt(instance->info_slot);
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    add_state(player, card, 0x800000);
-    if (can_pay_life(player, 1) != 0)
-    {
-      default_test_definition(&this_test, 0x47);
-      this_test.type_flag = 3;
-      this_test.color = get_sleighted_color_test(player, card, 0x20);
-      life_payment = check_battlefield_for_special_card(player, card, 1 - player, 4, &this_test);
-      grave_count_or_choice = new_special_count_grave(1 - player, &this_test);
-      life_payment = life_payment + grave_count_or_choice;
-      if (life_payment != 0)
-      {
-        if ((ai_is_speculating == 1) || ((player == 1 && (((unsigned char)trace_mode & 2) == 0))))
-        {
-          if (life[player] - life_payment < 6)
-          {
-            grave_count_or_choice = 0;
-            life_margin = life[player] - (life_payment + -1);
-            if (life_margin < 7)
-            {
-              grave_count_or_choice = life_margin + -6;
-            }
-            life_payment = life_payment + -1 + grave_count_or_choice;
-          }
-        }
-        else
-        {
-          scnprintf(msg, 100, "Nameless Race: Pay how much life? (max %d)", life_payment);
-          grave_count_or_choice = choose_a_number(player, msg, life_payment);
-          if (grave_count_or_choice < life_payment)
-          {
-            life_payment = grave_count_or_choice;
-          }
-        }
-        lose_life(player, life_payment);
-        instance = get_card_instance(player, card);
-        instance->info_slot = life_payment;
-      }
-    }
-    remove_state(player, card, 0x800000);
-    return 0;
-  }
-  return 0;
+	if( event == EVENT_RESOLVE_SPELL ){
+		add_state(player, card, STATE_OUBLIETTED);
+		if( can_pay_life(player, 1) ){
+			test_definition_t this_test;
+			default_test_definition(&this_test, TYPE_PERMANENT);
+			this_test.type_flag = F1_NO_TOKEN;
+			this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
+
+			int max = check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_COUNT, &this_test);
+			max+=new_special_count_grave(1-player, &this_test);
+			if( max ){
+				int number = 0;
+				if( !IS_AI(player) ){
+					char msg[100];
+					scnprintf(msg, 100, "Nameless Race: Pay how much life? (max %d)", max);
+					number = choose_a_number(player, msg, max);
+					if( number > max ){
+						number = max;
+					}
+				}
+				else{
+					number = max;
+					while( life[player]-number < 6 ){
+							number--;
+					}
+				}
+				lose_life(player, number);
+				get_card_instance(player, card)->info_slot = number;
+			}
+		}
+		remove_state(player, card, STATE_OUBLIETTED);
+	}
+	return 0;
 }
 
-int card_necropolis(int player, int card, event_t event)
-{
-  /* Necropolis	|5
-   * Artifact Creature - Wall 0/1
-   * Defender
-   * Exile a creature card from your graveyard: Put X +0/+1 counters on ~, where X is the exiled card's converted mana cost. */
+int card_necropolis(int player, int card, event_t event){
 
-  card_instance_t *instance;
-  int grave_index_or_count;
-  int exiled_cmc;
-  test_definition_t test;
+	/* Necropolis	|5
+	 * Artifact Creature - Wall 0/1
+	 * Defender
+	 * Exile a creature card from your graveyard: Put X +0/+1 counters on ~, where X is the exiled card's converted mana cost. */
 
-  if ((event == EVENT_CAN_ACTIVATE) || (event == EVENT_ACTIVATE))
-  {
-    new_default_test_definition(&test, 2, "Select a creature card to exile.");
-    instance = get_card_instance(player, card);
-    if (event == EVENT_CAN_ACTIVATE)
-    {
-      if (generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, 0, 0, 0, 0, 0, 0, 0, NULL,
-                                    NULL) == 0)
-      {
-        return 0;
-      }
-      grave_index_or_count = count_graveyard_by_type(player, 2);
-      return (unsigned int)(grave_index_or_count != 0);
-    }
-    if (event == EVENT_ACTIVATE)
-    {
-      grave_index_or_count = new_select_a_card(player, player, 2, 0, 2, -1, &test);
-      if (grave_index_or_count == -1)
-      {
-        spell_fizzled = 1;
-        return 0;
-      }
-      generic_activated_ability(player, card, EVENT_ACTIVATE, 0, 0, 0, 0, 0, 0, 0, 0, NULL, NULL);
-      if (spell_fizzled == 1)
-      {
-        return 0;
-      }
-      exiled_cmc = get_cmc_by_internal_id(graveyard_ptr_mutable[player][grave_index_or_count]);
-      instance->info_slot = exiled_cmc;
-      rfg_card_from_grave(player, grave_index_or_count);
-      return 0;
-    }
-  }
-  else
-  {
-    if ((event != EVENT_RESOLVE_ACTIVATION) && (event != EVENT_CLEANUP))
-    {
-      return 0;
-    }
-    new_default_test_definition(&test, 2, "Select a creature card to exile.");
-    instance = get_card_instance(player, card);
-  }
-  if (event != EVENT_RESOLVE_ACTIVATION)
-  {
-    return 0;
-  }
-  add_counters(player, card, instance->parent_controller, instance->parent_card, COUNTER_P0_P1,
-               instance->info_slot);
-  return 0;
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card to exile.");
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_ACTIVATE ){
+		if( generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL) ){
+			return count_graveyard_by_type(player, TYPE_CREATURE) ? 1 : 0;
+		}
+	}
+
+	if( event == EVENT_ACTIVATE ){
+		int selected = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 0, AI_MAX_CMC, -1, &test);
+		if( selected == -1 ){
+			spell_fizzled = 1;
+			return 0;
+		}
+		generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL);
+		if( spell_fizzled != 1 ){
+			instance->info_slot = get_cmc_by_internal_id(get_grave(player)[selected]);
+			rfg_card_from_grave(player, selected);
+		}
+	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		add_counters(player, card, instance->parent_controller, instance->parent_card, COUNTER_P0_P1, instance->info_slot);
+	}
+
+	return 0;
 }
 
 int card_niall_silvain(int player, int card, event_t event){
@@ -2670,33 +2514,27 @@ int card_orc_general(int player, int card, event_t event){
 	return 0;
 }
 
-int card_people_of_the_woods(int player, int card, event_t event)
-{
-  /* People of the Woods	|G|G
-   * Creature - Human 1/ *
-   * ~'s toughness is equal to the number of Forests you control. */
+int card_people_of_the_woods(int player, int card, event_t event){
+	/*
+	  People of the Woods English |G|G
+	  Creature - Human 1/X
+	  ~'s toughness is equal to the number of Forests you control.
+	*/
+	if( event == EVENT_TOUGHNESS && affect_me(player, card) && player != -1){
+		set_characteristic_pt(count_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_FOREST)));
+	}
 
-  int result;
-  if ((((event == EVENT_TOUGHNESS) && (card == affected_card)) &&
-       (affected_card_controller == player)) &&
-      (player != -1))
-  {
-    result = get_hacked_subtype(player, card, 0x5001);
-    result = count_subtype(player, 1, result);
-    set_characteristic_pt(result);
-  }
-  return 0;
+	return 0;
 }
 
 int card_preacher(int player, int card, event_t event){
-  /* Preacher	|1|W|W
-   * Creature - Human Cleric 1/1
-   * You may choose not to untap ~ during your untap step.
-   * |T: Gain control of target creature of an opponent's choice that he or she controls for as long as ~ remains tapped. */
 
 	choose_to_untap(player, card, event);
 
-
+	/* Preacher	|1|W|W
+	 * Creature - Human Cleric 1/1
+	 * You may choose not to untap ~ during your untap step.
+	 * |T: Gain control of target creature of an opponent's choice that he or she controls for as long as ~ remains tapped. */
 
 	if (!IS_GAA_EVENT(event)){
 		return 0;
@@ -2712,7 +2550,7 @@ int card_preacher(int player, int card, event_t event){
 	if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td)){
 		card_instance_t* instance = get_card_instance(player, card);
 		gain_control_until_source_is_in_play_and_tapped(instance->parent_controller, instance->parent_card,
-														instance->targets[0].player, instance->targets[0].card, GCUS_SOURCE_IN_PLAY | GCUS_TAPPED);
+														instance->targets[0].player, instance->targets[0].card, GCUS_TAPPED | GCUS_SOURCE_IN_PLAY);
 	}
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td, "ASHNODS_BATTLEGEAR"); // "Select target creature you control."
@@ -2724,13 +2562,14 @@ Creature - Human Soldier 1/1
 First strike; banding
 */
 int card_psychic_allergy(int player, int card, event_t event){
-  /* Psychic Allergy |3|U|U
-   * Enchantment
-   * As Psychic Allergy enters the battlefield, choose a color.
-   * At the beginning of each opponent's upkeep, Psychic Allergy deals X damage to that player, where X is the number of nontoken permanents
-   * 	of the chosen color he or she controls.
-   * At the beginning of your upkeep, destroy Psychic Allergy unless you sacrifice two Islands. */
-
+	/*
+	Psychic Allergy |3|U|U
+	Enchantment
+	As ~ enters the battlefield, choose a color.
+	At the beginning of each opponent's upkeep, ~ deals X damage to that player, where X is the number of nontoken permanents
+		of the chosen color he or she controls.
+	At the beginning of your upkeep, destroy ~ unless you sacrifice two Islands.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		int clr = 0;
 		if( player != AI ){
@@ -2789,10 +2628,11 @@ int card_psychic_allergy(int player, int card, event_t event){
 }
 
 int card_rag_man(int player, int card, event_t event){
-  /* Rag Man English |2|B|B
-   * 	  Creature - Human Minion 2/1
-   * 	  {B}{B}{B}, {T}: Target opponent reveals his or her hand and discards a creature card at random. Activate this ability only during your turn. */
-
+	/*
+	  Rag Man English |2|B|B
+	  Creature - Human Minion 2/1
+	  {B}{B}{B}, {T}: Target opponent reveals his or her hand and discards a creature card at random. Activate this ability only during your turn.
+	*/
 	if (!IS_GAA_EVENT(event)){
 		return 0;
 	}
@@ -2835,11 +2675,11 @@ static const char *spell_is_targeting_me(int who_chooses, int player, int card, 
 }
 
 int card_reflecting_mirror(int player, int card, event_t event){
-/* CARD_ID_REFLECTING_MIRROR	354
-Reflecting Mirror	|4
-Artifact
-|X, |T: Change the target of target spell with a single target if that target is you.
-The new target must be a player. X is twice the converted mana cost of that spell. */
+	/* CARD_ID_REFLECTING_MIRROR	354
+	Reflecting Mirror	|4
+	Artifact
+	|X, |T: Change the target of target spell with a single target if that target is you.
+	The new target must be a player. X is twice the converted mana cost of that spell. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -2860,38 +2700,42 @@ The new target must be a player. X is twice the converted mana cost of that spel
 	}
 
 	if(event == EVENT_ACTIVATE ){
-        int cmc = 2 * get_cmc(card_on_stack_controller, card_on_stack);
-        if (!charge_mana_for_activated_ability(player, card, MANACOST_X(cmc))){ return 0; }
-        set_special_flags2(card_on_stack_controller, card_on_stack, 0x8000);
-        instance->targets[0].player = card_on_stack_controller;
-        instance->targets[0].card = card_on_stack;
-        instance->number_of_targets = 0;
-        card_instance_t* spell = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-        attacking_card_controller = player;
-        attacking_card = card;
-        call_card_function(instance->targets[0].player, instance->targets[0].card, EVENT_CHANGE_TARGET);
-        if (spell_fizzled != 1){
-            instance->targets[1] = spell->targets[9];
-            instance->number_of_targets = 2;
-            spell->targets[9].player = spell->targets[9].card = -1;
-            spell->number_of_targets = 1;
-        }
-        remove_special_flags2(instance->targets[0].player, instance->targets[0].card, 0x8000);
+		int cmc = 2*get_cmc(card_on_stack_controller, card_on_stack);
+		if( charge_mana_for_activated_ability(player, card, MANACOST_X(cmc)) ){
+			set_special_flags2(card_on_stack_controller, card_on_stack, SF2_REBOUND);
+			instance->number_of_targets = 0;
+			instance->targets[0].player = card_on_stack_controller;
+			instance->targets[0].card = card_on_stack;
+			card_instance_t *spell = get_card_instance(instance->targets[0].player, instance->targets[0].card);
+			attacking_card_controller = player;
+			attacking_card = card;
+			call_card_function(instance->targets[0].player, instance->targets[0].card, EVENT_CHANGE_TARGET);
+			if( spell_fizzled != 1 ){
+				instance->targets[1] = spell->targets[9];
+				instance->number_of_targets = 2;
+				spell->targets[9].player = -1;
+				spell->targets[9].card = -1;
+				spell->number_of_targets = 1;
+			}
+			remove_special_flags2(instance->targets[0].player, instance->targets[0].card, SF2_REBOUND);
+		}
 	}
 
 	if(event == EVENT_RESOLVE_ACTIVATION){
 		if( counterspell_validate(player, card, &td_spell, 0) ){
-			get_card_instance(instance->targets[0].player, instance->targets[0].card)->targets[0] = instance->targets[1];
+		card_instance_t *spell = get_card_instance(instance->targets[0].player, instance->targets[0].card);
+			spell->targets[0] = instance->targets[1];
 		}
 	}
 	return 0;
 }
 
 int card_riptide2(int player, int card, event_t event){
-  /* Riptide |U
-   * 	  Instant
-   * 	  Tap all blue creatures. */
-
+	/*
+	  Riptide |U
+	  Instant
+	  Tap all blue creatures.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
@@ -2954,12 +2798,13 @@ static int effect_runesword(int player, int card, event_t event)
 }
 
 int card_runesword(int player, int card, event_t event){
-  /* Runesword |6
-   * Artifact
-   * {3}, {T}: Target attacking creature gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, sacrifice Runesword.
-   * 	If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn.
-   * 	If a creature dealt damage by the targeted creature would die this turn, exile that creature instead. */
-
+	/*
+	Runesword |6
+	Artifact
+	{3}, {T}: Target attacking creature gets +2/+0 until end of turn. When that creature leaves the battlefield this turn, sacrifice ~.
+		If the creature deals damage to a creature this turn, the creature dealt damage can't be regenerated this turn.
+		If a creature dealt damage by the targeted creature would die this turn, exile that creature instead.
+	*/
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -2986,34 +2831,23 @@ int card_runesword(int player, int card, event_t event){
 }
 
 int card_safe_haven(int player, int card, event_t event){
-  /* Safe Haven	""
-   * Land
-   * |2, |T: Exile target creature you control.
-   * At the beginning of your upkeep, you may sacrifice this land. If you do, return each card exiled with this land to the battlefield under its owner's control. */
-
-  enum
-  {
-    CHOICE_MANA = 1,
-    CHOICE_ABILITY = 2
-  };
-
-/*
-Safe Haven
-Land
-{2}, {T}: Exile target creature you control.
-At the beginning of your upkeep, you may sacrifice Safe Haven. If you do, return each card exiled with Safe Haven to the battlefield
-	under its owner's control.
-*/
+	/*
+	Safe Haven
+	Land
+	{2}, {T}: Exile target creature you control.
+	At the beginning of your upkeep, you may sacrifice ~. If you do, return each card exiled with ~ to the battlefield
+		under its owner's control.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		play_land_sound_effect(player, card);
 	}
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !(is_humiliated(player, card, AL_TRIG)) ){
 		ai_modifier += (count_subtype(player, TYPE_LAND, -1)*12);
 	}
 
 	if( trigger_condition == TRIGGER_UPKEEP && affect_me(player, card) && current_turn == player &&
-		! check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) && !is_humiliated(player, card, AL_TRIG) )
+		! check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) && !(is_humiliated(player, card, AL_TRIG)) )
 	{
 		int mode = get_card_instance(player, card)->info_slot > 1 ? RESOLVE_TRIGGER_MANDATORY : 0;
 		int trig_mode = IS_AI(player) ? mode : RESOLVE_TRIGGER_OPTIONAL;
@@ -3037,14 +2871,16 @@ At the beginning of your upkeep, you may sacrifice Safe Haven. If you do, return
 		}
 	}
 
-	if (event == EVENT_COUNT_MANA && mana_colors_added[player] && !is_tapped(player, card) &&
-        !is_animated_and_sick(player, card) && can_produce_mana(player, card)){
-        declare_mana_available_maybe_hex(player, mana_colors_added[player], 1);
-        return 0;
-    }
-    if (!IS_GAA_EVENT(event)){
-        return mana_colors_added[player] ? mana_producer(player, card, event) : 0;
-    }
+	if( event == EVENT_COUNT_MANA && mana_colors_added[player] && CAN_TAP_FOR_MANA(player, card) ){
+		declare_mana_available_maybe_hex(player, mana_colors_added[player], 1);
+		return 0;
+	}
+
+	if( ! IS_GAA_EVENT(event) ){
+		if( mana_colors_added[player] )
+			return mana_producer(player, card, event);
+		return 0;
+	}
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
@@ -3057,53 +2893,76 @@ At the beginning of your upkeep, you may sacrifice Safe Haven. If you do, return
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-        if (mana_colors_added[player]){ return mana_producer(player, card, event); }
-		if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE") ){
-			if( player == HUMAN ){
-				return 1;
-			}
-			else{
-				if( land_can_be_played & LCBP_REGENERATION ){
-					return 0x63;
+
+		if( mana_colors_added[player] ){
+			return mana_producer(player, card, event);
+		}
+
+		else{
+			if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE") ){
+				if( player == HUMAN ){
+					return 1;
+				}
+				else{
+					if( land_can_be_played & LCBP_REGENERATION ){
+						return 0x63;
+					}
 				}
 			}
 		}
 	}
 
-	if (event == EVENT_ACTIVATE){
-        if (!mana_colors_added[player]){
-            instance->info_slot = CHOICE_ABILITY;
-            return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
-        }
-        if (paying_mana() || !generic_activated_ability(player, card, EVENT_ACTIVATE,
-                GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(3), 0, &td, "TARGET_CREATURE")){
-            instance->info_slot = CHOICE_MANA;
-            mana_producer(player, card, event);
-            return 0;
-        }
-        instance->info_slot = CHOICE_ABILITY;
-        int choice = IS_AI(player) ? CHOICE_ABILITY : DIALOG(player, card, event, DLG_RANDOM,
-            "Get mana", 1, 1, "Use Ability", 1, 1);
-        if (!choice){ spell_fizzled = 1; return 0; }
-        if (choice == CHOICE_MANA){ mana_producer(player, card, event); }
-        else if (choice == CHOICE_ABILITY){
-            generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
-        }
-        return 0;
-    }
+	enum{
+		CHOICE_MANA = 1,
+		CHOICE_ABILITY
+	};
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == CHOICE_ABILITY && valid_target(&td) ){
-			if( player == AI ){
-				regenerate_target(instance->targets[0].player, instance->targets[0].card);
+	if( event == EVENT_ACTIVATE ){
+		if( mana_colors_added[player] ){
+			int choice = CHOICE_MANA;
+			if( ! paying_mana() &&
+				generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(3), 0, &td, "TARGET_CREATURE") )
+			{
+				choice = CHOICE_ABILITY;
 			}
-			create_card_name_legacy(instance->parent_controller, instance->parent_card,
-									get_id(instance->targets[0].player, instance->targets[0].card));
-			exile_card_and_remember_it_on_exiledby(instance->parent_controller, instance->parent_card,
-													instance->targets[0].player, instance->targets[0].card);
-			get_card_instance(instance->parent_controller, instance->parent_card)->info_slot++;
+			instance->info_slot = choice;
+			if( choice == CHOICE_ABILITY && ! IS_AI(player) ){
+				choice = DIALOG(player, card, event, DLG_RANDOM,
+								"Get mana", 1, 1,
+								"Use Ability", 1, 1);
+				if( ! choice ){
+					spell_fizzled = 1;
+					return 0;
+				}
+			}
+			if( choice == CHOICE_MANA ){
+				mana_producer(player, card, event);
+			}
+			if( choice == CHOICE_ABILITY ){
+				generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
+			}
+		}
+		else{
+			instance->info_slot = CHOICE_ABILITY;
+			return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_X(2), 0, &td, "TARGET_CREATURE");
 		}
 	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( instance->info_slot == CHOICE_ABILITY ){
+			if( valid_target(&td) ){
+				if( player == AI ){
+					regenerate_target(instance->targets[0].player, instance->targets[0].card);
+				}
+				create_card_name_legacy(instance->parent_controller, instance->parent_card,
+										get_id(instance->targets[0].player, instance->targets[0].card));
+				exile_card_and_remember_it_on_exiledby(instance->parent_controller, instance->parent_card,
+														instance->targets[0].player, instance->targets[0].card);
+				get_card_instance(instance->parent_controller, instance->parent_card)->info_slot++;
+			}
+		}
+	}
+
 	return 0;
 }
 
@@ -3159,10 +3018,10 @@ static int effect_scarecrow(int player, int card, event_t event){
 }
 
 int card_scarecrow(int player, int card, event_t event){
-/* CARD_ID_SCARECROW	358
-Scarecrow	|5
-Artifact Creature - Scarecrow 2/2
-|6, |T: Prevent all damage that would be dealt to you this turn by creatures with flying. */
+	/* CARD_ID_SCARECROW	358
+	Scarecrow	|5
+	Artifact Creature - Scarecrow 2/2
+	|6, |T: Prevent all damage that would be dealt to you this turn by creatures with flying. */
 
 	if( event == EVENT_ACTIVATE ){
 		if( current_turn == 1-player ){
@@ -3185,11 +3044,11 @@ Artifact Creature - Scarecrow 2/2
 }
 
 int card_scarwood_bandits(int player, int card, event_t event){
-/* CARD_ID_SCARWOOD_BANDITS	945
-Scarwood Bandits	|2|G|G
-Creature - Human Rogue 2/2
-|H2Forestwalk (This creature can't be blocked as long as defending player controls |Ha Forest.)
-|2|G, |T: Unless an opponent pays |2, gain control of target artifact for as long as ~ remains on the battlefield. */
+	/* CARD_ID_SCARWOOD_BANDITS	945
+	Scarwood Bandits	|2|G|G
+	Creature - Human Rogue 2/2
+	|H2Forestwalk (This creature can't be blocked as long as defending player controls |Ha Forest.)
+	|2|G, |T: Unless an opponent pays |2, gain control of target artifact for as long as ~ remains on the battlefield. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -3225,11 +3084,11 @@ Scarwood Goblins |R|G --> vanilla
 Creature - Goblin 2/2
 */
 int card_scarwood_hag(int player, int card, event_t event){
-/* CARD_ID_SCARWOOD_HAG	322
-Scarwood Hag	|1|G
-Creature - Hag 1/1
-|G|G|G|G, |T: Target creature gains |H2forestwalk until end of turn. (It can't be blocked as long as defending player controls |Ha Forest.)
-|T: Target creature loses |H2forestwalk until end of turn. */
+	/* CARD_ID_SCARWOOD_HAG	322
+	Scarwood Hag	|1|G
+	Creature - Hag 1/1
+	|G|G|G|G, |T: Target creature gains |H2forestwalk until end of turn. (It can't be blocked as long as defending player controls |Ha Forest.)
+	|T: Target creature loses |H2forestwalk until end of turn. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -3293,9 +3152,11 @@ Creature - Hag 1/1
 
 int card_scavenger_folk(int player, int card, event_t event)
 {
-  /* Scavenger Folk |G
-   * 	  Creature - Human 1/1
-   * 	  {G}, {T}, Sacrifice Scavenger Folk: Destroy target artifact. */
+	/*
+	  Scavenger Folk |G
+	  Creature - Human 1/1
+	  {G}, {T}, Sacrifice ~: Destroy target artifact.
+	*/
 
 	if (!IS_GAA_EVENT(event) ){
 		return 0;
@@ -3315,11 +3176,11 @@ int card_scavenger_folk(int player, int card, event_t event)
 }
 
 int card_season_of_the_witch(int player, int card, event_t event){
-/* CARD_ID_SEASON_OF_THE_WITCH	359
-Season of the Witch	|B|B|B
-Enchantment
-At the beginning of your upkeep, sacrifice ~ unless you pay 2 life.
-At the beginning of the end step, destroy all untapped creatures that didn't attack this turn, except for creatures that couldn't attack. */
+	/* CARD_ID_SEASON_OF_THE_WITCH	359
+	Season of the Witch	|B|B|B
+	Enchantment
+	At the beginning of your upkeep, sacrifice ~ unless you pay 2 life.
+	At the beginning of the end step, destroy all untapped creatures that didn't attack this turn, except for creatures that couldn't attack. */
 
 	upkeep_trigger_ability(player, card, event, player);
 
@@ -3394,10 +3255,10 @@ At the beginning of the end step, destroy all untapped creatures that didn't att
  * |T: Add |R to your mana pool. */
 
 int card_skull_of_orm(int player, int card, event_t event){
-/* CARD_ID_SKULL_OF_ORM	361
-Skull of Orm	|3
-Artifact
-|5, |T: Return target enchantment card from your graveyard to your hand. */
+	/* CARD_ID_SKULL_OF_ORM	361
+	Skull of Orm	|3
+	Artifact
+	|5, |T: Return target enchantment card from your graveyard to your hand. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -3430,143 +3291,107 @@ static void give_first_strike(intptr_t player, intptr_t card, int t_player, int 
 	pump_ability_until_eot(player, card, t_player, t_card, 0, 0, KEYWORD_FIRST_STRIKE, 0);
 }
 
-int card_spitting_slug(int player, int card, event_t event)
-{
-  /* Spitting Slug	|1|G|G
-   * Creature - Slug 2/4
-   * Whenever this creature blocks or becomes blocked, you may pay |1|G. If you do, this creature gains first strike until end of turn. Otherwise, each creature blocking or blocked by this creature gains first strike until end of turn. */
+int card_spitting_slug(int player, int card, event_t event){
+	/*
+	Spitting Slug |1|G|G
+	Creature - Slug 2/4
+	Whenever ~ blocks or becomes blocked, you may pay {1}{G}. If you do, ~ gains first strike until end of turn.
+		Otherwise, each creature blocking or blocked by ~ gains first strike until end of turn.
+	*/
 
-  int result;
-  card_instance_t *instance;
-  if (event == EVENT_CHECK_ABILITIES)
-  {
-    if (card != affected_card)
-    {
-      return 0;
-    }
-    if (player != affected_card_controller)
-    {
-      return 0;
-    }
-    result = has_mana_multi(player, 1, 0, 0, 1, 0, 0);
-    if (result == 0)
-    {
-      return 0;
-    }
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result != 0)
-    {
-      return 0;
-    }
-    check_abilities_keywords = check_abilities_keywords | 0x100;
-    return 0;
-  }
-  if (event != EVENT_DECLARE_BLOCKERS)
-  {
-    return 0;
-  }
-  result = is_humiliated(player, card, AL_TRIG);
-  if (result != 0)
-  {
-    return 0;
-  }
-  instance = get_card_instance(player, card);
-  bool attacker_blocked = false;
-  if (current_turn == player)
-  {
-    if ((instance->state & 4) == 0)
-    {
-      return 0;
-    }
-    result = is_unblocked(player, card);
-    if (result == 0)
-      attacker_blocked = true;
-    else if (current_turn == player)
-    {
-      return 0;
-    }
-  }
-  if (!attacker_blocked && (instance->state & 8) == 0)
-  {
-    return 0;
-  }
-  result = has_mana_multi(player, 1, 0, 0, 1, 0, 0);
-  if ((result == 0) || (charge_mana_multi(player, 1, 0, 0, 1, 0, 0), spell_fizzled == 1))
-  {
-    result = current_turn;
-    if ((current_turn == player) && (result = player, (instance->state & 4) != 0))
-    {
-      for_each_creature_blocking_me(player, card, give_first_strike, player, card);
-      result = current_turn;
-    }
-    if ((1 - result == player) && ((instance->state & 8) != 0))
-    {
-      for_each_creature_blocked_by_me(player, card, give_first_strike, player, card);
-    }
-  }
-  else
-  {
-    pump_ability_until_eot(player, card, player, card, 0, 0, 0x100, 0);
-  }
-  return 0;
+	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && has_mana_multi(player, MANACOST_XG(1, 1)) && !is_humiliated(player, card, AL_STATIC) )
+		check_abilities_keywords |= KEYWORD_FIRST_STRIKE;
+
+	if( event == EVENT_DECLARE_BLOCKERS && ! is_humiliated(player, card, AL_TRIG) ){
+		card_instance_t* instance = get_card_instance(player, card);
+
+		if( (current_turn == player && (instance->state & STATE_ATTACKING) && ! is_unblocked(player, card)) ||
+			(current_turn != player && (instance->state & STATE_BLOCKING) ) )
+		{
+			if( has_mana_multi(player, MANACOST_XG(1, 1)) ){
+				charge_mana_multi(player, MANACOST_XG(1, 1));
+				if( spell_fizzled != 1 ){
+					pump_ability_until_eot(player, card, player, card, 0, 0, KEYWORD_FIRST_STRIKE, 0);
+				}
+				else{
+					if (player == current_turn && (instance->state & STATE_ATTACKING) ){
+						for_each_creature_blocking_me(player, card, give_first_strike, player, card);
+					}
+					if (player == 1-current_turn && (instance->state & STATE_BLOCKING)){
+						for_each_creature_blocked_by_me(player, card, give_first_strike, player, card);
+					}
+				}
+			}
+			else{
+				if (player == current_turn && (instance->state & STATE_ATTACKING) ){
+					for_each_creature_blocking_me(player, card, give_first_strike, player, card);
+				}
+				if (player == 1-current_turn && (instance->state & STATE_BLOCKING)){
+					for_each_creature_blocked_by_me(player, card, give_first_strike, player, card);
+				}
+			}
+		}
+
+	}
+
+	return 0;
 }
 
 /*
 Squire English |1|W --> VANILLAAAAAA !
 Creature - Human Soldier 1/2
 */
-int card_standing_stones(int player, int card, event_t event)
-{
-  /* CARD_ID_STANDING_STONES	362
-Standing Stones	|3
-Artifact
-|1, |T, Pay 1 life: Add one mana of any color to your mana pool. */
+int card_standing_stones(int player, int card, event_t event){
+	/* CARD_ID_STANDING_STONES	362
+	Standing Stones	|3
+	Artifact
+	|1, |T, Pay 1 life: Add one mana of any color to your mana pool. */
 
-if (event == EVENT_COUNT_MANA)
-  {
-    if (affect_me(player, card) && !is_tapped(player, card) && !is_animated_and_sick(player, card) &&
-        can_produce_mana(player, card) && can_pay_life(player, 1) &&
-        has_mana_for_activated_ability(player, card, MANACOST_X(1)))
-    {
-      declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 1);
-      declare_mana_available(player, COLOR_COLORLESS, -1);
-    }
-  }
-  else if (event == EVENT_CAN_ACTIVATE)
-  {
-    if (!is_tapped(player, card) && !is_animated_and_sick(player, card) && can_produce_mana(player, card) &&
-        has_mana_for_activated_ability(player, card, MANACOST_X(1)) &&
-        get_card_instance(player, card)->targets[1].player != 1 && can_pay_life(player, 1))
-      return 1;
-  }
-  else if (event == EVENT_ACTIVATE)
-  {
-    if (life[player] < 6)
-      ai_modifier -= 25;
-    card_instance_t* instance = get_card_instance(player, card);
-    color_t color = choose_mana_all_one_color(player, COLOR_TEST_ANY_COLORED, 1, "What kind of mana?", COLOR_TEST_COLORLESS);
-    if ((int)color == -1)
-    {
-      spell_fizzled = 1;
-      return 0;
-    }
-    instance->targets[1].player = 1;
-    charge_mana_for_activated_ability(player, card, MANACOST_X(1));
-    instance->targets[1].player = 0;
-    if (spell_fizzled != 1)
-    {
-      produce_mana_tapped(player, card, color, 1);
-      lose_life(player, 1);
-    }
-  }
-  return 0;
+	if (event == EVENT_COUNT_MANA && affect_me(player, card) && CAN_TAP_FOR_MANA(player, card) && can_pay_life(player, 1)){
+		if(	has_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
+			declare_mana_available_hex(player, COLOR_TEST_ANY_COLORED, 1);
+			declare_mana_available(player, COLOR_COLORLESS, -1); // it seems to work fine in most cases
+		}
+	}
+
+	if( event == EVENT_CAN_ACTIVATE ){
+		if( CAN_TAP_FOR_MANA(player, card) && has_mana_for_activated_ability(player, card, MANACOST_X(1)) && get_card_instance(player, card)->targets[1].player != 1
+			&& can_pay_life(player, 1) )
+		{
+			return 1;
+		}
+	}
+    // this way AI uses it for all colors correctly even in upkeep. if you change it make sure AI uses the card tapping lands without other activate abilities.
+	if( event == EVENT_ACTIVATE ){
+		if( life[player] < 6 ){
+			ai_modifier -= 25;
+		}
+		card_instance_t* instance = get_card_instance(player, card);
+		int choice = choose_mana_all_one_color(player, COLOR_TEST_ANY_COLORED, 1, "What kind of mana?", COLOR_TEST_COLORLESS);
+		if (choice == -1){
+			cancel = 1;
+			return 0;
+		}
+		instance->targets[1].player = 1;
+		charge_mana_for_activated_ability(player, card, MANACOST_X(1));
+		instance->targets[1].player = 0;
+		if (cancel == 1){
+			return 0;
+		}
+		color_t color = choice;
+		produce_mana_tapped(player, card, color, 1);
+		lose_life(player, 1);
+	}
+
+	return 0;
 }
 
 int card_stone_calendar(int player, int card, event_t event){
-  /* Stone Calendar |5
-   * 	  Artifact
-   * 	  Spells you cast cost up to {1} less to cast. */
-
+	/*
+	  Stone Calendar |5
+	  Artifact
+	  Spells you cast cost up to {1} less to cast.
+	*/
 	if( ! is_humiliated(player, card, AL_STATIC) && event == EVENT_MODIFY_COST_GLOBAL && affected_card_controller == player ){
 		COST_COLORLESS--;
 	}
@@ -3575,11 +3400,12 @@ int card_stone_calendar(int player, int card, event_t event){
 }
 
 int card_sunken_city(int player, int card, event_t event){
-  /* Sunken City |U|U
-   * 	  Enchantment
-   * 	  At the beginning of your upkeep, sacrifice Sunken City unless you pay {U}{U}.
-   * 	  Blue creatures get +1/+1. */
-
+	/*
+	  Sunken City |U|U
+	  Enchantment
+	  At the beginning of your upkeep, sacrifice ~ unless you pay {U}{U}.
+	  Blue creatures get +1/+1.
+	*/
 	basic_upkeep(player, card, event, MANACOST_U(2));
 
 	boost_creature_by_color(player, card, event, get_sleighted_color_test(player, card, COLOR_TEST_BLUE), 1, 1, 0, 0);
@@ -3589,15 +3415,13 @@ int card_sunken_city(int player, int card, event_t event){
 
 int card_tangle_kelp(int player, int card, event_t event)
 {
-  /* CARD_ID_TANGLE_KELP	949
-   * Tangle Kelp	|U
-   * Enchantment - Aura
-   * Enchant creature
-   * When ~ enters the battlefield, tap enchanted creature.
-   * Enchanted creature doesn't untap during its controller's untap step if it attacked during its controller's last turn. */
-
-  // 0x40f3f0
-
+	// 0x40f3f0
+	/* CARD_ID_TANGLE_KELP	949
+	Tangle Kelp	|U
+	Enchantment - Aura
+	Enchant creature
+	When ~ enters the battlefield, tap enchanted creature.
+	Enchanted creature doesn't untap during its controller's untap step if it attacked during its controller's last turn. */
 
 	if( event == EVENT_CLEANUP && affect_me(player, card) ){
 		card_instance_t* instance = get_card_instance(player, card);
@@ -3609,7 +3433,7 @@ int card_tangle_kelp(int player, int card, event_t event)
 	}
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-	if (event == EVENT_ETB ){
+	if (event == EVENT_ETB_ABILITY){
 		card_instance_t* instance = get_card_instance(player, card);
 		tap_card(instance->damage_target_player, instance->damage_target_card);
 	}
@@ -3619,18 +3443,18 @@ int card_tangle_kelp(int player, int card, event_t event)
 		does_not_untap(instance->damage_target_player, instance->damage_target_card, event);
 	}
 
-	if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){ return 0; }
+	if( ! IS_AURA_EVENT(player, card, event) ){
+		return 0;
+	}
 
 	return disabling_aura(player, card, event);
 }
 
 int card_the_fallen(int player, int card, event_t event){
-  /* The Fallen	|1|B|B|B	0x2002073
-   * Creature - Zombie 2/3
-   * At the beginning of your upkeep, ~ deals 1 damage to each opponent and planeswalker it has dealt damage to this game. */
-
 	// !!!DOM: each opponent it has dealt damage to this game=>each opponent or planeswalker it has dealt damage to this game
-
+	/* The Fallen	|1|B|B|B	0x2002073
+	 * Creature - Zombie 2/3
+	 * At the beginning of your upkeep, ~ deals 1 damage to each opponent and planeswalker it has dealt damage to this game. */
 	if( event == EVENT_DEAL_DAMAGE ){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( ! BYTE0(instance->info_slot) && ! BYTE1(instance->info_slot) ){
@@ -3672,15 +3496,16 @@ int card_the_fallen(int player, int card, event_t event){
 }
 
 int card_tivadars_crusade(int player, int card, event_t event){
-  /* Tivadar's Crusade |1|W|W
-   * 	  Sorcery
-   * 	  Destroy all Goblins. */
-
+	/*
+	  Tivadar's Crusade |1|W|W
+	  Sorcery
+	  Destroy all Goblins.
+	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_PERMANENT);
 		this_test.subtype = SUBTYPE_GOBLIN;
-		new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -3689,13 +3514,11 @@ int card_tivadars_crusade(int player, int card, event_t event){
 
 int card_tormods_crypt(int player, int card, event_t event)
 {
+  // 0x40c080
+
   /* Tormod's Crypt	|0
    * Artifact
    * |T, Sacrifice ~: Exile all cards from target player's graveyard. */
-
-  // 0x40c080
-
-
 
   if (!IS_GAA_EVENT(event))
 	return 0;
@@ -3749,10 +3572,10 @@ static int effect_tower_of_coireall(int player, int card, event_t event){
 }
 
 int card_tower_of_coireall(int player, int card, event_t event){
-/* CARD_ID_TOWER_OF_COIREALL	379
-Tower of Coireall	|2
-Artifact
-|T: Target creature can't be blocked by Walls this turn. */
+	/* CARD_ID_TOWER_OF_COIREALL	379
+	Tower of Coireall	|2
+	Artifact
+	|T: Target creature can't be blocked by Walls this turn. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -3774,9 +3597,11 @@ Artifact
 }
 
 int card_tracker2(int player, int card, event_t event){
-  /* Tracker |2|G
-   * 	  Creature - Human 2/2
-   * 	  {G}{G}, {T}: Tracker deals damage equal to its power to target creature. That creature deals damage equal to its power to Tracker. */
+	/*
+	  Tracker |2|G
+	  Creature - Human 2/2
+	  {G}{G}, {T}: ~ deals damage equal to its power to target creature. That creature deals damage equal to its power to ~.
+	*/
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -3804,41 +3629,26 @@ int card_tracker2(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST_G(2), 0, &td, "TARGET_CREATURE");
 }
 
-int card_uncle_istvan(int player, int card, event_t event)
-{
-  /* Uncle Istvan	|1|B|B|B
-   * Creature - Human 1/3
-   * Prevent all damage that would be dealt to this creature by creatures. */
+int card_uncle_istvan(int player, int card, event_t event){
+	/*
+	  Uncle Istvan |1|B|B|B
+	  Creature - Human 1/3
+	  Prevent all damage that would be dealt to ~ by creatures.
+	*/
+	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_phase <= PHASE_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_STATIC) ){
+		check_abilities_toughness += 16383;
+	}
 
-  int result;
-  card_instance_t *instance;
-  if (event != EVENT_CHECK_ABILITIES)
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if ((event == EVENT_PREVENT_DAMAGE) && (result == 0))
-    {
-      instance = get_card_instance(affected_card_controller, affected_card);
-      if ((((instance->internal_card_id == damage_card) &&
-            ((instance->damage_target_player == player &&
-              (instance->damage_target_card == card)))) &&
-           (0 < instance->info_slot)) &&
-          ((instance->targets[3].player & 2) != 0))
-      {
-        prevent_damage(affected_card_controller, affected_card, -1);
-      }
-    }
-    return 0;
-  }
-  if (((card == affected_card) && (player == affected_card_controller)) && (current_phase < 0x18))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      check_abilities_toughness = check_abilities_toughness + 0x3fff;
-    }
-  }
-  is_humiliated(player, card, AL_STATIC);
-  return 0;
+	if( ! is_humiliated(player, card, AL_STATIC) && event == EVENT_PREVENT_DAMAGE ){
+		card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
+		if( damage->internal_card_id == damage_card && damage->damage_target_player == player &&
+			damage->damage_target_card == card && damage->info_slot > 0 && (damage->targets[3].player & TYPE_CREATURE) )
+		{
+			prevent_damage(affected_card_controller, affected_card, -1);
+		}
+	}
+
+	return 0;
 }
 
 static void destroy_nonwall_at_end_of_combat(intptr_t player, intptr_t card, int t_player, int t_card)
@@ -3849,11 +3659,11 @@ static void destroy_nonwall_at_end_of_combat(intptr_t player, intptr_t card, int
 
 int card_venom(int player, int card, event_t event)
 {
-/* CARD_ID_VENOM	383
-Venom	|1|G|G
-Enchantment - Aura
-Enchant creature
-Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat. */
+	/* CARD_ID_VENOM	383
+	Venom	|1|G|G
+	Enchantment - Aura
+	Enchant creature
+	Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, destroy the other creature at end of combat. */
 
   // 0x4ca760
   card_instance_t* instance = get_card_instance(player, card);
@@ -3866,26 +3676,28 @@ Whenever enchanted creature blocks or becomes blocked by a non-Wall creature, de
 
 	  if (event == EVENT_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_TRIG))
 		{
-		  if (p == current_turn && is_attacking(p, c) && !is_unblocked(p, c) )
+		  if (p == current_turn && is_attacking(p, c) && ! is_unblocked(p, c))
 			for_each_creature_blocking_me(p, c, destroy_nonwall_at_end_of_combat, player, card);
 
-		  if (p == 1-current_turn &&  blocking(p, c, event) )
+		  if (p == 1-current_turn && blocking(p, c, event) )
 			for_each_creature_blocked_by_me(p, c, destroy_nonwall_at_end_of_combat, player, card);
 		}
 	}
 
-  if (!IS_AURA_EVENT(player, card, event) && event != EVENT_STATIC_EFFECTS){ return 0; }
+	if( ! IS_AURA_EVENT(player, card, event) ){
+		return 0;
+	}
 
   return vanilla_aura(player, card, event, player);
 }
 
 int card_wand_of_ith(int player, int card, event_t event)
 {
- /* Wand of Ith	|4
-  * Artifact
-  * |3, |T: Target player reveals a card at random from his or her hand. If it's a land card, that player discards it unless he or she
-  * 	pays 1 life. If it isn't a land card, the player discards it unless he or she pays life equal to its converted mana cost.
-  *		Activate this ability only during your turn. */
+	 /* Wand of Ith	|4
+	  * Artifact
+	  * |3, |T: Target player reveals a card at random from his or her hand. If it's a land card, that player discards it unless he or she
+	  * 	pays 1 life. If it isn't a land card, the player discards it unless he or she pays life equal to its converted mana cost.
+	  *		Activate this ability only during your turn. */
 
   if (!IS_GAA_EVENT(event))
 	return 0;
@@ -3935,40 +3747,38 @@ int card_wand_of_ith(int player, int card, event_t event)
 									&td, "TARGET_PLAYER");
 }
 
-int war_barge_legacy(int player, int card, event_t event)
-{
+int war_barge_legacy(int player, int card, event_t event){
 
-  if (get_card_instance(player, card)->damage_target_player > -1)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
+	if( get_card_instance(player, card)->damage_target_player > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
 
-    int p = instance->damage_target_player;
-    int c = instance->damage_target_card;
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
 
-    int wb_p = instance->targets[0].player;
-    int wb_c = instance->targets[0].card;
+		int wb_p = instance->targets[0].player;
+		int wb_c = instance->targets[0].card;
 
-    other_leaves_play(player, card, wb_p, wb_c, event, 0, 0);
-    if (event == EVENT_LEAVES_PLAY_ABILITY)
-    {
-      kill_card(p, c, KILL_BURY);
-    }
-  }
+		other_leaves_play(player, card, wb_p, wb_c, event, 0, 0);
 
-  if (event == EVENT_CLEANUP)
-  {
-    kill_card(player, card, KILL_EXILE);
-  }
+		if( event == EVENT_LEAVES_PLAY_ABILITY ){
+			kill_card(p, c, KILL_BURY);
+		}
+	}
 
-  return 0;
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+
+	return 0;
 }
 
 int card_war_barge(int player, int card, event_t event){
-  /* War Barge |4
-   * 	  Artifact
-   * 	  {3}: Target creature gains islandwalk until end of turn.
-   * 	  When War Barge leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated. */
-
+	/*
+	  War Barge |4
+	  Artifact
+	  {3}: Target creature gains islandwalk until end of turn.
+	  When ~ leaves the battlefield this turn, destroy that creature. A creature destroyed this way can't be regenerated.
+	*/
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -3997,10 +3807,11 @@ int card_war_barge(int player, int card, event_t event){
 }
 
 int card_water_wurm(int player, int card, event_t event){
-  /* Water Wurm |U
-   * 	  Creature - Wurm 1/1
-   * 	  Water Wurm gets +0/+1 as long as an opponent controls an Island. */
-
+	/*
+	  Water Wurm |U
+	  Creature - Wurm 1/1
+	  ~ gets +0/+1 as long as an opponent controls an Island.
+	*/
 	if( ! is_humiliated(player, card, AL_STATIC) && event == EVENT_TOUGHNESS && affect_me(player, card) ){
 		if( check_battlefield_for_subtype(1-player, TYPE_LAND, SUBTYPE_ISLAND) ){
 			event_result++;
@@ -4010,50 +3821,46 @@ int card_water_wurm(int player, int card, event_t event){
 	return 0;
 }
 
-static int whippoorwill_legacy(int player, int card, event_t event)
-{
+static int whippoorwill_legacy(int player, int card, event_t event){
 
-  if (get_card_instance(player, card)->damage_target_player > -1)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
+	if( get_card_instance(player, card)->damage_target_player > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
 
-    int t_player = instance->damage_target_player;
-    int t_card = instance->damage_target_card;
+		int t_player = instance->damage_target_player;
+		int t_card = instance->damage_target_card;
     if ((event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY))
     {
       card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
-      if (damage_card == source->internal_card_id && source->damage_target_player == t_player &&
-          source->damage_target_card == t_card)
-      {
-        state_untargettable(affected_card_controller, affected_card, 1);
-      }
-    }
-    if (event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(t_player, t_card))
-    {
-      card_instance_t *this = get_card_instance(t_player, t_card);
-      if (this->kill_code > 0 && this->kill_code < KILL_EXILE)
-      {
-        this->kill_code = KILL_EXILE;
-      }
-    }
-  }
+			if( damage_card == source->internal_card_id &&
+				source->damage_target_player == t_player && source->damage_target_card == t_card )
+			{
+				state_untargettable(affected_card_controller, affected_card, 1);
+			}
+		}
+		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(t_player, t_card) ){
+			card_instance_t *this = get_card_instance( t_player, t_card );
+			if( this->kill_code > 0 && this->kill_code < KILL_EXILE ){
+				this->kill_code = KILL_EXILE;
+			}
+		}
+	}
 
-  if (event == EVENT_CLEANUP && get_card_instance(player, card)->damage_target_player >= 0)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
-    int t_player = instance->damage_target_player;
-    int t_card = instance->damage_target_card;
-    remove_status(t_player, t_card, STATUS_CANNOT_REGENERATE);
-    kill_card(player, card, KILL_EXILE);
-  }
+	if( event == EVENT_CLEANUP && get_card_instance(player, card)->damage_target_player > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int t_player = instance->damage_target_player;
+		int t_card = instance->damage_target_card;
+		remove_status(t_player, t_card, STATUS_CANNOT_REGENERATE);
+		kill_card(player, card, KILL_EXILE);
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_whippoorwill(int player, int card, event_t event){
 	/* Whippoorwill	|G	0x20020aa
 	 * Creature - Bird 1/1
-	 * |G|G, |T: Target creature can't be regenerated this turn. Damage that would be dealt to that creature this turn can't be prevented or dealt instead to another permanent or player. When the creature dies this turn, exile the creature. */
+	 * |G|G, |T: Target creature can't be regenerated this turn. Damage that would be dealt to that creature this turn can't be prevented or
+		dealt instead to another permanent or player. When the creature dies this turn, exile the creature. */
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
 	}
@@ -4066,7 +3873,7 @@ int card_whippoorwill(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION){
 		if( valid_target(&td) ){
 			add_status(instance->targets[0].player, instance->targets[0].card, STATUS_CANNOT_REGENERATE);
-			create_targetted_legacy_effect_no_repeat(player, card, whippoorwill_legacy, instance->targets[0].player, instance->targets[0].card);
+			create_targetted_legacy_effect_no_repeat(player, card, &whippoorwill_legacy, instance->targets[0].player, instance->targets[0].card);
 		}
 	}
 
@@ -4156,10 +3963,10 @@ int card_witch_hunter(int player, int card, event_t event){
 }
 
 int card_word_of_binding(int player, int card, event_t event){
-/* CARD_ID_WORD_OF_BINDING	388
-Word of Binding	|X|B|B
-Sorcery
-Tap X target creatures. */
+	/* CARD_ID_WORD_OF_BINDING	388
+	Word of Binding	|X|B|B
+	Sorcery
+	Tap X target creatures. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -4183,81 +3990,61 @@ Tap X target creatures. */
 	return x_spell_with_x_targets(player, card, event, &td, "TARGET_CREATURE", 1);
 }
 
-int card_worms_of_the_earth(int player, int card, event_t event)
-{
-  /* Worms of the Earth	|2|B|B|B
-   * Enchantment
-   * Players can't play lands.
-   * Lands can't enter the battlefield.
-   * At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment. */
+int card_worms_of_the_earth(int player, int card, event_t event){ // unused - unfinished card has code address
+	/*
+	  Worms of the Earth |2|B|B|B
+	  Enchantment
+	  Players can't play lands.
+	  Lands can't enter the battlefield.
+	  At the beginning of each upkeep, any player may sacrifice two lands or have ~ deal 5 damage to him or her.
+		If a player does either, destroy ~.
+	*/
+	upkeep_trigger_ability(player, card, event, ANYBODY);
 
-  int choice;
-  card_instance_t *instance;
-  int life_or_land_limit;
-  int sacrifice_priority;
-  int land_count;
-  upkeep_trigger_ability(player, card, event, 2);
-  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    life_or_land_limit = life[current_turn];
-    sacrifice_priority = count_subtype(current_turn, 1, -1);
-    land_count = count_subtype(current_turn, 1, -1);
-    choice =
-        dialog_impl(player, card, EVENT_UPKEEP_TRIGGER_ABILITY, DLG_RANDOM, DLG_NO_STORAGE, DLG_WHO_CHOOSES(
-                    current_turn), "Sac two lands", land_count, sacrifice_priority * 5,
-                    "Take 5 damage", 1, life_or_land_limit * 2, 0, 0, 0, 0);
-    if (choice == 1)
-    {
-      if (sacrifice(player, card, current_turn, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0) != 0)
-      {
-        impose_sacrifice(player, card, current_turn, 1, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0);
-        kill_card(player, card, KILL_SACRIFICE);
-      }
-    }
-    else if (choice == 2)
-    {
-      damage_player(current_turn, 5, player, card);
-      kill_card(player, card, KILL_SACRIFICE);
-    }
-    instance = in_play(player, card);
-    if (instance == NULL)
-    {
-      leaves_play(player, card, EVENT_UPKEEP_TRIGGER_ABILITY, 0, 0);
-      return global_enchantment(player, card, event);
-    }
-  }
-  else
-  {
-    instance = in_play(player, card);
-  }
-  if (instance != NULL)
-  {
-    player_bits[player] = player_bits[player] | 8;
-    player_bits[(1 - player)] = player_bits[(1 - player)] | 8;
-    if ((land_can_be_played & 1U) == 0)
-    {
-      land_can_be_played = land_can_be_played | 1;
-    }
-  }
-  leaves_play(player, card, event, 0, 0);
-  if (event == EVENT_LEAVES_PLAY_ABILITY)
-  {
-    life_or_land_limit = total_playable_lands(current_turn);
-    if (lands_played < life_or_land_limit)
-    {
-      land_can_be_played = land_can_be_played & 0xfffffffe;
-      player_bits[player] = player_bits[player] & 0xfffffff7;
-      player_bits[(1 - player)] = player_bits[(1 - player)] & 0xfffffff7;
-    }
-  }
-  return global_enchantment(player, card, event);
+	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
+		int choice = DIALOG(player, card, event,
+						DLG_RANDOM, DLG_NO_STORAGE, DLG_WHO_CHOOSES(current_turn),
+						"Sac two lands", count_subtype(current_turn, TYPE_LAND, -1), count_subtype(current_turn, TYPE_LAND, -1)*5,
+						"Take 5 damage", 1, life[current_turn]*2);
+		if( choice == 1 ){
+			if( sacrifice(player, card, current_turn, 0, TYPE_LAND, 0, 0, 0, 0, 0, 0, 0, -1, 0) ){
+				impose_sacrifice(player, card, current_turn, 1, TYPE_LAND, 0, 0, 0, 0, 0, 0, 0, -1, 0);
+				kill_card(player, card, KILL_SACRIFICE);
+			}
+		}
+		if( choice == 2 ){
+			damage_player(current_turn, 5, player, card);
+			kill_card(player, card, KILL_SACRIFICE);
+		}
+	}
+
+	if( in_play(player, card) ){
+		player_bits[player] |= PB_COUNT_TOTAL_PLAYABLE_LANDS;
+		player_bits[1-player] |= PB_COUNT_TOTAL_PLAYABLE_LANDS;
+
+		if( !(land_can_be_played & LCBP_LAND_HAS_BEEN_PLAYED) ){
+			land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;
+		}
+	}
+
+	leaves_play(player, card, event, 0, 0);
+
+	if( event == EVENT_LEAVES_PLAY_ABILITY && lands_played < total_playable_lands(current_turn) ){
+		land_can_be_played &= ~LCBP_LAND_HAS_BEEN_PLAYED;
+		player_bits[player] &= ~PB_COUNT_TOTAL_PLAYABLE_LANDS;
+		player_bits[1-player] &= ~PB_COUNT_TOTAL_PLAYABLE_LANDS;
+	}
+
+	return global_enchantment(player, card, event);
 }
 
 int card_wormwood_treefolk(int player, int card, event_t event){
-  /* Wormwood Treefolk English |3|G|G
-   * 	  Creature - Treefolk 4/4
-   * 	  {G}{G}: Wormwood Treefolk gains forestwalk until end of turn and deals 2 damage to you.
-   * 	  {B}{B}: Wormwood Treefolk gains swampwalk until end of turn and deals 2 damage to you. */
+	/*
+	  Wormwood Treefolk English |3|G|G
+	  Creature - Treefolk 4/4
+	  {G}{G}: ~ gains forestwalk until end of turn and deals 2 damage to you.
+	  {B}{B}: ~ gains swampwalk until end of turn and deals 2 damage to you.
+	*/
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( generic_activated_ability(player, card, event, 0, MANACOST0, 0, NULL, NULL) ){

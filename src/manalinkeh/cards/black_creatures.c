@@ -227,7 +227,7 @@ int card_scavenger_drake(int player, int card, event_t event){
     if( resolve_graveyard_trigger(player, card, event) == 1 ){
 		int i;
 		for(i=0; i<instance->targets[11].player; i++){
-			add_1_1_counter(player, card, player, card);
+			add_1_1_counter(player, card);
 		}
         instance->targets[11].player = 0;
     }

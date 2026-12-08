@@ -1,30 +1,278 @@
-// If any of these are implemented, they need to be put in
-// functions/rules_engine.c:check_deck_legality()::banned_cards_vintage[] and banned_cards_legacy[], and in
-// cards/vanguard.c:is_banned_from_edh().
-
 #include "manalink.h"
 
-/* Native shared card-name data and text-effect sentinel. */
-const unsigned char lc_unaccent_map[256] = {
-  0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
-  0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f,
-  0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f,
-  0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f,
-  0x40, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x6c, 0x6d, 0x6e, 0x6f,
-  0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7a, 0x5b, 0x5c, 0x5d, 0x5e, 0x5f,
-  0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x6c, 0x6d, 0x6e, 0x6f,
-  0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79, 0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f,
-  0x80, 0x81, 0x2c, 0x66, 0x84, 0x85, 0x86, 0x87, 0x5e, 0x25, 0x73, 0x3c, 0x8c, 0x8d, 0x7a, 0x8f,
-  0x90, 0x27, 0x27, 0x22, 0x22, 0x95, 0x2d, 0x2d, 0x7e, 0x99, 0x73, 0x3e, 0x9c, 0x9d, 0x7a, 0x79,
-  0x5f, 0x21, 0x24, 0x24, 0x24, 0x24, 0x7c, 0x25, 0x22, 0x40, 0x5e, 0x3c, 0x7e, 0x2d, 0x40, 0x7e,
-  0x5e, 0x2b, 0x32, 0x33, 0x27, 0x75, 0x26, 0x2e, 0x2c, 0x31, 0x5e, 0x3e, 0x31, 0x32, 0x33, 0x3f,
-  0x61, 0x61, 0x61, 0x61, 0x61, 0x61, 0xc6, 0x63, 0x65, 0x65, 0x65, 0x65, 0x69, 0x69, 0x69, 0x69,
-  0x64, 0x6e, 0x6f, 0x6f, 0x6f, 0x6f, 0x6f, 0x2a, 0x6f, 0x75, 0x75, 0x75, 0x75, 0x79, 0xde, 0xdf,
-  0x61, 0x61, 0x61, 0x61, 0x61, 0x61, 0xe6, 0x63, 0x65, 0x65, 0x65, 0x65, 0x69, 0x69, 0x69, 0x69,
-  0x64, 0x6e, 0x6f, 0x6f, 0x6f, 0x6f, 0x6f, 0x2f, 0x6f, 0x75, 0x75, 0x75, 0x75, 0x79, 0xfe, 0x79,
-};
+/*********
+ * utils *
+ *********/
 
-const int txtfx_not_found = 0x7fffffff;
+/* Translates a cp1252 character to the corresponding lowercase character without an accent.  Nonletters stay
+ * nonletters, and letters (mostly) stay letters.  Ligatures retain case, but are encoded: capital ash (AE) becomes
+ * 198; lowercase ash (ae) becomes 230; and there's others for oe, thorn, and eszet.  This is concerned with card
+ * names, so it misses some potential translations like 153=>TM. */
+const unsigned char lc_unaccent_map[256] =
+  {
+	0,   1,   2,   3,   4,   5,   6,   7,   8,   9,   10,  11,  12,  13,  14,  15,
+	16,  17,  18,  19,  20,  21,  22,  23,  24,  25,  26,  27,  28,  29,  30,  31,
+	' ', '!', '"', '#', '$', '%', '&', '\'','(', ')', '*', '+', ',', '-', '.', '/',
+	'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ':', ';', '<', '=', '>', '?',
+	'@', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o',
+	'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '[', '\\',']', '^', '_',
+	'`', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o',
+	'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '{', '|', '}', '~', 127,
+	128, 129, ',', 'f', 132, 133, 134, 135, '^', '%', 's', '<', 140, 141, 'z', 143,
+	144, '\'','\'','"', '"', 149, '-', '-', '~', 153, 's', '>', 156, 157, 'z', 'y',
+	'_', '!', '$', '$', '$', '$', '|', '%', '"', '@', '^', '<', '~', '-', '@', '~',
+	'^', '+', '2', '3', '\'','u', '&', '.', ',', '1', '^', '>', '1', '2', '3', '?',
+	'a', 'a', 'a', 'a', 'a', 'a', 198, 'c', 'e', 'e', 'e', 'e', 'i', 'i', 'i', 'i',
+	'd', 'n', 'o', 'o', 'o', 'o', 'o', '*', 'o', 'u', 'u', 'u', 'u', 'y', 222, 223,
+	'a', 'a', 'a', 'a', 'a', 'a', 230, 'c', 'e', 'e', 'e', 'e', 'i', 'i', 'i', 'i',
+	'd', 'n', 'o', 'o', 'o', 'o', 'o', '/', 'o', 'u', 'u', 'u', 'u', 'y', 254, 'y'
+  };
+
+#define LAPOS		"\221"
+#define RAPOS		"\222"
+#define LQUOTE		"\223"
+#define RQUOTE		"\224"
+#define ENDASH		"\226"
+#define EMDASH		"\227"
+
+void
+get_rules_text(char* out_buf, int player, int card, int remove_reminder_text)
+{
+  /* Face-down creatures shouldn't have any text at all.  The fronts of DFC and meld cards and tops of flip cards have
+   * their backs/bottoms spliced into the rules text.  And some tokens override their rules text.  This all needs to
+   * be removed. */
+
+  int csvid = get_id(player, card);
+
+  // Face-down creature
+  if (csvid == CARD_ID_FACE_DOWN_CREATURE)
+    {
+	  out_buf[0] = 0;
+      return;
+    }
+
+  const char* orig_rules = cards_ptr[csvid]->rules_text;
+  char rules[strlen(orig_rules) + 1];
+  strcpy(rules, orig_rules);
+  char* pos;
+
+  // It's appalling that there's no canonical way in Manalink to find out if a card is part of a dfc or similar card.
+
+  // OK, if it's a flip card, the rules tetx will contain "\n--FLIP--\n".
+  if ((pos = strstr(rules, "\n--FLIP--\n")))
+	*pos = 0;
+
+  // If it's a dfc, it'll contain "\n(" followed by the following card's name and then either " - " or ")".
+  char dfcbackpat1[300], dfcbackpat2[300];
+  strcpy(dfcbackpat1, "\n(");
+  strcat(dfcbackpat1, cards_ptr[csvid + 1]->name);
+  strcpy(dfcbackpat2, dfcbackpat1);
+  strcat(dfcbackpat1, " - ");
+  strcat(dfcbackpat2, ")");
+
+  if ((pos = strstr(rules, dfcbackpat1)))
+	*pos = 0;
+  if ((pos = strstr(rules, dfcbackpat2)))
+	*pos = 0;
+
+  // Copy to out_buf.
+
+  /* None of the cards that care about rules text are materially affected by any combination of sleighted or hacked
+   * text, but we *do* have to remove the markers - |S |H |H1 |H2 - and markers for mana and similar glyphs.  The
+   * latter are:
+   *
+   * Normal mana: |B |U |G |R |W
+   * Hybrid mana: |UB and any other combination of two different colors (including reverses like |BU but not e.g. |UU)
+   * One-digit generic mana: |0 through |9
+   * Two-digit generic mana through 20: |10 through |20
+   * Monocolor hybrid mana: |2B |2U |2G |2R |2W
+   * Phyrexian mana: |PB |PU |PG |PR |PW
+   * |X (x mana) |I (snow mana) |A (chaos) |C (colorless mana) |T (tap) |Q (untap) |E (energy) |L (planeswalker)
+   *
+   * || is a special case; it gets changed to a single |.
+   *
+   * |/ is a special case; it gets changed to a glyph of "or".  Translate it to "or" for completeness' sake, even
+   * though it only appears in mana text, not rules text.
+   *
+   * | followed by anything else is unchanged. */
+
+  /* If we're removing reminder text and see a '(', stop copying until the next ')'.
+   *
+   * There's no need to worry about nested parentheses:
+   * 1. The only cards that do that nest parens are Punctuate, Rocket-Powered Turbo Slug, and Just Desserts.
+   * 2. The only cards that need to remove reminder text are Kindly Cognician and capital offense.
+   * 2a. Kindly Cognician is * looking for "artifact' or "contraption" which none of these cards mention either way.
+   * 2b. capital offense can only look at creatures.
+   * 2b1.Punctuate and Just Desserts can never become creatures.
+   * 2b2. Rocket-Powered Turbo Slug *is* a creature, but there are no capital letters between its close parens
+   *      (they're in fact adjacent), so leaving the second one in place won't affect capital offense. */
+  const char* rulesp = rules;
+  while (1)
+	switch (*(out_buf++) = *(rulesp++))
+	  {
+		case '\0':
+		  return;
+
+		case '(':
+		  if (remove_reminder_text)
+			{
+			  *--out_buf = '\0';	// overwrite the ( we just copied
+
+			  rulesp = strchr(rulesp, ')');
+			  if (!rulesp)	// no matching )
+				return;
+
+			  ++rulesp;	// skip the ) we just found
+			}
+		  break;
+
+		case '|':
+		  switch (*rulesp)
+			{
+			  // markers that can only be a single character long
+			  case 'S': case 'X': case 'I': case 'A': case 'C': case 'T': case 'Q': case 'E': case 'L':
+			  case '0': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
+				*--out_buf = '\0';
+				++rulesp;
+				break;
+
+				// |H |H1 |H2
+			  case 'H':
+				*--out_buf = '\0';
+				++rulesp;
+				if (*rulesp == '1' || *rulesp == '2')
+				  ++rulesp;
+				break;
+
+				// |1 |10 |11 |12 |13 |14 |15 |16 |17 |18 |19
+			  case '1':
+				*--out_buf = '\0';
+				++rulesp;
+				if (*rulesp >= '0' && *rulesp <= '9')
+				  ++rulesp;
+				break;
+
+				// |2 |20 |2B |2U |2G |2R |2W
+			  case '2':
+				*--out_buf = '\0';
+				++rulesp;
+				if (strchr("0BUGRW", *rulesp))
+				  ++rulesp;
+				break;
+
+				// |PB |PU |PG |PR |PW
+			  case 'P':
+				if (strchr("BUGRW", rulesp[1]))
+				  {
+					*--out_buf = '\0';
+					rulesp += 2;
+				  }
+				break;
+
+			  case 'B': case 'U': case 'G': case 'R': case 'W':
+				*--out_buf = '\0';
+				rulesp += (rulesp[1] != rulesp[0] && strchr("BUGRW", rulesp[1])) ? 2 : 1;
+				break;
+
+			  case '/':
+				out_buf[-1] = 'o';
+				out_buf[0] = 'r';
+				++rulesp;
+				break;
+
+			  case '|':
+				++rulesp;
+				break;
+			}
+		  break;
+	  }
+}
+
+int has_reminder_text(int player, int card)
+{
+  card_ptr_t* cp = cards_ptr[get_id(player, card)];
+  return cp->rules_text && strchr(cp->rules_text, '(');
+}
+
+static int roll_d6_shim(int player, int card) { return roll_d6(player, player, card); }
+
+int test_has_border_val(int iid, intptr_t val, int player, int card)
+{
+  return get_border_color(cards_data[iid].id) == (border_t)val;
+}
+
+/* Makes or updates an effect card attached to {player,card}, keyed to LOWORD({player, card}->targets[5].player).
+ * Should be called whenever that value changes. */
+void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int val)
+{
+  card_instance_t* inst = get_card_instance(player, card);
+
+  inst->targets[5].player = (marker << 16) | LOWORD(val);
+
+  target_t fxt = find_repeat_legacy_effect_alt(player, card, fxfn, player, card, -1, ANYBODY);
+  if (fxt.player >= 0)
+	get_card_instance(fxt.player, fxt.card)->targets[18].card++;
+  else
+	{
+	  int leg = create_targetted_legacy_effect(player, card, fxfn, player, card);
+	  if (leg >= 0)
+		get_card_instance(player, leg)->eot_toughness = EVENT_SET_LEGACY_EFFECT_NAME;
+	}
+}
+
+const int txtfx_not_found = 0x7FFFFFFF;
+/* Should be called by a txtfx's implementation function.  Returns txtfx_not_found if event isn't
+ * EVENT_SET_LEGACY_EFFECT_NAME or if the object it's attached to's targets[5].player has been mangled, otherwise its
+ * value.  Caller should respond to other values by writing desired title text to set_legacy_effect_name_addr. */
+int txtfx(int player, int card, event_t event, card_id_t marker)
+{
+  if (event == EVENT_SET_LEGACY_EFFECT_NAME)
+	{
+	  card_instance_t* inst = get_displayed_card_instance(player, card);
+	  card_instance_t* att = get_displayed_card_instance(inst->damage_target_player, inst->damage_target_card);
+	  if (HIWORD(att->targets[5].player) == marker)
+		return LOWORD(att->targets[5].player);
+	}
+  return txtfx_not_found;
+}
+
+static int
+words_in_name_by_csvid(int csvid)
+{
+  /* Number of words in a permanent is, to a close degree, one plus the number of spaces in its name that aren't
+   * followed by a slash.  Special-case the two artificially-shortened unset cards with ridiculously-long names (even
+   * though one isn't a permanent), "Rumors of My Death . . ." (which gets confused by the MTG practice of putting
+   * spaces within ellipses), and ______ (which should be 0).
+   *
+   * Planes, Vanguards, and Conspiracies will be badly off because of their asterisks and other Manalink artifacts in
+   * their names, but they're not permanents, which is the only thing cards calling function this care about. */
+
+  if (csvid < 0)
+    return 0;
+
+  switch (csvid)
+    {
+      case CARD_ID:											return 0;
+      case CARD_ID_OUR_MARKET_RESEARCH_SHOWS_THAT_PLAYERS:	return 25;
+      case CARD_ID_RUMORS_OF_MY_DEATH:						return 4;
+      case CARD_ID_THE_ULTIMATE_NIGHTMARE_OF_WOTC:			return 10;
+      default:												break;
+    }
+
+  int words = 1;
+  const char* str;
+  for (str = get_card_name_by_id(csvid); str && *str; ++str)
+    if (str[0] == ' ' && str[1] != '/')
+      ++words;
+
+  return words;
+}
+
+int
+words_in_name(int player, int card)
+{
+  return words_in_name_by_csvid(get_card_name(player, card));
+}
 
 /***********
  * Unglued *
@@ -35,6 +283,25 @@ const int txtfx_not_found = 0x7fffffff;
  * As ~ enters the battlefield, choose a color and balance ~ on your head.
  * Prevent all damage that would be dealt to you by sources of the chosen color.
  * When ~ falls off your head, sacrifice ~. */
+
+int card_the_cheese_stands_alone(int player, int card, event_t event)
+{
+  /* The Cheese Stands Alone	|4|W|W
+   * Enchantment
+   * When you control no permanents other than ~ and have no cards in hand, you win the game. */
+
+  if (event == EVENT_STATIC_EFFECTS && in_play(player, card) && !is_humiliated(player, card, AL_TRIG)
+	  && hand_count[player] <= 0)
+	{
+	  int c;
+	  for (c = 0; c < active_cards_count[player]; ++c)
+		if (c != card && in_play(player, c) && is_what(player, c, TYPE_PERMANENT))
+		  return 0;
+	  lose_the_game(1-player);
+	}
+
+  return global_enchantment(player, card, event);
+}
 
 /* Double Dip	|4|W
  * Instant
@@ -70,6 +337,38 @@ const int txtfx_not_found = 0x7fffffff;
  * Creature - Lady of Proper Etiquette 3/1
  * Flying, first strike
  * At the beginning of each other player's upkeep, you may compliment that player on their game play. If you don't, sacrifice ~. */
+
+int card_once_more_with_feeling(int player, int card, event_t event)
+{
+  /* Once More with Feeling	|W|W|W|W
+   * Sorcery
+   * Exile all permanents and all cards from all graveyards. Each player shuffles their hand into their library, then draws seven cards. Each player's life total becomes 10. Exile ~.
+   * DCI ruling - A deck can have only one card named ~. */
+
+  if (event == EVENT_CAST_SPELL && affect_me(player, card))
+	ai_modifier += 24 * (2 - hand_count[AI]);
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  test_definition_t test;
+	  default_test_definition(&test, TYPE_PERMANENT);
+	  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_EXILE);
+
+	  APNAP(p, rfg_whole_graveyard(p));
+
+	  // separately, as per resolve_timetwister()
+	  APNAP(p, reshuffle_hand_into_deck(p, 1));
+	  APNAP(p, shuffle(p));
+
+	  APNAP(p, draw_cards(p, 7));
+
+	  APNAP(p, set_life_total(p, 10));
+
+	  kill_card(player, card, KILL_EXILE);
+	}
+
+  return basic_spell(player, card, event);
+}
 
 /* Prismatic Wardrobe	|W
  * Sorcery
@@ -125,6 +424,22 @@ const int txtfx_not_found = 0x7fffffff;
  * Instant
  * Choose another player. You draw two cards. At the beginning of the first upkeep in your next game with that player, you draw two cards. */
 
+int card_fowl_play(int player, int card, event_t event)
+{
+  /* Fowl Play	|2|U
+   * Enchantment - Aura
+   * Enchant creature
+   * Enchanted creature loses all abilities and is a Bird creature with base power and toughness 1/1. */
+
+  attached_set_pt(player, card, event, 1, 1);
+  attached_is_forced_subtype(player, card, event, SUBTYPE_BIRD);
+  disable_attached(player, card, event, AL_ALL);
+
+  int rv = aura(player, card, event, NULL, NULL);
+  disabling_aura_ai(player, card, event);
+  return rv;
+}
+
 /* Free-for-All	|3|U
  * Enchantment
  * When ~ enters the battlefield, exile all creatures face down.
@@ -168,9 +483,99 @@ const int txtfx_not_found = 0x7fffffff;
  * Flying, first strike
  * |1|B, Reveal ~ from your hand, Say "It's coming!": ~ deals 1 damage to target opponent or planeswalker. Activate this ability only during your upkeep and only once each turn. */
 
+int card_jumbo_imp(int player, int card, event_t event)
+{
+  /* Jumbo Imp	|2|B
+   * Creature - Imp 0/0
+   * Flying
+   * As ~ enters the battlefield, roll a six-sided die. ~ enters the battlefield with a number of +1/+1 counters on it equal to the result.
+   * At the beginning of your upkeep, roll a six-sided die and put a number of +1/+1 counters on ~ equal to the result.
+   * At the beginning of your end step, roll a six-sided die and remove a number of +1/+1 counters from ~ equal to the result. */
+
+  enters_the_battlefield_with_counters_fn(player, card, event, COUNTER_P1_P1, &roll_d6_shim);
+
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
+	add_1_1_counters(player, card, player, card, roll_d6(player, player, card));
+
+  if (current_turn == player && eot_trigger(player, card, event))
+	remove_1_1_counters(player, card, player, card, roll_d6(player, player, card));
+
+  return 0;
+}
+
+int card_organ_harvest(int player, int card, event_t event)
+{
+  /* Organ Harvest	|B
+   * Sorcery
+   * Your team may sacrifice any number of creatures. For each creature sacrificed this way, you add |B|B. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  test_definition_t test;
+	  new_default_test_definition(&test, TYPE_CREATURE, "");
+	  test.qty = active_cards_count[player];
+
+	  produce_mana(player, COLOR_BLACK, 2 * new_sacrifice(player, card, player, SAC_DONE|SAC_NO_CANCEL, &test));
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return basic_spell(player, card, event);
+}
+
 /* Ow	|B
  * Enchantment
  * Whenever a creature deals damage to a player, that player may say "~" once for each permanent named ~. If the player doesn't, ~ deals 1 damage to them. */
+
+int card_poultrygeist(int player, int card, event_t event)
+{
+  /* Poultrygeist	|2|B
+   * Creature - Bird Spirit 1/1
+   * Flying
+   * Whenever a creature dies, you may roll a six-sided die. If you roll a 1, sacrifice ~. Otherwise, put a +1/+1 counter on ~. */
+
+  if (event == EVENT_GRAVEYARD_FROM_PLAY)
+	count_for_gfp_ability(player, card, event, ANYBODY, TYPE_CREATURE, NULL);
+
+  // You can really only accept or decline all of the optional triggers, not some of them?  Sheesh.
+  int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+  if (result)
+	for (; result > 0; --result)
+	  {
+		int rolled_1 = roll_d6(player, player, card) == 1;
+		if (in_play(player, card))
+		  {
+			if (rolled_1)
+			  kill_card(player, card, KILL_SACRIFICE);
+			else
+			  add_1_1_counter(player, card, player, card);
+		  }
+	  }
+
+  return 0;
+}
+
+int card_temp_of_the_damned(int player, int card, event_t event)
+{
+  /* Temp of the Damned	|2|B
+   * Creature - Zombie 3/3
+   * As ~ enters the battlefield, roll a six-sided die. ~ enters the battlefield with a number of funk counters on it equal to the result.
+   * At the beginning of your upkeep, remove a funk counter from ~. If you can't, sacrifice it. */
+
+  enters_the_battlefield_with_counters_fn(player, card, event, COUNTER_FUNK, &roll_d6_shim);
+
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
+	{
+	  if (count_counters(player, card, COUNTER_FUNK))
+		remove_counter(player, card, player, card, COUNTER_FUNK);
+	  else
+		kill_card(player, card, KILL_SACRIFICE);
+	}
+
+  return 0;
+}
 
 /* Volrath's Motion Sensor	|B
  * Enchantment - Aura
@@ -183,8 +588,21 @@ const int txtfx_not_found = 0x7fffffff;
  * Whenever any player taps a permanent, that player choose one of their opponents. The chosen player gains control of that permanent at the beginning of the next end step.
  * At the beginning of each player's end step, if that player didn't tap any nonland permanents that turn, ~ deals 3 damage to that player. */
 
-/* Giant Chicken	""(token)
- * Creature - Giant Chicken 4/4 */
+int card_chicken_egg(int player, int card, event_t event)
+{
+  /* Chicken Egg	|1|R
+   * Creature - Egg 0/1
+   * At the beginning of your upkeep, roll a six-sided die. If you roll a 6, sacrifice ~ and create a 4/4 |Sred Giant Bird creature token. */
+
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY && roll_d6(player, player, card) == 6)
+	{
+	  kill_card(player, card, KILL_SACRIFICE);
+	  generate_token_by_id(player, card, CARD_ID_GIANT_BIRD);
+	}
+
+  return 0;
+}
 
 /* Double Deal	|4|R
  * Sorcery
@@ -198,19 +616,43 @@ const int txtfx_not_found = 0x7fffffff;
  * Creature - Goblin 1/1
  * If ~ would deal damage to a permanent or player, it deals that much damage plus the result of a six-sided die roll to that permanent or player instead. */
 
-/* ManalinkEh 2022: 0x23030f0; original cards/unglued_unhinged.c:191. */
-int has_reminder_text(int player, int card)
-{
-  int result;
-  const char *reminder_start;
+int card_goblin_tutor(int player, int card, event_t event){
+	/* Goblin Tutor	|R	0x20013fd
+	 * Instant
+	 * Roll a six-sided die. If you roll a 1, ~ has no effect. Otherwise, search your library for the indicated card, reveal it, put it into your hand, then shuffle your library.
+	 * 2 - A card named ~
+	 * 3 - An enchantment card
+	 * 4 - An artifact card
+	 * 5 - A creature card
+	 * 6 - An instant or sorcery card */
 
-  result = get_id(player, card);
-  if (cards_ptr[result]->rules_text != NULL)
-  {
-    reminder_start = strchr(cards_ptr[result]->rules_text, 0x28);
-    return (unsigned int)(reminder_start != NULL);
-  }
-  return 0;
+	if(event == EVENT_RESOLVE_SPELL){
+		test_definition_t test;
+		int roll = roll_d6(player, player, card);
+		if( roll == 2 ){
+			new_default_test_definition(&test, TYPE_ANY, "Select a Goblin Tutor card.");
+			test.id = CARD_ID_GOBLIN_TUTOR;
+		}
+		else if( roll == 3 ){
+			new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select an enchantment card.");
+		}
+		else if( roll == 4 ){
+			new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact card.");
+		}
+		else if( roll == 5 ){
+			new_default_test_definition(&test, TYPE_CREATURE, "Select an creature card.");
+		}
+		else if( roll == 6 ){
+			new_default_test_definition(&test, TYPE_SPELL, "Select an instant or sorcery card.");
+		}
+
+		if( roll != 1 ){
+			int ai_mode = roll == 2 ? AI_FIRST_FOUND : AI_MAX_VALUE;
+			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, ai_mode, &test);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
 /* Hurloon Wrangler	|2|R
@@ -221,6 +663,22 @@ int has_reminder_text(int player, int card)
  * Legendary Creature - Devil 3/5
  * |1|R, |T: Shuffle ~ and two lands you control face down. Target opponent chooses one of those cards. Turn the cards face up. If they chose ~, sacrifice it. Otherwise, destroy target permanent. */
 
+int card_krazy_kow(int player, int card, event_t event)
+{
+  /* Krazy Kow	|3|R
+   * Creature - Cow 3/3
+   * At the beginning of your upkeep, roll a six-sided die. If you roll a 1, sacrifice ~ and it deals 3 damage to each creature and each player. */
+
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY && roll_d6(player, player, card) == 1)
+	{
+	  kill_card(player, card, KILL_SACRIFICE);
+	  new_damage_all(player, card, ANYBODY, 3, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
+	}
+
+  return 0;
+}
+
 /* Landfill	|4|R
  * Sorcery
  * Choose a land type. Exile all lands you control of that type. Drop those cards, one at a time, onto the playing area from a height of at least one foot. Destroy each permanent completely covered by those cards. Then return the cards you dropped to the battlefield tapped. */
@@ -228,6 +686,121 @@ int has_reminder_text(int player, int card)
 /* Ricochet	|R
  * Enchantment
  * Whenever a player casts a spell that targets a single player, each player rolls a six-sided die. Change the target of that spell to the player with the lowest result. Reroll to break ties, if necessary. */
+
+static int fx_spark_fiend(int player, int card, event_t event)
+{
+  int val = txtfx(player, card, event, CARD_ID_SPARK_FIEND);
+  if (val != txtfx_not_found)
+	{
+	  if (val == CARD_ID_NEVERMORE)
+		strcpy(set_legacy_effect_name_addr, "Don't roll");
+	  else
+		sprintf(set_legacy_effect_name_addr, "%d", val);
+	}
+  return 0;
+}
+int card_spark_fiend(int player, int card, event_t event)
+{
+  /* Spark Fiend	|4|R
+   * Creature - Beast 5/6
+   * When ~ enters the battlefield, roll two six-sided dice. If you rolled 2, 3, or 12, sacrifice ~. If you rolled 7 or 11, don't roll dice for ~ during any of your following upkeeps. If you rolled any other total, note that total.
+   * At the beginning of your upkeep, roll two six-sided dice. If you rolled 7, sacrifice ~. If you roll the noted total, don't roll dice for ~ during any of your following upkeeps. Otherwise, do nothing. */
+
+  /* I'm liberalizing this a little so that both "don't roll dice for ~ during any of your following upkeeps" is no
+   * longer player-specific. */
+  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+  if (event == EVENT_ETB_ABILITY)
+	{
+	  int rolled = roll_xd6(player, 2, player, card);
+	  if (rolled == 2 || rolled == 3 || rolled == 12)
+		kill_card(player, card, KILL_SACRIFICE);
+	  else
+		{
+		  if (rolled == 7 || rolled == 11)
+			rolled = CARD_ID_NEVERMORE;
+
+		  make_txtfx(player, card, fx_spark_fiend, CARD_ID_SPARK_FIEND, rolled);
+		}
+	}
+
+  /* Appalling that there's no way to conditionally suppress the trigger.  Well, I suppose this technically could be
+   * read that it triggers anyway and just does nothing, like this horrid interface accidentally forces me to do. */
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
+	{
+	  card_instance_t* inst = get_card_instance(player, card);
+	  int point;
+	  if (HIWORD(inst->targets[5].player) != CARD_ID_SPARK_FIEND)	// never set, or was overwritten with garbage
+		{
+		  roll_xd6(player, 2, player, card);
+		  return 0;
+		}
+	  else
+		{
+		  point = LOWORD(inst->targets[5].player);
+		  if (point == CARD_ID_NEVERMORE)
+			return 0;	// don't roll
+		}
+
+	  int rolled = roll_xd6(player, 2, player, card);
+	  if (rolled == 7)
+		kill_card(player, card, KILL_SACRIFICE);
+	  else if (rolled == point)
+		make_txtfx(player, card, fx_spark_fiend, CARD_ID_SPARK_FIEND, CARD_ID_NEVERMORE);
+	}
+
+  return 0;
+}
+
+int card_strategy_schmategy(int player, int card, event_t event)
+{
+  /* Strategy, Schmategy	|1|R
+   * Sorcery
+   * Roll a six-sided die. ~ has the indicated effect.
+   * 1 - Do nothing.
+   * 2 - Destroy all artifacts.
+   * 3 - Destroy all lands.
+   * 4 - ~ deals 3 damage to each creature and each player.
+   * 5 - Each player discards their hand and draws seven cards.
+   * 6 - Repeat this process two more times. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  test_definition_t test;
+	  int times = 1;
+	  while (--times > 0)
+		switch (roll_d6(player, player, card))
+		  {
+			case 1:
+			  break;
+
+			case 2:
+			  default_test_definition(&test, TYPE_ARTIFACT);
+			  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_DESTROY);
+			  break;
+
+			case 3:
+			  default_test_definition(&test, TYPE_LAND);
+			  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_DESTROY);
+			  break;
+
+			case 4:
+			  new_damage_all(player, card, ANYBODY, 3, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
+			  break;
+
+			case 5:
+			  APNAP(p,
+					discard_all(p);
+					draw_cards(p, 7));
+			  break;
+
+			case 6:
+			  times += 2;
+		  }
+	}
+
+  return basic_spell(player, card, event);
+}
 
 /* The Ultimate Nightmare of WOTC	|X|R|R
  * Sorcery
@@ -242,7 +815,67 @@ int has_reminder_text(int player, int card)
  * Sorcery
  * Choose another player. Search your library for a basic land card, put it onto the battlefield, then shuffle your library. At the beginning of the first upkeep in your next game with that player, search your library for a basic land card, put it onto the battlefield, then shuffle your library. */
 
-// No "Rabid Sheep" token; I just used CARD_ID_SHEEP.  We can make a named token if someone complains.
+int card_elvish_impersonators(int player, int card, event_t event)
+{
+  /* Elvish Impersonators	|3|G
+   * Creature - Elves 100/100
+   * As ~ enters the battlefield, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result. */
+
+  /* 2/29/2020: The two die rolls are separate and sequential. If you want to reroll the first die, you must do so
+   * before you roll the second die. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+      int pow = roll_d6(player, player, card);
+      int tgh = roll_d6(player, player, card);
+	  card_instance_t* inst = get_card_instance(player, card);
+	  inst->targets[5].player = (CARD_ID_ELVISH_IMPERSONATORS << 16) | (int16_t)(pow);
+	  inst->targets[5].card = (CARD_ID_ELVISH_IMPERSONATORS << 16) | (int16_t)(tgh);
+    }
+
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card))
+    {
+	  if (card == -1)	// card off the bf
+		return 0;
+
+	  card_instance_t* inst = get_card_instance(player, card);
+	  int val = event == EVENT_POWER ? inst->targets[5].player : inst->targets[5].card;
+	  set_characteristic_pt(HIWORD(val) == CARD_ID_ELVISH_IMPERSONATORS ? LOWORD(val) : 0);
+    }
+
+  return 0;
+}
+
+int card_flock_of_rabid_sheep(int player, int card, event_t event)
+{
+  /* Flock of Rabid Sheep	|X|G|G
+   * Sorcery
+   * Flip X coins. For each flip you win, create a 2/2 |Sgreen Sheep creature token named Rabid Sheep. */
+
+  /* If and when someone complains that it's not named "Rabid Sheep", then we make a Rabid Sheep token just for them.
+   * Until then, I can't bring myself to care. */
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  int wins = 0, x = get_card_instance(player, card)->info_slot;
+	  for (; x > 0; --x)
+		if (flip_a_coin(player, card))
+		  ++wins;
+
+	  if (wins)
+		{
+		  token_generation_t token;
+		  default_token_definition(player, card, CARD_ID_SHEEP, &token);
+		  token.pow = token.tou = 2;
+		  token.qty = wins;
+
+		  generate_token(&token);
+		}
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
+}
 
 /* Free-Range Chicken	|3|G
  * Creature - Chicken 3/3
@@ -256,9 +889,74 @@ int has_reminder_text(int player, int card)
  * Creature - Ogre 2/2
  * When ~ enters the battlefield, if one player has won more Magic games that day than any other player, that player gains control of ~. */
 
+int card_growth_spurt(int player, int card, event_t event)
+{
+  /* Growth Spurt	|1|G
+   * Instant
+   * Roll a six-sided die. Target creature gets +X/+X until end of turn, where X is the result. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  target_definition_t td;
+	  default_target_definition(player, card, &td, TYPE_CREATURE);
+	  if (valid_target(&td))
+		{
+		  card_instance_t* inst = get_card_instance(player, card);
+		  int x = roll_d6t(player, player, card, inst->targets[0].player, inst->targets[0].card);
+		  pump_until_eot(player, card, inst->targets[0].player, inst->targets[0].card, x, x);
+		}
+	  kill_card(player, card, KILL_DESTROY);
+	  return 0;	// don't use vanilla_instant_pump's resolution
+	}
+
+  return vanilla_instant_pump(player, card, event, ANYBODY, player, 4, 4, 0, 0);
+}
+
 /* Gus	|2|G
  * Creature - Gus 2/2
  * ~ enters the battlefield with a +1/+1 counter on it for each Magic game you have lost to one of your opponents since you last won a game against them. */
+
+static const char* target_must_have_counters(int who_chooses, int player, int card,
+											 int targeting_player, int targeting_card)
+{
+  return count_counters(player, card, -1) ? NULL : "must have counters";
+}
+int card_hungry_hungry_heifer(int player, int card, event_t event)
+{
+  /* Hungry Hungry Heifer	|2|G
+   * Creature - Cow 3/3
+   * At the beginning of your upkeep, you may remove a counter from a permanent you control. If you don't, sacrifice ~. */
+
+  upkeep_trigger_ability(player, card, event, player);
+
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
+	{
+	  target_definition_t td;
+	  base_target_definition(player, card, &td, TYPE_PERMANENT);
+	  td.preferred_controller = player;
+	  td.allowed_controller = player;
+	  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	  td.extra = target_predicate_extra(target_must_have_counters);
+
+	  card_instance_t* instance = get_card_instance(player, card);
+	  instance->number_of_targets = 0;
+	  if (can_target(&td) && pick_target(&td, "TARGET_PERMANENT"))
+		{
+		  instance->number_of_targets = 0;
+		  counter_t typ = choose_existing_counter_type(player, player, card, instance->targets[0].player, instance->targets[0].card,
+													   CECT_HUMAN_CAN_CANCEL | CECT_REMOVE | CECT_CONSIDER_ALL, -1, -1);
+		  if (typ != COUNTER_invalid)
+			{
+			  remove_counter(player, card, instance->targets[0].player, instance->targets[0].card, typ);
+			  return 0;
+			}
+		}
+
+	  kill_card(player, card, KILL_SACRIFICE);
+	}
+
+  return 0;
+}
 
 /* Incoming!	|4|G|G|G|G
  * Sorcery
@@ -274,6 +972,47 @@ int has_reminder_text(int player, int card)
 /* Squirrel Farm	|2|G
  * Enchantment
  * |1|G: Reveal a card in your hand, covering the artist credit. Target opponent guesses the artist. If they guess wrong, create a 1/1 |Sgreen Squirrel creature token. */
+
+int card_team_spirit(int player, int card, event_t event)
+{
+  /* Team Spirit	|2|G
+   * Instant
+   * Creatures target player's team controls get +1/+1 until end of turn. */
+
+  if (!IS_GS_EVENT(player, card, event))
+	return 0;
+
+  target_definition_t td;
+  default_target_definition(player, card, &td, 0);
+  td.zone = TARGET_ZONE_PLAYERS;
+  td.preferred_controller = player;
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  if (valid_target(&td))
+		pump_subtype_until_eot(player, card, get_card_instance(player, card)->targets[0].player, -1, 1, 1, 0, 0);
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
+}
+
+int card_timmy_power_gamer(int player, int card, event_t event)
+{
+  /* Timmy, Power Gamer	|2|G|G
+   * Legendary Creature - Human Gamer 1/1
+   * |4: You may put a creature card from your hand onto the battlefield. */
+
+  if (event == EVENT_RESOLVE_ACTIVATION)
+	{
+	  test_definition_t test;
+	  new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
+	  new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
+	}
+
+  return generic_activated_ability(player, card, event, 0, MANACOST_X(4), 0, NULL, NULL);
+}
 
 /* Ashnod's Coupon	|0
  * Artifact
@@ -302,13 +1041,46 @@ int has_reminder_text(int player, int card)
  * Artifact
  * |2, |T: Move a counter from one permanent onto another. If the second permanent refers to any kind of counter, the moved counter becomes one of those counters. Otherwise, it becomes a +1/+1 counter. */
 
-/* ManalinkEh 2022: 0x2302b40; original cards/unglued_unhinged.c:197. */
-static int roll_d6_shim(int player, int card)
+int card_jack_in_the_mox(int player, int card, event_t event)
 {
-  int result;
+  /* Jack-in-the-Mox	|0
+   * Artifact
+   * |T: Roll a six-sided die. This ability has the indicated effect.
+   * 1 - Sacrifice ~ and you lose 5 life.
+   * 2 - Add |W.
+   * 3 - Add |U.
+   * 4 - Add |B.
+   * 5 - Add |R.
+   * 6 - Add |G. */
 
-  result = roll_d6t(player, player, card, -1, -1);
-  return result;
+  if (event == EVENT_ACTIVATE)
+	{
+	  get_card_instance(player, card)->state |= STATE_TAPPED;
+	  color_t col = COLOR_COLORLESS;
+	  switch (roll_d6(player, player, card))
+		{
+		  case 1:
+			lose_life(player, 5);
+			kill_card(player, card, KILL_SACRIFICE);
+			break;
+
+		  case 2:	col = COLOR_WHITE;	break;
+		  case 3:	col = COLOR_BLUE;	break;
+		  case 4:	col = COLOR_BLACK;	break;
+		  case 5:	col = COLOR_RED;	break;
+		  case 6:	col = COLOR_GREEN;	break;
+		  default:	break;
+		}
+
+	  if (col == COLOR_COLORLESS || !can_produce_mana(player, card))
+		tapped_for_mana_color = -2;
+	  else
+		produce_mana_tapped(player, card, col, 1);
+
+	  return 0;
+	}
+
+  return mana_producer(player, card, event);
 }
 
 /* Jester's Sombrero	|2
@@ -320,6 +1092,67 @@ static int roll_d6_shim(int player, int card)
  * ~ enters the battlefield tapped.
  * |7, |T, Sacrifice ~: Choose target player. At the beginning of the next end step, exchange life totals with that player, exchange control of all permanents you and that player control, and exchange cards in your hands, cards in your libraries, and cards in your graveyards. */
 
+static int
+rock_paper_scissors(int player, int card, event_t event, int beaten)
+{
+  if (event == EVENT_ABILITIES
+	  && get_card_name(affected_card_controller, affected_card) == beaten
+	  && in_play(player, card)
+	  && is_what(affected_card_controller, affected_card, TYPE_CREATURE)
+	  && !is_humiliated(player, card, AL_STATIC))
+	{
+	  cannot_attack(affected_card_controller, affected_card, event);
+	  cannot_block(affected_card_controller, affected_card, event);
+	}
+  return 0;
+}
+
+int card_paper_tiger(int player, int card, event_t event)
+{
+  /* Paper Tiger	|4
+   * Artifact Creature - Cat 4/3
+   * Creatures named Rock Lobster can't attack or block. */
+
+  return rock_paper_scissors(player, card, event, CARD_ID_ROCK_LOBSTER);
+}
+
+int card_rock_lobster(int player, int card, event_t event)
+{
+  /* Rock Lobster	|4
+   * Artifact Creature - Lobster 4/3
+   * Creatures named Scissors Lizard can't attack or block. */
+
+  return rock_paper_scissors(player, card, event, CARD_ID_SCISSORS_LIZARD);
+}
+
+int card_scissors_lizard(int player, int card, event_t event)
+{
+  /* Scissors Lizard	|4
+   * Artifact Creature - Lizard 4/3
+   * Creatures named Paper Tiger can't attack or block. */
+
+  return rock_paper_scissors(player, card, event, CARD_ID_PAPER_TIGER);
+}
+
+int card_spatula_of_the_ages(int player, int card, event_t event)
+{
+  /* Spatula of the Ages	|4
+   * Artifact
+   * |4, |T, Sacrifice ~: You may put a silver-bordered permanent card from your hand onto the battlefield. */
+
+  if (event == EVENT_RESOLVE_ACTIVATION)
+	{
+	  test_definition_t test;
+	  new_default_test_definition(&test, TYPE_PERMANENT, "Select a silver-bordered permanent card.");
+	  test.special_selection_function = &test_has_border_val;
+	  test.value_for_special_selection_function = BORDER_SILVER;
+	  new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_CMC, &test);
+	}
+
+  return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_X(4),
+								   0, NULL, NULL);
+}
+
 /* Urza's Contact Lenses	|0
  * Artifact
  * ~ enters the battlefield tapped.
@@ -327,16 +1160,120 @@ static int roll_d6_shim(int player, int card)
  * As long as ~ is untapped, all players play with their hands revealed.
  * Clap your hands twice: You may tap or untap ~. */
 
+int card_urzas_science_fair_project(int player, int card, event_t event)
+{
+  /* Urza's Science Fair Project	|6
+   * Artifact Creature - Construct 4/4
+   * |2: Roll a six-sided die. ~ gets the indicated result.
+   * 1 - It gets -2/-2 until end of turn.
+   * 2 - Prevent all combat damage it would deal this turn.
+   * 3 - It gains vigilance until end of turn.
+   * 4 - It gains first strike until end of turn.
+   * 5 - It gains flying until end of turn.
+   * 6 - It gets +2/+2 until end of turn. */
+
+  if (event == EVENT_RESOLVE_ACTIVATION)
+	{
+	  int rolled = roll_d6(player, player, card);
+
+	  card_instance_t* inst = get_card_instance(player, card);
+	  target_t par;
+	  par.player = inst->parent_controller;
+	  par.card = inst->parent_card;
+	  if (!in_play(par.player, par.card))
+		return 0;
+
+	  switch (rolled)
+		{
+		  case 1:
+			pump_until_eot_merge_previous_alt(player, card, par.player, par.card, -2, -2, 1);
+			break;
+
+		  case 2:
+			negate_combat_damage_this_turn(player, card, par.player, par.card, 2);
+			break;
+
+		  case 3:
+			pump_ability_until_eot_no_repeat_alt(player, card, par.player, par.card, 0, SP_KEYWORD_VIGILANCE, 3);
+			break;
+
+		  case 4:
+			pump_ability_until_eot_no_repeat_alt(player, card, par.player, par.card, KEYWORD_FIRST_STRIKE, 0, 4);
+			break;
+
+		  case 5:
+			pump_ability_until_eot_no_repeat_alt(player, card, par.player, par.card, KEYWORD_FLYING, 0, 5);
+			break;
+
+		  case 6:
+			pump_until_eot_merge_previous_alt(player, card, par.player, par.card, 2, 2, 1);
+			break;
+		}
+	}
+
+  return generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL);
+}
+
 // Plains, Island, Swamp, Mountain, Forest.
 
 /************
  * Unhinged *
  ************/
 
+
 /* Atinlay Igpay	|5|W
  * Eaturecray - Igpay
  * Oubleday ikestray
  * Enwhay ouyay eakspay ay onnay-igpay-atinlay ordway, acrificesay ~. */
+
+int card_awol(int player, int card, event_t event)
+{
+  /* AWOL	|2|W
+   * Instant
+   * Exile target attacking creature. Then remove it from the game. Then put it into the absolutely-removed-from-the-freaking-game-forever zone. */
+
+  // game effects: exile, then if it's a card in exile, obliterate it
+
+  if (!IS_GS_EVENT(player, card, event))
+	return 0;
+
+  target_definition_t td;
+  default_target_definition(player, card, &td, TYPE_CREATURE);
+  td.required_state = TARGET_STATE_ATTACKING;
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  if (valid_target(&td))
+		{
+		  card_instance_t* inst = get_card_instance(player, card);
+
+		  if (is_token(inst->targets[0].player, inst->targets[0].card))	// will be removed from exile anyway
+			kill_card(inst->targets[0].player, inst->targets[0].card, KILL_EXILE);
+		  else
+			{
+			  int owner = get_owner(inst->targets[0].player, inst->targets[0].card);
+			  int iid = get_original_internal_card_id(inst->targets[0].player, inst->targets[0].card);
+			  int csvid = cards_data[iid].id, csvids[2], meld;
+			  if ((meld = IS_MELDED(csvid)))
+				{
+				  unmeld(csvid, &csvids[0], &csvids[1]);
+				  csvid = csvids[0];
+				}
+			  kill_card(inst->targets[0].player, inst->targets[0].card, KILL_EXILE);
+			  /* This assumes the exile was successful, which (until WOTC prints a card that replaces exiling or
+			   * leaving the battlefield) it always will be. */
+			  remove_card_from_rfg(owner, csvid);
+			  if (meld)
+				{
+				  remove_card_from_rfg(owner, csvids[1]);
+				}
+			}
+		}
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ATTACKING_CREATURE", 1, NULL);
+}
 
 /* Bosom Buddy	|3|W
  * Creature - Elephant Townsfolk 1/4
@@ -424,6 +1361,26 @@ static int roll_d6_shim(int player, int card)
  * Enchantment
  * "Until end of turn" and "this turn" effects don't end. */
 
+int card_wordmail(int player, int card, event_t event)
+{
+  /* Wordmail	|W
+   * Enchantment - Aura
+   * Enchant creature
+   * Enchanted creature gets +1/+1 for each word in its name. */
+
+  card_instance_t* inst;
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS)
+	  && (inst = in_play(player, card))
+	  && !is_humiliated(player, card, AL_STATIC)
+	  && affect_me(inst->damage_target_player, inst->damage_target_card))
+	event_result += words_in_name(inst->damage_target_player, inst->damage_target_card);
+
+  if (!IS_AURA_EVENT(player, card, event))
+	return 0;
+
+  return vanilla_aura(player, card, event, player);
+}
+
 /* _____	|1|U
  * Creature - Shapeshifter 1/1
  * |1: This card's name becomes the card name of your choice. Activate this ability anywhere, anytime. */
@@ -461,6 +1418,37 @@ static int roll_d6_shim(int player, int card)
  * If ~ is in your hand, you may sneak ~ onto the battlefield. If an opponent catches you right away, that player may exile ~.
  * Flying */
 
+const char* target_has_2_word_name(int who_chooses, int player, int card, int targeting_player, int targeting_card)
+{
+  return words_in_name(player, card) == 2 ? NULL : "two-word name";
+}
+int card_double_header(int player, int card, event_t event)
+{
+  /* Double Header	|3|U|U
+   * Creature - Drake 2/3
+   * Flying
+   * When ~ enters the battlefield, you may return target permanent with a two-word name to its owner's hand. */
+
+  etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+  if (event == EVENT_ETB_ABILITY)
+	{
+	  target_definition_t td;
+	  default_target_definition(player, card, &td, TYPE_PERMANENT);
+	  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	  td.extra = target_predicate_extra(target_has_2_word_name);
+
+	  card_instance_t* inst = get_card_instance(player, card);
+
+	  if (can_target(&td)
+		  && new_pick_target(&td, "Select target permanent with a two-word name.", 0, GS_LITERAL_PROMPT))
+		bounce_permanent(inst->targets[0].player, inst->targets[0].card);
+
+	  inst->number_of_targets = 0;
+	}
+
+  return 0;
+}
+
 /* Flaccify	|2|U
  * Instant
  * Counter target spell unless its controller pays |3{1/2}. */
@@ -479,6 +1467,22 @@ static int roll_d6_shim(int player, int card)
  * |2: ~ gets +2/-2 or -2/+2 until end of turn.
  * |2: Untap ~. */
 
+int card_johnny_combo_player(int player, int card, event_t event)
+{
+  /* Johnny, Combo Player	|2|U|U
+   * Legendary Creature - Human Gamer 1/1
+   * |4: Search your library for a card, put that card into your hand, then shuffle. */
+
+  if (event == EVENT_RESOLVE_ACTIVATION)
+	{
+	  test_definition_t test;
+	  new_default_test_definition(&test, TYPE_ANY, "Select a card.");
+	  new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
+	}
+
+  return generic_activated_ability(player, card, event, 0, MANACOST_X(4), 0, NULL, NULL);
+}
+
 /* Loose Lips	|U
  * Enchantment - Aura
  * Enchant creature
@@ -490,6 +1494,46 @@ static int roll_d6_shim(int player, int card)
  * Creature - Human Gamer 1/2
  * |U: Change the text of target spell or permanent by replacing all instances of + with -, and vice versa, until end of turn. */
 
+int card_mise(int player, int card, event_t event)
+{
+  /* Mise	|U
+   * Instant
+   * Choose a nonland card name, then reveal the top card of your library. If that card has the chosen name, you draw three cards. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  int csvid_chosen, iid_on_top = deck_ptr[player][0];
+	  if (!IS_AI(player))
+		{
+		  test_definition_t test;
+		  new_default_test_definition(&test, TYPE_LAND, "");
+		  test.type_flag = DOESNT_MATCH;
+		  csvid_chosen = choose_a_card_test_ct("Choose a nonland card name.", &test, -1, ~TYPE_LAND);
+		}
+	  else
+		{
+		  if (iid_on_top == -1 || is_what(-1, iid_on_top, TYPE_LAND))
+			csvid_chosen = CARD_ID_LABORATORY_MANIAC;
+		  else
+			csvid_chosen = cards_data[iid_on_top].id;	// What a filthy cheater.
+		}
+
+	  if (player == AI || (trace_mode & 2))
+		look_at_iid(player, card, get_internal_card_id_from_csv_id(csvid_chosen), "chooses:");
+
+	  if (iid_on_top != -1)
+		{
+		  reveal_card_iid(player, card, iid_on_top);
+		  if (cards_data[iid_on_top].id == csvid_chosen)
+			draw_cards(player, 3);
+		}
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return basic_spell(player, card, event);
+}
+
 /* Moniker Mage	|2|U
  * Creature - Human Wizard 2/2
  * |U, Say your middle name: ~ gains shroud until end of turn.
@@ -498,6 +1542,61 @@ static int roll_d6_shim(int player, int card)
 /* Mouth to Mouth	|3|U
  * Sorcery
  * Choose target opponent and target creature they control. You and that player have a breath-holding contest. If you win, you gain control of that creature. */
+
+static int
+num_letters_permanents_names_include(int player)
+{
+  char letter[26] = {0};
+
+  int c, i;
+  card_instance_t* inst;
+  for (c = 0; c < active_cards_count[player]; ++c)
+	if ((inst = in_play(player, c)) && is_what(player, c, TYPE_PERMANENT))
+	  {
+		// Now here are two intuitively-named functions.
+		int csvid = get_card_name(player, c);
+		const char* name = get_card_name_by_id(csvid);
+
+		for (i = 0; name[i]; ++i)
+		  {
+			unsigned char ltr = lc_unaccent_map[(unsigned char)name[i]];
+			if (ltr == 198 || ltr == 230)
+			  {
+				letter['a' - 'a'] = 1;
+				letter['e' - 'a'] = 1;
+			  }
+			else if (ltr >= 'a' && ltr <= 'z')
+			  letter[ltr - 'a'] = 1;
+		  }
+	  }
+
+  int n = 0;
+  for (i = 0; i < 26; ++i)
+    if (letter[i])
+      ++n;
+  return n;
+}
+int card_now_i_know_my_abcs(int player, int card, event_t event)
+{
+  /* Now I Know My ABC's	|1|U|U
+   * Enchantment
+   * At the beginning of your upkeep, if you control permanents with names that include all twenty-six letters of the English alphabet, you win the game. */
+
+  if (trigger_condition == TRIGGER_UPKEEP && (event == EVENT_TRIGGER || event == EVENT_RESOLVE_TRIGGER)
+	  && current_turn == player
+	  && num_letters_permanents_names_include(player) >= 26	// relatively expensive
+	  && upkeep_trigger(player, card, event))
+	lose_the_game(1-player);
+
+  if (event == EVENT_SHOULD_AI_PLAY && current_phase == PHASE_DISCARD)
+    {
+      int n = num_letters_permanents_names_include(player) - 10;	// note this includes 11 by itself
+      if (n > 0)
+        ai_modifier += (player == AI ? 1 : -1) * n * n;
+    }
+
+  return global_enchantment(player, card, event);
+}
 
 /* Number Crunch	|2|U
  * Instant
@@ -535,42 +1634,136 @@ static int roll_d6_shim(int player, int card)
  * Creature - Donkey Zombie 303/1
  * |1|B, Growl: Regenerate ~. */
 
-/* ManalinkEh 2022: 0x2302910; original cards/unglued_unhinged.c:199. */
-int test_has_border_val(int iid, intptr_t val, int player, int card)
+static int
+three_nonland_permanents_start_with_same_letter(void)
 {
-  border_t border;
+  int letter[26] = {0};
+  int p, c;
+  for (p = 0; p <= 1; ++p)
+    for (c = 0; c < active_cards_count[p]; ++c)
+      if (in_play(p, c) && !is_what(p, c, TYPE_LAND) && is_what(p, c, TYPE_PERMANENT))
+		{
+		  int csvid = get_card_name(p, c);
+		  const char* name = get_card_name_by_id(csvid);
 
-  border = get_border_color((unsigned int)cards_data[iid].id);
-  return (unsigned int)(val == border);
+		  unsigned char ltr = lc_unaccent_map[(unsigned char)name[0]];
+		  if (ltr == 198 || ltr == 230)
+			{
+			  if (++letter['a' - 'a'] >= 3
+				  || ++letter['e' - 'a'] >= 3)
+				return 1;
+			}
+		  else if (ltr >= 'a' && ltr <= 'z'
+				   && ++letter[ltr - 'a'] >= 3)
+			return 1;
+		}
+  return 0;
+}
+int card_bloodletter(int player, int card, event_t event)
+{
+  /* Bloodletter	|2|B
+   * Creature - Zombie 2/3
+   * When the names of three or more nonland permanents begin with the same letter, sacrifice ~. If you do, it deals 2 damage to each creature and each player. */
+
+  if (event == EVENT_STATIC_EFFECTS && in_play(player, card) && !is_humiliated(player, card, AL_TRIG)
+	  && three_nonland_permanents_start_with_same_letter()
+	  && can_sacrifice_this_as_cost(player, card))	// it's not always true, and it's a cost - 118.12
+	{
+	  kill_card(player, card, KILL_SACRIFICE);
+	  new_damage_all(player, card, ANYBODY, 2, NDA_ALL_CREATURES | NDA_PLAYER_TOO, NULL);
+	}
+
+  return 0;
 }
 
-/* ManalinkEh 2022: 0x2303170; original cards/unglued_unhinged.c:206. */
-void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int val)
+int card_booster_tutor(int player, int card, event_t event)
 {
-  card_instance_t *instance;
-  int legacy_card;
-  target_t existing_legacy;
+  /* Booster Tutor	|B
+   * Instant
+   * Open a sealed Magic booster pack, reveal the cards, and put one of those cards into your hand. (Remove that card from your deck before beginning a new game.) */
 
-  instance = get_card_instance(player, card);
-  instance->targets[5].player = marker << 0x10 | val & 0xffffU;
-  existing_legacy = find_repeat_legacy_effect_alt(player, card, fxfn, player, card, -1, 2);
-  if (existing_legacy.player < 0)
+  if (event == EVENT_RESOLVE_SPELL)
   {
-
-    legacy_card = create_targetted_legacy_effect(player, card, fxfn, player, card);
-    if (-1 < legacy_card)
+    EXPANSION_t expansion = (EXPANSION_t)-1;
+    if (ai_is_speculating == 1 || (player == 1 && (trace_mode & 2) == 0))
     {
-      instance = get_card_instance(player, legacy_card);
-      instance->eot_toughness = 0x100;
-      return;
+      expansion = EXPANSION_ARABIAN_NIGHTS;
+      announce_expansion_choice(player, card, expansion);
     }
+    else if ((trace_mode & 2) != 0 && player != 0)
+    {
+      TENTATIVE_wait_for_network_result(1, 26);
+      expansion = dblword_628C10;
+      announce_expansion_choice(player, card, expansion);
+    }
+    else
+    {
+      choose_packs(1, PACK_ALLOW_BOOSTER, &expansion, NULL);
+      if ((trace_mode & 2) != 0)
+      {
+        dblword_628C10 = expansion;
+        byte_628C0C = 26;
+        TENTATIVE_send_network_result(0, 26);
+      }
+    }
+    if (is_valid_pack(expansion, 1))
+    {
+      int capacity = pack_size(expansion, 1);
+      int csvids[capacity];
+      int iids[capacity];
+      int num_csvids = make_pack(expansion, 1, csvids);
+      for (int i = 0; i < num_csvids; ++i)
+        iids[i] = get_internal_card_id_from_csv_id(csvids[i]);
+      if (num_csvids == 0)
+      {
+        kill_card(player, card, KILL_DESTROY);
+        return 0;
+      }
+      if (ai_is_speculating != 1 && player == 1)
+        show_deck(0, iids, num_csvids, "Booster contents", 0, gs_done_008b40e0);
+      test_definition_t test;
+      _Static_assert(sizeof(test) == (sizeof(void *) == 8 ? 232 : 216), "native Booster Tutor filter");
+      default_test_definition(&test, 0xff);
+      int selected;
+      do
+      {
+        selected = select_card_from_zone(player, player, iids, num_csvids, 1, 1, -1, &test);
+      } while (selected < 0 || selected >= num_csvids);
+      int added = add_card_to_hand(player, iids[selected]);
+      if (player == 1)
+        reveal_card(1, card, 1, added);
+    }
+    kill_card(player, card, 2);
   }
-  else
-  {
-    instance = get_card_instance(existing_legacy.player, existing_legacy.card);
-    instance->targets[0x12].card = instance->targets[0x12].card + 1;
-  }
-  return;
+  return basic_spell(player, card, event);
+}
+
+static const char* target_has_reminder_text(int who_chooses, int player, int card,
+											int targeting_player, int targeting_card)
+{
+  return has_reminder_text(player, card) ? NULL : "reminder text";
+}
+int card_duh(int player, int card, event_t event)
+{
+  /* Duh	|B
+   * Instant
+   * Destroy target creature with reminder text. (Reminder text is any italicized text in parentheses that explains rules you already know.) */
+
+  target_definition_t td;
+  default_target_definition(player, card, &td, TYPE_CREATURE);
+  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+  td.extra = target_predicate_extra(target_has_reminder_text);
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  card_instance_t* instance = get_card_instance(player, card);
+	  if (valid_target(&td))
+		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_CAN_TARGET|GS_LITERAL_PROMPT, &td, "Select target creature with reminder text.", 1, NULL);
 }
 
 /* Enter the Dungeon	|B|B
@@ -580,6 +1773,72 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
 /* Eye to Eye	|2|B
  * Instant
  * You and target creature's controller have a staring contest. If you win, destroy that creature. */
+
+int card_the_fallen_apart(int player, int card, event_t event)
+{
+  /* The Fallen Apart	|2|B|B
+   * Creature - Zombie 4/4
+   * ~ enters the battlefield with two arms and two legs.
+   * Whenever damage is dealt to ~, remove an arm or a leg from it.
+   * ~ can't attack if it has no legs and can't block if it has no arms. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	get_card_instance(player, card)->targets[5].card = (CARD_ID_THE_FALLEN_APART << 16) | (2 << 8) | 2;
+
+  card_instance_t* inst;
+
+  if (!is_humiliated(player, card, AL_TRIG)
+	  && damage_dealt_to_me_arbitrary(player, card, event, 0, player, card))
+	{
+	  inst = get_card_instance(player, card);
+	  if (HIWORD(inst->targets[5].card) != CARD_ID_THE_FALLEN_APART)
+		return 0;
+
+	  int arms = SBYTE1(inst->targets[5].card);
+	  int legs = SBYTE0(inst->targets[5].card);
+
+	  if (arms > 0 || legs > 0)
+		{
+		  char limbs[600];
+		  if (ai_is_speculating == 1)
+			limbs[0] = 0;
+		  else
+			sprintf(limbs, "%d arm%s, %d leg%s", arms, arms == 1 ? "" : "s", legs, legs == 1 ? "" : "s");
+
+		  int remove_leg = DIALOG(player, card, EVENT_CAST_SPELL,
+								  DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL, DLG_HEADER(limbs),
+								  "Remove arm", arms > 0, arms > 1 ? 1000 : 1,
+								  "Remove leg", legs > 0, legs > 1 ? 1000 : 1);
+
+		  if (!remove_leg && arms > 0)
+			--arms;
+		  if (remove_leg && legs > 0)
+			--legs;
+
+		  inst->targets[5].card = (CARD_ID_THE_FALLEN_APART << 16) | (arms << 8) | legs;
+		}
+	}
+
+  if (event == EVENT_ABILITIES && affect_me(player, card) && (inst = in_play(player, card))
+	  && !is_humiliated(player, card, AL_STATIC))
+	{
+	  int arms, legs;
+	  if (HIWORD(inst->targets[5].card) != CARD_ID_THE_FALLEN_APART)
+		arms = legs = 0;
+	  else
+		{
+		  arms = SBYTE1(inst->targets[5].card);
+		  legs = SBYTE0(inst->targets[5].card);
+		}
+
+	  if (legs <= 0)
+		cannot_attack(player, card, event);
+	  if (arms <= 0)
+		cannot_block(player, card, event);
+	}
+
+  return 0;
+}
 
 /* Farewell to Arms	|1|B|B
  * Enchantment
@@ -692,6 +1951,33 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
  * Creature - Goblin Mime 2/2
  * When you speak, sacrifice ~. */
 
+int card_goblin_secret_agent(int player, int card, event_t event)
+{
+  /* Goblin Secret Agent	|2|R
+   * Creature - Goblin Rogue 2/2
+   * First strike
+   * At the beginning of your upkeep, reveal a card from your hand at random. */
+
+  upkeep_trigger_ability(player, card, event, player);
+  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
+	{
+	  int indices[151];
+	  int num_in_hand = 0;
+	  int c;
+	  for (c = 0; c < active_cards_count[player]; ++c)
+		if (in_hand(player, c))
+		  indices[num_in_hand++] = c;
+
+	  if (num_in_hand > 0)
+		{
+		  c = indices[network_rand(player, num_in_hand)];
+		  reveal_card(player, card, player, c);
+		}
+	}
+
+  return 0;
+}
+
 /* Goblin S.W.A.T. Team	|3|R
  * Creature - Goblin Warrior 2/2
  * Say "~": Put a +1/+1 counter on ~ unless an opponent swats the table within five seconds. Activate this ability only once each turn. */
@@ -707,6 +1993,48 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
 /* Orcish Paratroopers	|2|R
  * Creature - Orc Paratrooper 4/4
  * When ~ enters the battlefield, flip it from a height of at least one foot. Sacrifice ~ unless it turns over completely at least once during the flip and lands face up. */
+
+int card_punctuate(int player, int card, event_t event)
+{
+  /* Punctuate	|3|R
+   * Instant
+   * ~ deals damage to target creature equal to half the number of punctuation marks in that creature's text box. (The punctuation marks are ! ? , ; : - -- ( ) / " " ' ' & .) */
+
+  /* I'm not including the bullet for modes, even though it's now used in rules text but wasn't when Punctuate was
+   * printed, since it's not in the reminder text, and WOTC didn't give this card an update during the unset Oracle
+   * update that was supposed to come out with Unstable.  I'm also omitting normal hyphens - that is, not en-dashes or
+   * em-dashes, but -'s - since they're used for minus signs, and plus signs aren't included. */
+
+  if (!IS_GS_EVENT(player, card, event))
+	return 0;
+
+  target_definition_t td;
+  default_target_definition(player, card, &td, TYPE_CREATURE);
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  if (valid_target(&td))
+		{
+		  card_instance_t* inst = get_card_instance(player, card);
+
+		  char rules[3000];
+		  get_rules_text(rules, inst->targets[0].player, inst->targets[0].card, 0);
+
+		  const char* pos = rules;
+		  int punc = 0;
+		  while ((pos = strpbrk(pos, "!?,;:" ENDASH EMDASH "()/\"" RQUOTE LQUOTE "'" LAPOS RAPOS "&.")))
+			{
+			  ++pos;
+			  ++punc;
+			}
+
+		  damage_creature(inst->targets[0].player, inst->targets[0].card, punc / 2, player, card);
+		}
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
 
 /* Pygmy Giant	|1|R|R
  * Creature - Giant 0/2
@@ -748,6 +2076,25 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
 /* Creature Guy	|3|G
  * Creature - Beast 3/3
  * Gotcha - If an opponent says "creature" or "guy," you may say "Gotcha!" When you do, return ~ from your graveyard to your hand. */
+
+int card_elvish_house_party(int player, int card, event_t event)
+{
+  /* Elvish House Party	|4|G|G
+   * Creature - Elf Rogue 100/100
+   * ~'s power and toughness are each equal to the current hour, using the twelve-hour system. */
+
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card)
+	  && !is_humiliated(player, card, AL_STATIC))
+	{
+	  int hour = localtime_hour() % 12;
+      if (hour == 0)
+		hour = 12;
+
+      set_characteristic_pt(hour);
+	}
+
+  return 0;
+}
 
 /* Fat Ass	|4|G
  * Creature - Donkey Shaman 2/303
@@ -812,6 +2159,23 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
  * If you control two or more |Sgreen permanents that share an artist, you may cast this spell without paying its mana cost.
  * Exile target artifact. */
 
+int card_shoe_tree(int player, int card, event_t event)
+{
+  /* Shoe Tree	|4|G
+   * Creature - Treefolk 3/3
+   * ~ enters the battlefield with up to two shoe counters on it. Use your shoes as counters.
+   * ~ gets +1/+1 for each shoe counter on it. */
+
+  // No option to choose fewer counters.  Oh well.
+  enters_the_battlefield_with_counters(player, card, event, COUNTER_SHOE, 2);
+
+  if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card)
+	  && !is_humiliated(player, card, AL_STATIC))
+	event_result += count_counters(player, card, COUNTER_SHOE);
+
+  return 0;
+}
+
 /* Side to Side	|2|G
  * Instant
  * You and target opponent arm-wrestle. If you win, create a 3/3 |Sgreen Ape creature token. */
@@ -830,16 +2194,167 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
  * Instant
  * Target creature gets +31/2/+31/2 until end of turn. */
 
-// No Expansion-Symbol token.  Sorry.
+int card_symbol_status(int player, int card, event_t event)
+{
+  /* Symbol Status	|2|G|G
+   * Sorcery
+   * Create a 1/1 colorless Expansion-Symbol creature token for each different expansion symbol among permanents you control. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  char expansions[EXPANSION_LAST + 1] = {0};
+	  int any_expansion_symbols;
+	  get_config_data(-1 /*base cfg*/, 1 /*fullcard_expansion_visible*/, &any_expansion_symbols);
+	  if (any_expansion_symbols)
+		{
+		  int no_early_core_sets;
+		  get_config_data(3 /*classic*/, 2 /*fullcard_expansion_no_early_core_sets*/, &no_early_core_sets);
+
+		  int p, c;
+		  for (p = 0; p <= 1; ++p)
+			for (c = 0; c < active_cards_count[p]; ++c)
+			  if (in_play(p, c) && is_what(p, c, TYPE_PERMANENT))
+				{
+				  int exp = get_rarity(get_id(p, c))->default_expansion;
+				  if (exp >= 0 && exp <= EXPANSION_LAST)
+					expansions[exp] = 1;
+				}
+
+		   if (no_early_core_sets)
+		     expansions[EXPANSION_LIMITED_EDITION_ALPHA]
+		       = expansions[EXPANSION_LIMITED_EDITION_BETA]
+		       = expansions[EXPANSION_UNLIMITED_EDITION]
+		       = expansions[EXPANSION_REVISED_EDITION]
+		       = expansions[EXPANSION_FOURTH_EDITION]
+		       = expansions[EXPANSION_FIFTH_EDITION] = 0;
+
+		   int i, x = 0;
+		   for (i = 1; i <= EXPANSION_LAST; ++i)
+		     if (expansions[i])
+		       ++x;
+
+		   if (x > 0)
+			 generate_tokens_by_id(player, card, CARD_ID_EXPANSION_SYMBOL, x);
+		}
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return basic_spell(player, card, event);
+}
+
+int card_uktabi_kong(int player, int card, event_t event)
+{
+  /* Uktabi Kong	|5|G|G|G
+   * Creature - Ape 8/8
+   * Trample
+   * When ~ enters the battlefield, destroy all artifacts.
+   * Tap two untapped Apes you control: Create a 1/1 |Sgreen Ape creature token. */
+
+  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+  if (event == EVENT_ETB_ABILITY)
+	{
+	  test_definition_t test;
+	  default_test_definition(&test, TYPE_ARTIFACT);
+	  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_DESTROY);
+	}
+
+  if (!IS_GAA_EVENT(event))
+	return 0;
+
+  target_definition_t td;
+  base_target_definition(player, card, &td, TYPE_PERMANENT);
+  td.illegal_state = TARGET_STATE_TAPPED;
+  td.required_subtype = SUBTYPE_APE;
+  td.preferred_controller = td.allowed_controller = player;
+
+  if (event == EVENT_RESOLVE_ACTIVATION)
+	{
+	  token_generation_t token;
+	  default_token_definition(player, card, CARD_ID_APE, &token);
+	  token.pow = token.tou = 1;
+
+	  generate_token(&token);
+	}
+
+  return generic_activated_ability_with_tapsubtype_as_cost(player, card, event, 0, MANACOST0, 0, NULL, NULL, &td, 2);
+}
 
 /* "Ach! Hans, Run!"	|2|R|R|G|G
  * Enchantment
  * At the beginning of your upkeep, you may say "Ach! Hans, run! It's the . . ." and the name of a creature card. If you do, search your library for a card with that name, put it onto the battlefield, then shuffle your library. That creature gains haste. Exile it at the beginning of the next end step. */
 
+const char* target_has_silver_border(int who_chooses, int player, int card, int targeting_player, int targeting_card)
+{
+  return get_border_color(get_id(player, card)) == BORDER_SILVER ? NULL : "silver-bordered";
+}
+int card_ass_whuppin(int player, int card, event_t event)
+{
+  /* Ass Whuppin'	|1|W|B
+   * Sorcery
+   * Destroy target silver-bordered permanent in any game you can see from your seat. */
+
+  if (!IS_GS_EVENT(player, card, event))
+	return 0;
+
+  target_definition_t td;
+  default_target_definition(player, card, &td, TYPE_PERMANENT);
+  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+  td.extra = target_predicate_extra(target_has_silver_border);
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  if (valid_target(&td))
+		{
+		  card_instance_t* inst = get_card_instance(player, card);
+		  kill_card(inst->targets[0].player, inst->targets[0].card, KILL_DESTROY);
+		}
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+					   "Select target silver-bordered permanent.", 1, NULL);
+}
+
 /* Meddling Kids	|2|W|U
  * Creature - Human Child 2/3
  * As ~ enters the battlefield, choose a word with four or more letters.
  * Spells with the chosen word in their text box can't be cast. */
+
+static int test_rare_or_mythic(int iid, intptr_t val, int player, int card)
+{
+  int rar = get_rarity(cards_data[iid].id)->default_rarity;
+  return rar == RARE || rar == MYTHIC;
+}
+int card_rare_b_gone(int player, int card, event_t event)
+{
+  /* Rare-B-Gone	|2|B|R
+   * Sorcery
+   * Each player sacrifices all permanents that are rare or mythic rare, then each player reveals their hand and discards all cards that are rare or mythic rare. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	{
+	  test_definition_t test;
+	  default_test_definition(&test, TYPE_PERMANENT);
+	  test.special_selection_function = &test_rare_or_mythic;
+	  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_SACRIFICE);
+
+	  // new_effect_coercion is a fucking garbage fire
+	  ec_definition_t hoop_to_jump_through;
+	  default_ec_definition(0, player, &hoop_to_jump_through);
+	  hoop_to_jump_through.effect = EC_ALL_WHICH_MATCH_CRITERIA | EC_DISCARD;
+	  /* don't touch the shiny, candy-colored ec_definition_t::special_selection_function, which absolutely nothing
+	   * reads; have to use a test_definition_t, too.  I guess an ACT_DISCARD argument for the similarly-bloated but
+	   * at least mostly working new_manipulate_all() would be too easy. */
+	  test.type = TYPE_ANY;
+	  APNAP(p,
+			hoop_to_jump_through.target_player = p;
+			new_effect_coercion(&hoop_to_jump_through, &test));	// sure hope he didn't have more than 50 cards
+
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+  return basic_spell(player, card, event);
+}
 
 /* Who // What // When // Where // Why	|X|W|/|2|R|/|2|U|/|3|B|/|1|G
  * Instant
@@ -861,6 +2376,29 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
  * Artifact
  * When ~ enters the battlefield, sign it and shuffle it into target player's library. That player reveals each card they draw until they draw ~. When that player draws ~, it deals 191/2 damage to them. */
 
+int card_mana_screw(int player, int card, event_t event)
+{
+  /* Mana Screw	|1
+   * Artifact
+   * |1: Flip a coin. If you win the flip, add |C|C. Activate only as an instant. */
+
+  if (event == EVENT_CAN_ACTIVATE && !(land_can_be_played & LCBP_CHARGING_MANA))
+	return generic_activated_ability(player, card, event, GAA_MANA_ABILITY, MANACOST_X(1), 0, NULL, NULL);
+
+  if (event == EVENT_ACTIVATE)
+	{
+	  generic_activated_ability(player, card, event, GAA_MANA_ABILITY, MANACOST_X(1), 0, NULL, NULL);
+	  if (cancel != 1)
+		{
+		  if (flip_a_coin(player, card))
+			produce_mana(player, COLOR_COLORLESS, 2);
+		  tapped_for_mana_color = -2;
+		}
+	}
+
+  return 0;
+}
+
 /* Mox Lotus	|15
  * Artifact
  * |T: Add |+oo.
@@ -881,6 +2419,53 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
 /* Time Machine	|5
  * Artifact
  * |T: Exile ~ and target nontoken creature you own. Return them to the battlefield at the beginning of your upkeep on your turn X in the next game you play with one of your opponents in this game, where X is the converted mana cost of the exiled creature. */
+
+static int fx_togglodyte(int player, int card, event_t event)
+{
+  int val = txtfx(player, card, event, CARD_ID_TOGGLODYTE);
+  if (val != txtfx_not_found)
+	strcpy(set_legacy_effect_name_addr, val ? "On" : "Off");
+  return 0;
+}
+int card_togglodyte(int player, int card, event_t event)
+{
+  /* Togglodyte	|3
+   * Artifact Creature - Golem 4/4
+   * ~ enters the battlefield turned on.
+   * Whenever a player casts a spell, toggle ~'s ON/OFF switch.
+   * As long as ~ is turned off, it can't attack or block, and prevent all damage it would deal. */
+
+  if (event == EVENT_RESOLVE_SPELL)
+	make_txtfx(player, card, fx_togglodyte, CARD_ID_TOGGLODYTE, 1);
+
+  if (new_specific_spell_played(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY, NULL))
+	{
+	  card_instance_t* inst = get_card_instance(player, card);
+	  int oldval = HIWORD(inst->targets[5].player) == CARD_ID_TOGGLODYTE ? LOWORD(inst->targets[5].player) : 0;
+	  make_txtfx(player, card, fx_togglodyte, CARD_ID_TOGGLODYTE, !oldval);
+	}
+
+  if (event == EVENT_ABILITIES && affect_me(player, card) && !is_humiliated(player, card, AL_STATIC))
+	{
+	  card_instance_t* inst = get_card_instance(player, card);
+	  if (HIWORD(inst->targets[5].player) == CARD_ID_TOGGLODYTE && !LOWORD(inst->targets[5].player))
+		{
+		  cannot_attack(player, card, event);
+		  cannot_block(player, card, event);
+		}
+	}
+
+  card_instance_t* dmg = combat_damage_being_prevented(event);
+  if (dmg && dmg->damage_source_player == player && dmg->damage_source_card == card
+	  && !is_humiliated(player, card, AL_STATIC))
+	{
+	  card_instance_t* inst = get_card_instance(player, card);
+	  if (HIWORD(inst->targets[5].player) == CARD_ID_TOGGLODYTE && !LOWORD(inst->targets[5].player))
+		prevent_damage(affected_card_controller, affected_card, -1);
+	}
+
+  return 0;
+}
 
 /* Toy Boat	|3
  * Artifact Creature - Ship 3/3
@@ -918,2163 +2503,3 @@ void make_txtfx(int player, int card, CardFunction fxfn, card_id_t marker, int v
  * Artifact
  * Premium spells cost |1 less to cast.
  * Premium creatures get +1/+1. */
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x2302cb0; original cards/unglued_unhinged.c:227. */
-static int txtfx_name(int player, int card, event_t event, card_id_t marker)
-{
-  unsigned int packed_text_effect;
-  card_instance_t *instance;
-  unsigned int stored_value;
-
-  instance = get_displayed_card_instance(player, card);
-  instance = get_displayed_card_instance((int)instance->damage_target_player,
-                                         instance->damage_target_card);
-  packed_text_effect = instance->targets[5].player;
-  stored_value = packed_text_effect & 0xffff;
-  if (packed_text_effect >> 0x10 != marker)
-  {
-    stored_value = txtfx_not_found;
-  }
-  return stored_value;
-}
-
-/* ManalinkEh 2022: 0x2303230; original cards/unglued_unhinged.c:227. */
-int txtfx(int player, int card, event_t event, card_id_t marker)
-{
-  if (event == EVENT_SET_LEGACY_EFFECT_NAME)
-    return txtfx_name(player, card, event, marker);
-  return txtfx_not_found;
-}
-
-/* ManalinkEh 2022: 0x2302980; original cards/unglued_unhinged.c:240. */
-static int words_in_name_by_csvid(int csvid)
-{
-  if (csvid < 0 || csvid == 0x45ec)
-    return 0;
-  if (csvid == CARD_ID_OUR_MARKET_RESEARCH_SHOWS_THAT_PLAYERS)
-    return 25;
-  if (csvid == CARD_ID_THE_ULTIMATE_NIGHTMARE_OF_WOTC)
-    return 10;
-  if (csvid == CARD_ID_RUMORS_OF_MY_DEATH)
-    return 4;
-  const char *name = get_card_name_by_id(csvid);
-  int result = 1;
-  if (name)
-    for (; *name; ++name)
-      if (*name == ' ')
-        result += name[1] != '/';
-  return result;
-}
-
-/* ManalinkEh 2022: 0x2303260; original cards/unglued_unhinged.c:272. */
-int words_in_name(int player, int card)
-{
-  return words_in_name_by_csvid(get_card_name(player, card));
-}
-
-/* ManalinkEh 2022: 0x2303280; original cards/unglued_unhinged.c:287. */
-int card_the_cheese_stands_alone(int player, int card, event_t event)
-{
-  /* The Cheese Stands Alone	|4|W|W
-   * Enchantment
-   * When you control no permanents other than ~ and have no cards in hand, you win the game. */
-
-  int c;
-  int humiliated;
-  card_instance_t *instance;
-
-  if (event == EVENT_STATIC_EFFECTS)
-  {
-    instance = in_play(player, card);
-    if (instance != NULL)
-    {
-      humiliated = is_humiliated(player, card, AL_TRIG);
-      if ((humiliated == 0) && (hand_count[player] < 1))
-      {
-
-        if (0 < active_cards_count[player])
-        {
-          c = 0;
-          do
-          {
-            if (card != c)
-            {
-              instance = in_play(player, c);
-              if (instance != NULL)
-              {
-                if (is_what(player, c, 0x47) != 0)
-                {
-                  return 0;
-                }
-              }
-            }
-            c = c + 1;
-          } while (c < active_cards_count[player]);
-        }
-        lose_the_game(1 - player);
-      }
-    }
-  }
-  return global_enchantment(player, card, event);
-}
-
-/* ManalinkEh 2022: 0x2303350; original cards/unglued_unhinged.c:341. */
-int card_once_more_with_feeling(int player, int card, event_t event)
-{
-  /* Once More with Feeling	|W|W|W|W
-   * Sorcery
-   * Exile all permanents and all cards from all graveyards. Each player shuffles their hand into their library, then draws seven cards. Each player's life total becomes 10. Exile ~.
-   * DCI ruling - A deck can have only one card named ~. */
-
-  test_definition_t test;
-
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      ai_modifier = ai_modifier + (2 - hand_count[1]) * 0x18;
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&test, 0x47);
-    new_manipulate_all(player, card, 2, &test, ACT_KILL_REMOVE);
-
-    APNAP(p, {
-      rfg_whole_graveyard(p);
-    });
-
-    APNAP(p, {
-      reshuffle_hand_into_deck(p, 1);
-    });
-
-    APNAP(p, {
-      shuffle(p);
-    });
-
-    APNAP(p, {
-      draw_cards(p, 7);
-    });
-
-    APNAP(p, {
-      set_life_total(p, 10);
-    });
-    kill_card(player, card, KILL_EXILE);
-  }
-  return basic_spell(player, card, event);
-}
-
-/* ManalinkEh 2022: 0x2303590; original cards/unglued_unhinged.c:486. */
-int card_jumbo_imp(int player, int card, event_t event)
-{
-  /* Jumbo Imp	|2|B
-   * Creature - Imp 0/0
-   * Flying
-   * As ~ enters the battlefield, roll a six-sided die. ~ enters the battlefield with a number of +1/+1 counters on it equal to the result.
-   * At the beginning of your upkeep, roll a six-sided die and put a number of +1/+1 counters on ~ equal to the result.
-   * At the beginning of your end step, roll a six-sided die and remove a number of +1/+1 counters from ~ equal to the result. */
-
-  int result;
-
-  enters_the_battlefield_with_counters_fn(player, card, event, COUNTER_P1_P1, roll_d6_shim);
-  upkeep_trigger_ability(player, card, event, player);
-  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    result = roll_d6t(player, player, card, -1, -1);
-    add_counters(player, card, player, card, COUNTER_P1_P1, result);
-  }
-  if ((current_turn == player) && (result = eot_trigger(player, card, event), result != 0))
-  {
-    result = roll_d6t(player, player, card, -1, -1);
-    remove_counters(player, card, player, card, COUNTER_P1_P1, result);
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x23036a0; original cards/unglued_unhinged.c:507. */
-int card_organ_harvest(int player, int card, event_t event)
-{
-  /* Organ Harvest	|B
-   * Sorcery
-   * Your team may sacrifice any number of creatures. For each creature sacrificed this way, you add |B|B. */
-
-  int result;
-  test_definition_t test;
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    new_default_test_definition(&test, 2, "");
-    test.qty = (unsigned short)active_cards_count[player];
-    result = new_sacrifice(player, card, player, SAC_DONE | SAC_NO_CANCEL, &test);
-    produce_mana(player, 1, result * 2);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x2303760; original cards/unglued_unhinged.c:531. */
-int card_poultrygeist(int player, int card, event_t event)
-{
-  /* Poultrygeist	|2|B
-   * Creature - Chicken 1/1
-   * Flying
-   * Whenever a creature dies, you may roll a six-sided die. If you roll a 1, sacrifice ~. Otherwise, put a +1/+1 counter on ~. */
-
-  int pending_deaths_or_mode;
-  int die_roll;
-  card_instance_t *instance;
-
-  if (event == EVENT_GRAVEYARD_FROM_PLAY)
-  {
-    count_for_gfp_ability(player, card, 0x77, 2, 2, NULL);
-  }
-  pending_deaths_or_mode = duh_mode(player);
-  pending_deaths_or_mode = resolve_gfp_ability(
-      player, card, event, (pending_deaths_or_mode != 0) + RESOLVE_TRIGGER_OPTIONAL);
-  if (0 < pending_deaths_or_mode)
-  {
-    do
-    {
-      die_roll = roll_d6t(player, player, card, -1, -1);
-      instance = in_play(player, card);
-      if (instance)
-      {
-        if (die_roll == 1)
-          kill_card(player, card, KILL_SACRIFICE);
-        else
-          add_counters(player, card, player, card, COUNTER_P1_P1, 1);
-      }
-      --pending_deaths_or_mode;
-    } while (pending_deaths_or_mode != 0);
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2303870; original cards/unglued_unhinged.c:559. */
-int card_temp_of_the_damned(int player, int card, event_t event)
-{
-  /* Temp of the Damned	|2|B
-   * Creature - Zombie 3/3
-   * As ~ enters the battlefield, roll a six-sided die. ~ enters the battlefield with a number of funk counters on it equal to the result.
-   * At the beginning of your upkeep, remove a funk counter from ~. If you can't, sacrifice it. */
-
-  int result;
-
-  enters_the_battlefield_with_counters_fn(player, card, event, COUNTER_FUNK, roll_d6_shim);
-  upkeep_trigger_ability(player, card, event, player);
-  if (event != EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    return 0;
-  }
-  result = count_counters(player, card, COUNTER_FUNK);
-  if (result != 0)
-  {
-    remove_counters(player, card, player, card, COUNTER_FUNK, 1);
-    return 0;
-  }
-  kill_card(player, card, KILL_SACRIFICE);
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2303930; original cards/unglued_unhinged.c:591. */
-int card_chicken_egg(int player, int card, event_t event)
-{
-  /* Chicken Egg	|1|R
-   * Creature - Egg 0/1
-   * At the beginning of your upkeep, roll a six-sided die. If you roll a 6, sacrifice ~ and create a 4/4 |Sred Giant Chicken creature token. */
-
-  int result;
-
-  upkeep_trigger_ability(player, card, event, player);
-  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    result = roll_d6t(player, player, card, -1, -1);
-    if (result == 6)
-    {
-      kill_card(player, card, KILL_SACRIFICE);
-      generate_token_by_id(player, card, CARD_ID_GIANT_BIRD);
-    }
-  }
-  return 0;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-char *target_has_2_word_name(int who_chooses, int player, int card, int targeting_player,
-                             int targeting_card);
-
-int card_goblin_tutor(int player, int card, event_t event){
-	/* Goblin Tutor	|R	0x20013fd
-	 * Instant
-	 * Roll a six-sided die. If you roll a 1, ~ has no effect. Otherwise, search your library for the indicated card, reveal it, put it into your hand, then shuffle your library.
-	 * 2 - A card named ~
-	 * 3 - An enchantment card
-	 * 4 - An artifact card
-	 * 5 - A creature card
-	 * 6 - An instant or sorcery card */
-
-	if (event == EVENT_RESOLVE_SPELL){
-		test_definition_t test;
-		int roll = roll_d6t(player, player, card, -1, -1);
-		switch (roll){
-			case 2:
-				new_default_test_definition(&test, TYPE_ANY, "Select a Goblin Tutor card.");
-				test.id = CARD_ID_GOBLIN_TUTOR;
-				break;
-			case 3: new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select an enchantment card."); break;
-			case 4: new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact card."); break;
-			case 5: new_default_test_definition(&test, TYPE_CREATURE, "Select an creature card."); break;
-			case 6: new_default_test_definition(&test, TYPE_SPELL, "Select an instant or sorcery card."); break;
-		}
-		if (roll != 1){ new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, roll == 2 ? AI_FIRST_FOUND : AI_MAX_VALUE, &test); }
-		kill_card(player, card, KILL_DESTROY);
-	}
-	return basic_spell(player, card, event);
-}
-
-/* ManalinkEh 2022: 0x2303b60; original cards/unglued_unhinged.c:666. */
-int card_krazy_kow(int player, int card, event_t event)
-{
-  /* Krazy Kow	|3|R
-   * Creature - Cow 3/3
-   * At the beginning of your upkeep, roll a six-sided die. If you a roll a 1, sacrifice ~ and it deals 3 damage to each creature and each player. */
-
-  int result;
-
-  upkeep_trigger_ability(player, card, event, player);
-  if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    result = roll_d6t(player, player, card, -1, -1);
-    if (result == 1)
-    {
-      kill_card(player, card, KILL_SACRIFICE);
-      new_damage_all(player, card, 2, 3, 3, NULL);
-    }
-  }
-  return 0;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-static int rock_paper_scissors(int player, int card, event_t event, int beaten);
-
-/* ManalinkEh 2022: 0x2303df0; original cards/unglued_unhinged.c:755. */
-int card_strategy_schmategy(int player, int card, event_t event)
-{
-  /* Strategy, Schmategy	|1|R
-   * Sorcery
-   * Roll a six-sided die. ~ has the indicated effect.
-   * 1 - Do nothing.
-   * 2 - Destroy all artifacts.
-   * 3 - Destroy all lands.
-   * 4 - ~ deals 3 damage to each creature and each player.
-   * 5 - Each player discards their hand and draws seven cards.
-   * 6 - Repeat this process two more times. */
-
-  int result;
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x2303e00; original cards/unglued_unhinged.c:818. */
-int card_elvish_impersonators(int player, int card, event_t event)
-{
-  /* Elvish Impersonators	|3|G
-   * Creature - Elves 100/100
-   * As ~ enters the battlefield, roll a six-sided die twice. Its base power becomes the first result and its base toughness becomes the second result. */
-
-  int rolled_power;
-  int rolled_toughness;
-  card_instance_t *instance;
-  unsigned int newval;
-  unsigned int packed_stat;
-
-  if (event != EVENT_RESOLVE_SPELL)
-  {
-
-    if (((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-         (affected_card_controller == player)) &&
-        (card != -1))
-    {
-      instance = get_card_instance(player, card);
-      if (event == EVENT_POWER)
-      {
-        packed_stat = instance->targets[5].player;
-      }
-      else
-      {
-        packed_stat = instance->targets[5].card;
-      }
-      newval = 0;
-      if ((short)(packed_stat >> 0x10) == 0x454e)
-      {
-        newval = packed_stat & 0xffff;
-      }
-      set_characteristic_pt(newval);
-    }
-    return 0;
-  }
-
-  rolled_power = roll_d6t(player, player, card, -1, -1);
-  rolled_toughness = roll_d6t(player, player, card, -1, -1);
-  instance = get_card_instance(player, card);
-  instance->targets[5].player = (int)(short)rolled_power | 0x454e0000;
-  instance->targets[5].card = (int)(short)rolled_toughness | 0x454e0000;
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2303f20; original cards/unglued_unhinged.c:849. */
-int card_flock_of_rabid_sheep(int player, int card, event_t event)
-{
-  /* Flock of Rabid Sheep	|X|G|G
-   * Sorcery
-   * Flip X coins. For each flip you win, create a 2/2 |Sgreen Sheep creature token named Rabid Sheep. */
-
-  int remaining_flips;
-  card_instance_t *instance;
-  int flip_result;
-  int sheep_count;
-  token_generation_t token;
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    instance = get_card_instance(player, card);
-    remaining_flips = instance->info_slot;
-    if (0 < remaining_flips)
-    {
-      sheep_count = 0;
-      do
-      {
-        flip_result = flip_a_coin(player, card);
-        sheep_count = (sheep_count + 1) - (unsigned int)(flip_result == 0);
-        remaining_flips = remaining_flips + -1;
-      } while (remaining_flips != 0);
-      if (sheep_count != 0)
-      {
-        default_token_definition(player, card, CARD_ID_SHEEP, &token);
-        token.qty = (unsigned char)sheep_count;
-        token.tou = 2;
-        token.pow = 2;
-        generate_token(&token);
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 4, NULL, NULL, 0, NULL);
-}
-
-/* ManalinkEh 2022: 0x2304010; original cards/unglued_unhinged.c:892. */
-int card_growth_spurt(int player, int card, event_t event)
-{
-  /* Growth Spurt	|1|G
-   * Instant
-   * Roll a six-sided die. Target creature gets +X/+X until end of turn, where X is the result. */
-
-  int result;
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (event != EVENT_RESOLVE_SPELL)
-  {
-    result = vanilla_instant_pump(player, card, event, 2, player, 4, 4, 0, 0);
-    return result;
-  }
-  default_target_definition(player, card, &td, 2);
-  result = valid_target(&td);
-  if (result != 0)
-  {
-
-    instance = get_card_instance(player, card);
-    result = roll_d6t(player, player, card, instance->targets[0].player, instance->targets[0].card);
-    pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, result,
-                   result);
-  }
-  kill_card(player, card, KILL_DESTROY);
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2304240; original cards/unglued_unhinged.c:976. */
-int card_team_spirit(int player, int card, event_t event)
-{
-  /* Team Spirit	|2|G
-   * Instant
-   * Creatures target player's team controls get +1/+1 until end of turn. */
-
-  card_instance_t *instance;
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  td.preferred_controller = player;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      instance = get_card_instance(player, card);
-      pump_subtype_until_eot(player, card, instance->targets[0].player, -1, 1, 1, 0, 0);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_PLAYER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x23043b0; original cards/unglued_unhinged.c:1001. */
-int card_timmy_power_gamer(int player, int card, event_t event)
-{
-  /* Timmy, Power Gamer	|2|G|G
-   * Legendary Creature - Human Gamer 1/1
-   * |4: You may put a creature card from your hand onto the battlefield. */
-
-  int result;
-  test_definition_t test;
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    new_default_test_definition(&test, 2, "Select a creature card.");
-    new_global_tutor(player, player, 4, 4, 0, 2, &test);
-  }
-  result = generic_activated_ability(player, card, event, 0, 4, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  return result;
-}
-
-int card_jack_in_the_mox(int player, int card, event_t event){
-	/* Jack-in-the-Mox	|0	0x2005499
-	 * Artifact
-	 * |T: Roll a six-sided die. This ability has the indicated effect.
-	 * 1 - Sacrifice ~ and you lose 5 life.
-	 * 2 - Add |W.
-	 * 3 - Add |U.
-	 * 4 - Add |B.
-	 * 5 - Add |R.
-	 * 6 - Add |G. */
-
-	if (event != EVENT_ACTIVATE){
-		return mana_producer(player, card, event);
-	}
-	get_card_instance(player, card)->state |= STATE_TAPPED;
-	int roll = roll_d6t(player, player, card, -1, -1);
-	int color = -1;
-	switch (roll){
-		case 1: lose_life(player, 5); kill_card(player, card, KILL_SACRIFICE); break;
-		case 2: color = COLOR_WHITE; break;
-		case 3: color = COLOR_BLUE; break;
-		case 4: color = COLOR_BLACK; break;
-		case 5: color = COLOR_RED; break;
-		case 6: color = COLOR_GREEN; break;
-	}
-	if (color != -1 && can_produce_mana(player, card)){
-		produce_mana_tapped(player, card, color, 1);
-	}
-	else{
-		tapped_for_mana_color = -2;
-	}
-	return 0;
-}
-
-/* ManalinkEh 2022: 0x2302be0; original cards/unglued_unhinged.c:1096. */
-static int rock_paper_scissors(int player, int card, event_t event, int beaten)
-{
-  int result;
-  card_instance_t *instance;
-
-  if (event != EVENT_ABILITIES)
-  {
-    return 0;
-  }
-  result = get_card_name(affected_card_controller, affected_card);
-  if (result == beaten)
-  {
-    instance = in_play(player, card);
-    if (instance != NULL)
-    {
-      result = is_what(affected_card_controller, affected_card, 2);
-      if (result != 0)
-      {
-        result = is_humiliated(player, card, AL_STATIC);
-        if (result == 0)
-        {
-          cannot_attack(affected_card_controller, affected_card, EVENT_ABILITIES);
-          cannot_block(affected_card_controller, affected_card, EVENT_ABILITIES);
-        }
-      }
-    }
-  }
-  return 0;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-int has_reminder_text(int player, int card);
-
-/* ManalinkEh 2022: 0x2304590; original cards/unglued_unhinged.c:1110. */
-int card_paper_tiger(int player, int card, event_t event)
-{
-  /* Paper Tiger	|4
-   * Artifact Creature - Cat 4/3
-   * Creatures named Rock Lobster can't attack or block. */
-
-  int result;
-
-  result = rock_paper_scissors(player, card, event, 0x45b7);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x23045b0; original cards/unglued_unhinged.c:1119. */
-int card_rock_lobster(int player, int card, event_t event)
-{
-  /* Rock Lobster	|4
-   * Artifact Creature - Lobster 4/3
-   * Creatures named Scissors Lizard can't attack or block. */
-
-  int result;
-
-  result = rock_paper_scissors(player, card, event, 0x45bd);
-  return result;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x23045d0; original cards/unglued_unhinged.c:1128. */
-int card_scissors_lizard(int player, int card, event_t event)
-{
-  /* Scissors Lizard	|4
-   * Artifact Creature - Lizard 4/3
-   * Creatures named Paper Tiger can't attack or block. */
-
-  int result;
-
-  result = rock_paper_scissors(player, card, event, 0x45a7);
-  return result;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x23045f0; original cards/unglued_unhinged.c:1137. */
-int card_spatula_of_the_ages(int player, int card, event_t event)
-{
-  /* Spatula of the Ages	|4
-   * Artifact
-   * |4, |T, Sacrifice ~: You may put a silver-bordered permanent card from your hand onto the battlefield. */
-
-  int result;
-  test_definition_t test;
-
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    new_default_test_definition(&test, 0x47, "Select a silver-bordered permanent card.");
-    test.special_selection_function = test_has_border_val;
-    test.value_for_special_selection_function = 2;
-    new_global_tutor(player, player, 4, 4, 0, 2, &test);
-  }
-  result = generic_activated_ability(player, card, event, 9, 4, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  return result;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x23046e0; original cards/unglued_unhinged.c:1163. */
-int card_urzas_science_fair_project(int player, int card, event_t event)
-{
-  /* Urza's Science Fair Project	|6
-   * Artifact Creature - Construct 4/4
-   * |2: Roll a six-sided die. ~ gets the indicated result.
-   * 1 - It gets -2/-2 until end of turn.
-   * 2 - Prevent all combat damage it would deal this turn.
-   * 3 - It gains vigilance until end of turn.
-   * 4 - It gains first strike until end of turn.
-   * 5 - It gains flying until end of turn.
-   * 6 - It gets +2/+2 until end of turn. */
-
-  int parent_card;
-  int parent_player;
-  int roll_power_or_keywords;
-  card_instance_t *instance;
-  int toughness_bonus;
-  int alternate_legacy_text_number;
-
-  if (event != EVENT_RESOLVE_ACTIVATION)
-    return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-
-  roll_power_or_keywords = roll_d6t(player, player, card, -1, -1);
-  instance = get_card_instance(player, card);
-  parent_player = instance->parent_controller;
-  parent_card = instance->parent_card;
-  instance = in_play(parent_player, parent_card);
-  if (instance == NULL)
-  {
-    return 0;
-  }
-  switch (roll_power_or_keywords)
-  {
-  default:
-    return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  case 1:
-    toughness_bonus = -2;
-    roll_power_or_keywords = -2;
-    pump_until_eot_merge_previous_alt(player, card, parent_player, parent_card, roll_power_or_keywords,
-                                      toughness_bonus, 1);
-    return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  case 2:
-    negate_combat_damage_this_turn(player, card, parent_player, parent_card, 2);
-    return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  case 3:
-    alternate_legacy_text_number = 3;
-    toughness_bonus = 8;
-    roll_power_or_keywords = 0;
-    break;
-  case 4:
-    alternate_legacy_text_number = 4;
-    toughness_bonus = 0;
-    roll_power_or_keywords = 0x100;
-    break;
-  case 5:
-    alternate_legacy_text_number = 5;
-    toughness_bonus = 0;
-    roll_power_or_keywords = 0x20;
-    break;
-  case 6:
-    toughness_bonus = 2;
-    roll_power_or_keywords = 2;
-    pump_until_eot_merge_previous_alt(player, card, parent_player, parent_card, roll_power_or_keywords,
-                                      toughness_bonus, 1);
-    return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  }
-  pump_ability_until_eot_no_repeat_alt(player, card, parent_player, parent_card, roll_power_or_keywords,
-                                       toughness_bonus, alternate_legacy_text_number);
-  return generic_activated_ability(player, card, event, 0, 2, 0, 0, 0, 0, 0, 0, NULL, NULL);
-}
-
-/* ManalinkEh 2022: 0x23048a0; original cards/unglued_unhinged.c:1229. */
-int card_awol(int player, int card, event_t event)
-{
-  /* AWOL	|2|W
-   * Instant
-   * Exile target attacking creature. Then remove it from the game. Then put it into the absolutely-removed-from-the-freaking-game-forever zone. */
-
-  int owner;
-  card_instance_t *instance;
-  int iid;
-  unsigned int csvid;
-  int csvids[2];
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.required_state = TARGET_STATE_ATTACKING;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td) != 0)
-    {
-      instance = get_card_instance(player, card);
-      if (is_token(instance->targets[0].player, instance->targets[0].card) == 0)
-      {
-        owner = get_owner(instance->targets[0].player, instance->targets[0].card);
-        iid = get_original_internal_card_id(instance->targets[0].player,
-                                              instance->targets[0].card);
-        csvid = (unsigned int)cards_data[iid].id;
-        if ((csvid == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES || csvid == CARD_ID_CHITTERING_HOST) || (csvid == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP))
-        {
-          unmeld(csvid, csvids, csvids + 1);
-          kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
-          remove_card_from_rfg(owner, csvids[0]);
-          remove_card_from_rfg(owner, csvids[1]);
-        }
-        else
-        {
-          kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
-          remove_card_from_rfg(owner, csvid);
-        }
-      }
-      else
-      {
-        kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_ATTACKING_CREATURE", 1, NULL);
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-int test_has_border_val(int iid, intptr_t val, int player, int card);
-char *target_has_silver_border(int who_chooses, int player, int card, int targeting_player,
-                               int targeting_card);
-
-/* ManalinkEh 2022: 0x2304b20; original cards/unglued_unhinged.c:1364. */
-int card_wordmail(int player, int card, event_t event)
-{
-  /* Wordmail	|W
-   * Enchantment - Aura
-   * Enchant creature
-   * Enchanted creature gets +1/+1 for each word in its name. */
-
-  int result;
-  card_instance_t *instance;
-
-  if ((uint32_t)(event - EVENT_POWER) < 2)
-  {
-    instance = in_play(player, card);
-    if ((((instance != NULL) && (result = is_humiliated(player, card, AL_STATIC), result == 0)) &&
-         (instance->damage_target_card == affected_card)) &&
-        (instance->damage_target_player == affected_card_controller))
-    {
-      result = get_card_name((int)instance->damage_target_player, instance->damage_target_card);
-      result = words_in_name_by_csvid(result);
-      event_result = event_result + result;
-    }
-  }
-  if (event != EVENT_CAN_CAST &&
-      !(event == EVENT_CAST_SPELL && card == affected_card && player == affected_card_controller) &&
-      event != EVENT_RESOLVE_SPELL && event != EVENT_CAN_CHANGE_TARGET &&
-      event != EVENT_CHANGE_TARGET &&
-      (event & ~EVENT_SET_LEGACY_EFFECT_NAME) != EVENT_CAN_MOVE_AURA && (uint32_t)(event - EVENT_POWER) > 2 &&
-      event != EVENT_RESOLVE_MOVING_AURA && event != EVENT_CHANGE_TYPE &&
-      event != EVENT_SET_COLOR && event != EVENT_GET_SELECTED_CARD && event != EVENT_STATIC_EFFECTS)
-    return 0;
-  return vanilla_aura(player, card, event, player);
-}
-
-/* ManalinkEh 2022: 0x2302a00; original cards/unglued_unhinged.c:1421. */
-char *target_has_2_word_name(int who_chooses, int player, int card, int targeting_player,
-                             int targeting_card)
-{
-  int result;
-  char *requirement_error;
-
-  result = get_card_name(player, card);
-  result = words_in_name_by_csvid(result);
-  requirement_error = NULL;
-  if (result != 2)
-  {
-    requirement_error = "two-word name";
-  }
-  return requirement_error;
-}
-
-/* ManalinkEh 2022: 0x2304c70; original cards/unglued_unhinged.c:1425. */
-int card_double_header(int player, int card, event_t event)
-{
-  /* Double Header	|3|U|U
-   * Creature - Drake 2/3
-   * Flying
-   * When ~ enters the battlefield, you may return target permanent with a two-word name to its owner's hand. */
-
-  int result;
-  card_instance_t *instance;
-  target_definition_t td;
-
-  result = duh_mode(player);
-  etb_ability(player, card, event, (result != 0) + RESOLVE_TRIGGER_OPTIONAL);
-  if (event != EVENT_ETB)
-  {
-    return 0;
-  }
-
-  default_target_definition(player, card, &td, 0x47);
-  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  td.extra = (intptr_t)target_has_2_word_name;
-  instance = get_card_instance(player, card);
-  result = can_target(&td);
-  if (result != 0)
-  {
-    result = new_pick_target(&td, "Select target permanent with a two-word name.", 0, 0x80);
-    if (result != 0)
-    {
-      bounce_permanent(instance->targets[0].player, instance->targets[0].card);
-    }
-  }
-  instance->number_of_targets = '\0';
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2304d50; original cards/unglued_unhinged.c:1470. */
-int card_johnny_combo_player(int player, int card, event_t event)
-{
-  /* Johnny, Combo Player	|2|U|U
-   * Legendary Creature - Human Gamer 1/1
-   * |4: Search your library for a card, put that card into your hand, then shuffle your library. */
-
-  int result;
-  test_definition_t test;
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    new_default_test_definition(&test, 0xff, "Select a card.");
-    new_global_tutor(player, player, 1, 1, 1, 1, &test);
-  }
-  result = generic_activated_ability(player, card, event, 0, 4, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x2305090; original cards/unglued_unhinged.c:1662. */
-int card_bloodletter(int player, int card, event_t event)
-{
-  /* Bloodletter	|2|B
-   * Creature - Zombie 2/3
-   * When the names of three or more nonland permanents begin with the same letter, sacrifice ~. If you do, it deals 2 damage to each creature and each player. */
-
-  card_instance_t *instance;
-  int scan_player_or_result;
-  int id_count_or_result;
-  unsigned char *name_start;
-  int card_00;
-  unsigned char ltr;
-  int letter[26];
-  if (((event == EVENT_STATIC_EFFECTS) && (instance = in_play(player, card), instance != NULL)) &&
-      (scan_player_or_result = is_humiliated(player, card, AL_TRIG), scan_player_or_result == 0))
-  {
-    memset(letter, 0, sizeof(letter));
-    scan_player_or_result = 0;
-    do
-    {
-      card_00 = 0;
-      if (0 < active_cards_count[scan_player_or_result])
-      {
-        do
-        {
-          instance = in_play(scan_player_or_result, card_00);
-          if (((instance != NULL) &&
-               (id_count_or_result = is_what(scan_player_or_result, card_00, 1),
-                id_count_or_result == 0)) &&
-              (id_count_or_result = is_what(scan_player_or_result, card_00, 0x47),
-               id_count_or_result != 0))
-          {
-            id_count_or_result = get_card_name(scan_player_or_result, card_00);
-            name_start = (unsigned char *)get_card_name_by_id(id_count_or_result);
-            ltr = lc_unaccent_map[*name_start];
-            if ((ltr & 0xdf) == 0xc6)
-            {
-              letter[0] = letter[0] + 1;
-              if (2 < letter[0])
-              {
-                if (can_sacrifice_this_as_cost(player, card) == 0)
-                  return 0;
-                kill_card(player, card, KILL_SACRIFICE);
-                new_damage_all(player, card, 2, 2, 3, NULL);
-                return 0;
-              }
-              letter[4] = letter[4] + 1;
-              id_count_or_result = letter[4];
-            }
-            else
-            {
-              if (0x19 < (unsigned char)(ltr + 0x9f))
-              {
-                ++card_00;
-                continue;
-              }
-              id_count_or_result = letter[ltr - 0x61];
-              letter[ltr - 0x61] = id_count_or_result + 1;
-              id_count_or_result = id_count_or_result + 1;
-            }
-            if (2 < id_count_or_result)
-            {
-              if (can_sacrifice_this_as_cost(player, card) == 0)
-              {
-                return 0;
-              }
-              kill_card(player, card, KILL_SACRIFICE);
-              new_damage_all(player, card, 2, 2, 3, NULL);
-              return 0;
-            }
-          }
-          card_00 = card_00 + 1;
-        } while (card_00 < active_cards_count[scan_player_or_result]);
-      }
-      scan_player_or_result = scan_player_or_result + 1;
-    } while (scan_player_or_result != 2);
-  }
-  return 0;
-}
-
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-static int roll_d6_shim(int player, int card);
-
-static const char *target_has_reminder_text(int who_chooses, int player, int card,
-                                            int targeting_player, int targeting_card)
-{
-  return has_reminder_text(player, card) ? NULL : "reminder text";
-}
-
-int card_duh(int player, int card, event_t event)
-{
-  /* Duh	|B
-   * Instant
-   * Destroy target creature with reminder text. (Reminder text is any italicized text in parentheses that explains rules you already know.) */
-
-  target_definition_t td;
-  default_target_definition(player, card, &td, TYPE_CREATURE);
-  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  td.extra = target_predicate_extra(target_has_reminder_text);
-
-  if (event == EVENT_RESOLVE_SPELL)
-	{
-	  card_instance_t* instance = get_card_instance(player, card);
-	  if (valid_target(&td))
-		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-
-	  kill_card(player, card, KILL_DESTROY);
-	}
-
-  return generic_spell(player, card, event, GS_CAN_TARGET|GS_LITERAL_PROMPT, &td, "Select target creature with reminder text.", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x23059c0; original cards/unglued_unhinged.c:1946. */
-int card_goblin_secret_agent(int player, int card, event_t event)
-{
-  /* Goblin Secret Agent	|2|R
-   * Creature - Goblin Rogue 2/2
-   * First strike
-   * At the beginning of your upkeep, reveal a card from your hand at random. */
-
-  card_instance_t *instance;
-  int result;
-  int upperbound;
-  int indices[151];
-
-  upkeep_trigger_ability(player, card, event, player);
-
-  if ((event == EVENT_UPKEEP_TRIGGER_ABILITY) && (0 < active_cards_count[player]))
-  {
-    result = 0;
-    upperbound = 0;
-    do
-    {
-      instance = in_hand(player, result);
-      if (instance != NULL)
-      {
-        indices[upperbound] = result;
-        upperbound = upperbound + 1;
-      }
-      result = result + 1;
-    } while (result < active_cards_count[player]);
-    if (0 < upperbound)
-    {
-      result = network_rand(player, upperbound);
-      reveal_card(player, card, player, indices[result]);
-      return 0;
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2305ca0; original cards/unglued_unhinged.c:2154. */
-int card_shoe_tree(int player, int card, event_t event)
-{
-  /* Shoe Tree	|4|G
-   * Creature - Treefolk 3/3
-   * ~ enters the battlefield with up to two shoe counters on it. Use your shoes as counters.
-   * ~ gets +1/+1 for each shoe counter on it. */
-
-  int result;
-
-  enters_the_battlefield_with_counters(player, card, event, COUNTER_SHOE, 2);
-  if ((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      result = count_counters(player, card, COUNTER_SHOE);
-      event_result = event_result + result;
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2305f10; original cards/unglued_unhinged.c:2238. */
-int card_uktabi_kong(int player, int card, event_t event)
-{
-  /* Uktabi Kong	|5|G|G|G
-   * Creature - Ape 8/8
-   * Trample
-   * When ~ enters the battlefield, destroy all artifacts.
-   * Tap two untapped Apes you control: Create a 1/1 |Sgreen Ape creature token. */
-
-  test_definition_t test;
-  int result;
-  token_generation_t token;
-
-
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event != EVENT_ETB)
-  {
-    if ((((event == EVENT_CAN_ACTIVATE) || (event == EVENT_ACTIVATE)) ||
-         (event == EVENT_RESOLVE_ACTIVATION)) ||
-        (event == EVENT_CLEANUP))
-    {
-      target_definition_t td;
-      base_target_definition(player, card, &td, 0x47);
-      td.illegal_state = TARGET_STATE_TAPPED;
-      td.required_subtype = 5;
-      td.allowed_controller = player;
-      td.preferred_controller = player;
-      if (event == EVENT_RESOLVE_ACTIVATION)
-      {
-        default_token_definition(player, card, CARD_ID_APE, &token);
-        token.tou = 1;
-        token.pow = 1;
-        generate_token(&token);
-      }
-      result = generic_activated_ability_with_tapsubtype_as_cost(player, card, event, GAA_NONE, 0,
-                                                                 0, 0, 0, 0, 0, 0, NULL, NULL,
-                                                                 &td, 2);
-    }
-    else
-    {
-      result = 0;
-    }
-    return result;
-  }
-  default_test_definition(&test, 0x40);
-  new_manipulate_all(player, card, 2, &test, ACT_KILL_DESTROY);
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x2302940; original cards/unglued_unhinged.c:2279. */
-char *target_has_silver_border(int who_chooses, int player, int card, int targeting_player,
-                               int targeting_card)
-{
-  uint32_t csvid;
-  border_t border;
-  char *requirement_error;
-
-  csvid = get_id(player, card);
-  border = get_border_color(csvid);
-  requirement_error = NULL;
-  if (border != BORDER_SILVER)
-  {
-    requirement_error = "silver-bordered";
-  }
-  return requirement_error;
-}
-
-/* ManalinkEh 2022: 0x23060d0; original cards/unglued_unhinged.c:2283. */
-int card_ass_whuppin(int player, int card, event_t event)
-{
-  /* Ass Whuppin'	|1|W|B
-   * Sorcery
-   * Destroy target silver-bordered permanent in any game you can see from your seat. */
-
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0x47);
-  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  td.extra = (intptr_t)target_has_silver_border;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-
-      card_instance_t *inst = get_card_instance(player, card);
-      kill_card(inst->targets[0].player, inst->targets[0].card, KILL_DESTROY);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x81, &td, "Select target silver-bordered permanent.",
-                         1, NULL);
-}
-
-/* ManalinkEh 2022: 0x2302ba0; original cards/unglued_unhinged.c:2316. */
-static int test_rare_or_mythic(int iid, intptr_t val, int player, int card)
-{
-  const Rarities *rarity;
-
-  rarity = get_rarity((unsigned int)cards_data[iid].id);
-  return (unsigned int)((uint32_t)rarity->default_rarity - 3u < 2u);
-}
-
-/* ManalinkEh 2022: 0x2306230; original cards/unglued_unhinged.c:2321. */
-int card_rare_b_gone(int player, int card, event_t event)
-{
-  /* Rare-B-Gone	|2|B|R
-   * Sorcery
-   * Each player sacrifices all permanents that are rare or mythic rare, then each player reveals their hand and discards all cards that are rare or mythic rare. */
-
-  int result;
-  ec_definition_t hoop_to_jump_through;
-  test_definition_t test;
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&test, 0x47);
-    test.special_selection_function = test_rare_or_mythic;
-    new_manipulate_all(player, card, 2, &test, ACT_KILL_SACRIFICE);
-    default_ec_definition(0, player, &hoop_to_jump_through);
-
-    hoop_to_jump_through.effect = 0x81;
-    test.type = 0xff;
-    hoop_to_jump_through.target_player = current_turn;
-    new_effect_coercion(&hoop_to_jump_through, &test);
-    hoop_to_jump_through.target_player = current_turn ^ 1;
-    new_effect_coercion(&hoop_to_jump_through, &test);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x2306330; original cards/unglued_unhinged.c:2372. */
-int card_mana_screw(int player, int card, event_t event)
-{
-  /* Mana Screw	|1
-   * Artifact
-   * |1: Flip a coin. If you win the flip, add |C|C. Activate this ability only any time you could cast an instant. */
-
-  int result;
-
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    if ((((unsigned int)land_can_be_played >> 16 & 0xff) & 4) == 0)
-    {
-      result = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0x200000, 1, 0, 0, 0, 0,
-                                         0, 0, NULL, NULL);
-      return result;
-    }
-  }
-  else if ((event == EVENT_ACTIVATE) &&
-           (generic_activated_ability(player, card, EVENT_ACTIVATE, 0x200000, 1, 0, 0, 0, 0, 0, 0,
-                                      NULL, NULL),
-            spell_fizzled != 1))
-  {
-    result = flip_a_coin(player, card);
-    if (result != 0)
-    {
-      produce_mana(player, 0, 2);
-    }
-    tapped_for_mana_color = -2;
-  }
-  return 0;
-}
-
-#ifndef SHANDALAR
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-
-/* ManalinkEh 2022: 0x2302de0; original cards/unglued_unhinged.c:39. */
-void get_rules_text(char *out_buf, int player, int card, int remove_reminder_text)
-{
-  char next_symbol;
-  int result;
-  char *marker;
-  char character;
-  const char *source;
-  char dfcbackpat1[300];
-  char dfcbackpat2[300];
-
-  result = get_id(player, card);
-  if (result == 0x33c4)
-  {
-    *out_buf = '\0';
-    return;
-  }
-  const char *orig_rules = cards_ptr[result]->rules_text;
-  unsigned int rules_size = strlen(orig_rules) + 1;
-  char rules[rules_size];
-  memcpy(rules, orig_rules, rules_size);
-  source = rules;
-  marker = strstr(rules, "\n--FLIP--\n");
-  if (marker != NULL)
-  {
-    *marker = '\0';
-  }
-  dfcbackpat1[0] = '\n';
-  dfcbackpat1[1] = '(';
-  dfcbackpat1[2] = '\0';
-  strcpy(dfcbackpat1 + 2, cards_ptr[result + 1]->name);
-  strcpy(dfcbackpat2, dfcbackpat1);
-  strcat(dfcbackpat1, " - ");
-  strcat(dfcbackpat2, ")");
-  marker = strstr(rules, dfcbackpat1);
-  if (marker != NULL)
-  {
-    *marker = '\0';
-  }
-  marker = strstr(rules, dfcbackpat2);
-  if (marker != NULL)
-  {
-    *marker = '\0';
-  }
-  while (true)
-  {
-    character = *source;
-    *out_buf = character;
-    if (character == '\0')
-      return;
-    if (character == '(' && remove_reminder_text != 0)
-    {
-      *out_buf = '\0';
-      marker = strchr(source + 1, ')');
-      if (marker == NULL)
-        return;
-      source = marker + 1;
-      continue;
-    }
-    if (character != '|')
-    {
-      ++source;
-      ++out_buf;
-      continue;
-    }
-    character = source[1];
-    switch (character)
-    {
-    case '/':
-      out_buf[0] = 'o';
-      /* Preserve the native one-character advance: the next character replaces this 'r'. */
-      out_buf[1] = 'r';
-      source += 2;
-      ++out_buf;
-      break;
-    case '0':
-    case '3':
-    case '4':
-    case '5':
-    case '6':
-    case '7':
-    case '8':
-    case '9':
-    case 'A':
-    case 'C':
-    case 'E':
-    case 'I':
-    case 'L':
-    case 'Q':
-    case 'S':
-    case 'T':
-    case 'X':
-      *out_buf = '\0';
-      source += 2;
-      break;
-    case '1':
-      character = source[2];
-      *out_buf = '\0';
-      source += (unsigned char)(character - 0x30U) < 10 ? 3 : 2;
-      break;
-    case '2':
-      character = source[2];
-      *out_buf = '\0';
-      source += strchr("0BUGRW", (int)character) != NULL ? 3 : 2;
-      break;
-    case 'B':
-    case 'G':
-    case 'R':
-    case 'U':
-    case 'W':
-      next_symbol = source[2];
-      *out_buf = '\0';
-      if (character == next_symbol)
-        result = 1;
-      else
-        result = (strchr("BUGRW", (int)next_symbol) != NULL) + 1;
-      source += 1 + result;
-      break;
-    case 'H':
-      character = source[2];
-      *out_buf = '\0';
-      source += (unsigned char)(character - 0x31U) < 2 ? 3 : 2;
-      break;
-    case 'P':
-      next_symbol = source[2];
-      if (strchr("BUGRW", (int)next_symbol) != NULL)
-      {
-        *out_buf = '\0';
-        source += 3;
-      }
-      else
-      {
-        ++source;
-        ++out_buf;
-      }
-      break;
-    case '|':
-      source += 2;
-      ++out_buf;
-      break;
-    default:
-      ++source;
-      ++out_buf;
-      break;
-    }
-  }
-}
-#endif
-
-#ifndef SHANDALAR
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
-static char *target_must_have_counters(int who_chooses, int player, int card, int targeting_player,
-                                       int targeting_card);
-
-/* ManalinkEh 2022: 0x23034f0; original cards/unglued_unhinged.c:427. */
-int card_fowl_play(int player, int card, event_t event)
-{
-  /* Fowl Play	|2|U
-   * Enchantment - Aura
-   * Enchant creature
-   * Enchanted creature is a Chicken with base power and toughness 1/1 and loses all abilities. */
-
-  int result;
-
-  attached_set_pt(player, card, event, 1, 1);
-  attached_is_forced_subtype(player, card, event, SUBTYPE_BIRD);
-  disable_attached(player, card, event, 0x7e);
-  result = aura(player, card, event, NULL, NULL);
-  disabling_aura_ai(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x2302d00; original cards/unglued_unhinged.c:690. */
-static int fx_spark_fiend(int player, int card, event_t event)
-{
-  int result;
-
-  if (event == EVENT_SET_LEGACY_EFFECT_NAME)
-  {
-    result = txtfx_name(player, card, event, 0x45c4);
-    if (result != txtfx_not_found)
-    {
-      if (result != 0x2f02)
-      {
-        sprintf(set_legacy_effect_name_addr, "%d", result);
-        return 0;
-      }
-      strncpy(set_legacy_effect_name_addr, "Don\'t roll", 0xb);
-    }
-  }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2303c00; original cards/unglued_unhinged.c:702. */
-int card_spark_fiend(int player, int card, event_t event)
-{
-  /* Spark Fiend	|4|R
-   * Creature - Beast 5/6
-   * When ~ enters the battlefield, roll two six-sided dice. If you rolled 2, 3, or 12, sacrifice ~. If you rolled 7 or 11, don't roll dice for ~ during any of your following upkeeps. If you rolled any other total, note that total.
-   * At the beginning of your upkeep, roll two six-sided dice. If you rolled 7, sacrifice ~. If you roll the noted total, don't roll dice for ~ during any of your following upkeeps. Otherwise, do nothing. */
-
-  unsigned int packed_point;
-  int val;
-  card_instance_t *instance;
-  unsigned int rolled_total;
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event != EVENT_ETB)
-  {
-    upkeep_trigger_ability(player, card, event, player);
-    if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
-    {
-      instance = get_card_instance(player, card);
-      packed_point = instance->targets[5].player;
-      if ((short)(packed_point >> 0x10) == 0x45c4)
-      {
-        if ((short)packed_point != 0x2f02)
-        {
-          rolled_total = roll_xd6t(player, 2, player, card, -1, -1);
-          if (rolled_total == 7)
-          {
-            kill_card(player, card, KILL_SACRIFICE);
-          }
-          else if (rolled_total == (packed_point & 0xffff))
-          {
-            make_txtfx(player, card, fx_spark_fiend, CARD_ID_SPARK_FIEND, 0x2f02);
-          }
-        }
-      }
-      else
-      {
-        roll_xd6t(player, 2, player, card, -1, -1);
-      }
-    }
-    return 0;
-  }
-  val = roll_xd6t(player, 2, player, card, -1, -1);
-  if ((val - 2U < 2) || (val == 0xc))
-  {
-    kill_card(player, card, KILL_SACRIFICE);
-  }
-  else
-  {
-    if ((val - 7U & 0xfffffffb) == 0)
-    {
-      val = 0x2f02;
-    }
-    make_txtfx(player, card, fx_spark_fiend, CARD_ID_SPARK_FIEND, val);
-  }
-  upkeep_trigger_ability(player, card, EVENT_ETB, player);
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2302b70; original cards/unglued_unhinged.c:919. */
-static char *target_must_have_counters(int who_chooses, int player, int card, int targeting_player,
-                                       int targeting_card)
-{
-  int result;
-  char *requirement_error;
-
-  result = count_counters(player, card, ~COUNTER_P1_P1);
-  requirement_error = NULL;
-  if (result == 0)
-  {
-    requirement_error = "must have counters";
-  }
-  return requirement_error;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2304110; original cards/unglued_unhinged.c:924. */
-int card_hungry_hungry_heifer(int player, int card, event_t event)
-{
-  /* Hungry Hungry Heifer	|2|G
-   * Creature - Cow 3/3
-   * At the beginning of your upkeep, you may remove a counter from a permanent you control. If you don't, sacrifice ~. */
-
-  card_instance_t *instance;
-  int result;
-  counter_t type;
-  target_definition_t td;
-
-  upkeep_trigger_ability(player, card, event, player);
-  if (event != EVENT_UPKEEP_TRIGGER_ABILITY)
-  {
-    return 0;
-  }
-
-  base_target_definition(player, card, &td, 0x47);
-  td.preferred_controller = player;
-  td.allowed_controller = player;
-  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  td.extra = (intptr_t)target_must_have_counters;
-  instance = get_card_instance(player, card);
-  instance->number_of_targets = '\0';
-  result = can_target(&td);
-  if ((result != 0) && (result = pick_target(&td, "TARGET_PERMANENT"), result != 0))
-  {
-
-    instance->number_of_targets = '\0';
-    type = choose_existing_counter_type(
-        player, player, card, instance->targets[0].player, instance->targets[0].card,
-        CECT_REMOVE | CECT_CONSIDER_ALL | CECT_HUMAN_CAN_CANCEL, -1, -1);
-    if (type != COUNTER_invalid)
-    {
-      remove_counters(player, card, instance->targets[0].player,
-                                  instance->targets[0].card, type, 1);
-      return 0;
-    }
-  }
-  kill_card(player, card, KILL_SACRIFICE);
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2304e30; original cards/unglued_unhinged.c:1497. */
-int card_mise(int player, int card, event_t event)
-{
-  /* Mise	|U
-   * Instant
-   * Choose a nonland card name, then reveal the top card of your library. If that card has the chosen name, you draw three cards. */
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    int top = deck_ptr[player][0];
-    uint32_t csvid;
-    if (ai_is_speculating == 1 || (player == 1 && (trace_mode & 2) == 0))
-    {
-      csvid = 0x2ee2;
-      if (top != -1 && !is_what(-1, top, 1))
-        csvid = (uint16_t)cards_data[top].id;
-    }
-    else
-    {
-      test_definition_t test;
-      new_default_test_definition(&test, 1, "");
-      test.type_flag = 1;
-      csvid = choose_a_card_test_ct("Choose a nonland card name.", &test, (color_test_t)-1,
-                                    (type_t)~TYPE_LAND);
-    }
-    if (player == 1 || (trace_mode & 2) != 0)
-      look_at_iid(player, card, get_internal_card_id_from_csv_id(csvid), "chooses:");
-    if (top != -1)
-    {
-      reveal_card_iid(player, card, top);
-      if ((uint16_t)cards_data[top].id == csvid)
-        draw_cards(player, 3);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return basic_spell(player, card, event);
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2302a30; original cards/unglued_unhinged.c:1547. */
-static int num_letters_permanents_names_include(int player)
-{
-  int i;
-  int csvid;
-  unsigned char name_char;
-  card_instance_t *instance;
-  int letter_index;
-  unsigned char *name_cursor;
-  int distinct_letters;
-  char letter[26];
-  memset(letter, 0, sizeof(letter));
-  if (active_cards_count[player] < 1)
-  {
-    letter[0] = '\0';
-  }
-  else
-  {
-    i = 0;
-    do
-    {
-      instance = in_play(player, i);
-      if (instance != NULL)
-      {
-        if (is_what(player, i, 0x47) != 0)
-        {
-          csvid = get_card_name(player, i);
-          name_cursor = (unsigned char *)get_card_name_by_id(csvid);
-          name_char = *name_cursor;
-          while (name_char != 0)
-          {
-            name_cursor = name_cursor + 1;
-            name_char = lc_unaccent_map[name_char];
-            if ((name_char & 0xdf) == 0xc6)
-            {
-              letter[0] = '\x01';
-              letter[4] = '\x01';
-            }
-            else if ((unsigned char)(name_char + 0x9f) < 0x1a)
-            {
-              letter[name_char - 0x61] = 1;
-            }
-            name_char = *name_cursor;
-          }
-        }
-      }
-      i = i + 1;
-    } while (i < active_cards_count[player]);
-  }
-  distinct_letters = 0;
-  for (letter_index = 0; letter_index < 26; ++letter_index)
-  {
-    distinct_letters += letter[letter_index] != 0;
-  }
-  return distinct_letters;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2304fc0; original cards/unglued_unhinged.c:1579. */
-int card_now_i_know_my_abcs(int player, int card, event_t event)
-{
-  /* Now I Know My ABC's	|1|U|U
-   * Enchantment
-   * At the beginning of your upkeep, if you control permanents with names that include all twenty-six letters of the English alphabet, you win the game. */
-
-  int letter_count_or_result;
-  int distinct_letters;
-  int ai_weight;
-  if ((trigger_condition == TRIGGER_UPKEEP) && ((uint32_t)(event - EVENT_TRIGGER) < 2))
-  {
-    if (((current_turn == player) &&
-         (letter_count_or_result = num_letters_permanents_names_include(player),
-          0x19 < letter_count_or_result)) &&
-        (letter_count_or_result = upkeep_trigger(player, card, event), letter_count_or_result != 0))
-    {
-      lose_the_game(1 - player);
-    }
-  }
-  else if ((event == EVENT_SHOULD_AI_PLAY) && (current_phase == 0x1f))
-  {
-    distinct_letters = num_letters_permanents_names_include(player);
-    letter_count_or_result = distinct_letters + -10;
-    if (0 < letter_count_or_result)
-    {
-      ai_weight = letter_count_or_result;
-      if (player != 1)
-      {
-        ai_weight = 10 - distinct_letters;
-      }
-      ai_modifier = ai_modifier + letter_count_or_result * ai_weight;
-    }
-  }
-  return global_enchantment(player, card, event);
-}
-
-#endif
-
-#ifndef SHANDALAR
-static int three_nonland_permanents_start_with_same_letter(void)
-{
-  int letter[26] = {0};
-  for (int player = 0; player < 2; ++player)
-    for (int card = 0; card < active_cards_count[player]; ++card)
-      if (in_play(player, card) && !is_what(player, card, TYPE_LAND) && is_what(player, card, 0x47))
-      {
-        const unsigned char *name = (const unsigned char *)get_card_name_by_id(get_card_name(player, card));
-        unsigned char c = lc_unaccent_map[*name];
-        if ((c & 0xdf) == 0xc6)
-        {
-          if (++letter[0] > 2 || ++letter[4] > 2)
-            return 1;
-        }
-        else if ((unsigned char)(c - 'a') < 26 && ++letter[c - 'a'] > 2)
-          return 1;
-      }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2305250; original cards/unglued_unhinged.c:1679. */
-int card_booster_tutor(int player, int card, event_t event)
-{
-  /* Booster Tutor	|B
-   * Instant
-   * Open a sealed Magic booster pack, reveal the cards, and put one of those cards into your hand. (Remove that card from your deck before beginning a new game.) */
-
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    EXPANSION_t expansion = (EXPANSION_t)-1;
-    if (ai_is_speculating == 1 || (player == 1 && (trace_mode & 2) == 0))
-    {
-      expansion = EXPANSION_ARABIAN_NIGHTS;
-      announce_expansion_choice(player, card, expansion);
-    }
-    else if ((trace_mode & 2) != 0 && player != 0)
-    {
-      TENTATIVE_wait_for_network_result(1, 26);
-      expansion = dblword_628C10;
-      announce_expansion_choice(player, card, expansion);
-    }
-    else
-    {
-      choose_packs(1, PACK_ALLOW_BOOSTER, &expansion, NULL);
-      if ((trace_mode & 2) != 0)
-      {
-        dblword_628C10 = expansion;
-        byte_628C0C = 26;
-        TENTATIVE_send_network_result(0, 26);
-      }
-    }
-    if (is_valid_pack(expansion, 1))
-    {
-      int capacity = pack_size(expansion, 1);
-      int csvids[capacity];
-      int iids[capacity];
-      int num_csvids = make_pack(expansion, 1, csvids);
-      for (int i = 0; i < num_csvids; ++i)
-        iids[i] = get_internal_card_id_from_csv_id(csvids[i]);
-      if (num_csvids == 0)
-      {
-        kill_card(player, card, KILL_DESTROY);
-        return 0;
-      }
-      if (ai_is_speculating != 1 && player == 1)
-        show_deck(0, iids, num_csvids, "Booster contents", 0, gs_done_008b40e0);
-      test_definition_t test;
-      _Static_assert(sizeof(test) == (sizeof(void *) == 8 ? 232 : 216), "native Booster Tutor filter");
-      default_test_definition(&test, 0xff);
-      int selected;
-      do
-      {
-        selected = select_card_from_zone(player, player, iids, num_csvids, 1, 1, -1, &test);
-      } while (selected < 0 || selected >= num_csvids);
-      int added = add_card_to_hand(player, iids[selected]);
-      if (player == 1)
-        reveal_card(1, card, 1, added);
-    }
-    kill_card(player, card, 2);
-  }
-  return basic_spell(player, card, event);
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2305650; original cards/unglued_unhinged.c:1769. */
-int card_the_fallen_apart(int player, int card, event_t event)
-{
-  /* The Fallen Apart	|2|B|B
-   * Creature - Zombie 4/4
-   * ~ enters the battlefield with two arms and two legs.
-   * Whenever damage is dealt to ~, remove an arm or a leg from it.
-   * ~ can't attack if it has no legs and can't block if it has no arms. */
-
-  int32_t packed_limbs;
-  bool has_arms;
-  bool has_legs;
-  int choice_or_result;
-  card_instance_t *instance;
-  const char *arm_plural;
-  unsigned int leg_count;
-  const char *leg_plural;
-  const char *limb_description;
-  int arm_count;
-  char limbs[600];
-
-  bool process_damage = true;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    instance = get_card_instance(player, card);
-    instance->targets[5].card = 0x45d40202;
-    if (is_humiliated(player, card, AL_TRIG) != 0)
-    {
-      return 0;
-    }
-  }
-  else
-  {
-    choice_or_result = is_humiliated(player, card, AL_TRIG);
-    if (choice_or_result != 0)
-      process_damage = false;
-  }
-  if (process_damage)
-  {
-    choice_or_result = damage_dealt_to_me_arbitrary(player, card, event, DDBM_0, player, card);
-    if (choice_or_result != 0)
-    {
-      instance = get_card_instance(player, card);
-      packed_limbs = instance->targets[5].card;
-      if ((short)((unsigned int)packed_limbs >> 0x10) != 0x45d4)
-      {
-        return 0;
-      }
-      arm_count = (int)(char)((unsigned int)packed_limbs >> 8);
-      has_arms = 0 < arm_count;
-      leg_count = (unsigned int)(char)packed_limbs;
-      has_legs = 0 < (int)leg_count;
-      if ((has_arms) || (has_legs))
-      {
-        if (ai_is_speculating == 1)
-        {
-          limbs[0] = '\0';
-        }
-        else
-        {
-          if (leg_count == 1)
-          {
-            leg_plural = "";
-          }
-          else
-          {
-            leg_plural = "s";
-          }
-          if (arm_count == 1)
-          {
-            arm_plural = "";
-          }
-          else
-          {
-            arm_plural = "s";
-          }
-          sprintf(limbs, "%d arm%s, %d leg%s", arm_count, arm_plural, leg_count, leg_plural);
-        }
-        limb_description = limbs;
-        choice_or_result = dialog_impl(player, card, EVENT_CAST_SPELL, DLG_RANDOM, DLG_NO_STORAGE,
-                                       DLG_NO_CANCEL, DLG_HEADER(limb_description), "Remove arm",
-                                       has_arms, ((1 < arm_count) ? 1000U : 1U),
-                                       "Remove leg", (unsigned int)has_legs,
-                                       ((1 < (int)leg_count) ? 1000U : 1U), 0, 0, 0, 0);
-        if (choice_or_result == 0)
-        {
-          if (has_arms)
-          {
-            arm_count = arm_count + -1;
-          }
-        }
-        else
-        {
-          leg_count = (leg_count - 1) + (unsigned int)!has_legs;
-        }
-        instance->targets[5].card = arm_count << 8 | leg_count | 0x45d40000;
-      }
-    }
-  }
-  if ((((event == EVENT_ABILITIES) && (card == affected_card)) &&
-       (player == affected_card_controller)) &&
-      ((instance = in_play(player, card),
-        instance != NULL &&
-            (choice_or_result = is_humiliated(player, card, AL_STATIC), choice_or_result == 0))))
-  {
-    packed_limbs = instance->targets[5].card;
-    if ((short)((unsigned int)packed_limbs >> 0x10) == 0x45d4)
-    {
-      if ((char)packed_limbs < '\x01')
-      {
-        cannot_attack(player, card, EVENT_ABILITIES);
-      }
-      if ('\0' < (char)((unsigned int)packed_limbs >> 8))
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      cannot_attack(player, card, EVENT_ABILITIES);
-    }
-    cannot_block(player, card, EVENT_ABILITIES);
-  }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2305a70; original cards/unglued_unhinged.c:1989. */
-int card_punctuate(int player, int card, event_t event)
-{
-  /* Punctuate	|3|R
-   * Instant
-   * ~ deals damage to target creature equal to half the number of punctuation marks in that creature's text box. (The punctuation marks are ! ? , ; : - - ( ) / " " ' ' & .) */
-
-  int result;
-  card_instance_t *instance;
-  const char *rules_cursor;
-  const char *punct;
-  target_definition_t td;
-  char rules[3000];
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = valid_target(&td);
-    if (result != 0)
-    {
-      instance = get_card_instance(player, card);
-      get_rules_text(rules, instance->targets[0].player, instance->targets[0].card, 0);
-      rules_cursor = rules;
-      result = 0;
-      while ((punct = strpbrk(rules_cursor, "!?,;:\226\227()/\"\224\223'\221\222&.")) != NULL)
-      {
-        rules_cursor = punct + 1;
-        result = result + 1;
-      }
-      damage_creature(instance->targets[0].player, instance->targets[0].card, result / 2, player,
-                      card);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_CREATURE", 1, NULL);
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2305c30; original cards/unglued_unhinged.c:2072. */
-int card_elvish_house_party(int player, int card, event_t event)
-{
-  /* Elvish House Party	|4|G|G
-   * Creature - Elf Rogue 100/100
-   * ~'s power and toughness are each equal to the current hour, using the twelve-hour system. */
-
-  int result;
-  if ((((uint32_t)(event - EVENT_POWER) < 2) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      result = localtime_hour();
-      result = result % 0xc;
-      if (result == 0)
-      {
-        result = 0xc;
-      }
-      set_characteristic_pt(result);
-    }
-  }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2305d40; original cards/unglued_unhinged.c:2189. */
-int card_symbol_status(int player, int card, event_t event)
-{
-  /* Symbol Status	|2|G|G
-   * Sorcery
-   * Create a 1/1 colorless Expansion-Symbol creature token for each different expansion symbol among permanents you control. */
-
-  int player_count_or_result;
-  card_instance_t *instance;
-  int id_or_result;
-  const Rarities *rarity;
-  char *expansion_cursor;
-  int card_00;
-  int any_expansion_symbols;
-  int no_early_core_sets;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    char expansions[198] = {0};
-    get_config_data(0xffffffff, 1, &any_expansion_symbols);
-    if (any_expansion_symbols != 0)
-    {
-      get_config_data(3, 2, &no_early_core_sets);
-      player_count_or_result = 0;
-      do
-      {
-        card_00 = 0;
-        if (0 < active_cards_count[player_count_or_result])
-        {
-          do
-          {
-            instance = in_play(player_count_or_result, card_00);
-            if ((instance != NULL) &&
-                (id_or_result = is_what(player_count_or_result, card_00, 0x47), id_or_result != 0))
-            {
-              id_or_result = get_id(player_count_or_result, card_00);
-              rarity = get_rarity(id_or_result);
-              if (rarity->default_expansion < 0xc6)
-              {
-                expansions[rarity->default_expansion] = '\x01';
-              }
-            }
-            card_00 = card_00 + 1;
-          } while (card_00 < active_cards_count[player_count_or_result]);
-        }
-        player_count_or_result = player_count_or_result + 1;
-      } while (player_count_or_result != 2);
-      if (no_early_core_sets != 0)
-      {
-        expansions[0x12] = '\0';
-        expansions[0xb] = '\0';
-        expansions[7] = '\0';
-        expansions[2] = 0;
-        expansions[3] = 0;
-        expansions[4] = 0;
-      }
-      expansion_cursor = expansions + 1;
-      player_count_or_result = 0;
-      do
-      {
-        player_count_or_result =
-            (player_count_or_result + 1) - (unsigned int)(*expansion_cursor == '\0');
-        expansion_cursor = expansion_cursor + 1;
-      } while (expansion_cursor != expansions + 198);
-      if (0 < player_count_or_result)
-      {
-        generate_tokens_by_id(player, card, CARD_ID_EXPANSION_SYMBOL, player_count_or_result);
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  player_count_or_result = basic_spell(player, card, event);
-  return player_count_or_result;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2302d80; original cards/unglued_unhinged.c:2416. */
-static int fx_togglodyte(int player, int card, event_t event)
-{
-  int result;
-  const char *argument2;
-
-  if (event == EVENT_SET_LEGACY_EFFECT_NAME)
-  {
-    result = txtfx_name(player, card, event, 0x45d8);
-    if (result != txtfx_not_found)
-    {
-      argument2 = "On";
-      if (result == 0)
-      {
-        argument2 = "Off";
-      }
-      strcpy(set_legacy_effect_name_addr, argument2);
-      return 0;
-    }
-  }
-  return 0;
-}
-
-#endif
-
-#ifndef SHANDALAR
-/* Recovered October 2022 inline card mechanics; original native callers contain the expansions. */
-/* ManalinkEh 2022: 0x2306480; original cards/unglued_unhinged.c:2423. */
-int card_togglodyte(int player, int card, event_t event)
-{
-  /* Togglodyte	|3
-   * Artifact Creature - Golem 4/4
-   * ~ enters the battlefield turned on.
-   * Whenever a player casts a spell, toggle ~'s ON/OFF switch.
-   * As long as ~ is turned off, it can't attack or block, and prevent all damage it would deal. */
-
-  int32_t packed_toggle;
-  card_instance_t *instance;
-  unsigned int val;
-
-  if (event == EVENT_RESOLVE_SPELL)
-    make_txtfx(player, card, fx_togglodyte, CARD_ID_TOGGLODYTE, 1);
-  if (new_specific_spell_played(player, card, event, 2, 2, NULL))
-  {
-    instance = get_card_instance(player, card);
-    packed_toggle = instance->targets[5].player;
-    if ((int16_t)(packed_toggle >> 16) == CARD_ID_TOGGLODYTE)
-    {
-      val = (unsigned int)((short)packed_toggle == 0);
-    }
-    else
-    {
-      val = 1;
-    }
-    make_txtfx(player, card, fx_togglodyte, CARD_ID_TOGGLODYTE, val);
-  }
-  if (((event == EVENT_ABILITIES) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    if (is_humiliated(player, card, AL_STATIC) == 0)
-    {
-      instance = get_card_instance(player, card);
-      packed_toggle = instance->targets[5].player;
-      if (((int16_t)(packed_toggle >> 16) == CARD_ID_TOGGLODYTE) && ((short)packed_toggle == 0))
-      {
-        cannot_attack(player, card, EVENT_ABILITIES);
-        cannot_block(player, card, EVENT_ABILITIES);
-      }
-    }
-  }
-  instance = combat_damage_being_prevented(event);
-  if (((instance != NULL) && (instance->damage_source_player == player)) &&
-      (instance->damage_source_card == card))
-  {
-    if (is_humiliated(player, card, AL_STATIC) == 0)
-    {
-      instance = get_card_instance(player, card);
-      packed_toggle = instance->targets[5].player;
-      if (((int16_t)(packed_toggle >> 16) == CARD_ID_TOGGLODYTE) && ((short)packed_toggle == 0))
-      {
-        prevent_damage(affected_card_controller, affected_card, -1);
-      }
-    }
-  }
-  return 0;
-}
-#endif

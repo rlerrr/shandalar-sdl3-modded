@@ -267,7 +267,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Staff of Zegon": {
       "csvid": 527,
@@ -983,7 +983,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Phantatog": {
       "csvid": 5655,
@@ -1020,7 +1020,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Psychatog": {
       "csvid": 5664,
@@ -1058,7 +1058,7 @@
           "menu_rule": "grave_two_or_ai"
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c",
+      "input_source": "src/manalinkeh/cards/odyssey.c",
       "controller_interfaces": {
         "0": {
           "1": {
@@ -1111,7 +1111,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Thaumatog": {
       "csvid": 5730,
@@ -1148,7 +1148,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Tireless Tribe": {
       "csvid": 5737,
@@ -1183,7 +1183,7 @@
           "other_color": -1
         }
       },
-      "input_source": "src/manalinkeh/cards/odissey.c"
+      "input_source": "src/manalinkeh/cards/odyssey.c"
     },
     "Narcissism": {
       "csvid": 5847,

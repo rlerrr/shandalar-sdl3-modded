@@ -32,8 +32,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
         "symbol": "card_staff_of_the_death_magus",
-        "line": 2825,
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef"
+        "line": 2759
       }
     },
     "Staff of the Flame Magus": {
@@ -67,8 +66,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
         "symbol": "card_staff_of_the_flame_magus",
-        "line": 2832,
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef"
+        "line": 2766
       }
     },
     "Staff of the Mind Magus": {
@@ -102,8 +100,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
         "symbol": "card_staff_of_the_mind_magus",
-        "line": 2839,
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef"
+        "line": 2773
       }
     },
     "Staff of the Sun Magus": {
@@ -137,8 +134,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
         "symbol": "card_staff_of_the_sun_magus",
-        "line": 2846,
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef"
+        "line": 2780
       }
     },
     "Staff of the Wild Magus": {
@@ -172,8 +168,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/m14.c",
         "symbol": "card_staff_of_the_wild_magus",
-        "line": 2853,
-        "sha256": "80b9d4de0b602e7bebfc9fa8fc15b915736ecb1b9557d6a0888754d8bfb5cfef"
+        "line": 2787
       }
     }
   },

@@ -28,8 +28,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/tempest.c",
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "path": "src/manalinkeh/cards/tempest.c"
       }
     },
     "Mogg Conscripts": {
@@ -60,8 +59,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/tempest.c",
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "path": "src/manalinkeh/cards/tempest.c"
       }
     },
     "Silburlind Snapper": {
@@ -92,8 +90,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/shadows_over_innistrad.c",
-        "sha256": "82e12d667575627cc3694110c1f2c98243d1d1ee7b9eeeed7e0925c01e2e8427"
+        "path": "src/manalinkeh/cards/shadows_over_innistrad.c"
       }
     },
     "Giant Turtle": {
@@ -124,8 +121,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/legends.c",
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a"
+        "path": "src/manalinkeh/cards/legends.c"
       }
     },
     "Angelic Arbiter": {
@@ -158,8 +154,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/m11.c",
-        "sha256": "6d86990c1f954ae4e7d65332b8e7c35bce2147982774717127314ddd93cfe04c"
+        "path": "src/manalinkeh/cards/m11.c"
       }
     }
   },

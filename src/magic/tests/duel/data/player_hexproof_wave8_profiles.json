@@ -37,9 +37,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m11.c",
-        "sha256": "6d86990c1f954ae4e7d65332b8e7c35bce2147982774717127314ddd93cfe04c",
         "symbol": "card_leyline_of_sanctity",
-        "line": 260
+        "line": 265
       }
     },
     "Imperial Mask": {
@@ -76,9 +75,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/future_sight.c",
-        "sha256": "d76adbe700ed52b79d6b19a03d34710d346496fe19f6a104c906fa1293762fc6",
         "symbol": "card_imperial_mask",
-        "line": 1618
+        "line": 1574
       }
     },
     "Leyline of Sanctity": {
@@ -115,9 +113,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m11.c",
-        "sha256": "6d86990c1f954ae4e7d65332b8e7c35bce2147982774717127314ddd93cfe04c",
         "symbol": "card_leyline_of_sanctity",
-        "line": 260
+        "line": 265
       }
     },
     "Spirit of the Hearth": {
@@ -158,9 +155,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/eventide.c",
-        "sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
         "symbol": "card_spirit_of_the_hearth",
-        "line": 3997
+        "line": 3826
       }
     },
     "Witchbane Orb": {
@@ -193,9 +189,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/innistrad.c",
-        "sha256": "c47d29f9fac5619d74df08a83e2f323f9e1b5adde5a4a1f45663f29d8d548087",
         "symbol": "card_witchbane_orb",
-        "line": 7149
+        "line": 7081
       }
     }
   },

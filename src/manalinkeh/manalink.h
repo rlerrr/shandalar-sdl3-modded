@@ -26,6 +26,32 @@ extern "C" {
 
 #define opp (1-player)
 
+/* Existing targeting modes, using the original source names. */
+typedef enum {
+  TARGET_FLAG0 = 0,
+  TARGET_FLAG_IGNORE_SHROUD = 1 << 0,
+  TARGET_FLAG_FROM_AURA = 1 << 1,
+  TARGET_FLAG_FROM_EQUIP = 1 << 2,
+  TARGET_FLAG_FROM_ACTIVATION = 1 << 3,
+  TARGET_FLAG_FROM_SPELL = 1 << 4
+} target_flags_t;
+
+void memset_suppress_size_warning(void* addr, int val, size_t sz);
+void memcpy_suppress_size_warning(void* dest, const void* src, size_t sz);
+
+/* Original October 2022 source convenience macros. */
+#define GVC_NONE	0
+#define DAT_RESOLVE_TRIGGER_AI(p_)						((declare_attackers_trigger_t)(RESOLVE_TRIGGER_AI(p_)))
+#define DAT_RESOLVE_TRIGGER_CHECK_DECK_COUNT(p_, v_)	((declare_attackers_trigger_t)(RESOLVE_TRIGGER_CHECK_DECK_COUNT(p_, v_)))
+#define NUM_SUBTYPES 26
+#define QUERYING(val)	(event == EVENT_QUERY && attacking_card == (val))
+#define PARAM_CHECK()		do { if(player < 0 || player > 2 || card < 0  || card > 150){return 0;} } while (0)
+#define AFFECT_ME()			(affected_card == card && affected_card_controller == player)
+#define DECL_INST()			card_instance_t* inst = get_card_instance(player, card)
+#define DECL_PARENT()		card_instance_t* parent = get_card_instance(inst->parent_controller, inst->parent_card)
+#define DECL_ATT()			card_instance_t* att = get_card_instance(inst->damage_target_player, inst->damage_target_card)
+#define DECL_AFF()			card_instance_t* aff = get_card_instance(affected_card_controller, affected_card)
+
 extern trigger_t trigger_condition;
 extern xtrigger_t xtrigger_impl_value_dont_use_directly;
 extern enable_xtrigger_flags_t enable_xtrigger_flags;
@@ -49,6 +75,12 @@ extern int stack_size;				// number of cards on the stack
 /* Host-owned labels loaded from UIStrings.txt / DIALOGBUTTONS. */
 #define ENGINE_DONE_LABEL gs_done_008b40e0
 #define ENGINE_OK_LABEL gs_ok_00924800
+/* Original labels resolve to their MOK-annotated source owners. */
+extern char gs_cardtitle_draw_a_card_008b4330[];
+#define str_Cancel gs_localized_cancel
+#define str_Done ENGINE_DONE_LABEL
+#define str_Draw_a_card gs_cardtitle_draw_a_card_008b4330
+#define str_OK ENGINE_OK_LABEL
 #endif
 
 /* Global variables */
@@ -1756,14 +1788,14 @@ void backtrace_and_abort(const char* header);
 #define CAN_TAP(player, card)					(!is_tapped(player, card) && !is_animated_and_sick(player, card))
 #define CAN_TAP_FOR_MANA(player, card)			(CAN_TAP(player, card) && can_produce_mana(player, card))
 
-#define IS_CASTING(player, card, event)	(event == EVENT_CAN_CAST || (event == EVENT_CAST_SPELL && affect_me(player, card)) || event == EVENT_RESOLVE_SPELL)
+#define IS_CASTING(player, card, event)	(event == EVENT_CAN_CAST || (event == EVENT_CAST_SPELL && affect_me(player, card)) || event == EVENT_RESOLVE_SPELL || event == EVENT_CAN_CHANGE_TARGET || event == EVENT_CHANGE_TARGET)
 #define IS_ACTIVATING(event)			(event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE || event == EVENT_RESOLVE_ACTIVATION)
 #define IS_ACTIVATING_FROM_HAND(event)	(event == EVENT_CAN_ACTIVATE_FROM_HAND || event == EVENT_ACTIVATE_FROM_HAND || event == EVENT_RESOLVE_ACTIVATION_FROM_HAND)
 #define IS_CASTING_FROM_GRAVE(event)	(event == EVENT_GRAVEYARD_ABILITY || event == EVENT_PAY_FLASHBACK_COSTS)
 #define IS_GAA_EVENT(event)				(IS_ACTIVATING(event) || event == EVENT_CLEANUP)
 #define IS_GS_EVENT(player, card, event)		(IS_CASTING(player, card, event) || event == EVENT_CHANGE_TARGET || event == EVENT_CAN_CHANGE_TARGET)
-#define IS_AURA_EVENT(player, card, event)		(IS_CASTING(player, card, event) || event == EVENT_CHANGE_TARGET || event == EVENT_CAN_CHANGE_TARGET || event == EVENT_CAN_MOVE_AURA || event == EVENT_MOVE_AURA || event == EVENT_RESOLVE_MOVING_AURA || event == EVENT_POWER || event == EVENT_TOUGHNESS || event == EVENT_CHANGE_TYPE || event == EVENT_ABILITIES || event == EVENT_SET_COLOR || event == EVENT_GET_SELECTED_CARD)
-#define IS_DDBM_EVENT(event)			(event == EVENT_DEAL_DAMAGE || trigger_condition == TRIGGER_DEAL_DAMAGE)
+#define IS_AURA_EVENT(player, card, event)		(IS_GS_EVENT(player, card, event) ||  event == EVENT_CAN_MOVE_AURA || event == EVENT_MOVE_AURA || event == EVENT_RESOLVE_MOVING_AURA || event == EVENT_POWER || event == EVENT_TOUGHNESS || event == EVENT_CHANGE_TYPE || event == EVENT_ABILITIES || event == EVENT_SET_COLOR || event == EVENT_GET_SELECTED_CARD || event == EVENT_STATIC_EFFECTS)
+#define IS_DDBM_EVENT(event)			(event == EVENT_DEAL_DAMAGE || event == EVENT_GRAVEYARD_FROM_PLAY || trigger_condition == TRIGGER_DEAL_DAMAGE || event == EVENT_CHANGE_TYPE)
 #define IS_SHADE_EVENT(event)			(IS_ACTIVATING(event) || event == EVENT_POW_BOOST || event == EVENT_TOU_BOOST)
 #define IS_GAB_EVENT(event)			(event == EVENT_GRAVEYARD_ABILITY || event == EVENT_PAY_FLASHBACK_COSTS || event == EVENT_RESOLVE_ACTIVATED_GRAVEYARD_ABILITY || event == EVENT_RETURN_TO_PLAY_FROM_GRAVE_MODIFIED)
 
@@ -1996,7 +2028,7 @@ int jumpstart(int player, int card, event_t event, int id);
 int life_total_can_change(int player);
 int prosperity_legacy(int player, int card, event_t event);
 int put_this_on_top_of_owners_library_at_end_of_combat(int player, int card, event_t event);
-int special_count_zone(int player, int *zone, test_definition_t *this_test);
+int special_count_zone(int player, const int *zone, test_definition_t *this_test);
 int spiteful_sliver_legacy(int player, int card, event_t event);
 int target_becomes_enchantentment_loses_ablilities(int player, int card, event_t event);
 int taunt_force_attack(int player, int card, event_t event);
@@ -2010,6 +2042,9 @@ keyword_t color_to_protection(color_t color);
 void adventure_transform(int player, int card, int csvid);
 void mdfc_transform(int player, int card, int csvid);
 void true_transform_to_csvid(int player, int card, int csvid);
+#define IS_MELDED(csvid) ((csvid) == CARD_ID_BRISELA_VOICE_OF_NIGHTMARES || \
+                          (csvid) == CARD_ID_CHITTERING_HOST || \
+                          (csvid) == CARD_ID_HANWEIR_THE_WRITHING_TOWNSHIP)
 void unmeld(int csvid, int *csvida, int *csvidb);
 
 /* Interfaces recovered from October 2022 DWARF. */
@@ -2048,8 +2083,8 @@ void pump_when_blocked(int player, int card, event_t event, int pow_plus, int to
 int real_play_spell_for_free(int player, int card, int special_flags);
 
 /* Interfaces recovered from October 2022 DWARF. */
-char *get_color_text(int player, char *buffer, int clr);
-char *target_has_2_word_name(int who_chooses, int player, int card, int targeting_player,
+const char *get_color_text(int player, char *buffer, int clr);
+const char *target_has_2_word_name(int who_chooses, int player, int card, int targeting_player,
                              int targeting_card);
 int card_aether_chaser(int player, int card, event_t event);
 int card_ajanis_pridemate(int player, int card, event_t event);
@@ -2086,17 +2121,17 @@ void negate_combat_damage_this_turn_to(int player, int card, int t_player, int t
 int charge_mana_from_id_minus_two(int player, int card, event_t event, int csvid);
 
 /* Interfaces recovered from October 2022 DWARF. */
-char *black_damage_source(int who_chooses, int player, int card, int targeting_player,
+const char *black_damage_source(int who_chooses, int player, int card, int targeting_player,
                           int targeting_card);
-char *blue_damage_source(int who_chooses, int player, int card, int targeting_player,
+const char *blue_damage_source(int who_chooses, int player, int card, int targeting_player,
                          int targeting_card);
-char *green_damage_source(int who_chooses, int player, int card, int targeting_player,
+const char *green_damage_source(int who_chooses, int player, int card, int targeting_player,
                           int targeting_card);
-char *red_damage_source(int who_chooses, int player, int card, int targeting_player,
+const char *red_damage_source(int who_chooses, int player, int card, int targeting_player,
                         int targeting_card);
-char *white_damage_source(int who_chooses, int player, int card, int targeting_player,
+const char *white_damage_source(int who_chooses, int player, int card, int targeting_player,
                           int targeting_card);
-char *with_shadow(int who_chooses, int player, int card);
+const char *with_shadow(int who_chooses, int player, int card, int source_player, int source_card);
 int ability_decompose(int player, int card, event_t event);
 int add_a_subtype_permanently(int player, int card, int t_player, int t_card, subtype_t subtype);
 int add_a_subtype_until_eot(int player, int card, int t_player, int t_card, subtype_t subtype);
@@ -2186,6 +2221,12 @@ void ward_life(int player, int card, event_t event, int life_to_pay);
 void ward_mana(int player, int card, event_t event, int cless, int black, int blue, int green,
                int red, int white);
 void ward_multidiscard(int player, int card, event_t event, int number_to_discard);
+
+typedef enum {
+  WARD_0 = 0,
+  WARD_DISCARD = 1 << 0,
+  WARD_GRANTED_EXLUDE_SOURCE = 1 << 1
+} ward_modes_t;
 
 /* Interfaces recovered from October 2022 DWARF. */
 int not_marked(int iid, intptr_t markedptr, int player, int card);
@@ -2319,9 +2360,9 @@ __attribute__((dllimport)) const Watermark *get_watermarks(void);
 __attribute__((dllimport)) border_t get_border_color(uint32_t csvid);
 
 /* Interfaces recovered from October 2022 DWARF. */
-char *target_has_black_border(int who_chooses, int player, int card, int targeting_player,
+const char *target_has_black_border(int who_chooses, int player, int card, int targeting_player,
                               int targeting_card);
-char *target_has_silver_border(int who_chooses, int player, int card, int targeting_player,
+const char *target_has_silver_border(int who_chooses, int player, int card, int targeting_player,
                                int targeting_card);
 int test_has_border_val(int iid, intptr_t val, int player, int card);
 
@@ -2456,6 +2497,14 @@ void roll_2d6t(int player, int src_player, int src_card, int tgt_player, int tgt
                int *r2);
 #ifndef SHANDALAR
 /* Original untargeted dice helpers; retain source identity in die-roll dialogs. */
+static inline int roll_d4(int player, int src_player, int src_card)	{ return roll_d4t(player, src_player, src_card, -1, -1); }
+static inline int roll_d8(int player, int src_player, int src_card)	{ return roll_d8t(player, src_player, src_card, -1, -1); }
+static inline int roll_d10(int player, int src_player, int src_card)	{ return roll_d10t(player, src_player, src_card, -1, -1); }
+static inline int roll_d12(int player, int src_player, int src_card)	{ return roll_d12t(player, src_player, src_card, -1, -1); }
+static inline int roll_d20(int player, int src_player, int src_card)	{ return roll_d20t(player, src_player, src_card, -1, -1); }
+static inline int roll_d20_plus(int player, int plus, int src_player, int src_card)	{ return roll_d20t_plus(player, plus, src_player, src_card, -1, -1); }
+static inline int roll_d20_nat(int player, int src_player, int src_card, int* natural_result)	{ return roll_d20t_nat(player, src_player, src_card, -1, -1, natural_result); }
+
 static inline int roll_d6(int player, int src_player, int src_card)
 {
   return roll_d6t(player, src_player, src_card, -1, -1);
@@ -2909,11 +2958,11 @@ int show_deck(int player, const int *deck, int num_cards, const char *prompt,
 
 /* Interfaces recovered from October 2022 DWARF. */
 #ifndef SHANDALAR
-int aura(int player, int card, event_t event, target_definition_t *td, char *prompt);
+int aura(int player, int card, event_t event, target_definition_t *td, const char *prompt);
 int aura_literal_prompt(int player, int card, event_t event, target_definition_t *td,
-                        char *prompt);
+                        const char *prompt);
 #endif
-int aura_pref_controller(int player, int card, event_t event, int pref_controller, char *prompt);
+int aura_pref_controller(int player, int card, event_t event, int pref_controller, const char *prompt);
 
 /* October 2022 battlefield tests and split ninjutsu helpers. */
 #ifndef SHANDALAR
@@ -2984,7 +3033,7 @@ int generic_animating_aura_with_added_subtype(int player, int card, event_t even
 #endif
 
 /* Interfaces recovered from October 2022 DWARF. */
-void ability_must_block_me(int player, int card, event_t event, int ability, char *prompt);
+void ability_must_block_me(int player, int card, event_t event, int ability, const char *prompt);
 
 /* October 2022 pump engine and cleanup APIs. */
 #ifndef SHANDALAR
@@ -3524,7 +3573,7 @@ int improvise(int player, int card, event_t event);
 
 /* October 2022 counter-entry and subtype-target trigger helpers. */
 #ifndef SHANDALAR
-target_t *becomes_target_of_subtype_spell(int player, int card, event_t event, int t_player,
+const target_t *becomes_target_of_subtype_spell(int player, int card, event_t event, int t_player,
                                                int t_card, int controlled_by,
                                                resolve_trigger_t trigger_mode,
                                                int targeting_subtype);
@@ -3787,6 +3836,10 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int *mana_cost_a
                                                         int x_so_far, int max_x);
 int autotap_mana_source(int player, int card);
 void reset_subtypes_from_instance(card_instance_t *inst, iid_t iid);
+void reset_subtypes(card_instance_t *inst, iid_t iid);
+
+/* Original subtype-legacy modes; distinct from generic_aura_flags_t. */
+enum { ADD_SUBTYPE = 1, FORCE_SUBTYPE = 2 };
 #endif
 
 /* October 2022 turn flow, combat eligibility, display comparison and untap phasing. */

@@ -38,9 +38,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/theros.c",
-        "line": 3728,
-        "symbol": "card_agent_of_horizons",
-        "sha256": "f5465152c19f8162b38e332d548fca9981da11c7085cfb9c247cd3d3ba1c0924"
+        "line": 3668,
+        "symbol": "card_agent_of_horizons"
       }
     },
     "Amphin Pathmage": {
@@ -79,9 +78,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m15.c",
-        "line": 1052,
-        "symbol": "card_amphin_pathmage",
-        "sha256": "fd80394f9a136e6d5db4610715e46fe20761cbe9986e6db967ffdcd078d48d52"
+        "line": 1031,
+        "symbol": "card_amphin_pathmage"
       }
     },
     "Zhuge Jin, Wu Strategist": {
@@ -120,9 +118,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 2613,
-        "symbol": "card_zhuge_jin_wu_strategist",
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33"
+        "line": 2660,
+        "symbol": "card_zhuge_jin_wu_strategist"
       }
     },
     "Goblin Tunneler": {
@@ -161,9 +158,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
-        "line": 2096,
-        "symbol": "card_dwarven_warriors",
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 2260,
+        "symbol": "card_dwarven_warriors"
       }
     },
     "Kaseto, Orochi Archmage": {
@@ -204,9 +200,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/commander_2015.c",
-        "line": 1939,
-        "symbol": "card_kaseto_orochi_archmage",
-        "sha256": "52769bf1ea15d408a0373f367a3138f79403993e967ec9783dc0a4f4c0a7278b"
+        "line": 1814,
+        "symbol": "card_kaseto_orochi_archmage"
       }
     },
     "Ghirapur Guide": {
@@ -245,9 +240,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/kaladesh.c",
-        "line": 4677,
-        "symbol": "card_ghirapur_guide",
-        "sha256": "4caca6b75b1631533b587bf2bdf76b1c13669c9b4bc4ba6d222b70932dff87e5"
+        "line": 4674,
+        "symbol": "card_ghirapur_guide"
       }
     },
     "Coralhelm Guide": {
@@ -286,9 +280,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/battle_for_zendikar.c",
-        "line": 1868,
-        "symbol": "card_coralhelm_guide",
-        "sha256": "aff5dde7eebeb6b76c017e7dcaaf8f46e60466487eaffa20d3a383776cf832e6"
+        "line": 1871,
+        "symbol": "card_coralhelm_guide"
       }
     },
     "Passwall Adept": {
@@ -327,9 +320,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m15.c",
-        "line": 1052,
-        "symbol": "card_amphin_pathmage",
-        "sha256": "fd80394f9a136e6d5db4610715e46fe20761cbe9986e6db967ffdcd078d48d52"
+        "line": 1031,
+        "symbol": "card_amphin_pathmage"
       }
     },
     "Crafty Pathmage": {
@@ -368,9 +360,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
-        "line": 2096,
-        "symbol": "card_dwarven_warriors",
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 2260,
+        "symbol": "card_dwarven_warriors"
       }
     },
     "Dwarven Nomad": {
@@ -409,9 +400,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
-        "line": 2096,
-        "symbol": "card_dwarven_warriors",
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 2260,
+        "symbol": "card_dwarven_warriors"
       }
     },
     "Pathmaker Initiate": {
@@ -450,9 +440,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
-        "line": 2096,
-        "symbol": "card_dwarven_warriors",
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 2260,
+        "symbol": "card_dwarven_warriors"
       }
     },
     "Frilled Sea Serpent": {
@@ -491,9 +480,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m19.c",
-        "line": 1174,
-        "symbol": "card_frilled_sea_serpent",
-        "sha256": "5009796aca8ddc00d1bb674a0bdc6cbc100564565f679eb55aa7cad2c503febf"
+        "line": 799,
+        "symbol": "card_frilled_sea_serpent"
       }
     }
   },

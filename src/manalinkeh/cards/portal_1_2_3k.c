@@ -1,21 +1,11 @@
 #include "manalink.h"
 
-/* Canonical recovered helper declarations. */
-int last_chance_legacy(int player, int card, event_t event);
-
 // Cards - Portal
-
-int taunt_force_attack(int player, int card, event_t event);
-
-static char *without_horsemanship(int who_chooses, int player, int card);
-static char *with_horsemanship(int who_chooses, int player, int card);
-int dread_charge_effect(int player, int card, event_t event);
-int card_taoist_mystic(int player, int card, event_t event);
-
 int card_balance_of_power(int player, int card, event_t event){
-  /* Balance of Power	|3|U|U
-   * Sorcery
-   * If target opponent has more cards in hand than you, draw cards equal to the difference. */
+	/* CARD_ID_BALANCE_OF_POWER	977
+	Balance of Power	|3|U|U
+	Sorcery
+	If target opponent has more cards in hand than you, draw cards equal to the difference. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -42,32 +32,36 @@ int card_balance_of_power(int player, int card, event_t event){
 
 // bee sting --> shock
 
-int card_blaze(int player, int card, event_t event)
-{
-  /* Blaze	|X|R	0x200564c
+int card_blaze(int player, int card, event_t event){
+	/* Blaze	|X|R	0x200564c
 	 * Sorcery
 	 * ~ deals X damage to any target. */
+	/* Volcanic Geyser	|X|R|R	0x200564c
+	 * Instant
+	 * ~ deals X damage to any target. */
+	// Original code : 0x4049B0
 
-if (!IS_GS_EVENT(player, card, event))
-    return 0;
-  target_definition_t td;
-  default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
-  td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-  card_instance_t* instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-      damage_target0(player, card, instance->info_slot);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, "TARGET_ANY", 1, NULL);
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+
+	card_instance_t* instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, instance->info_slot);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, "TARGET_ANY", 1, NULL);
 }
 
 int card_breath_of_life(int player, int card, event_t event){
-  /* Breath of Life	|3|W
-   * Sorcery
-   * Return target creature card from your graveyard to the battlefield. */
-
 	// 0x41f9f0
 
 	/* Breath of Life	|3|W
@@ -118,51 +112,63 @@ int card_charging_paladin(int player, int card, event_t event){
 // cloud pirates --> cloud sprite
 
 int card_command_of_unsummoning(int player, int card, event_t event){
-  /* Command of Unsummoning	|2|U
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Return one or two target attacking creatures to their owner's hand. */
+	/* CARD_ID_COMMAND_OF_UNSUMMONING	2846
+	Command of Unsummoning	|2|U
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Return one or two target attacking creatures to their owner's hand. */
 
-	if (!IS_GS_EVENT(player, card, event)){ return 0; }
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.required_state = TARGET_STATE_ATTACKING;
-	card_instance_t* instance = get_card_instance(player, card);
-	if (event == EVENT_CAN_CAST){
-	    if (current_turn != player && current_phase == PHASE_BEFORE_BLOCKING){ return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL); }
-	    return 0;
+
+	card_instance_t *instance = get_card_instance( player, card );
+
+	if( event == EVENT_CAN_CAST ){
+	    if( !(current_turn != player && current_phase == PHASE_BEFORE_BLOCKING) ){
+		return 0;
+		}
+		else{
+			 return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		}
 	}
-	if (event == EVENT_CAST_SPELL && affect_me(player, card)){
-	    generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
-	    if (spell_fizzled != 1){
-	        state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-	        if (can_target(&td)){
-	            td.allow_cancel = 2;
-	            new_pick_target(&td, "TARGET_CREATURE", 1, 0);
-	        }
-	        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
-	    }
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		if( spell_fizzled != 1 ){
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+			if( can_target(&td) ){
+				td.allow_cancel = 2; //"Done" button;
+				new_pick_target(&td, "TARGET_CREATURE", 1, 0);
+			}
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
+		}
 	}
-	if (event == EVENT_RESOLVE_SPELL){
-	    for (int i = 0; i < instance->number_of_targets; ++i){
-	        if (validate_target(player, card, &td, i)){ bounce_permanent(instance->targets[i].player, instance->targets[i].card); }
-	    }
-	    kill_card(player, card, KILL_DESTROY);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<instance->number_of_targets; i++){
+			if( validate_target(player, card, &td, i) ){
+				bounce_permanent(instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
 	}
+
 	return 0;
 }
 
 int card_cruel_fate(int player, int card, event_t event){
-  /* Cruel Fate	|4|U
-   * Sorcery
-   * Look at the top five cards of target opponent's library. Put one of those cards into that player's graveyard and the rest on top of their library in any order. */
-
-/*
-Cruel Fate English
-Sorcery, 4U (5)
-Look at the top five cards of target opponent's library.
-Put one of those cards into that player's graveyard and the rest on top of his or her library in any order.
-*/
+	/*
+	Cruel Fate English
+	Sorcery, 4U (5)
+	Look at the top five cards of target opponent's library.
+	Put one of those cards into that player's graveyard and the rest on top of his or her library in any order.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -188,7 +194,7 @@ Put one of those cards into that player's graveyard and the rest on top of his o
 			if( number > 0 ){
 				int selected = -1;
 				while( selected == -1 ){
-						selected = show_deck( player, deck, number, "Pick a card", 0, gs_done_008b40e0 );
+						selected = show_deck( player, deck, number, "Pick a card", 0, str_Done );
 				}
 				int iid = deck[selected];
 				remove_card_from_deck(t_player, selected);
@@ -244,15 +250,12 @@ static int deep_wood_legacy(int player, int card, event_t event)
 }
 
 int card_deep_wood(int player, int card, event_t event){
-  /* Deep Wood	|1|G
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Prevent all damage that would be dealt to you this turn by attacking creatures. */
+	/* CARD_ID_DEEP_WOOD	2864
+	Deep Wood	|1|G
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Prevent all damage that would be dealt to you this turn by attacking creatures. */
 
- //also code for Heavy Fog
-
-	// Cast ~ only during the declare attackers step and only if you've been attacked this step.
-	// Prevent all damage that would be dealt to you this turn by attacking creatures.
 	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING && basic_spell(player, card, event) ){
 		int c, p = current_turn;
 		for (c = 0; c < active_cards_count[p]; ++c){
@@ -272,9 +275,10 @@ int card_deep_wood(int player, int card, event_t event){
 }
 
 int card_deja_vu(int player, int card, event_t event){
-  /* D�j� Vu	|2|U
-   * Sorcery
-   * Return target sorcery card from your graveyard to your hand. */
+	/* CARD_ID_DEJA_VU	2849
+	Deja Vu	|2|U
+	Sorcery
+	Return target sorcery card from your graveyard to your hand. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -295,14 +299,15 @@ int card_deja_vu(int player, int card, event_t event){
 }
 
 int card_devastation2(int player, int card, event_t event){
-  /* Devastation	|5|R|R
-   * Sorcery
-   * Destroy all creatures and lands. */
+	/* CARD_ID_DEVASTATION	2879
+	Devastation	|5|R|R
+	Sorcery
+	Destroy all creatures and lands. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE | TYPE_LAND);
-		new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -311,10 +316,11 @@ int card_devastation2(int player, int card, event_t event){
 }
 
 int card_dread_reaper(int player, int card, event_t event){
-  /* Dread Reaper	|3|B|B|B
-   * Creature - Horror 6/5
-   * Flying
-   * When this creature enters, you lose 5 life. */
+	/* CARD_ID_DREAD_REAPER	2820
+	Dread Reaper	|3|B|B|B
+	Creature - Horror 6/5
+	Flying
+	When ~ enters the battlefield, you lose 5 life. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (life[player]-5 < 6 ? -48 : 0);
@@ -330,10 +336,11 @@ int card_dread_reaper(int player, int card, event_t event){
 }
 
 int card_ebon_dragon(int player, int card, event_t event){
-  /* Ebon Dragon	|5|B|B
-   * Creature - Dragon 5/4
-   * Flying
-   * When this creature enters, you may have target opponent discard a card. */
+	/* CARD_ID_EBON_DRAGON	2821
+	Ebon Dragon	|5|B|B
+	Creature - Dragon 5/4
+	Flying
+	When ~ enters the battlefield, you may have target opponent discard a card. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
@@ -352,9 +359,10 @@ int card_ebon_dragon(int player, int card, event_t event){
 
 int card_endless_cockroaches(int player, int card, event_t event)
 {
-  /* Endless Cockroaches	|1|B|B
-   * Creature - Insect 1/1
-   * When this creature dies, return it to its owner's hand. */
+	/* CARD_ID_ENDLESS_COCKROACHES	2822
+	Endless Cockroaches	|1|B|B
+	Creature - Insect 1/1
+	When ~ dies, return it to its owner's hand. */
 
 	// Used externally
 	int owner, position;
@@ -433,10 +441,10 @@ int card_fire_dragon(int player, int card, event_t event)
 }
 
 int card_fire_imp(int player, int card, event_t event){
-/* CARD_ID_FIRE_IMP	2881
-Fire Imp	|2|R
-Creature - Imp 2/1
-When ~ enters the battlefield, it deals 2 damage to target creature. */
+	/* CARD_ID_FIRE_IMP	2881
+	Fire Imp	|2|R
+	Creature - Imp 2/1
+	When ~ enters the battlefield, it deals 2 damage to target creature. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -454,10 +462,10 @@ When ~ enters the battlefield, it deals 2 damage to target creature. */
 }
 
 int card_gift_of_estates(int player, int card, event_t event){
-/* CARD_ID_GIFT_OF_ESTATES	2905
-Gift of Estates	|1|W
-Sorcery
-If an opponent controls more lands than you, search your library for up to three |H2Plains cards, reveal them, and put them into your hand. Then shuffle your library. */
+	/* CARD_ID_GIFT_OF_ESTATES	2905
+	Gift of Estates	|1|W
+	Sorcery
+	If an opponent controls more lands than you, search your library for up to three |H2Plains cards, reveal them, and put them into your hand. Then shuffle your library. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (count_subtype(player, TYPE_LAND, -1) < count_subtype(1-player, TYPE_LAND, -1) ? 48 : -96);
@@ -479,20 +487,16 @@ If an opponent controls more lands than you, search your library for up to three
 
 int card_gravedigger(int player, int card, event_t event)
 {
-  /* Gravedigger	|3|B
-   * Creature - Zombie 2/2
-   * When ~ enters the battlefield, you may return target creature card from your graveyard to your hand. */
+	  // 0x4e3e90
 
-  // 0x4e3e90
+	  /* Gravedigger	|3|B
+	   * Creature - Zombie 2/2
+	   * When ~ enters the battlefield, you may return target creature card from your graveyard to your hand. */
 
-  /* Gravedigger	|3|B
-   * Creature - Zombie 2/2
-   * When ~ enters the battlefield, you may return target creature card from your graveyard to your hand. */
-
-  /* Cadaver Imp	|1|B|B
-   * Creature - Imp 1/1
-   * Flying
-   * When ~ enters the battlefield, you may return target creature card from your graveyard to your hand. */
+	  /* Cadaver Imp	|1|B|B
+	   * Creature - Imp 1/1
+	   * Flying
+	   * When ~ enters the battlefield, you may return target creature card from your graveyard to your hand. */
 	// Used externally
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -507,55 +511,47 @@ int card_gravedigger(int player, int card, event_t event)
   return 0;
 }
 
-static int harsh_justice_legacy(int player, int card, event_t event)
-{
+static int harsh_justice_legacy(int player, int card, event_t event ){
 
-  if (get_card_instance(player, card)->damage_target_player > -1)
-  {
-    card_instance_t *instance = get_card_instance(player, card);
+	if( get_card_instance(player, card)->damage_target_player > -1 ){
+		card_instance_t *instance = get_card_instance(player, card);
 
-    int p = instance->damage_target_player;
-    int c = instance->damage_target_card;
+		int p = instance->damage_target_player;
+		int c = instance->damage_target_card;
 
-    card_instance_t *source = damage_being_dealt(player);
-    if (source)
-    {
-      if (source->damage_source_player == p && source->damage_source_card == c)
-      {
-        if (source->damage_target_player == instance->targets[1].player &&
-            source->damage_target_card == -1)
-        {
-          if (!damage_is_to_planeswalker(source))
-          {
-            if (instance->targets[8].player < 0)
-            {
-              instance->targets[8].player = 0;
-            }
-            instance->targets[8].player += source->info_slot;
-          }
-        }
-      }
-    }
-    int result = resolve_damage_trigger(player, card, event, DDBM_0, player, card);
-    if (result)
-    {
-      damage_player(p, result, p, c);
-    }
-  }
+		card_instance_t *source = damage_being_dealt(player);
+		if( source ){
+			if( source->damage_source_player == p && source->damage_source_card == c ){
+				if( source->damage_target_player == instance->targets[1].player && source->damage_target_card == -1 ){
+					if( ! damage_is_to_planeswalker(source) ){
+						if( instance->targets[8].player < 0 ){
+							instance->targets[8].player = 0;
+						}
+						instance->targets[8].player += source->info_slot;
+					}
+				}
+			}
+		}
+		int result = resolve_damage_trigger(player, card, event, 0, player, card);
+		if( result ){
+			damage_player(p, result, p, c);
+		}
+	}
 
-  if (event == EVENT_CLEANUP)
-  {
-    kill_card(player, card, KILL_EXILE);
-  }
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
 
-  return 0;
+	return 0;
 }
 
 int card_harsh_justice(int player, int card, event_t event){
-  /* Harsh Justice |2|W
-   * Instant
-   * Cast Harsh Justice only during the declare attackers step and only if you've been attacked this step.
-   * This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller. */
+	/*
+	Harsh Justice |2|W
+	Instant
+	Cast ~ only during the declare attackers step and only if you've been attacked this step.
+	This turn, whenever an attacking creature deals combat damage to you, it deals that much damage to its controller.
+	*/
 
 	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING){
 		target_definition_t td;
@@ -588,20 +584,20 @@ int card_harsh_justice(int player, int card, event_t event){
 }
 
 int card_jungle_lion(int player, int card, event_t event){
-/* CARD_ID_JUNGLE_LION	2867
-Jungle Lion	|G
-Creature - Cat 2/1
-~ can't block. */
+	/* CARD_ID_JUNGLE_LION	2867
+	Jungle Lion	|G
+	Creature - Cat 2/1
+	~ can't block. */
 
 	cannot_block(player, card, event);
 	return 0;
 }
 
 int card_kings_assassin(int player, int card, event_t event){
-/* CARD_ID_KINGS_ASSASSIN	2826
-King's Assassin	|1|B|B
-Creature - Human Assassin 1/1
-|T: Destroy target tapped creature. Activate this ability only during your turn, before attackers are declared. */
+	/* CARD_ID_KINGS_ASSASSIN	2826
+	King's Assassin	|1|B|B
+	Creature - Human Assassin 1/1
+	|T: Destroy target tapped creature. Activate this ability only during your turn, before attackers are declared. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -623,33 +619,24 @@ Creature - Human Assassin 1/1
 									MANACOST0, 0, &td, "Select target tapped creature.");
 }
 
-int last_chance_legacy(int player, int card, event_t event)
-{
-  card_instance_t *instance;
-  if (current_turn == player)
-  {
-    if (eot_trigger(player, card, event))
-    {
-      instance = get_card_instance(player, card);
-      instance->targets[1].player = instance->targets[1].player + -1;
-      instance = get_card_instance(player, card);
-      if (instance->targets[1].player < 1)
-      {
-        lose_the_game(player);
-      }
-    }
-  }
-  return 0;
+int last_chance_legacy(int player, int card, event_t event ){
+
+	if( current_turn == player && eot_trigger(player, card, event) ){
+		get_card_instance(player, card)->targets[1].player--;
+		if( get_card_instance(player, card)->targets[1].player <= 0 ){
+			lose_the_game(player);
+		}
+	}
+
+	return 0;
 }
 
 int card_last_chance(int player, int card, event_t event ){
-  /* CARD_ID_LAST_CHANCE	2888
-   * Last Chance	|R|R
-   * Sorcery
-   * Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. */
-
-// also code for final fortune
-
+	// also code for final fortune
+	/* CARD_ID_LAST_CHANCE	2888
+	Last Chance	|R|R
+	Sorcery
+	Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( ! check_battlefield_for_id(1-player, CARD_ID_STRANGLEHOLD) ){
@@ -700,9 +687,9 @@ Destroy target creature or land. */
 
 int card_mind_rot(int player, int card, event_t event)
 {
-  /* Mind Rot	|2|B
-   * Sorcery
-   * Target player discards two cards. */
+	/* Mind Rot	|2|B
+	* Sorcery
+	* Target player discards two cards. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -724,18 +711,20 @@ int card_mind_rot(int player, int card, event_t event)
 }
 
 int card_monstrous_growth(int player, int card, event_t event){
-  /* Monstrous Growth |1|G
-   * 	  Sorcery
-   * 	  Target creature gets +4/+4 until end of turn. */
-
+	/*
+	  Monstrous Growth |1|G
+	  Sorcery
+	  Target creature gets +4/+4 until end of turn.
+	*/
 	// Used externally
 	return vanilla_instant_pump(player, card, event, ANYBODY, player, 4, 4, 0, 0);
 }
 
 int card_needle_storm(int player, int card, event_t event){
-  /* Needle Storm	|2|G
-   * Sorcery
-   * ~ deals 4 damage to each creature with flying. */
+	/* CARD_ID_NEEDLE_STORM	3215
+	Needle Storm	|2|G
+	Sorcery
+	~ deals 4 damage to each creature with flying. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
@@ -750,10 +739,11 @@ int card_needle_storm(int player, int card, event_t event){
 }
 
 int card_omen2(int player, int card, event_t event){
-  /* Omen	|1|U
-   * Sorcery
-   * Look at the top three cards of your library, then put them back in any order. You may shuffle.
-   * Draw a card. */
+	/* CARD_ID_OMEN	2854
+	Omen	|1|U
+	Sorcery
+	Look at the top three cards of your library, then put them back in any order. You may shuffle your library.
+	Draw a card. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 24;
@@ -775,9 +765,10 @@ int card_omen2(int player, int card, event_t event){
 // owl familiar --> merfolk traders
 
 int card_personal_tutor(int player, int card, event_t event){
-  /* Personal Tutor	|U
-   * Sorcery
-   * Search your library for a sorcery card, reveal it, then shuffle and put that card on top. */
+	/* CARD_ID_PERSONAL_TUTOR	1520
+	Personal Tutor	|U
+	Sorcery
+	Search your library for a sorcery card and reveal that card. Shuffle your library, then put the card on top of it. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 96;
@@ -796,9 +787,10 @@ int card_personal_tutor(int player, int card, event_t event){
 // pillaging horde --> balduvian horde
 
 int card_plant_elemental(int player, int card, event_t event){
-  /* Plant Elemental	|1|G
-   * Creature - Plant Elemental 3/4
-   * When this creature enters, sacrifice it unless you sacrifice a Forest. */
+	/* CARD_ID_PLANT_ELEMENTAL	2870
+	Plant Elemental	|1|G
+	Creature - Plant Elemental 3/4
+	When ~ enters the battlefield, sacrifice it unless you sacrifice |Ha Forest. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -821,9 +813,10 @@ int card_plant_elemental(int player, int card, event_t event){
 }
 
 int card_primeval_force(int player, int card, event_t event){
-  /* Primeval Force	|2|G|G|G
-   * Creature - Elemental 8/8
-   * When this creature enters, sacrifice it unless you sacrifice three Forests. */
+	/* CARD_ID_PRIMEVAL_FORCE	1118
+	Primeval Force	|2|G|G|G
+	Creature - Elemental 8/8
+	When ~ enters the battlefield, sacrifice it unless you sacrifice three |H1Forests. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -866,9 +859,10 @@ int card_primeval_force(int player, int card, event_t event){
 }
 
 int card_sacred_nectar(int player, int card, event_t event){
-  /* Sacred Nectar	|1|W
-   * Sorcery
-   * You gain 4 life. */
+	/* CARD_ID_SACRED_NECTAR	1137
+	Sacred Nectar	|1|W
+	Sorcery
+	You gain 4 life. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (life[player] < 6 ? 96 : 24);
@@ -883,9 +877,10 @@ int card_sacred_nectar(int player, int card, event_t event){
 }
 
 int card_serpent_assassin(int player, int card, event_t event){
-  /* Serpent Assassin	|3|B|B
-   * Creature - Snake Assassin 2/2
-   * When this creature enters, you may destroy target nonblack creature. */
+	/* CARD_ID_SERPENT_ASSASSIN	2832
+	Serpent Assassin	|3|B|B
+	Creature - Snake Assassin 2/2
+	When ~ enters the battlefield, you may destroy target non|Sblack creature. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -908,9 +903,10 @@ int card_serpent_assassin(int player, int card, event_t event){
 // spiritual guardian --> lone missionary
 
 int card_sylvan_tutor(int player, int card, event_t event){
-  /* Sylvan Tutor	|G
-   * Sorcery
-   * Search your library for a creature card, reveal it, then shuffle and put that card on top. */
+	/* CARD_ID_SYLVAN_TUTOR	1522
+	Sylvan Tutor	|G
+	Sorcery
+	Search your library for a creature card and reveal that card. Shuffle your library, then put the card on top of it. */
 
 	// Also code of Worldly tutor
 
@@ -962,20 +958,26 @@ int card_temporary_truce(int player, int card, event_t event){
 
 int card_thing_from_the_deep(int player, int card, event_t event)
 {
-  /* Thing from the Deep	|6|U|U|U
-   * Creature - Leviathan 9/9
-   * Whenever this creature attacks, sacrifice it unless you sacrifice an Island. */
+	/* CARD_ID_THING_FROM_THE_DEEP	2859
+	Thing from the Deep	|6|U|U|U
+	Creature - Leviathan 9/9
+	Whenever ~ attacks, sacrifice it unless you sacrifice |Han Island. */
 
-  dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-  if (event == EVENT_DAT_ABILITY && !player_sacrifices_a_hacked_land(player, card, player, SUBTYPE_ISLAND, 0))
-    kill_card(player, card, KILL_SACRIFICE);
-  return 0;
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+	if ( event == EVENT_DAT_ABILITY )
+	{
+		if( !player_sacrifices_a_hacked_land(player, card, player, SUBTYPE_ISLAND, 0))
+			kill_card(player, card, KILL_SACRIFICE);
+	}
+
+	return 0;
 }
 
 int card_wicked_pact(int player, int card, event_t event){
-  /* Wicked Pact	|1|B|B
-   * Sorcery
-   * Destroy two target nonblack creatures. You lose 5 life. */
+	/* CARD_ID_WICKED_PACT	2840
+	Wicked Pact	|1|B|B
+	Sorcery
+	Destroy two target non|Sblack creatures. You lose 5 life. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1006,10 +1008,11 @@ int card_wicked_pact(int player, int card, event_t event){
 }
 
 int card_wood_elves(int player, int card, event_t event){
-  /* Wood Elves |2|G
-   * 	  Creature - Elf Scout 1/1
-   * 	  When Wood Elves enters the battlefield, search your library for a Forest card and put that card onto the battlefield. Then shuffle your library. */
-
+	/*
+	  Wood Elves |2|G
+	  Creature - Elf Scout 1/1
+	  When ~ enters the battlefield, search your library for a Forest card and put that card onto the battlefield. Then shuffle your library.
+	*/
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -1025,11 +1028,12 @@ int card_wood_elves(int player, int card, event_t event){
 // Cards - Portal 2
 
 int card_abyssal_nightstalker(int player, int card, event_t event){
-  /* Abyssal Nightstalker	|3|B
-   * Creature - Nightstalker 2/2
-   * Whenever this creature attacks and isn't blocked, defending player discards a card. */
+	/* CARD_ID_ABYSSAL_NIGHTSTALKER	3588
+	Abyssal Nightstalker	|3|B
+	Creature - Nightstalker 2/2
+	Whenever ~ attacks and isn't blocked, defending player discards a card. */
 
-	if (event == EVENT_DECLARE_BLOCKERS && is_attacking(player, card) && is_unblocked(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
+	if (event == EVENT_DECLARE_BLOCKERS && is_attacking(player, card) && is_unblocked(player, card) && ! is_humiliated(player,card, AL_TRIG) ){
 		discard(1-player, 0, player);
 	}
 
@@ -1040,12 +1044,15 @@ int card_abyssal_nightstalker(int player, int card, event_t event){
 
 // alaborn musketeer -> vanilla
 
-int card_alaborn_zealot(int player, int card, event_t event){
-  /* Alaborn Zealot	|W
-   * Creature - Human Soldier 1/1
-   * When this creature blocks a creature, destroy both creatures. */
+// Alaborn Veteran => 0x20119e2 card_stern_marshal
 
-	if( event == EVENT_DECLARE_BLOCKERS && blocking(player, card, event) && ! is_humiliated(player, card, AL_TRIG) ){
+int card_alaborn_zealot(int player, int card, event_t event){
+	/* CARD_ID_ALABORN_ZEALOT	3666
+	Alaborn Zealot	|W
+	Creature - Human Soldier 1/1
+	When ~ blocks a creature, destroy that creature and ~. */
+
+	if( event == EVENT_DECLARE_BLOCKERS && blocking(player, card, event) && ! is_humiliated(player,card, AL_TRIG) ){
 		card_instance_t *instance = get_card_instance( player, card );
 		kill_card(1-player, instance->blocking, KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
@@ -1055,11 +1062,10 @@ int card_alaborn_zealot(int player, int card, event_t event){
 }
 
 int card_alluring_scent(int player, int card, event_t event){
-  /* Alluring Scent	|1|G|G
-   * Sorcery
-   * All creatures able to block target creature this turn do so. */
-
-	// alluring scent
+	/* CARD_ID_ALLURING_SCENT	2862
+	Alluring Scent	|1|G|G
+	Sorcery
+	All creatures able to block target creature this turn do so. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1090,9 +1096,10 @@ int card_alluring_scent(int player, int card, event_t event){
 }
 
 int card_ancient_craving(int player, int card, event_t event){
-  /* Ancient Craving	|3|B
-   * Sorcery
-   * You draw three cards and you lose 3 life. */
+	/* CARD_ID_ANCIENT_CRAVING	3589
+	Ancient Craving	|3|B
+	Sorcery
+	You draw three cards and you lose 3 life. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (life[player] >= 9 ? 48 : -96);
@@ -1108,10 +1115,11 @@ int card_ancient_craving(int player, int card, event_t event){
 }
 
 int card_angel_of_mercy(int player, int card, event_t event){
-  /* Angel of Mercy	|4|W
-   * Creature - Angel 3/3
-   * Flying
-   * When this creature enters, you gain 3 life. */
+	/* CARD_ID_ANGEL_OF_MERCY	953
+	Angel of Mercy	|4|W
+	Creature - Angel 3/3
+	Flying
+	When ~ enters the battlefield, you gain 3 life. */
 
 	return cip_lifegain(player, card, event, 3);
 }
@@ -1121,9 +1129,10 @@ int card_angel_of_mercy(int player, int card, event_t event){
 // brutal nightstalker --> ebon dragon
 
 int card_cruel_edict(int player, int card, event_t event){
-  /* Cruel Edict	|1|B
-   * Sorcery
-   * Target opponent sacrifices a creature of their choice. */
+	/* CARD_ID_CRUEL_EDICT	3593
+	Cruel Edict	|1|B
+	Sorcery
+	Target opponent sacrifices a creature. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1148,9 +1157,10 @@ int card_cruel_edict(int player, int card, event_t event){
 }
 
 int card_dakmor_plague(int player, int card, event_t event){
-  /* Dakmor Plague	|3|B|B
-   * Sorcery
-   * ~ deals 3 damage to each creature and each player. */
+	/* CARD_ID_DAKMOR_PLAGUE	3595
+	Dakmor Plague	|3|B|B
+	Sorcery
+	~ deals 3 damage to each creature and each player. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		new_damage_all(player, card, ANYBODY, 3, NDA_PLAYER_TOO | NDA_ALL_CREATURES, NULL);
@@ -1160,29 +1170,27 @@ int card_dakmor_plague(int player, int card, event_t event){
 	return basic_spell(player, card, event);
 }
 
-int card_dakmor_sorceress(int player, int card, event_t event)
-{
-  /* Dakmor Sorceress	|5|B
-   * Creature - Human Wizard Sorcerer * /4
-   * ~'s power is equal to the number of Swamps you control. */
+int card_dakmor_sorceress(int player, int card, event_t event){
+	/* CARD_ID_DAKMOR_SORCERESS	3597
+	Dakmor Sorceress	|5|B
+	Creature - Human Wizard 100/4
+	~'s power is equal to the number of |H1Swamps you control. */
 
-  int result;
-  if ((((event == EVENT_POWER) && (-1 < player)) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    result = get_hacked_subtype(player, card, 0x5009);
-    result = count_subtype(player, 1, result);
-    set_characteristic_pt(result);
-  }
-  return 0;
+	// Used externally
+	if( event == EVENT_POWER && player > -1 && affect_me(player, card) ){
+		set_characteristic_pt(count_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_SWAMP)));
+	}
+
+	return 0;
 }
 
 // deathcoil wurm --> thorn elemental
 
 int card_denizen_of_the_deep(int player, int card, event_t event){
-  /* Denizen of the Deep	|6|U|U
-   * Creature - Serpent 11/11
-   * When this creature enters, return each other creature you control to its owner's hand. */
+	/* CARD_ID_DENIZEN_OF_THE_DEEP	3612
+	Denizen of the Deep	|6|U|U
+	Creature - Serpent 11/11
+	When ~ enters the battlefield, return each other creature you control to its owner's hand. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1199,9 +1207,10 @@ int card_denizen_of_the_deep(int player, int card, event_t event){
 // false summoning --> remove soul
 
 int card_festival_of_trokin(int player, int card, event_t event){
-  /* Festival of Trokin	|W
-   * Sorcery
-   * You gain 2 life for each creature you control. */
+	/* CARD_ID_FESTIVAL_OF_TROKIN	3671
+	Festival of Trokin	|W
+	Sorcery
+	You gain 2 life for each creature you control. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		int amount = count_subtype(player, TYPE_CREATURE, -1);
@@ -1217,10 +1226,11 @@ int card_festival_of_trokin(int player, int card, event_t event){
 }
 
 int card_foul_spirit(int player, int card, event_t event){
-  /* Foul Spirit	|2|B
-   * Creature - Spirit 3/2
-   * Flying
-   * When this creature enters, sacrifice a land. */
+	/* CARD_ID_FOUL_SPIRIT	3599
+	Foul Spirit	|2|B
+	Creature - Spirit 3/2
+	Flying
+	When ~ enters the battlefield, sacrifice a land. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1260,26 +1270,26 @@ int card_goblin_firestarter(int player, int card, event_t event){
 
 int card_goblin_general(int player, int card, event_t event)
 {
-  /* Goblin General	|1|R|R
-   * Creature - Goblin Warrior 1/1
-   * Whenever this creature attacks, Goblin creatures you control get +1/+1 until end of turn. */
+	/* CARD_ID_GOBLIN_GENERAL	3654
+	Goblin General	|1|R|R
+	Creature - Goblin Warrior 1/1
+	Whenever ~ attacks, Goblin creatures you control get +1/+1 until end of turn. */
 
-	// Whenever ~ attacks, Goblin creatures you control get +1/+1 until end of turn.
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
+	if ( event == EVENT_DAT_ABILITY )
 		pump_subtype_until_eot(player, card, player, SUBTYPE_GOBLIN, 1, 1, 0, 0);
-		return 0;
-	}
-	if ((event == EVENT_POW_BOOST || event == EVENT_TOU_BOOST) && current_turn == player && current_phase <= PHASE_DECLARE_ATTACKERS){
+
+	if ((event == EVENT_POW_BOOST || event == EVENT_TOU_BOOST) && current_turn == player && current_phase <= PHASE_DECLARE_ATTACKERS)
 		return 1;
-	}
+
 	return 0;
 }
 
 int card_goblin_lore(int player, int card, event_t event){
-  /* Goblin Lore	|1|R
-   * Sorcery
-   * Draw four cards, then discard three cards at random. */
+	/* CARD_ID_GOBLIN_LORE	1571
+	Goblin Lore	|1|R
+	Sorcery
+	Draw four cards, then discard three cards at random. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 48;
@@ -1293,6 +1303,8 @@ int card_goblin_lore(int player, int card, event_t event){
 
 	return basic_spell(player, card, event);
 }
+
+// ironhoof ox --> charging rhino
 
 int card_lurking_nightstalker(int player, int card, event_t event)
 {
@@ -1326,9 +1338,10 @@ int card_lurking_nightstalker(int player, int card, event_t event)
 }
 
 int card_mystic_denial(int player, int card, event_t event){
-  /* Mystic Denial	|1|U|U
-   * Instant
-   * Counter target creature or sorcery spell. */
+	/* CARD_ID_MYSTIC_DENIAL	2853
+	Mystic Denial	|1|U|U
+	Instant
+	Counter target creature or sorcery spell. */
 
 	target_definition_t td;
 	counterspell_target_definition(player, card, &td, TYPE_CREATURE | TYPE_SORCERY);
@@ -1349,11 +1362,12 @@ int card_nightstalker_engine(int player, int card, event_t event){
 }
 
 int card_norwood_priestess(int player, int card, event_t event){
-  /* Norwood Priestess |2|G|G
-   * Creature — Elf Druid 1/1
-   * {T}: You may put a green creature card from your hand onto the battlefield.
-   * 	Activate this ability only during your turn, before attackers are declared. */
-
+	/*
+	Norwood Priestess |2|G|G
+	Creature - Elf Druid 1/1
+	{T}: You may put a green creature card from your hand onto the battlefield.
+		Activate this ability only during your turn, before attackers are declared.
+	*/
 	if( event == EVENT_ACTIVATE ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
@@ -1374,10 +1388,13 @@ int card_norwood_priestess(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_BEFORE_ATTACKERS|GAA_IN_YOUR_TURN, MANACOST0, 0, NULL, NULL);
 }
 
+// norwood riders --> charging rhino
+
 int card_ogre_arsonist(int player, int card, event_t event){
-  /* Ogre Arsonist	|4|R
-   * Creature - Ogre 3/3
-   * When this creature enters, destroy target land. */
+	/* CARD_ID_OGRE_ARSONIST	3658
+	Ogre Arsonist	|4|R
+	Creature - Ogre 3/3
+	When ~ enters the battlefield, destroy target land. */
 
 	// Used externally
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
@@ -1398,10 +1415,11 @@ int card_ogre_arsonist(int player, int card, event_t event){
 }
 
 int card_predatory_nightstalker(int player, int card, event_t event){
-  /* Predatory Nightstalker |3|B|B
-   * Creature — Nightstalker 3/2
-   * When Predatory Nightstalker enters the battlefield, you may have target opponent sacrifice a creature. */
-
+	/*
+	Predatory Nightstalker |3|B|B
+	Creature - Nightstalker 3/2
+	When ~ enters the battlefield, you may have target opponent sacrifice a creature.
+	*/
 	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -1420,9 +1438,10 @@ int card_predatory_nightstalker(int player, int card, event_t event){
 }
 
 int card_prowling_nightstalker(int player, int card, event_t event){
-  /* Prowling Nightstalker	|3|B
-   * Creature - Nightstalker 2/2
-   * This creature can't be blocked except by black creatures. */
+	/* CARD_ID_PROWLING_NIGHTSTALKER	3605
+	Prowling Nightstalker	|3|B
+	Creature - Nightstalker 2/2
+	~ can't be blocked except by |Sblack creatures. */
 
 	if( event == EVENT_BLOCK_LEGALITY ){
 		if( attacking_card_controller == player && attacking_card == card && ! is_humiliated(player, card, AL_STATIC) &&
@@ -1438,9 +1457,10 @@ int card_prowling_nightstalker(int player, int card, event_t event){
 // raiding nightstalker --> vanilla
 
 int card_rain_of_daggers(int player, int card, event_t event){
-  /* Rain of Daggers	|4|B|B
-   * Sorcery
-   * Destroy all creatures target opponent controls. You lose 2 life for each creature destroyed this way. */
+	/* CARD_ID_RAIN_OF_DAGGERS	3607
+	Rain of Daggers	|4|B|B
+	Sorcery
+	Destroy all creatures target opponent controls. You lose 2 life for each creature destroyed this way. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1456,7 +1476,7 @@ int card_rain_of_daggers(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
-			int life_loss = new_manipulate_all(player, card, instance->targets[0].player, &this_test, KILL_DESTROY);
+			int life_loss = new_manipulate_all(player, card, instance->targets[0].player, &this_test, ACT_KILL_DESTROY);
 			lose_life(player, life_loss * 2);
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -1466,9 +1486,10 @@ int card_rain_of_daggers(int player, int card, event_t event){
 }
 
 int card_return_of_the_nightstalkers(int player, int card, event_t event){
-  /* Return of the Nightstalkers	|5|B|B
-   * Sorcery
-   * Return all Nightstalker permanent cards from your graveyard to the battlefield. Then destroy all Swamps you control. */
+	/* CARD_ID_RETURN_OF_THE_NIGHTSTALKERS	3608
+	Return of the Nightstalkers	|5|B|B
+	Sorcery
+	Return all Nightstalker permanent cards from your graveyard to the battlefield. Then destroy all |H1Swamps you control. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
@@ -1478,7 +1499,7 @@ int card_return_of_the_nightstalkers(int player, int card, event_t event){
 
 		default_test_definition(&this_test, TYPE_LAND);
 		this_test.subtype = get_hacked_subtype(player, card, SUBTYPE_SWAMP);
-		new_manipulate_all(player, card, player, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, player, &this_test, ACT_KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
 
 	}
@@ -1487,9 +1508,10 @@ int card_return_of_the_nightstalkers(int player, int card, event_t event){
 }
 
 int card_righteous_charge(int player, int card, event_t event){
-  /* Righteous Charge	|1|W|W
-   * Sorcery
-   * Creatures you control get +2/+2 until end of turn. */
+	/* CARD_ID_RIGHTEOUS_CHARGE	3674
+	Righteous Charge	|1|W|W
+	Sorcery
+	Creatures you control get +2/+2 until end of turn. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		pump_subtype_until_eot(player, card, player, -1, 2, 2, 0, 0);
@@ -1501,16 +1523,17 @@ int card_righteous_charge(int player, int card, event_t event){
 }
 
 int card_righteous_fury(int player, int card, event_t event){
-  /* Righteous Fury	|4|W|W
-   * Sorcery
-   * Destroy all tapped creatures. You gain 2 life for each creature destroyed this way. */
+	/* CARD_ID_RIGHTEOUS_FURY	3675
+	Righteous Fury	|4|W|W
+	Sorcery
+	Destroy all tapped creatures. You gain 2 life for each creature destroyed this way. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.state = STATE_TAPPED;
 
-		int life_gain = new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
+		int life_gain = new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		gain_life(player, life_gain * 2);
 
 		kill_card(player, card, KILL_DESTROY);
@@ -1520,10 +1543,12 @@ int card_righteous_fury(int player, int card, event_t event){
 }
 
 int card_sea_drake(int player, int card, event_t event){
-  /* Sea Drake |2|U
-   * Creature — Drake 4/3
-   * Flying
-   * When Sea Drake enters the battlefield, return two target lands you control to their owner's hand. */
+	/*
+	Sea Drake |2|U
+	Creature - Drake 4/3
+	Flying
+	When ~ enters the battlefield, return two target lands you control to their owner's hand.
+	*/
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1537,7 +1562,7 @@ int card_sea_drake(int player, int card, event_t event){
 
 		int i;
 		for(i=0; i<2; i++){
-			if (can_target(&td) && new_pick_target(&td, "TARGET_LAND", i, 0)){
+			if( can_target(&td) && new_pick_target(&td, "TARGET_LAND", i, 0) ){
 				state_untargettable(instance->targets[i].player, instance->targets[i].card, 1);
 			}
 			else{
@@ -1553,40 +1578,35 @@ int card_sea_drake(int player, int card, event_t event){
 	return 0;
 }
 
-int card_swarm_of_rats(int player, int card, event_t event)
-{
-  /* Swarm of Rats	|1|B
-   * Creature - Rat 100/1
-   * ~'s power is equal to the number of Rats you control. */
+int card_swarm_of_rats(int player, int card, event_t event){
+	/* Swarm of Rats	|1|B
+	 * Creature - Rat 100/1
+	 * ~'s power is equal to the number of Rats you control. */
 
-  int newval;
-  if ((((event == EVENT_POWER) && (player != -1)) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    newval = count_subtype(player, 0x47, 0x9a);
-    set_characteristic_pt(newval);
-  }
-  return 0;
+	if( event == EVENT_POWER && player != -1 && affect_me(player, card) ){
+		set_characteristic_pt(count_subtype(player, TYPE_PERMANENT, SUBTYPE_RAT));
+	}
+
+	return 0;
 }
 
 int card_sylvan_yeti(int player, int card, event_t event)
 {
-  /* Sylvan Yeti	|2|G|G
-   * Creature - Yeti 100/4
-   * ~'s power is equal to the number of cards in your hand. */
+	/* Sylvan Yeti	|2|G|G
+	* Creature - Yeti 100/4
+	* ~'s power is equal to the number of cards in your hand. */
 
-  if ((((event == EVENT_POWER) && (player != -1)) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    set_characteristic_pt(hand_count[player]);
-  }
-  return 0;
+	if (event == EVENT_POWER && player != -1 && affect_me(player, card))
+		set_characteristic_pt(hand_count[player]);
+
+	return 0;
 }
 
 int card_temple_acolyte(int player, int card, event_t event){
-  /* Temple Acolyte	|1|W
-   * Creature - Human Cleric 1/3
-   * When this creature enters, you gain 3 life. */
+	/* CARD_ID_TEMPLE_ACOLYTE	3677
+	Temple Acolyte	|1|W
+	Creature - Human Cleric 1/3
+	When ~ enters the battlefield, you gain 3 life. */
 
 	return cip_lifegain(player, card, event, 3);
 }
@@ -1594,10 +1614,11 @@ int card_temple_acolyte(int player, int card, event_t event){
 // temporal manipulation --> time walk
 
 int card_vampiric_spirit(int player, int card, event_t event){
-  /* Vampiric Spirit	|2|B|B
-   * Creature - Spirit 4/3
-   * Flying
-   * When this creature enters, you lose 4 life. */
+	/* CARD_ID_VAMPIRIC_SPIRIT	1180
+	Vampiric Spirit	|2|B|B
+	Creature - Spirit 4/3
+	Flying
+	When ~ enters the battlefield, you lose 4 life. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1617,9 +1638,10 @@ int card_vampiric_spirit(int player, int card, event_t event){
 // ambition's cost --> ancient craving
 
 int card_borrowing_the_east_wind(int player, int card, event_t event){
-  /* Borrowing the East Wind	|X|G|G
-   * Sorcery
-   * ~ deals X damage to each creature with horsemanship and each player. */
+	/* CARD_ID_BORROWING_THE_EAST_WIND	4329
+	Borrowing the East Wind	|X|G|G
+	Sorcery
+	~ deals X damage to each creature with horsemanship and each player. */
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -1643,16 +1665,12 @@ int card_borrowing_the_east_wind(int player, int card, event_t event){
 }
 
 int card_burning_of_xinye(int player, int card, event_t event){
-  /* Burning of Xinye	|4|R|R
-   * Sorcery
-   * You destroy four lands you control, then target opponent destroys four lands they control. Then ~ deals 4 damage to each creature. */
-
-/*
-Burning of Xinye English
-Sorcery, 4RR (6)
-You destroy four lands you control, then target opponent destroys four lands he or she controls.
-Then Burning of Xinye deals 4 damage to each creature.
-*/
+	/*
+	Burning of Xinye English
+	Sorcery, 4RR (6)
+	You destroy four lands you control, then target opponent destroys four lands he or she controls.
+	Then ~ deals 4 damage to each creature.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -1669,8 +1687,7 @@ Then Burning of Xinye deals 4 damage to each creature.
 			APNAP(p,{
 						target_definition_t td;
 						default_target_definition(player, card, &td, TYPE_LAND);
-						td.allowed_controller = p;
-						td.preferred_controller = p;
+						td.allowed_controller = td.preferred_controller = p;
 						td.who_chooses = p;
 						td.illegal_abilities = 0;
 						td.allow_cancel = 0;
@@ -1682,16 +1699,15 @@ Then Burning of Xinye deals 4 damage to each creature.
 									selected++;
 								}
 						}
-
-						remove_untargettable_from_all();
+                        remove_untargettable_from_all();
 						int t;
 						for(t=0; t<instance->number_of_targets; t++){
-							action_on_target(player, card, t, KILL_DESTROY);
+							action_on_target(player, card, t, ACT_KILL_DESTROY);
 						}
 					}
 			);
 
-			new_damage_all(player, card, ANYBODY, 4, NDA_ALL_CREATURES, NULL);
+			new_damage_all(player, card, 2, 4, NDA_ALL_CREATURES, NULL);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
@@ -1700,11 +1716,10 @@ Then Burning of Xinye deals 4 damage to each creature.
 }
 
 int card_cao_cao(int player, int card, event_t event){
-  /* Cao Cao, Lord of Wei	|3|B|B
-   * Legendary Creature - Human Soldier 3/3
-   * |T: Target opponent discards two cards. Activate only during your turn, before attackers are declared. */
-
-//Cao Cao, Lord of Wei
+	/* CARD_ID_CAO_CAO_LORD_OF_WEI	4269
+	Cao Cao, Lord of Wei	|3|B|B
+	Legendary Creature - Human Soldier 3/3
+	|T: Target opponent discards two cards. Activate this ability only during your turn, before attackers are declared. */
 
 	check_legend_rule(player, card, event);
 
@@ -1733,10 +1748,11 @@ int card_cao_cao(int player, int card, event_t event){
 }
 
 int card_cao_ren_wei_commander(int player, int card, event_t event){
-  /* Cao Ren, Wei Commander	|2|B|B
-   * Legendary Creature - Human Soldier Warrior 3/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * When Cao Ren enters, you lose 3 life. */
+	/* CARD_ID_CAO_REN_WEI_COMMANDER	4270
+	Cao Ren, Wei Commander	|2|B|B
+	Legendary Creature - Human Soldier Warrior 3/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	When ~ enters the battlefield, you lose 3 life. */
 
 	check_legend_rule(player, card, event);
 
@@ -1758,11 +1774,12 @@ int card_cao_ren_wei_commander(int player, int card, event_t event){
 // corrupt cour official --> ravenous rats
 
 int card_diaochan_artful_beauty(int player, int card, event_t event){
-  /* Diaochan, Artful Beauty |3|R
-   * Legendary Creature — Human Advisor 1/1, 3R (4)
-   * {T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice.
-   * 	Activate this ability only during your turn, before attackers are declared. */
-
+	/*
+	Diaochan, Artful Beauty |3|R
+	Legendary Creature - Human Advisor 1/1, 3R (4)
+	{T}: Destroy target creature of your choice, then destroy target creature of an opponent's choice.
+		Activate this ability only during your turn, before attackers are declared.
+	*/
 	check_legend_rule(player, card, event);
 
 	if( ! IS_GAA_EVENT(event) ){
@@ -1808,9 +1825,10 @@ int card_diaochan_artful_beauty(int player, int card, event_t event){
 }
 
 int card_dong_zhou_the_tyrant(int player, int card, event_t event){
-  /* Dong Zhou, the Tyrant	|4|R
-   * Legendary Creature - Human Soldier 3/3
-   * When Dong Zhou enters, target creature an opponent controls deals damage equal to its power to that player. */
+	/* CARD_ID_DONG_ZHOU_THE_TYRANT	4307
+	Dong Zhou, the Tyrant	|4|R
+	Legendary Creature - Human Soldier 3/3
+	When ~ enters the battlefield, target creature an opponent controls deals damage equal to its power to that player. */
 
 	check_legend_rule(player, card, event);
 
@@ -1842,16 +1860,16 @@ int card_dong_zhou_the_tyrant(int player, int card, event_t event){
 // fire bowman --> goblin firestarter
 
 int card_guan_yus_1000_li_march(int player, int card, event_t event){
-  /* Guan Yu's 1,000-Li March	|4|W|W
-   * Sorcery
-   * Destroy all tapped creatures. */
+	/* CARD_ID_GUAN_YUS_1000_LI_MARCH	4219
+	Guan Yu's 1,000-Li March	|4|W|W
+	Sorcery
+	Destroy all tapped creatures. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
 		this_test.state = STATE_TAPPED;
-		new_manipulate_all(player, card, ANYBODY, &this_test, KILL_DESTROY);
-
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -1859,12 +1877,12 @@ int card_guan_yus_1000_li_march(int player, int card, event_t event){
 }
 
 int card_guan_yu_sainted_warrior(int player, int card, event_t event){
-  /* Guan Yu, Sainted Warrior	|3|W|W
-   * Legendary Creature - Human Soldier Warrior 3/5
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * When Guan Yu is put into your graveyard from the battlefield, you may shuffle Guan Yu into your library. */
+	/* CARD_ID_GUAN_YU_SAINTED_WARRIOR	4218
+	Guan Yu, Sainted Warrior	|3|W|W
+	Legendary Creature - Human Soldier Warrior 3/5
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	When ~ is put into your graveyard from the battlefield, you may shuffle ~ Yu into your library. */
 
-	// Guan Yu, Sainted Warrior
 	check_legend_rule(player, card, event);
 
 	horsemanship2(player, card, event);
@@ -1881,10 +1899,10 @@ int card_guan_yu_sainted_warrior(int player, int card, event_t event){
 // heavy fog --> deep wood
 
 int card_hua_tou(int player, int card, event_t event){
-/* Hua Tuo, Honored Physician	|1|G|G
- * Legendary Creature - Human 1/2
- * |T: Put target creature card from your graveyard on top of your library. Activate this ability only during your turn,
- *		before attackers are declared. */
+	/* Hua Tuo, Honored Physician	|1|G|G
+	 * Legendary Creature - Human 1/2
+	 * |T: Put target creature card from your graveyard on top of your library. Activate this ability only during your turn,
+	 *		before attackers are declared. */
 
 	check_legend_rule(player, card, event);
 
@@ -1905,7 +1923,7 @@ int card_hua_tou(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int selected = validate_target_from_grave_source(player, card, player, 0);
 		if( selected != -1 ){
-			from_graveyard_to_deck(player, selected, TUTOR_HAND);
+			from_graveyard_to_deck(player, selected, 1);
 		}
 
 	}
@@ -1915,11 +1933,12 @@ int card_hua_tou(int player, int card, event_t event){
 }
 
 int card_hunting_cheetah(int player, int card, event_t event){
-  /* Hunting Cheetah |2|G
-   * Creature — Cat 2/3
-   * Whenever Hunting Cheetah deals damage to an opponent, you may search your library for a Forest card,
-   * 	reveal that card, put it into your hand, then shuffle your library. */
-
+	/*
+	Hunting Cheetah |2|G
+	Creature - Cat 2/3
+	Whenever ~ deals damage to an opponent, you may search your library for a Forest card,
+		reveal that card, put it into your hand, then shuffle your library.
+	*/
 	int result = whenever_i_deal_damage_to_a_player(player, card, event, DDBM_MUST_DAMAGE_OPPONENT|DDBM_TRIGGER_OPTIONAL);
 	if( result ){
 		int times_damage[2] = {BYTE0(result), BYTE1(result)};
@@ -1937,9 +1956,10 @@ int card_hunting_cheetah(int player, int card, event_t event){
 }
 
 int card_imperial_edict(int player, int card, event_t event){
-  /* Imperial Edict	|1|B
-   * Sorcery
-   * Target opponent chooses a creature they control. Destroy that creature. */
+	/* CARD_ID_IMPERIAL_EDICT	4277
+	Imperial Edict	|1|B
+	Sorcery
+	Target opponent chooses a creature they control. Destroy that creature. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1973,9 +1993,10 @@ int card_imperial_edict(int player, int card, event_t event){
 }
 
 int card_imperial_recruiter(int player, int card, event_t event){
-  /* Imperial Recruiter	|2|R
-   * Creature - Human Advisor 1/1
-   * When this creature enters, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle. */
+	/* CARD_ID_IMPERIAL_RECRUITER	4311
+	Imperial Recruiter	|2|R
+	Creature - Human Advisor 1/1
+	When ~ enters the battlefield, search your library for a creature card with power 2 or less, reveal it, put it into your hand, then shuffle your library. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -2002,9 +2023,10 @@ int card_kongming_sleeping_dragon(int player, int card, event_t event)
 }
 
 int card_kongmings_contraptions(int player, int card, event_t event){
-  /* Kongming's Contraptions	|3|W
-   * Creature - Human Soldier 2/4
-   * |T: This creature deals 2 damage to target attacking creature. Activate only during the declare attackers step and only if you've been attacked this step. */
+	/* CARD_ID_KONGMINGS_CONTRAPTIONS	4221
+	Kongming's Contraptions	|3|W
+	Creature - Human Soldier 2/4
+	|T: ~ deals 2 damage to target attacking creature. Activate this ability only during the declare attackers step and only if you've been attacked this step. */
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -2031,9 +2053,14 @@ int card_kongmings_contraptions(int player, int card, event_t event){
 }
 
 int card_lady_sun(int player, int card, event_t event){
-  /* Lady Sun	|1|U|U
-   * Legendary Creature - Human Advisor 1/1
-   * |T: Return ~ and another target creature to their owners' hands. Activate only during your turn, before attackers are declared. */
+	/* CARD_ID_LADY_SUN	4248
+	Lady Sun	|1|U|U
+	Legendary Creature - Human Advisor 1/1
+	|T: Return ~ and another target creature to their owners' hands. Activate this ability only during your turn, before attackers are declared. */
+	/* CARD_ID_COASTAL_WIZARD	3611
+	Coastal Wizard	|2|U|U
+	Creature - Human Wizard 1/1
+	|T: Return ~ and another target creature to their owners' hands. Activate only during your turn, before attackers are declared. */
 
 	check_legend_rule(player, card, event);
 
@@ -2059,9 +2086,10 @@ int card_lady_sun(int player, int card, event_t event){
 }
 
 int card_lady_zhurong_warrior_queen(int player, int card, event_t event){
-  /* Lady Zhurong, Warrior Queen	|4|G
-   * Legendary Creature - Human Soldier Warrior 4/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_LADY_ZHURONG_WARRIOR_QUEEN	4335
+	Lady Zhurong, Warrior Queen	|4|G
+	Legendary Creature - Human Soldier Warrior 4/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
 
 	check_legend_rule(player, card, event);
 
@@ -2071,10 +2099,11 @@ int card_lady_zhurong_warrior_queen(int player, int card, event_t event){
 }
 
 int card_liu_bei_lord_of_shu(int player, int card, event_t event){
-  /* Liu Bei, Lord of Shu	|3|W|W
-   * Legendary Creature - Human Soldier 2/4
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Liu Bei gets +2/+2 as long as you control a permanent named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior. */
+	/* CARD_ID_LIU_BEI_LORD_OF_SHU	4222
+	Liu Bei, Lord of Shu	|3|W|W
+	Legendary Creature - Human Soldier 2/4
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	~ gets +2/+2 as long as you control a permanent named Guan Yu, Sainted Warrior or a permanent named Zhang Fei, Fierce Warrior. */
 
 	check_legend_rule(player, card, event);
 
@@ -2104,7 +2133,6 @@ int card_loyal_retainers(int player, int card, event_t event){
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_CREATURE, "Select target Legendary creature card.");
 	test.subtype = SUBTYPE_LEGEND;
-
 	test.ai_selection_mode = AI_MAX_VALUE;
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -2112,7 +2140,6 @@ int card_loyal_retainers(int player, int card, event_t event){
 		if( selected != -1 ){
 			reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
 		}
-
 	}
 
 	return generic_activated_ability_with_target_in_grave(player, card, event, GAA_SACRIFICE_ME|GAA_BEFORE_ATTACKERS|GAA_IN_YOUR_TURN,
@@ -2120,9 +2147,10 @@ int card_loyal_retainers(int player, int card, event_t event){
 }
 
 int card_lu_bu_master_at_arms(int player, int card, event_t event){
-  /* Lu Bu, Master-at-Arms	|5|R
-   * Legendary Creature - Human Soldier Warrior 4/3
-   * Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_LU_BU_MASTER_AT_ARMS	4313
+	Lu Bu, Master-at-Arms	|5|R
+	Legendary Creature - Human Soldier Warrior 4/3
+	Haste; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
 
 	check_legend_rule(player, card, event);
 
@@ -2136,11 +2164,11 @@ int card_lu_bu_master_at_arms(int player, int card, event_t event){
 // lu meng wu general --> lady zhurong
 
 int card_lu_su_wu_advisor(int player, int card, event_t event){
-/*
-Lu Su, Wu Advisor |3|U|U	0x200f543
-Legendary Creature — Human Advisor 1/2
-{T}: Draw a card. Activate this ability only during your turn, before attackers are declared.
-*/
+	/*
+	Lu Su, Wu Advisor |3|U|U	0x200f543
+	Legendary Creature - Human Advisor 1/2
+	{T}: Draw a card. Activate this ability only during your turn, before attackers are declared.
+	*/
 	check_legend_rule(player, card, event);
 
 	if( event == EVENT_ACTIVATE ){
@@ -2155,10 +2183,11 @@ Legendary Creature — Human Advisor 1/2
 }
 
 int card_lu_xun_scholar_general(int player, int card, event_t event){
-  /* Lu Xun, Scholar General	|2|U|U
-   * Legendary Creature - Human Soldier 1/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Whenever Lu Xun deals damage to an opponent, you may draw a card. */
+	/* CARD_ID_LU_XUN_SCHOLAR_GENERAL	4251
+	Lu Xun, Scholar General	|2|U|U
+	Legendary Creature - Human Soldier 1/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Whenever ~ deals damage to an opponent, you may draw a card. */
 
 	check_legend_rule(player, card, event);
 
@@ -2174,18 +2203,20 @@ int card_lu_xun_scholar_general(int player, int card, event_t event){
 }
 
 int card_ma_chao_western_warrior(int player, int card, event_t event){
-  /* Ma Chao, Western Warrior	|3|R|R
-   * Legendary Creature - Human Soldier Warrior 3/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Whenever Ma Chao attacks alone, it can't be blocked this combat. */
+	/* CARD_ID_MA_CHAO_WESTERN_WARRIOR	4314
+	Ma Chao, Western Warrior	|3|R|R
+	Legendary Creature - Human Soldier Warrior 3/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Whenever ~ attacks alone, it can't be blocked this combat. */
 
 	check_legend_rule(player, card, event);
 
 	horsemanship2(player, card, event);
 
 	// Whenever ~ attacks alone, it's unblockable this combat.
-	dat_ability(player, card, event, DAT_ATTACKS_ALONE | DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_ATTACKS_ALONE, 0);
+	if ( event == EVENT_DAT_ABILITY )
+	{
 		int leg = pump_ability_until_eot(player, card, player, card, 0, 0, 0, SP_KEYWORD_UNBLOCKABLE);
 		if (leg != -1){
 			card_instance_t* legacy = get_card_instance(player, leg);
@@ -2197,9 +2228,10 @@ int card_ma_chao_western_warrior(int player, int card, event_t event){
 }
 
 int card_meng_huo_barbarian_king(int player, int card, event_t event){
-  /* Meng Huo, Barbarian King	|3|G|G
-   * Legendary Creature - Human Barbarian Soldier 4/4
-   * Other green creatures you control get +1/+1. */
+	/* CARD_ID_MENG_HUO_BARBARIAN_KING	4337
+	Meng Huo, Barbarian King	|3|G|G
+	Legendary Creature - Human Barbarian Soldier 4/4
+	Other |Sgreen creatures you control get +1/+1. */
 
 	check_legend_rule(player, card, event);
 	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS)
@@ -2212,12 +2244,15 @@ int card_meng_huo_barbarian_king(int player, int card, event_t event){
 	return 0;
 }
 
+// Misfortune's Gain => 0x20119fb card_path_of_peace
+
 // mountain bandit --> raging goblin
 
 int card_overwhelming_forces(int player, int card, event_t event){
-  /* Overwhelming Forces	|6|B|B
-   * Sorcery
-   * Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way. */
+	/* CARD_ID_OVERWHELMING_FORCES	4278
+	Overwhelming Forces	|6|B|B
+	Sorcery
+	Destroy all creatures target opponent controls. Draw a card for each creature destroyed this way. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2231,7 +2266,7 @@ int card_overwhelming_forces(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
-			int cd = new_manipulate_all(player, card, 1-player, &this_test, KILL_DESTROY);
+			int cd = new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_DESTROY);
 			draw_cards(player, cd);
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -2241,9 +2276,10 @@ int card_overwhelming_forces(int player, int card, event_t event){
 }
 
 int card_pang_tong_young_phoenix(int player, int card, event_t event){
-  /* Pang Tong, "Young Phoenix"	|1|W|W
-   * Legendary Creature - Human Advisor 1/2
-   * |T: Target creature gets +0/+2 until end of turn. Activate only during your turn, before attackers are declared. */
+	/* CARD_ID_PANG_TONG_YOUNG_PHOENIX	4225
+	Pang Tong, "Young Phoenix"	|1|W|W
+	Legendary Creature - Human Advisor 1/2
+	|T: Target creature gets +0/+2 until end of turn. Activate this ability only during your turn, before attackers are declared. */
 
 	check_legend_rule(player, card, event);
 
@@ -2301,9 +2337,10 @@ int card_riding_the_dilu_horse(int player, int card, event_t event){
 
 int card_rolling_earthquake(int player, int card, event_t event)
 {
-  /* Rolling Earthquake	|X|R
-   * Sorcery
-   * ~ deals X damage to each creature without horsemanship and each player. */
+	/* CARD_ID_ROLLING_EARTHQUAKE	4319
+	Rolling Earthquake	|X|R
+	Sorcery
+	~ deals X damage to each creature without horsemanship and each player. */
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -2329,9 +2366,10 @@ int card_rolling_earthquake(int player, int card, event_t event)
 // sage's knowledge --> deja vu
 
 int card_shu_cavalry(int player, int card, event_t event){
-  /* Shu Cavalry	|2|W
-   * Creature - Human Soldier 2/2
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_SHU_CAVALRY	4228
+	Shu Cavalry	|2|W
+	Creature - Human Soldier 2/2
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
 
 	horsemanship2(player, card, event);
 	return 0;
@@ -2342,9 +2380,10 @@ int card_shu_cavalry(int player, int card, event_t event){
 // shu foot soldiers --> vanilla
 
 int card_shu_general(int player, int card, event_t event){
-  /* Shu General	|3|W
-   * Creature - Human Soldier 2/2
-   * Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_SHU_GENERAL	4234
+	Shu General	|3|W
+	Creature - Human Soldier 2/2
+	Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
 
 	vigilance(player, card, event);
 	horsemanship2(player, card, event);
@@ -2354,9 +2393,10 @@ int card_shu_general(int player, int card, event_t event){
 // shu grain caravan --> lone missionary
 
 int card_sima_yi_wei_field_general(int player, int card, event_t event){
-  /* Sima Yi, Wei Field Marshal	|5|B
-   * Legendary Creature - Human Soldier * /4
-   * Sima Yi's power is equal to the number of Swamps you control. */
+	/* CARD_ID_SIMA_YI_WEI_FIELD_MARSHAL	4281
+	Sima Yi, Wei Field Marshal	|5|B
+	Legendary Creature - Human Soldier 100/4
+	~'s power is equal to the number of |H1Swamps you control. */
 
 	check_legend_rule(player, card, event);
 
@@ -2364,10 +2404,11 @@ int card_sima_yi_wei_field_general(int player, int card, event_t event){
 }
 
 int card_sun_ce_young_conquerer(int player, int card, event_t event){
-  /* Sun Ce, Young Conquerer	|3|U|U
-   * Legendary Creature - Human Soldier 3/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * When Sun Ce enters, you may return target creature to its owner's hand. */
+	/* CARD_ID_SUN_CE_YOUNG_CONQUERER	4257
+	Sun Ce, Young Conquerer	|3|U|U
+	Legendary Creature - Human Soldier 3/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	When ~ enters the battlefield, you may return target creature to its owner's hand. */
 
 	check_legend_rule(player, card, event);
 
@@ -2391,9 +2432,10 @@ int card_sun_ce_young_conquerer(int player, int card, event_t event){
 }
 
 int card_sun_quan_lord_of_wu(int player, int card, event_t event){
-  /* Sun Quan, Lord of Wu	|4|U|U
-   * Legendary Creature - Human Soldier 4/4
-   * Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_SUN_QUAN_LORD_OF_WU	4258
+	Sun Quan, Lord of Wu	|4|U|U
+	Legendary Creature - Human Soldier 4/4
+	Creatures you control have horsemanship. (They can't be blocked except by creatures with horsemanship.) */
 
 	check_legend_rule(player, card, event);
 
@@ -2413,10 +2455,11 @@ int card_sun_quan_lord_of_wu(int player, int card, event_t event){
 // wei ambush force --> lurking nightstalker
 
 int card_wei_assassins(int player, int card, event_t event){
-  /* Wei Assassins |3|B|B
-   * Creature — Human Soldier Assassin 3/2
-   * When Wei Assassins enters the battlefield, target opponent chooses a creature he or she controls. Destroy it. */
-
+	/*
+	Wei Assassins |3|B|B
+	Creature - Human Soldier Assassin 3/2
+	When ~ enters the battlefield, target opponent chooses a creature he or she controls. Destroy it.
+	*/
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -2451,10 +2494,11 @@ int card_wei_assassins(int player, int card, event_t event){
 // wei infantry --> vanilla
 
 int card_wei_night_riders(int player, int card, event_t event){
-  /* Wei Night Raiders	|2|B|B
-   * Creature - Human Soldier 2/2
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Whenever this creature deals damage to an opponent, that player discards a card. */
+	/* CARD_ID_WEI_NIGHT_RAIDERS	4288
+	Wei Night Raiders	|2|B|B
+	Creature - Human Soldier 2/2
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Whenever ~ deals damage to an opponent, that player discards a card. */
 
 	horsemanship2(player, card, event);
 
@@ -2479,12 +2523,14 @@ int card_wei_night_riders(int player, int card, event_t event){
 
 // wu light cavalry -->  shu cavalry
 
+// Wu Longbowman => 0x2011992 card_capricious_sorcerer
+
 int card_xiahou_dun_the_one_eyed(int player, int card, event_t event){
-/* Xiahou Dun, the One-Eyed	|2|B|B
- * Legendary Creature - Human Soldier 3/2
- * Horsemanship
- * Sacrifice ~: Return target |Sblack card from your graveyard to your hand. Activate this ability only during your turn,
- *		before attackers are declared. */
+	/* Xiahou Dun, the One-Eyed	|2|B|B
+	 * Legendary Creature - Human Soldier 3/2
+	 * Horsemanship
+	 * Sacrifice ~: Return target |Sblack card from your graveyard to your hand. Activate this ability only during your turn,
+	 *		before attackers are declared. */
 
 	horsemanship2(player, card, event);
 
@@ -2516,9 +2562,10 @@ int card_xiahou_dun_the_one_eyed(int player, int card, event_t event){
 }
 
 int card_xun_yu_wei_advisor(int player, int card, event_t event){
-  /* Xun Yu, Wei Advisor	|1|B|B
-   * Legendary Creature - Human Advisor 1/1
-   * |T: Target creature you control gets +2/+0 until end of turn. Activate only during your turn, before attackers are declared. */
+	/* CARD_ID_XUN_YU_WEI_ADVISOR	4292
+	Xun Yu, Wei Advisor	|1|B|B
+	Legendary Creature - Human Advisor 1/1
+	|T: Target creature you control gets +2/+0 until end of turn. Activate this ability only during your turn, before attackers are declared. */
 
 	check_legend_rule(player, card, event);
 
@@ -2542,26 +2589,25 @@ int card_xun_yu_wei_advisor(int player, int card, event_t event){
 									MANACOST0, 0, &td, "TARGET_CREATURE");
 }
 
-// veteran cavalier --> serra angel
+int card_yellow_scarves_cavalry(int player, int card, event_t event){
+	/* CARD_ID_YELLOW_SCARVES_CAVALRY	4321
+	 * Yellow Scarves Cavalry	|1|R
+	 * Creature - Human Soldier 1/1
+	 * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	 * ~ can't block. */
 
-/* ManalinkEh 2022: 0x21bf780; original cards/portal_1_2_3k.c:2591. */
-int card_yellow_scarves_cavalry(int player, int card, event_t event)
-{
-  /* Yellow Scarves Cavalry	|1|R
-   * Creature - Human Soldier 1/1
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * This creature can't block. */
-
-  horsemanship2(player, card, event);
-  cannot_block(player, card, event);
-  return 0;
+	horsemanship2(player, card, event);
+	cannot_block(player, card, event);
+	return 0;
 }
 
+// Yellow Scarves General --> card_yellow_scarves_cavalry
+
 int card_zhang_fei_fierce_warrior(int player, int card, event_t event){
-/* CARD_ID_ZHANG_FEI_FIERCE_WARRIOR	4238
-Zhang Fei, Fierce Warrior	|4|W|W
-Legendary Creature - Human Soldier Warrior 4/4
-Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
+	/* CARD_ID_ZHANG_FEI_FIERCE_WARRIOR	4238
+	Zhang Fei, Fierce Warrior	|4|W|W
+	Legendary Creature - Human Soldier Warrior 4/4
+	Vigilance; horsemanship (This creature can't be blocked except by creatures with horsemanship.) */
 
 	check_legend_rule(player, card, event);
 	vigilance(player, card, event);
@@ -2571,11 +2617,11 @@ Vigilance; horsemanship (This creature can't be blocked except by creatures with
 
 int card_zhang_he_wei_general(int player, int card, event_t event)
 {
-/* CARD_ID_ZHANG_HE_WEI_GENERAL	4294
-Zhang He, Wei General	|3|B|B
-Legendary Creature - Human Soldier 4/2
-Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-Whenever ~ attacks, each other creature you control gets +1/+0 until end of turn. */
+	/* CARD_ID_ZHANG_HE_WEI_GENERAL	4294
+	Zhang He, Wei General	|3|B|B
+	Legendary Creature - Human Soldier 4/2
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Whenever ~ attacks, each other creature you control gets +1/+0 until end of turn. */
 
 	check_legend_rule(player, card, event);
 
@@ -2583,7 +2629,8 @@ Whenever ~ attacks, each other creature you control gets +1/+0 until end of turn
 
 	// Whenever ~ attacks, each other creature you control gets +1/+0 until end of turn.
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if (event == EVENT_DAT_ABILITY){
+	if ( event == EVENT_DAT_ABILITY )
+	{
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_CREATURE, "");
 		this_test.not_me = 1;
@@ -2594,10 +2641,10 @@ Whenever ~ attacks, each other creature you control gets +1/+0 until end of turn
 }
 
 int card_zhang_liao_hero_of_hefei(int player, int card, event_t event){
-/* CARD_ID_ZHANG_LIAO_HERO_OF_HEFEI	4295
-Zhang Liao, Hero of Hefei	|4|B|B
-Legendary Creature - Human Soldier 3/3
-Whenever ~ deals damage to an opponent, that opponent discards a card. */
+	/* CARD_ID_ZHANG_LIAO_HERO_OF_HEFEI	4295
+	Zhang Liao, Hero of Hefei	|4|B|B
+	Legendary Creature - Human Soldier 3/3
+	Whenever ~ deals damage to an opponent, that opponent discards a card. */
 
 	check_legend_rule(player, card, event);
 
@@ -2611,13 +2658,13 @@ Whenever ~ deals damage to an opponent, that opponent discards a card. */
 }
 
 int card_zhuge_jin_wu_strategist(int player, int card, event_t event){
-/* CARD_ID_ZHUGE_JIN_WU_STRATEGIST	4268
-Zhuge Jin, Wu Strategist	|1|U|U
-Legendary Creature - Human Advisor 1/1
-|T: Target creature can't be blocked this turn. Activate this ability only during your turn, before attackers are declared.
-	check_legend_rule(player, card, event); */
+	/* CARD_ID_ZHUGE_JIN_WU_STRATEGIST	4268
+	Zhuge Jin, Wu Strategist	|1|U|U
+	Legendary Creature - Human Advisor 1/1
+	|T: Target creature can't be blocked this turn. Activate this ability only during your turn, before attackers are declared.
+		check_legend_rule(player, card, event); */
 
-	check_legend_rule(player, card, event);
+    check_legend_rule(player, card, event);
 
 	if( ! IS_GAA_EVENT(event) ){
 		return 0;
@@ -2654,10 +2701,10 @@ Legendary Creature - Human Advisor 1/1
 
 int card_zodiac_dragon(int player, int card, event_t event)
 {
-/* CARD_ID_ZODIAC_DRAGON	4327
-Zodiac Dragon	|7|R|R
-Creature - Dragon 8/8
-When ~ is put into your graveyard from the battlefield, you may return it to your hand. */
+	/* CARD_ID_ZODIAC_DRAGON	4327
+	Zodiac Dragon	|7|R|R
+	Creature - Dragon 8/8
+	When ~ is put into your graveyard from the battlefield, you may return it to your hand. */
 
   int owner, position;
   if (this_dies_trigger_for_owner(player, card, event, RESOLVE_TRIGGER_AI(get_owner(player, card)))
@@ -2674,10 +2721,10 @@ When ~ is put into your graveyard from the battlefield, you may return it to you
 // cards - Starter
 
 int card_dakmor_ghoul(int player, int card, event_t event){
-/* CARD_ID_DAKMOR_GHOUL	4369
-Dakmor Ghoul	|2|B|B
-Creature - Zombie 2/2
-When ~ enters the battlefield, target opponent loses 2 life and you gain 2 life. */
+	/* CARD_ID_DAKMOR_GHOUL	4369
+	Dakmor Ghoul	|2|B|B
+	Creature - Zombie 2/2
+	When ~ enters the battlefield, target opponent loses 2 life and you gain 2 life. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -2700,130 +2747,113 @@ When ~ enters the battlefield, target opponent loses 2 life and you gain 2 life.
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x21bfd40; original cards/portal_1_2_3k.c:2749. */
-int card_dakmor_lancer(int player, int card, event_t event)
-{
-  /* Dakmor Lancer	|4|B|B
-   * Creature - Human Knight 3/3
-   * When this creature enters, destroy target nonblack creature. */
+int card_dakmor_lancer(int player, int card, event_t event){
+	/* CARD_ID_DAKMOR_LANCER	4370
+	Dakmor Lancer	|4|B|B
+	Creature - Human Knight 3/3
+	When ~ enters the battlefield, destroy target non|Sblack creature. */
 
-  card_instance_t *instance;
-  int result;
-  const char *prompt;
-  target_definition_t td1;
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event != EVENT_ETB)
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td1, 2);
-  td1.illegal_color = get_sleighted_color_test(player, card, 2);
-  td1.allow_cancel = 0;
-  instance = get_card_instance(player, card);
-  result = can_target(&td1);
-  if (result != 0)
-  {
-    prompt = get_sleighted_color_text(player, card, "Select target non%s creature.", 1);
-    result = new_pick_target(&td1, prompt, 0, 0x80);
-    if (result != 0)
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-    }
-  }
-  instance->number_of_targets = '\0';
-  return 0;
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td1;
+		default_target_definition(player, card, &td1, TYPE_CREATURE);
+		td1.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+		td1.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance(player, card);
+
+		if (can_target(&td1) && new_pick_target(&td1, get_sleighted_color_text(player, card, "Select target non%s creature.", COLOR_BLACK), 0, GS_LITERAL_PROMPT)){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+		instance->number_of_targets = 0;
+	}
+
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21bfe50; original cards/portal_1_2_3k.c:2774. */
-int card_shrieking_specter(int player, int card, event_t event)
-{
-  /* Shrieking Specter	|5|B
-   * Creature - Specter 2/2
-   * Flying
-   * Whenever this creature attacks, defending player discards a card. */
+int card_shrieking_specter(int player, int card, event_t event){
+	/* CARD_ID_SHRIEKING_SPECTER	4371
+	Shrieking Specter	|5|B
+	Creature - Specter 2/2
+	Flying
+	Whenever ~ attacks, defending player discards a card. */
 
-  dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-  if (event != EVENT_DAT_ABILITY)
-  {
-    return 0;
-  }
-  discard(1 - current_turn, 0, player);
-  return 0;
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+	if ( event == EVENT_DAT_ABILITY )
+		discard(1-current_turn, 0, player);
+
+	return 0;
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x21bfed0; original cards/portal_1_2_3k.c:2789. */
-int card_stream_of_acid(int player, int card, event_t event)
-{
-  /* Stream of Acid	|2|B|B
-   * Sorcery
-   * Destroy target land or nonblack creature. */
+const char* is_land_or_nonblack_creature(int who_chooses, int player, int card, int targeting_player, int targeting_card);
+int card_stream_of_acid(int player, int card, event_t event){
+	/* CARD_ID_STREAM_OF_ACID	4372
+	Stream of Acid	|2|B|B
+	Sorcery
+	Destroy target land or non|Sblack creature. */
 
-  card_instance_t *instance;
-  const char *prompt;
-  target_definition_t td;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0x47);
-  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  td.extra = (intptr_t)is_land_or_nonblack_creature;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  prompt = get_sleighted_color_text(player, card, "Select target land or non%s creature.", 1);
-  return generic_spell(player, card, event, 0x81, &td, prompt, 1, NULL);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_PERMANENT);
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(is_land_or_nonblack_creature);
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+						 get_sleighted_color_text(player, card, "Select target land or non%s creature.", COLOR_BLACK), 1, NULL);
 }
-#endif
 
-/* ManalinkEh 2022: 0x21c0050; original cards/portal_1_2_3k.c:2817. */
-int card_cinder_storm(int player, int card, event_t event)
-{
-  /* Cinder Storm	|6|R
-   * Sorcery
-   * ~ deals 7 damage to any target. */
+int card_cinder_storm(int player, int card, event_t event){
+	/* CARD_ID_CINDER_STORM	4373
+	Cinder Storm	|6|R
+	Sorcery
+	~ deals 7 damage to any target. */
 
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0x102);
-  td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 7);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_ANY", 1, NULL);
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+
+	if(event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 7);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
 }
 
 int card_devout_monk(int player, int card, event_t event){
-/* CARD_ID_DEVOUT_MONK	4362
-Devout Monk	|W
-Creature - Human Monk Cleric 1/1
-When ~ enters the battlefield, you gain 1 life. */
+	/* CARD_ID_DEVOUT_MONK	4362
+	Devout Monk	|W
+	Creature - Human Monk Cleric 1/1
+	When ~ enters the battlefield, you gain 1 life. */
 
    return cip_lifegain(player, card, event, 1);
 }
 
 int card_goblin_settler(int player, int card, event_t event){
-  /* Goblin Settler |3|R
-   * 	  Creature - Goblin 1/1
-   * 	  When Goblin Settler enters the battlefield, destroy target land. */
-
+	/*
+	  Goblin Settler |3|R
+	  Creature - Goblin 1/1
+	  When ~ enters the battlefield, destroy target land.
+	*/
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -2832,7 +2862,7 @@ int card_goblin_settler(int player, int card, event_t event){
 		td.allow_cancel = 0;
 
 		if( can_target(&td) && pick_target(&td, "TARGET_LAND") ){
-			action_on_target(player, card, 0, KILL_DESTROY);
+			action_on_target(player, card, 0, ACT_KILL_DESTROY);
 		}
 		get_card_instance(player, card)->number_of_targets = 0;
 	}
@@ -2866,10 +2896,11 @@ Search your library for a card and put that card into your hand, then shuffle yo
 // pride of lions --> thorn elemental
 
 int card_sleight_of_hand(int player, int card, event_t event){
-  /* Sleight of Hand |U
-   * Sorcery
-   * Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library. */
-
+	/*
+	Sleight of Hand |U
+	Sorcery
+	Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 48;
 	}
@@ -2893,32 +2924,28 @@ int card_sleight_of_hand(int player, int card, event_t event){
 	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c04b0; original cards/portal_1_2_3k.c:2926. */
-int card_squall(int player, int card, event_t event)
-{
-  /* Squall	|2|G
-   * Sorcery
-   * ~ deals 2 damage to each creature with flying. */
+int card_squall(int player, int card, event_t event){
+	/* CARD_ID_SQUALL	4617
+	Squall	|2|G
+	Sorcery
+	~ deals 2 damage to each creature with flying. */
 
-  int result;
-  test_definition_t this_test;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&this_test, 2);
-    this_test.keyword = 0x20;
-    new_damage_all(player, card, 2, 2, 0, &this_test);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		this_test.keyword = KEYWORD_FLYING;
+		new_damage_all(player, card, ANYBODY, 2, 0, &this_test);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
 int card_thunder_dragon(int player, int card, event_t event){
-/* CARD_ID_THUNDER_DRAGON	4375
-Thunder Dragon	|5|R|R
-Creature - Dragon 5/5
-Flying
-When ~ enters the battlefield, it deals 3 damage to each creature without flying. */
+	/* CARD_ID_THUNDER_DRAGON	4375
+	Thunder Dragon	|5|R|R
+	Creature - Dragon 5/5
+	Flying
+	When ~ enters the battlefield, it deals 3 damage to each creature without flying. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -2934,10 +2961,11 @@ When ~ enters the battlefield, it deals 3 damage to each creature without flying
 }
 
 int card_tidings(int player, int card, event_t event){
-  /* Tidings |3|U|U
-   * Sorcery
-   * Draw four cards. */
-
+	/*
+	Tidings |3|U|U
+	Sorcery
+	Draw four cards.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += 48;
 	}
@@ -2950,2721 +2978,2012 @@ int card_tidings(int player, int card, event_t event){
 	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c0670; original cards/portal_1_2_3k.c:2982. */
-int card_assassins_blade(int player, int card, event_t event)
-{
-  /* Assassin's Blade	|1|B
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Destroy target nonblack attacking creature. */
+// veteran cavalier --> serra angel
 
-  card_instance_t *instance;
-  int attacker_or_available;
-  const char *target_prompt;
-  int p;
-  target_definition_t td;
+int card_assassins_blade(int player, int card, event_t event){
+	/* CARD_ID_ASSASSINS_BLADE	2816
+	Assassin's Blade	|1|B
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Destroy target non|Sblack attacking creature. */
 
-  default_target_definition(player, card, &td, 2);
-  td.required_state = TARGET_STATE_ATTACKING;
-  td.illegal_color = get_sleighted_color_test(player, card, 2);
-  instance = get_card_instance(player, card);
-  if (event == EVENT_CAN_CAST)
-  {
-    if ((current_turn != player) && (current_phase == 0x16))
-    {
-      target_prompt =
-          get_sleighted_color_text(player, card, "Select target non%s attacking creature.", 1);
-      attacker_or_available =
-          generic_spell(player, card, EVENT_CAN_CAST, 0x81, &td, target_prompt, 1, NULL);
-      p = current_turn;
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
 
-      if ((attacker_or_available != 0) && (0 < active_cards_count[current_turn]))
-      {
-        attacker_or_available = 0;
-        do
-        {
-          instance = in_play_and_attacking(p, attacker_or_available);
-          if ((instance != NULL) && (check_special_flags(p, attacker_or_available, 0x40) == 0))
-          {
-            return 1;
-          }
-          attacker_or_available = attacker_or_available + 1;
-        } while (attacker_or_available < active_cards_count[p]);
-      }
-    }
-  }
-  else if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      target_prompt =
-          get_sleighted_color_text(player, card, "Select target non%s attacking creature.", 1);
-      return generic_spell(player, card, EVENT_CAST_SPELL, 0x81, &td, target_prompt, 1, NULL);
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td) != 0)
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-    }
-    kill_card(player, card, KILL_DESTROY);
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING &&
+		generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+					  get_sleighted_color_text(player, card, "Select target non%s attacking creature.", COLOR_BLACK), 1, NULL) )
+	{
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+						     get_sleighted_color_text(player, card, "Select target non%s attacking creature.", COLOR_BLACK), 1, NULL);
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
     return 0;
-  }
+}
+
+int dread_charge_effect(int player, int card, event_t event){
+	if( event == EVENT_BLOCK_LEGALITY ){
+		if( attacking_card_controller == player && ! is_humiliated(player, card, AL_STATIC) && in_play(player, card)
+			&& (get_color(attacking_card_controller, attacking_card) & get_sleighted_color_test(player, card, COLOR_TEST_BLACK))
+			&& !(get_color(affected_card_controller, affected_card) & get_sleighted_color_test(player, card, COLOR_TEST_BLACK)) )
+		{
+			event_result = 1;
+		}
+	}
+
+	if (event == EVENT_CLEANUP)
+		kill_card(player, card, KILL_EXILE);
+
+	return 0;
+}
+int card_dread_charge(int player, int card, event_t event){
+	/* CARD_ID_DREAD_CHARGE	2819
+	Dread Charge	|3|B
+	Sorcery
+	|SBlack creatures you control can't be blocked this turn except by |Sblack creatures. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		create_legacy_effect(player, card, &dread_charge_effect);
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return basic_spell(player, card, event);
+}
+
+int card_mind_knives(int player, int card, event_t event){
+	/* CARD_ID_MIND_KNIVES	2828
+	Mind Knives	|1|B
+	Sorcery
+	Target opponent discards a card at random. */
+
+	if (!IS_GS_EVENT(player, card, event))
+		return 0;
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.allowed_controller = 1-player;
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if (valid_target(&td)){
+		  new_multidiscard(get_card_instance(player, card)->targets[0].player, 1, DISC_RANDOM, player);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT | GS_LITERAL_PROMPT, &td, "Target opponent discards a card at random.", 1, NULL);
+}
+
+int card_natures_ruin(int player, int card, event_t event){
+	/* CARD_ID_NATURES_RUIN	2830
+	Nature's Ruin	|2|B
+	Sorcery
+	Destroy all |Sgreen creatures. */
+
+	if(event == EVENT_RESOLVE_SPELL){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+		new_manipulate_all(player, card, ANYBODY, &this_test, ACT_KILL_DESTROY);
+
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return basic_spell(player, card, event);
+}
+
+int card_noxious_toad(int player, int card, event_t event){
+	/* CARD_ID_NOXIOUS_TOAD	2831
+	Noxious Toad	|2|B
+	Creature - Frog 1/1
+	When ~ dies, each opponent discards a card. */
+
+	/* CARD_ID_ELVISH_DOOMSAYER	22108
+	Elvish Doomsayer	|1|B
+	Creature - Elf Shaman 1/1
+	When ~ dies, each opponent discards a card. */
+
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		discard(1-player, 0, player);
+	}
+
+	return 0;
+}
+
+int card_soul_shred(int player, int card, event_t event){
+	/* CARD_ID_SOUL_SHRED	2835
+	Soul Shred	|3|B|B
+	Sorcery
+	~ deals 3 damage to target non|Sblack creature. You gain 3 life. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+
+	if (event == EVENT_RESOLVE_SPELL){
+		if (valid_target(&td)){
+			damage_target0(player, card, 3);
+			gain_life(player, 3);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+							get_sleighted_color_text(player, card, "Select target non%s creature.", COLOR_BLACK), 1, NULL);
+}
+
+int card_vampiric_touch(int player, int card, event_t event){
+	/* CARD_ID_VAMPIRIC_TOUCH	2838
+	Vampiric Touch	|2|B
+	Sorcery
+	~ deals 2 damage to target opponent or planeswalker and you gain 2 life. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	opponent_or_pw_target_definition(player, card, &td);
+
+	if( event == EVENT_RESOLVE_SPELL){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 2);
+			gain_life(player, 2);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
+}
+
+int card_virtues_ruin(int player, int card, event_t event){
+	/* CARD_ID_VIRTUES_RUIN	2839
+	Virtue's Ruin	|2|B
+	Sorcery
+	Destroy all |Swhite creatures. */
+
+	if(event == EVENT_RESOLVE_SPELL){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		this_test.color = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
+		new_manipulate_all(player, card, ANYBODY, &this_test, ACT_KILL_DESTROY);
+
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return basic_spell(player, card, event);
+}
+
+int card_baleful_stare(int player, int card, event_t event){
+	/* CARD_ID_BALEFUL_STARE	2841
+	Baleful Stare	|2|U
+	Sorcery
+	Target opponent reveals their hand. You draw a card for each |H2Mountain and |Sred card in it. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE );
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if(event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			reveal_target_player_hand(instance->targets[0].player);
+            int tgt_player = instance->targets[0].player;
+
+			int landtype = get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN);
+			int total = 0;
+			int c;
+			for (c = 0; c < active_cards_count[tgt_player]; ++c){
+				card_instance_t *ins = in_hand(tgt_player, c);
+				if ( ins )
+				  {
+					if (has_subtype(tgt_player, c, landtype))
+					  ++total;
+					if( get_color(tgt_player, c) & get_sleighted_color_test(player, card, get_sleighted_color_test(player, card, COLOR_TEST_RED)) )
+					  ++total;
+				  }
+			}
+			draw_cards(player, total);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
+}
+
+int card_capricious_sorcerer(int player, int card, event_t event){
+	/* CARD_ID_CAPRICIOUS_SORCERER	2842
+	Capricious Sorcerer	|2|U
+	Creature - Human Wizard 1/1
+	|T: ~ deals 1 damage to any target. Activate only during your turn, before attackers are declared. */
+	/* CARD_ID_APPRENTICE_SORCERER	3609
+	Apprentice Sorcerer	|2|U
+	Creature - Human Wizard 1/1
+	|T: ~ deals 1 damage to any target. Activate only during your turn, before attackers are declared. */
+
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 1);
+		}
+	}
+
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_BEFORE_ATTACKERS | GAA_IN_YOUR_TURN, MANACOST0, 0, &td, "TARGET_ANY");
+}
+
+int card_cloak_of_feathers(int player, int card, event_t event){
+	/* CARD_ID_CLOAK_OF_FEATHERS	2843
+	Cloak of Feathers	|U
+	Sorcery
+	Target creature gains flying until end of turn.
+	Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE );
+	td.preferred_controller = player;
+
+	card_instance_t *instance = get_card_instance( player, card );
+
+	if( event == EVENT_RESOLVE_SPELL){
+		if( valid_target(&td) ){
+			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, KEYWORD_FLYING, 0);
+            draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
+
+int card_ingenious_thief(int player, int card, event_t event){
+	/* CARD_ID_INGENIOUS_THIEF	2852
+	Ingenious Thief	|1|U
+	Creature - Human Rogue 1/1
+	Flying
+	When ~ enters the battlefield, look at target player's hand. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, 0);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.allow_cancel = 0;
+
+		card_instance_t *instance = get_card_instance( player, card );
+
+		if( can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
+			reveal_target_player_hand(instance->targets[0].player);
+		}
+	}
+
+	return 0;
+}
+
+int card_sorcerous_sight(int player, int card, event_t event){
+	/* CARD_ID_SORCEROUS_SIGHT	2856
+	Sorcerous Sight	|U
+	Sorcery
+	Look at target opponent's hand.
+	Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		ai_modifier += 96;
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			reveal_target_player_hand(instance->targets[0].player);
+			draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
+}
+
+int taunt_force_attack(int player, int card, event_t event){
+
+	event_flags |= EA_FORCE_ATTACK;
+
+	if (event == EVENT_MUST_ATTACK && current_turn == 1-player && !forbid_attack){
+		card_instance_t* inst = get_card_instance(player, card);
+		if( inst->damage_source_player != current_turn ){
+			all_must_attack_if_able(current_turn, event, -1);
+		}
+	}
+	if( current_turn == 1-player && event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+
+	return 0;
+}
+// Doesn't work correctly with planeswalkers like all others do so opponent's creatures can instead attack them + no target player's only opponent's attack you.
+int card_taunt(int player, int card, event_t event){
+	/* CARD_ID_TAUNT	2858
+	Taunt	|U
+	Sorcery
+	During target player's next turn, creatures that player controls attack you if able. */
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			create_legacy_effect(player, card, &taunt_force_attack);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
+}
+
+	int card_withering_gaze(int player, int card, event_t event){
+	/* CARD_ID_WITHERING_GAZE	2861
+	Withering Gaze	|2|U
+	Sorcery
+	Target opponent reveals their hand. You draw a card for each |H2Forest and |Sgreen card in it. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if(event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			reveal_target_player_hand(instance->targets[0].player);
+            int tgt_player = instance->targets[0].player;
+
+			int landtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
+			int total = 0;
+			int c;
+			for (c = 0; c < active_cards_count[tgt_player]; ++c){
+				card_instance_t *ins = in_hand(tgt_player, c);
+				if ( ins )
+				  {
+					if (has_subtype(tgt_player, c, landtype))
+					  ++total;
+					if( get_color(tgt_player, c) & get_sleighted_color_test(player, card, get_sleighted_color_test(player, card, COLOR_TEST_GREEN)) )
+					  ++total;
+				  }
+			}
+			draw_cards(player, total);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
+}
+
+int card_fruition(int player, int card, event_t event){
+	/* CARD_ID_FRUITION	2866
+	Fruition	|G
+	Sorcery
+	You gain 1 life for each |H2Forest on the battlefield. */
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		if( life[player] < 6  ){
+			ai_modifier += (count_subtype(ANYBODY, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_FOREST))*8);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		gain_life(player, count_subtype(ANYBODY, TYPE_LAND, SUBTYPE_FOREST));
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_treetop_defense(int player, int card, event_t event){
+	/* CARD_ID_TREETOP_DEFENSE	2873
+	Treetop Defense	|1|G
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Creatures you control gain reach until end of turn. (They can block creatures with flying.) */
+
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING && basic_spell(player, card, event) ){
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+		return 0;
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_subtype_until_eot(player, card, player, -1, 0, 0, KEYWORD_REACH, 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
+}
+
+int card_burning_cloak(int player, int card, event_t event){
+	/* CARD_ID_BURNING_CLOAK	2877
+	Burning Cloak	|R
+	Sorcery
+	Target creature gets +2/+0 until end of turn. ~ deals 2 damage to that creature. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 2, 0);
+			damage_creature(instance->targets[0].player, instance->targets[0].card, 2, player, card);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET|GS_LITERAL_PROMPT, &td, "Select target creature it gets +2/+0 & is dealt 2 damage.", 1, NULL);
+}
+
+int card_forked_lightning(int player, int card, event_t event){
+	/* CARD_ID_FORKED_LIGHTNING	2884
+	Forked Lightning	|3|R
+	Sorcery
+	~ deals 4 damage divided as you choose among one, two, or three target creatures. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_CAST ){
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		instance->number_of_targets = 0;
+		if( hybrid_casting(player, card, 0) ){
+			int i;
+			for(i=0; i<4; i++){
+				if( new_pick_target(&td, "Select target creature to deal 1 damage.", -1, 1 | GS_LITERAL_PROMPT) ){
+					add_state(instance->targets[i].player, instance->targets[i].card, STATE_TARGETTED);
+				}
+				else{
+					break;
+				}
+			}
+			for(i=0; i<instance->number_of_targets; i++){
+				remove_state(instance->targets[i].player, instance->targets[i].card, STATE_TARGETTED);
+			}
+		}
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		divide_damage(player, card, &td);
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return 0;
+}
+
+int card_scorching_winds(int player, int card, event_t event){
+	 /* CARD_ID_SCORCHING_WINDS	2896
+	Scorching Winds	|R
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	~ deals 1 damage to each attacking creature. */
+
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING && basic_spell(player, card, event) ){
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+		return 0;
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		this_test.state = STATE_ATTACKING;
+		new_damage_all(player, card, ANYBODY, 1, 0, &this_test);
+
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return 0;
+}
+
+int card_defiant_stand(int player, int card, event_t event){
+	/* CARD_ID_DEFIANT_STAND	2900
+	Defiant Stand	|1|W
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Target creature gets +1/+3 until end of turn. Untap that creature. */
+
+	if( event == EVENT_CHECK_PUMP && current_turn != player ){
+		return vanilla_instant_pump(player, card, event, ANYBODY, player, 1, 3, 0, 0);
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING &&
+		generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, NULL, 1, NULL) )
+	{
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+							 "Select target creature it gets +1/+3 until end of turn. Untap it.", 1, NULL);
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 1, 3);
+			untap_card(instance->targets[0].player, instance->targets[0].card);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+    return 0;
+}
+
+int card_false_peace(int player, int card, event_t event){// in progress
+	/* CARD_ID_FALSE_PEACE	2902
+	False Peace	|W
+	Sorcery
+	Target player skips all combat phases of their next turn. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td_player;
+	default_target_definition(player, card, &td_player, 0);
+	td_player.zone = TARGET_ZONE_PLAYERS;
+
+	if (event == EVENT_CAN_CAST)
+		return can_target(&td_player);
+
+	if (event == EVENT_CAST_SPELL && affect_me(player, card))
+		pick_target(&td_player, "TARGET_PLAYER");
+
+
+	if (event == EVENT_RESOLVE_SPELL)
+	{
+		card_instance_t* instance = get_card_instance(player, card);
+		if (valid_target(&td_player))
+			target_player_skips_his_next_attack_step(player, card, instance->targets[0].player, 0);
+
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return 0;
+}
+
+int card_fleet_footed_monk(int player, int card, event_t event){
+	/* CARD_ID_FLEET_FOOTED_MONK	2903
+	Fleet-Footed Monk	|1|W
+	Creature - Human Monk 1/1
+	~ can't be blocked by creatures with power 2 or greater. */
+
+  if (event == EVENT_BLOCK_LEGALITY
+	  && player == attacking_card_controller && card == attacking_card
+	  && get_power(affected_card_controller, affected_card) >= 2
+	  && !is_humiliated(player, card, AL_STATIC))
+	event_result = 1;
+
   return 0;
 }
 
-/* ManalinkEh 2022: 0x21b8cb0; original cards/portal_1_2_3k.c:3023. */
-int dread_charge_effect(int player, int card, event_t event)
-{
-  card_instance_t *instance;
-  unsigned int creature_colors;
-  unsigned int required_color;
+int card_renewing_dawn(int player, int card, event_t event){
+	/* CARD_ID_RENEWING_DAWN	2910
+	Renewing Dawn	|1|W
+	Sorcery
+	You gain 2 life for each |H2Mountain target opponent controls. */
 
-  if (event == EVENT_BLOCK_LEGALITY)
-  {
-    if (attacking_card_controller == player)
-    {
-      if (!is_humiliated(player, card, AL_STATIC))
-      {
-        instance = in_play(player, card);
-        if (instance != NULL)
-        {
-          creature_colors = get_color(attacking_card_controller, attacking_card);
-          required_color = get_sleighted_color_test(player, card, 2);
-          if ((creature_colors & required_color) != 0)
-          {
-            creature_colors = get_color(affected_card_controller, affected_card);
-            required_color = get_sleighted_color_test(player, card, 2);
-            if ((creature_colors & required_color) == 0)
-            {
-              event_result = 1;
-            }
-          }
-        }
-      }
-    }
-  }
-  else if (event == EVENT_CLEANUP)
-  {
-    kill_card(player, card, KILL_EXILE);
-    return 0;
-  }
-  return 0;
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		if( life[player] < 6  ){
+			ai_modifier += (2*count_subtype(1-player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN))*8);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		gain_life(player, 2*count_subtype(1-player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN)) );
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c0880; original cards/portal_1_2_3k.c:3038. */
-int card_dread_charge(int player, int card, event_t event)
-{
-  /* Dread Charge	|3|B
-   * Sorcery
-   * Black creatures you control can't be blocked this turn except by black creatures. */
+int card_sacred_knight(int player, int card, event_t event){
+	/* CARD_ID_SACRED_KNIGHT	2911
+	Sacred Knight	|3|W
+	Creature - Human Knight 3/2
+	~ can't be blocked by |Sblack and/or |Sred creatures. */
 
-  int result;
+	if( event == EVENT_BLOCK_LEGALITY && attacking_card_controller== player && attacking_card == card
+			&& ((get_color(affected_card_controller, affected_card) & get_sleighted_color_test(player, card, COLOR_TEST_BLACK))
+			|| (get_color(affected_card_controller, affected_card) & get_sleighted_color_test(player, card, COLOR_TEST_RED))) )
+		event_result = 1;
 
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    create_legacy_effect(player, card, dread_charge_effect);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c08e0; original cards/portal_1_2_3k.c:3052. */
-int card_mind_knives(int player, int card, event_t event)
-{
-  /* Mind Knives	|1|B
-   * Sorcery
-   * Target opponent discards a card at random. */
+int card_starlight(int player, int card, event_t event){
+	/* CARD_ID_STARLIGHT	2914
+	Starlight	|1|W
+	Sorcery
+	You gain 3 life for each |Sblack creature target opponent controls. */
 
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.allowed_controller = 1 - player;
-  td.zone = TARGET_ZONE_PLAYERS;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      card_instance_t *instance = get_card_instance(player, card);
-      new_multidiscard(instance->targets[0].player, 1, 1, player);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0xc0, &td,
-                         "Target opponent discards a card at random.", 1, NULL);
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		if( life[player] < 6  ){
+			test_definition_t this_test;
+			default_test_definition(&this_test, TYPE_CREATURE);
+			this_test.color = COLOR_TEST_BLACK;
+			int result = check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_COUNT, &this_test);
+			ai_modifier += (3*result*8);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		this_test.color = COLOR_TEST_BLACK;
+		int result = check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_COUNT, &this_test);
+		if( result > 0 ){
+			gain_life(player, 3*result);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c0a40; original cards/portal_1_2_3k.c:3076. */
-int card_natures_ruin(int player, int card, event_t event)
-{
-  /* Nature's Ruin	|2|B
-   * Sorcery
-   * Destroy all green creatures. */
+int card_steadfastness(int player, int card, event_t event){
+	/* CARD_ID_STEADFASTNESS	2916
+	Steadfastness	|1|W
+	Sorcery
+	Creatures you control get +0/+3 until end of turn. */
 
-  int result;
-  test_definition_t this_test;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&this_test, 2);
-    this_test.color = get_sleighted_color_test(player, card, 8);
-    new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_subtype_until_eot(player, card, player, -1, 0, 3, 0, 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c0af0; original cards/portal_1_2_3k.c:3094. */
-int card_noxious_toad(int player, int card, event_t event)
-{
-  /* Noxious Toad	|2|B
-   * Creature - Frog 1/1
-   * When this creature dies, each opponent discards a card. */
+int card_stern_marshal(int player, int card, event_t event){
+	/* CARD_ID_STERN_MARSHAL	2917
+	Stern Marshal	|2|W
+	Creature - Human Soldier 2/2
+	|T: Target creature gets +2/+2 until end of turn. Activate only during your turn, before attackers are declared. */
 
-  int result;
-  result = this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (result == 0)
-  {
-    return 0;
-  }
-  discard(1 - player, 0, player);
-  return 0;
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	if (event == EVENT_RESOLVE_ACTIVATION){
+		if (valid_target(&td)){
+		  card_instance_t* instance = get_card_instance(player, card);
+		  pump_ability_until_eot(instance->parent_controller, instance->parent_card, instance->targets[0].player, instance->targets[0].card,
+								  2, 2, 0, 0);
+		}
+	}
+
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET|GAA_UNTAPPED| GAA_BEFORE_ATTACKERS | GAA_IN_YOUR_TURN,
+									 MANACOST_X(0), 0, &td, "TARGET_CREATURE");
 }
 
-/* ManalinkEh 2022: 0x21c0b50; original cards/portal_1_2_3k.c:3112. */
-int card_soul_shred(int player, int card, event_t event)
-{
-  /* Soul Shred	|3|B|B
-   * Sorcery
-   * ~ deals 3 damage to target nonblack creature. You gain 3 life. */
+int card_valorous_charge(int player, int card, event_t event){
+	/* CARD_ID_VALOROUS_CHARGE	2919
+	Valorous Charge	|1|W|W
+	Sorcery
+	|SWhite creatures get +2/+0 until end of turn. */
 
-  const char *prompt;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.illegal_color = get_sleighted_color_test(player, card, 2);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 3);
-      gain_life(player, 3);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  prompt = get_sleighted_color_text(player, card, "Select target non%s creature.", 1);
-  return generic_spell(player, card, event, 0x81, &td, prompt, 1, NULL);
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_color_until_eot(player, card, ANYBODY, get_sleighted_color_test(player, card, COLOR_TEST_WHITE), 2, 0, 0, 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c0ce0; original cards/portal_1_2_3k.c:3138. */
-int card_vampiric_touch(int player, int card, event_t event)
-{
-  /* Vampiric Touch	|2|B
-   * Sorcery
-   * ~ deals 2 damage to target opponent or planeswalker and you gain 2 life. */
+int card_natural_spring(int player, int card, event_t event){
+	/* CARD_ID_NATURAL_SPRING	3213
+	Natural Spring	|3|G|G
+	Sorcery
+	Target player gains 8 life. */
 
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  opponent_or_pw_target_definition(player, card, &td);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 2);
-      gain_life(player, 2);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.preferred_controller = player;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			gain_life(instance->targets[0].player, 8);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+    return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c0e10; original cards/portal_1_2_3k.c:3162. */
-int card_virtues_ruin(int player, int card, event_t event)
-{
-  /* Virtue's Ruin	|2|B
-   * Sorcery
-   * Destroy all white creatures. */
+int card_tidal_surge(int player, int card, event_t event){
+	/* CARD_ID_TIDAL_SURGE	3443
+	Tidal Surge	|1|U
+	Sorcery
+	Tap up to three target creatures without flying. */
 
-  int result;
-  test_definition_t this_test;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&this_test, 2);
-    this_test.color = get_sleighted_color_test(player, card, 0x20);
-    new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE );
+	td.illegal_abilities |= KEYWORD_FLYING;
+	td.allow_cancel = 3;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<instance->number_of_targets; i++){
+			if( validate_target(player, card, &td, i) ){
+				tap_card(instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 3, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c0ec0; original cards/portal_1_2_3k.c:3180. */
-int card_baleful_stare(int player, int card, event_t event)
-{
-  /* Baleful Stare	|2|U
-   * Sorcery
-   * Target opponent reveals their hand. You draw a card for each Mountain and red card in it. */
+int card_angelic_blessing(int player, int card, event_t event){
+	/* CARD_ID_ANGELIC_BLESSING	3461
+	Angelic Blessing	|2|W
+	Sorcery
+	Target creature gets +3/+3 and gains flying until end of turn. (It can't be blocked except by creatures with flying or reach.) */
 
-  card_instance_t *instance;
-  int target_player;
-  subtype_t subtype;
-  int matching_subtype;
-  unsigned int card_colors;
-  int orig_color_test;
-  unsigned int required_color;
-  int card_00;
-  int draw_count;
-  target_definition_t td;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.zone = TARGET_ZONE_PLAYERS;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td) != 0)
-    {
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
 
-      reveal_target_player_hand(instance->targets[0].player);
-      target_player = instance->targets[0].player;
-      subtype = get_hacked_subtype(player, card, 0x5006);
-      if (active_cards_count[target_player] < 1)
-      {
-        draw_count = 0;
-      }
-      else
-      {
-        draw_count = 0;
-        card_00 = 0;
-        do
-        {
+	card_instance_t *instance = get_card_instance( player, card );
 
-          instance = in_hand(target_player, card_00);
-          if (instance != NULL)
-          {
-            matching_subtype = has_subtype(target_player, card_00, subtype);
-            card_colors = get_color(target_player, card_00);
-            orig_color_test = get_sleighted_color_test(player, card, 0x10);
-            required_color = get_sleighted_color_test(player, card, orig_color_test);
-            draw_count = ((draw_count - (unsigned int)(matching_subtype == 0)) + 2) -
-                         (unsigned int)((card_colors & required_color) == 0);
-          }
-          card_00 = card_00 + 1;
-        } while (card_00 < active_cards_count[target_player]);
-      }
-      draw_cards(player, draw_count);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 3, 3, KEYWORD_FLYING, 0);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c10f0; original cards/portal_1_2_3k.c:3222. */
-int card_capricious_sorcerer(int player, int card, event_t event)
-{
-  /* Capricious Sorcerer	|2|U
-   * Creature - Human Wizard Sorcerer 1/1
-   * |T: This creature deals 1 damage to any target. Activate only during your turn, before attackers are declared. */
+int card_path_of_peace(int player, int card, event_t event){
+	/* CARD_ID_PATH_OF_PEACE	3848
+	Path of Peace	|3|W
+	Sorcery
+	Destroy target creature. Its owner gains 4 life. */
 
-  int result;
-  target_definition_t td;
-  if (!IS_GAA_EVENT(event))
-    return 0;
+	if (!IS_GS_EVENT(player, card, event))
+	return 0;
 
-  default_target_definition(player, card, &td, 0x102);
-  td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-  if ((event == EVENT_RESOLVE_ACTIVATION) && (result = valid_target(&td), result != 0))
-  {
-    damage_target0(player, card, 1);
-  }
-  result = generic_activated_ability(player, card, event, 0x10010005, 0, 0, 0, 0, 0, 0, 0, &td,
-                                     "TARGET_ANY");
-  return result;
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	if (event == EVENT_RESOLVE_SPELL)
+	{
+	  if (valid_target(&td))
+		{
+		  card_instance_t* inst = get_card_instance(player, card);
+		  kill_card(inst->targets[0].player, inst->targets[0].card, KILL_DESTROY);
+		  int owner = get_owner(inst->targets[0].player, inst->targets[0].card);
+		  gain_life(owner, 4);
+		}
+	  kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c1220; original cards/portal_1_2_3k.c:3249. */
-int card_cloak_of_feathers(int player, int card, event_t event)
-{
-  /* Cloak of Feathers	|U
-   * Sorcery
-   * Target creature gains flying until end of turn.
-   * Draw a card. */
+int card_natures_cloak(int player, int card, event_t event){
+	/* CARD_ID_NATURES_CLOAK	4377
+	Nature's Cloak	|2|G
+	Sorcery
+	|SGreen creatures you control gain |H2forestwalk until end of turn. (They can't be blocked as long as defending player controls |Ha Forest.) */
 
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.preferred_controller = player;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      pump_ability_until_eot(player, card, instance->targets[0].player,
-                             instance->targets[0].card, 0, 0, 0x20, 0);
-      draw_cards(player, 1);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_CREATURE", 1, NULL);
+	//boost_creature_by_color(player, card, event, COLOR_TEST_GREEN, 0, 0, get_hacked_walk(player, card, KEYWORD_FORESTWALK), BCT_CONTROLLER_ONLY);
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_color_until_eot(player, card, player, COLOR_TEST_GREEN, 0, 0, get_hacked_walk(player, card, KEYWORD_FORESTWALK), 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c13a0; original cards/portal_1_2_3k.c:3277. */
-int card_ingenious_thief(int player, int card, event_t event)
-{
-  /* Ingenious Thief	|1|U
-   * Creature - Human Rogue 1/1
-   * Flying
-   * When this creature enters, look at target player's hand. */
+// Portal Second Age cards
 
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event == EVENT_ETB)
-  {
-    default_target_definition(player, card, &td, 0);
-    td.zone = TARGET_ZONE_PLAYERS;
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    result = can_target(&td);
-    if (result != 0)
-    {
-      result = new_pick_target(&td, "TARGET_PLAYER", 0, 0);
-      if (result != 0)
-      {
-        reveal_target_player_hand(instance->targets[0].player);
-      }
-    }
-  }
-  return 0;
+int card_dark_offering(int player, int card, event_t event){
+	/* CARD_ID_DARK_OFFERING	3598
+	Dark Offering	|4|B|B
+	Sorcery
+	Destroy target non|Sblack creature. You gain 3 life. */
+	/* CARD_ID_POISON_ARROW	4279
+	Poison Arrow	|4|B|B
+	Sorcery
+	Destroy target non|Sblack creature. You gain 3 life. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+
+	card_instance_t *instance = get_card_instance( player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			gain_life(player, 3);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
+						 get_sleighted_color_text(player, card, "Select target non%s creature.", COLOR_BLACK), 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c1460; original cards/portal_1_2_3k.c:3302. */
-int card_sorcerous_sight(int player, int card, event_t event)
-{
-  /* Sorcerous Sight	|U
-   * Sorcery
-   * Look at target opponent's hand.
-   * Draw a card. */
+int card_kiss_of_death(int player, int card, event_t event){
+	/* CARD_ID_KISS_OF_DEATH	3600
+	Kiss of Death	|4|B|B
+	Sorcery
+	~ deals 4 damage to target opponent or planeswalker. You gain 4 life. */
 
-  if (!IS_GS_EVENT(player, card, event))
-    return 0;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-  target_definition_t td;
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  card_instance_t *instance = get_card_instance(player, card);
-  if (event == EVENT_CAST_SPELL && affect_me(player, card))
-    ai_modifier += 96;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      reveal_target_player_hand(instance->targets[0].player);
-      draw_cards(player, 1);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
+	target_definition_t td;
+	opponent_or_pw_target_definition(player, card, &td);
+
+	if( event == EVENT_RESOLVE_SPELL){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 4);
+			gain_life(player, 4);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21b8f10; original cards/portal_1_2_3k.c:3333. */
-int taunt_force_attack(int player, int card, event_t event)
-{
-  card_instance_t *instance;
-  event_flags = event_flags | 0x1000000;
-  if (event == EVENT_BEGIN_COMBAT)
-  {
-    if ((1 - player == current_turn) && (forbid_attack == 0))
-    {
-      instance = get_card_instance(player, card);
-      if (instance->damage_source_player != current_turn)
-      {
-        all_must_attack_if_able(current_turn, EVENT_BEGIN_COMBAT, -1);
-      }
-    }
-  }
-  else if ((1 - player == current_turn) && (event == EVENT_CLEANUP))
-  {
-    kill_card(player, card, KILL_EXILE);
-  }
-  return 0;
+int card_eye_spy(int player, int card, event_t event){
+	/* CARD_ID_EYE_SPY	3614
+	Eye Spy	|U
+	Sorcery
+	Look at the top card of target player's library. You may put that card into their graveyard. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			int *deck = deck_ptr[instance->targets[0].player];
+			if( deck[0] != -1 ){
+				show_deck( player, deck, 1, "Here's the first card of target player's deck", 0, str_Done );
+				card_ptr_t* c = cards_ptr[ cards_data[deck[0]].id ];
+				int ai_choice = 1;
+				if( IS_AI(player) && c->ai_base_value > 75 ){
+					ai_choice = 0;
+				}
+				int choice = do_dialog(player, player, card, -1, -1, " Mill top card\n Pass", ai_choice);
+				if( choice == 0 ){
+					mill(instance->targets[0].player, 1);
+				}
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c1610; original cards/portal_1_2_3k.c:3350. */
-int card_taunt(int player, int card, event_t event)
-{
-  /* Taunt	|U
-   * Sorcery
-   * During target player's next turn, creatures that player controls attack you if able. */
+/* CARD_ID_PIRACY	3616
+Piracy	|U|U
+Sorcery
+Until end of turn, you may tap lands you don't control for mana. Spend this mana only to cast spells. */
 
-  int result;
-  target_definition_t td;
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = valid_target(&td);
-    if (result != 0)
-    {
-      create_legacy_effect(player, card, taunt_force_attack);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = generic_spell(player, card, event, 1, &td, "TARGET_PLAYER", 1, NULL);
-  return result;
+int card_remove(int player, int card, event_t event){
+	/* CARD_ID_REMOVE	3617
+	Remove	|U
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Return target attacking creature to its owner's hand. */
+	/* CARD_ID_CHAMPIONS_VICTORY	4244
+	Champion's Victory	|U
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Return target attacking creature to its owner's hand. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_CAST && !(current_turn != player && current_phase == PHASE_BEFORE_BLOCKING) ){
+		return 0;
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ATTACKING_CREATURE", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c16d0; original cards/portal_1_2_3k.c:3369. */
-int card_withering_gaze(int player, int card, event_t event)
-{
-  /* Withering Gaze	|2|U
-   * Sorcery
-   * Target opponent reveals their hand. You draw a card for each Forest and green card in it. */
+int card_talas_explorer(int player, int card, event_t event){ // 0x2011eab code address for Telepathic Spies & Wanderguard Sentry. Code for Wu Scout.
+	/* CARD_ID_TALAS_EXPLORER	3623
+	Talas Explorer	|1|U
+	Creature - Human Pirate Scout 1/1
+	Flying
+	When ~ enters the battlefield, look at target opponent's hand. */
 
-  card_instance_t *instance;
-  int target_player;
-  subtype_t subtype;
-  int matching_subtype;
-  unsigned int card_colors;
-  int orig_color_test;
-  unsigned int required_color;
-  int card_00;
-  int draw_count;
-  target_definition_t td;
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td) != 0)
-    {
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, 0);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.allow_cancel = 0;
 
-      reveal_target_player_hand(instance->targets[0].player);
-      target_player = instance->targets[0].player;
-      subtype = get_hacked_subtype(player, card, 0x5001);
-      if (active_cards_count[target_player] < 1)
-      {
-        draw_count = 0;
-      }
-      else
-      {
-        draw_count = 0;
-        card_00 = 0;
-        do
-        {
-
-          instance = in_hand(target_player, card_00);
-          if (instance != NULL)
-          {
-            matching_subtype = has_subtype(target_player, card_00, subtype);
-            card_colors = get_color(target_player, card_00);
-            orig_color_test = get_sleighted_color_test(player, card, 8);
-            required_color = get_sleighted_color_test(player, card, orig_color_test);
-            draw_count = ((draw_count - (unsigned int)(matching_subtype == 0)) + 2) -
-                         (unsigned int)((card_colors & required_color) == 0);
-          }
-          card_00 = card_00 + 1;
-        } while (card_00 < active_cards_count[target_player]);
-      }
-      draw_cards(player, draw_count);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
+		card_instance_t *instance = get_card_instance( player, card );
+		instance->targets[0].player = 1-player;
+		if( would_validate_arbitrary_target(&td, 1-player, -1) ){
+			reveal_target_player_hand(1-player);
+		}
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c1900; original cards/portal_1_2_3k.c:3411. */
-int card_fruition(int player, int card, event_t event)
-{
-  /* Fruition	|G
-   * Sorcery
-   * You gain 1 life for each Forest on the battlefield. */
+int card_talas_researcher(int player, int card, event_t event){
+	/* CARD_ID_TALAS_RESEARCHER	3625
+	Talas Researcher	|4|U
+	Creature - Human Pirate Wizard 1/1
+	|T: Draw a card. Activate only during your turn, before attackers are declared. */
 
-  int result;
-  if (event == EVENT_CAST_SPELL)
-  {
-    if (((card == affected_card) && (player == affected_card_controller)) && (life[player] < 6))
-    {
-      result = get_hacked_subtype(player, card, 0x5001);
-      result = count_subtype(2, 1, result);
-      ai_modifier = ai_modifier + result * 8;
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = count_subtype(2, 1, 0x5001);
-    gain_life(player, result);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return basic_spell(player, card, event);
+	if( event == EVENT_ACTIVATE ){
+		ai_modifier += (56 - (hand_count[player]*8));
+	}
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		draw_cards(player, 1);
+	}
+
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_BEFORE_ATTACKERS|GAA_IN_YOUR_TURN, MANACOST0, 0, NULL, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c19e0; original cards/portal_1_2_3k.c:3429. */
-int card_treetop_defense(int player, int card, event_t event)
-{
-  /* Treetop Defense	|1|G
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Creatures you control gain reach until end of turn. (They can block creatures with flying.) */
+int card_wind_sail(int player, int card, event_t event){
+	/* CARD_ID_WIND_SAIL	3629
+	Wind Sail	|1|U
+	Sorcery
+	One or two target creatures gain flying until end of turn. */
 
-  if (event == EVENT_CAN_CAST)
-  {
-    if (current_turn != player && current_phase == 0x16)
-    {
-      int can_cast = basic_spell(player, card, EVENT_CAN_CAST);
-      int attacking_player = current_turn;
-      if (can_cast && active_cards_count[attacking_player] > 0)
-      {
-        for (int attacker = 0; attacker < active_cards_count[attacking_player]; ++attacker)
-        {
-          if (in_play_and_attacking(attacking_player, attacker) &&
-              !check_special_flags(attacking_player, attacker, 0x40))
-            return 1;
-        }
-      }
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    pump_subtype_until_eot(player, card, player, -1, 0, 0, 0x400, 0);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return 0;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+
+	card_instance_t *instance = get_card_instance( player, card );
+
+	if( event == EVENT_CAN_CAST ){
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+		if( spell_fizzled != 1 ){
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+			if( can_target(&td) ){
+				td.allow_cancel = 2; //"Done" button;
+				new_pick_target(&td, "TARGET_CREATURE", 1, 0);
+			}
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<instance->number_of_targets; i++){
+			if( validate_target(player, card, &td, i) ){
+				pump_ability_until_eot(player, card, instance->targets[i].player, instance->targets[i].card, 0, 0, KEYWORD_FLYING, 0);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c1b00; original cards/portal_1_2_3k.c:3453. */
-int card_burning_cloak(int player, int card, event_t event)
-{
-  /* Burning Cloak	|R
-   * Sorcery
-   * Target creature gets +2/+0 until end of turn. ~ deals 2 damage to that creature. */
+int card_harmony_of_nature(int player, int card, event_t event){
+	/* CARD_ID_HARMONY_OF_NATURE	3634
+	Harmony of Nature	|2|G
+	Sorcery
+	Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way. */
 
-  card_instance_t *instance;
-  target_definition_t td;
+	card_instance_t *instance = get_card_instance(player, card);
 
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 2,
-                     0);
-      damage_creature(instance->targets[0].player, instance->targets[0].card, 2, player,
-                      card);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x81, &td,
-                         "Select target creature it gets +2/+0 & is dealt 2 damage.", 1, NULL);
+	if( event == EVENT_RESOLVE_SPELL ){
+		target_definition_t td1;
+		default_target_definition(player, card, &td1, TYPE_CREATURE );
+		td1.allowed_controller = player;
+		td1.preferred_controller = player;
+		td1.illegal_abilities = 0;
+		td1.illegal_state = TARGET_STATE_TAPPED;
+		td1.allow_cancel = 2;
+		int tapped[100];
+		int lifegain = 0;
+		while( can_target(&td1) && new_pick_target(&td1, "Select a creature you control to tap to gain 4 life.", 0, GS_LITERAL_PROMPT) ){
+				instance->number_of_targets = 0;
+				tapped[lifegain] = instance->targets[0].card;
+				state_untargettable(player, tapped[lifegain], 1);
+				lifegain++;
+		}
+		int i;
+		for(i=0; i<lifegain; i++){
+			tap_card(player, tapped[i]);
+			state_untargettable(player, tapped[i], 0);
+		}
+		gain_life(player, lifegain*4);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
-/* ManalinkEh 2022: 0x21c1c80; original cards/portal_1_2_3k.c:3479. */
-int card_forked_lightning(int player, int card, event_t event)
-{
-  /* Forked Lightning	|3|R
-   * Sorcery
-   * ~ deals 4 damage divided as you choose among one, two, or three target creatures. */
+/* CARD_ID_IRONHOOF_OX	3635 => Charging Rhino 0x200c66d
+Ironhoof Ox	|3|G|G
+Creature - Ox 4/4
+~ can't be blocked by more than one creature. */
 
-  card_instance_t *instance;
-  int result;
-  target_t *target_cursor;
-  target_t *other_target_cursor;
-  target_definition_t td;
+/* CARD_ID_NORWOOD_RIDERS	3639 => Charging Rhino 0x200c66d
+Norwood Riders	|3|G
+Creature - Elf 3/3
+~ can't be blocked by more than one creature. */
 
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-    return generic_spell(player, card, EVENT_CAN_CAST, 1, &td, NULL, 1, NULL);
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      default_target_definition(player, card, &td, 2);
-      instance = get_card_instance(player, card);
-      if ((card == affected_card) && (player == affected_card_controller))
-      {
-        instance->number_of_targets = '\0';
-        result = hybrid_casting(player, card, 0);
-        if (result != 0)
-        {
-          target_cursor = instance->targets;
-          do
-          {
-            result = new_pick_target(&td, "Select target creature to deal 1 damage.", -1, 0x81);
-            if (result == 0)
-              break;
-            other_target_cursor = target_cursor + 1;
-            add_state(target_cursor->player, target_cursor->card, 0x200000);
-            target_cursor = other_target_cursor;
-          } while (instance->targets + 4 != other_target_cursor);
-          result = 0;
-          if (instance->number_of_targets != '\0')
-          {
-            do
-            {
-              other_target_cursor = instance->targets + result;
-              target_cursor = instance->targets + result;
-              result = result + 1;
-              remove_state(target_cursor->player, other_target_cursor->card, 0x200000);
-            } while (result < (int)(unsigned int)instance->number_of_targets);
-          }
-        }
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-    if (event == EVENT_RESOLVE_SPELL)
-    {
-      divide_damage(player, card, &td);
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-  }
-  return 0;
+int card_norwood_warrior(int player, int card, event_t event){
+	/* CARD_ID_NORWOOD_WARRIOR	3640
+	Norwood Warrior	|2|G
+	Creature - Elf Warrior 2/2
+	Whenever ~ becomes blocked, it gets +1/+1 until end of turn. */
+	/* CARD_ID_TRAINED_CHEETAH	4348
+	Trained Cheetah	|2|G
+	Creature - Cat 2/2
+	Whenever ~ becomes blocked, it gets +1/+1 until end of turn. */
+	/* Deeproot Warrior	|1|G
+	 * Creature - Merfolk Warrior 2/2
+	 * Whenever ~ becomes blocked, it gets +1/+1 until end of turn. */
+
+	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_turn == player && current_phase <= PHASE_DECLARE_BLOCKERS ){
+		check_abilities_power += 1;
+		check_abilities_toughness += 1;
+	}
+	if( event == EVENT_DECLARE_BLOCKERS && is_attacking(player, card) && ! is_unblocked(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
+		pump_ability_until_eot(player, card, player, card, 1, 1, 0, 0);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c1ed0; original cards/portal_1_2_3k.c:3524. */
-int card_scorching_winds(int player, int card, event_t event)
-{
-  /* Scorching Winds	|R
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * ~ deals 1 damage to each attacking creature. */
+int card_renewing_touch(int player, int card, event_t event){
+	/* CARD_ID_RENEWING_TOUCH	3643
+	Renewing Touch	|G
+	Sorcery
+	Shuffle any number of target creature cards from your graveyard into your library. */
 
-  if (event == EVENT_CAN_CAST)
-  {
-    if (current_turn != player && current_phase == 0x16)
-    {
-      int available = basic_spell(player, card, EVENT_CAN_CAST);
-      int p = current_turn;
-      if (available)
-      {
-        for (int c = 0; c < active_cards_count[p]; ++c)
-        {
-          if (in_play_and_attacking(p, c) && !check_special_flags(p, c, 0x40))
-            return 1;
-        }
-      }
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    test_definition_t this_test;
-    default_test_definition(&this_test, TYPE_CREATURE);
-    this_test.state = STATE_ATTACKING;
-    new_damage_all(player, card, 2, 1, 0, &this_test);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return 0;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	card_instance_t *instance = get_card_instance(player, card);
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_CREATURE, "Select any number of target creature cards to shuffle into your library.");
+
+	if( event == EVENT_CAN_CAST ){
+		return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		int max_targ = MIN(count_graveyard_by_type(player, TYPE_CREATURE), 18);
+		instance->info_slot = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &test, max_targ, &instance->targets[0]);
+	}
+
+	if (event == EVENT_RESOLVE_SPELL){
+		int i, num_validated = 0, selected, num_targets = 0;
+		for (i = 0; i < instance->info_slot; ++i){
+			++num_targets;
+			if( (selected = validate_target_from_grave(player, card, player, i)) != -1){
+				from_graveyard_to_deck(player, selected, 1);
+				++num_validated;
+			}
+		}
+		if (num_validated == 0 && num_targets > 0){
+			spell_fizzled = 1;
+		}
+		shuffle(player);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c2000; original cards/portal_1_2_3k.c:3553. */
-int card_defiant_stand(int player, int card, event_t event)
-{
-  /* Defiant Stand	|1|W
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Target creature gets +1/+3 until end of turn. Untap that creature. */
-
-  card_instance_t *instance;
-  int attacker_or_available;
-  int turn_player;
-  target_definition_t td;
-
-  if (event == EVENT_CHECK_PUMP)
-  {
-    if (current_turn != player)
-    {
-      return vanilla_instant_pump(player, card, EVENT_CHECK_PUMP, 2, player, 1, 3, 0, 0);
-    }
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-  }
-  else
-  {
-    default_target_definition(player, card, &td, 2);
-    instance = get_card_instance(player, card);
-    if (event == EVENT_CAN_CAST)
-    {
-
-      if ((((current_turn != player) && (current_phase == 0x16)) &&
-           (attacker_or_available =
-                generic_spell(player, card, EVENT_CAN_CAST, 0x81, &td, NULL, 1, NULL),
-            turn_player = current_turn, attacker_or_available != 0)) &&
-          (0 < active_cards_count[current_turn]))
-      {
-        attacker_or_available = 0;
-        do
-        {
-          instance = in_play_and_attacking(turn_player, attacker_or_available);
-          if ((instance != NULL) &&
-              (check_special_flags(turn_player, attacker_or_available, 0x40) == 0))
-          {
-            return 1;
-          }
-          attacker_or_available = attacker_or_available + 1;
-        } while (attacker_or_available < active_cards_count[turn_player]);
-      }
-    }
-    else if (event == EVENT_CAST_SPELL)
-    {
-      if ((card == affected_card) && (player == affected_card_controller))
-      {
-        return generic_spell(player, card, EVENT_CAST_SPELL, 0x81, &td,
-                             "Select target creature it gets +1/+3 until end of turn. Untap it.", 1,
-                             NULL);
-      }
-    }
-    else if (event == EVENT_RESOLVE_SPELL)
-    {
-      if (valid_target(&td) != 0)
-      {
-        pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 1, 3);
-        untap_card(instance->targets[0].player, instance->targets[0].card);
-      }
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c2270; original cards/portal_1_2_3k.c:3596. */
-int card_false_peace(int player, int card, event_t event)
-{
-  /* False Peace	|W
-   * Sorcery
-   * Target player skips all combat phases of their next turn. */
-
-  card_instance_t *instance;
-  int result;
-  target_definition_t td_player;
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td_player, 0);
-    td_player.zone = TARGET_ZONE_PLAYERS;
-    result = can_target(&td_player);
-    return result;
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      default_target_definition(player, card, &td_player, 0);
-      td_player.zone = TARGET_ZONE_PLAYERS;
-      if ((card == affected_card) && (player == affected_card_controller))
-      {
-        pick_target(&td_player, "TARGET_PLAYER");
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    default_target_definition(player, card, &td_player, 0);
-    td_player.zone = TARGET_ZONE_PLAYERS;
-    if (event == EVENT_RESOLVE_SPELL)
-    {
-      instance = get_card_instance(player, card);
-      result = valid_target(&td_player);
-      if (result != 0)
-      {
-        target_player_skips_his_next_attack_step(player, card, instance->targets[0].player, 0);
-      }
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    default_target_definition(player, card, &td_player, 0);
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c2400; original cards/portal_1_2_3k.c:3629. */
-int card_fleet_footed_monk(int player, int card, event_t event)
-{
-  /* Fleet-Footed Monk	|1|W
-   * Creature - Human Monk 1/1
-   * This creature can't be blocked by creatures with power 2 or greater. */
-
-  int result;
-
-  if (((event == EVENT_BLOCK_LEGALITY) && (attacking_card_controller == player)) &&
-      (attacking_card == card))
-  {
-    result = get_power(affected_card_controller, affected_card);
-    if (1 < result)
-    {
-      result = is_humiliated(player, card, AL_STATIC);
-      if (result == 0)
-      {
-        event_result = 1;
-      }
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c2470; original cards/portal_1_2_3k.c:3644. */
-int card_renewing_dawn(int player, int card, event_t event)
-{
-  /* Renewing Dawn	|1|W
-   * Sorcery
-   * You gain 2 life for each Mountain target opponent controls. */
-
-  int result;
-  if (event == EVENT_CAST_SPELL)
-  {
-    if (((card == affected_card) && (player == affected_card_controller)) && (life[player] < 6))
-    {
-      result = get_hacked_subtype(player, card, 0x5006);
-      result = count_subtype(1 - player, 1, result);
-      ai_modifier = ai_modifier + result * 0x10;
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = get_hacked_subtype(player, card, 0x5006);
-    result = count_subtype(1 - player, 1, result);
-    gain_life(player, result * 2);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return basic_spell(player, card, event);
-}
-
-/* ManalinkEh 2022: 0x21c2570; original cards/portal_1_2_3k.c:3662. */
-int card_sacred_knight(int player, int card, event_t event)
-{
-  /* Sacred Knight	|3|W
-   * Creature - Human Knight 3/2
-   * This creature can't be blocked by black and/or red creatures. */
-
-  unsigned int blocker_colors;
-  unsigned int required_color;
-  if (((event == EVENT_BLOCK_LEGALITY) && (attacking_card_controller == player)) &&
-      (attacking_card == card))
-  {
-    blocker_colors = get_color(affected_card_controller, affected_card);
-    required_color = get_sleighted_color_test(player, card, 2);
-    if ((blocker_colors & required_color) == 0)
-    {
-      blocker_colors = get_color(affected_card_controller, affected_card);
-      required_color = get_sleighted_color_test(player, card, 0x10);
-      if ((blocker_colors & required_color) == 0)
-      {
-        return 0;
-      }
-    }
-    event_result = 1;
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c2620; original cards/portal_1_2_3k.c:3676. */
-int card_starlight(int player, int card, event_t event)
-{
-  /* Starlight	|1|W
-   * Sorcery
-   * You gain 3 life for each black creature target opponent controls. */
-
-  int result;
-  test_definition_t this_test;
-  if (event == EVENT_CAST_SPELL)
-  {
-    if (((card == affected_card) && (player == affected_card_controller)) && (life[player] < 6))
-    {
-      default_test_definition(&this_test, 2);
-      this_test.color = 2;
-      result = check_battlefield_for_special_card(player, card, 1 - player, 4, &this_test);
-      ai_modifier = ai_modifier + result * 0x18;
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&this_test, 2);
-    this_test.color = 2;
-    result = check_battlefield_for_special_card(player, card, 1 - player, 4, &this_test);
-    if (0 < result)
-    {
-      gain_life(player, result * 3);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c2770; original cards/portal_1_2_3k.c:3704. */
-int card_steadfastness(int player, int card, event_t event)
-{
-  /* Steadfastness	|1|W
-   * Sorcery
-   * Creatures you control get +0/+3 until end of turn. */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    pump_subtype_until_eot(player, card, player, -1, 0, 3, 0, 0);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c27f0; original cards/portal_1_2_3k.c:3717. */
-int card_stern_marshal(int player, int card, event_t event)
-{
-  /* Stern Marshal	|2|W
-   * Creature - Human Soldier 2/2
-   * |T: Target creature gets +2/+2 until end of turn. Activate only during your turn, before attackers are declared. */
-
-  int result;
-  card_instance_t *instance;
-  target_definition_t td;
-  if (!IS_GAA_EVENT(event))
-    return 0;
-
-  default_target_definition(player, card, &td, 2);
-  if ((event == EVENT_RESOLVE_ACTIVATION) && (result = valid_target(&td), result != 0))
-  {
-    instance = get_card_instance(player, card);
-    pump_ability_until_eot(instance->parent_controller, instance->parent_card,
-                           instance->targets[0].player, instance->targets[0].card, 2, 2, 0, 0);
-  }
-  result = generic_activated_ability(player, card, event, 0x10010005, 0, 0, 0, 0, 0, 0, 0, &td,
-                                     "TARGET_CREATURE");
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c2950; original cards/portal_1_2_3k.c:3742. */
-int card_valorous_charge(int player, int card, event_t event)
-{
-  /* Valorous Charge	|1|W|W
-   * Sorcery
-   * White creatures get +2/+0 until end of turn. */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = get_sleighted_color_test(player, card, 0x20);
-    pump_color_until_eot(player, card, 2, result, 2, 0, 0, 0);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c29f0; original cards/portal_1_2_3k.c:3755. */
-int card_natural_spring(int player, int card, event_t event)
-{
-  /* Natural Spring	|3|G|G
-   * Sorcery
-   * Target player gains 8 life. */
-
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.zone = TARGET_ZONE_PLAYERS;
-  td.preferred_controller = player;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      gain_life(instance->targets[0].player, 8);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_PLAYER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c2b40; original cards/portal_1_2_3k.c:3781. */
-int card_tidal_surge(int player, int card, event_t event)
-{
-  /* Tidal Surge	|1|U
-   * Sorcery
-   * Tap up to three target creatures without flying. */
-
-  target_t *target_cursor;
-  target_t *other_target_cursor;
-  card_instance_t *instance;
-  int i;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.illegal_abilities = td.illegal_abilities | 0x20;
-  td.allow_cancel = 3;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (instance->number_of_targets != '\0')
-    {
-      i = 0;
-      do
-      {
-        if (validate_target(player, card, &td, i) == 0)
-        {
-          i = i + 1;
-          continue;
-        }
-        other_target_cursor = instance->targets + i;
-        target_cursor = instance->targets + i;
-        i = i + 1;
-        tap_card(target_cursor->player, other_target_cursor->card);
-      } while (i < (int)(unsigned int)instance->number_of_targets);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x20, &td, "TARGET_CREATURE", 3, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c2d00; original cards/portal_1_2_3k.c:3811. */
-int card_angelic_blessing(int player, int card, event_t event)
-{
-  /* Angelic Blessing	|2|W
-   * Sorcery
-   * Target creature gets +3/+3 and gains flying until end of turn. (It can't be blocked except by creatures with flying or reach.) */
-
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.preferred_controller = player;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      pump_ability_until_eot(player, card, instance->targets[0].player,
-                             instance->targets[0].card, 3, 3, 0x20, 0);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_CREATURE", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c2e70; original cards/portal_1_2_3k.c:3837. */
-int card_path_of_peace(int player, int card, event_t event)
-{
-  /* Path of Peace	|3|W
-   * Sorcery
-   * Destroy target creature. Its owner gains 4 life. */
-
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      card_instance_t *inst = get_card_instance(player, card);
-      kill_card(inst->targets[0].player, inst->targets[0].card, KILL_DESTROY);
-      int owner = get_owner(inst->targets[0].player, inst->targets[0].card);
-      gain_life(owner, 4);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_CREATURE", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c2fe0; original cards/portal_1_2_3k.c:3864. */
-int card_natures_cloak(int player, int card, event_t event)
-{
-  /* Nature's Cloak	|2|G
-   * Sorcery
-   * Green creatures you control gain forestwalk until end of turn. (They can't be blocked as long as defending player controls a Forest.) */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = get_hacked_walk(player, card, 4);
-    pump_color_until_eot(player, card, player, 8, 0, 0, result, 0);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c3070; original cards/portal_1_2_3k.c:3880. */
-int card_dark_offering(int player, int card, event_t event)
-{
-  /* Dark Offering	|4|B|B
-   * Sorcery
-   * Destroy target nonblack creature. You gain 3 life. */
-
-  card_instance_t *instance;
-  const char *prompt;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.illegal_color = get_sleighted_color_test(player, card, 2);
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-      gain_life(player, 3);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  prompt = get_sleighted_color_text(player, card, "Select target non%s creature.", 1);
-  return generic_spell(player, card, event, 0x81, &td, prompt, 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c3210; original cards/portal_1_2_3k.c:3911. */
-int card_kiss_of_death(int player, int card, event_t event)
-{
-  /* Kiss of Death	|4|B|B
-   * Sorcery
-   * ~ deals 4 damage to target opponent or planeswalker. You gain 4 life. */
-
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  opponent_or_pw_target_definition(player, card, &td);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 4);
-      gain_life(player, 4);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c3340; original cards/portal_1_2_3k.c:3935. */
-int card_eye_spy(int player, int card, event_t event)
-{
-  /* Eye Spy	|U
-   * Sorcery
-   * Look at the top card of target player's library. You may put that card into their graveyard. */
-
-  int *deck;
-  card_instance_t *instance;
-  int result;
-  unsigned int argument7;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = valid_target(&td);
-
-    if ((result != 0) && (deck = deck_ptr[instance->targets[0].player], *deck != -1))
-    {
-
-      show_deck(player, deck, 1, "Here\'s the first card of target player\'s deck", 0,
-                gs_done_008b40e0);
-      if ((ai_is_speculating == 1) ||
-          ((argument7 = 1,
-            player == 1 && (argument7 = 1, ((unsigned char)trace_mode & 2) == 0))))
-      {
-        argument7 = (unsigned int)(cards_ptr[cards_data[*deck].id]->ai_base_value < 0x4c);
-      }
-      result = do_dialog(player, player, card, -1, -1, " Mill top card\n Pass", argument7);
-      if (result == 0)
-      {
-        mill(instance->targets[0].player, 1);
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_PLAYER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c3560; original cards/portal_1_2_3k.c:3977. */
-int card_remove(int player, int card, event_t event)
-{
-  /* Remove	|U
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Return target attacking creature to its owner's hand. */
-
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.required_state = TARGET_STATE_ATTACKING;
-    get_card_instance(player, card);
-    if ((current_turn == player) || (current_phase != 0x16))
-    {
-      return 0;
-    }
-  }
-  else
-  {
-    if (event == EVENT_CAST_SPELL)
-    {
-      if (card != affected_card)
-      {
-        return 0;
-      }
-      if (player != affected_card_controller)
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-      {
-        default_target_definition(player, card, &td, 2);
-        td.required_state = TARGET_STATE_ATTACKING;
-        instance = get_card_instance(player, card);
-        if (event == EVENT_RESOLVE_SPELL)
-        {
-          if (valid_target(&td))
-          {
-            bounce_permanent(instance->targets[0].player, instance->targets[0].card);
-          }
-          kill_card(player, card, KILL_DESTROY);
-        }
-        return generic_spell(player, card, event, 1, &td, "TARGET_ATTACKING_CREATURE", 1, NULL);
-      }
-      if (event != EVENT_CHANGE_TARGET)
-      {
-        return 0;
-      }
-    }
-    default_target_definition(player, card, &td, 2);
-    td.required_state = TARGET_STATE_ATTACKING;
-    get_card_instance(player, card);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_ATTACKING_CREATURE", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c3700; original cards/portal_1_2_3k.c:4012. */
-int card_talas_explorer(int player, int card, event_t event)
-{
-  /* Talas Explorer	|1|U
-   * Creature - Human Pirate Scout 1/1
-   * Flying
-   * When this creature enters, look at target opponent's hand. */
-
-  card_instance_t *instance;
-  int result;
-  int tgt_player;
-  target_definition_t td;
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event == EVENT_ETB)
-  {
-    default_target_definition(player, card, &td, 0);
-    td.zone = TARGET_ZONE_PLAYERS;
-    td.allow_cancel = 0;
-    instance = get_card_instance(player, card);
-    tgt_player = 1 - player;
-    instance->targets[0].player = tgt_player;
-    result = would_validate_arbitrary_target(&td, tgt_player, -1);
-    if (result != 0)
-    {
-      reveal_target_player_hand(tgt_player);
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c37b0; original cards/portal_1_2_3k.c:4036. */
-int card_talas_researcher(int player, int card, event_t event)
-{
-  /* Talas Researcher	|4|U
-   * Creature - Human Pirate Wizard 1/1
-   * |T: Draw a card. Activate only during your turn, before attackers are declared. */
-
-  if (event == EVENT_ACTIVATE)
-  {
-    ai_modifier = ai_modifier + (7 - hand_count[player]) * 8;
-  }
-  else if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    draw_cards(player, 1);
-  }
-  return generic_activated_ability(player, card, event, 0x10010001, 0, 0, 0, 0, 0, 0, 0, NULL, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c3880; original cards/portal_1_2_3k.c:4053. */
-int card_wind_sail(int player, int card, event_t event)
-{
-  /* Wind Sail	|1|U
-   * Sorcery
-   * One or two target creatures gain flying until end of turn. */
-
-  target_t *target_cursor;
-  target_t *other_target_cursor;
-  card_instance_t *instance;
-  int i;
-  target_definition_t td;
-
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    get_card_instance(player, card);
-    return generic_spell(player, card, EVENT_CAN_CAST, 1, &td, "TARGET_CREATURE", 1, NULL);
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      default_target_definition(player, card, &td, 2);
-      td.preferred_controller = player;
-      instance = get_card_instance(player, card);
-      if ((card == affected_card) &&
-          ((player == affected_card_controller &&
-            (generic_spell(player, card, EVENT_CAST_SPELL, 1, &td, "TARGET_CREATURE", 1, NULL),
-             spell_fizzled != 1))))
-      {
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-        if (can_target(&td) != 0)
-        {
-          td.allow_cancel = 2;
-          new_pick_target(&td, "TARGET_CREATURE", 1, 0);
-        }
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    instance = get_card_instance(player, card);
-    if (event == EVENT_RESOLVE_SPELL)
-    {
-      for (i = 0; i < (unsigned int)instance->number_of_targets; ++i)
-        if (validate_target(player, card, &td, i))
-        {
-          other_target_cursor = instance->targets + i;
-          target_cursor = instance->targets + i;
-          pump_ability_until_eot(player, card, target_cursor->player, other_target_cursor->card, 0,
-                                 0, 0x20, 0);
-        }
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    get_card_instance(player, card);
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c3b80; original cards/portal_1_2_3k.c:4096. */
-int card_harmony_of_nature(int player, int card, event_t event)
-{
-  /* Harmony of Nature	|2|G
-   * Sorcery
-   * Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way. */
-
-  card_instance_t *instance;
-  int tapped_count;
-  int chosen_creature;
-  int *tapped_cursor;
-  target_definition_t td1;
-  int tapped[100];
-
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_target_definition(player, card, &td1, 2);
-    td1.allowed_controller = player;
-    td1.preferred_controller = player;
-    td1.illegal_abilities = 0;
-    td1.illegal_state = TARGET_STATE_TAPPED;
-    td1.allow_cancel = 2;
-    tapped_count = 0;
-    while (true)
-    {
-      if (can_target(&td1) == 0)
-        break;
-      if (new_pick_target(&td1, "Select a creature you control to tap to gain 4 life.", 0, 0x80) ==
-          0)
-        break;
-      chosen_creature = instance->targets[0].card;
-      instance->number_of_targets = '\0';
-      tapped[tapped_count] = chosen_creature;
-      tapped_count = tapped_count + 1;
-      state_untargettable(player, chosen_creature, 1);
-    }
-    if (0 < tapped_count)
-    {
-      tapped_cursor = tapped;
-      do
-      {
-        chosen_creature = *tapped_cursor;
-        tapped_cursor = tapped_cursor + 1;
-        tap_card(player, chosen_creature);
-        state_untargettable(player, chosen_creature, 0);
-      } while (tapped_cursor != tapped + tapped_count);
-    }
-    gain_life(player, tapped_count << 2);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return basic_spell(player, card, event);
-}
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x21c3d10; original cards/portal_1_2_3k.c:4141. */
-int card_norwood_warrior(int player, int card, event_t event)
-{
-  /* Norwood Warrior	|2|G
-   * Creature - Elf Warrior 2/2
-   * Whenever this creature becomes blocked, it gets +1/+1 until end of turn. */
-
-  int result;
-  if (event == EVENT_CHECK_ABILITIES)
-  {
-    if ((((card == affected_card) && (player == affected_card_controller)) &&
-         (current_turn == player)) &&
-        (current_phase < 0x18))
-    {
-      check_abilities_power = check_abilities_power + 1;
-      check_abilities_toughness = check_abilities_toughness + 1;
-    }
-  }
-  else if (event == EVENT_DECLARE_BLOCKERS)
-  {
-    result = is_attacking(player, card);
-    if (result != 0)
-    {
-      result = is_unblocked(player, card);
-      if (result == 0)
-      {
-        result = is_humiliated(player, card, AL_TRIG);
-        if (result == 0)
-        {
-          pump_ability_until_eot(player, card, player, card, 1, 1, 0, 0);
-        }
-      }
-    }
-  }
-  return 0;
-}
-#endif
-
-/* ManalinkEh 2022: 0x21c3e20; original cards/portal_1_2_3k.c:4164. */
-int card_renewing_touch(int player, int card, event_t event)
-{
-  /* Renewing Touch	|G
-   * Sorcery
-   * Shuffle any number of target creature cards from your graveyard into your library. */
-
-  card_instance_t *instance;
-  int selected_or_grave_index;
-  int next_target;
-  int returned_count;
-  test_definition_t test;
-
-  if (event == EVENT_CAN_CAST)
-  {
-    get_card_instance(player, card);
-    new_default_test_definition(
-        &test, 2, "Select any number of target creature cards to shuffle into your library.");
-    return generic_spell(player, card, EVENT_CAN_CAST, 8, NULL, NULL, 1, &test);
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      instance = get_card_instance(player, card);
-      new_default_test_definition(
-          &test, 2, "Select any number of target creature cards to shuffle into your library.");
-      if ((card == affected_card) && (player == affected_card_controller))
-      {
-        selected_or_grave_index = count_graveyard_by_type(player, 2);
-        if (0x12 < selected_or_grave_index)
-        {
-          selected_or_grave_index = 0x12;
-        }
-        selected_or_grave_index = select_multiple_cards_from_graveyard(
-            player, player, 0, 1, &test, selected_or_grave_index, instance->targets);
-        instance->info_slot = selected_or_grave_index;
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    instance = get_card_instance(player, card);
-    new_default_test_definition(
-        &test, 2, "Select any number of target creature cards to shuffle into your library.");
-    if (event == EVENT_RESOLVE_SPELL)
-    {
-      selected_or_grave_index = 0;
-      returned_count = 0;
-      if (0 < instance->info_slot)
-      {
-        do
-        {
-          next_target = selected_or_grave_index + 1;
-          selected_or_grave_index =
-              validate_target_from_grave(player, card, player, selected_or_grave_index);
-          if (selected_or_grave_index != -1)
-          {
-            from_graveyard_to_deck(player, selected_or_grave_index, 1);
-            returned_count = returned_count + 1;
-          }
-          selected_or_grave_index = next_target;
-        } while (next_target < instance->info_slot);
-        if ((returned_count == 0) && (0 < next_target))
-        {
-          spell_fizzled = 1;
-        }
-      }
-      shuffle(player);
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    get_card_instance(player, card);
-    new_default_test_definition(
-        &test, 2, "Select any number of target creature cards to shuffle into your library.");
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21b8aa0; original cards/portal_1_2_3k.c:4204. */
 static void destroy_creature_when_blocked(intptr_t player, intptr_t card, int t_player, int t_card)
 {
   kill_card(t_player, t_card, KILL_DESTROY);
-  return;
 }
+int card_sylvan_basilisk(int player, int card, event_t event){
+	/* CARD_ID_SYLVAN_BASILISK	3646
+	Sylvan Basilisk	|3|G|G
+	Creature - Basilisk 2/4
+	Whenever ~ becomes blocked by a creature, destroy that creature. */
 
-/* ManalinkEh 2022: 0x21c40a0; original cards/portal_1_2_3k.c:4208. */
-int card_sylvan_basilisk(int player, int card, event_t event)
-{
-  /* Sylvan Basilisk	|3|G|G
-   * Creature - Basilisk 2/4
-   * Whenever this creature becomes blocked by a creature, destroy that creature. */
+  card_instance_t* instance = get_card_instance(player, card);
 
-  card_instance_t *instance;
-  int result;
+  if (event == EVENT_CHANGE_TYPE && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG) && player == current_turn)
+	instance->destroys_if_blocked |= DIFB_DESTROYS_ALL;
 
-  instance = get_card_instance(player, card);
-  if (event == EVENT_CHANGE_TYPE)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      result = is_humiliated(player, card, AL_TRIG);
-      if ((result == 0) && (current_turn == player))
-      {
-        instance->destroys_if_blocked = instance->destroys_if_blocked | 0xc;
-      }
-    }
-  }
-  else if (event == EVENT_DECLARE_BLOCKERS)
-  {
-    result = is_humiliated(player, card, AL_TRIG);
-    if (((result == 0) && (current_turn == player)) && ((instance->state & 4) != 0))
-    {
-      for_each_creature_blocking_me(player, card, destroy_creature_when_blocked, player, card);
-    }
-  }
+  if (event == EVENT_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_TRIG))
+	{
+	  if (player == current_turn && (instance->state & STATE_ATTACKING))
+		for_each_creature_blocking_me(player, card, destroy_creature_when_blocked, player, card);
+	}
+
   return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4170; original cards/portal_1_2_3k.c:4233. */
-int card_goblin_war_cry(int player, int card, event_t event)
-{
-  /* Goblin War Cry	|2|R
-   * Sorcery
-   * Target opponent chooses a creature they control. Other creatures they control can't block this turn. */
+/* CARD_ID_CUNNING_GIANT	3651 // remain redirect damage from player to a creature? and still has to be combat damage
+Cunning Giant	|5|R
+Creature - Giant 4/4
+If ~ is unblocked, you may have it assign its combat damage to a creature defending player controls. */
 
-  int p;
-  int c;
-  card_instance_t *instance;
-  int player_target_valid;
-  int creature_available;
-  int is_creature;
-  target_definition_t td_player;
-  target_definition_t td_creature;
+int card_goblin_war_cry(int player, int card, event_t event){
+	/* CARD_ID_GOBLIN_WAR_CRY	3655
+	Goblin War Cry	|2|R
+	Sorcery
+	Target opponent chooses a creature they control. Other creatures they control can't block this turn. */
+	/* CARD_ID_EUNUCHS_INTRIGUES	4308
+	Eunuchs' Intrigues	|2|R
+	Sorcery
+	Target opponent chooses a creature they control. Other creatures they control can't block this turn. */
 
-  if (event != EVENT_CAN_CAST)
-  {
-    if (event == EVENT_CAST_SPELL)
-    {
-      if (card != affected_card)
-      {
-        return 0;
-      }
-      if (player != affected_card_controller)
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-      {
-        default_target_definition(player, card, &td_player, 2);
-        td_player.zone = TARGET_ZONE_PLAYERS;
-        instance = get_card_instance(player, card);
-        if ((event == EVENT_RESOLVE_SPELL) &&
-            (player_target_valid = valid_target(&td_player), player_target_valid != 0))
-        {
-          default_target_definition(player, card, &td_creature, 2);
-          td_creature.who_chooses = 1 - player;
-          td_creature.allow_cancel = 0;
-          td_creature.illegal_abilities = 0;
-          instance->number_of_targets = '\0';
-          p = instance->targets[0].player;
-          td_creature.allowed_controller = td_creature.who_chooses;
-          td_creature.preferred_controller = td_creature.who_chooses;
-          creature_available = can_target(&td_creature);
-          if ((creature_available != 0) &&
-              ((creature_available = pick_target(&td_creature, "TARGET_CREATURE"),
-                creature_available != 0 && (0 < active_cards_count[p]))))
-          {
-            c = 0;
-            do
-            {
-              is_creature = is_what(p, c, 2);
-              if ((is_creature != 0) && (instance->targets[0].card != c))
-              {
-                pump_ability_until_eot(player, card, p, c, 0, 0, 0, 0x20);
-              }
-              c = c + 1;
-            } while (c < active_cards_count[p]);
-          }
-          kill_card(player, card, KILL_DESTROY);
-        }
-        return generic_spell(player, card, event, 0x40, &td_player, NULL, 1, NULL);
-      }
-      if (event != EVENT_CHANGE_TARGET)
-      {
-        return 0;
-      }
-    }
-  }
-  default_target_definition(player, card, &td_player, 2);
-  td_player.zone = TARGET_ZONE_PLAYERS;
-  get_card_instance(player, card);
-  return generic_spell(player, card, event, 0x40, &td_player, NULL, 1, NULL);
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td_player;
+	default_target_definition(player, card, &td_player, TYPE_CREATURE);
+	td_player.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t* instance = get_card_instance(player, card);
+
+	if (event == EVENT_RESOLVE_SPELL){
+		if (valid_target(&td_player)){
+			target_definition_t td_creature;
+			default_target_definition(player, card, &td_creature, TYPE_CREATURE);
+			td_creature.allowed_controller = 1 - player;
+			td_creature.preferred_controller = 1 - player;
+			td_creature.who_chooses = 1 - player;
+			td_creature.illegal_abilities = 0;
+			td_creature.allow_cancel = 0;
+
+			instance->number_of_targets = 0;
+			int p = instance->targets[0].player;
+			if (can_target(&td_creature) && pick_target(&td_creature, "TARGET_CREATURE")){
+				int c;
+				for (c = 0; c < active_cards_count[p]; ++c){
+					if( is_what(p, c, TYPE_CREATURE) && instance->targets[0].card != c ){
+						//creatures_cannot_block(p, c, &this_test, 1);
+						pump_ability_until_eot(player, card, p, c, 0, 0, 0, SP_KEYWORD_CANNOT_BLOCK);
+					}
+				}
+			}
+			kill_card(player, card, KILL_DESTROY);
+		}
+	}
+
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td_player, NULL, 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c43d0; original cards/portal_1_2_3k.c:4281. */
-int card_angel_of_fury(int player, int card, event_t event)
-{
-  /* Angel of Fury	|4|W|W
-   * Creature - Angel 3/5
-   * Flying
-   * When this creature dies, you may shuffle it into its owner's library. */
+int card_angel_of_fury(int player, int card, event_t event){
+	/* CARD_ID_ANGEL_OF_FURY	3667
+	Angel of Fury	|4|W|W
+	Creature - Angel 3/5
+	Flying
+	When ~ dies, you may shuffle it into its owner's library. */
 
-  int result;
-  int owner;
-  int position;
-  result = duh_mode(player);
-  result = this_dies_trigger(player, card, event, (result != 0) + RESOLVE_TRIGGER_OPTIONAL);
-  if (result != 0)
-  {
-    result = find_in_owners_graveyard(player, card, &owner, &position);
-    if (result != 0)
-    {
-      from_graveyard_to_deck(owner, position, 3);
-      return 0;
-    }
-  }
-  return 0;
+	int owner, position;
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_AI(player)) && find_in_owners_graveyard(player, card, &owner, &position) ){
+		from_graveyard_to_deck(owner, position, 3);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4460; original cards/portal_1_2_3k.c:4295. */
-int card_bargain(int player, int card, event_t event)
-{
-  /* Bargain	|2|W
-   * Sorcery
-   * Target opponent draws a card.
-   * You gain 7 life. */
+int card_bargain(int player, int card, event_t event){
+	/* CARD_ID_BARGAIN	3670
+	Bargain	|2|W
+	Sorcery
+	Target opponent draws a card.
+	You gain 7 life. */
 
-  int result;
-  target_definition_t td;
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    result = would_validate_arbitrary_target(&td, 1 - player, -1);
-    if (result != 0)
-    {
-      draw_cards(1 - player, 1);
-      gain_life(player, 7);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
-  return result;
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	if (event == EVENT_RESOLVE_SPELL){
+		if( would_validate_arbitrary_target(&td, 1-player, -1) ){
+			draw_cards(1-player, 1);
+			gain_life(player, 7);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c4540; original cards/portal_1_2_3k.c:4316. */
-int card_just_fate(int player, int card, event_t event)
-{
-  /* Just Fate	|2|W
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Destroy target attacking creature. */
+int card_just_fate(int player, int card, event_t event){
+	/* CARD_ID_JUST_FATE	3672
+	Just Fate	|2|W
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Destroy target attacking creature. */
+	/* CARD_ID_EIGHTFOLD_MAZE	4214
+	Eightfold Maze	|2|W
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Destroy target attacking creature. */
 
-  card_instance_t *instance;
-  int attacker_or_available;
-  int turn_player;
-  target_definition_t td;
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
 
-  default_target_definition(player, card, &td, 2);
-  td.required_state = TARGET_STATE_ATTACKING;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_CAN_CAST)
-  {
+	card_instance_t *instance = get_card_instance(player, card);
 
-    if ((((current_turn != player) && (current_phase == 0x16)) &&
-         (attacker_or_available =
-              generic_spell(player, card, EVENT_CAN_CAST, 1, &td, NULL, 1, NULL),
-          turn_player = current_turn, attacker_or_available != 0)) &&
-        (0 < active_cards_count[current_turn]))
-    {
-      attacker_or_available = 0;
-      do
-      {
-        instance = in_play_and_attacking(turn_player, attacker_or_available);
-        if ((instance != NULL) &&
-            (check_special_flags(turn_player, attacker_or_available, 0x40) == 0))
-        {
-          return 1;
-        }
-        attacker_or_available = attacker_or_available + 1;
-      } while (attacker_or_available < active_cards_count[turn_player]);
-    }
-  }
-  else if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      return generic_spell(player, card, EVENT_CAST_SPELL, 0x81, &td,
-                           "Select target attacking creature.", 1, NULL);
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td) != 0)
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-    }
-    kill_card(player, card, KILL_DESTROY);
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING &&
+		generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL) )
+	{
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target attacking creature.", 1, NULL);
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
     return 0;
-  }
-  return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4700; original cards/portal_1_2_3k.c:4359. */
-int card_rally_the_troops(int player, int card, event_t event)
-{
-  /* Rally the Troops	|W
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Untap all creatures you control. */
+int card_rally_the_troops(int player, int card, event_t event){
+	/* CARD_ID_RALLY_THE_TROOPS	3673
+	Rally the Troops	|W
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Untap all creatures you control. */
 
-  int player_00;
-  int attacker_or_available;
-  card_instance_t *instance;
-  test_definition_t this_test;
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING && basic_spell(player, card, event) )
+	{
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+	}
 
-  if (event == EVENT_CAN_CAST)
-  {
-
-    if ((((current_turn != player) && (current_phase == 0x16)) &&
-         (attacker_or_available = basic_spell(player, card, EVENT_CAN_CAST),
-          player_00 = current_turn, attacker_or_available != 0)) &&
-        (0 < active_cards_count[current_turn]))
-    {
-      attacker_or_available = 0;
-      do
-      {
-        instance = in_play_and_attacking(player_00, attacker_or_available);
-        if ((instance != NULL) &&
-            (check_special_flags(player_00, attacker_or_available, 0x40) == 0))
-        {
-          return 1;
-        }
-        attacker_or_available = attacker_or_available + 1;
-      } while (attacker_or_available < active_cards_count[player_00]);
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    default_test_definition(&this_test, 2);
-    new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
-    kill_card(player, card, KILL_DESTROY);
-    return 0;
-  }
-  return 0;
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t this_test;
+		default_test_definition(&this_test, TYPE_CREATURE);
+		new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4830; original cards/portal_1_2_3k.c:4385. */
-int card_temple_elder(int player, int card, event_t event)
-{
-  /* Temple Elder	|2|W
-   * Creature - Human Cleric 1/2
-   * |T: You gain 1 life. Activate only during your turn, before attackers are declared. */
+int card_temple_elder(int player, int card, event_t event){
+	/* CARD_ID_TEMPLE_ELDER	3678
+	Temple Elder	|2|W
+	Creature - Human Cleric 1/2
+	|T: You gain 1 life. Activate only during your turn, before attackers are declared. */
+	/* CARD_ID_SHU_FARMER	4232
+	Shu Farmer	|1|W
+	Creature - Human 1/1
+	|T: You gain 1 life. Activate only during your turn, before attackers are declared. */
 
-  int result;
-  if (event == EVENT_RESOLVE_ACTIVATION)
-  {
-    gain_life(player, 1);
-  }
-  result =
-      generic_activated_ability(player, card, event, 0x10000001, 0, 0, 0, 0, 0, 0, 0, NULL, NULL);
-  return result;
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		gain_life(player, 1);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_BEFORE_ATTACKERS, MANACOST0, 0, NULL, NULL);
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x21c48d0; original cards/portal_1_2_3k.c:4401. */
-int card_town_sentry(int player, int card, event_t event)
-{
-  /* Town Sentry	|2|W
-   * Creature - Human Soldier 2/2
-   * Whenever this creature blocks, it gets +0/+2 until end of turn. */
+int card_town_sentry(int player, int card, event_t event){
+	/* CARD_ID_TOWN_SENTRY	3679
+	Town Sentry	|2|W
+	Creature - Human Soldier 2/2
+	Whenever ~ blocks, it gets +0/+2 until end of turn. */
+	/* CARD_ID_SHU_DEFENDER	4229
+	Shu Defender	|2|W
+	Creature - Human Soldier 2/2
+	Whenever ~ blocks, it gets +0/+2 until end of turn. */
+	/* CARD_ID_SUSTAINER_OF_THE_REALM	4065
+	Sustainer of the Realm	|2|W|W
+	Creature - Angel 2/3
+	Flying
+	Whenever ~ blocks, it gets +0/+2 until end of turn. */
 
-  int result;
-  if ((((event == EVENT_CHECK_ABILITIES) && (card == affected_card)) &&
-       (player == affected_card_controller)) &&
-      ((current_turn != player && (current_phase < 0x18))))
-  {
-    check_abilities_toughness = check_abilities_toughness + 2;
-  }
-  result = blocking(player, card, event);
-  if (result != 0)
-  {
-    result = is_humiliated(player, card, AL_TRIG);
-    if (result == 0)
-    {
-      pump_ability_until_eot(player, card, player, card, 0, 2, 0, 0);
-      return 0;
-    }
-  }
-  return 0;
-}
-#endif
+	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_turn != player && current_phase <= PHASE_DECLARE_BLOCKERS ){
+		check_abilities_toughness += 2;
+	}
 
-/* ManalinkEh 2022: 0x21c49a0; original cards/portal_1_2_3k.c:4426. */
-int card_warriors_stand(int player, int card, event_t event)
-{
-  /* Warrior's Stand	|1|W
-   * Instant
-   * Cast this spell only during the declare attackers step and only if you've been attacked this step.
-   * Creatures you control get +2/+2 until end of turn. */
-
-  int player_00;
-  int attacker_or_available;
-  card_instance_t *instance;
-
-  if (event == EVENT_CAN_CAST)
-  {
-
-    if ((((current_turn != player) && (current_phase == 0x16)) &&
-         (attacker_or_available = basic_spell(player, card, EVENT_CAN_CAST),
-          player_00 = current_turn, attacker_or_available != 0)) &&
-        (0 < active_cards_count[current_turn]))
-    {
-      attacker_or_available = 0;
-      do
-      {
-        instance = in_play_and_attacking(player_00, attacker_or_available);
-        if ((instance != NULL) &&
-            (check_special_flags(player_00, attacker_or_available, 0x40) == 0))
-        {
-          return 1;
-        }
-        attacker_or_available = attacker_or_available + 1;
-      } while (attacker_or_available < active_cards_count[player_00]);
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    pump_creatures_until_eot(player, card, player, 1, 2, 2, 0, 0, NULL);
-    kill_card(player, card, KILL_DESTROY);
-    return 0;
-  }
-  return 0;
+	if( blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG) ){
+		pump_ability_until_eot(player, card, player, card, 0,2, 0,0);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4ae0; original cards/portal_1_2_3k.c:4450. */
-int card_jagged_lightning(int player, int card, event_t event)
-{
-  /* Jagged Lightning	|3|R|R
-   * Sorcery
-   * ~ deals 3 damage to each of two target creatures. */
+int card_warriors_stand(int player, int card, event_t event){
+	/* CARD_ID_WARRIORS_STAND	3682
+	Warrior's Stand	|1|W
+	Instant
+	Cast this spell only during the declare attackers step and only if you've been attacked this step.
+	Creatures you control get +2/+2 until end of turn. */
 
-  card_instance_t *instance;
-  int i;
-  target_definition_t td;
+	if( event == EVENT_CAN_CAST && current_turn != player && current_phase == PHASE_BEFORE_BLOCKING && basic_spell(player, card, event) )
+	{
+		int c, p = current_turn;
+		for (c = 0; c < active_cards_count[p]; ++c){
+			if (in_play_and_attacking(p, c) && !check_special_flags(p, c, SF_ATTACKING_PWALKER)){
+				return 1;
+			}
+		}
+	}
 
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    i = 0;
-    do
-    {
-      if (validate_target(player, card, &td, i) != 0)
-      {
-        damage_creature(instance->targets[i].player, instance->targets[i].card, 3,
-                        player, card);
-      }
-      i = i + 1;
-    } while (i != 2);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_CREATURE", 2, NULL);
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_creatures_until_eot(player, card, player, 1, 2, 2, 0, 0, NULL);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
 }
 
-/* ManalinkEh 2022: 0x21c4c50; original cards/portal_1_2_3k.c:4479. */
-int card_emty_city_ruse(int player, int card, event_t event)
-{
-  /* Empty City Ruse	|W
-   * Sorcery
-   * Target opponent skips all combat phases of their next turn. */
+int card_jagged_lightning(int player, int card, event_t event){
+	/* CARD_ID_JAGGED_LIGHTNING	3812
+	Jagged Lightning	|3|R|R
+	Sorcery
+	~ deals 3 damage to each of two target creatures. */
 
-  card_instance_t *instance;
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    instance = get_card_instance(player, card);
-    instance->targets[0].player = 1 - player;
-    if (valid_target(&td))
-    {
-      target_player_skips_his_next_attack_step(player, card, instance->targets[0].player, 0);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	card_instance_t *instance= get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<2; i++){
+			if( validate_target(player, card, &td, i) ){
+				damage_creature(instance->targets[i].player, instance->targets[i].card, 3, player, card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 2, NULL);
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x21c4dc0; original cards/portal_1_2_3k.c:4504. */
-int card_zhao_zilong_tiger_general(int player, int card, event_t event)
-{
-  /* Zhao Zilong, Tiger General	|3|W|W
-   * Legendary Creature - Human Soldier Warrior 3/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Whenever Zhao Zilong blocks, it gets +1/+1 until end of turn. */
+// Portal 3 Kingdoms continue
 
-  int result;
-  check_legend_rule(player, card, event);
-  horsemanship2(player, card, event);
-  if ((((event == EVENT_CHECK_ABILITIES) && (card == affected_card)) &&
-       (player == affected_card_controller)) &&
-      ((current_turn != player && (current_phase < 0x18))))
-  {
-    check_abilities_power = check_abilities_power + 1;
-    check_abilities_toughness = check_abilities_toughness + 1;
-  }
-  result = blocking(player, card, event);
-  if (result != 0)
-  {
-    result = is_humiliated(player, card, AL_TRIG);
-    if (result == 0)
-    {
-      pump_ability_until_eot(player, card, player, card, 1, 1, 0, 0);
-      return 0;
-    }
-  }
-  return 0;
-}
-#endif
+int card_emty_city_ruse(int player, int card, event_t event){
+	/* CARD_ID_EMPTY_CITY_RUSE	4215
+	Empty City Ruse	|W
+	Sorcery
+	Target opponent skips all combat phases of their next turn. */
 
-/* ManalinkEh 2022: 0x21b8e30; original cards/portal_1_2_3k.c:4525. */
-static char *without_horsemanship(int who_chooses, int player, int card)
-{
-  card_instance_t *instance;
-  int result;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-  instance = in_play(player, card);
-  if (((instance != NULL) && (result = is_what(player, card, 2), result != 0)) &&
-      (result = check_for_special_ability(player, card, 0x40000000), result == 0))
-  {
-    return NULL;
-  }
-  return "illegal target it has horsemanship.";
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	if (event == EVENT_RESOLVE_SPELL){
+		card_instance_t *instance = get_card_instance(player, card);
+		instance->targets[0].player = 1-player;
+		if( valid_target(&td) ){
+			target_player_skips_his_next_attack_step(player, card, instance->targets[0].player, 0);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c4eb0; original cards/portal_1_2_3k.c:4535. */
-int card_broken_dam(int player, int card, event_t event)
-{
-  /* Broken Dam	|U
-   * Sorcery
-   * Tap one or two target creatures without horsemanship. */
+int card_zhao_zilong_tiger_general(int player, int card, event_t event){
+	/* CARD_ID_ZHAO_ZILONG_TIGER_GENERAL	4239
+	Zhao Zilong, Tiger General	|3|W|W
+	Legendary Creature - Human Soldier Warrior 3/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Whenever ~ blocks, it gets +1/+1 until end of turn. */
 
-  target_t *target_cursor;
-  target_t *other_target_cursor;
-  card_instance_t *instance;
-  int i;
-  target_definition_t td;
+	check_legend_rule(player, card, event);
+	horsemanship2(player, card, event);
 
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.preferred_controller = player;
-    td.extra = (intptr_t)without_horsemanship;
-    td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    get_card_instance(player, card);
-    return generic_spell(player, card, EVENT_CAN_CAST, 1, &td, "TARGET_CREATURE", 1, NULL);
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      default_target_definition(player, card, &td, 2);
-      td.extra = (intptr_t)without_horsemanship;
+	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_turn != player && current_phase <= PHASE_DECLARE_BLOCKERS ){
+		check_abilities_power += 1;
+		check_abilities_toughness += 1;
+	}
+
+	if( blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG) ){
+		pump_ability_until_eot(player, card, player, card, 1, 1, 0,0);
+	}
+	return 0;
+}
+
+static const char* without_horsemanship(int who_chooses, int player, int card, int source_player, int source_card){
+	if( in_play(player, card) &&
+		is_what(player, card, TYPE_CREATURE) &&
+		! check_for_special_ability(player, card, SP_KEYWORD_HORSEMANSHIP) )
+	{
+		return NULL;
+	}
+	return "illegal target it has horsemanship.";
+}
+
+int card_broken_dam(int player, int card, event_t event){
+	/* CARD_ID_BROKEN_DAM	4242
+	Broken Dam	|U
+	Sorcery
+	Tap one or two target creatures without horsemanship. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+      td.extra = target_predicate_extra(without_horsemanship);
       td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-      td.preferred_controller = player;
-      instance = get_card_instance(player, card);
-      if ((card == affected_card) &&
-          ((player == affected_card_controller &&
-            (generic_spell(player, card, EVENT_CAST_SPELL, 0x81, &td,
-                           "Select target creature without horsemanship ability.", 1, NULL),
-             spell_fizzled != 1))))
-      {
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-        if (can_target(&td) != 0)
-        {
-          td.allow_cancel = 2;
-          new_pick_target(&td, "Select target creature without horsemanship ability.", 1, 0x80);
-        }
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    default_target_definition(player, card, &td, 2);
-    td.extra = (intptr_t)without_horsemanship;
-    td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.preferred_controller = player;
-    instance = get_card_instance(player, card);
-    if (event == EVENT_RESOLVE_SPELL)
-    {
+	td.preferred_controller = player;
 
-      for (i = 0; i < (unsigned int)instance->number_of_targets; ++i)
-        if (validate_target(player, card, &td, i))
-        {
-          other_target_cursor = instance->targets + i;
-          target_cursor = instance->targets + i;
-          tap_card(target_cursor->player, other_target_cursor->card);
-        }
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.extra = (intptr_t)without_horsemanship;
-    td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td.preferred_controller = player;
-    get_card_instance(player, card);
-  }
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_CAN_CAST ){
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_CAN_TARGET|GS_LITERAL_PROMPT, &td, "Select target creature without horsemanship ability.", 1, NULL);
+		if( spell_fizzled != 1 ){
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+			if( can_target(&td) ){
+				td.allow_cancel = 2; //"Done" button;
+				new_pick_target(&td, "Select target creature without horsemanship ability.", 1, 0|GS_LITERAL_PROMPT);
+			}
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<instance->number_of_targets; i++){
+			if( validate_target(player, card, &td, i) ){
+				tap_card(instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
+}
+
+int card_counterintelligence(int player, int card, event_t event){
+	/* CARD_ID_COUNTERINTELLIGENCE	4246
+	Counterintelligence	|2|U|U
+	Sorcery
+	Return one or two target creatures to their owners' hands. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+
+	card_instance_t *instance = get_card_instance( player, card );
+
+	if( event == EVENT_CAN_CAST ){
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+	}
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_CAN_TARGET|GS_LITERAL_PROMPT, &td, "Select target creature to bounce.", 1, NULL);
+		if( spell_fizzled != 1 ){
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
+			if( can_target(&td) ){
+				td.allow_cancel = 2; //"Done" button;
+				new_pick_target(&td, "Select target creature to bounce.", 1, 0|GS_LITERAL_PROMPT);
+			}
+			state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
+		}
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		int i;
+		for(i=0; i<instance->number_of_targets; i++){
+			if( validate_target(player, card, &td, i) ){
+				bounce_permanent(instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
+}
+
+int card_wu_admiral(int player, int card, event_t event){
+	/* CARD_ID_WU_ADMIRAL	4259
+	Wu Admiral	|4|U
+	Creature - Human Soldier 3/3
+	~ gets +1/+1 as long as an opponent controls |Han Island. */
+
+	if( ! is_humiliated(player, card, AL_STATIC) && affect_me(player, card) ){
+		if( check_battlefield_for_subtype(1-player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_ISLAND)) ){
+			if( event == EVENT_TOUGHNESS || event == EVENT_POWER ){
+				event_result++;
+			}
+		}
+	}
+
+	return 0;
+}
+
+int card_wu_scout(int player, int card, event_t event){
+	/* CARD_ID_WU_SCOUT	4264
+	Wu Scout	|1|U
+	Creature - Human Soldier Scout 1/1
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	When ~ enters the battlefield, look at target opponent's hand. */
+
+	horsemanship2(player, card, event);
+	return card_talas_explorer(player, card, event);
+}
+
+int card_wu_spy(int player, int card, event_t event){
+	/* CARD_ID_WU_SPY	4265
+	Wu Spy	|1|U
+	Creature - Human Soldier Rogue 1/1
+	When ~ enters the battlefield, look at the top two cards of target player's library. Put one of them into their graveyard. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.preferred_controller = player;
+
+		card_instance_t *instance = get_card_instance(player, card);
+
+		if( can_target(&td) && pick_target(&td, "TARGET_PLAYER") ){
+			test_definition_t test;
+			default_test_definition(&test, TYPE_ANY);
+			reveal_top_cards_of_library_and_choose(player, card, instance->targets[0].player, 2, 1, TUTOR_GRAVE, 0, TUTOR_DECK, 0, &test);
+		}
+	}
+
+	return 0;
+}
+
+int card_zhou_yu_chief_commander(int player, int card, event_t event){
+	/* CARD_ID_ZHOU_YU_CHIEF_COMMANDER	4267
+	Zhou Yu, Chief Commander	|5|U|U
+	Legendary Creature - Human Soldier 8/8
+	~ can't attack unless defending player controls |Han Island. */
+
+	check_legend_rule(player, card, event);
+
+	if( event == EVENT_ATTACK_LEGALITY && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) &&
+		check_battlefield_for_subtype(1-player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_ISLAND)) )
+		event_result = 1;
+
+	return 0;
+}
+
+int card_cunning_advisor(int player, int card, event_t event){
+	/* CARD_ID_CUNNING_ADVISOR	4272
+	Cunning Advisor	|3|B
+	Creature - Human Advisor 1/1
+	|T: Target opponent discards a card. Activate only during your turn, before attackers are declared. */
+
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( would_validate_arbitrary_target(&td, instance->targets[0].player, -1)  ){
+			discard(instance->targets[0].player, 0, player);
+		}
+	}
+
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_BEFORE_ATTACKERS|GAA_IN_YOUR_TURN|GAA_CAN_ONLY_TARGET_OPPONENT,
+									 MANACOST0, 0, &td, NULL);
+}
+
+int card_deception(int player, int card, event_t event){
+	/* CARD_ID_DECEPTION	4273
+	Deception	|2|B
+	Sorcery
+	Target opponent discards two cards. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			new_multidiscard(1-player, 2, 0, player);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
+}
+
+int card_desperate_charge(int player, int card, event_t event){ // 0x20124b9 also code address for Burn Bright
+	/* CARD_ID_DESPERATE_CHARGE	4274
+	Desperate Charge	|2|B
+	Sorcery
+	Creatures you control get +2/+0 until end of turn. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		pump_subtype_until_eot(player, card, player, -1, 2, 0, 0, 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_stolen_grain(int player, int card, event_t event){
+	/* CARD_ID_STOLEN_GRAIN	4282
+	Stolen Grain	|4|B|B
+	Sorcery
+	~ deals 5 damage to target opponent or planeswalker. You gain 5 life. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	opponent_or_pw_target_definition(player, card, &td);
+
+	if( event == EVENT_RESOLVE_SPELL){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 5);
+			gain_life(player, 5);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
+}
+
+int card_stone_catapult(int player, int card, event_t event){
+	/* CARD_ID_STONE_CATAPULT	4283
+	Stone Catapult	|4|B
+	Creature - Human Soldier 1/2
+	|T: Destroy target tapped non|Sblack creature. Activate only during your turn, before attackers are declared. */
+
+	if( ! IS_GAA_EVENT(event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_TAPPED;
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+	}
+
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET|GAA_BEFORE_ATTACKERS|GAA_IN_YOUR_TURN|GAA_LITERAL_PROMPT,
+									MANACOST0, 0, &td, get_sleighted_color_text(player, card, "Select target tapped non%s creature.", COLOR_BLACK));
+}
+
+int card_burning_fields(int player, int card, event_t event){
+	/* CARD_ID_BURNING_FIELDS	4301
+	Burning Fields	|4|R
+	Sorcery
+	~ deals 5 damage to target opponent or planeswalker. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	opponent_or_pw_target_definition(player, card, &td);
+
+	if( event == EVENT_RESOLVE_SPELL){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 5);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
+}
+
+int card_desert_sandstorm(int player, int card, event_t event){
+	/* CARD_ID_DESERT_SANDSTORM	4305
+	Desert Sandstorm	|2|R
+	Sorcery
+	~ deals 1 damage to each creature. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		new_damage_all(player, card, ANYBODY, 1, NDA_ALL_CREATURES, NULL);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_yuan_shao_the_indecicive(int player, int card, event_t event){
+	/* CARD_ID_YUAN_SHAO_THE_INDECISIVE	4324
+	Yuan Shao, the Indecisive	|4|R
+	Legendary Creature - Human Soldier 2/3
+	Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
+	Each creature you control can't be blocked by more than one creature. */
+
+	check_legend_rule(player, card, event);
+	horsemanship2(player, card, event);
+
+	if( event == EVENT_ABILITIES && affect_me(affected_card_controller, affected_card)
+		&& ! is_humiliated(player, card, AL_STATIC) && affected_card_controller == player )
+	{
+		maxblockers_1(affected_card_controller, affected_card, event);
+	}
+	return 0;
+}
+
+int card_yuan_shaos_infantry(int player, int card, event_t event){
+	/* CARD_ID_YUAN_SHAOS_INFANTRY	4325
+	Yuan Shao's Infantry	|3|R
+	Creature - Human Soldier 2/2
+	Whenever ~ attacks alone, ~ can't be blocked this combat. */
+
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_ATTACKS_ALONE, 0);
+	if ( event == EVENT_DAT_ABILITY )
+	{
+		int leg = pump_ability_until_eot(player, card, player, card, 0, 0, 0, SP_KEYWORD_UNBLOCKABLE);
+		if (leg != -1){
+			card_instance_t* legacy = get_card_instance(player, leg);
+			legacy->targets[3].player = PAUE_END_AT_END_OF_COMBAT;
+		}
+	}
+	return 0;
+}
+
+/* CARD_ID_MARSHALING_THE_TROOPS	4336 => Harmony of Nature
+Marshaling the Troops	|1|G
+Sorcery
+Tap any number of untapped creatures you control. You gain 4 life for each creature tapped this way. */
+
+int card_spoils_of_victory(int player, int card, event_t event){
+	/* CARD_ID_SPOILS_OF_VICTORY	4342
+	Spoils of Victory	|2|G
+	Sorcery
+	Search your library for |Ha Plains, |H2Island, |H2Swamp, |H2Mountain, or |H2Forest card and put that card onto the battlefield. Then shuffle. */
+
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		int lands = get_total_available_lands(player);
+		if( lands <= 3 || lands >= 6 ){
+			ai_modifier += 48;
+		}
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t this_test;
+		new_default_test_definition(&this_test, TYPE_LAND, get_hacked_land_text(player, card, "Select %a, %s, %s, %s, or %s card.",
+																				SUBTYPE_PLAINS, SUBTYPE_ISLAND, SUBTYPE_SWAMP, SUBTYPE_MOUNTAIN, SUBTYPE_FOREST));
+		this_test.subtype = get_hacked_subtype(player, card, SUBTYPE_SWAMP);
+		this_test.sub2 = get_hacked_subtype(player, card, SUBTYPE_ISLAND);
+		this_test.sub3 = get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN);
+		this_test.sub4 = get_hacked_subtype(player, card, SUBTYPE_PLAINS);
+		this_test.sub5 = get_hacked_subtype(player, card, SUBTYPE_FOREST);
+		this_test.subtype_flag = F2_MULTISUBTYPE;
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_MAX_VALUE, &this_test);
+		kill_card(player, card, KILL_DESTROY );
+	}
+
+	return basic_spell(player, card, event);
+}
+
+int card_spring_of_eternal_peace(int player, int card, event_t event){
+	/* CARD_ID_SPRING_OF_ETERNAL_PEACE	4343
+	Spring of Eternal Peace	|3|G|G
+	Sorcery
+	You gain 8 life. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		gain_life(player, 8);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_taoist_mystic(int player, int card, event_t event){
+	/* CARD_ID_TAOIST_MYSTIC	4345
+	Taoist Mystic	|2|G
+	Creature - Human Mystic 2/2
+	~ can't be blocked by creatures with horsemanship. */
+
+  if (event == EVENT_BLOCK_LEGALITY && attacking_card_controller == player && attacking_card == card
+	  && check_for_special_ability(affected_card_controller, affected_card, SP_KEYWORD_HORSEMANSHIP)
+	  && !is_humiliated(player, card, AL_STATIC))
+	event_result = 1;
+
   return 0;
 }
 
-/* ManalinkEh 2022: 0x21c51b0; original cards/portal_1_2_3k.c:4580. */
-int card_counterintelligence(int player, int card, event_t event)
-{
-  /* Counterintelligence	|2|U|U
-   * Sorcery
-   * Return one or two target creatures to their owners' hands. */
-
-  target_t *target_cursor;
-  target_t *other_target_cursor;
-  card_instance_t *instance;
-  int i;
-  target_definition_t td;
-
-  if (event == EVENT_CAN_CAST)
-  {
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-    return generic_spell(player, card, EVENT_CAN_CAST, 1, &td, NULL, 1, NULL);
-  }
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      default_target_definition(player, card, &td, 2);
-      instance = get_card_instance(player, card);
-      if ((card == affected_card) && ((player == affected_card_controller &&
-                                       (generic_spell(player, card, EVENT_CAST_SPELL, 0x81, &td,
-                                                      "Select target creature to bounce.", 1, NULL),
-                                        spell_fizzled != 1))))
-      {
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 1);
-        if (can_target(&td) != 0)
-        {
-          td.allow_cancel = 2;
-          new_pick_target(&td, "Select target creature to bounce.", 1, 0x80);
-        }
-        state_untargettable(instance->targets[0].player, instance->targets[0].card, 0);
-      }
-    }
-  }
-  else if ((event == EVENT_RESOLVE_SPELL) || (event == EVENT_CAN_CHANGE_TARGET))
-  {
-    default_target_definition(player, card, &td, 2);
-    instance = get_card_instance(player, card);
-    if (event == EVENT_RESOLVE_SPELL)
-    {
-      for (i = 0; i < (unsigned int)instance->number_of_targets; ++i)
-        if (validate_target(player, card, &td, i))
-        {
-          other_target_cursor = instance->targets + i;
-          target_cursor = instance->targets + i;
-          bounce_permanent(target_cursor->player, other_target_cursor->card);
-        }
-      kill_card(player, card, KILL_DESTROY);
-      return 0;
-    }
-  }
-  else if (event == EVENT_CHANGE_TARGET)
-  {
-    default_target_definition(player, card, &td, 2);
-    get_card_instance(player, card);
-  }
-  return 0;
+static const char* with_horsemanship(int who_chooses, int player, int card, int source_player, int source_card){
+	if( in_play(player, card) &&
+		is_what(player, card, TYPE_CREATURE) &&
+		check_for_special_ability(player, card, SP_KEYWORD_HORSEMANSHIP) )
+	{
+		return NULL;
+	}
+	return "illegal target it hasn't got horsemanship.";
 }
 
-/* ManalinkEh 2022: 0x21c5460; original cards/portal_1_2_3k.c:4622. */
-int card_wu_admiral(int player, int card, event_t event)
-{
-  /* Wu Admiral	|4|U
-   * Creature - Human Soldier 3/3
-   * This creature gets +1/+1 as long as an opponent controls an Island. */
+int card_trip_wire(int player, int card, event_t event){
+	/* CARD_ID_TRIP_WIRE	4350
+	Trip Wire	|2|G
+	Sorcery
+	Destroy target creature with horsemanship. */
 
-  int result;
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
 
-  result = is_humiliated(player, card, AL_STATIC);
-  if (((result == 0) && (card == affected_card)) && (player == affected_card_controller))
-  {
-    result = get_hacked_subtype(player, card, 0x5002);
-    result = check_battlefield_for_subtype(1 - player, 1, result);
-    if ((result != 0) && ((uint32_t)(event - EVENT_POWER) < 2))
-    {
-      event_result = event_result + 1;
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c54f0; original cards/portal_1_2_3k.c:4639. */
-int card_wu_scout(int player, int card, event_t event)
-{
-  /* Wu Scout	|1|U
-   * Creature - Human Soldier Scout 1/1
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * When this creature enters, look at target opponent's hand. */
-
-  int result;
-
-  horsemanship2(player, card, event);
-  result = card_talas_explorer(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c5530; original cards/portal_1_2_3k.c:4650. */
-int card_wu_spy(int player, int card, event_t event)
-{
-  /* Wu Spy	|1|U
-   * Creature - Human Soldier Rogue 1/1
-   * When this creature enters, look at the top two cards of target player's library. Put one of them into their graveyard. */
-
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
-  test_definition_t test;
-  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
-  if (event == EVENT_ETB)
-  {
-    default_target_definition(player, card, &td, 2);
-    td.zone = TARGET_ZONE_PLAYERS;
-    td.preferred_controller = player;
-    instance = get_card_instance(player, card);
-    result = can_target(&td);
-    if (result != 0)
-    {
-      result = pick_target(&td, "TARGET_PLAYER");
-      if (result != 0)
-      {
-        default_test_definition(&test, 0xff);
-        reveal_top_cards_of_library_and_choose(player, card, instance->targets[0].player, 2, 1,
-                                               TUTOR_GRAVE, 0, TUTOR_DECK, 0, &test);
-      }
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c5640; original cards/portal_1_2_3k.c:4676. */
-int card_zhou_yu_chief_commander(int player, int card, event_t event)
-{
-  /* Zhou Yu, Chief Commander	|5|U|U
-   * Legendary Creature - Human Soldier 8/8
-   * Zhou Yu can't attack unless defending player controls an Island. */
-
-  int result;
-
-  check_legend_rule(player, card, event);
-  if (((event == EVENT_ATTACK_LEGALITY) && (card == affected_card)) &&
-      (player == affected_card_controller))
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if (result == 0)
-    {
-      result = get_hacked_subtype(player, card, 0x5002);
-      result = check_battlefield_for_subtype(1 - player, 1, result);
-      if (result != 0)
-      {
-        event_result = 1;
-      }
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c56e0; original cards/portal_1_2_3k.c:4691. */
-int card_cunning_advisor(int player, int card, event_t event)
-{
-  /* Cunning Advisor	|3|B
-   * Creature - Human Advisor 1/1
-   * |T: Target opponent discards a card. Activate only during your turn, before attackers are declared. */
-
-  card_instance_t *instance;
-  int result;
-  target_definition_t td;
-
-  if (!IS_GAA_EVENT(event))
-    return 0;
-
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  instance = get_card_instance(player, card);
-  if ((event == EVENT_RESOLVE_ACTIVATION) &&
-      (result = would_validate_arbitrary_target(&td, instance->targets[0].player, -1),
-       result != 0))
-  {
-    discard(instance->targets[0].player, 0, player);
-  }
-  result =
-      generic_activated_ability(player, card, event, 0x10410001, 0, 0, 0, 0, 0, 0, 0, &td, NULL);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c5840; original cards/portal_1_2_3k.c:4717. */
-int card_deception(int player, int card, event_t event)
-{
-  /* Deception	|2|B
-   * Sorcery
-   * Target opponent discards two cards. */
-
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 0);
-  td.zone = TARGET_ZONE_PLAYERS;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      new_multidiscard(1 - player, 2, 0, player);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x40, &td, NULL, 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c5990; original cards/portal_1_2_3k.c:4741. */
-int card_desperate_charge(int player, int card, event_t event)
-{
-  /* Desperate Charge	|2|B
-   * Sorcery
-   * Creatures you control get +2/+0 until end of turn. */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    pump_subtype_until_eot(player, card, player, -1, 2, 0, 0, 0);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c5a10; original cards/portal_1_2_3k.c:4754. */
-int card_stolen_grain(int player, int card, event_t event)
-{
-  /* Stolen Grain	|4|B|B
-   * Sorcery
-   * ~ deals 5 damage to target opponent or planeswalker. You gain 5 life. */
-
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  opponent_or_pw_target_definition(player, card, &td);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 5);
-      gain_life(player, 5);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c5b40; original cards/portal_1_2_3k.c:4778. */
-int card_stone_catapult(int player, int card, event_t event)
-{
-  /* Stone Catapult	|4|B
-   * Creature - Human Soldier 1/2
-   * |T: Destroy target tapped nonblack creature. Activate only during your turn, before attackers are declared. */
-
-  card_instance_t *instance;
-  const char *prompt;
-  int result;
-  target_definition_t td;
-
-  if (!IS_GAA_EVENT(event))
-    return 0;
-
-  default_target_definition(player, card, &td, 2);
-  td.required_state = TARGET_STATE_TAPPED;
-  td.illegal_color = get_sleighted_color_test(player, card, 2);
-  instance = get_card_instance(player, card);
-  if ((event == EVENT_RESOLVE_ACTIVATION) && (result = valid_target(&td), result != 0))
-  {
-    kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-  }
-  prompt = get_sleighted_color_text(player, card, "Select target tapped non%s creature.", 1);
-  result =
-      generic_activated_ability(player, card, event, 0x10010007, 0, 0, 0, 0, 0, 0, 0, &td, prompt);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c5cd0; original cards/portal_1_2_3k.c:4805. */
-int card_burning_fields(int player, int card, event_t event)
-{
-  /* Burning Fields	|4|R
-   * Sorcery
-   * ~ deals 5 damage to target opponent or planeswalker. */
-
-  target_definition_t td;
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  opponent_or_pw_target_definition(player, card, &td);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      damage_target0(player, card, 5);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, &td, "TARGET_OPPONENT_OR_PLANESWALKER", 1, NULL);
-}
-
-/* ManalinkEh 2022: 0x21c5de0; original cards/portal_1_2_3k.c:4828. */
-int card_desert_sandstorm(int player, int card, event_t event)
-{
-  /* Desert Sandstorm	|2|R
-   * Sorcery
-   * ~ deals 1 damage to each creature. */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    new_damage_all(player, card, 2, 1, 1, NULL);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c5e60; original cards/portal_1_2_3k.c:4841. */
-int card_yuan_shao_the_indecicive(int player, int card, event_t event)
-{
-  /* Yuan Shao, the Indecisive	|4|R
-   * Legendary Creature - Human Soldier 2/3
-   * Horsemanship (This creature can't be blocked except by creatures with horsemanship.)
-   * Each creature you control can't be blocked by more than one creature. */
-
-  int result;
-
-  check_legend_rule(player, card, event);
-  horsemanship2(player, card, event);
-  if (event == EVENT_ABILITIES)
-  {
-    result = is_humiliated(player, card, AL_STATIC);
-    if ((result == 0) && (affected_card_controller == player))
-    {
-      maxblockers_1(player, affected_card, EVENT_ABILITIES);
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c5ef0; original cards/portal_1_2_3k.c:4859. */
-int card_yuan_shaos_infantry(int player, int card, event_t event)
-{
-  /* Yuan Shao's Infantry	|3|R
-   * Creature - Human Soldier 2/2
-   * Whenever this creature attacks alone, this creature can't be blocked this combat. */
-
-  int leg;
-  card_instance_t *instance;
-
-  dat_ability(player, card, event, DAT_ATTACKS_ALONE | DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-  if (event == EVENT_DAT_ABILITY)
-  {
-
-    leg = pump_ability_until_eot(player, card, player, card, 0, 0, 0, 0x10);
-    if (leg != -1)
-    {
-
-      instance = get_card_instance(player, leg);
-      instance->targets[3].player = 0x40;
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21c5f90; original cards/portal_1_2_3k.c:4882. */
-int card_spoils_of_victory(int player, int card, event_t event)
-{
-  /* Spoils of Victory	|2|G
-   * Sorcery
-   * Search your library for a Plains, Island, Swamp, Mountain, or Forest card and put that card onto the battlefield. Then shuffle. */
-
-  int result;
-  const char *msg;
-  test_definition_t this_test;
-
-  if (event == EVENT_CAST_SPELL)
-  {
-    if ((card == affected_card) && (player == affected_card_controller))
-    {
-      result = get_total_available_lands(player);
-      if (1 < result - 4U)
-      {
-        ai_modifier = ai_modifier + 0x30;
-      }
-    }
-  }
-  else if (event == EVENT_RESOLVE_SPELL)
-  {
-    msg = get_hacked_land_text(player, card, "Select %a, %s, %s, %s, or %s card.", 0x5007, 0x5002,
-                               0x5009, 0x5006, 0x5001);
-    new_default_test_definition(&this_test, 1, msg);
-    this_test.subtype = get_hacked_subtype(player, card, 0x5009);
-    this_test.sub2 = get_hacked_subtype(player, card, 0x5002);
-    this_test.sub3 = get_hacked_subtype(player, card, 0x5006);
-    this_test.sub4 = get_hacked_subtype(player, card, 0x5007);
-    this_test.sub5 = get_hacked_subtype(player, card, 0x5001);
-    this_test.subtype_flag = 3;
-    new_global_tutor(player, player, 1, 5, 0, 1, &this_test);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c6130; original cards/portal_1_2_3k.c:4912. */
-int card_spring_of_eternal_peace(int player, int card, event_t event)
-{
-  /* Spring of Eternal Peace	|3|G|G
-   * Sorcery
-   * You gain 8 life. */
-
-  int result;
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    gain_life(player, 8);
-    kill_card(player, card, KILL_DESTROY);
-  }
-  result = basic_spell(player, card, event);
-  return result;
-}
-
-/* ManalinkEh 2022: 0x21c6190; original cards/portal_1_2_3k.c:4925. */
-int card_taoist_mystic(int player, int card, event_t event)
-{
-  /* Taoist Mystic	|2|G
-   * Creature - Human Mystic 2/2
-   * This creature can't be blocked by creatures with horsemanship. */
-
-  int result;
-
-  if (((event == EVENT_BLOCK_LEGALITY) && (attacking_card_controller == player)) &&
-      (attacking_card == card))
-  {
-    result = check_for_special_ability(affected_card_controller, affected_card, 0x40000000);
-    if (result != 0)
-    {
-      result = is_humiliated(player, card, AL_STATIC);
-      if (result == 0)
-      {
-        event_result = 1;
-      }
-    }
-  }
-  return 0;
-}
-
-/* ManalinkEh 2022: 0x21b8ea0; original cards/portal_1_2_3k.c:4939. */
-static char *with_horsemanship(int who_chooses, int player, int card)
-{
-  card_instance_t *instance;
-  int result;
-
-  instance = in_play(player, card);
-  if (((instance != NULL) && (result = is_what(player, card, 2), result != 0)) &&
-      (result = check_for_special_ability(player, card, 0x40000000), result != 0))
-  {
-    return NULL;
-  }
-  return "illegal target it hasn\'t got horsemanship.";
-}
-
-/* ManalinkEh 2022: 0x21c6210; original cards/portal_1_2_3k.c:4949. */
-int card_trip_wire(int player, int card, event_t event)
-{
-  /* Trip Wire	|2|G
-   * Sorcery
-   * Destroy target creature with horsemanship. */
-
-  card_instance_t *instance;
-  target_definition_t td;
-
-  if (!IS_GS_EVENT(player, card, event))
-  {
-    return 0;
-  }
-  default_target_definition(player, card, &td, 2);
-  td.preferred_controller = 1 - player;
-  td.extra = (intptr_t)with_horsemanship;
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+  td.extra = target_predicate_extra(with_horsemanship);
   td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-  instance = get_card_instance(player, card);
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(&td))
-    {
-      kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 0x81, &td,
-                         "Select target creature with horsemanship.", 1, NULL);
+	td.preferred_controller = 1-player;
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target creature with horsemanship.", 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x21c63a0; original cards/portal_1_2_3k.c:4977. */
-int card_zuo_ci_the_mocking_sage(int player, int card, event_t event)
-{
-  /* Zuo Ci, the Mocking Sage	|1|G|G
-   * Legendary Creature - Human Advisor 1/2
-   * Hexproof (This creature can't be the target of spells or abilities your opponents control.)
-   * Zuo Ci can't be blocked by creatures with horsemanship. */
+int card_zuo_ci_the_mocking_sage(int player, int card, event_t event){
+	/* CARD_ID_ZUO_CI_THE_MOCKING_SAGE	4359
+	Zuo Ci, the Mocking Sage	|1|G|G
+	Legendary Creature - Human Advisor 1/2
+	Hexproof (This creature can't be the target of spells or abilities your opponents control.)
+	~ can't be blocked by creatures with horsemanship. */
 
-  int result;
-
-  check_legend_rule(player, card, event);
-  hexproof(player, card, event);
-  result = card_taoist_mystic(player, card, event);
-  return result;
+	check_legend_rule(player, card, event);
+	hexproof(player, card, event);
+	return card_taoist_mystic(player, card, event);
 }
+

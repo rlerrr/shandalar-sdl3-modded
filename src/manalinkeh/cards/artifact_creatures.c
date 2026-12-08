@@ -8,7 +8,7 @@ int card_sundering_titan(int player, int card, event_t event){
 
     card_instance_t *instance = get_card_instance(player, card);
 
-    if( (comes_into_play(player, card, event) > 0 || leaves_play(player, card, event, RESOLVE_TRIGGER_MANDATORY, 1)) ){
+    if( (comes_into_play(player, card, event) > 0 || leaves_play(player, card, event)) ){
 		instance->number_of_targets = 0;
 
         // target each land

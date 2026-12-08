@@ -39,8 +39,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
         "symbol": "card_deathlace",
-        "line": 1621,
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 1809
       }
     },
     "Lifelace": {
@@ -81,8 +80,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
         "symbol": "card_lifelace",
-        "line": 4217,
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 3978
       }
     },
     "Purelace": {
@@ -123,8 +121,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
         "symbol": "card_purelace",
-        "line": 5495,
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 5341
       }
     },
     "Thoughtlace": {
@@ -165,8 +162,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/unlimited.c",
         "symbol": "card_thoughtlace",
-        "line": 6667,
-        "sha256": "b34b0614a1cdd978fbcf606165da0fe163743cd884d34d3c4659bc58b29e1f7a"
+        "line": 6475
       }
     }
   },

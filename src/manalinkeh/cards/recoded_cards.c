@@ -65,7 +65,7 @@ int card_triskelion2(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		add_1_1_counters(player, card, player, card, 3);
+		add_1_1_counters(player, card, 3);
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -146,7 +146,7 @@ int card_tetravus2(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		add_1_1_counters(player, card, player, card, 3);
+		add_1_1_counters(player, card, 3);
 		int ids = internal_rand(100);
 		instance->targets[8].player = ids;
 	}
@@ -214,7 +214,7 @@ int card_tetravus2(int player, int card, event_t event){
 							if( in_play(i, count) && get_id(i, count) == CARD_ID_TETRAVITE ){
 								if( instance->targets[8].player == get_special_infos(i, count) ){
 									kill_card(i, count, KILL_SACRIFICE);
-									add_1_1_counter(player, card, player, card);
+									add_1_1_counter(player, card);
 								}
 							}
 							count++;
@@ -228,7 +228,7 @@ int card_tetravus2(int player, int card, event_t event){
 							if( get_id(instance->targets[0].player, instance->targets[0].card) == get_id_by_name("Tetravite") ){
 								if( instance->targets[8].player == get_special_infos(instance->targets[0].player,instance->targets[0].card) ){
 									kill_card(instance->targets[0].player,instance->targets[0].card, KILL_SACRIFICE);
-									add_1_1_counter(player, card, player, card);
+									add_1_1_counter(player, card);
 									tetravites--;
 								}	
 
@@ -254,7 +254,7 @@ int card_slith_predator(int player, int card, event_t event){
    * Whenever ~ deals combat damage to a player, put a +1/+1 counter on it. */
 
     if( has_combat_damage_been_inflicted_to_a_player(player, card, event) ){
-        add_1_1_counter(player, card, player, card);
+        add_1_1_counter(player, card);
     }
 
     return 0;
@@ -280,7 +280,7 @@ int card_slith_bloodletter(int player, int card, event_t event){
    * |1|B: Regenerate ~. */
 
     if( has_combat_damage_been_inflicted_to_a_player(player, card, event) ){
-        add_1_1_counter(player, card, player, card);
+        add_1_1_counter(player, card);
     }
 
     return regeneration(player, card, event, 1, 1, 0, 0, 0, 0);
@@ -681,7 +681,7 @@ int card_rock_hydra(int player, int card, event_t event){
 		instance->info_slot = x_value;
 	}
 	else if( event == EVENT_RESOLVE_SPELL ){
-			 add_1_1_counters(player, card, player, card, instance->info_slot);
+			 add_1_1_counters(player, card, instance->info_slot);
  			 instance->info_slot = 0;
 	}
 	else{
@@ -1007,10 +1007,10 @@ int card_ashnods_trasmogrant(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_ashnods_trasmogrant_exe(player, card, event);
 		card_instance_t *target = get_card_instance( instance->targets[0].player, instance->targets[0].card );
-		target->counters_byte--;
+		target->counters--;
 		target->counter_power--;
 		target->counter_toughness--;
-		add_1_1_counter(instance->targets[0].player, instance->targets[0].card, instance->targets[0].player, instance->targets[0].card);
+		add_1_1_counter(instance->targets[0].player, instance->targets[0].card);
 	}
 	else{
 		return card_ashnods_trasmogrant_exe(player, card, event);
@@ -1492,7 +1492,7 @@ void add_oc_counters(int player, int card, int howmany){
 
     int i;
     for( i = 0; i < howmany; i++){
-           instance->counters_byte++;
+           instance->counters++;
            instance->counter_toughness--;
     }
 	play_sound_effect(WAV_COUNTER);
@@ -2754,7 +2754,7 @@ int card_goblin_shrine(int player, int card, event_t event){
 		if( get_id(instance->targets[0].player, instance->targets[0].card) == CARD_ID_MOUNTAIN ){
 			boost_creature_type(player, card, event, SUBTYPE_GOBLIN, 1, 0, 0, BCT_INCLUDE_SELF);
 		}
-		if( leaves_play(player, card, event, RESOLVE_TRIGGER_MANDATORY, 1) ){
+		if( leaves_play(player, card, event) ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
 			this_test.subtype = SUBTYPE_GOBLIN;
@@ -2814,11 +2814,11 @@ int card_animate_dead(int player, int card, event_t event){
 	if( in_play(player, card) && instance->damage_target_player != -1 ){
 		modify_pt_and_abilities(instance->damage_target_player, instance->damage_target_card, event, -1, 0, 0);
 
-		if( leaves_play(player, card, event, RESOLVE_TRIGGER_MANDATORY, 1) ){
+		if( leaves_play(player, card, event) ){
 			kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
 		}
 		
-		if( leaves_play(instance->damage_target_player, instance->damage_target_card, event, RESOLVE_TRIGGER_MANDATORY, 1) ){
+		if( leaves_play(instance->damage_target_player, instance->damage_target_card, event) ){
 			kill_card(player, card, KILL_SACRIFICE);
 		}
 	}
@@ -2872,7 +2872,7 @@ int card_whirlwind_derwish(int player, int card, event_t event){
 		instance->targets[1].player = 66;
     }
 	if( instance->targets[1].player == 66 && eot_trigger(player, card, event) ){
-		add_1_1_counter(player, card, player, card);
+		add_1_1_counter(player, card);
 		instance->targets[1].player = 0;
     }
 
@@ -3173,7 +3173,7 @@ int card_power_artifact(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if( in_play(player, card) && instance->targets[0].player != -1 ){
-		if( leaves_play(player, card, event, RESOLVE_TRIGGER_MANDATORY, 1) ){
+		if( leaves_play(player, card, event) ){
 			remove_cost_mod_for_activated_abilities(instance->targets[0].player, instance->targets[0].card, 2, 0);
 		}
 	}

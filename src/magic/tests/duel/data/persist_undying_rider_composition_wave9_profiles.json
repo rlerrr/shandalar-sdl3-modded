@@ -56,7 +56,6 @@
           "callback": "card_antler_skulkin",
           "path": "src/manalinkeh/cards/eventide.c",
           "line": 296,
-          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
           "callback_sha256": "e9885a9294150f49f1a9611054b88e4db7d214a4128c1d649aa5e789ad52926b",
           "body": "int card_antler_skulkin(int player, int card, event_t event){\n/* CARD_ID_ANTLER_SKULKIN\t9733\nAntler Skulkin\t|5\nArtifact Creature - Scarecrow 3/3\n|2: Target |Swhite creature gains persist until end of turn.\n(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE );\n\ttd.required_color = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tif( valid_target(&td) ){\n\t\t\tcreate_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &persist_granted,\n\t\t\t\t\t\t\t\t\t\t\tinstance->targets[0].player, instance->targets[0].card);\n\t\t}\n\t}\n\n\treturn generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_X(2), 0, &td, \"Select target white creature.\");\n}",
           "actual_primary_stub": false,
@@ -76,8 +75,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 15438,
-          "row": "  { 0, \"Antler Skulkin\", 9733, 66, -1, 1, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_antler_skulkin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 490: Antler Skulkin */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Antler Skulkin\", 9733, 66, -1, 1, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_antler_skulkin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 490: Antler Skulkin */"
         },
         "plan": {
           "mechanism": "2_any_white_creature_persist_grant",
@@ -159,7 +157,6 @@
           "callback": "card_cauldron_haze",
           "path": "src/manalinkeh/cards/eventide.c",
           "line": 790,
-          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
           "callback_sha256": "99500345f6d96d322c1c70e3a933d5be9c466281e93da7a5c3cf6915f7f7e443",
           "body": "int card_cauldron_haze(int player, int card, event_t event){\n  /* Cauldron Haze |1|{W/B}\n   * Instant\n   * Choose any number of target creatures. Each of those creatures gains persist until end of turn.\n   * \t(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tmodify_cost_for_hybrid_spells(player, card, event, 0);\n\n\tif( ! IS_GS_EVENT(player, card, event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_CAN_CAST ){\n\t\treturn generic_spell(player, card, event, GS_CAN_TARGET, &td, \"TARGET_CREATURE\", 1, NULL);\n\t}\n\n\tif( event == EVENT_CAST_SPELL && affect_me(player, card) ){\n\t\tint total = instance->number_of_targets = 0;\n\t\tif( hybrid_casting(player, card, 0) ){\n\t\t\twhile( can_target(&td) ){\n\t\t\t\t\tif( select_target(player, card, &td, \"Select target creature.\", &(instance->targets[total])) ){\n\t\t\t\t\t\tstate_untargettable(instance->targets[total].player, instance->targets[total].card, 1);\n\t\t\t\t\t\ttotal++;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t}\n\t\t\tint i;\n\t\t\tfor(i=0; i<instance->number_of_targets; i++){\n\t\t\t\tstate_untargettable(instance->targets[i].player, instance->targets[i].card, 0);\n\t\t\t}\n\t\t\tif( instance->number_of_targets < 1 ){\n\t\t\t\tspell_fizzled = 1;\n\t\t\t}\n\t\t}\n\t\telse{\n\t\t\tspell_fizzled = 1;\n\t\t}\n\t}\n\n\tif( event == EVENT_RESOLVE_SPELL ){\n\t\tint i;\n\t\tfor(i=0; i<instance->number_of_targets; i++){\n\t\t\tif( validate_target(player, card, &td, i) ){\n\t\t\t\tcreate_targetted_legacy_effect(player, card, &persist_granted, instance->targets[i].player, instance->targets[i].card);\n\t\t\t}\n\t\t}\n\t\tkill_card(player, card, KILL_DESTROY);\n\t}\n\n\treturn 0;\n}",
           "actual_primary_stub": false,
@@ -179,8 +176,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 16505,
-          "row": "  { 0, \"Cauldron Haze\", 9750, 16, -1, 34, { 1, 1, 1 }, 0, 0, 1, 0, manalinkeh_card_cauldron_haze, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 1557: Cauldron Haze */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Cauldron Haze\", 9750, 16, -1, 34, { 1, 1, 1 }, 0, 0, 1, 0, manalinkeh_card_cauldron_haze, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 1557: Cauldron Haze */"
         },
         "plan": {
           "mechanism": "hybrid_any_number_creature_persist_spell",
@@ -251,7 +247,6 @@
           "callback": "card_cauldron_of_souls",
           "path": "src/manalinkeh/cards/shadowmoor.c",
           "line": 1001,
-          "source_sha256": "6b55c26d224d24a132ca3f36c7ab987df4cc212ccc0dd2d4132e905207b4628d",
           "callback_sha256": "6b6a7dde1ea0a2bad8a8eeac6531f443c7c634eb72e180e317dee18041ab1b85",
           "body": "int card_cauldron_of_souls(int player, int card, event_t event){\n/* CARD_ID_CAULDRON_OF_SOULS\t9492\nCauldron of Souls\t|5\nArtifact\n|T: Choose any number of target creatures. Each of those creatures gains persist until end of turn.\n(When it dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tdefault_target_definition(player, card, &td, TYPE_CREATURE);\n\ttd.preferred_controller = player;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_CAN_ACTIVATE ){\n\t\treturn generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);\n\t}\n\n\tif(event == EVENT_ACTIVATE ){\n\t\tif( charge_mana_for_activated_ability(player, card, MANACOST0) ){\n\t\t\tint total = 0;\n\t\t\twhile( can_target(&td) ){\n\t\t\t\t\tif( select_target(player, card, &td, \"Select target Creature.\", &(instance->targets[total])) ){\n\t\t\t\t\t\tstate_untargettable(instance->targets[total].player, instance->targets[total].card, 1);\n\t\t\t\t\t\ttotal++;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t}\n\t\t\tint i;\n\t\t\tfor(i=0; i<total; i++){\n\t\t\t\tstate_untargettable(instance->targets[i].player, instance->targets[i].card, 0);\n\t\t\t}\n\t\t\tif( total > 0 ){\n\t\t\t\ttap_card(player, card);\n\t\t\t\tinstance->info_slot = total;\n\t\t\t}\n\t\t\telse{\n\t\t\t\tspell_fizzled = 1;\n\t\t\t}\n\t\t}\n\t}\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tint i;\n\t\tfor(i=0; i<instance->info_slot; i++){\n\t\t\tif( validate_target(player, card, &td, i) ){\n\t\t\t\tcreate_targetted_legacy_effect(instance->parent_controller, instance->parent_card, &persist_granted,\n\t\t\t\t\t\t\t\t\t\t\t\tinstance->targets[i].player, instance->targets[i].card);\n\t\t\t}\n\t\t}\n\t}\n\n\treturn 0;\n}",
           "actual_primary_stub": false,
@@ -271,8 +266,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 16506,
-          "row": "  { 0, \"Cauldron of Souls\", 9492, 64, -1, 1, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_cauldron_of_souls, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 1558: Cauldron of Souls */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Cauldron of Souls\", 9492, 64, -1, 1, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_cauldron_of_souls, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 1558: Cauldron of Souls */"
         },
         "plan": {
           "mechanism": "tap_any_number_creature_persist_artifact",
@@ -362,7 +356,6 @@
           "callback": "card_glen_elendra_archmage",
           "path": "src/manalinkeh/cards/eventide.c",
           "line": 2073,
-          "source_sha256": "45b1c5e0026fa40c4675e652863a420310dc93747f39815ab061b2f648daed1e",
           "callback_sha256": "ec8ac6e1edbd7056ec738833e5485497e27c3b0862475546d981630efc508424",
           "body": "int card_glen_elendra_archmage(int player, int card, event_t event){\n/* CARD_ID_GLEN_ELENDRA_ARCHMAGE\t9793\nGlen Elendra Archmage\t|3|U\nCreature - Faerie Wizard 2/2\nFlying\n|U, Sacrifice ~: Counter target noncreature spell.\nPersist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tpersist(player, card, event);\n\n\tif( ! IS_GAA_EVENT(event) ){\n\t\treturn 0;\n\t}\n\n\ttarget_definition_t td;\n\tcounterspell_target_definition(player, card, &td, TYPE_ANY);\n\ttd.illegal_type = TYPE_CREATURE;\n\n\tcard_instance_t *instance = get_card_instance(player, card);\n\n\tif( event == EVENT_RESOLVE_ACTIVATION ){\n\t\tif( counterspell_validate(player, card, NULL, 0) ){\n\t\t\treal_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);\n\t\t}\n\t}\n\n\treturn generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_SPELL_ON_STACK, MANACOST_U(1), 0, &td, NULL);\n}",
           "actual_primary_stub": false,
@@ -382,8 +375,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 18870,
-          "row": "  { 0, \"Glen Elendra Archmage\", 9793, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_glen_elendra_archmage, 0x00000020u, 0x00004002u, 0, 248, 0, 0, 0 }, /* 3922: Glen Elendra Archmage */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Glen Elendra Archmage\", 9793, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_glen_elendra_archmage, 0x00000020u, 0x00004002u, 0, 248, 0, 0, 0 }, /* 3922: Glen Elendra Archmage */"
         },
         "plan": {
           "mechanism": "flying_sacrifice_noncreature_spell_counter_and_persist",
@@ -471,7 +463,6 @@
           "callback": "card_river_kelpie",
           "path": "src/manalinkeh/cards/shadowmoor.c",
           "line": 5376,
-          "source_sha256": "6b55c26d224d24a132ca3f36c7ab987df4cc212ccc0dd2d4132e905207b4628d",
           "callback_sha256": "91622b8c8569ca8de0f7ac9e9728a34df6f163c833eb0df68ed72724bb7fa24e",
           "body": "int card_river_kelpie(int player, int card, event_t event){\n  /* River Kelpie |3|U|U\n   * \t  Creature - Beast 3/3\n   * \t  Whenever River Kelpie or another permanent enters the battlefield from a graveyard, draw a card.\n   * \t  Whenever a player casts a spell from a graveyard, draw a card.\n   * \t  Persist (When this creature dies, if it had no -1/-1 counters on it, return it to the battlefield under its owner's control with a -1/-1 counter on it.) */\n\n\tpersist(player, card, event);\n\n\tif( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){\n\t\tif( check_special_flags3(trigger_cause_controller, trigger_cause, SF3_REANIMATED) ){\n\t\t\ttest_definition_t test;\n\t\t\tdefault_test_definition(&test, TYPE_PERMANENT);\n\t\t\tetb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);\n\t\t}\n\t}\n\n\tif( event == EVENT_ETB_ABILITY ){\n\t\tdraw_a_card(player);\n\t}\n\n\tif( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){\n\t\tif( check_special_flags(trigger_cause_controller, trigger_cause, SF_PLAYED_FROM_GRAVE) ){\n\t\t\tsp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);\n\t\t}\n\t}\n\n\tif (event == EVENT_SPA){ draw_a_card(player); }\n\treturn 0;\n}",
           "actual_primary_stub": false,
@@ -491,8 +482,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 22963,
-          "row": "  { 0, \"River Kelpie\", 9652, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_river_kelpie, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 2 }, /* 8015: River Kelpie */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"River Kelpie\", 9652, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_river_kelpie, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 2 }, /* 8015: River Kelpie */"
         },
         "plan": {
           "mechanism": "persist_any_grave_permanent_entry_and_any_grave_cast_draw",
@@ -580,7 +570,6 @@
           "callback": "card_flayer_of_the_hatebound",
           "path": "src/manalinkeh/cards/dark_ascension.c",
           "line": 2631,
-          "source_sha256": "1b8d1b8f814d74d36ed900f77d19ab9048a234c1e31cb26b74dd69c5170e4242",
           "callback_sha256": "92452f0340a44fa9205148f06df8c27244113c02fe0b100bb8b9e753f7349439",
           "body": "int card_flayer_of_the_hatebound(int player, int card, event_t event){\n\t/* Flayer of the Hatebound\t|5|R\t0x200d5cc\n\t * Creature - Devil 4/2\n\t * Undying\n\t * Whenever ~ or another creature enters the battlefield from your graveyard, that creature deals damage equal to its power to any target. */\n\tif( trigger_condition == TRIGGER_COMES_INTO_PLAY && in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){\n\t\tif( check_special_flags3(trigger_cause_controller, trigger_cause, SF3_REANIMATED) &&\n\t\t\tget_owner(trigger_cause_controller, trigger_cause) == player )\n\t\t{\n\t\t\tetb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, NULL, player, card);\n\t\t}\n\t}\n\n\tif( event == EVENT_ETB_ABILITY ){\n\t\tget_card_instance(trigger_cause_controller, trigger_cause)->regen_status |= KEYWORD_RECALC_POWER|KEYWORD_RECALC_TOUGHNESS;\n\t\tpandemonium_effect(trigger_cause_controller, trigger_cause);\n\t}\n\n\treturn undying(player, card, event);\n}",
           "actual_primary_stub": false,
@@ -600,8 +589,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 18442,
-          "row": "  { 0, \"Flayer of the Hatebound\", 12183, 2, -1, 16, { 1, 5, 0 }, 4, 2, 0, 0, manalinkeh_card_flayer_of_the_hatebound, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 2 }, /* 3494: Flayer of the Hatebound */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Flayer of the Hatebound\", 12183, 2, -1, 16, { 1, 5, 0 }, 4, 2, 0, 0, manalinkeh_card_flayer_of_the_hatebound, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 2 }, /* 3494: Flayer of the Hatebound */"
         },
         "plan": {
           "mechanism": "undying_own_grave_creature_entry_power_damage",
@@ -688,7 +676,6 @@
           "callback": "card_mikaeus_the_unhallowed",
           "path": "src/manalinkeh/cards/dark_ascension.c",
           "line": 1979,
-          "source_sha256": "1b8d1b8f814d74d36ed900f77d19ab9048a234c1e31cb26b74dd69c5170e4242",
           "callback_sha256": "7d3112d7a7700a62ed4aad6d123eca2e021661b5066bced08bb8d9b8789dd7ca",
           "body": "int card_mikaeus_the_unhallowed(int player, int card, event_t event)\n{\n  /* Mikaeus, the Unhallowed\t|3|B|B|B\n   * Legendary Creature - Zombie Cleric 5/5\n   * Intimidate (This creature can't be blocked except by artifact creatures and/or creatures that share a color with it.)\n   * Whenever a Human deals damage to you, destroy it.\n   * Other non-Human creatures you control get +1/+1 and have undying. (When a creature with undying dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.) */\n\n  card_instance_t *instance;\n  int card_00;\n  card_instance_t *damage_or_candidate;\n  int legacy_or_target_index;\n  int target_player_or_result;\n  card_instance_t *source_or_legacy;\n  check_legend_rule(player, card, event);\n  intimidate(player, card, event);\n  if (((event == EVENT_STATIC_EFFECTS) && (card == affected_card)) &&\n      (player == affected_card_controller))\n  {\n    bool legacy_found = false;\n    if (0 < active_cards_count[player])\n    {\n      legacy_or_target_index = 0;\n      do\n      {\n        damage_or_candidate = in_play(player, legacy_or_target_index);\n        if ((((damage_or_candidate != NULL) &&\n              (target_player_or_result = is_what(player, legacy_or_target_index, 0x80),\n               target_player_or_result != 0)) &&\n             (damage_or_candidate = get_card_instance(player, legacy_or_target_index),\n              damage_or_candidate->info_slot_fn == mikaeus_the_unhallowed_effect)) &&\n            (((damage_or_candidate->damage_target_player == player &&\n               (damage_or_candidate->damage_target_card == card)) ||\n              ((damage_or_candidate->targets[0].player == player &&\n                (damage_or_candidate->targets[0].card == card))))))\n        {\n          legacy_found = true;\n          break;\n        }\n        legacy_or_target_index = legacy_or_target_index + 1;\n      } while (legacy_or_target_index < active_cards_count[player]);\n    }\n    if (!legacy_found)\n    {\n      legacy_or_target_index =\n          create_targetted_legacy_effect(player, card, mikaeus_the_unhallowed_effect, player, card);\n      instance = get_card_instance(player, legacy_or_target_index);\n      instance->targets[0].player = player;\n      instance->targets[0].card = card;\n      instance->number_of_targets = '\\x01';\n      add_status(player, legacy_or_target_index, 0x10000);\n    }\n  }\n  damage_or_candidate = in_play(player, card);\n  if ((damage_or_candidate != NULL) &&\n      (legacy_or_target_index = is_humiliated(player, card, AL_TRIG), legacy_or_target_index == 0))\n  {\n\n    if (((event == EVENT_DEAL_DAMAGE) &&\n         ((((damage_or_candidate = get_card_instance(affected_card_controller, affected_card),\n             damage_or_candidate->internal_card_id == damage_card &&\n                 (damage_or_candidate->damage_target_card == -1)) &&\n            (damage_or_candidate->damage_target_player == player)) &&\n           ((legacy_or_target_index = damage_is_to_planeswalker(damage_or_candidate),\n             legacy_or_target_index == 0 &&\n                 (legacy_or_target_index =\n                      has_subtype((int)damage_or_candidate->damage_source_player,\n                                  damage_or_candidate->damage_source_card, SUBTYPE_HUMAN),\n                  legacy_or_target_index != 0)))))) &&\n        ((0 < damage_or_candidate->info_slot ||\n          (source_or_legacy = get_card_instance((int)damage_or_candidate->damage_source_player,\n                                                damage_or_candidate->damage_source_card),\n           source_or_legacy->targets[0x10].player == 1))))\n    {\n      source_or_legacy = get_card_instance(player, card);\n      if (source_or_legacy->info_slot < 0)\n      {\n        source_or_legacy->info_slot = 0;\n      }\n      legacy_or_target_index = source_or_legacy->info_slot;\n      source_or_legacy->targets[legacy_or_target_index].player =\n          (int)damage_or_candidate->damage_source_player;\n      source_or_legacy->targets[legacy_or_target_index].card =\n          damage_or_candidate->damage_source_card;\n      source_or_legacy->info_slot = legacy_or_target_index + 1;\n    }\n    instance = get_card_instance(player, card);\n    if (((0 < instance->info_slot) && (trigger_condition == TRIGGER_DEAL_DAMAGE)) &&\n        ((card == affected_card &&\n          ((player == affected_card_controller && (reason_for_trigger_controller == player))))))\n    {\n      if (event == EVENT_TRIGGER)\n      {\n        event_result = event_result | 2;\n      }\n      else if (event == EVENT_RESOLVE_TRIGGER)\n      {\n        instance = get_card_instance(player, card);\n        if (0 < instance->info_slot)\n        {\n          legacy_or_target_index = 0;\n          do\n          {\n            target_player_or_result = instance->targets[legacy_or_target_index].player;\n            if (((target_player_or_result != -1) &&\n                 (card_00 = instance->targets[legacy_or_target_index].card, card_00 != -1)) &&\n                (source_or_legacy = in_play(target_player_or_result, card_00),\n                 source_or_legacy != NULL))\n            {\n              kill_card(instance->targets[legacy_or_target_index].player,\n                        instance->targets[legacy_or_target_index].card, KILL_DESTROY);\n            }\n            legacy_or_target_index = legacy_or_target_index + 1;\n          } while (legacy_or_target_index < instance->info_slot);\n        }\n        instance->info_slot = 0;\n      }\n    }\n  }\n  instance = in_play(player, card);\n  if (((instance != NULL) && (legacy_or_target_index = is_humiliated(player, card, AL_STATIC),\n                              legacy_or_target_index == 0)) &&\n      (((((uint32_t)(event - EVENT_POWER) < 2 &&\n          ((affected_card_controller == player && (card != affected_card)))) &&\n         (legacy_or_target_index = is_what(player, affected_card, 2),\n          legacy_or_target_index != 0)) &&\n        (legacy_or_target_index =\n             has_subtype(affected_card_controller, affected_card, SUBTYPE_HUMAN),\n         legacy_or_target_index == 0))))\n  {\n    event_result = event_result + 1;\n  }\n  return 0;\n}",
           "actual_primary_stub": false,
@@ -708,8 +695,7 @@
         "native_characteristic_evidence": {
           "path": "src/magic/src/carddata.c",
           "line": 21058,
-          "row": "  { 0, \"Mikaeus, the Unhallowed\", 12232, 2, 14, 2, { 3, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_mikaeus_the_unhallowed, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 3 }, /* 6110: Mikaeus, the Unhallowed */",
-          "source_sha256": "d239c6f2c726a0adaf6b06f74ae2201fca26801cf5f66fd7fa53302ee7a51831"
+          "row": "  { 0, \"Mikaeus, the Unhallowed\", 12232, 2, 14, 2, { 3, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_mikaeus_the_unhallowed, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 3 }, /* 6110: Mikaeus, the Unhallowed */"
         },
         "plan": {
           "mechanism": "intimidate_human_damage_destroy_nonhuman_static_undying_grant",

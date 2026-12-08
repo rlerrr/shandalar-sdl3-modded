@@ -29,9 +29,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legions.c",
-        "sha256": "fa7d6520bc194c56378d1cf1d602aa5db9e9e559685c150bf6ed0b4f72c50ae0",
         "symbol": "card_root_sliver",
-        "line": 1732
+        "line": 1659
       }
     },
     "Spellbreaker Behemoth": {
@@ -65,9 +64,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/alara_reborn.c",
-        "sha256": "90988cb3ae76ec5d8d7bb534bb25c2427cb963a12008dad3cdab8fce533058e4",
         "symbol": "card_spellbreaker_behemoth",
-        "line": 2820
+        "line": 2757
       }
     },
     "Surrak Dragonclaw": {
@@ -105,9 +103,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/khans_of_tarkir.c",
-        "sha256": "5029c2f100745690cc2b99df89484e2be27def5f7112a410226f1fb893b36067",
         "symbol": "card_surrak_dragonclaw",
-        "line": 5622
+        "line": 5451
       }
     },
     "Sphinx of the Final Word": {
@@ -142,9 +139,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/oath_of_the_gatewatch.c",
-        "sha256": "d7162fe5255c93d95fdd8315015ab524fe8a94ae08bcb9717416d8884c38058f",
         "symbol": "card_sphinx_of_the_final_word",
-        "line": 2390
+        "line": 2284
       }
     },
     "Prowling Serpopard": {
@@ -176,9 +172,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/amonkhet.c",
-        "sha256": "87ee1fc74e5ccb9ad48c8181dd33e036ca412b97227a47db5528d7d0d703d15c",
         "symbol": "card_prowling_serpopard",
-        "line": 4964
+        "line": 3659
       }
     }
   },

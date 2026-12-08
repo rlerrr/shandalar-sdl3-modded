@@ -30,8 +30,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/prophecy.c",
         "symbol": "card_well_of_discovery",
-        "line": 1583,
-        "sha256": "e47e6aa67b4c2d7b8ab3c8f017fde322a499bc2a29d3c64d305e6cf0a9a66f9e"
+        "line": 1559
       }
     },
     "Well of Life": {
@@ -63,8 +62,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/prophecy.c",
         "symbol": "card_well_of_life",
-        "line": 1601,
-        "sha256": "e47e6aa67b4c2d7b8ab3c8f017fde322a499bc2a29d3c64d305e6cf0a9a66f9e"
+        "line": 1578
       }
     },
     "Nim Abomination": {
@@ -102,8 +100,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/darksteel.c",
         "symbol": "card_nim_abomination",
-        "line": 1986,
-        "sha256": "a5ead494687917cd828697821a9072c59133af428403aac05974a25dff71c75e"
+        "line": 1982
       }
     },
     "Merrow Commerce": {
@@ -139,8 +136,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
         "symbol": "card_merrow_commerce",
-        "line": 4697,
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd"
+        "line": 4362
       }
     },
     "Throne of the God-Pharaoh": {
@@ -172,8 +168,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/amonkhet.c",
         "symbol": "card_throne_of_the_god_pharaoh",
-        "line": 8085,
-        "sha256": "87ee1fc74e5ccb9ad48c8181dd33e036ca412b97227a47db5528d7d0d703d15c"
+        "line": 5832
       }
     },
     "Wilderness Reclamation": {
@@ -209,8 +204,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/ravnica_allegiance.c",
         "symbol": "card_wilderness_reclamation",
-        "line": 4329,
-        "sha256": "06870c24b55bdfcb26384a8a3206324d046e019b576cbf90d320319c06613490"
+        "line": 4280
       }
     }
   },

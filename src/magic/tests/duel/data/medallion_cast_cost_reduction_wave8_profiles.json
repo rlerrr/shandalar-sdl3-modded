@@ -30,8 +30,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/tempest.c",
         "symbol": "card_emerald_medallion",
-        "line": 2240,
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "line": 2047
       }
     },
     "Jet Medallion": {
@@ -63,8 +62,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/tempest.c",
         "symbol": "card_jet_medallion",
-        "line": 3296,
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "line": 3014
       }
     },
     "Pearl Medallion": {
@@ -96,8 +94,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/tempest.c",
         "symbol": "card_pearl_medallion",
-        "line": 4049,
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "line": 3777
       }
     },
     "Ruby Medallion": {
@@ -129,8 +126,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/tempest.c",
         "symbol": "card_ruby_medallion",
-        "line": 4460,
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "line": 4195
       }
     },
     "Sapphire Medallion": {
@@ -162,8 +158,7 @@
       "compiled_source": {
         "path": "src/manalinkeh/cards/tempest.c",
         "symbol": "card_sapphire_medallion",
-        "line": 4654,
-        "sha256": "a68be9738aee623df51c6fa3a707a81bb50cac758d141a3517221928be1bd82c"
+        "line": 4358
       }
     }
   },

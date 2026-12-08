@@ -39,9 +39,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_adder_staff_boggart",
-        "line": 610
+        "line": 526
       }
     },
     "Gilt-Leaf Ambush": {
@@ -80,9 +79,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_gilt_leaf_ambush",
-        "line": 3305
+        "line": 3008
       }
     },
     "Hoarder's Greed": {
@@ -121,9 +119,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_hoarders_greed",
-        "line": 3447
+        "line": 3152
       }
     },
     "Lash Out": {
@@ -162,9 +159,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_lash_out",
-        "line": 4395
+        "line": 4061
       }
     },
     "Redeem the Lost": {
@@ -203,9 +199,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/morningtide.c",
-        "sha256": "0b7c831927bb584207d35c3fcb0c2e516f71eef364ce1631521bcf54ed794e01",
         "symbol": "card_redeem_the_lost",
-        "line": 2355
+        "line": 2273
       }
     },
     "Release the Ants": {
@@ -244,9 +239,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/morningtide.c",
-        "sha256": "0b7c831927bb584207d35c3fcb0c2e516f71eef364ce1631521bcf54ed794e01",
         "symbol": "card_release_the_ants",
-        "line": 2390
+        "line": 2308
       }
     },
     "Research the Deep": {
@@ -285,9 +279,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/morningtide.c",
-        "sha256": "0b7c831927bb584207d35c3fcb0c2e516f71eef364ce1631521bcf54ed794e01",
         "symbol": "card_research_the_deep",
-        "line": 2417
+        "line": 2335
       }
     },
     "Revive the Fallen": {
@@ -326,9 +319,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/morningtide.c",
-        "sha256": "0b7c831927bb584207d35c3fcb0c2e516f71eef364ce1631521bcf54ed794e01",
         "symbol": "card_revive_the_fallen",
-        "line": 2486
+        "line": 2385
       }
     },
     "Oaken Brawler": {
@@ -369,9 +361,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_adder_staff_boggart",
-        "line": 610
+        "line": 526
       }
     },
     "Paperfin Rascal": {
@@ -412,9 +403,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/lorwyn.c",
-        "sha256": "2ad3df9420588fbe9ad2badaa55d087269fca4cadce35216a73aa6f1844a92fd",
         "symbol": "card_adder_staff_boggart",
-        "line": 610
+        "line": 526
       }
     }
   },

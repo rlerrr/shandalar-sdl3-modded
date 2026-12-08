@@ -765,7 +765,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/worldwake.c",
-        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
         "line": 803,
         "body": "int card_celestial_colonnade_animated(int player, int card, event_t event){\n\tvigilance(player, card, event);\n\treturn manland_animated(player, card, event, MANACOST_XUW(3, 1, 1));\n}",
         "body_sha256": "4ad8bb4a63ce25b766235a8234a228fb174858d92f9c8ac0a9b17f26c3e0a664"
@@ -798,7 +797,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/worldwake.c",
-        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
         "line": 991,
         "body": "int card_creeping_tar_pit_animated(int player, int card, event_t event){\n\tunblockable(player, card, event);\n\treturn manland_animated(player, card, event, MANACOST_XUB(1, 1, 1));\n}",
         "body_sha256": "d827571c14c6b7b0f1ab4fbff30ad15b52edf1604add8661a0c19825e9698eed"
@@ -828,7 +826,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/worldwake.c",
-        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
         "line": 1067,
         "body": "int card_dread_statuary_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_X(4));\n}",
         "body_sha256": "8ad6af77d0140ac3296f9572a354efc4676f5e18f3aa4392eea7ad66786c71d8"
@@ -860,7 +857,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/urza_legacy.c",
-        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
         "line": 562,
         "body": "int card_faerie_conclave_animated(int player, int card, event_t event){\n/*CARD_ID_FAERIE_CONCLAVE_ANIMATED\t3992\nFaerie Conclave Animated\t\"\"\nLand Creature - Faerie 2/1\nFlying\nFaerie Conclave becomes a 2/1 |Sblue Faerie creature until end of turn. It's still a land.\n|T: Add |U to your mana pool.*/\n\n\treturn manland_animated(player, card, event, MANACOST_XU(1, 1));\n}",
         "body_sha256": "015868cfcb97e1a64922520f2064a8d38565b56f9f79934ed2069b0a6a29cb97"
@@ -892,7 +888,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/urza_legacy.c",
-        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
         "line": 603,
         "body": "int card_forbidding_watchtower_animated(int player, int card, event_t event){\n/*CARD_ID_FORBIDDING_WATCHTOWER_ANIMATED\t3995\nForbidding Watchtower Animated\t\"\"\nLand Creature - Soldier 1/5\nForbidding Watchtower becomes a 1/5 |Swhite Soldier creature until end of turn. It's still a land.\n|T: Add |W to your mana pool.*/\n\n\treturn manland_animated(player, card, event, MANACOST_XW(1, 1));\n}",
         "body_sha256": "615fc9c5de85ad701204879b456c1e0984a63acf776df733359bfa07a07a4e4e"
@@ -924,7 +919,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/urza_legacy.c",
-        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
         "line": 646,
         "body": "int card_ghitu_encampment_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_XR(1, 1));\n}",
         "body_sha256": "89718851e102cf68186170cf46c233801a83092e3919e953b9d6d73f72642c82"
@@ -954,7 +948,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/mirrodin_besieged.c",
-        "sha256": "132c14a5690f220217aef3e957abc53284433126538f6981a70065bcee98e4fe",
         "line": 1255,
         "body": "int card_infective_blinkmoth(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_X(1));\n}",
         "body_sha256": "06bf61eac5ef3cb2bfe4fedd4274a403f35590f3fb86c44b88c1a581be797446"
@@ -984,7 +977,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/mirrodin.c",
-        "sha256": "e886dc9171a61f2d57fe76b50432d6c9a073089c64d8374dafb403c32494736c",
         "line": 5499,
         "body": "int card_stalking_stones_animated(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, 6, 0, 0, 0, 0, 0);\n}",
         "body_sha256": "9c672b406a521ffe559c58072ed4aa6487d1a9f5c17e851e16a2e66a9c9c040f"
@@ -1017,7 +1009,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/worldwake.c",
-        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
         "line": 2686,
         "body": "int card_stirring_wildwood_animated(int player, int card, event_t event){\n\n\treturn manland_animated(player, card, event, MANACOST_XGW(1, 1, 1));\n}",
         "body_sha256": "2bcc6328203bf7fa990bb1eda59b307a84cd21a4378271c5fd6f4e5a1d816bf5"
@@ -1050,7 +1041,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/ravnica.c",
-        "sha256": "b4634ca944511e1407ed75b817f126cf060b0385890165aab83072d5c12efa69",
         "line": 6921,
         "body": "int card_svoghtos_animated(int player, int card, event_t event){\n\tif( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player != -1){\n\t\tset_characteristic_pt(count_graveyard_by_type(player, TYPE_CREATURE));\n\t}\n\tif (card == -1){\t// Not on bf.  Though I can't imagine how the animated version would be called in that case.\n\t\treturn 0;\n\t}\n\treturn manland_animated(player, card, event, MANACOST_XGB(3, 1, 1));\n}",
         "body_sha256": "a1e26b6e150738291180c9c601b828003323a38ae508a771fbe7b12c2345d52b"
@@ -1082,7 +1072,6 @@
       },
       "callback": {
         "path": "src/manalinkeh/cards/urza_legacy.c",
-        "sha256": "c9e9f4a4d4fe253532967c7d3eb1e9684884a7be61ec7eba1d7b8fbe8982fdf7",
         "line": 2403,
         "body": "int card_treetop_village_ape(int player, int card, event_t event){\n\treturn manland_animated(player, card, event, MANACOST_XG(1, 1));\n}",
         "body_sha256": "7c2a536f7ce0635f9c7d6a602a429d115119228143f8a2e87dac63fcef65689a"

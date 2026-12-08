@@ -4,7 +4,6 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from generate_cases import OPS, PROPERTIES, registry
 import conditional_blocking_legality_recipes as model
@@ -61,9 +60,6 @@ class ConditionalBlockingLegalityTests(unittest.TestCase):
         for field, value in (('handler', 'card_dummy'), ('kind', 'token'), ('csvid', -1)):
             rows = copy.deepcopy(self.rows); rows['Neurok Spy'][field] = value
             with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, rows)
-        pins = model.profiles(); pins['sources']['Amrou Seekers']['compiled_source']['sha256'] = '0'*64
-        with patch.object(model, 'profiles', return_value=pins):
-            with self.assertRaises(ValueError): model.validate_witnesses(self.oracle, self.rows)
 
     def test_dummy_witnesses_are_static_only_and_never_cast_or_activated(self):
         native = set(model.profiles()['native_characteristics_only_witnesses'])

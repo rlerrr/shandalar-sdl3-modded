@@ -1,7 +1,6 @@
 #include "manalink.h"
 
 // Functions
-
 int count_domain(int player, int card){
 	int i, count = 0;
 	for (i = COLOR_BLACK; i <= COLOR_WHITE; ++i){
@@ -82,18 +81,18 @@ void volver1(int player, int card, event_t event, int colorless, int black, int 
 			};
 
 			int choice = DIALOG(player, card, event, DLG_NO_STORAGE, DLG_OMIT_ILLEGAL, DLG_NO_CANCEL,
-/*1*/					"Pay black kicker", options[0], kicker1_priority,
-/*2*/					"Pay black kicker", options[1], kicker2_priority,
-/*3*/					"Pay blue kicker", options[2], kicker1_priority,
-/*4*/					"Pay blue kicker", options[3], kicker2_priority,
-/*5*/					"Pay green kicker", options[4], kicker1_priority,
-/*6*/					"Pay green kicker", options[5], kicker2_priority,
-/*7*/					"Pay red kicker", options[6], kicker1_priority,
-/*8*/					"Pay red kicker", options[7], kicker2_priority,
-/*9*/					"Pay white kicker", options[8], kicker1_priority,
-/*10*/					"Pay white kicker", options[9], kicker2_priority,
-/*11*/					"Pay both", has_mana_multi(player, colorless+colorless2, black+black2, blue+blue2, green+green2, red+red2, white+white2), kicker1_priority+kicker2_priority,
-/*12*/					"Decline", 1, 1);
+			/*1*/		"Pay black kicker", options[0], kicker1_priority,
+			/*2*/		"Pay black kicker", options[1], kicker2_priority,
+			/*3*/		"Pay blue kicker", options[2], kicker1_priority,
+			/*4*/		"Pay blue kicker", options[3], kicker2_priority,
+			/*5*/		"Pay green kicker", options[4], kicker1_priority,
+			/*6*/		"Pay green kicker", options[5], kicker2_priority,
+			/*7*/		"Pay red kicker", options[6], kicker1_priority,
+			/*8*/		"Pay red kicker", options[7], kicker2_priority,
+			/*9*/		"Pay white kicker", options[8], kicker1_priority,
+			/*10*/		"Pay white kicker", options[9], kicker2_priority,
+			/*11*/		"Pay both", has_mana_multi(player, colorless+colorless2, black+black2, blue+blue2, green+green2, red+red2, white+white2), kicker1_priority+kicker2_priority,
+			/*12*/		"Decline", 1, 1);
 
 			if( choice != 12 ){
 				int mana_to_charge[6];
@@ -185,12 +184,12 @@ int card_allied_strategies(int player, int card, event_t event){
 }
 
 int card_arctic_merfolk(int player, int card, event_t event){
-/* CARD_ID_ARCTIC_MERFOLK	5201
-Arctic Merfolk	|1|U
-Creature - Merfolk 1/1
-Kicker-Return a creature you control to its owner's hand.
-(You may return a creature you control to its owner's hand in addition to any other costs as you cast this spell.)
-If ~ was kicked, it enters the battlefield with a +1/+1 counter on it. */
+	/* CARD_ID_ARCTIC_MERFOLK	5201
+	Arctic Merfolk	|1|U
+	Creature - Merfolk 1/1
+	Kicker-Return a creature you control to its owner's hand.
+	(You may return a creature you control to its owner's hand in addition to any other costs as you cast this spell.)
+	If ~ was kicked, it enters the battlefield with a +1/+1 counter on it. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		if( ! check_special_flags(player, card, SF_NOT_CAST) && ! is_token(player, card) ){
@@ -222,10 +221,10 @@ If ~ was kicked, it enters the battlefield with a +1/+1 counter on it. */
 
 int card_bog_down(int player, int card, event_t event)
 {
-  /* Bog Down	|2|B
-   * Sorcery
-   * Kicker-Sacrifice two lands.
-   * Target player discards two cards. If ~ was kicked, that player discards three cards instead. */
+	/* Bog Down	|2|B
+	* Sorcery
+	* Kicker-Sacrifice two lands.
+	* Target player discards two cards. If ~ was kicked, that player discards three cards instead. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -271,7 +270,7 @@ int card_bog_down(int player, int card, event_t event)
 				pick_target(&td, "TARGET_PLAYER");
 			}
 		}
-		
+
 	}
 
 	if (event == EVENT_RESOLVE_SPELL)
@@ -286,12 +285,12 @@ int card_bog_down(int player, int card, event_t event)
 }
 
 int card_cavern_harpy(int player, int card, event_t event){
-/* CARD_ID_CAVERN_HARPY	5206
-Cavern Harpy	|U|B
-Creature - Harpy Beast 2/1
-Flying
-When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
-Pay 1 life: Return ~ to its owner's hand. */
+	/* CARD_ID_CAVERN_HARPY	5206
+	Cavern Harpy	|U|B
+	Creature - Harpy Beast 2/1
+	Flying
+	When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
+	Pay 1 life: Return ~ to its owner's hand. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -309,113 +308,68 @@ Pay 1 life: Return ~ to its owner's hand. */
 	return generic_activated_ability(player, card, event, 0, MANACOST0, 1, NULL, NULL);
 }
 
-/* ManalinkEh 2022: 0x2187500; original cards/planeshift.c:311. */
-int card_confound(int player, int card, event_t event)
-{
-  /* Confound	|1|U
-   * Instant
-   * Counter target spell that targets a creature.
-   * Draw a card. */
+int card_confound(int player, int card, event_t event){
+	/* CARD_ID_CONFOUND	5208
+	Confound	|1|U
+	Instant
+	Counter target spell that targets a creature.
+	Draw a card. */
 
-  card_instance_t *instance;
-  int i;
-  int counter_available_or_target_index;
-  int target_card_or_creature;
-  card_instance_t *stack_spell;
-  card_instance_t *target_creature_or_spell;
-  card_instance_t *targeted_creature;
-  int resolved_target_or_creature;
+	if( event == EVENT_CAN_CAST ){
+		int result = card_counterspell(player, card, event);
+		if( result > 0 ){
+			card_instance_t *instance = get_card_instance( card_on_stack_controller, card_on_stack );
+			int i;
+			for(i=0; i<instance->number_of_targets; i++){
+				if( instance->targets[i].player == player && instance->targets[i].card != -1 &&
+					in_play(instance->targets[i].player, instance->targets[i].card) &&
+					is_what(instance->targets[i].player, instance->targets[i].card, TYPE_CREATURE) )
+				{
+					return result;
+				}
+			}
+		}
+		return 0;
+	}
 
-  if (event == EVENT_CAN_CAST)
-  {
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( counterspell_validate(player, card, NULL, 0) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			int valid = 0;
+			card_instance_t *spell = get_card_instance(instance->targets[0].player, instance->targets[0].card);
+			int i;
+			for(i=0; i<spell->number_of_targets; i++){
+				if( spell->targets[i].player == player && spell->targets[i].card != -1 ){
+					if( in_play(spell->targets[i].player, spell->targets[i].card) &&
+						is_what(spell->targets[i].player, spell->targets[i].card, TYPE_CREATURE) )
+					{
+						valid = 1;
+						break;
+					}
+				}
+			}
+			if( valid ){
+				real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
+				draw_a_card(player);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
+	}
 
-    counter_available_or_target_index = card_counterspell(player, card, EVENT_CAN_CAST);
-
-    if ((0 < counter_available_or_target_index) &&
-        (stack_spell = get_card_instance(card_on_stack_controller, card_on_stack),
-         stack_spell->number_of_targets != '\0'))
-    {
-      i = 0;
-      do
-      {
-        while (((stack_spell->targets[i].player == player &&
-                 (target_card_or_creature = stack_spell->targets[i].card,
-                  target_card_or_creature != -1)) &&
-                (target_creature_or_spell = in_play(player, target_card_or_creature),
-                 target_creature_or_spell != NULL)))
-        {
-          target_card_or_creature =
-              is_what(stack_spell->targets[i].player, stack_spell->targets[i].card, 2);
-          if (target_card_or_creature != 0)
-          {
-            return counter_available_or_target_index;
-          }
-          i = i + 1;
-          if ((int)(unsigned int)stack_spell->number_of_targets <= i)
-          {
-            return 0;
-          }
-        }
-        i = i + 1;
-      } while (i < (int)(unsigned int)stack_spell->number_of_targets);
-    }
-  }
-  else
-  {
-    if (event != EVENT_RESOLVE_SPELL)
-    {
-      return card_counterspell(player, card, event);
-    }
-    if (counterspell_validate(player, card, NULL, 0) != 0)
-    {
-
-      instance = get_card_instance(player, card);
-      target_creature_or_spell =
-          get_card_instance(instance->targets[0].player, instance->targets[0].card);
-      if (target_creature_or_spell->number_of_targets != '\0')
-      {
-        counter_available_or_target_index = 0;
-        do
-        {
-          if (((target_creature_or_spell->targets[counter_available_or_target_index].player ==
-                player) &&
-               (resolved_target_or_creature =
-                    target_creature_or_spell->targets[counter_available_or_target_index].card,
-                resolved_target_or_creature != -1)) &&
-              ((targeted_creature = in_play(player, resolved_target_or_creature),
-                targeted_creature != NULL &&
-                    (resolved_target_or_creature = is_what(
-                         target_creature_or_spell->targets[counter_available_or_target_index]
-                             .player,
-                         target_creature_or_spell->targets[counter_available_or_target_index].card,
-                         2),
-                     resolved_target_or_creature != 0))))
-          {
-            real_counter_a_spell(player, card, instance->targets[0].player,
-                                 instance->targets[0].card);
-            draw_a_card(player);
-            break;
-          }
-          counter_available_or_target_index = counter_available_or_target_index + 1;
-        } while (counter_available_or_target_index <
-                 (int)(unsigned int)target_creature_or_spell->number_of_targets);
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return 0;
+	return card_counterspell(player, card, event);
 }
 
 int card_crosis_catacombs(int player, int card, event_t event){
-/* CARD_ID_CROSISS_CATACOMBS	5209
-Crosis's Catacombs	""
-Land - Lair
-When ~ enters the battlefield, sacrifice it unless you return a non-Lair land you control to its owner's hand.
-|T: Add |U, |B, or |R to your mana pool. */
+	/* CARD_ID_CROSISS_CATACOMBS	5209
+	Crosis's Catacombs	""
+	Land - Lair
+	When ~ enters the battlefield, sacrifice it unless you return a non-Lair land you control to its owner's hand.
+	|T: Add |U, |B, or |R to your mana pool. */
 
 	// also code for the others "Lair" lands
 
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !(is_humiliated(player, card, AL_TRIG))){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
 		td.allowed_controller = player;
@@ -430,7 +384,7 @@ When ~ enters the battlefield, sacrifice it unless you return a non-Lair land yo
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY && !is_humiliated(player, card, AL_TRIG) ){
+	if( event == EVENT_ETB_ABILITY && !(is_humiliated(player, card, AL_TRIG))){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);
 		td.allowed_controller = player;
@@ -454,13 +408,12 @@ When ~ enters the battlefield, sacrifice it unless you return a non-Lair land yo
 }
 
 int card_crosis_charm(int player, int card, event_t event){
-  /* Crosis's Charm |U|B|R
-   * Instant
-   * Choose one �
-   * � Return target permanent to its owner's hand.
-   * � Destroy target nonblack creature. It can't be regenerated.
-   * � Destroy target artifact. */
-
+	/* Crosis's Charm |U|B|R
+	 * Instant
+	 * Choose one -
+	 * * Return target permanent to its owner's hand.
+	 * * Destroy target nonblack creature. It can't be regenerated.
+	 * * Destroy target artifact. */
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -620,10 +573,10 @@ int card_darigaaz_charm(int player, int card, event_t event){
 }
 
 int card_dark_suspicions(int player, int card, event_t event){
-/* CARD_ID_DARK_SUSPICIONS	5214
-Dark Suspicions	|2|B|B
-Enchantment
-At the beginning of each opponent's upkeep, that player loses X life, where X is the number of cards in that player's hand minus the number of cards in your hand.*/
+	/* CARD_ID_DARK_SUSPICIONS	5214
+	Dark Suspicions	|2|B|B
+	Enchantment
+	At the beginning of each opponent's upkeep, that player loses X life, where X is the number of cards in that player's hand minus the number of cards in your hand.*/
 
 	upkeep_trigger_ability(player, card, event, 1-player);
 
@@ -665,10 +618,10 @@ int card_deadapult(int player, int card, event_t event){
 }
 
 int card_destructive_flow(int player, int card, event_t event){
-/* CARD_ID_DESTRUCTIVE_FLOW	5217
-Destructive Flow	|B|R|G
-Enchantment
-At the beginning of each player's upkeep, that player sacrifices a nonbasic land. */
+	/* CARD_ID_DESTRUCTIVE_FLOW	5217
+	Destructive Flow	|B|R|G
+	Enchantment
+	At the beginning of each player's upkeep, that player sacrifices a nonbasic land. */
 
 	upkeep_trigger_ability(player, card, event, ANYBODY);
 
@@ -684,11 +637,11 @@ At the beginning of each player's upkeep, that player sacrifices a nonbasic land
 }
 
 int card_diabolic_intent(int player, int card, event_t event){
-/* CARD_ID_DIABOLIC_INTENT	5218
-Diabolic Intent	|1|B
-Sorcery
-As an additional cost to cast ~, sacrifice a creature.
-Search your library for a card and put that card into your hand. Then shuffle your library. */
+	/* CARD_ID_DIABOLIC_INTENT	5218
+	Diabolic Intent	|1|B
+	Sorcery
+	As an additional cost to cast ~, sacrifice a creature.
+	Search your library for a card and put that card into your hand. Then shuffle your library. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (count_subtype(player, TYPE_CREATURE, -1)*12);
@@ -706,12 +659,12 @@ Search your library for a card and put that card into your hand. Then shuffle yo
 }
 
 int card_doomsday_specter(int player, int card, event_t event){
-/* CARD_ID_DOOMSDAY_SPECTER	5221
-Doomsday Specter	|2|U|B
-Creature - Specter 2/3
-Flying
-When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
-Whenever ~ deals combat damage to a player, look at that player's hand and choose a card from it. The player discards that card. */
+	/* CARD_ID_DOOMSDAY_SPECTER	5221
+	Doomsday Specter	|2|U|B
+	Creature - Specter 2/3
+	Flying
+	When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
+	Whenever ~ deals combat damage to a player, look at that player's hand and choose a card from it. The player discards that card. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -740,12 +693,12 @@ Whenever ~ deals combat damage to a player, look at that player's hand and choos
 }
 
 int card_draco(int player, int card, event_t event){
-/* CARD_ID_DRACO	5222
-Draco	|16
-Artifact Creature - Dragon 9/9
-Domain - ~ costs |2 less to cast for each basic land type among lands you control.
-Flying
-Domain - At the beginning of your upkeep, sacrifice ~ unless you pay |10. This cost is reduced by |2 for each basic land type among lands you control.*/
+	/* CARD_ID_DRACO	5222
+	Draco	|16
+	Artifact Creature - Dragon 9/9
+	Domain - ~ costs |2 less to cast for each basic land type among lands you control.
+	Flying
+	Domain - At the beginning of your upkeep, sacrifice ~ unless you pay |10. This cost is reduced by |2 for each basic land type among lands you control.*/
 
 	basic_upkeep(player, card, event, MANACOST_X(10-2*count_domain(player, card)));
 	if(event == EVENT_MODIFY_COST ){
@@ -755,33 +708,32 @@ Domain - At the beginning of your upkeep, sacrifice ~ unless you pay |10. This c
 }
 
 int card_dralnus_crusade(int player, int card, event_t event){
-  /* Dralnu's Crusade |1|B|R
-   * Enchantment
-   * Goblin creatures get +1/+1.
-   * All Goblins are black and are Zombies in addition to their other creature types. */
-
+	/*
+	Dralnu's Crusade |1|B|R
+	Enchantment
+	Goblin creatures get +1/+1.
+	All Goblins are black and are Zombies in addition to their other creature types.
+	*/
 	boost_creature_type(player, card, event, SUBTYPE_GOBLIN, 1, 1, 0, BCT_INCLUDE_SELF);
 
-	if( (event == EVENT_SET_COLOR || event == EVENT_CHANGE_TYPE) && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) &&
+	if( (event == EVENT_CHANGE_TYPE || event == EVENT_SET_COLOR) && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) &&
 		has_subtype(affected_card_controller, affected_card, SUBTYPE_GOBLIN) )
 	{
-		if (event == EVENT_SET_COLOR){
+		if( event == EVENT_SET_COLOR )
 			event_result = COLOR_TEST_BLACK;
-		}
-		else{
+		if( event == EVENT_CHANGE_TYPE )
 			add_a_subtype(affected_card_controller, affected_card, SUBTYPE_ZOMBIE);
-		}
 	}
 
 	return global_enchantment(player, card, event);
 }
 
 int card_dralnus_pet(int player, int card, event_t event){
-/* CARD_ID_DRALNUS_PET	5224
-Dralnu's Pet	|1|U|U
-Creature - Shapeshifter 2/2
-Kicker-|2|B, Discard a creature card. (You may pay |2|B and discard a creature card in addition to any other costs as you cast this spell.)
-If ~ was kicked, it enters the battlefield with flying and with X +1/+1 counters on it, where X is the discarded card's converted mana cost.*/
+	/* CARD_ID_DRALNUS_PET	5224
+	Dralnu's Pet	|1|U|U
+	Creature - Shapeshifter 2/2
+	Kicker-|2|B, Discard a creature card. (You may pay |2|B and discard a creature card in addition to any other costs as you cast this spell.)
+	If ~ was kicked, it enters the battlefield with flying and with X +1/+1 counters on it, where X is the discarded card's converted mana cost.*/
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		if( ! check_special_flags(player, card, SF_NOT_CAST) && ! is_token(player, card) ){
@@ -816,13 +768,13 @@ If ~ was kicked, it enters the battlefield with flying and with X +1/+1 counters
 }
 
 int card_dromar_charm(int player, int card, event_t event){
-/* CARD_ID_DROMARS_CHARM	5226
-Dromar's Charm	|W|U|B
-Instant
-Choose one -
-* You gain 5 life.
-* Counter target spell.
-* Target creature gets -2/-2 until end of turn. */
+	/* CARD_ID_DROMARS_CHARM	5226
+	Dromar's Charm	|W|U|B
+	Instant
+	Choose one -
+	* You gain 5 life.
+	* Counter target spell.
+	* Target creature gets -2/-2 until end of turn. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -874,8 +826,10 @@ Choose one -
 		if( instance->info_slot == CHOICE_COUNTERSPELL ){
 			return counterspell(player, card, event, NULL, 0);
 		}
-		if( instance->info_slot == CHOICE_M2_M2 && validate_target(player, card, &td, 0) ){
-			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, -2);
+		if( instance->info_slot == CHOICE_M2_M2 ){
+			if( validate_target(player, card, &td, 0) ){
+				pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, -2);
+			}
 		}
 		kill_card(player, card, KILL_DESTROY );
 	}
@@ -884,10 +838,11 @@ Choose one -
 }
 
 int card_eladamris_call(int player, int card, event_t event){
-  /* Eladamri's Call |W|G
-   * 	  Instant
-   * 	  Search your library for a creature card, reveal that card, and put it into your hand. Then shuffle your library. */
-
+	/*
+	  Eladamri's Call |W|G
+	  Instant
+	  Search your library for a creature card, reveal that card, and put it into your hand. Then shuffle your library.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		ai_modifier += (current_turn == 1-player ? 96 : 24);
 	}
@@ -903,10 +858,11 @@ int card_eladamris_call(int player, int card, event_t event){
 }
 
 int card_ertai_the_corrupted(int player, int card, event_t event){
-  /* Ertai, the Corrupted |2|W|U|B
-   * Legendary Creature � Human Wizard 3/4
-   * {U}, {T}, Sacrifice a creature or enchantment: Counter target spell. */
-
+	/*
+	Ertai, the Corrupted |2|W|U|B
+	Legendary Creature - Human Wizard 3/4
+	{U}, {T}, Sacrifice a creature or enchantment: Counter target spell.
+	*/
 	check_legend_rule(player, card, event);
 
 	if( ! IS_GAA_EVENT(event) ){
@@ -933,10 +889,10 @@ int card_ertai_the_corrupted(int player, int card, event_t event){
 }
 
 int card_flametongue_kavu(int player, int card, event_t event){
-/* CARD_ID_FLAMETONGUE_KAVU	5232
-Flametongue Kavu	|3|R
-Creature - Kavu 4/2
-When ~ enters the battlefield, it deals 4 damage to target creature. */
+	/* CARD_ID_FLAMETONGUE_KAVU	5232
+	Flametongue Kavu	|3|R
+	Creature - Kavu 4/2
+	When ~ enters the battlefield, it deals 4 damage to target creature. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -955,11 +911,11 @@ When ~ enters the battlefield, it deals 4 damage to target creature. */
 }
 
 int card_fleetfoot_panther(int player, int card, event_t event){
-/* CARD_ID_FLEETFOOT_PANTHER	5233
-Fleetfoot Panther	|1|G|W
-Creature - Cat 3/4
-Flash
-When ~ enters the battlefield, return a |Sgreen or |Swhite creature you control to its owner's hand. */
+	/* CARD_ID_FLEETFOOT_PANTHER	5233
+	Fleetfoot Panther	|1|G|W
+	Creature - Cat 3/4
+	Flash
+	When ~ enters the battlefield, return a |Sgreen or |Swhite creature you control to its owner's hand. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -971,10 +927,10 @@ When ~ enters the battlefield, return a |Sgreen or |Swhite creature you control 
 }
 
 int card_gaeas_herald(int player, int card, event_t event){
-/* CARD_ID_GAEAS_HERALD	1043
-Gaea's Herald	|1|G
-Creature - Elf 1/1
-Creature spells can't be countered. */
+	/* CARD_ID_GAEAS_HERALD	1043
+	Gaea's Herald	|1|G
+	Creature - Elf 1/1
+	Creature spells can't be countered. */
 
 	type_uncounterable(player, card, event, ANYBODY, TYPE_CREATURE, NULL);
 
@@ -982,10 +938,10 @@ Creature spells can't be countered. */
 }
 
 int card_gerrards_command(int player, int card, event_t event){
-/* CARD_ID_GERRARDS_COMMAND	5237
-Gerrard's Command	|G|W
-Instant
-Untap target creature. It gets +3/+3 until end of turn. */
+	/* CARD_ID_GERRARDS_COMMAND	5237
+	Gerrard's Command	|G|W
+	Instant
+	Untap target creature. It gets +3/+3 until end of turn. */
 
 	if( event == EVENT_CHECK_PUMP ){
 		return vanilla_instant_pump(player, card, event, ANYBODY, player, 3, 3, 0, 0);
@@ -1013,10 +969,10 @@ Untap target creature. It gets +3/+3 until end of turn. */
 }
 
 int card_horned_kavu(int player, int card, event_t event){
-/* CARD_ID_HORNED_KAVU	5243
-Horned Kavu	|R|G
-Creature - Kavu 3/4
-When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to its owner's hand. */
+	/* CARD_ID_HORNED_KAVU	5243
+	Horned Kavu	|R|G
+	Creature - Kavu 3/4
+	When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to its owner's hand. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1027,13 +983,13 @@ When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to
 }
 
 int card_hull_breach(int player, int card, event_t event){
-/* CARD_ID_HULL_BREACH	5244
-Hull Breach	|R|G
-Sorcery
-Choose one -
-* Destroy target artifact.
-* Destroy target enchantment.
-* Destroy target artifact and target enchantment. */
+	/* CARD_ID_HULL_BREACH	5244
+	Hull Breach	|R|G
+	Sorcery
+	Choose one -
+	* Destroy target artifact.
+	* Destroy target enchantment.
+	* Destroy target artifact and target enchantment. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1119,11 +1075,11 @@ Choose one -
 }
 
 int card_lashknife_barrier(int player, int card, event_t event){
-/* CARD_ID_LASHKNIFE_BARRIER	5251
-Lashknife Barrier	|2|W
-Enchantment
-When ~ enters the battlefield, draw a card.
-If a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature instead. */
+	/* CARD_ID_LASHKNIFE_BARRIER	5251
+	Lashknife Barrier	|2|W
+	Enchantment
+	When ~ enters the battlefield, draw a card.
+	If a source would deal damage to a creature you control, it deals that much damage minus 1 to that creature instead. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1146,11 +1102,11 @@ If a source would deal damage to a creature you control, it deals that much dama
 }
 
 int card_lava_zombie(int player, int card, event_t event){
-/* CARD_ID_LAVA_ZOMBIE	5252
-Lava Zombie	|1|B|R
-Creature - Zombie 4/3
-When ~ enters the battlefield, return a |Sblack or |Sred creature you control to its owner's hand.
-|2: ~ gets +1/+0 until end of turn. */
+	/* CARD_ID_LAVA_ZOMBIE	5252
+	Lava Zombie	|1|B|R
+	Creature - Zombie 4/3
+	When ~ enters the battlefield, return a |Sblack or |Sred creature you control to its owner's hand.
+	|2: ~ gets +1/+0 until end of turn. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1190,10 +1146,11 @@ int card_lord_of_the_undead(int player, int card, event_t event){
 }
 
 int card_maggot_carrier(int player, int card, event_t event){
-  /* Maggot Carrier |B
-   * 	  Creature - Zombie 1/1
-   * 	  When Maggot Carrier enters the battlefield, each player loses 1 life. */
-
+	/*
+	  Maggot Carrier |B
+	  Creature - Zombie 1/1
+	  When ~ enters the battlefield, each player loses 1 life.
+	*/
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -1274,15 +1231,16 @@ int card_malicious_advice(int player, int card, event_t event){
 }
 
 int card_march_of_souls(int player, int card, event_t event){
-/* March of Souls	|4|W	0x200f539
- * Sorcery
- * Destroy all creatures. They can't be regenerated. For each creature destroyed this way, its controller puts a 1/1 |Swhite Spirit creature token with flying onto the battlefield. */
+	/* March of Souls	|4|W	0x200f539
+	 * Sorcery
+	 * Destroy all creatures. They can't be regenerated. For each creature destroyed this way,
+	   its controller puts a 1/1 |Swhite Spirit creature token with flying onto the battlefield. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int killed[2] = {0};
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
-		APNAP(p,{ killed[p] = new_manipulate_all(player, card, p, &this_test, KILL_BURY); };);
+		APNAP(p,{ killed[p] = new_manipulate_all(player, card, p, &this_test, ACT_KILL_BURY); };);
 
 		APNAP(p,{
 					token_generation_t token;
@@ -1301,11 +1259,11 @@ int card_march_of_souls(int player, int card, event_t event){
 }
 
 int card_marsh_crocodile(int player, int card, event_t event){
-/* CARD_ID_MARSH_CROCODILE	5258
-Marsh Crocodile	|2|U|B
-Creature - Crocodile 4/4
-When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
-When ~ enters the battlefield, each player discards a card. */
+	/* CARD_ID_MARSH_CROCODILE	5258
+	Marsh Crocodile	|2|U|B
+	Creature - Crocodile 4/4
+	When ~ enters the battlefield, return a |Sblue or |Sblack creature you control to its owner's hand.
+	When ~ enters the battlefield, each player discards a card. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1350,26 +1308,29 @@ void meddling_mage_effect(int player, int card, event_t event){
 }
 
 int card_meddling_mage(int player, int card, event_t event){
-/* CARD_ID_MEDDLING_MAGE	5259
-Meddling Mage	|W|U
-Creature - Human Wizard 2/2
-As ~ enters the battlefield, choose a nonland card name.
-Spells with the chosen name can't be cast. */
+	/* CARD_ID_MEDDLING_MAGE	5259
+	Meddling Mage	|W|U
+	Creature - Human Wizard 2/2
+	As ~ enters the battlefield, choose a nonland card name.
+	Spells with the chosen name can't be cast. */
 
 	meddling_mage_effect(player, card, event);
 	return 0;
 }
 
-int card_mogg_sentry(int player, int card, event_t event)
-{
-  /* Mogg Sentry |R
-   * 	  Creature - Goblin Warrior 1/1
-   * 	  Whenever an opponent casts a spell, Mogg Sentry gets +2/+2 until end of turn. */
+int card_mogg_sentry(int player, int card, event_t event){
+	/*
+	  Mogg Sentry |R
+	  Creature - Goblin Warrior 1/1
+	  Whenever an opponent casts a spell, ~ gets +2/+2 until end of turn.
+	*/
+	sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);	
 
-  sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
-  if (event == EVENT_SPA)
-    pump_until_eot_merge_previous(player, card, player, card, 2, 2);
-  return 0;
+	if( event == EVENT_SP_ABILITY ){ 
+		pump_until_eot_merge_previous(player, card, player, card, 2, 2);
+	}
+
+	return 0;
 }
 
 int card_nemata_grove_guardian(int player, int card, event_t event){
@@ -1423,12 +1384,13 @@ int card_nemata_grove_guardian(int player, int card, event_t event){
 }
 
 int card_nightscape_battlemage(int player, int card, event_t event){
-  /* Nightscape Battlemage |2|B
-   * 	  Creature - Zombie Wizard 2/2
-   * 	  Kicker {2}{U} and/or {2}{R} (You may pay an additional {2}{U} and/or {2}{R} as you cast this spell.)
-   * 	  When Nightscape Battlemage enters the battlefield, if it was kicked with its {2}{U} kicker, return up to two target nonblack creatures to their owners' hands.
-   * 	  When Nightscape Battlemage enters the battlefield, if it was kicked with its {2}{R} kicker, destroy target land. */
-
+	/*
+	  Nightscape Battlemage |2|B
+	  Creature - Zombie Wizard 2/2
+	  Kicker {2}{U} and/or {2}{R} (You may pay an additional {2}{U} and/or {2}{R} as you cast this spell.)
+	  When ~ enters the battlefield, if it was kicked with its {2}{U} kicker, return up to two target nonblack creatures to their owners' hands.
+	  When ~ enters the battlefield, if it was kicked with its {2}{R} kicker, destroy target land.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
@@ -1496,11 +1458,13 @@ int card_nightscape_familiar(int player, int card, event_t event)
 }
 
 int card_orims_chant(int player, int card, event_t event){
-  /* Orim's Chant |W
-   * 	  Instant
-   * 	  Kicker {W} (You may pay an additional {W} as you cast this spell.)
-   * 	  Target player can't cast spells this turn.
-   * 	  If Orim's Chant was kicked, creatures can't attack this turn. */
+	/*
+	  Orim's Chant |W
+	  Instant
+	  Kicker {W} (You may pay an additional {W} as you cast this spell.)
+	  Target player can't cast spells this turn.
+	  If ~ was kicked, creatures can't attack this turn.
+	*/
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -1541,11 +1505,11 @@ int card_orims_chant(int player, int card, event_t event){
 }
 
 int card_phyrexian_scuta(int player, int card, event_t event){
-/* CARD_ID_PHYREXIAN_SCUTA	5273
-Phyrexian Scuta	|3|B
-Creature - Zombie 3/3
-Kicker-Pay 3 life. (You may pay 3 life in addition to any other costs as you cast this spell.)
-If ~ was kicked, it enters the battlefield with two +1/+1 counters on it. */
+	/* CARD_ID_PHYREXIAN_SCUTA	5273
+	Phyrexian Scuta	|3|B
+	Creature - Zombie 3/3
+	Kicker-Pay 3 life. (You may pay 3 life in addition to any other costs as you cast this spell.)
+	If ~ was kicked, it enters the battlefield with two +1/+1 counters on it. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		if( ! check_special_flags(player, card, SF_NOT_CAST) && ! is_token(player, card) ){
@@ -1586,13 +1550,14 @@ int card_phyrexian_tyranny(int player, int card, event_t event){
 }
 
 int card_primal_growth(int player, int card, event_t event){
-  /* Primal Growth |2|G
-   * 	  Sorcery, 2G
-   * 	  Kicker � Sacrifice a creature. (You may sacrifice a creature in addition to any other costs as you cast this spell.)
-   * 	  Search your library for a basic land card, put that card onto the battlefield, then shuffle your library.
-   * 	  If Primal Growth was kicked, instead search your library for up to two basic land cards, put them onto the battlefield,
-   * 	  then shuffle your library. */
-
+	/*
+	  Primal Growth |2|G
+	  Sorcery, 2G
+	  Kicker - Sacrifice a creature. (You may sacrifice a creature in addition to any other costs as you cast this spell.)
+	  Search your library for a basic land card, put that card onto the battlefield, then shuffle your library.
+	  If ~ was kicked, instead search your library for up to two basic land cards, put them onto the battlefield,
+	    then shuffle your library.
+	*/
 	if( event == EVENT_CAN_CAST ){
 		return basic_spell(player, card, event);
 	}
@@ -1718,29 +1683,33 @@ int card_questing_phelddagrif(int player, int card, event_t event){
 }
 
 int card_quirion_dryad(int player, int card, event_t event){
-/* CARD_ID_QUIRION_DRYAD	5285
-Quirion Dryad	|1|G
-Creature - Dryad 1/1
-Whenever you cast a |Swhite, |Sblue, |Sblack, or |Sred spell, put a +1/+1 counter on ~. */
+	/* CARD_ID_QUIRION_DRYAD	5285
+	Quirion Dryad	|1|G
+	Creature - Dryad 1/1
+	Whenever you cast a |Swhite, |Sblue, |Sblack, or |Sred spell, put a +1/+1 counter on ~. */
 
-	if (!is_unlocked(player, card, event, 4)){ return 0; }
-	if (trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card)){
+	if( ! is_unlocked(player, card, event, 4) ){ return 0; }
+
+	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
 		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK | COLOR_TEST_BLUE | COLOR_TEST_RED | COLOR_TEST_WHITE);
-		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_NONE, &test, player, card);
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);	
 	}
-	if (event == EVENT_SPA){
-		add_counters(player, card, player, card, COUNTER_P1_P1, 1);
+
+	if( event == EVENT_SP_ABILITY ){ 
+		add_1_1_counter(player, card, player, card);
 	}
+
 	return 0;
 }
 
-/* Quirion Explorer = card_sylvok_explorer 2005abb
+  /* Quirion Explorer => Fellwar Stone 200ac55
 CARD_ID_QUIRION_EXPLORER	5286
 Quirion Explorer	|1|G
 Creature - Elf Druid Scout 1/1
 |T: Add to your mana pool one mana of any color that a land an opponent controls could produce. */
+
 int card_rith_charm(int player, int card, event_t event){
 	/* Rith's Charm	|R|G|W
 	 * Instant
@@ -1824,17 +1793,17 @@ int card_rith_charm(int player, int card, event_t event){
 }
 
 int card_root_greevil(int player, int card, event_t event){
-/* CARD_ID_ROOT_GREEVIL	5291
-Root Greevil	|3|G
-Creature - Beast 2/3
-|2|G, |T, Sacrifice ~: Destroy all enchantments of the color of your choice. */
+	/* CARD_ID_ROOT_GREEVIL	5291
+	Root Greevil	|3|G
+	Creature - Beast 2/3
+	|2|G, |T, Sacrifice ~: Destroy all enchantments of the color of your choice. */
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int clr = 1<<choose_a_color(player, get_deck_color(player, 1-player));
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_ENCHANTMENT);
 		this_test.color = clr;
-		new_manipulate_all(player, card, 2, &this_test, KILL_DESTROY);
+		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
 	}
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST_XG(2, 1), 0, NULL, NULL);
@@ -1903,12 +1872,12 @@ int card_rushing_river(int player, int card, event_t event){
 }
 
 int card_sawtooth_loon(int player, int card, event_t event){
-/* CARD_ID_SAWTOOTH_LOON	5295
-Sawtooth Loon	|2|W|U
-Creature - Bird 2/2
-Flying
-When ~ enters the battlefield, return a |Swhite or |Sblue creature you control to its owner's hand.
-When ~ enters the battlefield, draw two cards, then put two cards from your hand on the bottom of your library. */
+	/* CARD_ID_SAWTOOTH_LOON	5295
+	Sawtooth Loon	|2|W|U
+	Creature - Bird 2/2
+	Flying
+	When ~ enters the battlefield, return a |Swhite or |Sblue creature you control to its owner's hand.
+	When ~ enters the battlefield, draw two cards, then put two cards from your hand on the bottom of your library. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1927,16 +1896,18 @@ When ~ enters the battlefield, draw two cards, then put two cards from your hand
 				put_on_bottom_of_deck(player, result);
 				amount--;
 		}
+
 	}
 	return 0;
 }
 
 int card_shifting_sky(int player, int card, event_t event){
-  /* Shifting Sky |2|U
-   * 	  Enchantment
-   * 	  As Shifting Sky enters the battlefield, choose a color.
-   * 	  All nonland permanents are the chosen color. */
-
+	/*
+	  Shifting Sky |2|U
+	  Enchantment
+	  As ~ enters the battlefield, choose a color.
+	  All nonland permanents are the chosen color.
+	*/
 	if (event == EVENT_RESOLVE_SPELL){
 		get_card_instance(player, card)->targets[1].card = 1<<choose_a_color_and_show_legacy(player, card, 1-player, -1);
 	}
@@ -1954,11 +1925,11 @@ int card_shifting_sky(int player, int card, event_t event){
 }
 
 int card_shivan_wurm(int player, int card, event_t event){
-/* CARD_ID_SHIVAN_WURM	5297
-Shivan Wurm	|3|R|G
-Creature - Wurm 7/7
-Trample
-When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to its owner's hand. */
+	/* CARD_ID_SHIVAN_WURM	5297
+	Shivan Wurm	|3|R|G
+	Creature - Wurm 7/7
+	Trample
+	When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to its owner's hand. */
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
@@ -1969,13 +1940,13 @@ When ~ enters the battlefield, return a |Sred or |Sgreen creature you control to
 }
 
 int card_silver_drake(int player, int card, event_t event){
-/* CARD_ID_SILVER_DRAKE	5299
-Silver Drake	|1|W|U
-Creature - Drake 3/3
-Flying
-When ~ enters the battlefield, return a |Swhite or |Sblue creature you control to its owner's hand. */
+	/* CARD_ID_SILVER_DRAKE	5299
+	Silver Drake	|1|W|U
+	Creature - Drake 3/3
+	Flying
+	When ~ enters the battlefield, return a |Swhite or |Sblue creature you control to its owner's hand. */
 
-// 0x200f53e
+	// 0x200f53e
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -2005,48 +1976,56 @@ int card_sparkcaster(int player, int card, event_t event){
 	return 0;
 }
 
-int card_star_compass(int player, int card, event_t event)
-{
-  /* Star Compass |2
-   * 	  Artifact
-   * 	  Star Compass enters the battlefield tapped.
-   * 	  {T}: Add to your mana pool one mana of any color that a basic land you control could produce. */
+int card_star_compass(int player, int card, event_t event){
+	/*
+	  Star Compass |2
+	  Artifact
+	  ~ enters the battlefield tapped.
+	  {T}: Add to your mana pool one mana of any color that a basic land you control could produce.
+	*/
+	comes_into_play_tapped(player, card, event);
 
-  comes_into_play_tapped(player, card, event);
-  if (event == EVENT_CHANGE_TYPE && affect_me(player, card))
-  {
-    card_instance_t* instance = get_card_instance(player, card);
-    for (int c = 0; c < active_cards_count[player]; ++c)
-      if (in_play(player, c) && is_what(player, c, TYPE_LAND) && has_subtype(player, c, SUBTYPE_BASIC) &&
-          get_colors_of_mana_land_could_produce_ignoring_costs(player, c))
-      {
-        int colors = get_color_of_mana_produced_by_id(get_id(player, card), COLOR_TEST_ANY_COLORED, player);
-        instance->card_color = (uint8_t)colors;
-        instance->mana_color = (uint8_t)colors;
-      }
-  }
-  card_instance_t* instance = get_card_instance(player, card);
-  if (instance->mana_color == 0 || get_card_instance(player, card)->mana_color == COLOR_TEST_COLORLESS)
-  {
-    if (event == EVENT_CAN_ACTIVATE && player == AI)
-      return 0;
-    if (event == EVENT_ACTIVATE && can_produce_mana(player, card))
-    {
-      produce_mana_tapped(player, card, COLOR_COLORLESS, 0);
-      return 0;
-    }
-    if (event == EVENT_COUNT_MANA)
-      return 0;
-  }
-  return mana_producer(player, card, event);
+	if (event == EVENT_CHANGE_TYPE && affect_me(player, card)){
+		card_instance_t* instance = get_card_instance(player, card);
+		int c;
+		for(c=0; c<active_cards_count[player]; c++){
+			if( in_play(player, c) && is_what(player, c, TYPE_LAND) && has_subtype(player, c, SUBTYPE_BASIC) &&
+				get_colors_of_mana_land_could_produce_ignoring_costs(player, c) )
+			{
+				instance->mana_color = instance->card_color = get_color_of_mana_produced_by_id(get_id(player, card), COLOR_TEST_ANY_COLORED, player);
+			}
+		}
+	}
+
+	if (get_card_instance(player, card)->mana_color == 0 || get_card_instance(player, card)->mana_color == COLOR_TEST_COLORLESS ){
+		// Can't produce mana, but can still tap for 0
+		if (event == EVENT_CAN_ACTIVATE && player == AI){
+			return 0;
+		}
+		if (event == EVENT_ACTIVATE){
+			if (can_produce_mana(player, card)){
+				produce_mana_tapped(player, card, COLOR_COLORLESS, 0);
+				return 0;
+			}
+		}
+		if (event == EVENT_COUNT_MANA){
+			return 0;
+		}
+	}
+
+	return mana_producer(player, card, event);
 }
 
+// Steel Leaf Paladin => 0x2008a81 card_fleetfoot_panther
+
 int card_stormscape_battlemage(int player, int card, event_t event){
-  /* Stormscape Battlemage |2|U
-   * 	  Creature - Metathran Wizard 2/2
-   * 	  Kicker {W} and/or {2}{B}
-   * 	  When Stormscape Battlemage enters the battlefield, if it was kicked with its {W} kicker, you gain 3 life.
-   * 	  When Stormscape Battlemage enters the battlefield, if it was kicked with its {2}{B} kicker, destroy target nonblack creature. That creature can't be regenerated. */
+	/*
+	  Stormscape Battlemage |2|U
+	  Creature - Metathran Wizard 2/2
+	  Kicker {W} and/or {2}{B}
+	  When ~ enters the battlefield, if it was kicked with its {W} kicker, you gain 3 life.
+	  When ~ enters the battlefield, if it was kicked with its {2}{B} kicker, destroy target nonblack creature. That creature can't be regenerated.
+	*/
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		target_definition_t td;
@@ -2066,7 +2045,7 @@ int card_stormscape_battlemage(int player, int card, event_t event){
 			default_target_definition(player, card, &td, TYPE_CREATURE);
 			td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
 			td.allow_cancel = 0;
-			if( can_target(&td) && new_pick_target(&td, get_sleighted_color_text(player, card, "Select target non%s creature", COLOR_BLACK), 0, 0| GS_LITERAL_PROMPT) ){
+			if( can_target(&td) && new_pick_target(&td, get_sleighted_color_text(player, card, "Select target non%s creature", COLOR_BLACK), 0, GS_LITERAL_PROMPT) ){
 				kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 			}
 			instance->number_of_targets = 0;
@@ -2092,10 +2071,10 @@ int card_stormscape_familiar(int player, int card, event_t event)
 
 int card_strafe(int player, int card, event_t event)
 {
-/* CARD_ID_STRAFE	5312
-Strafe	|R
-Sorcery
-~ deals 3 damage to target non|Sred creature. */
+	/* CARD_ID_STRAFE	5312
+	Strafe	|R
+	Sorcery
+	~ deals 3 damage to target non|Sred creature. */
 
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
@@ -2120,11 +2099,11 @@ Sorcery
 }
 
 int card_stratadon(int player, int card, event_t event){
-/* CARD_ID_STRATADON	5313
-Stratadon	|10
-Artifact Creature - Beast 5/5
-Domain - ~ costs |1 less to cast for each basic land type among lands you control.
-Trample */
+	/* CARD_ID_STRATADON	5313
+	Stratadon	|10
+	Artifact Creature - Beast 5/5
+	Domain - ~ costs |1 less to cast for each basic land type among lands you control.
+	Trample */
 
 	if(event == EVENT_MODIFY_COST ){
 		COST_COLORLESS -= count_domain(player, card);
@@ -2133,10 +2112,10 @@ Trample */
 }
 
 int card_sunken_hope(int player, int card, event_t event){
-/* CARD_ID_SUNKEN_HOPE	5314
-Sunken Hope	|3|U|U
-Enchantment
-At the beginning of each player's upkeep, that player returns a creature he or she controls to its owner's hand. */
+	/* CARD_ID_SUNKEN_HOPE	5314
+	Sunken Hope	|3|U|U
+	Enchantment
+	At the beginning of each player's upkeep, that player returns a creature he or she controls to its owner's hand. */
 
 	upkeep_trigger_ability(player, card, event, ANYBODY);
 
@@ -2163,11 +2142,13 @@ At the beginning of each player's upkeep, that player returns a creature he or s
 }
 
 int card_sunscape_battlemage(int player, int card, event_t event){
-  /* Sunscape Battlemage |2|W
-   * 	  Creature - Human Wizard 2/2
-   * 	  Kicker {1}{G} and/or {2}{U} (You may pay an additional {1}{G} and/or {2}{U} as you cast this spell.)
-   * 	  When Sunscape Battlemage enters the battlefield, if it was kicked with its {1}{G} kicker, destroy target creature with flying.
-   * 	  When Sunscape Battlemage enters the battlefield, if it was kicked with its {2}{U} kicker, draw two cards. */
+	/*
+	  Sunscape Battlemage |2|W
+	  Creature - Human Wizard 2/2
+	  Kicker {1}{G} and/or {2}{U} (You may pay an additional {1}{G} and/or {2}{U} as you cast this spell.)
+	  When ~ enters the battlefield, if it was kicked with its {1}{G} kicker, destroy target creature with flying.
+	  When ~ enters the battlefield, if it was kicked with its {2}{U} kicker, draw two cards.
+	*/
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		target_definition_t td;
@@ -2212,11 +2193,11 @@ int card_sunscape_familiar(int player, int card, event_t event)
 }
 
 int card_tahngarth_talruum_hero(int player, int card, event_t event){
-/* CARD_ID_TAHNGARTH_TALRUUM_HERO	5318
-Tahngarth, Talruum Hero	|3|R|R
-Legendary Creature - Minotaur Warrior 4/4
-Vigilance
-|1|R, |T: ~ deals damage equal to its power to target creature. That creature deals damage equal to its power to ~. */
+	/* CARD_ID_TAHNGARTH_TALRUUM_HERO	5318
+	Tahngarth, Talruum Hero	|3|R|R
+	Legendary Creature - Minotaur Warrior 4/4
+	Vigilance
+	|1|R, |T: ~ deals damage equal to its power to target creature. That creature deals damage equal to its power to ~. */
 
 	check_legend_rule(player, card, event);
 
@@ -2271,7 +2252,7 @@ int card_terminal_moraine(int player, int card, event_t event){
 			choice = CHOICE_TUTOR_LAND;
 		}
 		instance->info_slot = choice;
-		if( !IS_AI(player) && !paying_mana() ){
+		if( ! IS_AI(player) && ! paying_mana() ){
 			choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Produce mana", 1, 1,
 							"Sac & Tutor basic land", 1, 5);
@@ -2304,10 +2285,11 @@ int card_terminal_moraine(int player, int card, event_t event){
 }
 
 int card_terminate(int player, int card, event_t event){
-  /* Terminate |B|R
-   * 	  Instant
-   * 	  Destroy target creature. It can't be regenerated. */
-
+	/*
+	  Terminate |B|R
+	  Instant
+	  Destroy target creature. It can't be regenerated.
+	*/
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -2389,12 +2371,13 @@ int card_thornscape_familiar(int player, int card, event_t event)
 }
 
 int card_thunderscape_battlemage(int player, int card, event_t event){
-  /* Thunderscape Battlemage |2|R
-   * 	  Creature - Human Wizard 2/2
-   * 	  Kicker {1}{B} and/or {G} (You may pay an additional {1}{B} and/or {G} as you cast this spell.)
-   * 	  When Thunderscape Battlemage enters the battlefield, if it was kicked with its {1}{B} kicker, target player discards two cards.
-   * 	  When Thunderscape Battlemage enters the battlefield, if it was kicked with its {G} kicker, destroy target enchantment. */
-
+	/*
+	  Thunderscape Battlemage |2|R
+	  Creature - Human Wizard 2/2
+	  Kicker {1}{B} and/or {G} (You may pay an additional {1}{B} and/or {G} as you cast this spell.)
+	  When ~ enters the battlefield, if it was kicked with its {1}{B} kicker, target player discards two cards.
+	  When ~ enters the battlefield, if it was kicked with its {G} kicker, destroy target enchantment.
+	*/
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
@@ -2451,13 +2434,12 @@ int card_thunderscape_familiar(int player, int card, event_t event)
 }
 
 int card_treva_charm(int player, int card, event_t event){
-  /* Treva's Charm |W|U|G
-   * Instant
-   * Choose one �
-   * � Destroy target enchantment.
-   * � Exile target attacking creature.
-   * � Draw a card, then discard a card. */
-
+	/* Treva's Charm |W|U|G
+	 * Instant
+	 * Choose one -
+	 * * Destroy target enchantment.
+	 * * Exile target attacking creature.
+	 * * Draw a card, then discard a card. */
 	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
@@ -2528,10 +2510,10 @@ int card_treva_charm(int player, int card, event_t event){
 }
 
 int card_urzas_guilt(int player, int card, event_t event){
-/* CARD_ID_URZAS_GUILT	5326
-Urza's Guilt	|2|U|B
-Sorcery
-Each player draws two cards, then discards three cards, then loses 4 life. */
+	/* CARD_ID_URZAS_GUILT	5326
+	Urza's Guilt	|2|U|B
+	Sorcery
+	Each player draws two cards, then discards three cards, then loses 4 life. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		APNAP(p,{
@@ -2547,12 +2529,12 @@ Each player draws two cards, then discards three cards, then loses 4 life. */
 }
 
 int card_voice_of_all(int player, int card, event_t event){
-/* CARD_ID_VOICE_OF_ALL	1620
-Voice of All	|2|W|W
-Creature - Angel 2/2
-Flying
-As ~ enters the battlefield, choose a color.
-~ has protection from the chosen color. */
+	/* CARD_ID_VOICE_OF_ALL	1620
+	Voice of All	|2|W|W
+	Creature - Angel 2/2
+	Flying
+	As ~ enters the battlefield, choose a color.
+	~ has protection from the chosen color. */
 
 	// original code : 0x4e4a34
 
@@ -2568,10 +2550,6 @@ As ~ enters the battlefield, choose a color.
 }
 
 int card_warped_devotion(int player, int card, event_t event){
-  /* Warped Devotion	|2|B
-   * Enchantment
-   * Whenever a permanent is returned to a player's hand, that player discards a card. */
-
 	/*
 	  0x4151A0
 	  Warped Devotion |2|B

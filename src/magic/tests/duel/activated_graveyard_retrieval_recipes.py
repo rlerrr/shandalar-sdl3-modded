@@ -7,7 +7,7 @@ from death_counter_trigger_recipes import exact
 from recipes import cost_from_oracle
 RUIN,ADVOCATE,WISDOM,GUTTER=11787,5946,5579,19648
 FAMILY='activated_graveyard_retrieval';PREFIX='ActivatedGraveyardRetrievalRecipe';SEED=9005
-SOURCES={RUIN:'m12.c',ADVOCATE:'judgement.c',WISDOM:'odissey.c',GUTTER:'ravnica_allegiance.c'}
+SOURCES={RUIN:'m12.c',ADVOCATE:'judgement.c',WISDOM:'odyssey.c',GUTTER:'ravnica_allegiance.c'}
 MODES={RUIN:('mana','return_budget3','wrong_type_mana','return_exact2','short','empty'),
  ADVOCATE:('own','foe','fresh','own_grave_only','offturn'),
  WISDOM:('creature','shared_artifact','land','nonmatching','short','empty_hand','empty_grave'),
@@ -196,7 +196,7 @@ def expand(name,csvid,declaration,shape,chosen,rows,oracle):
 
 PILOTS=set(SOURCES)
 FENGRAF,RESERVOIR,NULLMAGE,FIELD,TITAN,SHARD,SPURNMAGE,NISSA,SEER,FOLLY,MULTANI=12199,11315,5983,5654,10051,6781,6010,16462,18158,18459,18469
-SOURCES.update({FENGRAF:'dark_ascension.c',RESERVOIR:'scars_of_mirrodin.c',NULLMAGE:'judgement.c',FIELD:'odissey.c',TITAN:'shards_of_alara.c',SHARD:'mirrodin.c',SPURNMAGE:'judgement.c',NISSA:'kaladesh.c',SEER:'rivals_of_ixalan.c',FOLLY:'dominaria.c',MULTANI:'dominaria.c'})
+SOURCES.update({FENGRAF:'dark_ascension.c',RESERVOIR:'scars_of_mirrodin.c',NULLMAGE:'judgement.c',FIELD:'odyssey.c',TITAN:'shards_of_alara.c',SHARD:'mirrodin.c',SPURNMAGE:'judgement.c',NISSA:'kaladesh.c',SEER:'rivals_of_ixalan.c',FOLLY:'dominaria.c',MULTANI:'dominaria.c'})
 MODES.update({FENGRAF:('mana','one','mixed_random','empty'),RESERVOIR:('return','wrong_type','short','mana_myr_cast','mana_nonmyr','mana_myr_activation'),
  NULLMAGE:('artifact','enchantment','indestructible','one_grave','fresh'),FIELD:('mana','return','wrong_type_mana'),
  TITAN:('normal','alternate','alternate_short','return','grave_short'),SHARD:('black','generic','short','wrong_type'),

@@ -66,7 +66,6 @@
           "callback_sha256": "7c5718d49ea2d0c0abbcbcee3c0036783664d329763b20b819cf2023a0573a4b",
           "callback": "card_archetype_of_aggression",
           "path": "src/manalinkeh/cards/born_of_the_gods.c",
-          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
           "actual_primary_stub": false,
           "active_CMake_source": {
             "glob": "cards/*.c",
@@ -164,7 +163,6 @@
           "callback_sha256": "049106e4deb78803d2a9ef551355cf7df8c8fefd07e42c21643953544e8fc3ec",
           "callback": "card_archetype_of_courage",
           "path": "src/manalinkeh/cards/born_of_the_gods.c",
-          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
           "actual_primary_stub": false,
           "active_CMake_source": {
             "glob": "cards/*.c",
@@ -261,7 +259,6 @@
           "callback_sha256": "8272191b3be79a7e99117f460ccf71c8b4e044fec9c73391fbcedd281e27b7e5",
           "callback": "card_archetype_of_endurance",
           "path": "src/manalinkeh/cards/born_of_the_gods.c",
-          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
           "actual_primary_stub": false,
           "active_CMake_source": {
             "glob": "cards/*.c",
@@ -358,7 +355,6 @@
           "callback_sha256": "fef173d61150da4e5d9f89f7775d03dca6bec9e85189b4877f1d1304136b386b",
           "callback": "card_archetype_of_finality",
           "path": "src/manalinkeh/cards/born_of_the_gods.c",
-          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
           "actual_primary_stub": false,
           "active_CMake_source": {
             "glob": "cards/*.c",
@@ -455,7 +451,6 @@
           "callback_sha256": "c17005088ac6929469a824c9f68c1e157d2a129571d87715261656f9724b3622",
           "callback": "card_archetype_of_imagination",
           "path": "src/manalinkeh/cards/born_of_the_gods.c",
-          "source_sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
           "actual_primary_stub": false,
           "active_CMake_source": {
             "glob": "cards/*.c",

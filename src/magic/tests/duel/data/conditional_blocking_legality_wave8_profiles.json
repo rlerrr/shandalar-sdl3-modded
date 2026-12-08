@@ -32,8 +32,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/time_spiral.c",
-        "line": 528,
-        "sha256": "c16649db59add837dc6a3b382999a70690a831fc4d582582db2d9a30102bb845",
+        "line": 381,
         "symbol": "card_amrou_seekers"
       }
     },
@@ -68,8 +67,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/legends.c",
-        "line": 2040,
-        "sha256": "d7e3d27299b5be320f972f7c3629b9fb6cabaecae969484dff8f0dd41810117a",
+        "line": 1962,
         "symbol": "card_elven_riders"
       }
     },
@@ -103,8 +101,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/the_dark.c",
-        "line": 418,
-        "sha256": "ae6ab4577044567c895fe73ecc6ac44f4cc671b73bd09aa75f83f2864c265e6b",
+        "line": 393,
         "symbol": "card_bog_rats"
       }
     },
@@ -138,8 +135,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/aether_revolt.c",
-        "line": 4362,
-        "sha256": "98cdcc0c8f3aff4b5c3ce9d7e4a14f3aa075ff6da63ff3b13d09a44d76c476b7",
+        "line": 3602,
         "symbol": "card_outland_boar"
       }
     },
@@ -170,8 +166,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/avacyn_restored.c",
-        "line": 5803,
-        "sha256": "687e809a1c0a137b55210360fff23178082e267d6f4970499655ef6ea4d44bce",
+        "line": 5556,
         "symbol": "card_wandering_wolf"
       }
     },
@@ -202,8 +197,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 5481,
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75",
+        "line": 5479,
         "symbol": "card_scrapdiver_serpent"
       }
     },
@@ -236,8 +230,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/born_of_the_gods.c",
-        "line": 1942,
-        "sha256": "7b81b4f22e1d402dfc648a104eb55ca094761feddcae0860f64b88647062cc55",
+        "line": 2068,
         "symbol": "card_felhide_brawler"
       }
     },
@@ -268,8 +261,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/prophecy.c",
-        "line": 343,
-        "sha256": "e47e6aa67b4c2d7b8ab3c8f017fde322a499bc2a29d3c64d305e6cf0a9a66f9e",
+        "line": 335,
         "symbol": "card_branded_brawlers"
       }
     },
@@ -304,8 +296,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/planar_chaos.c",
-        "line": 3346,
-        "sha256": "b46148715eccb4425c09bdadf91c71dcb1569910d21fa6758f4988c72778c62c",
+        "line": 3081,
         "symbol": "card_skirk_shaman"
       }
     },
@@ -339,8 +330,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 1422,
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33",
+        "line": 1440,
         "symbol": "card_prowling_nightstalker"
       }
     },
@@ -374,8 +364,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/portal_1_2_3k.c",
-        "line": 1422,
-        "sha256": "9ebb12c4108ac5848332addac2199b3e7416492fe5ce24e38e49aaa7e3d38f33",
+        "line": 1440,
         "symbol": "card_prowling_nightstalker"
       }
     },
@@ -425,8 +414,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/gatecrash.c",
-        "line": 6733,
-        "sha256": "5be363bd38955a7a2cac85f8ab209c4748d2ba0285c70adcc0da68ed36d94d4a",
+        "line": 6499,
         "symbol": "card_deathcult_rogue"
       }
     },
@@ -461,8 +449,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/innistrad.c",
-        "line": 5664,
-        "sha256": "c47d29f9fac5619d74df08a83e2f323f9e1b5adde5a4a1f45663f29d8d548087",
+        "line": 5657,
         "symbol": "card_orchard_spirit"
       }
     },
@@ -497,8 +484,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/innistrad.c",
-        "line": 5664,
-        "sha256": "c47d29f9fac5619d74df08a83e2f323f9e1b5adde5a4a1f45663f29d8d548087",
+        "line": 5657,
         "symbol": "card_orchard_spirit"
       }
     },
@@ -532,8 +518,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/ice_age.c",
-        "line": 10155,
-        "sha256": "91423745e010334b252c03fe07f2ed144040400dac9fb38417f766ce7c1b4c7c",
+        "line": 9146,
         "symbol": "card_stone_spirit"
       }
     },
@@ -567,8 +552,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/ice_age.c",
-        "line": 10155,
-        "sha256": "91423745e010334b252c03fe07f2ed144040400dac9fb38417f766ce7c1b4c7c",
+        "line": 9146,
         "symbol": "card_stone_spirit"
       }
     },
@@ -602,8 +586,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/antiquities.c",
-        "line": 172,
-        "sha256": "d7b240e7cd6c7c9e48f8404044ff48acbcb34832b2695b5b0562ec4212e6b1d0",
+        "line": 155,
         "symbol": "card_argothian_pixies"
       }
     },
@@ -635,8 +618,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/aether_revolt.c",
-        "line": 4362,
-        "sha256": "98cdcc0c8f3aff4b5c3ce9d7e4a14f3aa075ff6da63ff3b13d09a44d76c476b7",
+        "line": 3602,
         "symbol": "card_outland_boar"
       }
     },
@@ -668,8 +650,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/aether_revolt.c",
-        "line": 4362,
-        "sha256": "98cdcc0c8f3aff4b5c3ce9d7e4a14f3aa075ff6da63ff3b13d09a44d76c476b7",
+        "line": 3602,
         "symbol": "card_outland_boar"
       }
     },
@@ -701,8 +682,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/aether_revolt.c",
-        "line": 4362,
-        "sha256": "98cdcc0c8f3aff4b5c3ce9d7e4a14f3aa075ff6da63ff3b13d09a44d76c476b7",
+        "line": 3602,
         "symbol": "card_outland_boar"
       }
     },
@@ -733,8 +713,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 5481,
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75",
+        "line": 5479,
         "symbol": "card_scrapdiver_serpent"
       }
     },
@@ -765,8 +744,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/scars_of_mirrodin.c",
-        "line": 5481,
-        "sha256": "f0212bb7c1e51d46d378c7ef5b9d9b41a45d553199397c1a455bf49f155d4c75",
+        "line": 5479,
         "symbol": "card_scrapdiver_serpent"
       }
     },
@@ -799,8 +777,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/zendikar.c",
-        "line": 2539,
-        "sha256": "e97877480b7610ffc703f29d79dfc73c0be1d7e130b680627147b6da0c1932f1",
+        "line": 2418,
         "symbol": "card_mindless_null"
       }
     },
@@ -836,8 +813,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/shadows_over_innistrad.c",
-        "line": 4678,
-        "sha256": "82e12d667575627cc3694110c1f2c98243d1d1ee7b9eeeed7e0925c01e2e8427",
+        "line": 4512,
         "symbol": "card_howlpack_wolf"
       }
     },
@@ -868,8 +844,7 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/prophecy.c",
-        "line": 343,
-        "sha256": "e47e6aa67b4c2d7b8ab3c8f017fde322a499bc2a29d3c64d305e6cf0a9a66f9e",
+        "line": 335,
         "symbol": "card_branded_brawlers"
       }
     }

@@ -28,8 +28,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/weatherlight.c",
-        "sha256": "7002a4fbb7fccd4891416d593caa50bcf3bf225a36c4d4ef90930f27eb0b0937"
+        "path": "src/manalinkeh/cards/weatherlight.c"
       }
     },
     "Quicksilver Dagger": {
@@ -62,8 +61,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/apocalypse.c",
-        "sha256": "3a8b8bac2d1cc487526e91c75e9783222873896ff10318117cf09aad67033a89"
+        "path": "src/manalinkeh/cards/apocalypse.c"
       }
     },
     "Predatory Urge": {
@@ -94,8 +92,7 @@
         "kind": "card"
       },
       "compiled_source": {
-        "path": "src/manalinkeh/cards/zendikar.c",
-        "sha256": "e97877480b7610ffc703f29d79dfc73c0be1d7e130b680627147b6da0c1932f1"
+        "path": "src/manalinkeh/cards/zendikar.c"
       }
     }
   },

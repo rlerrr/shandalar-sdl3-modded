@@ -31,9 +31,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_brimstone_mage",
-        "line": 3483
+        "line": 3296
       }
     },
     "Echo Mage": {
@@ -67,9 +66,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_echo_mage",
-        "line": 1815
+        "line": 1775
       }
     },
     "Enclave Cryptologist": {
@@ -103,9 +101,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_enclave_cryptologist",
-        "line": 1907
+        "line": 1871
       }
     },
     "Guul Draz Assassin": {
@@ -139,9 +136,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_guul_draz_assassin",
-        "line": 2919
+        "line": 2742
       }
     },
     "Kazandu Tuskcaller": {
@@ -175,9 +171,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_kazandu_tuskcaller",
-        "line": 4811
+        "line": 4539
       }
     },
     "Null Champion": {
@@ -212,9 +207,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/rise_of_the_eldrazi.c",
-        "sha256": "9007b22dd36cb1a5a40a9b0eab59e944c96a0bf93d3cd342c3ae2f76898906ec",
         "symbol": "card_null_champion",
-        "line": 3156
+        "line": 2983
       }
     }
   },

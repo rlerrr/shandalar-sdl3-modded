@@ -27,9 +27,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/battlebond.c",
-        "sha256": "a10347d519b07d0adaa6f41cccd8f660b8a86643175527f1473d8040b48bf5fc",
         "symbol": "card_stolen_strategy",
-        "line": 1525
+        "line": 960
       }
     },
     "Grenzo, Havoc Raiser": {
@@ -63,9 +62,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/conspiracy-take-the-crown.c",
-        "sha256": "e213c23bf946ee40cd5af68329944668b47db27eb8aef7006cbba67a8a16d46f",
         "symbol": "card_grenzo_havoc_raiser",
-        "line": 1267
+        "line": 1209
       }
     },
     "Stolen Goods": {
@@ -95,9 +93,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/avacyn_restored.c",
-        "sha256": "687e809a1c0a137b55210360fff23178082e267d6f4970499655ef6ea4d44bce",
         "symbol": "card_stolen_goods",
-        "line": 2356
+        "line": 2274
       }
     },
     "Thada Adel, Acquisitor": {
@@ -132,9 +129,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/worldwake.c",
-        "sha256": "4fe2f3e16b323962f278d71e1697cb3595e37f3812f528870eeb90c0696df6e4",
         "symbol": "card_thada_adel_acquisitor",
-        "line": 2995
+        "line": 2766
       }
     },
     "Psychic Intrusion": {
@@ -166,9 +162,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/theros.c",
-        "sha256": "f5465152c19f8162b38e332d548fca9981da11c7085cfb9c247cd3d3ba1c0924",
         "symbol": "card_psychic_intrusion",
-        "line": 5124
+        "line": 5103
       }
     },
     "Hostage Taker": {
@@ -202,9 +197,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/ixalan.c",
-        "sha256": "dec0b8ce6b01ed24f4797a886221752fec13ab0c15bda86ecea2e1c110ae8738",
         "symbol": "card_hostage_taker",
-        "line": 2981
+        "line": 2275
       }
     }
   },

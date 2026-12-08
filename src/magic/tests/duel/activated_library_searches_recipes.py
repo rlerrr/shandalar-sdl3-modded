@@ -8,7 +8,7 @@ from death_counter_trigger_recipes import exact
 from recipes import cost_from_oracle
 FLUTE,FARM,VERGE,VANGUARD,ARCUM,WAY=3724,5541,5964,4683,8333,6316
 FAMILY='activated_library_searches';PREFIX='ActivatedLibrarySearchesRecipe';SEED=9006
-SOURCES={FLUTE:'urza_saga.c',FARM:'odissey.c',VERGE:'judgement.c',VANGUARD:'nemesis.c',ARCUM:'coldsnap.c',WAY:'onslaught.c'}
+SOURCES={FLUTE:'urza_saga.c',FARM:'odyssey.c',VERGE:'judgement.c',VANGUARD:'nemesis.c',ARCUM:'coldsnap.c',WAY:'onslaught.c'}
 MODES={FLUTE:('zero','exact','below','fail_to_find','no_match','tapped','offturn','repeat'),
  FARM:('basic','short','wrong_color','fail_to_find','no_match','muscle_self','muscle_foe','muscle_live'),
  VERGE:('basic','typed_nonbasic','forest_only','plains_only','no_match','fail_to_find','mana','tapped'),

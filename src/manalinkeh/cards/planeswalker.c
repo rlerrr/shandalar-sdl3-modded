@@ -52,39 +52,24 @@ int check_for_alternate_identities(int player, int card){
 	return 0;
 }
 
-int attacking_planeswalker(int player, int card, event_t event)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  if (event == EVENT_SET_LEGACY_EFFECT_NAME)
-  {
-    snprintf(set_legacy_effect_name_addr, 51, "%s",
-             get_card_name_by_id(instance->display_pic_csv_id));
-  }
-  else if (event == EVENT_SET_LEGACY_EFFECT_TEXT)
-  {
-    if (instance->targets[1].player >= 0 && instance->targets[1].card >= 0 &&
-        in_play(instance->targets[1].player, instance->targets[1].card))
-    {
-      snprintf(
-          set_legacy_effect_name_addr, 399, "Attacking %s with %d loyalty.",
-          get_card_name_by_id(instance->display_pic_csv_id),
-          count_counters(instance->targets[1].player, instance->targets[1].card, COUNTER_LOYALTY));
-    }
-    else
-    {
-      snprintf(set_legacy_effect_name_addr, 399, "Attacked %s.",
-               get_card_name_by_id(instance->display_pic_csv_id));
-    }
-  }
-  else if (event == EVENT_TRIGGER && trigger_condition == TRIGGER_END_COMBAT)
-  {
-    // Just remove immediately instead of putting on the stack, since it's not an actual trigger
-    remove_special_flags(instance->targets[0].player, instance->targets[0].card,
-                         SF_ATTACKING_PWALKER);
-    kill_card(player, card, KILL_EXILE);
-  }
-
-  return 0;
+int attacking_planeswalker(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	if (event == EVENT_SET_LEGACY_EFFECT_NAME){
+		snprintf(set_legacy_effect_name_addr, 51, "%s", get_card_name_by_id(instance->display_pic_csv_id));
+	} else if (event == EVENT_SET_LEGACY_EFFECT_TEXT){
+		if (instance->targets[1].player >= 0 && instance->targets[1].card >= 0 && in_play(instance->targets[1].player, instance->targets[1].card)){
+			snprintf(set_legacy_effect_name_addr, 399, "Attacking %s with %d loyalty.",
+					 get_card_name_by_id(instance->display_pic_csv_id),
+					 count_counters(instance->targets[1].player, instance->targets[1].card, COUNTER_LOYALTY));
+		} else {
+			snprintf(set_legacy_effect_name_addr, 399, "Attacked %s.", get_card_name_by_id(instance->display_pic_csv_id));
+		}
+	} else if (event == EVENT_TRIGGER && trigger_condition == TRIGGER_END_COMBAT){
+		// Just remove immediately instead of putting on the stack, since it's not an actual trigger
+		remove_special_flags(instance->targets[0].player, instance->targets[0].card, SF_ATTACKING_PWALKER);
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
 }
 
 int gideon_jura_force_attack(int player, int card, event_t event);
@@ -251,96 +236,172 @@ int planeswalker_its_attacking(int player, int card){
 	return -2;	// Should be impossible - marked SF_ATTACKING_PLANESWALKER, but no effect card found
 }
 
-int planeswalker(int player, int card, event_t event, int loyalty)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
-      reason_for_trigger_controller == player && trigger_cause_controller == player &&
-      trigger_cause == card)
-  {
-    cant_be_responded_to = 1;
-    if (event == EVENT_TRIGGER)
-      event_result |= RESOLVE_TRIGGER_MANDATORY;
-    else if (event == EVENT_RESOLVE_TRIGGER)
-      call_card_function(player, card, EVENT_ETB);
-  }
-  card_data_t *card_d = get_card_data(player, card);
-  if (card_d->cc[2] != CP_TYPE_PLANESWALKER && event != EVENT_CAN_CAST)
-    return 0;
-  enters_the_battlefield_with_counters(player, card, event, COUNTER_LOYALTY, loyalty);
-  if (event == EVENT_STATIC_EFFECTS && affect_me(player, card))
-  {
-    if (get_setting(SETTING_OLD_PW_RULES))
-      check_for_alternate_identities(player, card);
-    if (count_counters(player, card, COUNTER_LOYALTY) == 0 &&
-        SBYTE0(instance->targets[9].player) == 2)
-    {
-      SET_SBYTE0(instance->targets[9].player) = 3;
-      kill_card(player, card, KILL_STATE_BASED_ACTION);
-      return 0;
-    }
-  }
-  if (event == EVENT_RESOLVE_SPELL)
-    instance->targets[9].player = 2;
-  if (event == EVENT_SHOULD_AI_PLAY)
-  {
-    ai_modifier += 24 * count_counters(player, card, COUNTER_LOYALTY);
-    return should_ai_play(player, card);
-  }
-  if (event == EVENT_CAN_CAST)
-    return 1;
-  if (event == EVENT_CAN_ACTIVATE)
-  {
-    if (instance->targets[9].card > 0 && !is_humiliated(player, card, AL_LOYALTY) &&
-        can_activate_loyalty_ability(player, card) &&
-        (can_sorcery_be_played(player, event) ||
-         (player_bits[player] & PB_CAN_USE_PW_ABILITIES_AS_INSTANT)))
-      return 1;
-  }
-  else if (event == EVENT_ACTIVATE)
-  {
-    if (spell_fizzled != 1)
-    {
-      --instance->targets[9].card;
-      int cost = SBYTE1(instance->targets[9].player);
-      if (cost)
-        add_counters_as_cost(player, card, COUNTER_LOYALTY, cost);
-      SET_SBYTE1(instance->targets[9].player) = 0;
-    }
-  }
-  else if (event == EVENT_CAN_SKIP_TURN || event == EVENT_RESOLVE_SPELL)
-    instance->targets[9].card = 1 + (check_battlefield_for_id(player, CARD_ID_OATH_OF_TEFERI) != 0);
-  if (trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLARE_ATTACKERS &&
-      current_turn == 1 - player && affect_me(trigger_cause_controller, trigger_cause) &&
-      reason_for_trigger_controller == affected_card_controller &&
-      !check_special_flags(trigger_cause_controller, trigger_cause, SF_ATTACKING_PWALKER))
-  {
-    cant_be_responded_to = 1;
-    if (event == EVENT_TRIGGER)
-      event_result |= RESOLVE_TRIGGER_MANDATORY;
-    else if (event == EVENT_RESOLVE_TRIGGER)
-    {
-      if (instance->targets[8].player == -1 && instance->targets[8].card == -1)
-      {
-        for (int c = 0; c < active_cards_count[player]; ++c)
-          if (in_play(player, c))
-          {
-            int is_pw = is_planeswalker(player, c);
-            if (c != card && is_pw)
-            {
-              card_instance_t *other = get_card_instance(player, c);
-              other->targets[8].player = player;
-              other->targets[8].card = card;
-            }
+int planeswalker(int player, int card, event_t event, int loyalty){
+	//targets[9].card keeps track of activations remaining; it gets set to 1 on etb & at beginning of turn.
+	// This is so Oath of Teferi can work and The Chain Veil can stack effects the way it's supposed to
+
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) && player == reason_for_trigger_controller && player == trigger_cause_controller && card == trigger_cause){//not etb_ability so that check_for_cip_effects_removal() isn't checked
+		cant_be_responded_to = 1;
+		if (event == EVENT_TRIGGER)
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		else if (event == EVENT_RESOLVE_TRIGGER){
+			call_card_function(player, card, EVENT_ETB_ABILITY);
+		}
+	}
+
+
+	// if somehow this is not a planeswalker, bail out
+	card_data_t* card_d = get_card_data(player, card);
+	if( card_d->cc[2] != 9 && event != EVENT_CAN_CAST ){
+		return 0;
+	}
+
+	// comes into play with some loyalty
+	enters_the_battlefield_with_counters(player, card, event, COUNTER_LOYALTY, loyalty);
+
+	// die if duplicate planeswalker
+	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && get_setting(SETTING_OLD_PW_RULES)){
+		check_for_alternate_identities(player, card);
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		instance->targets[9].player = 2;
+	}
+
+	// die if 0 loyalty
+	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && count_counters(player, card, COUNTER_LOYALTY) == 0 && BYTE0(instance->targets[9].player) == 2 ){
+		SET_SBYTE0(instance->targets[9].player) = 3;
+		kill_card(player, card, KILL_STATE_BASED_ACTION);
+		return 0;
+	}
+
+	if( event == EVENT_SHOULD_AI_PLAY ){
+		ai_modifier += 24 * count_counters(player, card, COUNTER_LOYALTY);
+		return should_ai_play(player, card);
+	}
+
+	if( event == EVENT_CAN_CAST ){
+		return 1;
+	}
+
+	// once per turn... sorcery only
+	if( event == EVENT_CAN_ACTIVATE && instance->targets[9].card > 0 && !is_humiliated(player, card, AL_LOYALTY) ){
+		if( can_activate_loyalty_ability(player, card) ){
+			if( can_sorcery_be_played(player, event) || (player_bits[player] & PB_CAN_USE_PW_ABILITIES_AS_INSTANT) ){
+				return 1;
+			}
+		}
+	}
+
+	if( event == EVENT_ACTIVATE ){
+		if (spell_fizzled != 1){
+			instance->targets[9].card--;
+
+			int cost = SBYTE1(instance->targets[9].player);
+			if (cost){
+			//	cost += count_cards_by_id(player, CARD_ID_CARTH_THE_LION); Handled in dialog_impl() instead
+				add_counters_as_cost(player, card, COUNTER_LOYALTY, cost);
+			}
+			SET_SBYTE1(instance->targets[9].player) = 0;
+
+		}
+	}
+
+	if( event == EVENT_CAN_SKIP_TURN || event == EVENT_RESOLVE_SPELL ){
+		if( check_battlefield_for_id(player, CARD_ID_OATH_OF_TEFERI))
+			//From Gatherer: If you somehow control more than one Oath of Teferi, you won't be able to activate abilities of planeswalkers you control more than twice in one turn.
+			instance->targets[9].card = 2;
+		else
+			instance->targets[9].card = 1;
+
+	}
+
+    // when creatures attack, prompt for who they attack
+    if( trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLARE_ATTACKERS && current_turn == 1-player){
+          if( affect_me( trigger_cause_controller, trigger_cause ) && reason_for_trigger_controller == affected_card_controller ){
+             if( ! check_special_flags(trigger_cause_controller, trigger_cause, SF_ATTACKING_PWALKER) ){
+				cant_be_responded_to = 1;
+                if(event == EVENT_TRIGGER ){
+                   event_result |= RESOLVE_TRIGGER_MANDATORY;
+                }
+                else if(event == EVENT_RESOLVE_TRIGGER){
+				   // new code starts here
+                   if ( (instance->targets[8].player == -1) && (instance->targets[8].card == -1) ) {
+                      // Inform other Planeswalkers that we chose the attacker
+                      int count;
+                      card_instance_t* otherPlaneswalker;
+                      for (count = 0; count < active_cards_count[player]; ++count){
+                         if( in_play(player, count) && is_planeswalker(player, count) ){
+                            // Don't affect yourself
+                            if (count != card) {
+                               otherPlaneswalker = get_card_instance(player, count);
+                               otherPlaneswalker->targets[8].player = player;
+                               otherPlaneswalker->targets[8].card = card;
+                            }
+                         }
+                      }
+					 // original function call
+                     choose_who_attack(affected_card_controller, affected_card);
+                   } else {
+                      instance->targets[8].player = instance->targets[8].card = -1;
+                   }
+				// new code ends here
+                }
+             }
           }
-        choose_who_attack(affected_card_controller, affected_card);
-      }
-      else
-        instance->targets[8].player = instance->targets[8].card = -1;
-    }
-  }
-  if (check_special_flags(player, card, SF_WONT_RECEIVE_DAMAGE) && event == EVENT_CLEANUP)
-    remove_special_flags(player, card, SF_WONT_RECEIVE_DAMAGE);
-  return 0;
+     }
+
+	/* When damage is dealt to a player, choose to hit the walker instead.
+	 *
+	 * Ideally, this should cause the damage card to reattach to the planeswalker and then resolve normally, so it can be prevented.  All the effects that look
+	 * at damage, though, assume damage_target_card != -1 is a creature.  Damage that *does* get attached to a planeswalker *does* resolve normally; currently
+	 * this can only happen with Fated Conflagration. */
+	// !!!DOM: the rule allowing noncombat damage to be redirected from players to planewalkers no longer exists - remove
+	/*card_instance_t* damage = noncombat_damage_being_prevented(event);	// sic
+	if( damage && damage->damage_source_player != player &&
+		damage->damage_target_player == player && damage->damage_target_card == -1 &&
+		in_play(player, card) && !check_battlefield_for_id(player, CARD_ID_PALISADE_GIANT)
+	  ){
+		int count = active_cards_count[player]-1;
+		while( count > -1 ){
+				if( in_play(player, count) && is_planeswalker(player, count) ){
+					char buffer[100];
+					snprintf(buffer, 100, " Damage this PW (%d loyalty)\n Do not damage this PW", count_counters(player, count, COUNTER_LOYALTY));
+					int ai_choice = 0;
+					if( damage->info_slot >= life[player] ){
+						ai_choice = 1;
+					}
+					int choice = do_dialog(1-player, player, count, -1, -1, buffer, ai_choice);
+					if( choice == 0 ){
+						int dmg = damage->info_slot;
+						damage->info_slot = 0;
+						play_sound_effect(WAV_DAMAGE);
+						remove_counters(player, card, player, count, COUNTER_LOYALTY, dmg);
+
+#if 0
+						damage->damage_target_card = card;	// Not yet robust enough
+#endif
+						 * Cards are recalculated (and thus static effects run) after spell resolution, but before damage resolves, so check again here -
+						 * http://www.slightlymagic.net/forum/viewtopic.php?t=13968
+						if (count_counters(player, count, COUNTER_LOYALTY) == 0 && BYTE0(get_card_instance(player, count)->targets[9].player) == 2){
+							SET_SBYTE0(get_card_instance(player, count)->targets[9].player) = 3;
+							kill_card(player, count, KILL_STATE_BASED_ACTION);
+							return 0;
+						}
+						break;
+					}
+				}
+				count--;
+		}
+	}*/
+
+	// reset the flag for "fog"	effects
+	if( check_special_flags(player, card, SF_WONT_RECEIVE_DAMAGE) && event == EVENT_CLEANUP ){
+		remove_special_flags(player, card, SF_WONT_RECEIVE_DAMAGE);
+	}
+	return 0;
 }
+
 

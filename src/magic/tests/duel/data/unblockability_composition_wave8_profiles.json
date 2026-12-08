@@ -45,9 +45,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/m13.c",
-        "line": 952,
-        "symbol": "card_harbor_bandit",
-        "sha256": "e169a29f8a039b86eb6fad25619b9acb2985975e91628819e9850170bfea5c81"
+        "line": 924,
+        "symbol": "card_harbor_bandit"
       }
     },
     "Trespassing Souleater": {
@@ -91,9 +90,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/new_phyrexia.c",
-        "line": 5187,
-        "symbol": "card_trespassing_souleater",
-        "sha256": "3ef05a75e9bdf075b6f13854a67538520adc8da5d6449fe4604a70b59fa0ed2c"
+        "line": 5033,
+        "symbol": "card_trespassing_souleater"
       }
     },
     "Gearseeker Serpent": {
@@ -141,9 +139,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/kaladesh.c",
-        "line": 1245,
-        "symbol": "card_gearseeker_serpent",
-        "sha256": "4caca6b75b1631533b587bf2bdf76b1c13669c9b4bc4ba6d222b70932dff87e5"
+        "line": 1247,
+        "symbol": "card_gearseeker_serpent"
       }
     },
     "Marchesa's Smuggler": {
@@ -193,9 +190,8 @@
       },
       "compiled_source": {
         "path": "src/manalinkeh/cards/conspiracy.c",
-        "line": 2774,
-        "symbol": "card_marchesas_smuggler",
-        "sha256": "766eb36f66a300ceafb7741cf58f86d1dffc3ca0905331a329fef22d0b58deb8"
+        "line": 2609,
+        "symbol": "card_marchesas_smuggler"
       }
     }
   },
