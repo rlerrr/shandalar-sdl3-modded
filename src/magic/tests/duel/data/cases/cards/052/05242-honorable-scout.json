@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "card": "Honorable Scout",
+  "csvid": 5242,
+  "cases": [
+    {
+      "name": "HonorableScout_OpposingColorsOnly",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Honorable Scout",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Bog Wraith",
+          "ref": "black",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Fire Elemental",
+          "ref": "red",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Blazing Specter",
+          "ref": "blackred",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "green",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Bog Wraith",
+          "ref": "friendly_black",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 26
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HonorableScout_EmptyOpposingBoard",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Honorable Scout",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HonorableScout_OpposingColorsOnly__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Honorable Scout",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Bog Wraith",
+          "ref": "black",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Fire Elemental",
+          "ref": "red",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Blazing Specter",
+          "ref": "blackred",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "green",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Bog Wraith",
+          "ref": "friendly_black",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 26
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

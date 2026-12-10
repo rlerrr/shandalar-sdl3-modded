@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "card": "Cabal Slaver",
+  "csvid": 6078,
+  "cases": [
+    {
+      "name": "CabalSlaver_GoblinCombatMakesDamagedPlayerDiscard",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "goblin",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 19
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CabalSlaver_OpposingGoblinAlsoTriggers",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 110
+        },
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "goblin",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CabalSlaver_TwoDamageMeansOnlyOneDiscard",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Goblin Piker",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard0",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard1",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "goblin",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CabalSlaver_NonGoblinCombatDoesNotTrigger",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "attacker",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "attacker",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CabalSlaver_NoncombatGoblinDamageDoesNotTrigger",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Goblin Piker",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Soul's Fire",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "goblin",
+          "player": -1
+        },
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CabalSlaver_GoblinCombatMakesDamagedPlayerDiscard__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Cabal Slaver",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "discard",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 110
+        },
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "goblin",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 19
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

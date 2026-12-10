@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "card": "Mana Maze",
+  "csvid": 5038,
+  "cases": [
+    {
+      "name": "ManaMaze_LastSpellColorPreventsRepeat",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "second",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "different",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "second",
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "different",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "different",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_OpponentAlsoRestricted",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "second",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "second",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_ColorlessResetsRestriction",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "second",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "different",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Ornithopter",
+          "ref": "reset",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "reset",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "second",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "second",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_NewTurnResetsLastColor",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "second",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "different",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 0,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 1,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 2,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 3,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 4,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 5,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 0,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 1,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 2,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 3,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 4,
+          "value": 0
+        },
+        {
+          "op": "set_mana",
+          "player": 1,
+          "color": 5,
+          "value": 0
+        },
+        {
+          "op": "advance_turn"
+        },
+        {
+          "op": "advance_turn"
+        },
+        {
+          "op": "set_mana",
+          "player": 0,
+          "color": 3,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "second",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "second",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_MazeItselfWasMostRecentBlueSpell",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "blue",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "blue",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_CounteredSpellStillCounts",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Counterspell",
+          "ref": "counter",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "blue",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "cast_response",
+          "ref": "counter",
+          "value": 1
+        },
+        {
+          "op": "resolve_response"
+        },
+        {
+          "op": "cast",
+          "ref": "blue",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ManaMaze_LastSpellColorPreventsRepeat__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mana Maze",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "first",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "second",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "different",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "first",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "second",
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "different",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "different",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

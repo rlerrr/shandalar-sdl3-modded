@@ -1,0 +1,1633 @@
+{
+  "version": 1,
+  "cards": {
+    "5465": {
+      "name": "Afflict",
+      "source_iid": 11452,
+      "handler": "manalinkeh_card_afflict",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "5202": {
+      "name": "Aura Blast",
+      "source_iid": 11591,
+      "handler": "manalinkeh_card_aura_blast",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "5246": {
+      "name": "Implode",
+      "source_iid": 13112,
+      "handler": "manalinkeh_card_implode",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "5895": {
+      "name": "Unhinge",
+      "source_iid": 15238,
+      "handler": "manalinkeh_card_unhinge",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "6068": {
+      "name": "Blatant Thievery",
+      "source_iid": 11716,
+      "handler": "manalinkeh_card_blatant_thievery",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "6018": {
+      "name": "Thriss, Nantuko Primus",
+      "source_iid": 15085,
+      "handler": "manalinkeh_card_thriss_nantuko_primus",
+      "reason": "Mod deck audit: implement or recover this previously null-bound card."
+    },
+    "5393": {
+      "name": "Last Caress",
+      "source_iid": 13362,
+      "handler": "manalinkeh_card_last_caress",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6012": {
+      "name": "Sudden Strength",
+      "source_iid": 14934,
+      "handler": "manalinkeh_card_sudden_strength",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6184": {
+      "name": "Inspirit",
+      "source_iid": 13159,
+      "handler": "manalinkeh_card_inspirit",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5731": {
+      "name": "Thermal Blast",
+      "source_iid": 15061,
+      "handler": "manalinkeh_card_thermal_blast",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6019": {
+      "name": "Toxic Stench",
+      "source_iid": 15155,
+      "handler": "manalinkeh_card_toxic_stench",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5688": {
+      "name": "Second Thoughts",
+      "source_iid": 14480,
+      "handler": "manalinkeh_card_second_thoughts",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6603": {
+      "name": "Wipe Clean",
+      "source_iid": 15516,
+      "handler": "manalinkeh_card_wipe_clean",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests.",
+      "cycling": true
+    },
+    "6582": {
+      "name": "Spark Spray",
+      "source_iid": 14775,
+      "handler": "manalinkeh_card_spark_spray",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests.",
+      "cycling": true
+    },
+    "5300": {
+      "name": "Singe",
+      "source_iid": 14633,
+      "handler": "manalinkeh_card_singe",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6014": {
+      "name": "Swelter",
+      "source_iid": 14969,
+      "handler": "manalinkeh_card_swelter",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6135": {
+      "name": "Essence Fracture",
+      "source_iid": 12500,
+      "handler": "manalinkeh_card_essence_fracture",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests.",
+      "cycling": true
+    },
+    "5968": {
+      "name": "Lead Astray",
+      "source_iid": 13376,
+      "handler": "manalinkeh_card_lead_astray",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5447": {
+      "name": "Tranquil Path",
+      "source_iid": 15169,
+      "handler": "manalinkeh_card_tranquil_path",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5697": {
+      "name": "Simplify",
+      "source_iid": 14632,
+      "handler": "manalinkeh_card_simplify",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6015": {
+      "name": "Swirling Sandstorm",
+      "source_iid": 14976,
+      "handler": "manalinkeh_card_swirling_sandstorm",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6235": {
+      "name": "Righteous Cause",
+      "source_iid": 14254,
+      "handler": "manalinkeh_card_righteous_cause",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5301": {
+      "name": "Sinister Strength",
+      "source_iid": 14635,
+      "handler": "manalinkeh_card_sinister_strength",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6444": {
+      "name": "Starlight Invoker",
+      "source_iid": 14857,
+      "handler": "manalinkeh_card_starlight_invoker",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6446": {
+      "name": "Stonewood Invoker",
+      "source_iid": 14893,
+      "handler": "manalinkeh_card_stonewood_invoker",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6385": {
+      "name": "Glintwing Invoker",
+      "source_iid": 12810,
+      "handler": "manalinkeh_card_glintwing_invoker",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "6377": {
+      "name": "Flamewave Invoker",
+      "source_iid": 12639,
+      "handler": "manalinkeh_card_flamewave_invoker",
+      "reason": "Mod deck audit: new set-local implementation, covered by authored duel behavior tests."
+    },
+    "5199": {
+      "name": "Alpha Kavu",
+      "source_iid": 11490,
+      "handler": "manalinkeh_card_alpha_kavu",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5306": {
+      "name": "Slingshot Goblin",
+      "source_iid": 14692,
+      "handler": "manalinkeh_card_slingshot_goblin",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5753": {
+      "name": "Whipkeeper",
+      "source_iid": 15468,
+      "handler": "manalinkeh_card_whipkeeper",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5702": {
+      "name": "Skyshooter",
+      "source_iid": 14673,
+      "handler": "manalinkeh_card_skyshooter",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5423": {
+      "name": "Quagmire Druid",
+      "source_iid": 14089,
+      "handler": "manalinkeh_card_quagmire_druid",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5845": {
+      "name": "Nantuko Calmer",
+      "source_iid": 13745,
+      "handler": "manalinkeh_card_nantuko_calmer",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5592": {
+      "name": "Krosan Archer",
+      "source_iid": 13324,
+      "handler": "manalinkeh_card_krosan_archer",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5647": {
+      "name": "Pardic Swordsmith",
+      "source_iid": 13925,
+      "handler": "manalinkeh_card_pardic_swordsmith",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5552": {
+      "name": "Dwarven Strike Force",
+      "source_iid": 12399,
+      "handler": "manalinkeh_card_dwarven_strike_force",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5562": {
+      "name": "Face of Fear",
+      "source_iid": 12546,
+      "handler": "manalinkeh_card_face_of_fear",
+      "reason": "Mod deck audit: new set-local activated ability implementation, covered by authored duel behavior tests."
+    },
+    "5936": {
+      "name": "Ember Shot",
+      "source_iid": 12445,
+      "handler": "manalinkeh_card_ember_shot",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6201": {
+      "name": "Mage's Guile",
+      "source_iid": 13485,
+      "handler": "manalinkeh_card_mage_s_guile",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests.",
+      "cycling": true
+    },
+    "5298": {
+      "name": "Shriek of Dread",
+      "source_iid": 14583,
+      "handler": "manalinkeh_card_shriek_of_dread",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6472": {
+      "name": "Accelerated Mutation",
+      "source_iid": 11436,
+      "handler": "manalinkeh_card_accelerated_mutation",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6592": {
+      "name": "Torrent of Fire",
+      "source_iid": 15140,
+      "handler": "manalinkeh_card_torrent_of_fire",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5230": {
+      "name": "Exotic Disease",
+      "source_iid": 12527,
+      "handler": "manalinkeh_card_exotic_disease",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5671": {
+      "name": "Refresh",
+      "source_iid": 14185,
+      "handler": "manalinkeh_card_refresh",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5624": {
+      "name": "Mudhole",
+      "source_iid": 13713,
+      "handler": "manalinkeh_card_mudhole",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6569": {
+      "name": "Reward the Faithful",
+      "source_iid": 14235,
+      "handler": "manalinkeh_card_reward_the_faithful",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6138": {
+      "name": "Fade from Memory",
+      "source_iid": 12550,
+      "handler": "manalinkeh_card_fade_from_memory",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests.",
+      "cycling": true
+    },
+    "5536": {
+      "name": "Deluge",
+      "source_iid": 12255,
+      "handler": "manalinkeh_card_deluge",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6493": {
+      "name": "Claws of Wirewood",
+      "source_iid": 11996,
+      "handler": "manalinkeh_card_claws_of_wirewood",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests.",
+      "cycling": true
+    },
+    "6297": {
+      "name": "Thunder of Hooves",
+      "source_iid": 15088,
+      "handler": "manalinkeh_card_thunder_of_hooves",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5827": {
+      "name": "Invigorating Falls",
+      "source_iid": 13167,
+      "handler": "manalinkeh_card_invigorating_falls",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5743": {
+      "name": "Tremble",
+      "source_iid": 15189,
+      "handler": "manalinkeh_card_tremble",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5304": {
+      "name": "Skyshroud Blessing",
+      "source_iid": 14674,
+      "handler": "manalinkeh_card_skyshroud_blessing",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6182": {
+      "name": "Improvised Armor",
+      "source_iid": 13114,
+      "handler": "manalinkeh_card_improvised_armor",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests.",
+      "cycling": true
+    },
+    "5430": {
+      "name": "Shield of Duty and Reason",
+      "source_iid": 14554,
+      "handler": "manalinkeh_card_shield_of_duty_and_reason",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5648": {
+      "name": "Patriarch's Desire",
+      "source_iid": 13931,
+      "handler": "manalinkeh_card_patriarch_s_desire",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5461": {
+      "name": "Aboshan's Desire",
+      "source_iid": 11432,
+      "handler": "manalinkeh_card_aboshan_s_desire",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5939": {
+      "name": "Exoskeletal Armor",
+      "source_iid": 12525,
+      "handler": "manalinkeh_card_exoskeletal_armor",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "6494": {
+      "name": "Clutch of Undeath",
+      "source_iid": 12020,
+      "handler": "manalinkeh_card_clutch_of_undeath",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5283": {
+      "name": "Pygmy Kavu",
+      "source_iid": 14079,
+      "handler": "manalinkeh_card_pygmy_kavu",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5242": {
+      "name": "Honorable Scout",
+      "source_iid": 13043,
+      "handler": "manalinkeh_card_honorable_scout",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5905": {
+      "name": "Aven Fogbringer",
+      "source_iid": 11608,
+      "handler": "manalinkeh_card_aven_fogbringer",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5245": {
+      "name": "Hunting Drake",
+      "source_iid": 13073,
+      "handler": "manalinkeh_card_hunting_drake",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5511": {
+      "name": "Cephalid Scout",
+      "source_iid": 11931,
+      "handler": "manalinkeh_card_cephalid_scout",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5601": {
+      "name": "Limestone Golem",
+      "source_iid": 13424,
+      "handler": "manalinkeh_card_limestone_golem",
+      "reason": "Mod deck audit: new set-local implementation covered by per-card duel behavior tests."
+    },
+    "5911": {
+      "name": "Battlewise Aven",
+      "source_iid": 11681,
+      "handler": "manalinkeh_card_battlewise_aven",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5610": {
+      "name": "Metamorphic Wurm",
+      "source_iid": 13589,
+      "handler": "manalinkeh_card_metamorphic_wurm",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5261": {
+      "name": "Mire Kavu",
+      "source_iid": 13621,
+      "handler": "manalinkeh_card_mire_kavu",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5844": {
+      "name": "Nantuko Blightcutter",
+      "source_iid": 13744,
+      "handler": "manalinkeh_card_nantuko_blightcutter",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5775": {
+      "name": "Boneshard Slasher",
+      "source_iid": 11788,
+      "handler": "manalinkeh_card_boneshard_slasher",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "6455": {
+      "name": "Vexing Beetle",
+      "source_iid": 15322,
+      "handler": "manalinkeh_card_vexing_beetle",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "6352": {
+      "name": "Cloudreach Cavalry",
+      "source_iid": 12018,
+      "handler": "manalinkeh_card_cloudreach_cavalry",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5403": {
+      "name": "Minotaur Tactician",
+      "source_iid": 13620,
+      "handler": "manalinkeh_card_minotaur_tactician",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5642": {
+      "name": "Otarian Juggernaut",
+      "source_iid": 13892,
+      "handler": "manalinkeh_card_otarian_juggernaut",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests.",
+      "force_attack": true
+    },
+    "6517": {
+      "name": "Dragonstalker",
+      "source_iid": 12340,
+      "handler": "manalinkeh_card_dragonstalker",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "6456": {
+      "name": "Vile Deacon",
+      "source_iid": 15342,
+      "handler": "manalinkeh_card_vile_deacon",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5339": {
+      "name": "Bog Gnarr",
+      "source_iid": 11770,
+      "handler": "manalinkeh_card_bog_gnarr",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5376": {
+      "name": "Glade Gnarr",
+      "source_iid": 12796,
+      "handler": "manalinkeh_card_glade_gnarr",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "6546": {
+      "name": "Kurgadon",
+      "source_iid": 13336,
+      "handler": "manalinkeh_card_kurgadon",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "6332": {
+      "name": "Wretched Anurid",
+      "source_iid": 15552,
+      "handler": "manalinkeh_card_wretched_anurid",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5770": {
+      "name": "Aven Trooper",
+      "source_iid": 11616,
+      "handler": "manalinkeh_card_aven_trooper",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5568": {
+      "name": "Fledgling Imp",
+      "source_iid": 12649,
+      "handler": "manalinkeh_card_fledgling_imp",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5569": {
+      "name": "Frenetic Ogre",
+      "source_iid": 12711,
+      "handler": "manalinkeh_card_frenetic_ogre",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5665": {
+      "name": "Pulsating Illusion",
+      "source_iid": 14068,
+      "handler": "manalinkeh_card_pulsating_illusion",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5480": {
+      "name": "Balshan Griffin",
+      "source_iid": 11645,
+      "handler": "manalinkeh_card_balshan_griffin",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5783": {
+      "name": "Centaur Veteran",
+      "source_iid": 11925,
+      "handler": "manalinkeh_card_centaur_veteran",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5347": {
+      "name": "Coastal Drake",
+      "source_iid": 12025,
+      "handler": "manalinkeh_card_coastal_drake",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5545": {
+      "name": "Dogged Hunter",
+      "source_iid": 12312,
+      "handler": "manalinkeh_card_dogged_hunter",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5474": {
+      "name": "Aven Archer",
+      "source_iid": 11602,
+      "handler": "manalinkeh_card_aven_archer",
+      "reason": "Mod deck audit: set-local creature implementation with per-card duel behavior tests."
+    },
+    "5309": {
+      "name": "Stone Kavu",
+      "source_iid": 14889,
+      "handler": "manalinkeh_card_stone_kavu",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5390": {
+      "name": "Kavu Glider",
+      "source_iid": 13251,
+      "handler": "manalinkeh_card_kavu_glider",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5205": {
+      "name": "Caldera Kavu",
+      "source_iid": 11872,
+      "handler": "manalinkeh_card_caldera_kavu",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5513": {
+      "name": "Chainflinger",
+      "source_iid": 11943,
+      "handler": "manalinkeh_card_chainflinger",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5779": {
+      "name": "Cabal Torturer",
+      "source_iid": 11863,
+      "handler": "manalinkeh_card_cabal_torturer",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5469": {
+      "name": "Ashen Firebeast",
+      "source_iid": 11575,
+      "handler": "manalinkeh_card_ashen_firebeast",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5883": {
+      "name": "Stern Judge",
+      "source_iid": 14875,
+      "handler": "manalinkeh_card_stern_judge",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5829": {
+      "name": "Krosan Constrictor",
+      "source_iid": 13325,
+      "handler": "manalinkeh_card_krosan_constrictor",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "6164": {
+      "name": "Grassland Crusader",
+      "source_iid": 12878,
+      "handler": "manalinkeh_card_grassland_crusader",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "6128": {
+      "name": "Elvish Pathcutter",
+      "source_iid": 12442,
+      "handler": "manalinkeh_card_elvish_pathcutter",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5482": {
+      "name": "Barbarian Lunatic",
+      "source_iid": 11655,
+      "handler": "manalinkeh_card_barbarian_lunatic",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5404": {
+      "name": "Mournful Zombie",
+      "source_iid": 13705,
+      "handler": "manalinkeh_card_mournful_zombie",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5219": {
+      "name": "Disciple of Kangee",
+      "source_iid": 12285,
+      "handler": "manalinkeh_card_disciple_of_kangee",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5203": {
+      "name": "Aurora Griffin",
+      "source_iid": 11598,
+      "handler": "manalinkeh_card_aurora_griffin",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5448": {
+      "name": "Tundra Kavu",
+      "source_iid": 15207,
+      "handler": "manalinkeh_card_tundra_kavu",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5248": {
+      "name": "Kavu Recluse",
+      "source_iid": 13253,
+      "handler": "manalinkeh_card_kavu_recluse",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5466": {
+      "name": "Amugaba",
+      "source_iid": 11499,
+      "handler": "manalinkeh_card_amugaba",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5976": {
+      "name": "Mirror Wall",
+      "source_iid": 13630,
+      "handler": "manalinkeh_card_mirror_wall",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5855": {
+      "name": "Pardic Lancer",
+      "source_iid": 13923,
+      "handler": "manalinkeh_card_pardic_lancer",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5803": {
+      "name": "Enslaved Dwarf",
+      "source_iid": 12477,
+      "handler": "manalinkeh_card_enslaved_dwarf",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5969": {
+      "name": "Liberated Dwarf",
+      "source_iid": 13398,
+      "handler": "manalinkeh_card_liberated_dwarf",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5429": {
+      "name": "Savage Gorilla",
+      "source_iid": 14411,
+      "handler": "manalinkeh_card_savage_gorilla",
+      "reason": "Mod deck audit: set-local activated ability implementation with per-card duel behavior tests."
+    },
+    "5241": {
+      "name": "Hobble",
+      "source_iid": 13037,
+      "handler": "manalinkeh_card_hobble",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5247": {
+      "name": "Insolence",
+      "source_iid": 13157,
+      "handler": "manalinkeh_card_insolence",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5305": {
+      "name": "Sleeping Potion",
+      "source_iid": 14689,
+      "handler": "manalinkeh_card_sleeping_potion",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5362": {
+      "name": "Dwarven Patrol",
+      "source_iid": 12396,
+      "handler": "manalinkeh_card_dwarven_patrol",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5414": {
+      "name": "Penumbra Kavu",
+      "source_iid": 13942,
+      "handler": "manalinkeh_card_penumbra_kavu",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6501": {
+      "name": "Death's-Head Buzzard",
+      "source_iid": 12222,
+      "handler": "manalinkeh_card_death_s_head_buzzard",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5784": {
+      "name": "Cephalid Aristocrat",
+      "source_iid": 11928,
+      "handler": "manalinkeh_card_cephalid_aristocrat",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5920": {
+      "name": "Cabal Trainee",
+      "source_iid": 11864,
+      "handler": "manalinkeh_card_cabal_trainee",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5952": {
+      "name": "Goretusk Firebeast",
+      "source_iid": 12864,
+      "handler": "manalinkeh_card_goretusk_firebeast",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6007": {
+      "name": "Spellgorger Barbarian",
+      "source_iid": 14788,
+      "handler": "manalinkeh_card_spellgorger_barbarian",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6256": {
+      "name": "Shaleskin Bruiser",
+      "source_iid": 14533,
+      "handler": "manalinkeh_card_shaleskin_bruiser",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6277": {
+      "name": "Spitfire Handler",
+      "source_iid": 14817,
+      "handler": "manalinkeh_card_spitfire_handler",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5272": {
+      "name": "Phyrexian Bloodstock",
+      "source_iid": 13965,
+      "handler": "manalinkeh_card_phyrexian_bloodstock",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6127": {
+      "name": "Elvish Guidance",
+      "source_iid": 12438,
+      "handler": "manalinkeh_card_elvish_guidance",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6250": {
+      "name": "Sea's Claim",
+      "source_iid": 14471,
+      "handler": "manalinkeh_card_sea_s_claim",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6026": {
+      "name": "Venomous Vines",
+      "source_iid": 15305,
+      "handler": "manalinkeh_card_venomous_vines",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6308": {
+      "name": "Unified Strike",
+      "source_iid": 15242,
+      "handler": "manalinkeh_card_unified_strike",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5891": {
+      "name": "Temporary Insanity",
+      "source_iid": 15044,
+      "handler": "manalinkeh_card_temporary_insanity",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6296": {
+      "name": "Threaten",
+      "source_iid": 15082,
+      "handler": "manalinkeh_card_threaten",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5934": {
+      "name": "Earsplitting Rats",
+      "source_iid": 12407,
+      "handler": "manalinkeh_card_earsplitting_rats",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5263": {
+      "name": "Mogg Jailer",
+      "source_iid": 13668,
+      "handler": "manalinkeh_card_mogg_jailer",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5264": {
+      "name": "Morgue Toad",
+      "source_iid": 13694,
+      "handler": "manalinkeh_card_morgue_toad",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5229": {
+      "name": "Escape Routes",
+      "source_iid": 12494,
+      "handler": "manalinkeh_card_escape_routes",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5254": {
+      "name": "Magnigoth Treefolk",
+      "source_iid": 13502,
+      "handler": "manalinkeh_card_magnigoth_treefolk",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5220": {
+      "name": "Dominaria's Judgment",
+      "source_iid": 12314,
+      "handler": "manalinkeh_card_dominaria_s_judgment",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5293": {
+      "name": "Samite Elder",
+      "source_iid": 14377,
+      "handler": "manalinkeh_card_samite_elder",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5674": {
+      "name": "Resilient Wanderer",
+      "source_iid": 14211,
+      "handler": "manalinkeh_card_resilient_wanderer",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6020": {
+      "name": "Trained Pronghorn",
+      "source_iid": 15164,
+      "handler": "manalinkeh_card_trained_pronghorn",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6302": {
+      "name": "Tribal Golem",
+      "source_iid": 15194,
+      "handler": "manalinkeh_card_tribal_golem",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6370": {
+      "name": "Earthblighter",
+      "source_iid": 12409,
+      "handler": "manalinkeh_card_earthblighter",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6395": {
+      "name": "Goblin Turncoat",
+      "source_iid": 12854,
+      "handler": "manalinkeh_card_goblin_turncoat",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6369": {
+      "name": "Dripping Dead",
+      "source_iid": 12364,
+      "handler": "manalinkeh_card_dripping_dead",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5817": {
+      "name": "Grotesque Hybrid",
+      "source_iid": 12916,
+      "handler": "manalinkeh_card_grotesque_hybrid",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6349": {
+      "name": "Cephalid Pathmage",
+      "source_iid": 11930,
+      "handler": "manalinkeh_card_cephalid_pathmage",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5828": {
+      "name": "Kamahl's Sledge",
+      "source_iid": 13230,
+      "handler": "manalinkeh_card_kamahl_s_sledge",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5523": {
+      "name": "Crashing Centaur",
+      "source_iid": 12105,
+      "handler": "manalinkeh_card_crashing_centaur",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5965": {
+      "name": "Krosan Wayfarer",
+      "source_iid": 13327,
+      "handler": "manalinkeh_card_krosan_wayfarer",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5796": {
+      "name": "Crackling Club",
+      "source_iid": 12098,
+      "handler": "manalinkeh_card_crackling_club",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5351": {
+      "name": "Death Mutation",
+      "source_iid": 12219,
+      "handler": "manalinkeh_card_death_mutation",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5834": {
+      "name": "Llawan, Cephalid Empress",
+      "source_iid": 13441,
+      "handler": "manalinkeh_card_llawan_cephalid_empress",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "play_cost": true
+    },
+    "5287": {
+      "name": "Radiant Kavu",
+      "source_iid": 14114,
+      "handler": "manalinkeh_card_radiant_kavu",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5387": {
+      "name": "Jaded Response",
+      "source_iid": 13191,
+      "handler": "manalinkeh_card_jaded_response",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5400": {
+      "name": "Mask of Intolerance",
+      "source_iid": 13551,
+      "handler": "manalinkeh_card_mask_of_intolerance",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5458": {
+      "name": "Yavimaya's Embrace",
+      "source_iid": 15564,
+      "handler": "manalinkeh_card_yavimaya_s_embrace",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5565": {
+      "name": "Filthy Cur",
+      "source_iid": 12611,
+      "handler": "manalinkeh_card_filthy_cur",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5719": {
+      "name": "Still Life",
+      "source_iid": 14878,
+      "handler": "manalinkeh_card_still_life",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5748": {
+      "name": "Vivify",
+      "source_iid": 15364,
+      "handler": "manalinkeh_card_vivify",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5836": {
+      "name": "Major Teroh",
+      "source_iid": 13504,
+      "handler": "manalinkeh_card_major_teroh",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5906": {
+      "name": "Aven Warcraft",
+      "source_iid": 11617,
+      "handler": "manalinkeh_card_aven_warcraft",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5923": {
+      "name": "Centaur Rootcaster",
+      "source_iid": 11924,
+      "handler": "manalinkeh_card_centaur_rootcaster",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5947": {
+      "name": "Funeral Pyre",
+      "source_iid": 12726,
+      "handler": "manalinkeh_card_funeral_pyre",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5981": {
+      "name": "Nantuko Tracer",
+      "source_iid": 13746,
+      "handler": "manalinkeh_card_nantuko_tracer",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6049": {
+      "name": "Aphetto Vulture",
+      "source_iid": 11539,
+      "handler": "manalinkeh_card_aphetto_vulture",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6141": {
+      "name": "Feeding Frenzy",
+      "source_iid": 12578,
+      "handler": "manalinkeh_card_feeding_frenzy",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6188": {
+      "name": "Ixidor's Will",
+      "source_iid": 13183,
+      "handler": "manalinkeh_card_ixidor_s_will",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6130": {
+      "name": "Embermage Goblin",
+      "source_iid": 12447,
+      "handler": "manalinkeh_card_embermage_goblin",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6597": {
+      "name": "Uncontrolled Infestation",
+      "source_iid": 15227,
+      "handler": "manalinkeh_card_uncontrolled_infestation",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5820": {
+      "name": "Hydromorph Guardian",
+      "source_iid": 13080,
+      "handler": "manalinkeh_card_hydromorph_guardian",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5821": {
+      "name": "Hydromorph Gull",
+      "source_iid": 13081,
+      "handler": "manalinkeh_card_hydromorph_gull",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5858": {
+      "name": "Petravark",
+      "source_iid": 13952,
+      "handler": "manalinkeh_card_petravark",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5879": {
+      "name": "Slithery Stalker",
+      "source_iid": 14699,
+      "handler": "manalinkeh_card_slithery_stalker",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5686": {
+      "name": "Screams of the Damned",
+      "source_iid": 14453,
+      "handler": "manalinkeh_card_screams_of_the_damned",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5958": {
+      "name": "Harvester Druid",
+      "source_iid": 12978,
+      "handler": "manalinkeh_card_harvester_druid",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6145": {
+      "name": "Fleeting Aven",
+      "source_iid": 12651,
+      "handler": "manalinkeh_card_fleeting_aven",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6445": {
+      "name": "Stoic Champion",
+      "source_iid": 14881,
+      "handler": "manalinkeh_card_stoic_champion",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6462": {
+      "name": "Warped Researcher",
+      "source_iid": 15431,
+      "handler": "manalinkeh_card_warped_researcher",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5357": {
+      "name": "Diversionary Tactics",
+      "source_iid": 12301,
+      "handler": "manalinkeh_card_diversionary_tactics",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6279": {
+      "name": "Spurred Wolverine",
+      "source_iid": 14836,
+      "handler": "manalinkeh_card_spurred_wolverine",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6356": {
+      "name": "Crookclaw Elder",
+      "source_iid": 12119,
+      "handler": "manalinkeh_card_crookclaw_elder",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6040": {
+      "name": "Airdrop Condor",
+      "source_iid": 11463,
+      "handler": "manalinkeh_card_airdrop_condor",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5337": {
+      "name": "Bloodfire Infusion",
+      "source_iid": 11757,
+      "handler": "manalinkeh_card_bloodfire_infusion",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5548": {
+      "name": "Druid's Call",
+      "source_iid": 12381,
+      "handler": "manalinkeh_card_druid_s_call",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6558": {
+      "name": "One with Nature",
+      "source_iid": 13857,
+      "handler": "manalinkeh_card_one_with_nature",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6524": {
+      "name": "Extra Arms",
+      "source_iid": 12534,
+      "handler": "manalinkeh_card_extra_arms",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6022": {
+      "name": "Treacherous Werewolf",
+      "source_iid": 15179,
+      "handler": "manalinkeh_card_treacherous_werewolf",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5382": {
+      "name": "Haunted Angel",
+      "source_iid": 12981,
+      "handler": "manalinkeh_card_haunted_angel",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6035": {
+      "name": "Wormfang Newt",
+      "source_iid": 15546,
+      "handler": "manalinkeh_card_wormfang_newt",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6036": {
+      "name": "Wormfang Turtle",
+      "source_iid": 15547,
+      "handler": "manalinkeh_card_wormfang_turtle",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5240": {
+      "name": "Heroic Defiance",
+      "source_iid": 13023,
+      "handler": "manalinkeh_card_heroic_defiance",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5260": {
+      "name": "Meteor Crater",
+      "source_iid": 13595,
+      "handler": "manalinkeh_card_meteor_crater",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5729": {
+      "name": "Testament of Faith",
+      "source_iid": 15054,
+      "handler": "manalinkeh_card_testament_of_faith",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5546": {
+      "name": "Dreamwinder",
+      "source_iid": 12358,
+      "handler": "manalinkeh_card_dreamwinder",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5838": {
+      "name": "Militant Monk",
+      "source_iid": 13599,
+      "handler": "manalinkeh_card_militant_monk",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6136": {
+      "name": "Everglove Courier",
+      "source_iid": 12514,
+      "handler": "manalinkeh_card_everglove_courier",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6144": {
+      "name": "Flamestick Courier",
+      "source_iid": 12638,
+      "handler": "manalinkeh_card_flamestick_courier",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6148": {
+      "name": "Frightshroud Courier",
+      "source_iid": 12715,
+      "handler": "manalinkeh_card_frightshroud_courier",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6151": {
+      "name": "Ghosthelm Courier",
+      "source_iid": 12768,
+      "handler": "manalinkeh_card_ghosthelm_courier",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6222": {
+      "name": "Pearlspear Courier",
+      "source_iid": 13934,
+      "handler": "manalinkeh_card_pearlspear_courier",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6244": {
+      "name": "Rummaging Wizard",
+      "source_iid": 14330,
+      "handler": "manalinkeh_card_rummaging_wizard",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6143": {
+      "name": "Fever Charm",
+      "source_iid": 12599,
+      "handler": "manalinkeh_card_fever_charm",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6204": {
+      "name": "Misery Charm",
+      "source_iid": 13634,
+      "handler": "manalinkeh_card_misery_charm",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6310": {
+      "name": "Vitality Charm",
+      "source_iid": 15362,
+      "handler": "manalinkeh_card_vitality_charm",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5249": {
+      "name": "Keldon Mantle",
+      "source_iid": 13263,
+      "handler": "manalinkeh_card_keldon_mantle",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5811": {
+      "name": "Floating Shield",
+      "source_iid": 12653,
+      "handler": "manalinkeh_card_floating_shield",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5727": {
+      "name": "Tattoo Ward",
+      "source_iid": 15022,
+      "handler": "manalinkeh_card_tattoo_ward",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5718": {
+      "name": "Steamclaw",
+      "source_iid": 14866,
+      "handler": "manalinkeh_card_steamclaw",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5759": {
+      "name": "Zombie Cannibal",
+      "source_iid": 15606,
+      "handler": "manalinkeh_card_zombie_cannibal",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5527": {
+      "name": "Cursed Monstrosity",
+      "source_iid": 12149,
+      "handler": "manalinkeh_card_cursed_monstrosity",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5773": {
+      "name": "Barbarian Outcast",
+      "source_iid": 11656,
+      "handler": "manalinkeh_card_barbarian_outcast",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5835": {
+      "name": "Longhorn Firebeast",
+      "source_iid": 13446,
+      "handler": "manalinkeh_card_longhorn_firebeast",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6228": {
+      "name": "Prowling Pangolin",
+      "source_iid": 14056,
+      "handler": "manalinkeh_card_prowling_pangolin",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6281": {
+      "name": "Stag Beetle",
+      "source_iid": 14844,
+      "handler": "manalinkeh_card_stag_beetle",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5684": {
+      "name": "Savage Firecat",
+      "source_iid": 14410,
+      "handler": "manalinkeh_card_savage_firecat",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5276": {
+      "name": "Planeswalker's Favor",
+      "source_iid": 13999,
+      "handler": "manalinkeh_card_planeswalker_s_favor",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5277": {
+      "name": "Planeswalker's Fury",
+      "source_iid": 14000,
+      "handler": "manalinkeh_card_planeswalker_s_fury",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5278": {
+      "name": "Planeswalker's Mirth",
+      "source_iid": 14001,
+      "handler": "manalinkeh_card_planeswalker_s_mirth",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5505": {
+      "name": "Cease-Fire",
+      "source_iid": 11919,
+      "handler": "manalinkeh_card_cease_fire",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5477": {
+      "name": "Aven Windreader",
+      "source_iid": 11619,
+      "handler": "manalinkeh_card_aven_windreader",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6059": {
+      "name": "Aven Fateshaper",
+      "source_iid": 11607,
+      "handler": "manalinkeh_card_aven_fateshaper",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5479": {
+      "name": "Balshan Beguiler",
+      "source_iid": 11644,
+      "handler": "manalinkeh_card_balshan_beguiler",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5481": {
+      "name": "Bamboozle",
+      "source_iid": 11646,
+      "handler": "manalinkeh_card_bamboozle",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5497": {
+      "name": "Cabal Inquisitor",
+      "source_iid": 11860,
+      "handler": "manalinkeh_card_cabal_inquisitor",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5778": {
+      "name": "Cabal Surgeon",
+      "source_iid": 11862,
+      "handler": "manalinkeh_card_cabal_surgeon",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5758": {
+      "name": "Zombie Assassin",
+      "source_iid": 15603,
+      "handler": "manalinkeh_card_zombie_assassin",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5744": {
+      "name": "Twigwalker",
+      "source_iid": 15212,
+      "handler": "manalinkeh_card_twigwalker",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6315": {
+      "name": "Wave of Indifference",
+      "source_iid": 15444,
+      "handler": "manalinkeh_card_wave_of_indifference",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6319": {
+      "name": "Wheel and Deal",
+      "source_iid": 15461,
+      "handler": "manalinkeh_card_wheel_and_deal",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5660": {
+      "name": "Piper's Melody",
+      "source_iid": 13988,
+      "handler": "manalinkeh_card_piper_s_melody",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6033": {
+      "name": "Wormfang Drake",
+      "source_iid": 15544,
+      "handler": "manalinkeh_card_wormfang_drake",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5726": {
+      "name": "Tarnished Citadel",
+      "source_iid": 15016,
+      "handler": "manalinkeh_card_tarnished_citadel",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5973": {
+      "name": "Masked Gorgon",
+      "source_iid": 13553,
+      "handler": "manalinkeh_card_masked_gorgon",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6294": {
+      "name": "Thoughtbound Primoc",
+      "source_iid": 15076,
+      "handler": "manalinkeh_card_thoughtbound_primoc",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6000": {
+      "name": "Serene Sunset",
+      "source_iid": 14508,
+      "handler": "manalinkeh_card_serene_sunset",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5350": {
+      "name": "Dead Ringers",
+      "source_iid": 12208,
+      "handler": "manalinkeh_card_dead_ringers",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5444": {
+      "name": "Tahngarth's Glare",
+      "source_iid": 14986,
+      "handler": "manalinkeh_card_tahngarth_s_glare",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5452": {
+      "name": "Vodalian Mystic",
+      "source_iid": 15368,
+      "handler": "manalinkeh_card_vodalian_mystic",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5711": {
+      "name": "Spiritualize",
+      "source_iid": 14815,
+      "handler": "manalinkeh_card_spiritualize",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5572": {
+      "name": "Graceful Antelope",
+      "source_iid": 12872,
+      "handler": "manalinkeh_card_graceful_antelope",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5797": {
+      "name": "Crazed Firecat",
+      "source_iid": 12110,
+      "handler": "manalinkeh_card_crazed_firecat",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5870": {
+      "name": "Reborn Hero",
+      "source_iid": 14162,
+      "handler": "manalinkeh_card_reborn_hero",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5899": {
+      "name": "Zombie Trailblazer",
+      "source_iid": 15610,
+      "handler": "manalinkeh_card_zombie_trailblazer",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6032": {
+      "name": "Wormfang Crab",
+      "source_iid": 15543,
+      "handler": "manalinkeh_card_wormfang_crab",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6031": {
+      "name": "Wormfang Behemoth",
+      "source_iid": 15542,
+      "handler": "manalinkeh_card_wormfang_behemoth",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6034": {
+      "name": "Wormfang Manta",
+      "source_iid": 15545,
+      "handler": "manalinkeh_card_wormfang_manta",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6078": {
+      "name": "Cabal Slaver",
+      "source_iid": 11861,
+      "handler": "manalinkeh_card_cabal_slaver",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6155": {
+      "name": "Goblin Machinist",
+      "source_iid": 12842,
+      "handler": "manalinkeh_card_goblin_machinist",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6191": {
+      "name": "Kaboom!",
+      "source_iid": 13219,
+      "handler": "manalinkeh_card_kaboom",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6259": {
+      "name": "Shieldmage Elder",
+      "source_iid": 14560,
+      "handler": "manalinkeh_card_shieldmage_elder",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6348": {
+      "name": "Celestial Gatekeeper",
+      "source_iid": 11923,
+      "handler": "manalinkeh_card_celestial_gatekeeper",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5165": {
+      "name": "Turf Wound",
+      "source_iid": 15210,
+      "handler": "manalinkeh_card_turf_wound",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5038": {
+      "name": "Mana Maze",
+      "source_iid": 13516,
+      "handler": "manalinkeh_card_mana_maze",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "play_cost": true
+    },
+    "4436": {
+      "name": "Cornered Market",
+      "source_iid": 12078,
+      "handler": "manalinkeh_card_cornered_market",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "play_cost": true
+    },
+    "4630": {
+      "name": "Territorial Dispute",
+      "source_iid": 15052,
+      "handler": "manalinkeh_card_territorial_dispute",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6571": {
+      "name": "Rock Jockey",
+      "source_iid": 14287,
+      "handler": "manalinkeh_card_rock_jockey",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "modify_cost": true
+    },
+    "5250": {
+      "name": "Keldon Twilight",
+      "source_iid": 13264,
+      "handler": "manalinkeh_card_keldon_twilight",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5266": {
+      "name": "Natural Emergence",
+      "source_iid": 13752,
+      "handler": "manalinkeh_card_natural_emergence",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5317": {
+      "name": "Surprise Deployment",
+      "source_iid": 14956,
+      "handler": "manalinkeh_card_surprise_deployment",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5646": {
+      "name": "Pardic Miner",
+      "source_iid": 13924,
+      "handler": "manalinkeh_card_pardic_miner",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5605": {
+      "name": "Mad Dog",
+      "source_iid": 13481,
+      "handler": "manalinkeh_card_mad_dog",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5472": {
+      "name": "Aura Graft",
+      "source_iid": 11593,
+      "handler": "manalinkeh_card_aura_graft",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5682": {
+      "name": "Sandstone Deadfall",
+      "source_iid": 14390,
+      "handler": "manalinkeh_card_sandstone_deadfall",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5717": {
+      "name": "Steam Vines",
+      "source_iid": 14865,
+      "handler": "manalinkeh_card_steam_vines",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5792": {
+      "name": "Circular Logic",
+      "source_iid": 11989,
+      "handler": "manalinkeh_card_circular_logic",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "madness": true
+    },
+    "5960": {
+      "name": "Infectious Rage",
+      "source_iid": 13132,
+      "handler": "manalinkeh_card_infectious_rage",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "5990": {
+      "name": "Planar Chaos",
+      "source_iid": 13996,
+      "handler": "manalinkeh_card_planar_chaos",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "6091": {
+      "name": "Complicate",
+      "source_iid": 12047,
+      "handler": "manalinkeh_card_complicate",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests.",
+      "cycling": true
+    },
+    "2370": {
+      "name": "Tidal Control",
+      "source_iid": 15097,
+      "handler": "manalinkeh_card_tidal_control",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    },
+    "2535": {
+      "name": "Mangara's Equity",
+      "source_iid": 13527,
+      "handler": "manalinkeh_card_mangara_s_equity",
+      "reason": "Mod deck audit: set-local implementation with per-card duel behavior tests."
+    }
+  }
+}

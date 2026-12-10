@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "card": "Ixidor's Will",
+  "csvid": 6188,
+  "cases": [
+    {
+      "name": "IxidorsWill_Wizards2PayTrue",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Ixidor's Will",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard1",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "cast_response",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_dialog",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "resolve_response"
+        },
+        {
+          "op": "assert_card",
+          "ref": "spell",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 1,
+          "value": 54
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "IxidorsWill_Wizards2PayFalse",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Ixidor's Will",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard1",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "cast_response",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_dialog",
+          "player": 1,
+          "value": 1
+        },
+        {
+          "op": "resolve_response"
+        },
+        {
+          "op": "assert_card",
+          "ref": "spell",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 1,
+          "value": 58
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "IxidorsWill_Wizards0PayTrue",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Ixidor's Will",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "cast_response",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve_response"
+        },
+        {
+          "op": "assert_card",
+          "ref": "spell",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 1,
+          "value": 58
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "IxidorsWill_EmptyStack",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Ixidor's Will",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "IxidorsWill_Wizards2PayTrue__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Ixidor's Will",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard0",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Fugitive Wizard",
+          "ref": "wizard1",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "turn",
+          "player": 0,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "cast_response",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_dialog",
+          "player": 0,
+          "value": 0
+        },
+        {
+          "op": "resolve_response"
+        },
+        {
+          "op": "assert_card",
+          "ref": "spell",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 0,
+          "value": 54
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

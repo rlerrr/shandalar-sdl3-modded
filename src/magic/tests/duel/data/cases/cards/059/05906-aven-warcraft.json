@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "card": "Aven Warcraft",
+  "csvid": 5906,
+  "cases": [
+    {
+      "name": "AvenWarcraft_Threshold6",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Aven Warcraft",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "own",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AvenWarcraft_Threshold7",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Aven Warcraft",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "own",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave6",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_color",
+          "player": 0,
+          "value": 4
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AvenWarcraft_ThresholdCheckedOnResolution",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Aven Warcraft",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "own",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Tormod's Crypt",
+          "ref": "crypt",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave6",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 0
+        },
+        {
+          "op": "activate_response",
+          "ref": "crypt",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AvenWarcraft_Threshold6__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Aven Warcraft",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "own",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "assert_card",
+          "ref": "own",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "own",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

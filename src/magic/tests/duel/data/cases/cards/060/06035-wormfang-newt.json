@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "card": "Wormfang Newt",
+  "csvid": 6035,
+  "cases": [
+    {
+      "name": "WormfangNewt_ExileOwnLandAndReturn",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wormfang Newt",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Island",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "land",
+          "player": -1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 91,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WormfangNewt_NoOwnLand",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wormfang Newt",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WormfangNewt_OwnLandWithShroudStillExiled",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wormfang Newt",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Skyshroud Blessing",
+          "ref": "blessing",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "player": 0,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "blessing",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "land",
+          "player": -1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WormfangNewt_StolenLandReturnsToItsOwner",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wormfang Newt",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "opponent_owned"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "land",
+          "player": -1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 91,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WormfangNewt_ExileOwnLandAndReturn__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wormfang Newt",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Island",
+          "ref": "enemy",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "land",
+          "player": -1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 91,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 91,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

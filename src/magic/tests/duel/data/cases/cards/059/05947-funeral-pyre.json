@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "card": "Funeral Pyre",
+  "csvid": 5947,
+  "cases": [
+    {
+      "name": "FuneralPyre_Owner0CreatesSpirit",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18829,
+          "value": 1
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "spirit",
+          "player": 0,
+          "value": 18829
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "toughness",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "color",
+          "value": 32
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FuneralPyre_Owner1CreatesSpirit",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18829,
+          "value": 1
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "spirit",
+          "player": 1,
+          "value": 18829
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "toughness",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "color",
+          "value": 32
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FuneralPyre_GraveyardShroud",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Forest",
+          "ref": "seal_draw",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Ground Seal",
+          "ref": "seal",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FuneralPyre_TargetExiledBeforeResolution",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Tormod's Crypt",
+          "ref": "crypt",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "activate_response",
+          "ref": "crypt",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18829,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FuneralPyre_SpiritHasFlying",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "blocker",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "spirit",
+          "player": 0,
+          "value": 18829
+        },
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "advance_turn"
+        },
+        {
+          "op": "attack",
+          "ref": "spirit",
+          "value": 1
+        },
+        {
+          "op": "block",
+          "ref": "blocker",
+          "other": "spirit",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FuneralPyre_Owner0CreatesSpirit__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Funeral Pyre",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 1,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18829,
+          "value": 1
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "spirit",
+          "player": 1,
+          "value": 18829
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "toughness",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "spirit",
+          "property": "color",
+          "value": 32
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

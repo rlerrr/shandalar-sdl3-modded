@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "card": "Resilient Wanderer",
+  "csvid": 5674,
+  "cases": [
+    {
+      "name": "ResilientWanderer_ChosenProtectionAndCleanup",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Resilient Wanderer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Forest",
+          "ref": "discard",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "green",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 91
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 0
+        },
+        {
+          "op": "choose_color",
+          "player": 0,
+          "value": 4
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "source",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 0,
+          "value": 60
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ResilientWanderer_NoDiscardCard",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Resilient Wanderer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ResilientWanderer_PrintedFirstStrike",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Resilient Wanderer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "blocker",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "block",
+          "ref": "blocker",
+          "other": "source",
+          "value": 1
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "blocker",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ResilientWanderer_ChosenProtectionAndCleanup__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Resilient Wanderer",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Forest",
+          "ref": "discard",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "green",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "hand",
+          "value": 0
+        },
+        {
+          "op": "choose_color",
+          "player": 1,
+          "value": 4
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "source",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 1,
+          "value": 60
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

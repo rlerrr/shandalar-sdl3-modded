@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "card": "Swirling Sandstorm",
+  "csvid": 6015,
+  "cases": [
+    {
+      "name": "SwirlingSandstorm_Graveyard0",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Swirling Sandstorm",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "friendly",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Air Elemental",
+          "ref": "flyer",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "large",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "friendly",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "damage",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "large",
+          "property": "damage",
+          "value": 0
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6015
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SwirlingSandstorm_Graveyard6",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Swirling Sandstorm",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "friendly",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Air Elemental",
+          "ref": "flyer",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "large",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "friendly",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "damage",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "large",
+          "property": "damage",
+          "value": 0
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6015
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SwirlingSandstorm_Graveyard7",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Swirling Sandstorm",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "grave0",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave1",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave2",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave3",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave4",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave5",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Island",
+          "ref": "grave6",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "friendly",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Air Elemental",
+          "ref": "flyer",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "large",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "friendly",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "enemy",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "flyer",
+          "property": "damage",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "large",
+          "property": "damage",
+          "value": 5
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6015
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

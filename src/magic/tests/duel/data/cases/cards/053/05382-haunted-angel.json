@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "card": "Haunted Angel",
+  "csvid": 5382,
+  "cases": [
+    {
+      "name": "HauntedAngel_DiesExilesAndOpponentGetsAngel",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 5382,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 5382,
+          "value": 0
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 1
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "angel",
+          "player": 1,
+          "value": 18687
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "power",
+          "value": 3
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "toughness",
+          "value": 3
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "color",
+          "value": 2
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HauntedAngel_TokenCopyStillCreatesAngel",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "token"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 5382,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HauntedAngel_CreatedAngelHasFlying",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "blocker",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "angel",
+          "player": 1,
+          "value": 18687
+        },
+        {
+          "op": "advance_turn"
+        },
+        {
+          "op": "attack",
+          "ref": "angel",
+          "value": 1
+        },
+        {
+          "op": "block",
+          "ref": "blocker",
+          "other": "angel",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HauntedAngel_BounceDoesNotCreateAngel",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Unsummon",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "source",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HauntedAngel_StolenAngelExiledFromOwnersGraveyard",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "opponent_owned"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 5382,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "HauntedAngel_DiesExilesAndOpponentGetsAngel__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Haunted Angel",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 5382,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 5382,
+          "value": 0
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18687,
+          "value": 1
+        },
+        {
+          "op": "bind_permanent",
+          "ref": "angel",
+          "player": 0,
+          "value": 18687
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "power",
+          "value": 3
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "toughness",
+          "value": 3
+        },
+        {
+          "op": "assert_card",
+          "ref": "angel",
+          "property": "color",
+          "value": 2
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

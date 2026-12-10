@@ -1,5 +1,7 @@
 #include "manalink.h"
 
+/* The cast turn belongs to this object, and is deliberately lost on a blink. */
+
 // Functions
 int landcycling(int player, int card, event_t event, int colorless, int land_subtype1, int land_subtype2){
 
@@ -102,6 +104,27 @@ static int ageless_sentinels_subtypes_abils(int player, int card, event_t event)
 	return 0;
 }
 // Cards
+int card_accelerated_mutation(int player, int card, event_t event){
+	/* CARD_ID_ACCELERATED_MUTATION	6472
+	Accelerated Mutation	{3}{G}{G}
+	Instant
+	Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			int amount = get_highest_cmc(player, TYPE_PERMANENT);
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, amount, amount);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
+
 int card_ageless_sentinels(int player, int card, event_t event)
 {
 	/* CARD_ID_AGELESS_SENTINELS	1742
@@ -543,6 +566,37 @@ int card_chartooth_cougar(int player, int card, event_t event)
   return generic_shade_merge_pt(player, card, event, 0, MANACOST_R(1), 1,0);
 }
 
+int card_claws_of_wirewood(int player, int card, event_t event){
+	/* CARD_ID_CLAWS_OF_WIREWOOD	6493
+	Claws of Wirewood	{3}{G}
+	Sorcery
+	Claws of Wirewood deals 3 damage to each creature with flying and each player.
+	Cycling {2} ({2}, Discard this card: Draw a card.) */
+
+	if( IS_ACTIVATING_FROM_HAND(event) ){ return cycling(player, card, event, MANACOST_X(2)); }
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.keyword = KEYWORD_FLYING;
+		new_damage_all(player, card, ANYBODY, 3, NDA_ALL_CREATURES | NDA_PLAYER_TOO, &test);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_clutch_of_undeath(int player, int card, event_t event){
+	/* CARD_ID_CLUTCH_OF_UNDEATH	6494
+	Clutch of Undeath	{3}{B}{B}
+	Enchantment — Aura
+	Enchant creature
+	Enchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3. */
+
+	card_instance_t *instance = get_card_instance(player, card);
+	int zombie = instance->damage_target_card >= 0 && has_subtype(instance->damage_target_player, instance->damage_target_card, SUBTYPE_ZOMBIE);
+	int amount = zombie ? 3 : -3;
+	return generic_aura(player, card, event, zombie ? player : 1-player, amount, amount, 0, 0, 0, 0, 0);
+}
+
 int card_consumptive_goo(int player, int card, event_t event){
 	/* CARD_ID_CONSUMPTIVE_GOO	6496
 	Consumptive Goo	|B|B
@@ -699,6 +753,19 @@ int card_day_of_the_dragons(int player, int card, event_t event){
 	}
 
 	return global_enchantment(player, card, event);
+}
+
+int card_death_s_head_buzzard(int player, int card, event_t event){
+	/* CARD_ID_DEATHS_HEAD_BUZZARD	6501
+	Death's-Head Buzzard	{1}{B}{B}
+	Creature — Bird
+	Flying
+	When this creature dies, all creatures get -1/-1 until end of turn. */
+
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		pump_subtype_until_eot(player, card, ANYBODY, -1, -1, -1, 0, 0);
+	}
+	return 0;
 }
 
 int card_decree_of_annihilation(int player, int card, event_t event){
@@ -1172,6 +1239,16 @@ int card_dragonspeaker_shaman(int player, int card, event_t event){
 	return 1;
 }
 
+int card_dragonstalker(int player, int card, event_t event){
+	/* CARD_ID_DRAGONSTALKER	6517
+	Dragonstalker	{4}{W}
+	Creature — Bird Soldier
+	Flying, protection from Dragons */
+
+	protection_from_subtype(player, card, event, SUBTYPE_DRAGON);
+	return 0;
+}
+
 int card_dragonstorm(int player, int card, event_t event){
 	/*
 	  Dragonstorm |8|R
@@ -1248,6 +1325,27 @@ int card_eternal_dragon(int player, int card, event_t event){
 	}
 
 	return landcycling(player, card, event, 2, SUBTYPE_PLAINS, 0);
+}
+
+int card_extra_arms(int player, int card, event_t event){
+	/* CARD_ID_EXTRA_ARMS	6524
+	Extra Arms	{4}{R}
+	Enchantment — Aura
+	Enchant creature
+	Whenever enchanted creature attacks, it deals 2 damage to any target. */
+
+	card_instance_t *instance = get_card_instance(player, card);
+	if( instance->damage_target_card >= 0 && declare_attackers_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY, instance->damage_target_player, instance->damage_target_card) ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_ANY") ){
+			damage_creature(instance->targets[0].player, instance->targets[0].card, 2, instance->damage_target_player, instance->damage_target_card);
+		}
+		instance->number_of_targets = 0;
+	}
+	return vanilla_aura(player, card, event, player);
 }
 
 int card_fierce_empath(int player, int card, event_t event){
@@ -1721,6 +1819,23 @@ static int effect_lethal_vapors(int player, int card, event_t event ){
 	return 0;
 }
 
+int card_kurgadon(int player, int card, event_t event){
+	/* CARD_ID_KURGADON	6546
+	Kurgadon	{4}{G}
+	Creature — Beast
+	Whenever you cast a creature spell with mana value 6 or greater, put three +1/+1 counters on this creature. */
+
+	if( !is_humiliated(player, card, AL_TRIG) ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.cmc = 5;
+		test.cmc_flag = F5_CMC_GREATER_THAN_VALUE;
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, &test, player, card);
+		if( event == EVENT_SP_ABILITY ){ add_1_1_counters(player, card, player, card, 3); }
+	}
+	return 0;
+}
+
 int card_lethal_vapors(int player, int card, event_t event ){
 	/* CARD_ID_LETHAL_VAPORS	6547
 	Lethal Vapors	|2|B|B
@@ -2023,6 +2138,19 @@ int card_noble_templar(int player, int card, event_t event){
 	return landcycling(player, card, event, 2, SUBTYPE_PLAINS, 0);
 }
 
+int card_one_with_nature(int player, int card, event_t event){
+	/* CARD_ID_ONE_WITH_NATURE	6558
+	One with Nature	{G}
+	Enchantment — Aura
+	Enchant creature
+	Whenever enchanted creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. */
+
+	if( attached_creature_deals_damage(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER | DDBM_TRIGGER_OPTIONAL) ){
+		tutor_basic_land(player, 1, 1);
+	}
+	return vanilla_aura(player, card, event, player);
+}
+
 int card_proteus_machine(int player, int card, event_t event){
 	/* CARD_ID_PROTEUS_MACHINE	6562
 	Proteus Machine	|3
@@ -2175,6 +2303,29 @@ int card_reaping_the_graves(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 0, &this_test);
 }
 
+int card_reward_the_faithful(int player, int card, event_t event){
+	/* CARD_ID_REWARD_THE_FAITHFUL	6569
+	Reward the Faithful	{W}
+	Instant
+	Any number of target players each gain life equal to the greatest mana value among permanents you control. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.preferred_controller = player;
+	td.allow_cancel = 3;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		int amount = get_highest_cmc(player, TYPE_PERMANENT);
+		for( int i = 0; i < instance->number_of_targets; ++i ){
+			if( validate_target(player, card, &td, i) ){ gain_life(instance->targets[i].player, amount); }
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_PLAYER", 2, NULL);
+}
+
 int card_riptide_survivor(int player, int card, event_t event){
 	/* CARD_ID_RIPTIDE_SURVIVOR	6570
 	Riptide Survivor	|2|U
@@ -2188,6 +2339,27 @@ int card_riptide_survivor(int player, int card, event_t event){
 	}
 
 	return morph(player, card, event, MANACOST_XU(1, 2));
+}
+
+int card_rock_jockey(int player, int card, event_t event){
+	/* CARD_ID_ROCK_JOCKEY	6571
+	Rock Jockey	{2}{R}
+	Creature — Goblin
+	You can't cast Rock Jockey if you've played a land this turn.
+	You can't play lands if this creature was cast this turn. */
+
+ card_instance_t *instance = get_card_instance(player, card);
+ if( event == EVENT_MODIFY_COST && affect_me(player, card) && get_trap_condition(player, TRAP_ACTUAL_LAND_PLAYS) ){
+  infinite_casting_cost();
+ }
+ if( event == EVENT_CAST_SPELL && affect_me(player, card) && !check_special_flags(player, card, SF_NOT_CAST) ){
+  instance->targets[16].player = turn_count;
+  instance->targets[16].card = 1;
+ }
+ if( event == EVENT_CAN_PLAY_LAND && affected_card_controller == player && in_play(player, card)
+   && !is_humiliated(player, card, AL_STATIC) && instance->targets[16].card == 1
+   && instance->targets[16].player == turn_count ){ event_result |= 1; }
+ return 0;
 }
 
 int card_root_elemental(int player, int card, event_t event){
@@ -2427,6 +2599,33 @@ int card_soul_collector(int player, int card, event_t event){
 	return morph(player, card, event, MANACOST_B(3));
 }
 
+int card_spark_spray(int player, int card, event_t event){
+	/* CARD_ID_SPARK_SPRAY	6582
+	Spark Spray	{R}
+	Instant
+	Spark Spray deals 1 damage to any target.
+	Cycling {R} ({R}, Discard this card: Draw a card.) */
+
+	if( event == EVENT_CAN_ACTIVATE_FROM_HAND || event == EVENT_ACTIVATE_FROM_HAND || event == EVENT_RESOLVE_ACTIVATION_FROM_HAND ){
+		return cycling(player, card, event, MANACOST_R(1));
+	}
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
+}
+
 int card_sprouting_vines(int player, int card, event_t event){
 	/* CARD_ID_SPROUTING_VINES	6583
 	Sprouting Vines	|2|G
@@ -2626,6 +2825,25 @@ int card_titanic_bulvox(int player, int card, event_t event){
 
 // Treetop Scout => 0x200317b card_treetop_rangers
 
+int card_torrent_of_fire(int player, int card, event_t event){
+	/* CARD_ID_TORRENT_OF_FIRE	6592
+	Torrent of Fire	{3}{R}{R}
+	Sorcery
+	Torrent of Fire deals damage to any target equal to the greatest mana value among permanents you control. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, get_highest_cmc(player, TYPE_PERMANENT));
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
+}
+
 int card_twisted_abomination(int player, int card, event_t event)
 {
   /* Twisted Abomination	|5|B
@@ -2668,6 +2886,24 @@ int card_unburden(int player, int card, event_t event){
 	}
 
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td1, "TARGET_PLAYER", 1, NULL);
+}
+
+int card_uncontrolled_infestation(int player, int card, event_t event){
+	/* CARD_ID_UNCONTROLLED_INFESTATION	6597
+	Uncontrolled Infestation	{1}{R}
+	Enchantment — Aura
+	Enchant nonbasic land
+	When enchanted land becomes tapped, destroy it. */
+
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_TAP_CARD && in_play(player, card) && instance->damage_target_card >= 0
+		&& affect_me(instance->damage_target_player, instance->damage_target_card) && !is_humiliated(player, card, AL_TRIG) ){
+		kill_card(instance->damage_target_player, instance->damage_target_card, KILL_DESTROY);
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_LAND);
+	td.required_subtype = SUBTYPE_NONBASIC;
+	return targeted_aura(player, card, event, &td, "TARGET_NONBASIC_LAND");
 }
 
 int card_undead_warchief(int player, int card, event_t event){
@@ -2865,6 +3101,32 @@ int card_wing_shards(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
+int card_wipe_clean(int player, int card, event_t event){
+	/* CARD_ID_WIPE_CLEAN	6603
+	Wipe Clean	{1}{W}
+	Instant
+	Exile target enchantment.
+	Cycling {3} ({3}, Discard this card: Draw a card.) */
+
+	if( event == EVENT_CAN_ACTIVATE_FROM_HAND || event == EVENT_ACTIVATE_FROM_HAND || event == EVENT_RESOLVE_ACTIVATION_FROM_HAND ){
+		return cycling(player, card, event, MANACOST_X(3));
+	}
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_ENCHANTMENT);
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_REMOVE);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ENCHANTMENT", 1, NULL);
+}
+
 int card_wirewood_guardian(int player, int card, event_t event){
 	/* CARD_ID_WIREWOOD_GUARDIAN	6604
 	Wirewood Guardian	|5|G|G
@@ -2928,4 +3190,3 @@ int card_zombie_cutthroat(int player, int card, event_t event)
 
   return morph(player, card, event, MANACOST_X(0));
 }
-

@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "card": "Fade from Memory",
+  "csvid": 6138,
+  "cases": [
+    {
+      "name": "FadefromMemory_TargetGraveyard0",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Fade from Memory",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave_target",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "exile",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "exile",
+          "value": 106
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6138
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FadefromMemory_TargetGraveyard1",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Fade from Memory",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave_target",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "exile",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "exile",
+          "value": 106
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6138
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FadefromMemory_NoGraveyardTargets",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Fade from Memory",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FadefromMemory_TargetGraveyard0__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Fade from Memory",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "grave_target",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 1,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "exile",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "exile",
+          "value": 106
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 6138
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "FadefromMemory_TargetGraveyardEmptied",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Fade from Memory",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Tormod's Crypt",
+          "ref": "crypt",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_player",
+          "player": 0,
+          "value": 1
+        },
+        {
+          "op": "activate_response",
+          "ref": "crypt",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "exile",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6138
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ],
+  "recipes": [
+    {
+      "family": "cycling",
+      "version": 2,
+      "params": {
+        "cycling_cost": "{B}"
+      },
+      "oracle_text": "Exile target card from a graveyard.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+      "variants": [
+        "cycle_0",
+        "payment_0",
+        "insufficient_mana_0",
+        "pending_snapshot_0",
+        "resolved_snapshot_0",
+        "cycle_1",
+        "payment_1",
+        "insufficient_mana_1",
+        "pending_snapshot_1",
+        "resolved_snapshot_1"
+      ]
+    }
+  ]
+}

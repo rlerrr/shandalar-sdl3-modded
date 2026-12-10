@@ -425,7 +425,7 @@ static int aura_impl(int player, int card, event_t event, target_definition_t *t
 			td1->preferred_controller = ANYBODY;
 
 			if( ! check_special_flags(player, card, SF_MOVE_AURA_LEGAL_TARGET) ){
-				td1->illegal_abilities = 0;
+				td1->flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
 			}
 			if( check_special_flags(player, card, SF_MOVE_AURA_SAME_CONTROLLER) ){
 				td1->allowed_controller = instance->damage_target_player;
@@ -436,12 +436,14 @@ static int aura_impl(int player, int card, event_t event, target_definition_t *t
 			{
 				td1->required_type = get_type(instance->damage_target_player, instance->damage_target_card);
 			}
-			if( target_available(player, card, td1) > 1 ){
-				return 1;
-			}
-			else{
-				return 0;
-			}
+			/* The current attachment need not remain legal after control changes.
+			 * Count destinations directly instead of assuming it is one match. */
+			int p = instance->damage_target_player, c = instance->damage_target_card;
+			int was_untargettable = check_state(p, c, STATE_CANNOT_TARGET);
+			state_untargettable(p, c, 1);
+			int available = can_target(td1);
+			if( !was_untargettable ){ state_untargettable(p, c, 0); }
+			return available;
 		}
 
 		if( event == EVENT_MOVE_AURA ){
@@ -451,7 +453,7 @@ static int aura_impl(int player, int card, event_t event, target_definition_t *t
 			td1->preferred_controller = ANYBODY;
 
 			if( ! check_special_flags(player, card, SF_MOVE_AURA_LEGAL_TARGET) ){
-				td1->illegal_abilities = 0;
+				td1->flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
 			}
 			if( check_special_flags(player, card, SF_MOVE_AURA_SAME_CONTROLLER) ){
 				td1->allowed_controller = instance->damage_target_player;
@@ -478,7 +480,7 @@ static int aura_impl(int player, int card, event_t event, target_definition_t *t
 			target_definition_t *td1;
 			td1 = td;
 			if( ! check_special_flags(player, card, SF_MOVE_AURA_LEGAL_TARGET) ){
-				td1->illegal_abilities = 0;
+				td1->flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
 			}
 			if( check_special_flags(player, card, SF_MOVE_AURA_SAME_CONTROLLER) ){
 				td1->allowed_controller = instance->damage_target_player;
@@ -829,6 +831,9 @@ int generic_stealing_aura(int player, int card, event_t event, target_definition
 	}
 
 	if( event == EVENT_RESOLVE_MOVING_AURA ){
+		if( !check_special_flags(player, card, SF_MOVE_AURA_LEGAL_TARGET) ){
+			td->flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
+		}
 		if( valid_target(td) ){
 			end_of_stealing_aura_effect(player, card);
 			card_instance_t *instance = get_card_instance(player, card);
@@ -904,7 +909,7 @@ static int generic_animating_aura_impl(int player, int card, event_t event, targ
 						target_definition_t *td1;
 						td1 = td;
 						if( ! check_special_flags(player, card, SF_MOVE_AURA_LEGAL_TARGET) ){
-							td1->illegal_abilities = 0;
+							td1->flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
 						}
 						if( check_special_flags(player, card, SF_MOVE_AURA_SAME_CONTROLLER) ){
 							td1->allowed_controller = instance->damage_target_player;

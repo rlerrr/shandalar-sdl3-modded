@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "card": "Druid's Call",
+  "csvid": 5548,
+  "cases": [
+    {
+      "name": "DruidsCall_HostController0CreatesSquirrels",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Druid's Call",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Shock",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18833,
+          "value": 2
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 0,
+          "index": 18833,
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 0,
+          "index": 18833,
+          "property": "color",
+          "value": 8
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DruidsCall_HostController1CreatesSquirrels",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Druid's Call",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Shock",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18833,
+          "value": 2
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 1,
+          "index": 18833,
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 1,
+          "index": 18833,
+          "property": "color",
+          "value": 8
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DruidsCall_LethalDamageStillCreatesTokens",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Druid's Call",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "host",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18833,
+          "value": 3
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DruidsCall_RepeatedDamageCreatesSeparateTokens",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Druid's Call",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Shock",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Prodigal Sorcerer",
+          "ref": "pinger",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "pinger",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 18833,
+          "value": 3
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DruidsCall_HostController0CreatesSquirrels__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Druid's Call",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Shock",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "spell",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 18833,
+          "value": 2
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 1,
+          "index": 18833,
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_matching_permanents",
+          "player": 1,
+          "index": 18833,
+          "property": "color",
+          "value": 8
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

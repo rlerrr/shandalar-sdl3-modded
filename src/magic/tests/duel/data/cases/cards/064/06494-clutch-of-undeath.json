@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "card": "Clutch of Undeath",
+  "csvid": 6494,
+  "cases": [
+    {
+      "name": "ClutchofUndeath_NonZombiePenalty",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Clutch of Undeath",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": -3
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 7
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ClutchofUndeath_ZombieBonus",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Clutch of Undeath",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Scathe Zombies",
+          "ref": "host",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": 5
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 5
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": 2
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ClutchofUndeath_NonZombiePenalty__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Clutch of Undeath",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "host",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": -3
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 4
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "power",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "host",
+          "property": "toughness",
+          "value": 7
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

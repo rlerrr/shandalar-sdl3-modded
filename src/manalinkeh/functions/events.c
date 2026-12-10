@@ -117,7 +117,14 @@ void dispatch_event_raw(event_t event)
 	}
 
   if (event == EVENT_CAN_SKIP_TURN)	// First event dispatched every turn, used only by skip-turn effects and housekeeping.
-	enable_xtrigger_flags = 0;
+	{
+      enable_xtrigger_flags = 0;
+      for (int p = 0; p < 2; ++p){
+        set_trap_condition(p, TRAP_LAST_SPELL_COLOR, 0);
+        set_trap_condition(p, TRAP_ACTUAL_LAND_PLAYS, 0);
+        set_trap_condition(p, TRAP_RAID, 0);
+      }
+    }
   // End additions
 
   for (ts = 0; ts < 500 && timestamp_player[ts] != -1; ++ts)
@@ -172,6 +179,7 @@ void dispatch_event_raw(event_t event)
   if (event == EVENT_DECLARE_ATTACKERS && number_of_attackers_declared > 0)
 	{
 	  // Begin additions
+      set_trap_condition(current_turn, TRAP_RAID, 1);
 	  dispatch_xtrigger2(current_turn, XTRIGGER_ATTACKING, "attacking", 0, 0, 0);
 
 	  /* These were run after each card tapped.  That was both too many times *and* not enough, since they didn't run for non-attacking cards handling
@@ -187,6 +195,13 @@ void dispatch_event_raw(event_t event)
   affected_card_controller = old_affected_card_controller;
   affected_card = old_affected_card;
   trigger_condition = old_trigger_condition;
+
+  if (event == EVENT_CAST_SPELL && affected_card_controller >= 0 && affected_card >= 0
+      && !check_state(affected_card_controller, affected_card, STATE_IN_PLAY)
+      && !is_what(affected_card_controller, affected_card, TYPE_LAND)
+      && !check_special_flags(affected_card_controller, affected_card, SF_NOT_CAST)){
+    set_trap_condition(0, TRAP_LAST_SPELL_COLOR, get_color(affected_card_controller, affected_card) & COLOR_TEST_ANY_COLORED);
+  }
 
   if (event == EVENT_TAPPED_TO_PLAY_ABILITY || event == EVENT_PLAY_ABILITY
 	  || (event == EVENT_CAST_SPELL && !check_state(affected_card_controller, affected_card, STATE_IN_PLAY)))	// actually cast, not put_into_play

@@ -2867,6 +2867,7 @@ static int finish_put_card_on_stack3(int player, int card)
   }
   instance->state &= ~STATE_INVISIBLE;
   instance->ext->host_summoning_sickness = 1;
+  instance->ext->turn_etb = (int16_t)turn_count;
   instance->state |= STATE_IN_PLAY | STATE_SUMMONSICK_BOTH;
 
   uint8_t type = cd->type;

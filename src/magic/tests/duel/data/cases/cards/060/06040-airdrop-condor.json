@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "card": "Airdrop Condor",
+  "csvid": 6040,
+  "cases": [
+    {
+      "name": "AirdropCondor_SacrificeUsesLastPower",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Airdrop Condor",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Goblin King",
+          "ref": "lord",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "goblin",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "goblin",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "destroy",
+          "ref": "lord"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "damage",
+          "value": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 0,
+          "value": 9
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 4,
+          "value": 9
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AirdropCondor_PlayerTarget",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Airdrop Condor",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "goblin",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 19
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AirdropCondor_NoncreatureGoblinCannotPay",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Airdrop Condor",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Boggart Shenanigans",
+          "ref": "wrong",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AirdropCondor_LostTargetStillPaysCost",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Airdrop Condor",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "goblin",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "target"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "goblin",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "AirdropCondor_SacrificeUsesLastPower__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Airdrop Condor",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mons's Goblin Raiders",
+          "ref": "goblin",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Goblin King",
+          "ref": "lord",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "goblin",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "destroy",
+          "ref": "lord"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "damage",
+          "value": 2
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "color": 0,
+          "value": 9
+        },
+        {
+          "op": "assert_mana",
+          "player": 1,
+          "color": 4,
+          "value": 9
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

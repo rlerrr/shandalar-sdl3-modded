@@ -1,5 +1,13 @@
 #include "manalink.h"
 
+static int turf_wound_effect(int player, int card, event_t event){
+ card_instance_t *instance = get_card_instance(player, card);
+ if( event == EVENT_CAN_PLAY_LAND && affected_card_controller == instance->targets[1].player ){ event_result |= 1; }
+ if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_EXILE); }
+ return 0;
+}
+
+
 // Functions
 int do_kicker(int player, int card, int colorless, int black, int blue, int green, int red, int white){
 	int diff = 0;
@@ -5849,10 +5857,22 @@ Instant
 You and target spell's controller bid life. You start the bidding with a bid of 1. In turn order, each player may top the high bid.
  The bidding ends if the high bid stands. The high bidder loses life equal to the high bid. If you win the bidding, counter that spell. */
 
-/* CARD_ID_MANA_MAZE	5038
-Mana Maze	|1|U
-Enchantment
-Players can't cast spells that share a color with the spell most recently cast this turn. */
+int card_mana_maze(int player, int card, event_t event){
+	/* CARD_ID_MANA_MAZE	5038
+	Mana Maze	{1}{U}
+	Enchantment
+	Players can't cast spells that share a color with the spell most recently cast this turn. */
+
+ if( event == EVENT_MODIFY_COST_GLOBAL ){
+  if( in_play(player, card) && !is_humiliated(player, card, AL_STATIC)
+    && !is_what(affected_card_controller, affected_card, TYPE_LAND)
+    && (get_color(affected_card_controller, affected_card) & get_trap_condition(0, TRAP_LAST_SPELL_COLOR)) ){
+   infinite_casting_cost();
+  }
+  return 0;
+ }
+ return global_enchantment(player, card, event);
+}
 
 int card_manipulate_fate(int player, int card, event_t event){
 	/* CARD_ID_MANIPULATE_FATE	5039
@@ -7527,11 +7547,26 @@ int card_tsabos_assassin(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
 }
 
-/* CARD_ID_TURF_WOUND	5165
-Turf Wound	|2|R
-Instant
-Target player can't play lands this turn.
-Draw a card. */
+int card_turf_wound(int player, int card, event_t event){
+	/* CARD_ID_TURF_WOUND	5165
+	Turf Wound	{2}{R}
+	Instant
+	Target player can't play lands this turn.
+	Draw a card. */
+
+ target_definition_t td;
+ default_target_definition(player, card, &td, 0);
+ td.zone = TARGET_ZONE_PLAYERS;
+ if( event == EVENT_RESOLVE_SPELL ){
+  if( valid_target(&td) ){
+   int legacy = create_legacy_effect(player, card, turf_wound_effect);
+   get_card_instance(player, legacy)->targets[1].player = get_card_instance(player, card)->targets[0].player;
+   draw_cards(player, 1);
+  }
+  kill_card(player, card, KILL_DESTROY);
+ }
+ return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
+}
 
 int card_urborg_phantom(int player, int card, event_t event){
 	/* CARD_ID_URBORG_PHANTOM	5169
@@ -7760,4 +7795,3 @@ int card_zanam_djinn(int player, int card, event_t event){
 	minus_2_minus_2_creature_as_long_as_color_is_most_common_color(player, card, event, COLOR_TEST_BLUE);
 	return 0;
 }
-

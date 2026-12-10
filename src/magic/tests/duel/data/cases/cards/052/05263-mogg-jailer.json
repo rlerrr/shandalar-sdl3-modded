@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "card": "Mogg Jailer",
+  "csvid": 5263,
+  "cases": [
+    {
+      "name": "MoggJailer_GrizzlyBearsFalse",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "defender",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_GrizzlyBearsTrue",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "defender",
+          "player": 1,
+          "zone": "battlefield",
+          "state": [
+            "tapped"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_HillGiantFalse",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "defender",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_WallofIceFalse",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "defender",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_OwnSmallCreatureDoesNotRestrict",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Llanowar Elves",
+          "ref": "own",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_DefenderPowerChangesLegality",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "defender",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "growth",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "choose_target",
+          "ref": "defender",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "growth",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "MoggJailer_GrizzlyBearsFalse__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Mogg Jailer",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "defender",
+          "player": 0,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "attack",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

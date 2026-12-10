@@ -1,5 +1,17 @@
 #include "manalink.h"
 
+static int cornered_market_name_present(int p, int c){
+ const char *name = cards_ptr[get_id(p, c)]->name;
+ for( int who = 0; who < 2; ++who ){
+  for( int i = 0; i < active_cards_count[who]; ++i ){
+   if( in_play(who, i) && is_what(who, i, TYPE_PERMANENT) && !is_token(who, i)
+     && !strcmp(name, cards_ptr[get_id(who, i)]->name) ){ return 1; }
+  }
+ }
+ return 0;
+}
+
+
 // Functions
 int generic_subtype_searcher(int player, int card, event_t event, int subtype, int val, int mode){
 	// mode = 0 --> CMC < val
@@ -5472,11 +5484,24 @@ Creatures you control are the chosen type. The same is true for creature spells 
 	return global_enchantment(player, card, event);
 }
 
-/* CARD_ID_CORNERED_MARKET	4436
-Cornered Market	|2|W
-Enchantment
-Players can't cast spells with the same name as a nontoken permanent.
-Players can't play nonbasic lands with the same name as a nontoken permanent. */
+int card_cornered_market(int player, int card, event_t event){
+	/* CARD_ID_CORNERED_MARKET	4436
+	Cornered Market	{2}{W}
+	Enchantment
+	Players can't cast spells with the same name as a nontoken permanent.
+	Players can't play nonbasic lands with the same name as a nontoken permanent. */
+
+ if( event == EVENT_MODIFY_COST_GLOBAL ){
+  if( in_play(player, card) && !is_humiliated(player, card, AL_STATIC)
+    && !is_what(affected_card_controller, affected_card, TYPE_LAND)
+    && cornered_market_name_present(affected_card_controller, affected_card) ){ infinite_casting_cost(); }
+  return 0;
+ }
+ if( event == EVENT_CAN_PLAY_LAND && in_play(player, card) && !is_humiliated(player, card, AL_STATIC)
+   && !is_basic_land(affected_card_controller, affected_card)
+   && cornered_market_name_present(affected_card_controller, affected_card) ){ event_result |= 1; }
+ return global_enchantment(player, card, event);
+}
 
 int card_corrupt_official(int player, int card, event_t event){
 	/* CARD_ID_CORRUPT_OFFICIAL	4437
@@ -8115,11 +8140,21 @@ int card_sustenance(int player, int card, event_t event){
 	return 0;
 }
 
-/* CARD_ID_TERRITORIAL_DISPUTE	4630
-Territorial Dispute	|4|R|R
-Enchantment
-At the beginning of your upkeep, sacrifice ~ unless you sacrifice a land.
-Players can't play lands. */
+int card_territorial_dispute(int player, int card, event_t event){
+	/* CARD_ID_TERRITORIAL_DISPUTE	4630
+	Territorial Dispute	{4}{R}{R}
+	Enchantment
+	At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a land.
+	Players can't play lands. */
+
+ if( event == EVENT_CAN_PLAY_LAND && in_play(player, card) && !is_humiliated(player, card, AL_STATIC) ){ event_result |= 1; }
+ if( upkeep_trigger(player, card, event) ){
+  test_definition_t test;
+  new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
+  if( !new_sacrifice(player, card, player, SAC_AS_COST, &test) ){ kill_card(player, card, KILL_SACRIFICE); }
+ }
+ return global_enchantment(player, card, event);
+}
 
 int card_thunderclap(int player, int card, event_t event){
 	/* CARD_ID_THUNDERCLAP	4632

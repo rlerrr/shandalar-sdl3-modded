@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "card": "Afflict",
+  "csvid": 5465,
+  "cases": [
+    {
+      "name": "Afflict_ResolveAndDraw",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Afflict",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "zone": "battlefield",
+          "player": 1
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "zone": "library",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 1,
+          "value": 9
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 0,
+          "value": 8
+        },
+        {
+          "op": "assert_stack",
+          "value": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "library",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "power",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "toughness",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "power",
+          "value": 2
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "toughness",
+          "value": 2
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5465
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "Afflict_LostTargetNoDraw",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Afflict",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "zone": "battlefield",
+          "player": 1
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "zone": "library",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_stack",
+          "value": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "library",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "target"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 0
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5465
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "Afflict_NoLegalTarget",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Afflict",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "Afflict_WrongTargetType",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Afflict",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Forest",
+          "ref": "wrong",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_stack",
+          "value": 0
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

@@ -52,6 +52,26 @@ python -X utf8 tools/import_carddata_exe.py "G:\Manalink-3_0-Oct-2022_Hotfix\Mag
 python -m unittest discover -s tools -p test_import_carddata_exe.py
 ```
 
+`carddata_null_handlers.json` records new source handlers and recovered handlers
+for mod-deck cards that had a null binding in the October 2022 executable. Entries
+pin the CSV ID, full name and original internal ID. Regeneration rejects entries
+whose identity or original null binding changed, and records the manifest hash in
+the generated files. New functions belong in their set's `src/manalinkeh/cards/`
+file; functions without historical veneers also need an entry in
+`src/manalinkeh/internal_symbols.txt` for the static host's symbol namespace.
+For new ordinary cycling cards, `cycling: true` also restores the missing
+`cc[2]` hand-ability category (4), allowing the rules engine to discover their
+cycling ability. The importer requires the original category to be zero.
+`madness: true` restores category 11 for madness; it cannot be combined with
+`cycling`. `modify_cost: true` restores the card's own cost-modification dispatch
+bit, used for casting restrictions such as Rock Jockey's.
+`force_attack: true` restores `EA_FORCE_ATTACK` event discovery for a new
+handler with an attacks-if-able ability. The handler still checks its own
+conditions, such as threshold; the importer rejects an already-set source flag.
+`play_cost: true` similarly restores `EA_PLAY_COST` so a new handler receives
+global spell-cost events, including casting prohibitions such as Llawan's.
+Per-card behavior cases live in `src/magic/tests/duel/data/cases/cards/`.
+
 The matching `Cards.dat` defaults to the executable's directory. The importer
 preserves original internal IDs and zero handlers, maps recovered addresses to
 static C handlers, merges campaign metadata, and inserts two host effect rows

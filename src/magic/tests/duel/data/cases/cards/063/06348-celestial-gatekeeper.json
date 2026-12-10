@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "card": "Celestial Gatekeeper",
+  "csvid": 6348,
+  "cases": [
+    {
+      "name": "CelestialGatekeeper_ExileAndReturnBirdAndCleric",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Suntail Hawk",
+          "ref": "bird",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Samite Healer",
+          "ref": "cleric",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "wrong",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 1195
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 211
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 6348,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 1195,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 211,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CelestialGatekeeper_CanChooseNone",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Suntail Hawk",
+          "ref": "bird",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Samite Healer",
+          "ref": "cleric",
+          "player": 0,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "wrong",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone",
+          "player": 0,
+          "value": -1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 6348,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 1195,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CelestialGatekeeper_CanTargetItselfButCannotReturnIt",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 6348
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 6348,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 6348,
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CelestialGatekeeper_StolenSourceExilesToOwnersZone",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "opponent_owned"
+          ]
+        },
+        {
+          "name": "Suntail Hawk",
+          "ref": "bird",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 1195
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 6348,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 1195,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CelestialGatekeeper_TokenStillReturnsOtherCards",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "token"
+          ]
+        },
+        {
+          "name": "Suntail Hawk",
+          "ref": "bird",
+          "player": 0,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 1195
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "exile",
+          "index": 6348,
+          "value": 0
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "battlefield",
+          "index": 1195,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CelestialGatekeeper_ExileAndReturnBirdAndCleric__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Celestial Gatekeeper",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Suntail Hawk",
+          "ref": "bird",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Samite Healer",
+          "ref": "cleric",
+          "player": 1,
+          "zone": "graveyard"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "wrong",
+          "player": 1,
+          "zone": "graveyard"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 1,
+          "value": 1195
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 1,
+          "value": 211
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "exile",
+          "index": 6348,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 1195,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "battlefield",
+          "index": 211,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

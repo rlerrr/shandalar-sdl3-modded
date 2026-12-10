@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "card": "Wheel and Deal",
+  "csvid": 6319,
+  "cases": [
+    {
+      "name": "WheelandDeal_OpponentDiscardsThenDrawsSeven",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wheel and Deal",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "old0",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "old1",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw0",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw1",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw2",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw3",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw4",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw5",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw6",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Island",
+          "ref": "own",
+          "player": 0,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 91,
+          "value": 7
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "hand",
+          "index": 126,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WheelandDeal_CanChooseNoOpponent",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wheel and Deal",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "own",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "old",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_cancel_target",
+          "player": 0
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "hand",
+          "index": 126,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WheelandDeal_EmptyOpponentHandStillDraws",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wheel and Deal",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw0",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw1",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw2",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw3",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw4",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw5",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw6",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Island",
+          "ref": "own",
+          "player": 0,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 91,
+          "value": 7
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "hand",
+          "index": 126,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "WheelandDeal_OpponentDiscardsThenDrawsSeven__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Wheel and Deal",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "old0",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Hill Giant",
+          "ref": "old1",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw0",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw1",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw2",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw3",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw4",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw5",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw6",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Island",
+          "ref": "own",
+          "player": 1,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 106
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 110
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 106,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "graveyard",
+          "index": 110,
+          "value": 1
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "zone": "hand",
+          "index": 91,
+          "value": 7
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "zone": "hand",
+          "index": 126,
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

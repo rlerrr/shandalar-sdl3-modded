@@ -1,5 +1,81 @@
 #include "manalink.h"
 
+static int trailblazer_swamp_effect(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_CHANGE_TYPE && affect_me(instance->damage_target_player, instance->damage_target_card) && event_result >= 0 ){
+		if( event_result != instance->targets[2].card ){
+			if( event_result != instance->targets[2].player || instance->targets[2].card < 0 ){
+				instance->targets[2].player = event_result;
+				instance->targets[2].card = land_into_new_basic_land_type(event_result, instance->targets[1].card);
+			}
+			if( instance->targets[2].card >= 0 ){ event_result = instance->targets[2].card; }
+		}
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_EXILE); }
+	return 0;
+}
+
+
+static int torment_choose_two_grave_cost(int player, int excluded_position, int selected[2]){
+	int count = count_graveyard(player);
+	int choices[count > 0 ? count : 1];
+	for( int i = 0; i < count; ++i ){ choices[i] = i == excluded_position ? iid_draw_a_card : get_grave(player)[i]; }
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_ANY, "Select a card to exile as a cost.");
+	test.id = cards_data[iid_draw_a_card].id;
+	test.id_flag = DOESNT_MATCH;
+	for( int i = 0; i < 2; ++i ){
+		selected[i] = select_card_from_zone(player, player, choices, count, 0, AI_MIN_VALUE, -1, &test);
+		if( selected[i] < 0 ){ spell_fizzled = 1; return 0; }
+		choices[selected[i]] = iid_draw_a_card;
+	}
+	if( selected[0] < selected[1] ){ SWAP(selected[0], selected[1]); }
+	return 1;
+}
+
+
+static int militant_monk_prevention(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	card_instance_t *damage = damage_being_prevented(event);
+	if( damage && damage->damage_target_player == instance->targets[0].player && damage->damage_target_card == instance->targets[0].card ){
+		int prevented = prevent_damage(affected_card_controller, affected_card, 1);
+		if( prevented > 0 ){ kill_card(player, card, KILL_REMOVE); }
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_REMOVE); }
+	return 0;
+}
+
+
+static const char* hydromorph_spell_targets_your_creature(int who_chooses, int player, int card, int source_player, int source_card){
+	card_instance_t *spell = get_card_instance(player, card);
+	for( int i = 0; i < spell->number_of_targets; ++i ){
+		int p = spell->targets[i].player, c = spell->targets[i].card;
+		if( p == source_player && c >= 0 && in_play(p, c) && is_what(p, c, TYPE_CREATURE) ){ return NULL; }
+	}
+	return "Select a spell that targets a creature you control.";
+}
+
+
+static int grotesque_hybrid_destroy_after_combat_damage(int player, int card, event_t event){
+	if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) && reason_for_trigger_controller == player ){
+		if( event == EVENT_TRIGGER ){ event_result |= RESOLVE_TRIGGER_MANDATORY; }
+		if( event == EVENT_RESOLVE_TRIGGER ){
+			card_instance_t *instance = get_card_instance(player, card);
+			if( in_play(instance->damage_target_player, instance->damage_target_card) ){
+				kill_card(instance->damage_target_player, instance->damage_target_card, KILL_BURY);
+			}
+			kill_card(player, card, KILL_REMOVE);
+		}
+	}
+	return 0;
+}
+
+
+static const char* temporary_insanity_target(int who_chooses, int player, int card, int source_player, int source_card){
+	return get_power(player, card) < count_graveyard(source_player) ? NULL : "Power must be less than the cards in your graveyard.";
+}
+
+
 // Functions
 static int do_flashback_with_life(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white, int lif){
 	if( event == EVENT_GRAVEYARD_ABILITY && can_pay_life(player, lif) ){
@@ -269,6 +345,20 @@ int card_arrogant_wurm(int player, int card, event_t event){
 
 // balshan collaborator --> frozen shade
 
+int card_aven_trooper(int player, int card, event_t event){
+	/* CARD_ID_AVEN_TROOPER	5770
+	Aven Trooper	{3}{W}
+	Creature — Bird Soldier
+	Flying
+	{2}{W}, Discard a card: This creature gets +1/+2 until end of turn. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 1, 2);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD, MANACOST_XW(2, 1), 0, NULL, NULL);
+}
+
 int card_balthor_the_stout(int player, int card, event_t event){
 	/* CARD_ID_BALTHOR_THE_STOUT	5772
 	Balthor the Stout	|1|R|R
@@ -303,6 +393,19 @@ int card_balthor_the_stout(int player, int card, event_t event){
 									&td, "Select target Barbarian creature.");
 }
 
+int card_barbarian_outcast(int player, int card, event_t event){
+	/* CARD_ID_BARBARIAN_OUTCAST	5773
+	Barbarian Outcast	{1}{R}
+	Creature — Human Barbarian Beast
+	When you control no Swamps, sacrifice this creature. */
+
+	if( event == EVENT_ABILITIES && affect_me(player, card) && in_play(player, card) && !is_humiliated(player, card, AL_TRIG)
+		&& !check_battlefield_for_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_SWAMP)) ){
+		kill_card(player, card, KILL_SACRIFICE);
+	}
+	return 0;
+}
+
 int card_basking_rootwalla(int player, int card, event_t event){
 	/* CARD_ID_BASKING_ROOTWALLA	5774
 	Basking Rootwalla	|G
@@ -326,6 +429,23 @@ int card_basking_rootwalla(int player, int card, event_t event){
 	}
 
 	return generic_activated_ability(player, card, event, GAA_ONCE_PER_TURN, MANACOST_XG(1, 1), 0, NULL, NULL);
+}
+
+int card_boneshard_slasher(int player, int card, event_t event){
+	/* CARD_ID_BONESHARD_SLASHER	5775
+	Boneshard Slasher	{1}{B}
+	Creature — Horror
+	Flying
+	Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has "When this creature becomes the target of a spell or ability, sacrifice it." */
+
+	if( has_threshold(player) ){
+		if( in_play(player, card) && !is_humiliated(player, card, AL_STATIC) ){ modify_pt_and_abilities(player, card, event, 2, 2, 0); }
+		if( in_play(player, card) && !is_humiliated(player, card, AL_TRIG)
+			&& becomes_target_of_spell_or_effect(player, card, event, player, card, ANYBODY) ){
+			kill_card(player, card, KILL_SACRIFICE);
+		}
+	}
+	return 0;
 }
 
 int card_breakthrough(int player, int card, event_t event){
@@ -452,6 +572,56 @@ int card_cabal_ritual(int player, int card, event_t event){
 	return basic_spell(player, card, event);
 }
 
+int card_cabal_surgeon(int player, int card, event_t event){
+	/* CARD_ID_CABAL_SURGEON	5778
+	Cabal Surgeon	{2}{B}{B}
+	Creature — Human Minion
+	{2}{B}{B}, {T}, Exile two cards from your graveyard: Return target creature card from your graveyard to your hand. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_CREATURE, "Select target creature card to return.");
+	if( event == EVENT_CAN_ACTIVATE ){
+		return count_graveyard(player) >= 3 && !graveyard_has_shroud(player) && new_special_count_grave(player, &test)
+			&& generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_XB(2, 2), 0, NULL, NULL);
+	}
+	if( event == EVENT_ACTIVATE ){
+		if( select_target_from_grave_source(player, card, player, 0, AI_MAX_VALUE, &test, 2) < 0 ){ return 0; }
+		int selected[2];
+		if( !torment_choose_two_grave_cost(player, get_card_instance(player, card)->targets[2].player, selected) ){ return 0; }
+		generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST_XB(2, 2), 0, NULL, NULL);
+		if( !spell_fizzled ){ for( int i = 0; i < 2; ++i ){ rfg_card_from_grave(player, selected[i]); } }
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		int selected = validate_target_from_grave_source(player, card, player, 2);
+		if( selected >= 0 ){ from_grave_to_hand(player, selected, 0); }
+	}
+	return 0;
+}
+
+int card_cabal_torturer(int player, int card, event_t event){
+	/* CARD_ID_CABAL_TORTURER	5779
+	Cabal Torturer	{1}{B}{B}
+	Creature — Human Minion
+	{B}, {T}: Target creature gets -1/-1 until end of turn.
+	Threshold — {3}{B}{B}, {T}: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	if( event == EVENT_CAN_ACTIVATE && !can_use_activated_abilities(player, card) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	int choice = DIALOG(player, card, event, DLG_RANDOM,
+		"Give -1/-1", 1, 1, DLG_MANA(MANACOST_B(1)), DLG_TAP, DLG_TARGET(&td, "TARGET_CREATURE"),
+		"Give -2/-2", has_threshold(player), 2, DLG_MANA(MANACOST_XB(3, 2)), DLG_TAP, DLG_TARGET(&td, "TARGET_CREATURE"));
+	if( event == EVENT_CAN_ACTIVATE ){ return choice; }
+	if( event == EVENT_RESOLVE_ACTIVATION && choice && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int amount = choice == 1 ? -1 : -2;
+		pump_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, amount, amount);
+	}
+	return 0;
+}
+
 int card_carrion_rats(int player, int card, event_t event){
 	/* CARD_ID_CARRION_RATS	5780
 	Carrion Rats	|B
@@ -505,6 +675,33 @@ static int effect_prevent_combat_damage_to_or_from(int player, int card, event_t
 		kill_card(player, card, KILL_EXILE);
 	}
 
+	return 0;
+}
+
+int card_centaur_veteran(int player, int card, event_t event){
+	/* CARD_ID_CENTAUR_VETERAN	5783
+	Centaur Veteran	{5}{G}
+	Creature — Centaur
+	Trample
+	{G}, Discard a card: Regenerate this creature. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		regenerate_or_shield(player, instance->parent_card, instance->parent_controller, instance->parent_card);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD | GAA_REGENERATION, MANACOST_G(1), 0, NULL, NULL);
+}
+
+int card_cephalid_aristocrat(int player, int card, event_t event){
+	/* CARD_ID_CEPHALID_ARISTOCRAT	5784
+	Cephalid Aristocrat	{4}{U}
+	Creature — Octopus Noble
+	Whenever this creature becomes the target of a spell or ability, mill two cards. */
+
+	if( in_play(player, card) && !is_humiliated(player, card, AL_TRIG)
+		&& becomes_target_of_spell_or_effect(player, card, event, player, card, ANYBODY) ){
+		mill(player, 2);
+	}
 	return 0;
 }
 
@@ -728,6 +925,24 @@ int card_churning_eddy(int player, int card, event_t event)
 	return 0;
 }
 
+int card_circular_logic(int player, int card, event_t event){
+	/* CARD_ID_CIRCULAR_LOGIC	5792
+	Circular Logic	{2}{U}
+	Instant
+	Counter target spell unless its controller pays {1} for each card in your graveyard.
+	Madness {U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.) */
+
+ if( event == EVENT_CAN_PAY_MADNESS_COST || event == EVENT_PAY_MADNESS_COST ){
+  return madness(player, card, event, MANACOST_U(1));
+ }
+ if( event == EVENT_RESOLVE_SPELL ){
+  counterspell_resolve_unless_pay_x(player, card, NULL, 0, count_graveyard(player));
+  kill_card(player, card, KILL_DESTROY);
+  return 0;
+ }
+ return counterspell(player, card, event, NULL, 0);
+}
+
 int card_cleansing_meditation(int player, int card, event_t event){
 	/* CARD_ID_CLEANSING_MEDITATION	5793
 	Cleansing Meditation	|1|W|W
@@ -805,6 +1020,38 @@ int card_compulsion(int player, int card, event_t event){
 		draw_cards(player, 1);
 	}
 
+	return 0;
+}
+
+int card_crackling_club(int player, int card, event_t event){
+	/* CARD_ID_CRACKLING_CLUB	5796
+	Crackling Club	{R}
+	Enchantment — Aura
+	Enchant creature
+	Enchanted creature gets +1/+0.
+	Sacrifice this Aura: It deals 1 damage to target creature. */
+
+	if( IS_GAA_EVENT(event) ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){ damage_target0(player, card, 1); }
+		return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
+	}
+	return generic_aura(player, card, event, player, 1, 0, 0, 0, 0, 0, 0);
+}
+
+int card_crazed_firecat(int player, int card, event_t event){
+	/* CARD_ID_CRAZED_FIRECAT	5797
+	Crazed Firecat	{5}{R}{R}
+	Creature — Elemental Cat
+	When this creature enters, flip a coin until you lose a flip. Put a +1/+1 counter on this creature for each flip you won. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		int won = 0;
+		while( flip_a_coin(player, card) ){ ++won; }
+		add_1_1_counters(player, card, player, card, won);
+	}
 	return 0;
 }
 
@@ -961,6 +1208,24 @@ int card_dwell_on_the_past(int player, int card, event_t event){
 	return 0;
 }
 
+int card_enslaved_dwarf(int player, int card, event_t event){
+	/* CARD_ID_ENSLAVED_DWARF	5803
+	Enslaved Dwarf	{R}
+	Creature — Dwarf
+	{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	td.preferred_controller = player;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 1, 0, KEYWORD_FIRST_STRIKE, 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST_R(1), 0, &td, "TARGET_CREATURE");
+}
+
 int card_faceless_butcher(int player, int card, event_t event){
 	/* CARD_ID_FACELESS_BUTCHER	5805
 	Faceless Butcher	|2|B|B
@@ -1099,6 +1364,34 @@ int card_flaming_gambit(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_X_SPELL | GS_CAN_TARGET, &td, "TARGET_PLAYER_OR_PLANESWALKER", 1, NULL);
 }
 
+int card_floating_shield(int player, int card, event_t event){
+	/* CARD_ID_FLOATING_SHIELD	5811
+	Floating Shield	{2}{W}
+	Enchantment — Aura
+	Enchant creature
+	As this Aura enters, choose a color.
+	Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura.
+	Sacrifice this Aura: Target creature gains protection from the chosen color until end of turn. */
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL && valid_target(&td) ){ instance->targets[3].card = select_a_protection(player); }
+	if( this_effect_doesnt_remove_this(player, card, event) ){ return 0; }
+	if( event == EVENT_ABILITIES && in_play(player, card) && instance->damage_target_card >= 0
+		&& affect_me(instance->damage_target_player, instance->damage_target_card) && !is_humiliated(player, card, AL_STATIC) ){
+		event_result |= instance->targets[3].card;
+	}
+	if( IS_GAA_EVENT(event) ){
+		if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+			pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 0, 0, instance->targets[3].card, 0);
+		}
+		return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME, MANACOST0, 0, &td, "TARGET_CREATURE");
+	}
+	return aura(player, card, event, &td, "TARGET_CREATURE");
+}
+
 int card_frantic_purification(int player, int card, event_t event){
 	/* Frantic Purification	|2|W
 	 * Instant
@@ -1205,6 +1498,27 @@ int card_grim_lavamancer(int player, int card, event_t event){
 	return 0;
 }
 
+int card_grotesque_hybrid(int player, int card, event_t event){
+	/* CARD_ID_GROTESQUE_HYBRID	5817
+	Grotesque Hybrid	{4}{B}
+	Creature — Zombie
+	Whenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated.
+	Discard a card: This creature gains flying and protection from green and from white until end of turn. */
+
+	card_instance_t *damage = combat_damage_being_dealt(event);
+	if( damage && damage->damage_source_player == player && damage->damage_source_card == card
+		&& damage->damage_target_card >= 0 && is_what(damage->damage_target_player, damage->damage_target_card, TYPE_CREATURE)
+		&& !is_humiliated(player, card, AL_TRIG) ){
+		create_targetted_legacy_effect(player, card, &grotesque_hybrid_destroy_after_combat_damage, damage->damage_target_player, damage->damage_target_card);
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 0, 0,
+			KEYWORD_FLYING | get_sleighted_protection(player, instance->parent_card, KEYWORD_PROT_GREEN | KEYWORD_PROT_WHITE), 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD, MANACOST0, 0, NULL, NULL);
+}
+
 int card_gurzigost(int player, int card, event_t event){
 	/* CARD_ID_GURZIGOST	5818
 	Gurzigost	|3|G|G
@@ -1250,6 +1564,43 @@ int card_hell_bent_rider(int player, int card, event_t event){
 	}
 
 	return generic_activated_ability(player, card, event, GAA_DISCARD_RANDOM, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+
+int card_hydromorph_guardian(int player, int card, event_t event){
+	/* CARD_ID_HYDROMORPH_GUARDIAN	5820
+	Hydromorph Guardian	{2}{U}
+	Creature — Elemental
+	{U}, Sacrifice this creature: Counter target spell that targets a creature you control. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	counterspell_target_definition(player, card, &td, TYPE_ANY);
+	td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(hydromorph_spell_targets_your_creature);
+	if( event == EVENT_RESOLVE_ACTIVATION && counterspell_validate(player, card, &td, 0) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		real_counter_a_spell(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card);
+	}
+	return generic_activated_ability(player, card, event, GAA_SPELL_ON_STACK | GAA_SACRIFICE_ME, MANACOST_U(1), 0, &td, NULL);
+}
+
+int card_hydromorph_gull(int player, int card, event_t event){
+	/* CARD_ID_HYDROMORPH_GULL	5821
+	Hydromorph Gull	{3}{U}{U}
+	Creature — Elemental Bird
+	Flying
+	{U}, Sacrifice this creature: Counter target spell that targets a creature you control. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	counterspell_target_definition(player, card, &td, TYPE_ANY);
+	td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(hydromorph_spell_targets_your_creature);
+	if( event == EVENT_RESOLVE_ACTIVATION && counterspell_validate(player, card, &td, 0) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		real_counter_a_spell(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card);
+	}
+	return generic_activated_ability(player, card, event, GAA_SPELL_ON_STACK | GAA_SACRIFICE_ME, MANACOST_U(1), 0, &td, NULL);
 }
 
 int card_hypnox(int player, int card, event_t event){
@@ -1501,6 +1852,60 @@ int card_insist(int player, int card, event_t event){
 	return basic_spell(player, card, event);
 }
 
+int card_invigorating_falls(int player, int card, event_t event){
+	/* CARD_ID_INVIGORATING_FALLS	5827
+	Invigorating Falls	{2}{G}{G}
+	Sorcery
+	You gain life equal to the number of creature cards in all graveyards. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		gain_life(player, count_graveyard_by_type(player, TYPE_CREATURE) + count_graveyard_by_type(1-player, TYPE_CREATURE));
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_kamahl_s_sledge(int player, int card, event_t event){
+	/* CARD_ID_KAMAHLS_SLEDGE	5828
+	Kamahl's Sledge	{5}{R}{R}
+	Sorcery
+	Kamahl's Sledge deals 4 damage to target creature.
+	Threshold — If there are seven or more cards in your graveyard, instead Kamahl's Sledge deals 4 damage to that creature and 4 damage to that creature's controller. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			int controller = instance->targets[0].player;
+			int threshold = has_threshold(player);
+			damage_target0(player, card, 4);
+			if( threshold ){ damage_player(controller, 4, player, card); }
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
+
+int card_krosan_constrictor(int player, int card, event_t event){
+	/* CARD_ID_KROSAN_CONSTRICTOR	5829
+	Krosan Constrictor	{3}{G}
+	Creature — Snake
+	Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+	{T}: Target black creature gets -2/-0 until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, -2, 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
+}
+
 int card_krosan_restorer(int player, int card, event_t event){
 	/* CARD_ID_KROSAN_RESTORER	5830
 	Krosan Restorer	|2|G
@@ -1722,6 +2127,68 @@ int card_liquify(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_COUNTERSPELL, &td, NULL, 1, NULL);
 }
 
+int card_llawan_cephalid_empress(int player, int card, event_t event){
+	/* CARD_ID_LLAWAN_CEPHALID_EMPRESS	5834
+	Llawan, Cephalid Empress	{3}{U}
+	Legendary Creature — Octopus Noble
+	When Llawan enters, return all blue creatures your opponents control to their owners' hands.
+	Your opponents can't cast blue creature spells. */
+
+	check_legend_rule(player, card, event);
+	if( event == EVENT_MODIFY_COST_GLOBAL ){
+		if( (affected_card_controller == -1 ? event_result : affected_card_controller) == 1-player && in_play(player, card)
+			&& !is_humiliated(player, card, AL_STATIC) && is_what(affected_card_controller, affected_card, TYPE_CREATURE)
+			&& (get_color(affected_card_controller, affected_card) & get_sleighted_color_test(player, card, COLOR_TEST_BLUE)) ){
+			infinite_casting_cost();
+		}
+		return 0;
+	}
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLUE);
+		new_manipulate_all(player, card, 1-player, &test, ACT_BOUNCE);
+	}
+	return 0;
+}
+
+int card_longhorn_firebeast(int player, int card, event_t event){
+	/* CARD_ID_LONGHORN_FIREBEAST	5835
+	Longhorn Firebeast	{2}{R}
+	Creature — Elemental Ox Beast
+	When this creature enters, any opponent may have it deal 5 damage to them. If a player does, sacrifice this creature. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, DLG_NO_CANCEL, DLG_WHO_CHOOSES(1-player),
+			"Take 5 damage", 1, life[1-player] > 5 ? 2 : 0, "Decline", 1, 1);
+		if( choice == 1 ){
+			damage_player(1-player, 5, player, card);
+			kill_card(player, card, KILL_SACRIFICE);
+		}
+	}
+	return 0;
+}
+
+int card_major_teroh(int player, int card, event_t event){
+	/* CARD_ID_MAJOR_TEROH	5836
+	Major Teroh	{3}{W}
+	Legendary Creature — Bird Soldier
+	Flying
+	{3}{W}{W}, Sacrifice Major Teroh: Exile all black creatures. */
+
+	check_legend_rule(player, card, event);
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.color = get_sleighted_color_test(player, instance->parent_card, COLOR_TEST_BLACK);
+		new_manipulate_all(player, instance->parent_card, ANYBODY, &test, ACT_KILL_EXILE);
+	}
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_XW(3, 2), 0, NULL, NULL);
+}
+
 int card_mesmeric_fiend(int player, int card, event_t event){
 	/* CARD_ID_MESMERIC_FIEND	5837
 	Mesmeric Fiend	|1|B
@@ -1756,6 +2223,30 @@ int card_mesmeric_fiend(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_militant_monk(int player, int card, event_t event){
+	/* CARD_ID_MILITANT_MONK	5838
+	Militant Monk	{1}{W}{W}
+	Creature — Human Monk Cleric
+	Vigilance
+	{T}: Prevent the next 1 damage that would be dealt to any target this turn. */
+
+	vigilance(player, card, event);
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	td.preferred_controller = player;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int p = instance->targets[0].player, c = instance->targets[0].card;
+		int legacy = c >= 0 ? create_targetted_legacy_effect(player, instance->parent_card, &militant_monk_prevention, p, c)
+			: create_legacy_effect(player, instance->parent_card, &militant_monk_prevention);
+		get_card_instance(player, legacy)->targets[0].player = p;
+		get_card_instance(player, legacy)->targets[0].card = c;
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_ANY");
 }
 
 int card_mind_sludge(int player, int card, event_t event){
@@ -1930,6 +2421,46 @@ int card_mystic_familiar(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_nantuko_blightcutter(int player, int card, event_t event){
+	/* CARD_ID_NANTUKO_BLIGHTCUTTER	5844
+	Nantuko Blightcutter	{2}{G}
+	Creature — Insect Druid
+	Protection from black
+	Threshold — This creature gets +1/+1 for each black permanent your opponents control as long as there are seven or more cards in your graveyard. */
+	if( !in_play(player, card) || is_humiliated(player, card, AL_STATIC) ){ return 0; }
+	if( event != EVENT_POWER && event != EVENT_TOUGHNESS ){ return 0; }
+
+	if( has_threshold(player) ){
+		int amount = 0;
+		for( int c = 0; c < active_cards_count[1-player]; ++c ){
+			if( in_play(1-player, c) && is_what(1-player, c, TYPE_PERMANENT) &&
+				(get_color(1-player, c) & get_sleighted_color_test(player, card, COLOR_TEST_BLACK)) ){ ++amount; }
+		}
+		modify_pt_and_abilities(player, card, event, amount, amount, 0);
+	}
+	return 0;
+}
+
+int card_nantuko_calmer(int player, int card, event_t event){
+	/* CARD_ID_NANTUKO_CALMER	5845
+	Nantuko Calmer	{2}{G}{G}
+	Creature — Insect Druid
+	{G}, {T}, Sacrifice this creature: Destroy target enchantment.
+	Threshold — This creature gets +1/+1 as long as there are seven or more cards in your graveyard. */
+
+	if( in_play(player, card) && !is_humiliated(player, card, AL_STATIC) && has_threshold(player) ){
+		modify_pt_and_abilities(player, card, event, 1, 1, 0);
+	}
+	if( ! IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_ENCHANTMENT);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST_G(1), 0, &td, "TARGET_ENCHANTMENT");
 }
 
 int card_nantuko_cultivator(int player, int card, event_t event){
@@ -2284,6 +2815,19 @@ static int prevent_all_damage_of_a_source_until_eot(int player, int card, int t_
 	}
 	return legacy;
 }
+int card_pardic_lancer(int player, int card, event_t event){
+	/* CARD_ID_PARDIC_LANCER	5855
+	Pardic Lancer	{4}{R}
+	Creature — Human Barbarian
+	Discard a card at random: This creature gets +1/+0 and gains first strike until end of turn. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 1, 0, KEYWORD_FIRST_STRIKE, 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD_RANDOM, MANACOST0, 0, NULL, NULL);
+}
+
 int card_pay_no_heed(int player, int card, event_t event){
 	/* CARD_ID_PAY_NO_HEED	5856
 	Pay No Heed	|W
@@ -2373,6 +2917,28 @@ static int plagiarize_legacy(int player, int card, event_t event){
 		kill_card(player, card, KILL_EXILE);
 	}
 
+	return 0;
+}
+
+int card_petravark(int player, int card, event_t event){
+	/* CARD_ID_PETRAVARK	5858
+	Petravark	{3}{R}
+	Creature — Nightmare Beast
+	When this creature enters, exile target land.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_LAND);
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_LAND") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
 	return 0;
 }
 
@@ -2542,6 +3108,30 @@ int card_rancid_earth(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_LAND", 1, NULL);
+}
+
+int card_reborn_hero(int player, int card, event_t event){
+	/* CARD_ID_REBORN_HERO	5870
+	Reborn Hero	{2}{W}
+	Creature — Human Soldier
+	Vigilance
+	Threshold — As long as there are seven or more cards in your graveyard, this creature has "When this creature dies, you may pay {W}{W}. If you do, return this card to the battlefield under your control." */
+
+	vigilance(player, card, event);
+	/* Threshold is checked when the ability triggers, before this card enters
+	 * the graveyard; losing threshold later doesn't remove that trigger. */
+	if( (event == EVENT_RESOLVE_THIS_DIES_TRIGGER || has_threshold(player))
+		&& this_dies_trigger(player, card, event, RESOLVE_TRIGGER_AI(player)) ){
+		if( has_mana_multi(player, MANACOST_W(2))
+			&& do_dialog(player, player, card, -1, -1, " Pay WW\n Pass", 0) == 0 ){
+			charge_mana_multi(player, MANACOST_W(2));
+			int owner, selected;
+			if( spell_fizzled != 1 && find_in_owners_graveyard(player, card, &owner, &selected) ){
+				reanimate_permanent(player, card, owner, selected, REANIMATE_DEFAULT);
+			}
+		}
+	}
+	return 0;
 }
 
 int card_restless_dreams(int player, int card, event_t event){
@@ -2756,6 +3346,34 @@ int card_skullscorch(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
+int card_slithery_stalker(int player, int card, event_t event){
+	/* CARD_ID_SLITHERY_STALKER	5879
+	Slithery Stalker	{1}{B}{B}
+	Creature — Nightmare Horror
+	Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)
+	When this creature enters, exile target green or white creature an opponent controls.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	if( event == EVENT_ABILITIES && affect_me(player, card) && !is_humiliated(player, card, AL_STATIC) ){
+		event_result |= get_hacked_walk(player, card, KEYWORD_SWAMPWALK);
+	}
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allowed_controller = 1-player;
+		td.required_color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN | COLOR_TEST_WHITE);
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
+}
+
 int card_sonic_seizures(int player, int card, event_t event){
 	/* Sonic Seizure	|R	0x2008ff9
 	 * Instant
@@ -2788,6 +3406,24 @@ int card_sonic_seizures(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_stern_judge(int player, int card, event_t event){
+	/* CARD_ID_STERN_JUDGE	5883
+	Stern Judge	{2}{W}
+	Creature — Human Cleric
+	{T}: Each player loses 1 life for each Swamp they control. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int subtype = get_hacked_subtype(player, instance->parent_card, SUBTYPE_SWAMP);
+		/* Determine both amounts before applying life-loss triggers. */
+		int own = count_subtype(player, TYPE_LAND, subtype);
+		int opponent = count_subtype(1-player, TYPE_LAND, subtype);
+		lose_life(player, own);
+		lose_life(1-player, opponent);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 }
 
 int card_strength_of_isolation(int player, int card, event_t event){
@@ -2912,6 +3548,27 @@ int card_tainted_wood(int player, int card, event_t event)
   return tainted_land(player, card, event, COLOR_TEST_GREEN);
 }
 
+int card_temporary_insanity(int player, int card, event_t event){
+	/* CARD_ID_TEMPORARY_INSANITY	5891
+	Temporary Insanity	{3}{R}
+	Instant
+	Untap target creature with power less than the number of cards in your graveyard and gain control of it until end of turn. That creature gains haste until end of turn. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(temporary_insanity_target);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
+
 int card_transcendence(int player, int card, event_t event){
 	/* CARD_ID_TRANSCENDENCE	5893
 	Transcendence	|3|W|W|W
@@ -2987,6 +3644,33 @@ int card_turbulent_dreams(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_unhinge(int player, int card, event_t event){
+	/* CARD_ID_UNHINGE	5895
+	Unhinge	|2|B
+	Sorcery
+	Target player discards a card. Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.preferred_controller = 1-player;
+	card_instance_t *instance = get_card_instance(player, card);
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			discard(instance->targets[0].player, 0, player);
+			draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 }
 
 int card_vengeful_dreams(int player, int card, event_t event){
@@ -3079,4 +3763,44 @@ int card_violent_eruption(int player, int card, event_t event){
 
     return generic_spell(player, card, event, GS_CAN_TARGET | GS_ONE_OR_MULTIPLE_TARGETS, &td, "TARGET_ANY", 4, NULL);
 }
+int card_zombie_trailblazer(int player, int card, event_t event){
+	/* CARD_ID_ZOMBIE_TRAILBLAZER	5899
+	Zombie Trailblazer	{B}{B}{B}
+	Creature — Zombie Scout
+	Tap an untapped Zombie you control: Target land becomes a Swamp until end of turn.
+	Tap an untapped Zombie you control: Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.) */
 
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	if( event == EVENT_CAN_ACTIVATE && !can_use_activated_abilities(player, card) ){ return 0; }
+	target_definition_t zombie, land, creature;
+	base_target_definition(player, card, &zombie, TYPE_CREATURE);
+	zombie.allowed_controller = zombie.preferred_controller = player;
+	zombie.required_subtype = SUBTYPE_ZOMBIE;
+	zombie.illegal_abilities = 0;
+	zombie.illegal_state = TARGET_STATE_TAPPED;
+	default_target_definition(player, card, &land, TYPE_LAND);
+	default_target_definition(player, card, &creature, TYPE_CREATURE);
+	creature.preferred_controller = player;
+	int cost = can_target(&zombie);
+	int choice = DIALOG(player, card, event, DLG_RANDOM,
+		"Make a Swamp", cost && can_target(&land), 1,
+		"Grant swampwalk", cost && can_target(&creature), 1);
+	if( event == EVENT_CAN_ACTIVATE ){ return choice; }
+	if( event == EVENT_ACTIVATE && choice ){
+		generic_activated_ability_with_tapsubtype_as_cost(player, card, event, GAA_CAN_TARGET, MANACOST0, 0,
+			choice == 1 ? &land : &creature, choice == 1 ? "TARGET_LAND" : "TARGET_CREATURE", &zombie, 1);
+		get_card_instance(player, card)->info_slot = choice;
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( choice == 1 && valid_target(&land) ){
+			int legacy = create_targetted_legacy_effect(player, instance->parent_card, trailblazer_swamp_effect, instance->targets[0].player, instance->targets[0].card);
+			get_card_instance(player, legacy)->targets[1].card = get_hacked_subtype(player, instance->parent_card, SUBTYPE_SWAMP);
+		}
+		if( choice == 2 && valid_target(&creature) ){
+			pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 0, 0,
+				get_hacked_walk(player, instance->parent_card, KEYWORD_SWAMPWALK), 0);
+		}
+	}
+	return 0;
+}

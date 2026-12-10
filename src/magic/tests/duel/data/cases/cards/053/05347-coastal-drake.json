@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "card": "Coastal Drake",
+  "csvid": 5347,
+  "cases": [
+    {
+      "name": "CoastalDrake_Activate",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Coastal Drake",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": []
+        },
+        {
+          "name": "Ancient Kavu",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CoastalDrake_LostTarget",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Coastal Drake",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": []
+        },
+        {
+          "name": "Ancient Kavu",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "target"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CoastalDrake_Sick",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Coastal Drake",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        },
+        {
+          "name": "Ancient Kavu",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CoastalDrake_InvalidTarget",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Coastal Drake",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": []
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "CoastalDrake_Activate__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Coastal Drake",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield",
+          "state": []
+        },
+        {
+          "name": "Ancient Kavu",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield",
+          "state": []
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

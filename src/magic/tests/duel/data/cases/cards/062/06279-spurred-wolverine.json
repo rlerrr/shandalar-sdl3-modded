@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "card": "Spurred Wolverine",
+  "csvid": 6279,
+  "cases": [
+    {
+      "name": "SpurredWolverine_TapTwoSickCreaturesAsCost",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost1",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost0",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost1",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 0,
+          "value": 60
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_InsufficientUntappedCreatures",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "tapped"
+          ]
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "tapped"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_CancelledCostRestoresSelections",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_cancel_target",
+          "player": 0
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost0",
+          "property": "tapped",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost1",
+          "property": "tapped",
+          "value": 0
+        },
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_ShroudDoesNotPreventPayingTapCost",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "tapped"
+          ]
+        },
+        {
+          "name": "Blastoderm",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Blastoderm",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost1",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost0",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost1",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_CancellingEffectTargetDoesNotTapCosts",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost1",
+          "player": -1
+        },
+        {
+          "op": "choose_cancel_target",
+          "player": 0
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost0",
+          "property": "tapped",
+          "value": 0
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost1",
+          "property": "tapped",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_FirstStrikeCombat",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "tapped"
+          ]
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "blocker",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost1",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "begin_attackers"
+        },
+        {
+          "op": "attack",
+          "ref": "target",
+          "value": 1
+        },
+        {
+          "op": "finish_attackers"
+        },
+        {
+          "op": "begin_blockers"
+        },
+        {
+          "op": "block",
+          "ref": "blocker",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "advance_combat"
+        },
+        {
+          "op": "combat_damage"
+        },
+        {
+          "op": "assert_card",
+          "ref": "target",
+          "property": "in_play",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "blocker",
+          "property": "in_play",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SpurredWolverine_TapTwoSickCreaturesAsCost__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Spurred Wolverine",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost0",
+          "player": 1,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        },
+        {
+          "name": "Ravenous Baloth",
+          "ref": "cost1",
+          "player": 1,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost0",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "cost1",
+          "player": -1
+        },
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost0",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "cost1",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_mana_total",
+          "player": 1,
+          "value": 60
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

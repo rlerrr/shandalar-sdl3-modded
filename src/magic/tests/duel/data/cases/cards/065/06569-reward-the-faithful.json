@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "card": "Reward the Faithful",
+  "csvid": 6569,
+  "cases": [
+    {
+      "name": "RewardtheFaithful_TargetPlayers0",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Reward the Faithful",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Force of Nature",
+          "ref": "highest",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Draco",
+          "ref": "opposing",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_done_target",
+          "player": 0
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6569
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "RewardtheFaithful_TargetPlayers1",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Reward the Faithful",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Force of Nature",
+          "ref": "highest",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Draco",
+          "ref": "opposing",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 0
+        },
+        {
+          "op": "choose_done_target",
+          "player": 0
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 26
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6569
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "RewardtheFaithful_TargetPlayers2",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Reward the Faithful",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Force of Nature",
+          "ref": "highest",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Draco",
+          "ref": "opposing",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 0
+        },
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 26
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 26
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 6569
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "RewardtheFaithful_TargetPlayers0__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Reward the Faithful",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Force of Nature",
+          "ref": "highest",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Draco",
+          "ref": "opposing",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_done_target",
+          "player": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 6569
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

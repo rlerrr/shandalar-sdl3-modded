@@ -331341,6 +331341,5460 @@
       "cmc": 2.0,
       "layout": "normal",
       "scryfall_uri": "https://scryfall.com/card/cmm/837/sinew-sliver?utm_source=api"
+    },
+    "Afflict": {
+      "oracle_id": "471f6ad3-cf01-42dd-a519-ea8e13039fea",
+      "name": "Afflict",
+      "oracle_text": "Target creature gets -1/-1 until end of turn.\nDraw a card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/125/afflict?utm_source=api"
+    },
+    "Aura Blast": {
+      "oracle_id": "4e3c3bdc-667d-42ec-b960-159a39c53cb3",
+      "name": "Aura Blast",
+      "oracle_text": "Destroy target enchantment.\nDraw a card.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/1/aura-blast?utm_source=api"
+    },
+    "Implode": {
+      "oracle_id": "bfde73b2-46bd-4fdb-9468-35819af609f7",
+      "name": "Implode",
+      "oracle_text": "Destroy target land.\nDraw a card.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/62/implode?utm_source=api"
+    },
+    "Unhinge": {
+      "oracle_id": "cb1ae4f2-4fec-4cac-8992-616af82e0ade",
+      "name": "Unhinge",
+      "oracle_text": "Target player discards a card.\nDraw a card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/87/unhinge?utm_source=api"
+    },
+    "Blatant Thievery": {
+      "oracle_id": "8bb51dd2-cc62-48ea-ae8e-52351073a8c9",
+      "name": "Blatant Thievery",
+      "oracle_text": "For each opponent, gain control of target permanent that player controls.",
+      "mana_cost": "{4}{U}{U}{U}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/c15/87/blatant-thievery?utm_source=api"
+    },
+    "Thriss, Nantuko Primus": {
+      "oracle_id": "19ed8616-5d27-4f21-88a9-2af7cf5034ca",
+      "name": "Thriss, Nantuko Primus",
+      "oracle_text": "{G}, {T}: Target creature gets +5/+5 until end of turn.",
+      "mana_cost": "{5}{G}{G}",
+      "type_line": "Legendary Creature — Insect Druid",
+      "power": "5",
+      "toughness": "5",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/134/thriss-nantuko-primus?utm_source=api"
+    },
+    "Last Caress": {
+      "oracle_id": "620b13cf-b8ea-48b7-8300-3c48390e32e3",
+      "name": "Last Caress",
+      "oracle_text": "Target player loses 1 life and you gain 1 life.\nDraw a card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/41/last-caress?utm_source=api"
+    },
+    "Sudden Strength": {
+      "oracle_id": "8df51012-b334-475f-b70d-af4f2b3840a0",
+      "name": "Sudden Strength",
+      "oracle_text": "Target creature gets +3/+3 until end of turn.\nDraw a card.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/vma/233/sudden-strength?utm_source=api"
+    },
+    "Inspirit": {
+      "oracle_id": "90fd82e8-f638-4ba4-a03c-a30d46f93a39",
+      "name": "Inspirit",
+      "oracle_text": "Untap target creature. It gets +2/+4 until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/9ed/22/inspirit?utm_source=api"
+    },
+    "Thermal Blast": {
+      "oracle_id": "52ad1a31-3ad8-4ead-ba77-675cad7e4a14",
+      "name": "Thermal Blast",
+      "oracle_text": "Thermal Blast deals 3 damage to target creature.\nThreshold — Thermal Blast deals 5 damage instead if there are seven or more cards in your graveyard.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Instant",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/224/thermal-blast?utm_source=api"
+    },
+    "Toxic Stench": {
+      "oracle_id": "9c3be33b-0be9-49ec-8160-898cbcab8814",
+      "name": "Toxic Stench",
+      "oracle_text": "Target nonblack creature gets -1/-1 until end of turn.\nThreshold — If there are seven or more cards in your graveyard, instead destroy that creature. It can't be regenerated.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/74/toxic-stench?utm_source=api"
+    },
+    "Second Thoughts": {
+      "oracle_id": "41bfef9f-6eb7-49c7-9b90-ff9f385ba670",
+      "name": "Second Thoughts",
+      "oracle_text": "Exile target attacking creature.\nDraw a card.",
+      "mana_cost": "{4}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ema/27/second-thoughts?utm_source=api"
+    },
+    "Wipe Clean": {
+      "oracle_id": "f5cbc4f3-4e73-405f-9daf-e5b7c73fa6ee",
+      "name": "Wipe Clean",
+      "oracle_text": "Exile target enchantment.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/26/wipe-clean?utm_source=api"
+    },
+    "Spark Spray": {
+      "oracle_id": "c37f1921-7ac3-4185-8579-1dfdfe647ea2",
+      "name": "Spark Spray",
+      "oracle_text": "Spark Spray deals 1 damage to any target.\nCycling {R} ({R}, Discard this card: Draw a card.)",
+      "mana_cost": "{R}",
+      "type_line": "Instant",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/141/spark-spray?utm_source=api"
+    },
+    "Singe": {
+      "oracle_id": "e7fbdebf-2275-4bf6-b364-6a1849765f94",
+      "name": "Singe",
+      "oracle_text": "Singe deals 1 damage to target creature. That creature becomes black until end of turn.",
+      "mana_cost": "{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/71/singe?utm_source=api"
+    },
+    "Swelter": {
+      "oracle_id": "e1169108-1bc8-42ca-a056-a9358fba10cb",
+      "name": "Swelter",
+      "oracle_text": "Swelter deals 2 damage to each of two target creatures.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/101/swelter?utm_source=api"
+    },
+    "Essence Fracture": {
+      "oracle_id": "31a49fb9-1081-46c3-a352-0444869afdc9",
+      "name": "Essence Fracture",
+      "oracle_text": "Return two target creatures to their owners' hands.\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Sorcery",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/82/essence-fracture?utm_source=api"
+    },
+    "Lead Astray": {
+      "oracle_id": "9e8e5ad4-05a3-4757-8797-c37bf49506d5",
+      "name": "Lead Astray",
+      "oracle_text": "Tap up to two target creatures.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/14/lead-astray?utm_source=api"
+    },
+    "Tranquil Path": {
+      "oracle_id": "a9595011-8ddb-403a-ba35-5a79d346557e",
+      "name": "Tranquil Path",
+      "oracle_text": "Destroy all enchantments.\nDraw a card.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/89/tranquil-path?utm_source=api"
+    },
+    "Simplify": {
+      "oracle_id": "853cac98-34dc-471f-af87-1a94b0022b67",
+      "name": "Simplify",
+      "oracle_text": "Each player sacrifices an enchantment of their choice.",
+      "mana_cost": "{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/269/simplify?utm_source=api"
+    },
+    "Swirling Sandstorm": {
+      "oracle_id": "dc5cb229-82c9-4a87-9a10-490350cbdfc0",
+      "name": "Swirling Sandstorm",
+      "oracle_text": "Threshold — Swirling Sandstorm deals 5 damage to each creature without flying if there are seven or more cards in your graveyard.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/102/swirling-sandstorm?utm_source=api"
+    },
+    "Righteous Cause": {
+      "oracle_id": "218f835b-4195-4ee8-a4ef-e5ba58fa5374",
+      "name": "Righteous Cause",
+      "oracle_text": "Whenever a creature attacks, you gain 1 life.",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/cma/21/righteous-cause?utm_source=api"
+    },
+    "Sinister Strength": {
+      "oracle_id": "deb499bd-71d4-4430-8a58-a31f5ab1b239",
+      "name": "Sinister Strength",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+1 and is black.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/54/sinister-strength?utm_source=api"
+    },
+    "Starlight Invoker": {
+      "oracle_id": "4d27a90b-dae4-48a0-9eb2-e199ff548867",
+      "name": "Starlight Invoker",
+      "oracle_text": "{7}{W}: You gain 5 life.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Cleric Mutant",
+      "power": "1",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/47/starlight-invoker?utm_source=api"
+    },
+    "Stonewood Invoker": {
+      "oracle_id": "9d277206-9156-4dc9-bdd2-9d9219787735",
+      "name": "Stonewood Invoker",
+      "oracle_text": "{7}{G}: This creature gets +5/+5 until end of turn.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Elf Mutant",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/178/stonewood-invoker?utm_source=api"
+    },
+    "Glintwing Invoker": {
+      "oracle_id": "c8a9bdaa-55ef-4baa-9dfa-9068583360f6",
+      "name": "Glintwing Invoker",
+      "oracle_text": "{7}{U}: This creature gets +3/+3 and gains flying until end of turn.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Creature — Human Wizard Mutant",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/52/glintwing-invoker?utm_source=api"
+    },
+    "Flamewave Invoker": {
+      "oracle_id": "ee17706a-edc0-4301-8330-1da539679c7a",
+      "name": "Flamewave Invoker",
+      "oracle_text": "{7}{R}: This creature deals 5 damage to target player or planeswalker.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Goblin Mutant",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/bbd/178/flamewave-invoker?utm_source=api"
+    },
+    "Alpha Kavu": {
+      "oracle_id": "f1a76cca-829a-4576-a560-f1af34b80b87",
+      "name": "Alpha Kavu",
+      "oracle_text": "{1}{G}: Target Kavu creature gets -1/+1 until end of turn.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Kavu",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/77/alpha-kavu?utm_source=api"
+    },
+    "Slingshot Goblin": {
+      "oracle_id": "b377595f-c6c2-4c54-b462-73ef4eba519b",
+      "name": "Slingshot Goblin",
+      "oracle_text": "{R}, {T}: This creature deals 2 damage to target blue creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/72/slingshot-goblin?utm_source=api"
+    },
+    "Whipkeeper": {
+      "oracle_id": "8c5a6c0e-53a3-4fc4-bb6e-c52f4d0e9490",
+      "name": "Whipkeeper",
+      "oracle_text": "{T}: This creature deals damage to target creature equal to the damage already dealt to it this turn.",
+      "mana_cost": "{2}{R}{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/228/whipkeeper?utm_source=api"
+    },
+    "Skyshooter": {
+      "oracle_id": "9c5a3407-e3e6-4f5f-9c24-6f24c19e1a2e",
+      "name": "Skyshooter",
+      "oracle_text": "Reach (This creature can block creatures with flying.)\n{T}, Sacrifice this creature: Destroy target attacking or blocking creature with flying.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Centaur Archer",
+      "power": "1",
+      "toughness": "2",
+      "keywords": [
+        "Reach"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/270/skyshooter?utm_source=api"
+    },
+    "Quagmire Druid": {
+      "oracle_id": "560e1e81-6675-4d08-8e82-cdf1abd4b3d0",
+      "name": "Quagmire Druid",
+      "oracle_text": "{G}, {T}, Sacrifice a creature: Destroy target enchantment.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Zombie Druid",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/c13/90/quagmire-druid?utm_source=api"
+    },
+    "Nantuko Calmer": {
+      "oracle_id": "d4409b15-b9f8-4bdb-9857-5cd70a0d3193",
+      "name": "Nantuko Calmer",
+      "oracle_text": "{G}, {T}, Sacrifice this creature: Destroy target enchantment.\nThreshold — This creature gets +1/+1 as long as there are seven or more cards in your graveyard.",
+      "mana_cost": "{2}{G}{G}",
+      "type_line": "Creature — Insect Druid",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/132/nantuko-calmer?utm_source=api"
+    },
+    "Krosan Archer": {
+      "oracle_id": "be886ff5-e004-420f-b7d5-01f1ab5021cb",
+      "name": "Krosan Archer",
+      "oracle_text": "Reach (This creature can block creatures with flying.)\n{G}, Discard a card: This creature gets +0/+2 until end of turn.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Centaur Archer",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "Reach"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/246/krosan-archer?utm_source=api"
+    },
+    "Pardic Swordsmith": {
+      "oracle_id": "946d770f-0a59-415b-b334-8f7353b96046",
+      "name": "Pardic Swordsmith",
+      "oracle_text": "{R}, Discard a card at random: This creature gets +2/+0 until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/213/pardic-swordsmith?utm_source=api"
+    },
+    "Dwarven Strike Force": {
+      "oracle_id": "66dd0e68-f5ec-45e5-991f-d588aa726387",
+      "name": "Dwarven Strike Force",
+      "oracle_text": "Discard a card at random: This creature gains first strike and haste until end of turn.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Dwarf Berserker",
+      "power": "4",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/188/dwarven-strike-force?utm_source=api"
+    },
+    "Face of Fear": {
+      "oracle_id": "605787fe-64e9-4de8-974a-473277b0ba2e",
+      "name": "Face of Fear",
+      "oracle_text": "{2}{B}, Discard a card: This creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)",
+      "mana_cost": "{5}{B}",
+      "type_line": "Creature — Horror",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/134/face-of-fear?utm_source=api"
+    },
+    "Ember Shot": {
+      "oracle_id": "1f300320-ad98-4812-b34b-54885a86aee9",
+      "name": "Ember Shot",
+      "oracle_text": "Ember Shot deals 3 damage to any target.\nDraw a card.",
+      "mana_cost": "{6}{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/87/ember-shot?utm_source=api"
+    },
+    "Mage's Guile": {
+      "oracle_id": "f371cdaf-7ab8-4555-8c96-61dfbf8c0179",
+      "name": "Mage's Guile",
+      "oracle_text": "Target creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\nCycling {U} ({U}, Discard this card: Draw a card.)",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/91/mages-guile?utm_source=api"
+    },
+    "Shriek of Dread": {
+      "oracle_id": "ee5a4902-f993-4fe6-92da-38636962c558",
+      "name": "Shriek of Dread",
+      "oracle_text": "Target creature gains fear until end of turn. (It can't be blocked except by artifact creatures and/or black creatures.)",
+      "mana_cost": "{1}{B}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/53/shriek-of-dread?utm_source=api"
+    },
+    "Accelerated Mutation": {
+      "oracle_id": "f8a9c279-0f11-4a22-8651-f9caf013ca3c",
+      "name": "Accelerated Mutation",
+      "oracle_text": "Target creature gets +X/+X until end of turn, where X is the greatest mana value among permanents you control.",
+      "mana_cost": "{3}{G}{G}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/109/accelerated-mutation?utm_source=api"
+    },
+    "Torrent of Fire": {
+      "oracle_id": "00181784-9213-492a-ba8c-2028969b049e",
+      "name": "Torrent of Fire",
+      "oracle_text": "Torrent of Fire deals damage to any target equal to the greatest mana value among permanents you control.",
+      "mana_cost": "{3}{R}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/107/torrent-of-fire?utm_source=api"
+    },
+    "Exotic Disease": {
+      "oracle_id": "9480e142-289a-439d-b6a5-2666fb0e5be3",
+      "name": "Exotic Disease",
+      "oracle_text": "Domain — Target player loses X life and you gain X life, where X is the number of basic land types among lands you control.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Sorcery",
+      "keywords": [
+        "Domain"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/43/exotic-disease?utm_source=api"
+    },
+    "Refresh": {
+      "oracle_id": "1a4c6643-c48b-4e83-b0c4-96873c13408c",
+      "name": "Refresh",
+      "oracle_text": "Regenerate target creature.\nDraw a card.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Instant",
+      "keywords": [
+        "Regenerate"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/264/refresh?utm_source=api"
+    },
+    "Mudhole": {
+      "oracle_id": "ce5ca56a-fce8-4e19-807f-7b8638fe4bcf",
+      "name": "Mudhole",
+      "oracle_text": "Target player exiles all land cards from their graveyard.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/208/mudhole?utm_source=api"
+    },
+    "Reward the Faithful": {
+      "oracle_id": "7fb7c848-377c-4476-9b3f-d95d145137f1",
+      "name": "Reward the Faithful",
+      "oracle_text": "Any number of target players each gain life equal to the greatest mana value among permanents you control.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/22/reward-the-faithful?utm_source=api"
+    },
+    "Fade from Memory": {
+      "oracle_id": "7c943883-06af-45a4-b5ed-b4564835dbb0",
+      "name": "Fade from Memory",
+      "oracle_text": "Exile target card from a graveyard.\nCycling {B} ({B}, Discard this card: Draw a card.)",
+      "mana_cost": "{B}",
+      "type_line": "Instant",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/144/fade-from-memory?utm_source=api"
+    },
+    "Deluge": {
+      "oracle_id": "cd271e61-0135-484f-ae02-5aaca57c1124",
+      "name": "Deluge",
+      "oracle_text": "Tap all creatures without flying.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/79/deluge?utm_source=api"
+    },
+    "Claws of Wirewood": {
+      "oracle_id": "4ef6ec4a-bbd2-487f-98c2-c0e78aebb550",
+      "name": "Claws of Wirewood",
+      "oracle_text": "Claws of Wirewood deals 3 damage to each creature with flying and each player.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+      "mana_cost": "{3}{G}",
+      "type_line": "Sorcery",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/vma/201/claws-of-wirewood?utm_source=api"
+    },
+    "Thunder of Hooves": {
+      "oracle_id": "4b505a4c-ccc3-4461-bbc4-ad5d39f9b879",
+      "name": "Thunder of Hooves",
+      "oracle_text": "Thunder of Hooves deals X damage to each creature without flying and each player, where X is the number of Beasts on the battlefield.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/242/thunder-of-hooves?utm_source=api"
+    },
+    "Invigorating Falls": {
+      "oracle_id": "c5c98759-e009-4340-9326-9f5ff70a86bc",
+      "name": "Invigorating Falls",
+      "oracle_text": "You gain life equal to the number of creature cards in all graveyards.",
+      "mana_cost": "{2}{G}{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/128/invigorating-falls?utm_source=api"
+    },
+    "Tremble": {
+      "oracle_id": "0fa0f562-e66f-4630-890a-9a4ae24fd6c0",
+      "name": "Tremble",
+      "oracle_text": "Each player sacrifices a land of their choice.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/225/tremble?utm_source=api"
+    },
+    "Skyshroud Blessing": {
+      "oracle_id": "ffcedb73-538a-45ea-8564-7b92624537e0",
+      "name": "Skyshroud Blessing",
+      "oracle_text": "All lands gain shroud until end of turn. (They can't be the targets of spells or abilities.)\nDraw a card.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/92/skyshroud-blessing?utm_source=api"
+    },
+    "Improvised Armor": {
+      "oracle_id": "aca7c0a7-b365-421e-aeb0-49d3a9873e4f",
+      "name": "Improvised Armor",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/+5.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+      "mana_cost": "{3}{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant",
+        "Cycling"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/10/improvised-armor?utm_source=api"
+    },
+    "Shield of Duty and Reason": {
+      "oracle_id": "1c64ab87-1da1-4b07-a3f2-73631ae3d501",
+      "name": "Shield of Duty and Reason",
+      "oracle_text": "Enchant creature\nEnchanted creature has protection from green and from blue.",
+      "mana_cost": "{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/16/shield-of-duty-and-reason?utm_source=api"
+    },
+    "Patriarch's Desire": {
+      "oracle_id": "23b518ab-561f-4551-8270-082cde99b993",
+      "name": "Patriarch's Desire",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/-2.\nThreshold — Enchanted creature gets an additional +2/-2 as long as there are seven or more cards in your graveyard.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant",
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/156/patriarchs-desire?utm_source=api"
+    },
+    "Aboshan's Desire": {
+      "oracle_id": "95db05eb-2c25-43f2-8e18-dfc64f490634",
+      "name": "Aboshan's Desire",
+      "oracle_text": "Enchant creature\nEnchanted creature has flying.\nThreshold — Enchanted creature has shroud as long as there are seven or more cards in your graveyard. (It can't be the target of spells or abilities.)",
+      "mana_cost": "{U}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant",
+        "Threshold"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/59/aboshans-desire?utm_source=api"
+    },
+    "Exoskeletal Armor": {
+      "oracle_id": "29358dcd-b26a-4720-9daa-7baa648e3540",
+      "name": "Exoskeletal Armor",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +X/+X, where X is the number of creature cards in all graveyards.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/114/exoskeletal-armor?utm_source=api"
+    },
+    "Clutch of Undeath": {
+      "oracle_id": "5a68c925-db79-44f2-a5c1-5a607298f6cf",
+      "name": "Clutch of Undeath",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 as long as it's a Zombie. Otherwise, it gets -3/-3.",
+      "mana_cost": "{3}{B}{B}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/61/clutch-of-undeath?utm_source=api"
+    },
+    "Pygmy Kavu": {
+      "oracle_id": "17407b73-0dbe-4a71-84ec-3aaca9651f5b",
+      "name": "Pygmy Kavu",
+      "oracle_text": "When this creature enters, draw a card for each black creature your opponents control.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Kavu",
+      "power": "1",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/88/pygmy-kavu?utm_source=api"
+    },
+    "Honorable Scout": {
+      "oracle_id": "16345f75-f33e-4a31-adb1-d3563358fcec",
+      "name": "Honorable Scout",
+      "oracle_text": "When this creature enters, you gain 2 life for each black and/or red creature target opponent controls.",
+      "mana_cost": "{W}",
+      "type_line": "Creature — Human Soldier Scout",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/8/honorable-scout?utm_source=api"
+    },
+    "Aven Fogbringer": {
+      "oracle_id": "3fb3d4b3-1034-449c-864b-633e7f39d73f",
+      "name": "Aven Fogbringer",
+      "oracle_text": "Flying\nWhen this creature enters, return target land to its owner's hand.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Bird Wizard",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/34/aven-fogbringer?utm_source=api"
+    },
+    "Hunting Drake": {
+      "oracle_id": "d5978943-52fc-4b57-9c1c-d802ade1b014",
+      "name": "Hunting Drake",
+      "oracle_text": "Flying\nWhen this creature enters, put target red or green creature on top of its owner's library.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Creature — Drake",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/27/hunting-drake?utm_source=api"
+    },
+    "Cephalid Scout": {
+      "oracle_id": "0ee042ce-7cb2-47a8-9a48-6ffc07ba07b3",
+      "name": "Cephalid Scout",
+      "oracle_text": "Flying\n{2}{U}, Sacrifice a land: Draw a card.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Octopus Wizard Scout",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/74/cephalid-scout?utm_source=api"
+    },
+    "Limestone Golem": {
+      "oracle_id": "0dddf5a9-fdf3-49e5-8103-a8cfd62f55c6",
+      "name": "Limestone Golem",
+      "oracle_text": "{2}, Sacrifice this creature: Target player draws a card.",
+      "mana_cost": "{6}",
+      "type_line": "Artifact Creature — Golem",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/301/limestone-golem?utm_source=api"
+    },
+    "Battlewise Aven": {
+      "oracle_id": "f165e482-5b87-4062-87ac-bbe8303f74c9",
+      "name": "Battlewise Aven",
+      "oracle_text": "Flying\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has first strike.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Bird Soldier",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying",
+        "Threshold"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/4/battlewise-aven?utm_source=api"
+    },
+    "Metamorphic Wurm": {
+      "oracle_id": "512477f0-1083-423b-9675-a8bc852f7d88",
+      "name": "Metamorphic Wurm",
+      "oracle_text": "Threshold — This creature gets +4/+4 as long as there are seven or more cards in your graveyard.",
+      "mana_cost": "{3}{G}{G}",
+      "type_line": "Creature — Elephant Wurm",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/250/metamorphic-wurm?utm_source=api"
+    },
+    "Mire Kavu": {
+      "oracle_id": "0bc58096-7925-4870-bb95-58cce51ea8e7",
+      "name": "Mire Kavu",
+      "oracle_text": "This creature gets +1/+1 as long as you control a Swamp.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Kavu",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/67/mire-kavu?utm_source=api"
+    },
+    "Nantuko Blightcutter": {
+      "oracle_id": "c40bd057-d1be-45e2-9ebf-4ab176195f17",
+      "name": "Nantuko Blightcutter",
+      "oracle_text": "Protection from black\nThreshold — This creature gets +1/+1 for each black permanent your opponents control as long as there are seven or more cards in your graveyard.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Insect Druid",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Protection",
+        "Threshold"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/131/nantuko-blightcutter?utm_source=api"
+    },
+    "Boneshard Slasher": {
+      "oracle_id": "1098ff82-8cad-4283-8493-5492f12ea200",
+      "name": "Boneshard Slasher",
+      "oracle_text": "Flying\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Horror",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Flying",
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/50/boneshard-slasher?utm_source=api"
+    },
+    "Vexing Beetle": {
+      "oracle_id": "30d3645f-307d-4164-a8f0-336d484b5020",
+      "name": "Vexing Beetle",
+      "oracle_text": "This spell can't be countered.\nThis creature gets +3/+3 as long as no opponent controls a creature.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Insect",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/143/vexing-beetle?utm_source=api"
+    },
+    "Cloudreach Cavalry": {
+      "oracle_id": "fe4af83a-3554-44cd-94ed-18b773cf6d60",
+      "name": "Cloudreach Cavalry",
+      "oracle_text": "As long as you control a Bird, this creature gets +2/+2 and has flying.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Human Soldier",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/7/cloudreach-cavalry?utm_source=api"
+    },
+    "Minotaur Tactician": {
+      "oracle_id": "197fd850-0a08-4e82-9249-a8d719436f77",
+      "name": "Minotaur Tactician",
+      "oracle_text": "Haste\nThis creature gets +1/+1 as long as you control a white creature.\nThis creature gets +1/+1 as long as you control a blue creature.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Minotaur",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Haste"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/65/minotaur-tactician?utm_source=api"
+    },
+    "Otarian Juggernaut": {
+      "oracle_id": "c19f79bb-a608-4455-98ef-aac129cea8c5",
+      "name": "Otarian Juggernaut",
+      "oracle_text": "This creature can't be blocked by Walls.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +3/+0 and attacks each combat if able.",
+      "mana_cost": "{4}",
+      "type_line": "Artifact Creature — Juggernaut",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/305/otarian-juggernaut?utm_source=api"
+    },
+    "Dragonstalker": {
+      "oracle_id": "d9410a82-1b7f-4f3a-a0fd-53099d7594ec",
+      "name": "Dragonstalker",
+      "oracle_text": "Flying, protection from Dragons",
+      "mana_cost": "{4}{W}",
+      "type_line": "Creature — Bird Soldier",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Flying",
+        "Protection"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/11/dragonstalker?utm_source=api"
+    },
+    "Vile Deacon": {
+      "oracle_id": "123147b4-57d0-44cd-bdd5-a449ac86c1cb",
+      "name": "Vile Deacon",
+      "oracle_text": "Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Clerics on the battlefield.",
+      "mana_cost": "{2}{B}{B}",
+      "type_line": "Creature — Human Cleric",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/85/vile-deacon?utm_source=api"
+    },
+    "Bog Gnarr": {
+      "oracle_id": "537ebea5-f805-4f78-9151-58eb43c4a62d",
+      "name": "Bog Gnarr",
+      "oracle_text": "Whenever a player casts a black spell, this creature gets +2/+2 until end of turn.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/76/bog-gnarr?utm_source=api"
+    },
+    "Glade Gnarr": {
+      "oracle_id": "1a42fd1d-a2c3-40c4-8c34-7a3559aa9caf",
+      "name": "Glade Gnarr",
+      "oracle_text": "Whenever a player casts a blue spell, this creature gets +2/+2 until end of turn.",
+      "mana_cost": "{5}{G}",
+      "type_line": "Creature — Beast",
+      "power": "4",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/78/glade-gnarr?utm_source=api"
+    },
+    "Kurgadon": {
+      "oracle_id": "6ce6aed2-b959-4572-96fd-fee340d5a5ee",
+      "name": "Kurgadon",
+      "oracle_text": "Whenever you cast a creature spell with mana value 6 or greater, put three +1/+1 counters on this creature.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Beast",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/124/kurgadon?utm_source=api"
+    },
+    "Wretched Anurid": {
+      "oracle_id": "f8beeb0a-750f-4afa-a244-10011342bbeb",
+      "name": "Wretched Anurid",
+      "oracle_text": "Whenever another creature enters, you lose 1 life.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Zombie Frog Beast",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/109/wretched-anurid?utm_source=api"
+    },
+    "Aven Trooper": {
+      "oracle_id": "258073aa-6500-46a2-a5e5-22378b14260b",
+      "name": "Aven Trooper",
+      "oracle_text": "Flying\n{2}{W}, Discard a card: This creature gets +1/+2 until end of turn.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Bird Soldier",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/2/aven-trooper?utm_source=api"
+    },
+    "Fledgling Imp": {
+      "oracle_id": "e7eaffd5-bdaf-4f72-9c88-8196b3411894",
+      "name": "Fledgling Imp",
+      "oracle_text": "{B}, Discard a card: This creature gains flying until end of turn.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Imp",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/137/fledgling-imp?utm_source=api"
+    },
+    "Frenetic Ogre": {
+      "oracle_id": "6eb4b649-c578-4b29-8da1-7c757412bec0",
+      "name": "Frenetic Ogre",
+      "oracle_text": "{R}, Discard a card at random: This creature gets +3/+0 until end of turn.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Ogre",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/195/frenetic-ogre?utm_source=api"
+    },
+    "Pulsating Illusion": {
+      "oracle_id": "17f78719-d86a-4a00-b83f-7a06bec844f7",
+      "name": "Pulsating Illusion",
+      "oracle_text": "Flying\nDiscard a card: This creature gets +4/+4 until end of turn. Activate only once each turn.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Creature — Illusion",
+      "power": "0",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/96/pulsating-illusion?utm_source=api"
+    },
+    "Balshan Griffin": {
+      "oracle_id": "0ef74c49-0825-4201-b23b-dc6c6bbadacb",
+      "name": "Balshan Griffin",
+      "oracle_text": "Flying\n{1}{U}, Discard a card: Return this creature to its owner's hand.",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Creature — Griffin",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/67/balshan-griffin?utm_source=api"
+    },
+    "Centaur Veteran": {
+      "oracle_id": "bd4c9726-c7bb-4da4-99e5-e98d174d6a52",
+      "name": "Centaur Veteran",
+      "oracle_text": "Trample\n{G}, Discard a card: Regenerate this creature.",
+      "mana_cost": "{5}{G}",
+      "type_line": "Creature — Centaur",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Regenerate",
+        "Trample"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/123/centaur-veteran?utm_source=api"
+    },
+    "Coastal Drake": {
+      "oracle_id": "d4220231-e9ac-4390-8c7b-979549b26d33",
+      "name": "Coastal Drake",
+      "oracle_text": "Flying\n{1}{U}, {T}: Return target Kavu to its owner's hand.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Drake",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/22/coastal-drake?utm_source=api"
+    },
+    "Dogged Hunter": {
+      "oracle_id": "cf5b3249-619f-48f5-8885-00fd41d24825",
+      "name": "Dogged Hunter",
+      "oracle_text": "{T}: Destroy target creature token.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Nomad",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/20/dogged-hunter?utm_source=api"
+    },
+    "Aven Archer": {
+      "oracle_id": "914ce8f6-5e92-436d-8541-1c72da8577dc",
+      "name": "Aven Archer",
+      "oracle_text": "Flying\n{2}{W}, {T}: This creature deals 2 damage to target attacking or blocking creature.",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Creature — Bird Soldier Archer",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/6/aven-archer?utm_source=api"
+    },
+    "Stone Kavu": {
+      "oracle_id": "01565f61-a3c8-42ca-99f3-07cfc64034a2",
+      "name": "Stone Kavu",
+      "oracle_text": "{R}: This creature gets +1/+0 until end of turn.\n{W}: This creature gets +0/+1 until end of turn.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Kavu",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/93/stone-kavu?utm_source=api"
+    },
+    "Kavu Glider": {
+      "oracle_id": "425050a7-41d2-4850-bb45-3a83275d3c50",
+      "name": "Kavu Glider",
+      "oracle_text": "{W}: This creature gets +0/+1 until end of turn.\n{U}: This creature gains flying until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Kavu",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R",
+        "U",
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/64/kavu-glider?utm_source=api"
+    },
+    "Caldera Kavu": {
+      "oracle_id": "7cdcfbdf-5ec7-451b-8c96-f19d75a4d76c",
+      "name": "Caldera Kavu",
+      "oracle_text": "{1}{B}: This creature gets +1/+1 until end of turn.\n{G}: This creature becomes the color of your choice until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Kavu",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/58/caldera-kavu?utm_source=api"
+    },
+    "Chainflinger": {
+      "oracle_id": "cfaf4871-2157-495d-bca8-d169bd1f7ae3",
+      "name": "Chainflinger",
+      "oracle_text": "{1}{R}, {T}: This creature deals 1 damage to any target.\nThreshold — {2}{R}, {T}: This creature deals 2 damage to any target. Activate only if there are seven or more cards in your graveyard.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/181/chainflinger?utm_source=api"
+    },
+    "Cabal Torturer": {
+      "oracle_id": "fbd295ee-545a-4eab-b000-c0b228dd412d",
+      "name": "Cabal Torturer",
+      "oracle_text": "{B}, {T}: Target creature gets -1/-1 until end of turn.\nThreshold — {3}{B}{B}, {T}: Target creature gets -2/-2 until end of turn. Activate only if there are seven or more cards in your graveyard.",
+      "mana_cost": "{1}{B}{B}",
+      "type_line": "Creature — Human Minion",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/53/cabal-torturer?utm_source=api"
+    },
+    "Ashen Firebeast": {
+      "oracle_id": "7246e3a0-f8b7-4c1b-ae75-a1eb8990a728",
+      "name": "Ashen Firebeast",
+      "oracle_text": "{1}{R}: This creature deals 1 damage to each creature without flying.",
+      "mana_cost": "{6}{R}{R}",
+      "type_line": "Creature — Elemental Beast",
+      "power": "6",
+      "toughness": "6",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 8.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/174/ashen-firebeast?utm_source=api"
+    },
+    "Stern Judge": {
+      "oracle_id": "b4fbf91c-8eed-49d5-91fa-9ae1c03966b7",
+      "name": "Stern Judge",
+      "oracle_text": "{T}: Each player loses 1 life for each Swamp they control.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Cleric",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/16/stern-judge?utm_source=api"
+    },
+    "Krosan Constrictor": {
+      "oracle_id": "c9747b5d-0f6d-4a9a-8921-1d5c0be3bd60",
+      "name": "Krosan Constrictor",
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\n{T}: Target black creature gets -2/-0 until end of turn.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Snake",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Landwalk",
+        "Swampwalk"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/129/krosan-constrictor?utm_source=api"
+    },
+    "Grassland Crusader": {
+      "oracle_id": "b4cff81a-0c60-417d-acf9-2170ebdbea14",
+      "name": "Grassland Crusader",
+      "oracle_text": "{T}: Target Elf or Soldier creature gets +2/+2 until end of turn.",
+      "mana_cost": "{5}{W}",
+      "type_line": "Creature — Human Cleric Soldier",
+      "power": "2",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/32/grassland-crusader?utm_source=api"
+    },
+    "Elvish Pathcutter": {
+      "oracle_id": "0bb860c5-41af-494e-9b0f-d05d6fa8255c",
+      "name": "Elvish Pathcutter",
+      "oracle_text": "{2}{G}: Target Elf creature gains forestwalk until end of turn. (It can't be blocked as long as defending player controls a Forest.)",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Elf Scout",
+      "power": "1",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/256/elvish-pathcutter?utm_source=api"
+    },
+    "Barbarian Lunatic": {
+      "oracle_id": "12b5fbe5-a426-4b7e-bef0-abea71170e49",
+      "name": "Barbarian Lunatic",
+      "oracle_text": "{2}{R}, Sacrifice this creature: It deals 2 damage to target creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Human Barbarian",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/175/barbarian-lunatic?utm_source=api"
+    },
+    "Mournful Zombie": {
+      "oracle_id": "f0ed2cf1-7bd4-4586-a682-fd588632cb3d",
+      "name": "Mournful Zombie",
+      "oracle_text": "{W}, {T}: Target player gains 1 life.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Zombie",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B",
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/43/mournful-zombie?utm_source=api"
+    },
+    "Disciple of Kangee": {
+      "oracle_id": "778fb830-2d2b-4f81-a193-e6b652981695",
+      "name": "Disciple of Kangee",
+      "oracle_text": "{U}, {T}: Target creature gains flying and becomes blue until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Wizard",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "U",
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/3/disciple-of-kangee?utm_source=api"
+    },
+    "Aurora Griffin": {
+      "oracle_id": "4d74c735-8035-4c42-bfb1-1bc97e5bdd9a",
+      "name": "Aurora Griffin",
+      "oracle_text": "Flying\n{W}: Target permanent becomes white until end of turn.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Creature — Griffin",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/2/aurora-griffin?utm_source=api"
+    },
+    "Tundra Kavu": {
+      "oracle_id": "b0b7d88b-694b-4bbe-888d-05245e7d1c3e",
+      "name": "Tundra Kavu",
+      "oracle_text": "{T}: Target land becomes a Plains or an Island until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Kavu",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/71/tundra-kavu?utm_source=api"
+    },
+    "Kavu Recluse": {
+      "oracle_id": "d44ff432-7485-448f-a08d-8417e18b8820",
+      "name": "Kavu Recluse",
+      "oracle_text": "{T}: Target land becomes a Forest until end of turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Kavu",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/64/kavu-recluse?utm_source=api"
+    },
+    "Amugaba": {
+      "oracle_id": "73a1552e-bbfa-445e-8306-b347354c0364",
+      "name": "Amugaba",
+      "oracle_text": "Flying\n{2}{U}, Discard a card: Return this creature to its owner's hand.",
+      "mana_cost": "{5}{U}{U}",
+      "type_line": "Creature — Illusion",
+      "power": "6",
+      "toughness": "6",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/61/amugaba?utm_source=api"
+    },
+    "Mirror Wall": {
+      "oracle_id": "c4ab446a-97e4-46a5-89a8-180a0bf3447c",
+      "name": "Mirror Wall",
+      "oracle_text": "Defender (This creature can't attack.)\n{W}: This creature can attack this turn as though it didn't have defender.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Wall",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [
+        "Defender"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U",
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/47/mirror-wall?utm_source=api"
+    },
+    "Pardic Lancer": {
+      "oracle_id": "1bb2b090-19a4-40d9-823a-671f6eaca9f9",
+      "name": "Pardic Lancer",
+      "oracle_text": "Discard a card at random: This creature gets +1/+0 and gains first strike until end of turn.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Human Barbarian",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/107/pardic-lancer?utm_source=api"
+    },
+    "Enslaved Dwarf": {
+      "oracle_id": "ff052137-2ffd-4399-8fdd-906f8e2041f8",
+      "name": "Enslaved Dwarf",
+      "oracle_text": "{R}, Sacrifice this creature: Target black creature gets +1/+0 and gains first strike until end of turn.",
+      "mana_cost": "{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/96/enslaved-dwarf?utm_source=api"
+    },
+    "Liberated Dwarf": {
+      "oracle_id": "c5081f2d-ebe2-4ff3-a8ef-fe50f8ecde60",
+      "name": "Liberated Dwarf",
+      "oracle_text": "{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn.",
+      "mana_cost": "{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/95/liberated-dwarf?utm_source=api"
+    },
+    "Savage Gorilla": {
+      "oracle_id": "6c876a57-c567-4d26-8ab6-a9c051e83ace",
+      "name": "Savage Gorilla",
+      "oracle_text": "{U}{B}, {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn. Draw a card.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Ape",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/85/savage-gorilla?utm_source=api"
+    },
+    "Hobble": {
+      "oracle_id": "c2398875-0912-4210-90bd-b2d568a580cf",
+      "name": "Hobble",
+      "oracle_text": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature can't attack.\nEnchanted creature can't block if it's black.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/7/hobble?utm_source=api"
+    },
+    "Insolence": {
+      "oracle_id": "33a6d78a-a3c7-44f1-8ce9-d6632123fec1",
+      "name": "Insolence",
+      "oracle_text": "Enchant creature\nWhenever enchanted creature becomes tapped, this Aura deals 2 damage to that creature's controller.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/63/insolence?utm_source=api"
+    },
+    "Sleeping Potion": {
+      "oracle_id": "c8fbcef0-2cbf-4a59-8322-374dd9153ebf",
+      "name": "Sleeping Potion",
+      "oracle_text": "Enchant creature\nWhen this Aura enters, tap enchanted creature.\nEnchanted creature doesn't untap during its controller's untap step.\nWhen enchanted creature becomes the target of a spell or ability, sacrifice this Aura.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/34/sleeping-potion?utm_source=api"
+    },
+    "Dwarven Patrol": {
+      "oracle_id": "4369adc8-d8e0-4d51-b2a9-7e4a8dfd9f8f",
+      "name": "Dwarven Patrol",
+      "oracle_text": "This creature doesn't untap during your untap step.\nWhenever you cast a nonred spell, untap this creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "4",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/61/dwarven-patrol?utm_source=api"
+    },
+    "Penumbra Kavu": {
+      "oracle_id": "0abcf934-2552-4885-bbe7-38d93ce0e642",
+      "name": "Penumbra Kavu",
+      "oracle_text": "When this creature dies, create a 3/3 black Kavu creature token.",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Kavu",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/83/penumbra-kavu?utm_source=api"
+    },
+    "Death's-Head Buzzard": {
+      "oracle_id": "0dd73855-6a7a-4eb4-80e0-1509f9397e5a",
+      "name": "Death's-Head Buzzard",
+      "oracle_text": "Flying\nWhen this creature dies, all creatures get -1/-1 until end of turn.",
+      "mana_cost": "{1}{B}{B}",
+      "type_line": "Creature — Bird",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/a25/84/deaths-head-buzzard?utm_source=api"
+    },
+    "Cephalid Aristocrat": {
+      "oracle_id": "7a0514d0-db8f-402d-abf1-cddda87405cf",
+      "name": "Cephalid Aristocrat",
+      "oracle_text": "Whenever this creature becomes the target of a spell or ability, mill two cards.",
+      "mana_cost": "{4}{U}",
+      "type_line": "Creature — Octopus Noble",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Mill"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/27/cephalid-aristocrat?utm_source=api"
+    },
+    "Cabal Trainee": {
+      "oracle_id": "fce68545-c31d-4dc2-9f1b-aadf924a07d1",
+      "name": "Cabal Trainee",
+      "oracle_text": "Sacrifice this creature: Target creature gets -2/-0 until end of turn.",
+      "mana_cost": "{B}",
+      "type_line": "Creature — Human Minion",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/63/cabal-trainee?utm_source=api"
+    },
+    "Goretusk Firebeast": {
+      "oracle_id": "853ce64f-50b4-49a6-9aa3-f07b11cd8b69",
+      "name": "Goretusk Firebeast",
+      "oracle_text": "When this creature enters, it deals 4 damage to target player or planeswalker.",
+      "mana_cost": "{5}{R}",
+      "type_line": "Creature — Elemental Boar Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/91/goretusk-firebeast?utm_source=api"
+    },
+    "Spellgorger Barbarian": {
+      "oracle_id": "9c0fd5ad-fbba-4598-80cf-6540888378cb",
+      "name": "Spellgorger Barbarian",
+      "oracle_text": "When this creature enters, discard a card at random.\nWhen this creature leaves the battlefield, draw a card.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Human Nightmare Barbarian",
+      "power": "3",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/100/spellgorger-barbarian?utm_source=api"
+    },
+    "Shaleskin Bruiser": {
+      "oracle_id": "b90e370a-5080-485e-a957-93d5f60e6cdb",
+      "name": "Shaleskin Bruiser",
+      "oracle_text": "Trample\nWhenever this creature attacks, it gets +3/+0 until end of turn for each other attacking Beast.",
+      "mana_cost": "{6}{R}",
+      "type_line": "Creature — Beast",
+      "power": "4",
+      "toughness": "4",
+      "keywords": [
+        "Trample"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/226/shaleskin-bruiser?utm_source=api"
+    },
+    "Spitfire Handler": {
+      "oracle_id": "01990628-12b4-49c9-af3d-03120891efc4",
+      "name": "Spitfire Handler",
+      "oracle_text": "This creature can't block creatures with power greater than this creature's power.\n{R}: This creature gets +1/+0 until end of turn.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/236/spitfire-handler?utm_source=api"
+    },
+    "Phyrexian Bloodstock": {
+      "oracle_id": "dfeaec62-ca77-46dc-8eae-f627a5e1c02a",
+      "name": "Phyrexian Bloodstock",
+      "oracle_text": "When this creature leaves the battlefield, destroy target white creature. It can't be regenerated.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Phyrexian Zombie",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/50/phyrexian-bloodstock?utm_source=api"
+    },
+    "Elvish Guidance": {
+      "oracle_id": "8d6b94d5-bb53-4941-8c6b-7ebef764c1ce",
+      "name": "Elvish Guidance",
+      "oracle_text": "Enchant land\nWhenever enchanted land is tapped for mana, its controller adds an additional {G} for each Elf on the battlefield.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/255/elvish-guidance?utm_source=api"
+    },
+    "Sea's Claim": {
+      "oracle_id": "ed11efb6-1423-4ce0-be1d-9e0320124758",
+      "name": "Sea's Claim",
+      "oracle_text": "Enchant land (Target a land as you cast this. This card enters attached to that land.)\nEnchanted land is an Island.",
+      "mana_cost": "{U}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/9ed/97/seas-claim?utm_source=api"
+    },
+    "Venomous Vines": {
+      "oracle_id": "6a3052a1-7a0b-4364-883d-cd2abca39c06",
+      "name": "Venomous Vines",
+      "oracle_text": "Destroy target enchanted permanent.",
+      "mana_cost": "{2}{G}{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/136/venomous-vines?utm_source=api"
+    },
+    "Unified Strike": {
+      "oracle_id": "4649991c-4f2c-49c8-9e18-d0ae36328553",
+      "name": "Unified Strike",
+      "oracle_text": "Exile target attacking creature if its power is less than or equal to the number of Soldiers on the battlefield.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/58/unified-strike?utm_source=api"
+    },
+    "Temporary Insanity": {
+      "oracle_id": "4f9c66f9-f5d4-499d-9325-e779e6612bca",
+      "name": "Temporary Insanity",
+      "oracle_text": "Untap target creature with power less than the number of cards in your graveyard and gain control of it until end of turn. That creature gains haste until end of turn.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ddg/73/temporary-insanity?utm_source=api"
+    },
+    "Threaten": {
+      "oracle_id": "3dc8d15a-3ca7-4d1f-a819-c1b7f947a59e",
+      "name": "Threaten",
+      "oracle_text": "Untap target creature and gain control of it until end of turn. That creature gains haste until end of turn. (It can attack and {T} this turn.)",
+      "mana_cost": "{2}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/242/threaten?utm_source=api"
+    },
+    "Earsplitting Rats": {
+      "oracle_id": "6c14ecbf-0097-4fd8-97a3-a32b532c21e0",
+      "name": "Earsplitting Rats",
+      "oracle_text": "When this creature enters, each player discards a card.\nDiscard a card: Regenerate this creature.",
+      "mana_cost": "{3}{B}",
+      "type_line": "Creature — Rat",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Regenerate"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/65/earsplitting-rats?utm_source=api"
+    },
+    "Mogg Jailer": {
+      "oracle_id": "423659f1-1b48-4a2b-a1dc-f39fd62c6b6a",
+      "name": "Mogg Jailer",
+      "oracle_text": "This creature can't attack if defending player controls an untapped creature with power 2 or less.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/68/mogg-jailer?utm_source=api"
+    },
+    "Morgue Toad": {
+      "oracle_id": "c615540b-bf85-4e16-8ac2-9d541cba732f",
+      "name": "Morgue Toad",
+      "oracle_text": "Sacrifice this creature: Add {U}{R}.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Frog",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B",
+        "R",
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ddh/47/morgue-toad?utm_source=api"
+    },
+    "Escape Routes": {
+      "oracle_id": "65260087-48b5-4968-8584-7cc561bb312c",
+      "name": "Escape Routes",
+      "oracle_text": "{2}{U}: Return target white or black creature you control to its owner's hand.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/25/escape-routes?utm_source=api"
+    },
+    "Magnigoth Treefolk": {
+      "oracle_id": "b153e4c4-6557-43a6-8404-e4450f879945",
+      "name": "Magnigoth Treefolk",
+      "oracle_text": "Domain — For each basic land type among lands you control, this creature has landwalk of that type. (It can't be blocked as long as defending player controls a land of that type.)",
+      "mana_cost": "{4}{G}",
+      "type_line": "Creature — Treefolk",
+      "power": "2",
+      "toughness": "6",
+      "keywords": [
+        "Domain"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/82/magnigoth-treefolk?utm_source=api"
+    },
+    "Dominaria's Judgment": {
+      "oracle_id": "41998d4d-ca01-4a9c-8bd6-399e4c3e25b1",
+      "name": "Dominaria's Judgment",
+      "oracle_text": "Until end of turn, creatures you control gain protection from white if you control a Plains, from blue if you control an Island, from black if you control a Swamp, from red if you control a Mountain, and from green if you control a Forest.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/4/dominarias-judgment?utm_source=api"
+    },
+    "Samite Elder": {
+      "oracle_id": "8feb27aa-1f62-46e5-ba20-72c712de0862",
+      "name": "Samite Elder",
+      "oracle_text": "{T}: Choose target permanent you control. Creatures you control gain protection from each of that permanent's colors until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Cleric",
+      "power": "1",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/14/samite-elder?utm_source=api"
+    },
+    "Resilient Wanderer": {
+      "oracle_id": "cb1e5b14-e440-4ca9-b3f4-e770e158bf69",
+      "name": "Resilient Wanderer",
+      "oracle_text": "First strike\nDiscard a card: This creature gains protection from the color of your choice until end of turn.",
+      "mana_cost": "{2}{W}{W}",
+      "type_line": "Creature — Human Nomad",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "First strike"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/43/resilient-wanderer?utm_source=api"
+    },
+    "Trained Pronghorn": {
+      "oracle_id": "22528380-4f47-4bd9-a1d4-79f700cba4f5",
+      "name": "Trained Pronghorn",
+      "oracle_text": "Discard a card: Prevent all damage that would be dealt to this creature this turn.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Creature — Antelope",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/30/trained-pronghorn?utm_source=api"
+    },
+    "Tribal Golem": {
+      "oracle_id": "9027d519-2e89-404f-b357-22799aee1874",
+      "name": "Tribal Golem",
+      "oracle_text": "This creature has trample as long as you control a Beast, haste as long as you control a Goblin, first strike as long as you control a Soldier, flying as long as you control a Wizard, and \"{B}: Regenerate this creature\" as long as you control a Zombie.",
+      "mana_cost": "{6}",
+      "type_line": "Artifact Creature — Golem",
+      "power": "4",
+      "toughness": "4",
+      "keywords": [
+        "Regenerate"
+      ],
+      "colors": [],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/311/tribal-golem?utm_source=api"
+    },
+    "Earthblighter": {
+      "oracle_id": "86b8fdad-0025-4b6f-8527-23686820a5cd",
+      "name": "Earthblighter",
+      "oracle_text": "{2}{B}, {T}, Sacrifice a Goblin: Destroy target land.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Cleric",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/68/earthblighter?utm_source=api"
+    },
+    "Goblin Turncoat": {
+      "oracle_id": "297c2ddf-6d2d-4ed4-ab37-716514d5e3b6",
+      "name": "Goblin Turncoat",
+      "oracle_text": "Sacrifice a Goblin: Regenerate this creature.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Goblin Mercenary",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Regenerate"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/87/goblin-turncoat?utm_source=api"
+    },
+    "Dripping Dead": {
+      "oracle_id": "bf0c85d7-16a0-46a5-a3a6-5591849bef60",
+      "name": "Dripping Dead",
+      "oracle_text": "This creature can't block.\nWhenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated.",
+      "mana_cost": "{4}{B}{B}",
+      "type_line": "Creature — Zombie",
+      "power": "4",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/67/dripping-dead?utm_source=api"
+    },
+    "Grotesque Hybrid": {
+      "oracle_id": "c37e69a7-5596-4dce-a3c9-41f899e05f24",
+      "name": "Grotesque Hybrid",
+      "oracle_text": "Whenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated.\nDiscard a card: This creature gains flying and protection from green and from white until end of turn.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Zombie",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/63/grotesque-hybrid?utm_source=api"
+    },
+    "Cephalid Pathmage": {
+      "oracle_id": "c5c5f3f4-42e3-4d60-b6b1-8411ac51ce4e",
+      "name": "Cephalid Pathmage",
+      "oracle_text": "This creature can't be blocked.\n{T}, Sacrifice this creature: Target creature can't be blocked this turn.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Octopus Wizard",
+      "power": "1",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/31/cephalid-pathmage?utm_source=api"
+    },
+    "Kamahl's Sledge": {
+      "oracle_id": "defa9b92-4b54-4b00-852e-6c5ec4015643",
+      "name": "Kamahl's Sledge",
+      "oracle_text": "Kamahl's Sledge deals 4 damage to target creature.\nThreshold — If there are seven or more cards in your graveyard, instead Kamahl's Sledge deals 4 damage to that creature and 4 damage to that creature's controller.",
+      "mana_cost": "{5}{R}{R}",
+      "type_line": "Sorcery",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/102/kamahls-sledge?utm_source=api"
+    },
+    "Crashing Centaur": {
+      "oracle_id": "d13a9cb1-1c76-4ac1-80d8-3c471753a588",
+      "name": "Crashing Centaur",
+      "oracle_text": "{G}, Discard a card: This creature gains trample until end of turn.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has shroud. (It can't be the target of spells or abilities.)",
+      "mana_cost": "{4}{G}{G}",
+      "type_line": "Creature — Centaur",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/235/crashing-centaur?utm_source=api"
+    },
+    "Krosan Wayfarer": {
+      "oracle_id": "1729317d-ccfb-4f27-84c6-20b36b2826c9",
+      "name": "Krosan Wayfarer",
+      "oracle_text": "Sacrifice this creature: You may put a land card from your hand onto the battlefield.",
+      "mana_cost": "{G}",
+      "type_line": "Creature — Human Druid",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/123/krosan-wayfarer?utm_source=api"
+    },
+    "Crackling Club": {
+      "oracle_id": "876affb5-155d-4268-9e46-4437a9fbccc7",
+      "name": "Crackling Club",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+0.\nSacrifice this Aura: It deals 1 damage to target creature.",
+      "mana_cost": "{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/93/crackling-club?utm_source=api"
+    },
+    "Death Mutation": {
+      "oracle_id": "6f705338-b00b-4a6d-924f-443e7c5670b7",
+      "name": "Death Mutation",
+      "oracle_text": "Destroy target nonblack creature. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value.",
+      "mana_cost": "{6}{B}{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "B",
+        "G"
+      ],
+      "color_identity": [
+        "B",
+        "G"
+      ],
+      "cmc": 8.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/cmd/192/death-mutation?utm_source=api"
+    },
+    "Llawan, Cephalid Empress": {
+      "oracle_id": "55f9a9a2-2842-4555-8b54-03aebc8d6fb8",
+      "name": "Llawan, Cephalid Empress",
+      "oracle_text": "When Llawan enters, return all blue creatures your opponents control to their owners' hands.\nYour opponents can't cast blue creature spells.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Legendary Creature — Octopus Noble",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/42/llawan-cephalid-empress?utm_source=api"
+    },
+    "Radiant Kavu": {
+      "oracle_id": "ab46b957-5206-4390-a2f6-aba2e8d1debe",
+      "name": "Radiant Kavu",
+      "oracle_text": "{R}{G}{W}: Prevent all combat damage blue creatures and black creatures would deal this turn.",
+      "mana_cost": "{R}{G}{W}",
+      "type_line": "Creature — Kavu",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "G",
+        "R",
+        "W"
+      ],
+      "color_identity": [
+        "G",
+        "R",
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/120/radiant-kavu?utm_source=api"
+    },
+    "Jaded Response": {
+      "oracle_id": "23917517-7561-45b3-b156-77cd2f340466",
+      "name": "Jaded Response",
+      "oracle_text": "Counter target spell if it shares a color with a creature you control.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/26/jaded-response?utm_source=api"
+    },
+    "Mask of Intolerance": {
+      "oracle_id": "990d4798-3f59-462d-952c-777da5af1c41",
+      "name": "Mask of Intolerance",
+      "oracle_text": "At the beginning of each player's upkeep, if there are four or more basic land types among lands that player controls, this artifact deals 3 damage to that player.",
+      "mana_cost": "{2}",
+      "type_line": "Artifact",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/138/mask-of-intolerance?utm_source=api"
+    },
+    "Yavimaya's Embrace": {
+      "oracle_id": "d5cb0370-a6f0-40c0-8b8f-553fca23778d",
+      "name": "Yavimaya's Embrace",
+      "oracle_text": "Enchant creature\nYou control enchanted creature.\nEnchanted creature gets +2/+2 and has trample.",
+      "mana_cost": "{5}{G}{U}{U}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "G",
+        "U"
+      ],
+      "color_identity": [
+        "G",
+        "U"
+      ],
+      "cmc": 8.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/2xm/229/yavimayas-embrace?utm_source=api"
+    },
+    "Filthy Cur": {
+      "oracle_id": "4aa9764a-39ab-4d55-bc71-45f83035fb4c",
+      "name": "Filthy Cur",
+      "oracle_text": "Whenever this creature is dealt damage, you lose that much life.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Dog",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/136/filthy-cur?utm_source=api"
+    },
+    "Still Life": {
+      "oracle_id": "55159adc-36f0-4088-8930-5d9b45f76365",
+      "name": "Still Life",
+      "oracle_text": "{G}{G}: This enchantment becomes a 4/3 Centaur creature in addition to its other types until end of turn.",
+      "mana_cost": "{1}{G}{G}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/275/still-life?utm_source=api"
+    },
+    "Vivify": {
+      "oracle_id": "7b58e277-a969-4c7f-8143-ee4f6bd1e3ed",
+      "name": "Vivify",
+      "oracle_text": "Target land becomes a 3/3 creature until end of turn. It's still a land.\nDraw a card.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/281/vivify?utm_source=api"
+    },
+    "Major Teroh": {
+      "oracle_id": "fb52dbf1-0cbc-4e1d-8ded-0498b529b4b8",
+      "name": "Major Teroh",
+      "oracle_text": "Flying\n{3}{W}{W}, Sacrifice Major Teroh: Exile all black creatures.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Legendary Creature — Bird Soldier",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/8/major-teroh?utm_source=api"
+    },
+    "Aven Warcraft": {
+      "oracle_id": "c152f829-0452-407b-8020-023bf3d75c74",
+      "name": "Aven Warcraft",
+      "oracle_text": "Creatures you control get +0/+2 until end of turn.\nThreshold — If there are seven or more cards in your graveyard, choose a color. Creatures you control also gain protection from the chosen color until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/2/aven-warcraft?utm_source=api"
+    },
+    "Centaur Rootcaster": {
+      "oracle_id": "0aaefa00-86f4-4e12-87ae-3a362d862fa4",
+      "name": "Centaur Rootcaster",
+      "oracle_text": "Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "mana_cost": "{3}{G}",
+      "type_line": "Creature — Centaur Druid",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/109/centaur-rootcaster?utm_source=api"
+    },
+    "Funeral Pyre": {
+      "oracle_id": "02af53c1-83e6-447f-908b-2757c8aa445c",
+      "name": "Funeral Pyre",
+      "oracle_text": "Exile target card from a graveyard. Its owner creates a 1/1 white Spirit creature token with flying.",
+      "mana_cost": "{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/10/funeral-pyre?utm_source=api"
+    },
+    "Nantuko Tracer": {
+      "oracle_id": "4fd567cb-0b8e-41dd-a2b7-87a196de294a",
+      "name": "Nantuko Tracer",
+      "oracle_text": "When this creature enters, you may put target card from a graveyard on the bottom of its owner's library.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Insect Druid",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/125/nantuko-tracer?utm_source=api"
+    },
+    "Aphetto Vulture": {
+      "oracle_id": "aeba5c63-aa80-4f31-90fb-f404c9a3057d",
+      "name": "Aphetto Vulture",
+      "oracle_text": "Flying\nWhen this creature dies, you may put target Zombie card from your graveyard on top of your library.",
+      "mana_cost": "{4}{B}{B}",
+      "type_line": "Creature — Zombie Bird",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/126/aphetto-vulture?utm_source=api"
+    },
+    "Feeding Frenzy": {
+      "oracle_id": "d14fa263-a6ae-4ab4-b391-2f1ff356fa54",
+      "name": "Feeding Frenzy",
+      "oracle_text": "Target creature gets -X/-X until end of turn, where X is the number of Zombies on the battlefield.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/147/feeding-frenzy?utm_source=api"
+    },
+    "Ixidor's Will": {
+      "oracle_id": "a84c9507-d054-4770-84f3-5a4b5a01d826",
+      "name": "Ixidor's Will",
+      "oracle_text": "Counter target spell unless its controller pays {2} for each Wizard on the battlefield.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/90/ixidors-will?utm_source=api"
+    },
+    "Embermage Goblin": {
+      "oracle_id": "f6e75db5-b119-4401-942c-bbaeeb694761",
+      "name": "Embermage Goblin",
+      "oracle_text": "When this creature enters, you may search your library for a card named Embermage Goblin, reveal it, put it into your hand, then shuffle.\n{T}: This creature deals 1 damage to any target.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Goblin Wizard",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/200/embermage-goblin?utm_source=api"
+    },
+    "Uncontrolled Infestation": {
+      "oracle_id": "1de91c79-e9e6-4e37-98ff-ed92fc89d4bc",
+      "name": "Uncontrolled Infestation",
+      "oracle_text": "Enchant nonbasic land\nWhen enchanted land becomes tapped, destroy it.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/108/uncontrolled-infestation?utm_source=api"
+    },
+    "Hydromorph Guardian": {
+      "oracle_id": "c426c2b0-82fa-4ea0-bbdb-3a40e60c495e",
+      "name": "Hydromorph Guardian",
+      "oracle_text": "{U}, Sacrifice this creature: Counter target spell that targets a creature you control.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Elemental",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/39/hydromorph-guardian?utm_source=api"
+    },
+    "Hydromorph Gull": {
+      "oracle_id": "124fea1b-c0e9-4e56-b026-82dddee0d36e",
+      "name": "Hydromorph Gull",
+      "oracle_text": "Flying\n{U}, Sacrifice this creature: Counter target spell that targets a creature you control.",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Creature — Elemental Bird",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/40/hydromorph-gull?utm_source=api"
+    },
+    "Petravark": {
+      "oracle_id": "aedf022c-6065-42cb-85bb-225ae1650a5c",
+      "name": "Petravark",
+      "oracle_text": "When this creature enters, exile target land.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{3}{R}",
+      "type_line": "Creature — Nightmare Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/109/petravark?utm_source=api"
+    },
+    "Slithery Stalker": {
+      "oracle_id": "0c31edd0-a471-4994-8209-b0a7370fc27b",
+      "name": "Slithery Stalker",
+      "oracle_text": "Swampwalk (This creature can't be blocked as long as defending player controls a Swamp.)\nWhen this creature enters, exile target green or white creature an opponent controls.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{1}{B}{B}",
+      "type_line": "Creature — Nightmare Horror",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Landwalk",
+        "Swampwalk"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/84/slithery-stalker?utm_source=api"
+    },
+    "Screams of the Damned": {
+      "oracle_id": "831bb507-aaf0-4e6a-98d9-f010f96aff96",
+      "name": "Screams of the Damned",
+      "oracle_text": "{1}{B}, Exile a card from your graveyard: This enchantment deals 1 damage to each creature and each player.",
+      "mana_cost": "{3}{B}{B}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/160/screams-of-the-damned?utm_source=api"
+    },
+    "Harvester Druid": {
+      "oracle_id": "c2b4f43a-6609-43ca-ad0d-897b6f8cb22f",
+      "name": "Harvester Druid",
+      "oracle_text": "{T}: Add one mana of any color that a land you control could produce.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Creature — Human Druid",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/120/harvester-druid?utm_source=api"
+    },
+    "Fleeting Aven": {
+      "oracle_id": "7215b1d9-eb8b-41bc-a7e2-1930d9cd5365",
+      "name": "Fleeting Aven",
+      "oracle_text": "Flying\nWhenever a player cycles a card, return this creature to its owner's hand.",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Creature — Bird Wizard",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/83/fleeting-aven?utm_source=api"
+    },
+    "Stoic Champion": {
+      "oracle_id": "1203a80f-11ac-46ed-aa2a-5a6782b6303d",
+      "name": "Stoic Champion",
+      "oracle_text": "Whenever a player cycles a card, this creature gets +2/+2 until end of turn.",
+      "mana_cost": "{W}{W}",
+      "type_line": "Creature — Human Soldier",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/vma/50/stoic-champion?utm_source=api"
+    },
+    "Warped Researcher": {
+      "oracle_id": "069862f9-f051-40cc-84f2-c0208873a34c",
+      "name": "Warped Researcher",
+      "oracle_text": "Whenever a player cycles a card, this creature gains flying and shroud until end of turn. (It can't be the target of spells or abilities.)",
+      "mana_cost": "{4}{U}",
+      "type_line": "Creature — Human Wizard Mutant",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/56/warped-researcher?utm_source=api"
+    },
+    "Diversionary Tactics": {
+      "oracle_id": "880367e4-50b9-49d0-b596-d462d9b42855",
+      "name": "Diversionary Tactics",
+      "oracle_text": "Tap two untapped creatures you control: Tap target creature.",
+      "mana_cost": "{3}{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/7/diversionary-tactics?utm_source=api"
+    },
+    "Spurred Wolverine": {
+      "oracle_id": "245b62a8-b606-4106-87c3-a60ce3e16906",
+      "name": "Spurred Wolverine",
+      "oracle_text": "Tap two untapped Beasts you control: Target creature gains first strike until end of turn.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Wolverine Beast",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/237/spurred-wolverine?utm_source=api"
+    },
+    "Crookclaw Elder": {
+      "oracle_id": "9b851461-d258-41c4-bd0a-d24d5f1be6b2",
+      "name": "Crookclaw Elder",
+      "oracle_text": "Flying\nTap two untapped Birds you control: Draw a card.\nTap two untapped Wizards you control: Target creature gains flying until end of turn.",
+      "mana_cost": "{5}{U}",
+      "type_line": "Creature — Bird Wizard",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/34/crookclaw-elder?utm_source=api"
+    },
+    "Airdrop Condor": {
+      "oracle_id": "25fc274f-d5af-4174-b8e8-c2e65bb4c13f",
+      "name": "Airdrop Condor",
+      "oracle_text": "Flying\n{1}{R}, Sacrifice a Goblin creature: This creature deals damage equal to the sacrificed creature's power to any target.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Bird",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/186/airdrop-condor?utm_source=api"
+    },
+    "Bloodfire Infusion": {
+      "oracle_id": "d5bd7c0b-c412-47ed-afb8-1a9ba04be77c",
+      "name": "Bloodfire Infusion",
+      "oracle_text": "Enchant creature you control\n{R}, Sacrifice enchanted creature: This Aura deals damage equal to the sacrificed creature's power to each creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/57/bloodfire-infusion?utm_source=api"
+    },
+    "Druid's Call": {
+      "oracle_id": "e71f4fe8-2ecd-450b-8c41-5e38d749f59d",
+      "name": "Druid's Call",
+      "oracle_text": "Enchant creature\nWhenever enchanted creature is dealt damage, its controller creates that many 1/1 green Squirrel creature tokens.",
+      "mana_cost": "{1}{G}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/239/druids-call?utm_source=api"
+    },
+    "One with Nature": {
+      "oracle_id": "e48d3de9-a5e0-4a69-8377-9e3ad5fc5b77",
+      "name": "One with Nature",
+      "oracle_text": "Enchant creature\nWhenever enchanted creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+      "mana_cost": "{G}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/125/one-with-nature?utm_source=api"
+    },
+    "Extra Arms": {
+      "oracle_id": "1470f614-88eb-4d3c-bc4f-270dfb512b6c",
+      "name": "Extra Arms",
+      "oracle_text": "Enchant creature\nWhenever enchanted creature attacks, it deals 2 damage to any target.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/92/extra-arms?utm_source=api"
+    },
+    "Treacherous Werewolf": {
+      "oracle_id": "59681998-c395-4d37-a419-2a78cf894506",
+      "name": "Treacherous Werewolf",
+      "oracle_text": "Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has \"When this creature dies, you lose 4 life.\"",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Werewolf Minion",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/76/treacherous-werewolf?utm_source=api"
+    },
+    "Haunted Angel": {
+      "oracle_id": "437be0ad-2dd1-42c8-bf62-5af95228b2f8",
+      "name": "Haunted Angel",
+      "oracle_text": "Flying\nWhen this creature dies, exile it and each other player creates a 3/3 black Angel creature token with flying.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Angel",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/12/haunted-angel?utm_source=api"
+    },
+    "Wormfang Newt": {
+      "oracle_id": "be014a79-5550-4f79-8789-b4d6783d7ec8",
+      "name": "Wormfang Newt",
+      "oracle_text": "When this creature enters, exile a land you control.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Nightmare Salamander Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/59/wormfang-newt?utm_source=api"
+    },
+    "Wormfang Turtle": {
+      "oracle_id": "771f9ba4-6c65-4497-ad48-869994435556",
+      "name": "Wormfang Turtle",
+      "oracle_text": "When this creature enters, exile a land you control.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Nightmare Turtle Beast",
+      "power": "2",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/60/wormfang-turtle?utm_source=api"
+    },
+    "Heroic Defiance": {
+      "oracle_id": "f6209f18-9f40-44b4-9a8c-3445eda89928",
+      "name": "Heroic Defiance",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +3/+3 unless it shares a color with the most common color among all permanents or a color tied for most common.",
+      "mana_cost": "{1}{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/6/heroic-defiance?utm_source=api"
+    },
+    "Meteor Crater": {
+      "oracle_id": "ebddf68c-1b22-4313-83e1-13a5c1aec19e",
+      "name": "Meteor Crater",
+      "oracle_text": "{T}: Choose a color of a permanent you control. Add one mana of that color.",
+      "mana_cost": "",
+      "type_line": "Land",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 0.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/140/meteor-crater?utm_source=api"
+    },
+    "Testament of Faith": {
+      "oracle_id": "bc9587cb-1b06-44ee-9bd4-c7b6c9394d45",
+      "name": "Testament of Faith",
+      "oracle_text": "{X}: This enchantment becomes an X/X Wall creature with defender in addition to its other types until end of turn.",
+      "mana_cost": "{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/55/testament-of-faith?utm_source=api"
+    },
+    "Dreamwinder": {
+      "oracle_id": "eb70d548-9769-4569-ae79-cddc0e623aef",
+      "name": "Dreamwinder",
+      "oracle_text": "This creature can't attack unless defending player controls an Island.\n{U}, Sacrifice an Island: Target land becomes an Island until end of turn.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Serpent",
+      "power": "4",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/83/dreamwinder?utm_source=api"
+    },
+    "Militant Monk": {
+      "oracle_id": "29c0a904-43e3-44c3-8e00-deea523de8eb",
+      "name": "Militant Monk",
+      "oracle_text": "Vigilance\n{T}: Prevent the next 1 damage that would be dealt to any target this turn.",
+      "mana_cost": "{1}{W}{W}",
+      "type_line": "Creature — Human Monk Cleric",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [
+        "Vigilance"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/9/militant-monk?utm_source=api"
+    },
+    "Everglove Courier": {
+      "oracle_id": "31da3df3-5b79-42d0-9018-76bc73411954",
+      "name": "Everglove Courier",
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{2}{G}, {T}: Target Elf creature gets +2/+2 and has trample for as long as this creature remains tapped.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Elf",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/262/everglove-courier?utm_source=api"
+    },
+    "Flamestick Courier": {
+      "oracle_id": "ea56ca6e-721d-43c7-9a30-4be7c85c67d3",
+      "name": "Flamestick Courier",
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{2}{R}, {T}: Target Goblin creature gets +2/+2 and has haste for as long as this creature remains tapped.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/203/flamestick-courier?utm_source=api"
+    },
+    "Frightshroud Courier": {
+      "oracle_id": "10e3e284-943a-45aa-accb-bb7d2a420098",
+      "name": "Frightshroud Courier",
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{2}{B}, {T}: Target Zombie creature gets +2/+2 and has fear for as long as this creature remains tapped. (It can't be blocked except by artifact creatures and/or black creatures.)",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Zombie",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/149/frightshroud-courier?utm_source=api"
+    },
+    "Ghosthelm Courier": {
+      "oracle_id": "e447f7cc-4cdc-4a79-8058-8c1f1224d357",
+      "name": "Ghosthelm Courier",
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{2}{U}, {T}: Target Wizard creature gets +2/+2 and has shroud for as long as this creature remains tapped. (It can't be the target of spells or abilities.)",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Wizard",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/85/ghosthelm-courier?utm_source=api"
+    },
+    "Pearlspear Courier": {
+      "oracle_id": "45c48bd8-9150-4699-a1eb-f4883165a4a0",
+      "name": "Pearlspear Courier",
+      "oracle_text": "You may choose not to untap this creature during your untap step.\n{2}{W}, {T}: Target Soldier creature gets +2/+2 and has vigilance for as long as this creature remains tapped.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/48/pearlspear-courier?utm_source=api"
+    },
+    "Rummaging Wizard": {
+      "oracle_id": "99002f0c-762b-4714-afe3-5b011350aefd",
+      "name": "Rummaging Wizard",
+      "oracle_text": "{2}{U}: Surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Human Wizard",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Surveil"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/110/rummaging-wizard?utm_source=api"
+    },
+    "Fever Charm": {
+      "oracle_id": "d0b08a7b-8c9c-4440-9331-5a24917423ca",
+      "name": "Fever Charm",
+      "oracle_text": "Choose one —\n• Target creature gains haste until end of turn.\n• Target creature gets +2/+0 until end of turn.\n• Fever Charm deals 3 damage to target Wizard creature.",
+      "mana_cost": "{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/202/fever-charm?utm_source=api"
+    },
+    "Misery Charm": {
+      "oracle_id": "46aa8dca-2a7d-4bff-9323-5f6933ca95f2",
+      "name": "Misery Charm",
+      "oracle_text": "Choose one —\n• Destroy target Cleric.\n• Return target Cleric card from your graveyard to your hand.\n• Target player loses 2 life.",
+      "mana_cost": "{B}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/158/misery-charm?utm_source=api"
+    },
+    "Vitality Charm": {
+      "oracle_id": "74f5b4a9-8358-40b1-b38a-e034e2b916ac",
+      "name": "Vitality Charm",
+      "oracle_text": "Choose one —\n• Create a 1/1 green Insect creature token.\n• Target creature gets +1/+1 and gains trample until end of turn.\n• Regenerate target Beast.",
+      "mana_cost": "{G}",
+      "type_line": "Instant",
+      "keywords": [
+        "Regenerate"
+      ],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/296/vitality-charm?utm_source=api"
+    },
+    "Keldon Mantle": {
+      "oracle_id": "170cc0c4-0fba-4751-8613-e934b0438364",
+      "name": "Keldon Mantle",
+      "oracle_text": "Enchant creature\n{B}: Regenerate enchanted creature.\n{R}: Enchanted creature gets +1/+0 until end of turn.\n{G}: Enchanted creature gains trample until end of turn.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Regenerate",
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "B",
+        "G",
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/65/keldon-mantle?utm_source=api"
+    },
+    "Floating Shield": {
+      "oracle_id": "332716fb-cc1c-4a6f-b7d4-bd7f13cfa438",
+      "name": "Floating Shield",
+      "oracle_text": "Enchant creature\nAs this Aura enters, choose a color.\nEnchanted creature has protection from the chosen color. This effect doesn't remove this Aura.\nSacrifice this Aura: Target creature gains protection from the chosen color until end of turn.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/5/floating-shield?utm_source=api"
+    },
+    "Tattoo Ward": {
+      "oracle_id": "ddb44519-1345-4990-a8a5-30e91d274a35",
+      "name": "Tattoo Ward",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +1/+1 and has protection from enchantments. This effect doesn't remove this Aura.\nSacrifice this Aura: Destroy target enchantment.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/54/tattoo-ward?utm_source=api"
+    },
+    "Steamclaw": {
+      "oracle_id": "8cbc0fa4-4f62-47e1-90dc-c21d2682a493",
+      "name": "Steamclaw",
+      "oracle_text": "{3}, {T}: Exile target card from a graveyard.\n{1}, Sacrifice this artifact: Exile target card from a graveyard.",
+      "mana_cost": "{2}",
+      "type_line": "Artifact",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/310/steamclaw?utm_source=api"
+    },
+    "Zombie Cannibal": {
+      "oracle_id": "baab3245-6616-4a4a-a168-3215a7878073",
+      "name": "Zombie Cannibal",
+      "oracle_text": "Whenever this creature deals combat damage to a player, you may exile target card from that player's graveyard.",
+      "mana_cost": "{B}",
+      "type_line": "Creature — Zombie",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/169/zombie-cannibal?utm_source=api"
+    },
+    "Cursed Monstrosity": {
+      "oracle_id": "16e03598-30bf-4b6c-9b88-36c3c5c010dd",
+      "name": "Cursed Monstrosity",
+      "oracle_text": "Flying\nWhenever this creature becomes the target of a spell or ability, sacrifice it unless you discard a land card.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Horror",
+      "power": "4",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/126/cursed-monstrosity?utm_source=api"
+    },
+    "Barbarian Outcast": {
+      "oracle_id": "49d44e89-b94e-43f7-a996-f50651df9264",
+      "name": "Barbarian Outcast",
+      "oracle_text": "When you control no Swamps, sacrifice this creature.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Human Barbarian Beast",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/92/barbarian-outcast?utm_source=api"
+    },
+    "Longhorn Firebeast": {
+      "oracle_id": "c6ca1f21-3aaf-4a5e-938e-7daed67a9d6e",
+      "name": "Longhorn Firebeast",
+      "oracle_text": "When this creature enters, any opponent may have it deal 5 damage to them. If a player does, sacrifice this creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Elemental Ox Beast",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/103/longhorn-firebeast?utm_source=api"
+    },
+    "Prowling Pangolin": {
+      "oracle_id": "92042cad-09f5-464f-85ad-baad27e6d1eb",
+      "name": "Prowling Pangolin",
+      "oracle_text": "When this creature enters, any player may sacrifice two creatures of their choice. If a player does, sacrifice this creature.",
+      "mana_cost": "{3}{B}{B}",
+      "type_line": "Creature — Pangolin Beast",
+      "power": "6",
+      "toughness": "5",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ema/104/prowling-pangolin?utm_source=api"
+    },
+    "Stag Beetle": {
+      "oracle_id": "75b2da25-e551-4add-a252-6d4789366b5f",
+      "name": "Stag Beetle",
+      "oracle_text": "This creature enters with X +1/+1 counters on it, where X is the number of other creatures on the battlefield.",
+      "mana_cost": "{3}{G}{G}",
+      "type_line": "Creature — Insect",
+      "power": "0",
+      "toughness": "0",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/285/stag-beetle?utm_source=api"
+    },
+    "Savage Firecat": {
+      "oracle_id": "084e11d9-dd1d-4e8e-afc1-9be4ee04a510",
+      "name": "Savage Firecat",
+      "oracle_text": "Trample\nThis creature enters with seven +1/+1 counters on it.\nWhenever you tap a land for mana, remove a +1/+1 counter from this creature.",
+      "mana_cost": "{3}{R}{R}",
+      "type_line": "Creature — Elemental Cat",
+      "power": "0",
+      "toughness": "0",
+      "keywords": [
+        "Trample"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/218/savage-firecat?utm_source=api"
+    },
+    "Planeswalker's Favor": {
+      "oracle_id": "1990753c-06a7-4e1f-bc0e-905a9ba6e293",
+      "name": "Planeswalker's Favor",
+      "oracle_text": "{3}{G}: Target opponent reveals a card at random from their hand. Target creature gets +X/+X until end of turn, where X is the revealed card's mana value.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/86/planeswalkers-favor?utm_source=api"
+    },
+    "Planeswalker's Fury": {
+      "oracle_id": "2e482522-2eef-4f6c-887a-fcc51be61dc2",
+      "name": "Planeswalker's Fury",
+      "oracle_text": "{3}{R}: Target opponent reveals a card at random from their hand. This enchantment deals damage equal to that card's mana value to that player. Activate only as a sorcery.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/70/planeswalkers-fury?utm_source=api"
+    },
+    "Planeswalker's Mirth": {
+      "oracle_id": "cebc1e6d-ab14-4e54-9906-e8a7cf4c2043",
+      "name": "Planeswalker's Mirth",
+      "oracle_text": "{3}{W}: Target opponent reveals a card at random from their hand. You gain life equal to that card's mana value.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/12/planeswalkers-mirth?utm_source=api"
+    },
+    "Cease-Fire": {
+      "oracle_id": "9e48eb8e-ec62-4d73-ac80-31e6fe74ec31",
+      "name": "Cease-Fire",
+      "oracle_text": "Target player can't cast creature spells this turn.\nDraw a card.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/14/cease-fire?utm_source=api"
+    },
+    "Aven Windreader": {
+      "oracle_id": "8406b724-a824-4905-83e0-a6c02d7f72e3",
+      "name": "Aven Windreader",
+      "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\n{1}{U}: Target player reveals the top card of their library.",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Creature — Bird Soldier Wizard",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/69/aven-windreader?utm_source=api"
+    },
+    "Aven Fateshaper": {
+      "oracle_id": "739d93c4-8d7b-4a54-bb6e-1d283e333392",
+      "name": "Aven Fateshaper",
+      "oracle_text": "Flying\nWhen this creature enters, look at the top four cards of your library, then put them back in any order.\n{4}{U}: Look at the top four cards of your library, then put them back in any order.",
+      "mana_cost": "{6}{U}",
+      "type_line": "Creature — Bird Wizard",
+      "power": "4",
+      "toughness": "5",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/40/aven-fateshaper?utm_source=api"
+    },
+    "Balshan Beguiler": {
+      "oracle_id": "928a7fbc-ba34-42a9-947e-0f3bf1cba152",
+      "name": "Balshan Beguiler",
+      "oracle_text": "Whenever this creature deals combat damage to a player, that player reveals the top two cards of their library. You choose one of those cards and put it into their graveyard.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Human Wizard",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/66/balshan-beguiler?utm_source=api"
+    },
+    "Bamboozle": {
+      "oracle_id": "a1eccd85-d243-4d27-bf49-d3ac816159e4",
+      "name": "Bamboozle",
+      "oracle_text": "Target player reveals the top four cards of their library. You choose two of those cards and put them into that player's graveyard. Put the rest on top of their library in any order.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/68/bamboozle?utm_source=api"
+    },
+    "Cabal Inquisitor": {
+      "oracle_id": "5bebf38e-bff6-470b-a2b8-cb0a87a7372f",
+      "name": "Cabal Inquisitor",
+      "oracle_text": "Threshold — {1}{B}, {T}, Exile two cards from your graveyard: Target player discards a card. Activate only as a sorcery and only if there are seven or more cards in your graveyard.",
+      "mana_cost": "{1}{B}",
+      "type_line": "Creature — Human Minion",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/119/cabal-inquisitor?utm_source=api"
+    },
+    "Cabal Surgeon": {
+      "oracle_id": "5528d0f1-4774-419f-ba1e-b2abdbce8735",
+      "name": "Cabal Surgeon",
+      "oracle_text": "{2}{B}{B}, {T}, Exile two cards from your graveyard: Return target creature card from your graveyard to your hand.",
+      "mana_cost": "{2}{B}{B}",
+      "type_line": "Creature — Human Minion",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/52/cabal-surgeon?utm_source=api"
+    },
+    "Zombie Assassin": {
+      "oracle_id": "7d8af783-e73f-49ce-bcdb-ba55e1650481",
+      "name": "Zombie Assassin",
+      "oracle_text": "{T}, Exile two cards from your graveyard and this creature: Destroy target nonblack creature. It can't be regenerated.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Zombie Assassin",
+      "power": "3",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/168/zombie-assassin?utm_source=api"
+    },
+    "Twigwalker": {
+      "oracle_id": "ee90b4c5-f646-47a9-8aa8-393c86e35536",
+      "name": "Twigwalker",
+      "oracle_text": "{1}{G}, Sacrifice this creature: Two target creatures each get +2/+2 until end of turn.",
+      "mana_cost": "{2}{G}",
+      "type_line": "Creature — Insect",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/279/twigwalker?utm_source=api"
+    },
+    "Circular Logic": {
+      "oracle_id": "b071bbaf-79fa-413b-807b-2cc86c8a8125",
+      "name": "Circular Logic",
+      "oracle_text": "Counter target spell unless its controller pays {1} for each card in your graveyard.\nMadness {U} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "keywords": [
+        "Madness"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/42/circular-logic?utm_source=api"
+    },
+    "Wave of Indifference": {
+      "oracle_id": "932a47fa-9b78-4c7b-8df8-65e0309d663c",
+      "name": "Wave of Indifference",
+      "oracle_text": "X target creatures can't block this turn.",
+      "mana_cost": "{X}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/243/wave-of-indifference?utm_source=api"
+    },
+    "Wheel and Deal": {
+      "oracle_id": "a7c6f07c-3cc3-4271-bbc7-9f7d5bbed3e8",
+      "name": "Wheel and Deal",
+      "oracle_text": "Any number of target opponents each discard their hands, then draw seven cards.\nDraw a card.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/121/wheel-and-deal?utm_source=api"
+    },
+    "Piper's Melody": {
+      "oracle_id": "1ed80dd0-0980-4830-aad2-5b78ca373098",
+      "name": "Piper's Melody",
+      "oracle_text": "Shuffle any number of target creature cards from your graveyard into your library.",
+      "mana_cost": "{G}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/261/pipers-melody?utm_source=api"
+    },
+    "Wormfang Drake": {
+      "oracle_id": "d37c4e77-5023-4d13-9cfe-a43f513364bf",
+      "name": "Wormfang Drake",
+      "oracle_text": "Flying\nWhen this creature enters, sacrifice it unless you exile a creature you control other than this creature.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Creature — Nightmare Drake",
+      "power": "3",
+      "toughness": "4",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/dmr/74/wormfang-drake?utm_source=api"
+    },
+    "Tarnished Citadel": {
+      "oracle_id": "66ae2562-68e9-4c77-ba0a-57f8ff37f656",
+      "name": "Tarnished Citadel",
+      "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. This land deals 3 damage to you.",
+      "mana_cost": "",
+      "type_line": "Land",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 0.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/329/tarnished-citadel?utm_source=api"
+    },
+    "Masked Gorgon": {
+      "oracle_id": "f41b1a5b-bc99-4c51-9665-e251f04ad83f",
+      "name": "Masked Gorgon",
+      "oracle_text": "Green creatures and white creatures have protection from Gorgons.\nThreshold — This creature has protection from green and from white as long as there are seven or more cards in your graveyard.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Creature — Gorgon",
+      "power": "5",
+      "toughness": "5",
+      "keywords": [
+        "Threshold"
+      ],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/69/masked-gorgon?utm_source=api"
+    },
+    "Thoughtbound Primoc": {
+      "oracle_id": "abedc360-e1dc-46ca-9ea6-5bb154ece547",
+      "name": "Thoughtbound Primoc",
+      "oracle_text": "Flying\nAt the beginning of your upkeep, if a player controls more Wizards than each other player, the player who controls the most Wizards gains control of this creature.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Bird Beast",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/240/thoughtbound-primoc?utm_source=api"
+    },
+    "Serene Sunset": {
+      "oracle_id": "e2ef027d-0ef7-4c8b-a594-3918290b02d9",
+      "name": "Serene Sunset",
+      "oracle_text": "Prevent all combat damage X target creatures would deal this turn.",
+      "mana_cost": "{X}{G}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "G"
+      ],
+      "color_identity": [
+        "G"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/131/serene-sunset?utm_source=api"
+    },
+    "Dead Ringers": {
+      "oracle_id": "fb34e487-f7a9-48ad-8f42-00295a80a160",
+      "name": "Dead Ringers",
+      "oracle_text": "Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated.",
+      "mana_cost": "{4}{B}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/37/dead-ringers?utm_source=api"
+    },
+    "Tahngarth's Glare": {
+      "oracle_id": "390cbc61-6291-4e7d-b262-4de57c827702",
+      "name": "Tahngarth's Glare",
+      "oracle_text": "Look at the top three cards of target opponent's library, then put them back in any order. That player looks at the top three cards of your library, then puts them back in any order.",
+      "mana_cost": "{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 1.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/70/tahngarths-glare?utm_source=api"
+    },
+    "Vodalian Mystic": {
+      "oracle_id": "c7feecf0-5229-4c12-806a-16c9ab38e147",
+      "name": "Vodalian Mystic",
+      "oracle_text": "{T}: Target instant or sorcery spell becomes the color of your choice.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Creature — Merfolk Wizard",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/apc/33/vodalian-mystic?utm_source=api"
+    },
+    "Spiritualize": {
+      "oracle_id": "15c4a13e-33ae-4d08-bb1a-535d8b82ca07",
+      "name": "Spiritualize",
+      "oracle_text": "Until end of turn, whenever target creature deals damage, you gain that much life.\nDraw a card.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/53/spiritualize?utm_source=api"
+    },
+    "Graceful Antelope": {
+      "oracle_id": "8dac693b-c5c5-4d80-9739-a3b95949a213",
+      "name": "Graceful Antelope",
+      "oracle_text": "Plainswalk (This creature can't be blocked as long as defending player controls a Plains.)\nWhenever this creature deals combat damage to a player, you may have target land become a Plains until this creature leaves the battlefield.",
+      "mana_cost": "{2}{W}{W}",
+      "type_line": "Creature — Antelope",
+      "power": "1",
+      "toughness": "4",
+      "keywords": [
+        "Landwalk",
+        "Plainswalk"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/24/graceful-antelope?utm_source=api"
+    },
+    "Crazed Firecat": {
+      "oracle_id": "ba7cc6be-e575-4592-ada7-bbad3ae2225b",
+      "name": "Crazed Firecat",
+      "oracle_text": "When this creature enters, flip a coin until you lose a flip. Put a +1/+1 counter on this creature for each flip you won.",
+      "mana_cost": "{5}{R}{R}",
+      "type_line": "Creature — Elemental Cat",
+      "power": "4",
+      "toughness": "4",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/94/crazed-firecat?utm_source=api"
+    },
+    "Reborn Hero": {
+      "oracle_id": "5562b4bd-1485-47d4-a087-d93dafc37272",
+      "name": "Reborn Hero",
+      "oracle_text": "Vigilance\nThreshold — As long as there are seven or more cards in your graveyard, this creature has \"When this creature dies, you may pay {W}{W}. If you do, return this card to the battlefield under your control.\"",
+      "mana_cost": "{2}{W}",
+      "type_line": "Creature — Human Soldier",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Vigilance",
+        "Threshold"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/14/reborn-hero?utm_source=api"
+    },
+    "Zombie Trailblazer": {
+      "oracle_id": "5cd96cf2-c1c6-4982-8cf8-70c16704e387",
+      "name": "Zombie Trailblazer",
+      "oracle_text": "Tap an untapped Zombie you control: Target land becomes a Swamp until end of turn.\nTap an untapped Zombie you control: Target creature gains swampwalk until end of turn. (It can't be blocked as long as defending player controls a Swamp.)",
+      "mana_cost": "{B}{B}{B}",
+      "type_line": "Creature — Zombie Scout",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/tor/89/zombie-trailblazer?utm_source=api"
+    },
+    "Wormfang Crab": {
+      "oracle_id": "4216f9ce-bdd9-4213-8c3f-e2ef4cd848f9",
+      "name": "Wormfang Crab",
+      "oracle_text": "This creature can't be blocked.\nWhen this creature enters, an opponent chooses a permanent you control other than this creature and exiles it.\nWhen this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control.",
+      "mana_cost": "{3}{U}",
+      "type_line": "Creature — Nightmare Crab",
+      "power": "3",
+      "toughness": "6",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/56/wormfang-crab?utm_source=api"
+    },
+    "Wormfang Behemoth": {
+      "oracle_id": "77a000de-76d9-44f8-9789-875aa9f576e7",
+      "name": "Wormfang Behemoth",
+      "oracle_text": "When this creature enters, exile all cards from your hand.\nWhen this creature leaves the battlefield, return the exiled cards to their owner's hand.",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Creature — Nightmare Fish Beast",
+      "power": "5",
+      "toughness": "5",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/55/wormfang-behemoth?utm_source=api"
+    },
+    "Wormfang Manta": {
+      "oracle_id": "17abf8c6-70b6-4877-a0f2-a87b22fb2828",
+      "name": "Wormfang Manta",
+      "oracle_text": "Flying\nWhen this creature enters, you skip your next turn.\nWhen this creature leaves the battlefield, you take an extra turn after this one.",
+      "mana_cost": "{5}{U}{U}",
+      "type_line": "Creature — Nightmare Fish Beast",
+      "power": "6",
+      "toughness": "1",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 7.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/58/wormfang-manta?utm_source=api"
+    },
+    "Cabal Slaver": {
+      "oracle_id": "22a189a9-e755-4cbb-b419-5ba2e5acbe1b",
+      "name": "Cabal Slaver",
+      "oracle_text": "Whenever a Goblin deals combat damage to a player, that player discards a card.",
+      "mana_cost": "{2}{B}",
+      "type_line": "Creature — Human Cleric",
+      "power": "2",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/131/cabal-slaver?utm_source=api"
+    },
+    "Goblin Machinist": {
+      "oracle_id": "c6c4cc65-6ccb-437b-ae97-3201be95b6df",
+      "name": "Goblin Machinist",
+      "oracle_text": "{2}{R}: Reveal cards from the top of your library until you reveal a nonland card. This creature gets +X/+0 until end of turn, where X is that card's mana value. Put the revealed cards on the bottom of your library in any order.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "0",
+      "toughness": "5",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/204/goblin-machinist?utm_source=api"
+    },
+    "Kaboom!": {
+      "oracle_id": "c92802ff-484c-4d55-aba4-c3a000264113",
+      "name": "Kaboom!",
+      "oracle_text": "Choose any number of target players or planeswalkers. For each of them, reveal cards from the top of your library until you reveal a nonland card, Kaboom! deals damage equal to that card's mana value to that player or planeswalker, then you put the revealed cards on the bottom of your library in any order.",
+      "mana_cost": "{4}{R}",
+      "type_line": "Sorcery",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/214/kaboom!?utm_source=api"
+    },
+    "Shieldmage Elder": {
+      "oracle_id": "943bbe5b-76cd-478d-a1fe-d4e557df3469",
+      "name": "Shieldmage Elder",
+      "oracle_text": "Tap two untapped Clerics you control: Prevent all damage target creature would deal this turn.\nTap two untapped Wizards you control: Prevent all damage target spell would deal this turn.",
+      "mana_cost": "{5}{W}",
+      "type_line": "Creature — Human Cleric Wizard",
+      "power": "2",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/54/shieldmage-elder?utm_source=api"
+    },
+    "Celestial Gatekeeper": {
+      "oracle_id": "a7726d8c-7539-43bc-9614-418fa12c0912",
+      "name": "Celestial Gatekeeper",
+      "oracle_text": "Flying\nWhen this creature dies, exile it, then return up to two target Bird and/or Cleric permanent cards from your graveyard to the battlefield.",
+      "mana_cost": "{3}{W}{W}",
+      "type_line": "Creature — Bird Cleric",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [
+        "Flying"
+      ],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 5.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/lgn/6/celestial-gatekeeper?utm_source=api"
+    },
+    "Turf Wound": {
+      "oracle_id": "8dc48180-1482-40c4-8c5f-1724018e9c5b",
+      "name": "Turf Wound",
+      "oracle_text": "Target player can't play lands this turn.\nDraw a card.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/inv/177/turf-wound?utm_source=api"
+    },
+    "Mana Maze": {
+      "oracle_id": "5b6f9d55-eae8-48fd-a1d1-d56939adaf3a",
+      "name": "Mana Maze",
+      "oracle_text": "Players can't cast spells that share a color with the spell most recently cast this turn.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/inv/59/mana-maze?utm_source=api"
+    },
+    "Cornered Market": {
+      "oracle_id": "1784bbaa-67b1-4bd1-bf77-53da2bfbf7fc",
+      "name": "Cornered Market",
+      "oracle_text": "Players can't cast spells with the same name as a nontoken permanent.\nPlayers can't play nonbasic lands with the same name as a nontoken permanent.",
+      "mana_cost": "{2}{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/mmq/14/cornered-market?utm_source=api"
+    },
+    "Territorial Dispute": {
+      "oracle_id": "a1785817-f17b-471b-a63b-866e7972df1f",
+      "name": "Territorial Dispute",
+      "oracle_text": "At the beginning of your upkeep, sacrifice this enchantment unless you sacrifice a land.\nPlayers can't play lands.",
+      "mana_cost": "{4}{R}{R}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 6.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/mmq/217/territorial-dispute?utm_source=api"
+    },
+    "Rock Jockey": {
+      "oracle_id": "09fff6a3-6a54-4101-a587-55d7113b9639",
+      "name": "Rock Jockey",
+      "oracle_text": "You can't cast Rock Jockey if you've played a land this turn.\nYou can't play lands if this creature was cast this turn.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Creature — Goblin",
+      "power": "3",
+      "toughness": "3",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/scg/101/rock-jockey?utm_source=api"
+    },
+    "Keldon Twilight": {
+      "oracle_id": "c886a076-dbe2-4d80-8dab-537b84d0837a",
+      "name": "Keldon Twilight",
+      "oracle_text": "At the beginning of each player's end step, if no creatures attacked this turn, that player sacrifices a creature of their choice that they controlled since the beginning of the turn.",
+      "mana_cost": "{1}{B}{R}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "B",
+        "R"
+      ],
+      "color_identity": [
+        "B",
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/112/keldon-twilight?utm_source=api"
+    },
+    "Natural Emergence": {
+      "oracle_id": "ce19d2dd-4b2c-493e-8963-ad97649248e2",
+      "name": "Natural Emergence",
+      "oracle_text": "When this enchantment enters, return a red or green enchantment you control to its owner's hand.\nLands you control are 2/2 creatures with first strike. They're still lands.",
+      "mana_cost": "{2}{R}{G}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "G",
+        "R"
+      ],
+      "color_identity": [
+        "G",
+        "R"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/117/natural-emergence?utm_source=api"
+    },
+    "Surprise Deployment": {
+      "oracle_id": "61a1748c-e772-4338-9edd-720cd5d2fc12",
+      "name": "Surprise Deployment",
+      "oracle_text": "Cast this spell only during combat.\nYou may put a nonwhite creature card from your hand onto the battlefield. At the beginning of the next end step, return that creature to your hand. (Return it only if it's on the battlefield.)",
+      "mana_cost": "{3}{W}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 4.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/pls/18/surprise-deployment?utm_source=api"
+    },
+    "Pardic Miner": {
+      "oracle_id": "e1788b54-4cd9-459f-b2c9-06773e68e9e3",
+      "name": "Pardic Miner",
+      "oracle_text": "Sacrifice this creature: Target player can't play lands this turn.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Dwarf",
+      "power": "1",
+      "toughness": "1",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/212/pardic-miner?utm_source=api"
+    },
+    "Mad Dog": {
+      "oracle_id": "097bce84-22b1-4d7b-b566-e7c23eb626b9",
+      "name": "Mad Dog",
+      "oracle_text": "At the beginning of your end step, if this creature didn't attack or come under your control this turn, sacrifice it.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Creature — Dog",
+      "power": "2",
+      "toughness": "2",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/202/mad-dog?utm_source=api"
+    },
+    "Aura Graft": {
+      "oracle_id": "00317e4f-0228-469a-9789-fb6c39976860",
+      "name": "Aura Graft",
+      "oracle_text": "Gain control of target Aura that's attached to a permanent. Attach it to another permanent it can enchant.",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant",
+      "keywords": [],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/10e/67/aura-graft?utm_source=api"
+    },
+    "Sandstone Deadfall": {
+      "oracle_id": "42c77495-5cdb-4140-827c-b1e017640c3d",
+      "name": "Sandstone Deadfall",
+      "oracle_text": "{T}, Sacrifice two lands and this artifact: Destroy target attacking creature.",
+      "mana_cost": "{3}",
+      "type_line": "Artifact",
+      "keywords": [],
+      "colors": [],
+      "color_identity": [],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/307/sandstone-deadfall?utm_source=api"
+    },
+    "Steam Vines": {
+      "oracle_id": "1e687c04-b573-425d-b2d1-0e0cbe02bb52",
+      "name": "Steam Vines",
+      "oracle_text": "Enchant land\nWhen enchanted land becomes tapped, destroy it and this Aura deals 1 damage to that land's controller. That player attaches this Aura to a land of their choice.",
+      "mana_cost": "{1}{R}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ody/223/steam-vines?utm_source=api"
+    },
+    "Infectious Rage": {
+      "oracle_id": "ed0402d7-02cb-4763-a661-82280d6c9af8",
+      "name": "Infectious Rage",
+      "oracle_text": "Enchant creature\nEnchanted creature gets +2/-1.\nWhen enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature.",
+      "mana_cost": "{1}{R}",
+      "type_line": "Enchantment — Aura",
+      "keywords": [
+        "Enchant"
+      ],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 2.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/92/infectious-rage?utm_source=api"
+    },
+    "Planar Chaos": {
+      "oracle_id": "f0864dbb-4d91-4282-a774-7b225e649ca8",
+      "name": "Planar Chaos",
+      "oracle_text": "At the beginning of your upkeep, flip a coin. If you lose the flip, sacrifice this enchantment.\nWhenever a player casts a spell, that player flips a coin. If they lose the flip, counter that spell.",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/jud/97/planar-chaos?utm_source=api"
+    },
+    "Complicate": {
+      "oracle_id": "fc09cbc0-2d28-44c6-b9a9-b95e9e58bb1b",
+      "name": "Complicate",
+      "oracle_text": "Counter target spell unless its controller pays {3}.\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, you may counter target spell unless its controller pays {1}.",
+      "mana_cost": "{2}{U}",
+      "type_line": "Instant",
+      "keywords": [
+        "Cycling"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/ons/76/complicate?utm_source=api"
+    },
+    "Tidal Control": {
+      "oracle_id": "855e200e-5375-4aac-b1f7-5113162e7e14",
+      "name": "Tidal Control",
+      "oracle_text": "Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nPay 2 life or {2}: Counter target red or green spell. Any player may activate this ability.",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Enchantment",
+      "keywords": [
+        "Cumulative upkeep"
+      ],
+      "colors": [
+        "U"
+      ],
+      "color_identity": [
+        "U"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/all/40/tidal-control?utm_source=api"
+    },
+    "Mangara's Equity": {
+      "oracle_id": "c7986014-30e0-4999-ab95-b86620471419",
+      "name": "Mangara's Equity",
+      "oracle_text": "As this enchantment enters, choose black or red.\nAt the beginning of your upkeep, sacrifice this enchantment unless you pay {1}{W}.\nWhenever a creature of the chosen color deals damage to you or a white creature you control, this enchantment deals that much damage to that creature.",
+      "mana_cost": "{1}{W}{W}",
+      "type_line": "Enchantment",
+      "keywords": [],
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "cmc": 3.0,
+      "layout": "normal",
+      "scryfall_uri": "https://scryfall.com/card/mir/26/mangaras-equity?utm_source=api"
     }
-  }
+  },
+  "supplemental_sources": [
+    {
+      "provider": "Scryfall named-card API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Afflict",
+        "Aura Blast",
+        "Implode",
+        "Unhinge",
+        "Blatant Thievery",
+        "Thriss, Nantuko Primus"
+      ]
+    },
+    {
+      "provider": "Scryfall named-card API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Last Caress",
+        "Sudden Strength",
+        "Inspirit",
+        "Thermal Blast",
+        "Toxic Stench",
+        "Second Thoughts",
+        "Wipe Clean",
+        "Spark Spray",
+        "Singe",
+        "Swelter",
+        "Essence Fracture",
+        "Lead Astray",
+        "Tranquil Path",
+        "Simplify",
+        "Swirling Sandstorm",
+        "Righteous Cause",
+        "Sinister Strength",
+        "Starlight Invoker",
+        "Stonewood Invoker",
+        "Glintwing Invoker",
+        "Flamewave Invoker"
+      ]
+    },
+    {
+      "provider": "Scryfall named-card API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Alpha Kavu",
+        "Slingshot Goblin",
+        "Whipkeeper",
+        "Skyshooter",
+        "Quagmire Druid",
+        "Nantuko Calmer",
+        "Krosan Archer",
+        "Pardic Swordsmith",
+        "Dwarven Strike Force",
+        "Face of Fear"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Ember Shot",
+        "Mage's Guile",
+        "Shriek of Dread",
+        "Accelerated Mutation",
+        "Torrent of Fire",
+        "Exotic Disease",
+        "Refresh",
+        "Mudhole",
+        "Reward the Faithful",
+        "Fade from Memory",
+        "Deluge",
+        "Claws of Wirewood",
+        "Thunder of Hooves",
+        "Invigorating Falls",
+        "Tremble",
+        "Skyshroud Blessing",
+        "Improvised Armor",
+        "Shield of Duty and Reason",
+        "Patriarch's Desire",
+        "Aboshan's Desire",
+        "Exoskeletal Armor",
+        "Clutch of Undeath",
+        "Pygmy Kavu",
+        "Honorable Scout",
+        "Aven Fogbringer",
+        "Hunting Drake",
+        "Cephalid Scout",
+        "Limestone Golem"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Battlewise Aven",
+        "Metamorphic Wurm",
+        "Mire Kavu",
+        "Nantuko Blightcutter",
+        "Boneshard Slasher",
+        "Vexing Beetle",
+        "Cloudreach Cavalry",
+        "Minotaur Tactician",
+        "Otarian Juggernaut",
+        "Dragonstalker",
+        "Vile Deacon",
+        "Bog Gnarr",
+        "Glade Gnarr",
+        "Kurgadon",
+        "Wretched Anurid",
+        "Aven Trooper",
+        "Fledgling Imp",
+        "Frenetic Ogre",
+        "Pulsating Illusion",
+        "Balshan Griffin",
+        "Centaur Veteran",
+        "Coastal Drake",
+        "Dogged Hunter",
+        "Aven Archer"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-08",
+      "names": [
+        "Stone Kavu",
+        "Kavu Glider",
+        "Caldera Kavu",
+        "Chainflinger",
+        "Cabal Torturer",
+        "Ashen Firebeast",
+        "Stern Judge",
+        "Krosan Constrictor",
+        "Grassland Crusader",
+        "Elvish Pathcutter",
+        "Barbarian Lunatic",
+        "Mournful Zombie",
+        "Disciple of Kangee",
+        "Aurora Griffin",
+        "Tundra Kavu",
+        "Kavu Recluse",
+        "Amugaba",
+        "Mirror Wall",
+        "Pardic Lancer",
+        "Enslaved Dwarf",
+        "Liberated Dwarf",
+        "Savage Gorilla"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Hobble",
+        "Insolence",
+        "Sleeping Potion",
+        "Dwarven Patrol",
+        "Penumbra Kavu",
+        "Death's-Head Buzzard",
+        "Cephalid Aristocrat",
+        "Cabal Trainee",
+        "Goretusk Firebeast",
+        "Spellgorger Barbarian",
+        "Shaleskin Bruiser",
+        "Spitfire Handler",
+        "Phyrexian Bloodstock",
+        "Elvish Guidance",
+        "Sea's Claim",
+        "Venomous Vines",
+        "Unified Strike",
+        "Temporary Insanity",
+        "Threaten",
+        "Earsplitting Rats"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Mogg Jailer",
+        "Morgue Toad",
+        "Escape Routes",
+        "Magnigoth Treefolk",
+        "Dominaria's Judgment",
+        "Samite Elder",
+        "Resilient Wanderer",
+        "Trained Pronghorn",
+        "Tribal Golem",
+        "Earthblighter",
+        "Goblin Turncoat",
+        "Dripping Dead",
+        "Grotesque Hybrid",
+        "Cephalid Pathmage",
+        "Kamahl's Sledge",
+        "Crashing Centaur",
+        "Krosan Wayfarer",
+        "Crackling Club",
+        "Death Mutation",
+        "Llawan, Cephalid Empress",
+        "Radiant Kavu"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Jaded Response",
+        "Mask of Intolerance",
+        "Yavimaya's Embrace",
+        "Filthy Cur",
+        "Still Life",
+        "Vivify",
+        "Major Teroh",
+        "Aven Warcraft",
+        "Centaur Rootcaster",
+        "Funeral Pyre",
+        "Nantuko Tracer",
+        "Aphetto Vulture",
+        "Feeding Frenzy",
+        "Ixidor's Will",
+        "Embermage Goblin",
+        "Uncontrolled Infestation",
+        "Hydromorph Guardian",
+        "Hydromorph Gull",
+        "Petravark",
+        "Slithery Stalker",
+        "Screams of the Damned",
+        "Harvester Druid"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Fleeting Aven",
+        "Stoic Champion",
+        "Warped Researcher",
+        "Diversionary Tactics",
+        "Spurred Wolverine",
+        "Crookclaw Elder",
+        "Airdrop Condor",
+        "Bloodfire Infusion",
+        "Druid's Call",
+        "One with Nature",
+        "Extra Arms",
+        "Treacherous Werewolf",
+        "Haunted Angel",
+        "Wormfang Newt",
+        "Wormfang Turtle",
+        "Heroic Defiance",
+        "Meteor Crater",
+        "Testament of Faith",
+        "Dreamwinder",
+        "Militant Monk"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Everglove Courier",
+        "Flamestick Courier",
+        "Frightshroud Courier",
+        "Ghosthelm Courier",
+        "Pearlspear Courier",
+        "Rummaging Wizard",
+        "Fever Charm",
+        "Misery Charm",
+        "Vitality Charm",
+        "Keldon Mantle",
+        "Floating Shield",
+        "Tattoo Ward",
+        "Steamclaw",
+        "Zombie Cannibal",
+        "Cursed Monstrosity",
+        "Barbarian Outcast",
+        "Longhorn Firebeast",
+        "Prowling Pangolin",
+        "Stag Beetle",
+        "Savage Firecat"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Planeswalker's Favor",
+        "Planeswalker's Fury",
+        "Planeswalker's Mirth",
+        "Cease-Fire",
+        "Aven Windreader",
+        "Aven Fateshaper",
+        "Balshan Beguiler",
+        "Bamboozle",
+        "Cabal Inquisitor",
+        "Cabal Surgeon",
+        "Zombie Assassin",
+        "Twigwalker",
+        "Circular Logic",
+        "Wave of Indifference",
+        "Wheel and Deal",
+        "Piper's Melody",
+        "Wormfang Drake",
+        "Tarnished Citadel",
+        "Masked Gorgon",
+        "Thoughtbound Primoc"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Serene Sunset"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Dead Ringers",
+        "Tahngarth's Glare",
+        "Vodalian Mystic",
+        "Spiritualize",
+        "Graceful Antelope",
+        "Crazed Firecat",
+        "Reborn Hero",
+        "Zombie Trailblazer",
+        "Wormfang Crab",
+        "Wormfang Behemoth",
+        "Wormfang Manta",
+        "Cabal Slaver",
+        "Goblin Machinist",
+        "Kaboom!",
+        "Shieldmage Elder",
+        "Celestial Gatekeeper"
+      ]
+    },
+    {
+      "provider": "Scryfall collection API",
+      "retrieved_at": "2026-12-09",
+      "names": [
+        "Turf Wound",
+        "Mana Maze",
+        "Cornered Market",
+        "Territorial Dispute",
+        "Rock Jockey",
+        "Keldon Twilight",
+        "Natural Emergence",
+        "Surprise Deployment",
+        "Pardic Miner",
+        "Mad Dog",
+        "Aura Graft",
+        "Sandstone Deadfall",
+        "Steam Vines",
+        "Circular Logic",
+        "Infectious Rage",
+        "Planar Chaos",
+        "Complicate",
+        "Tidal Control",
+        "Mangara's Equity"
+      ]
+    }
+  ]
 }

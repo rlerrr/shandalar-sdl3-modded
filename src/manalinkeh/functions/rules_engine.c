@@ -1186,8 +1186,10 @@ static int activate_cards_in_hand(int player, int card, event_t event)
       int result = fn(player, selected, EVENT_ACTIVATE_FROM_HAND);
       if (!result)
         goto activate_failed;
-      if (result == 2)
+      if (result == 2){
+        dispatch_xtrigger2(player, XTRIGGER_CYCLING, "A card was cycled.", 1, player, iid);
         activate_astral_slide();
+      }
       if (cards_data[iid].cc[2] == 16)
         get_card_instance(player, selected)->info_slot = 1;
       hand->number_of_targets = 0;
@@ -3221,6 +3223,8 @@ int check_card_for_rules_engine(int card){
 			result |= REF_LEYLINES;
 		}
 	// Traps
+		if( cards_data[card].id == CARD_ID_MANA_MAZE || cards_data[card].id == CARD_ID_ROCK_JOCKEY
+		  || cards_data[card].id == CARD_ID_KELDON_TWILIGHT ){ result |= REF_TRAP_CONDITIONS; }
 		if( cards_data[card].cc[2] == 13 || cards_data[card].id == CARD_ID_BATTERING_WURM || cards_data[card].id == CARD_ID_BLOODSCALE_PROWLER || cards_data[card].id == CARD_ID_GHOR_CLAN_SAVAGE || cards_data[card].id == CARD_ID_RABBLE_ROUSER || 
 			(cards_data[card].id != CARD_ID_MINDBREAK_TRAP && cards_data[card].id != CARD_ID_RUNEFLARE_TRAP && has_subtype_by_id(-1, cards_data[card].id, SUBTYPE_TRAP)) ||
 			cards_data[card].id == CARD_ID_SEARING_BLAZE ||

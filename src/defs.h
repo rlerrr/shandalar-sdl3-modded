@@ -297,6 +297,7 @@ typedef enum
 	EVENT_THIS_SPELL_CAST = 25600,
 	/* Synchronous query: affected card is a pending spell; active grants OR 1. */
 	EVENT_CHECK_COUNTER_IMMUNITY = 0x6600,
+	EVENT_CAN_PLAY_LAND = 0x6700, // Global permission query: affected card is the proposed land; nonzero forbids it.
 } event_t;
 
 /* Trigger conditions */
@@ -385,6 +386,7 @@ typedef enum
 	XTRIGGER_REPLACE_MILL_CARDS = 16778496,
 	XTRIGGER_M1_M1_COUNTERS = 16780544,
 	XTRIGGER_REPLACE_ETB = 16780800,
+	XTRIGGER_CYCLING = 0x1008d00, // A player cycled a card; trigger_cause is its original iid.
 } xtrigger_t;
 
 /* Triggers, unlike events, are relatively computationally expensive.  Triggers that are rarely handled, particularly ones from things that would get dispatched
@@ -1727,6 +1729,8 @@ typedef enum
 
 	/* Additional October 2022 engine selectors. */
 	TRAP_TOKENS_CREATED = 518,
+	TRAP_LAST_SPELL_COLOR = 0x207, // Always recorded, including before Mana Maze enters.
+	TRAP_ACTUAL_LAND_PLAYS = 0x208, // Actual land plays, excluding lands put onto the battlefield.
 	TRAP_SPELL_COUNT = 769,
 	TRAP_NONCREATURES_PLAYED = 1032,
 	TRAP_PROWL_PIRATE = 1034,
@@ -1835,7 +1839,7 @@ typedef enum
 	SF_EXILE_ON_RESOLUTION = 1 << 20, // Misplaced; only permanents should have these flags, since they overlap the targets array
 	SF_FLASHBACK = 1 << 21,
 	SF_MANA_PRODUCER_DISABLED_FOR_AI = 1 << 22,
-	SF_MOVE_AURA_LEGAL_TARGET = 1 << 23,
+	SF_MOVE_AURA_LEGAL_TARGET = 1 << 23, // The destination is targeted; otherwise movement ignores shroud, but still checks protection.
 	SF_MOVE_AURA_SAME_CONTROLLER = 1 << 24,
 	SF_CORRECTLY_RESOLVED = 1 << 25,
 	SF_PHASED_OUT = 1 << 26,
@@ -3548,7 +3552,7 @@ struct card_ext_t
   uint8_t treasure_mana_spent_to_cast;
   inst_stored_iid_t inst_stored_iids[12];
   CardFromWhere cardfromwhere;
-  int16_t turn_etb;
+  int16_t turn_etb; // Turn last entered or changed controller, even if haste removes summoning sickness.
   int8_t became_player;
   uint8_t became_card;
   int8_t base_power;

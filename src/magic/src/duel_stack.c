@@ -20,6 +20,9 @@
 #include "manalinkeh/inspired_trigger.h"
 #include "manalinkeh/blocked_trigger.h"
 
+extern void manalinkeh_increase_trap_condition(int player, int trap, int amount);
+extern void manalinkeh_discard_card(int player, int card);
+
 int duel_stack_resolution_depth;
 
 // FUNCTION: MAGIC 0x0043e18b
@@ -30,6 +33,10 @@ int draw_card_for_player(int player);
 // FUNCTION: SHANDALAR 0x0040a4b8
 int discard_card_from_hand(int player, int card)
 {
+  if (global_cards_data[PLAYER_CARD_INSTANCE(player, card).internal_card_id].cc[2] == 11){
+    manalinkeh_discard_card(player, card);
+    return 0;
+  }
   dispatch_event_to_single_card(player, card, EVENT_DISCARD, 1 - player, -1);
   move_card_to_graveyard(player, card);
   PLAYER_CARD_INSTANCE(player, card).internal_card_id = -1;
@@ -47,6 +54,7 @@ int discard_card_from_hand(int player, int card)
 int resolve_cast_card(int player, int card)
 {
   int force_special_mode;
+  const int is_land_play = (global_cards_data[PLAYER_CARD_INSTANCE(player, card).internal_card_id].type & TYPE_LAND) != 0;
 
   force_special_mode = 0;
   if (g_current_action_event_code == 0xd3)
@@ -74,6 +82,8 @@ int resolve_cast_card(int player, int card)
         {
           g_duel_state_00791418 = 0;
         }
+        if (is_land_play)
+          manalinkeh_increase_trap_condition(player, TRAP_ACTUAL_LAND_PLAYS, 1);
         return 1;
       }
     }
@@ -119,6 +129,9 @@ int put_card_on_stack(int player, int card, int mode)
     sprintf(trace_text, "%d: Player #%d is casting %s(%d).\n", trace_counter, player, global_cards_data[PLAYER_CARD_INSTANCE(player, card).internal_card_id].name, card);
     append_to_trace_txt(trace_text);
   }
+
+  if ((card_data->type & TYPE_LAND) && dispatch_event(player, card, EVENT_CAN_PLAY_LAND))
+    return 0;
 
   if (!can_pay_card_mana_cost(player, player, card))
   {
@@ -705,6 +718,7 @@ int activate(int who_activates, int player, int card)
       if (was_tapped == 0 && (instance->state & STATE_TAPPED) != 0)
       {
         dispatch_event(player, card, EVENT_TAP_CARD);
+        dispatch_event(player, card, EVENT_TAPPED_TO_PLAY_ABILITY);
       }
       else
       {

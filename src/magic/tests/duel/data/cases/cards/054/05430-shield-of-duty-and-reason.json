@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "card": "Shield of Duty and Reason",
+  "csvid": 5430,
+  "cases": [
+    {
+      "name": "ShieldofDutyandReason_ProtectionColorsAndRemoval",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Shield of Duty and Reason",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "host",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "green",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Unsummon",
+          "ref": "blue",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "host",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "blue",
+          "other": "host",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "blue",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "ShieldofDutyandReason_ProtectionColorsAndRemoval__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Shield of Duty and Reason",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "host",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "green",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Unsummon",
+          "ref": "blue",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "red",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "choose_target",
+          "ref": "host",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "host",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "blue",
+          "other": "host",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "red",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "source"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "green",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "blue",
+          "other": "host",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

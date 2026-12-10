@@ -1,5 +1,20 @@
 #include "manalink.h"
 
+static int dripping_dead_destroy_after_combat_damage(int player, int card, event_t event){
+	if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) && reason_for_trigger_controller == player ){
+		if( event == EVENT_TRIGGER ){ event_result |= RESOLVE_TRIGGER_MANDATORY; }
+		if( event == EVENT_RESOLVE_TRIGGER ){
+			card_instance_t *instance = get_card_instance(player, card);
+			if( in_play(instance->damage_target_player, instance->damage_target_card) ){
+				kill_card(instance->damage_target_player, instance->damage_target_card, KILL_BURY);
+			}
+			kill_card(player, card, KILL_REMOVE);
+		}
+	}
+	return 0;
+}
+
+
 // Functions
 
 static int provoke_impl(int src_player, int src_card, int player, int card, event_t event)
@@ -329,6 +344,49 @@ int card_canopy_crawler(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
 }
 
+int card_celestial_gatekeeper(int player, int card, event_t event){
+	/* CARD_ID_CELESTIAL_GATEKEEPER	6348
+	Celestial Gatekeeper	{3}{W}{W}
+	Creature — Bird Cleric
+	Flying
+	When this creature dies, exile it, then return up to two target Bird and/or Cleric permanent cards from your graveyard to the battlefield. */
+
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_PERMANENT, "Select up to two Bird or Cleric permanent cards.");
+		test.subtype = SUBTYPE_BIRD;
+		test.sub2 = SUBTYPE_CLERIC;
+		test.subtype_flag = F2_MULTISUBTYPE;
+		card_instance_t *instance = get_card_instance(player, card);
+		int count = select_multiple_cards_from_graveyard_source(player, player, 0, AI_MAX_VALUE, &test, 2, &instance->targets[0]);
+		exile_from_owners_graveyard(player, card);
+		for( int i = 0; i < count; ++i ){
+			int selected = validate_target_from_grave_source(player, card, player, i);
+			if( selected >= 0 ){ reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT); }
+		}
+	}
+	return 0;
+}
+
+int card_cephalid_pathmage(int player, int card, event_t event){
+	/* CARD_ID_CEPHALID_PATHMAGE	6349
+	Cephalid Pathmage	{2}{U}
+	Creature — Octopus Wizard
+	This creature can't be blocked.
+	{T}, Sacrifice this creature: Target creature can't be blocked this turn. */
+
+	unblockable(player, card, event);
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 0, 0, 0, SP_KEYWORD_UNBLOCKABLE);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
+}
+
 int card_chromeshell_crab(int player, int card, event_t event){
 	/* CARD_ID_CHROMESHELL_CRAB	6350
 	Chromeshell Crab	|4|U
@@ -398,6 +456,20 @@ int card_clickslither(int player, int card, event_t event){
 	}
 
 	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, 0, MANACOST0, 0, NULL, NULL, 0, &test, 0);
+}
+
+int card_cloudreach_cavalry(int player, int card, event_t event){
+	/* CARD_ID_CLOUDREACH_CAVALRY	6352
+	Cloudreach Cavalry	{1}{W}
+	Creature — Human Soldier
+	As long as you control a Bird, this creature gets +2/+2 and has flying. */
+	if( !in_play(player, card) || is_humiliated(player, card, AL_STATIC) ){ return 0; }
+	if( event != EVENT_POWER && event != EVENT_TOUGHNESS && event != EVENT_ABILITIES ){ return 0; }
+
+	if( count_subtype(player, TYPE_CREATURE, SUBTYPE_BIRD) > 0 ){
+		modify_pt_and_abilities(player, card, event, 2, 2, KEYWORD_FLYING);
+	}
+	return 0;
 }
 
 int card_corpse_harvester(int player, int card, event_t event){
@@ -485,6 +557,44 @@ int crypt_sliver_shared_ability(int player, int card, event_t event){
 												MANACOST0, 0, &td2, "Select target Sliver to regenerate.");
 	}
 
+	return 0;
+}
+
+int card_crookclaw_elder(int player, int card, event_t event){
+	/* CARD_ID_CROOKCLAW_ELDER	6356
+	Crookclaw Elder	{5}{U}
+	Creature — Bird Wizard
+	Flying
+	Tap two untapped Birds you control: Draw a card.
+	Tap two untapped Wizards you control: Target creature gains flying until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	if( event == EVENT_CAN_ACTIVATE && !can_use_activated_abilities(player, card) ){ return 0; }
+	target_definition_t bird, wizard, td;
+	base_target_definition(player, card, &bird, TYPE_CREATURE);
+	bird.allowed_controller = bird.preferred_controller = player;
+	bird.illegal_state = TARGET_STATE_TAPPED;
+	bird.illegal_abilities = 0;
+	bird.required_subtype = SUBTYPE_BIRD;
+	wizard = bird;
+	wizard.required_subtype = SUBTYPE_WIZARD;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	int choice = DIALOG(player, card, event, DLG_RANDOM,
+		"Draw a card", target_available(player, card, &bird) >= 2, 1,
+		"Grant flying", target_available(player, card, &wizard) >= 2 && can_target(&td), 1);
+	if( event == EVENT_CAN_ACTIVATE ){ return choice; }
+	if( event == EVENT_ACTIVATE && choice ){
+		return generic_activated_ability_with_tapsubtype_as_cost(player, card, event, choice == 1 ? 0 : GAA_CAN_TARGET,
+			MANACOST0, 0, choice == 1 ? NULL : &td, "TARGET_CREATURE", choice == 1 ? &bird : &wizard, 2);
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( choice == 1 ){ draw_cards(player, 1); }
+		if( choice == 2 && valid_target(&td) ){
+			pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 0, 0, KEYWORD_FLYING, 0);
+		}
+	}
 	return 0;
 }
 
@@ -691,6 +801,42 @@ int card_drinker_of_sorrow(int player, int card, event_t event){
 	return 0;
 }
 
+int card_dripping_dead(int player, int card, event_t event){
+	/* CARD_ID_DRIPPING_DEAD	6369
+	Dripping Dead	{4}{B}{B}
+	Creature — Zombie
+	This creature can't block.
+	Whenever this creature deals combat damage to a creature, destroy that creature. It can't be regenerated. */
+
+	card_instance_t *damage = combat_damage_being_dealt(event);
+	if( damage && damage->damage_source_player == player && damage->damage_source_card == card
+		&& damage->damage_target_card >= 0 && is_what(damage->damage_target_player, damage->damage_target_card, TYPE_CREATURE)
+		&& !is_humiliated(player, card, AL_TRIG) ){
+		create_targetted_legacy_effect(player, card, &dripping_dead_destroy_after_combat_damage, damage->damage_target_player, damage->damage_target_card);
+	}
+	if( !is_humiliated(player, card, AL_STATIC) ){ cannot_block(player, card, event); }
+	return 0;
+}
+
+int card_earthblighter(int player, int card, event_t event){
+	/* CARD_ID_EARTHBLIGHTER	6370
+	Earthblighter	{1}{B}
+	Creature — Human Cleric
+	{2}{B}, {T}, Sacrifice a Goblin: Destroy target land. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_LAND);
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_PERMANENT, "Select a Goblin to sacrifice.");
+	test.subtype = SUBTYPE_GOBLIN;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+	}
+	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XB(2, 1), 0, &td, "TARGET_LAND", 0, &test, 0);
+}
+
 int card_echo_tracer(int player, int card, event_t event){
 	/* CARD_ID_ECHO_TRACER	6371
 	Echo Tracer	|2|U
@@ -786,6 +932,22 @@ int card_feral_throwback(int player, int card, event_t event){
 	provoke(player, card, event);
 
 	return 0;
+}
+
+int card_flamewave_invoker(int player, int card, event_t event){
+	/* CARD_ID_FLAMEWAVE_INVOKER	6377
+	Flamewave Invoker	{2}{R}
+	Creature — Goblin Mutant
+	{7}{R}: This creature deals 5 damage to target player or planeswalker. */
+
+	if( ! IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		damage_target0(player, card, 5);
+	}
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XR(7, 1), 0, &td, "TARGET_PLAYER_OR_PLANESWALKER");
 }
 
 int card_frenetic_raptor(int player, int card, event_t event){
@@ -920,6 +1082,19 @@ int card_ghastly_remains(int player, int card, event_t event){
 
 // glowrider --> thorn_of_amethyst
 
+int card_glintwing_invoker(int player, int card, event_t event){
+	/* CARD_ID_GLINTWING_INVOKER	6385
+	Glintwing Invoker	{4}{U}
+	Creature — Human Wizard Mutant
+	{7}{U}: This creature gets +3/+3 and gains flying until end of turn. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 3, 3, KEYWORD_FLYING, 0);
+	}
+	return generic_activated_ability(player, card, event, 0, MANACOST_XU(7, 1), 0, NULL, NULL);
+}
+
 int card_goblin_clearcutter(int player, int card, event_t event){
 	/* CARD_ID_GOBLIN_CLEARCUTTER	6389
 	Goblin Clearcutter	|3|R
@@ -994,6 +1169,23 @@ int card_goblin_lookout(int player, int card, event_t event){
 	}
 
 	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL, 0, &test, 0);
+}
+
+int card_goblin_turncoat(int player, int card, event_t event){
+	/* CARD_ID_GOBLIN_TURNCOAT	6395
+	Goblin Turncoat	{1}{B}
+	Creature — Goblin Mercenary
+	Sacrifice a Goblin: Regenerate this creature. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_PERMANENT, "Select a Goblin to sacrifice.");
+	test.subtype = SUBTYPE_GOBLIN;
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		regenerate_or_shield(player, instance->parent_card, instance->parent_controller, instance->parent_card);
+	}
+	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_REGENERATION, MANACOST0, 0, NULL, NULL, 0, &test, 0);
 }
 
 int card_graveborn_muse(int player, int card, event_t event){
@@ -1893,6 +2085,45 @@ int card_spectral_sliver(int player, int card, event_t event){
 	return sliver_with_shared_shade_ability(player, card, event, 1, 1, 0, 0);
 }
 
+int card_starlight_invoker(int player, int card, event_t event){
+	/* CARD_ID_STARLIGHT_INVOKER	6444
+	Starlight Invoker	{1}{W}
+	Creature — Human Cleric Mutant
+	{7}{W}: You gain 5 life. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		gain_life(player, 5);
+	}
+	return generic_activated_ability(player, card, event, 0, MANACOST_XW(7, 1), 0, NULL, NULL);
+}
+
+int card_stoic_champion(int player, int card, event_t event){
+	/* CARD_ID_STOIC_CHAMPION	6445
+	Stoic Champion	{W}{W}
+	Creature — Human Soldier
+	Whenever a player cycles a card, this creature gets +2/+2 until end of turn. */
+
+	if( xtrigger_condition() == XTRIGGER_CYCLING && affect_me(player, card) && reason_for_trigger_controller == player
+		&& in_play(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+		if( event == EVENT_TRIGGER ){ event_result |= RESOLVE_TRIGGER_MANDATORY; }
+		if( event == EVENT_RESOLVE_TRIGGER ){ pump_until_eot(player, card, player, card, 2, 2); }
+	}
+	return 0;
+}
+
+int card_stonewood_invoker(int player, int card, event_t event){
+	/* CARD_ID_STONEWOOD_INVOKER	6446
+	Stonewood Invoker	{1}{G}
+	Creature — Elf Mutant
+	{7}{G}: This creature gets +5/+5 until end of turn. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 5, 5);
+	}
+	return generic_activated_ability(player, card, event, 0, MANACOST_XG(7, 1), 0, NULL, NULL);
+}
+
 int card_synapse_sliver(int player, int card, event_t event){
 	/*
 	Synapse Sliver |4|U
@@ -2037,6 +2268,35 @@ int card_tribal_forcemage(int player, int card, event_t event){
 	return morph(player, card, event, MANACOST_XG(1, 1));
 }
 
+int card_vexing_beetle(int player, int card, event_t event){
+	/* CARD_ID_VEXING_BEETLE	6455
+	Vexing Beetle	{4}{G}
+	Creature — Insect
+	This spell can't be countered.
+	This creature gets +3/+3 as long as no opponent controls a creature. */
+
+	cannot_be_countered(player, card, event);
+	if( !in_play(player, card) || is_humiliated(player, card, AL_STATIC) ){ return 0; }
+	if( event != EVENT_POWER && event != EVENT_TOUGHNESS ){ return 0; }
+	if( count_subtype(1-player, TYPE_CREATURE, -1) == 0 ){
+		modify_pt_and_abilities(player, card, event, 3, 3, 0);
+	}
+	return 0;
+}
+
+int card_vile_deacon(int player, int card, event_t event){
+	/* CARD_ID_VILE_DEACON	6456
+	Vile Deacon	{2}{B}{B}
+	Creature — Human Cleric
+	Whenever this creature attacks, it gets +X/+X until end of turn, where X is the number of Clerics on the battlefield. */
+
+	if( declare_attackers_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY, player, card) ){
+		int amount = count_subtype(ANYBODY, TYPE_CREATURE, SUBTYPE_CLERIC);
+		pump_until_eot(player, card, player, card, amount, amount);
+	}
+	return 0;
+}
+
 int card_voidmage_apprentice(int player, int card, event_t event)
 {
 	/* CARD_ID_VOIDMAGE_APPRENTICE	6457
@@ -2171,6 +2431,20 @@ int card_ward_sliver(int player, int card, event_t event){
 }
 
 // windborn muse --> propaganda
+
+int card_warped_researcher(int player, int card, event_t event){
+	/* CARD_ID_WARPED_RESEARCHER	6462
+	Warped Researcher	{4}{U}
+	Creature — Human Wizard Mutant
+	Whenever a player cycles a card, this creature gains flying and shroud until end of turn. (It can't be the target of spells or abilities.) */
+
+	if( xtrigger_condition() == XTRIGGER_CYCLING && affect_me(player, card) && reason_for_trigger_controller == player
+		&& in_play(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+		if( event == EVENT_TRIGGER ){ event_result |= RESOLVE_TRIGGER_MANDATORY; }
+		if( event == EVENT_RESOLVE_TRIGGER ){ pump_ability_until_eot(player, card, player, card, 0, 0, KEYWORD_FLYING | KEYWORD_SHROUD, 0); }
+	}
+	return 0;
+}
 
 int card_wirewood_channeler(int player, int card, event_t event){
 	/* CARD_ID_WIREWOOD_CHANNELER	6468

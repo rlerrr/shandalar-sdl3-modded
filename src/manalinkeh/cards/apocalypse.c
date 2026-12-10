@@ -1,5 +1,18 @@
 #include "manalink.h"
 
+static int mystic_spell_color_effect(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	int p = instance->targets[0].player, c = instance->targets[0].card;
+	card_instance_t *spell = get_card_instance(p, c);
+	if( spell->timestamp != instance->targets[1].card || in_hand(p, c) ){
+		if( event == EVENT_STATIC_EFFECTS ){ kill_card(player, card, KILL_EXILE); }
+		return 0;
+	}
+	if( event == EVENT_SET_COLOR && affect_me(p, c) ){ event_result = instance->targets[1].player; }
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_EXILE); }
+	return 0;
+}
+
 // Functions
 
 int recruiting(int player, int card, int subtype, int cards_to_look){
@@ -471,6 +484,38 @@ int card_bloodfire_dwarf(int player, int card, event_t event){
 	return 0;
 }
 
+int card_bloodfire_infusion(int player, int card, event_t event){
+	/* CARD_ID_BLOODFIRE_INFUSION	5337
+	Bloodfire Infusion	{2}{R}
+	Enchantment — Aura
+	Enchant creature you control
+	{R}, Sacrifice enchanted creature: This Aura deals damage equal to the sacrificed creature's power to each creature. */
+
+	card_instance_t *instance = get_card_instance(player, card);
+	if( IS_GAA_EVENT(event) ){
+		if( event == EVENT_CAN_ACTIVATE ){
+			int p = instance->damage_target_player, c = instance->damage_target_card;
+			return p == player && c >= 0 && in_play(p, c) && can_sacrifice_this_as_cost(p, c)
+				&& generic_activated_ability(player, card, event, 0, MANACOST_R(1), 0, NULL, NULL);
+		}
+		if( event == EVENT_ACTIVATE ){
+			generic_activated_ability(player, card, event, 0, MANACOST_R(1), 0, NULL, NULL);
+			if( spell_fizzled != 1 ){
+				instance->info_slot = get_power(instance->damage_target_player, instance->damage_target_card);
+				kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
+			}
+		}
+		if( event == EVENT_RESOLVE_ACTIVATION ){
+			new_damage_all(player, instance->parent_card, ANYBODY, instance->info_slot, NDA_ALL_CREATURES, NULL);
+		}
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.allowed_controller = td.preferred_controller = player;
+	return targeted_aura(player, card, event, &td, "TARGET_CREATURE");
+}
+
 int card_bloodfire_kavu(int player, int card, event_t event){
 	/* CARD_ID_BLOODFIRE_KAVU	5338
 	Bloodfire Kavu	|2|R|R
@@ -487,6 +532,22 @@ int card_bloodfire_kavu(int player, int card, event_t event){
 		new_damage_all(player, card, ANYBODY, 2, 0, &this_test);
 	}
 
+	return 0;
+}
+
+int card_bog_gnarr(int player, int card, event_t event){
+	/* CARD_ID_BOG_GNARR	5339
+	Bog Gnarr	{4}{G}
+	Creature — Beast
+	Whenever a player casts a black spell, this creature gets +2/+2 until end of turn. */
+
+	if( !is_humiliated(player, card, AL_TRIG) ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_ANY);
+		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+		sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, &test, player, card);
+		if( event == EVENT_SP_ABILITY ){ pump_until_eot(player, card, player, card, 2, 2); }
+	}
 	return 0;
 }
 
@@ -651,6 +712,268 @@ int card_ceta_sanctuary(int player, int card, event_t event){
 	}
 
 	return global_enchantment(player, card, event);
+}
+
+int card_coastal_drake(int player, int card, event_t event){
+	/* CARD_ID_COASTAL_DRAKE	5347
+	Coastal Drake	{2}{U}
+	Creature — Drake
+	Flying
+	{1}{U}, {T}: Return target Kavu to its owner's hand. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_subtype = SUBTYPE_KAVU;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		bounce_permanent(instance->targets[0].player, instance->targets[0].card);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_XU(1, 1), 0, &td, "TARGET_CREATURE");
+}
+
+int card_dead_ringers(int player, int card, event_t event){
+	/* CARD_ID_DEAD_RINGERS	5350
+	Dead Ringers	{4}{B}
+	Sorcery
+	Destroy two target nonblack creatures unless either one is a color the other isn't. They can't be regenerated. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	if( event == EVENT_RESOLVE_SPELL ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( validate_target(player, card, &td, 0) && validate_target(player, card, &td, 1)
+			&& (get_color(instance->targets[0].player, instance->targets[0].card) & COLOR_TEST_ANY_COLORED)
+				== (get_color(instance->targets[1].player, instance->targets[1].card) & COLOR_TEST_ANY_COLORED) ){
+			for( int i = 0; i < 2; ++i ){ kill_card(instance->targets[i].player, instance->targets[i].card, KILL_BURY); }
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_NONBLACK_CREATURE", 2, NULL);
+}
+
+int card_death_mutation(int player, int card, event_t event){
+	/* CARD_ID_DEATH_MUTATION	5351
+	Death Mutation	{6}{B}{G}
+	Sorcery
+	Destroy target nonblack creature. It can't be regenerated. Create X 1/1 green Saproling creature tokens, where X is that creature's mana value. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			int amount = get_cmc(instance->targets[0].player, instance->targets[0].card);
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
+			generate_tokens_by_id(player, card, CARD_ID_SAPROLING, amount);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_NONBLACK_CREATURE", 1, NULL);
+}
+
+int card_diversionary_tactics(int player, int card, event_t event){
+	/* CARD_ID_DIVERSIONARY_TACTICS	5357
+	Diversionary Tactics	{3}{W}
+	Enchantment
+	Tap two untapped creatures you control: Tap target creature. */
+
+	if( !IS_GAA_EVENT(event) ){ return global_enchantment(player, card, event); }
+	target_definition_t cost;
+	base_target_definition(player, card, &cost, TYPE_CREATURE);
+	cost.allowed_controller = cost.preferred_controller = player;
+	cost.illegal_state = TARGET_STATE_TAPPED;
+	cost.illegal_abilities = 0;
+
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		tap_card(instance->targets[0].player, instance->targets[0].card);
+	}
+	return generic_activated_ability_with_tapsubtype_as_cost(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE", &cost, 2);
+}
+
+int card_dwarven_patrol(int player, int card, event_t event){
+	/* CARD_ID_DWARVEN_PATROL	5362
+	Dwarven Patrol	{2}{R}
+	Creature — Dwarf
+	This creature doesn't untap during your untap step.
+	Whenever you cast a nonred spell, untap this creature. */
+
+	if( !is_humiliated(player, card, AL_STATIC) ){ does_not_untap(player, card, event); }
+	test_definition_t test;
+	default_test_definition(&test, TYPE_ANY);
+	test.color = get_sleighted_color_test(player, card, COLOR_TEST_RED);
+	test.color_flag = DOESNT_MATCH;
+	if( new_specific_spell_played(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, &test) ){
+		untap_card(player, card);
+	}
+	return 0;
+}
+
+int card_glade_gnarr(int player, int card, event_t event){
+	/* CARD_ID_GLADE_GNARR	5376
+	Glade Gnarr	{5}{G}
+	Creature — Beast
+	Whenever a player casts a blue spell, this creature gets +2/+2 until end of turn. */
+
+	if( !is_humiliated(player, card, AL_TRIG) ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_ANY);
+		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLUE);
+		sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, &test, player, card);
+		if( event == EVENT_SP_ABILITY ){ pump_until_eot(player, card, player, card, 2, 2); }
+	}
+	return 0;
+}
+
+int card_haunted_angel(int player, int card, event_t event){
+	/* CARD_ID_HAUNTED_ANGEL	5382
+	Haunted Angel	{2}{W}
+	Creature — Angel
+	Flying
+	When this creature dies, exile it and each other player creates a 3/3 black Angel creature token with flying. */
+
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		exile_from_owners_graveyard(player, card);
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_ANGEL, &token);
+		token.t_player = 1-player;
+		token.pow = token.tou = 3;
+		token.color_forced = COLOR_TEST_BLACK;
+		token.key_plus = KEYWORD_FLYING;
+		generate_token(&token);
+	}
+	return 0;
+}
+
+int card_jaded_response(int player, int card, event_t event){
+	/* CARD_ID_JADED_RESPONSE	5387
+	Jaded Response	{1}{U}
+	Instant
+	Counter target spell if it shares a color with a creature you control. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( counterspell_validate(player, card, NULL, 0) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			int colors = get_color(instance->targets[0].player, instance->targets[0].card);
+			for( int c = 0; c < active_cards_count[player]; ++c ){
+				if( in_play(player, c) && is_what(player, c, TYPE_CREATURE) && (get_color(player, c) & colors) ){
+					real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
+					break;
+				}
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
+	}
+	return counterspell(player, card, event, NULL, 0);
+}
+
+int card_kavu_glider(int player, int card, event_t event){
+	/* CARD_ID_KAVU_GLIDER	5390
+	Kavu Glider	{2}{R}
+	Creature — Kavu
+	{W}: This creature gets +0/+1 until end of turn.
+	{U}: This creature gains flying until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	if( event == EVENT_CAN_ACTIVATE && !can_use_activated_abilities(player, card) ){ return 0; }
+	int choice = DIALOG(player, card, event, DLG_RANDOM,
+		"Toughness +1", 1, 1, DLG_MANA(MANACOST_W(1)),
+		"Flying", 1, 1, DLG_MANA(MANACOST_U(1)));
+	if( event == EVENT_CAN_ACTIVATE ){ return choice; }
+	if( event == EVENT_RESOLVE_ACTIVATION && choice ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->parent_controller, instance->parent_card, 0, choice == 1, choice == 2 ? KEYWORD_FLYING : 0, 0);
+	}
+	return 0;
+}
+
+int card_last_caress(int player, int card, event_t event){
+	/* CARD_ID_LAST_CARESS	5393
+	Last Caress	{2}{B}
+	Sorcery
+	Target player loses 1 life and you gain 1 life.
+	Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.preferred_controller = 1-player;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			lose_life(instance->targets[0].player, 1);
+			gain_life(player, 1);
+			draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
+}
+
+int card_mask_of_intolerance(int player, int card, event_t event){
+	/* CARD_ID_MASK_OF_INTOLERANCE	5400
+	Mask of Intolerance	{2}
+	Artifact
+	At the beginning of each player's upkeep, if there are four or more basic land types among lands that player controls, this artifact deals 3 damage to that player. */
+
+	if( count_domain(current_turn, card) >= 4 ){
+		upkeep_trigger_ability(player, card, event, ANYBODY);
+	}
+	if( event == EVENT_UPKEEP_TRIGGER_ABILITY && count_domain(current_turn, card) >= 4 ){
+		damage_player(current_turn, 3, player, card);
+	}
+	return basic_spell(player, card, event);
+}
+
+int card_minotaur_tactician(int player, int card, event_t event){
+	/* CARD_ID_MINOTAUR_TACTICIAN	5403
+	Minotaur Tactician	{3}{R}
+	Creature — Minotaur
+	Haste
+	This creature gets +1/+1 as long as you control a white creature.
+	This creature gets +1/+1 as long as you control a blue creature. */
+
+	haste(player, card, event);
+	if( !in_play(player, card) || is_humiliated(player, card, AL_STATIC) ){ return 0; }
+	if( event != EVENT_POWER && event != EVENT_TOUGHNESS ){ return 0; }
+	int amount = 0;
+	int colors = 0;
+	for( int c = 0; c < active_cards_count[player]; ++c ){
+		if( in_play(player, c) && is_what(player, c, TYPE_CREATURE) ){ colors |= get_color(player, c); }
+	}
+	if( colors & get_sleighted_color_test(player, card, COLOR_TEST_WHITE) ){ ++amount; }
+	if( colors & get_sleighted_color_test(player, card, COLOR_TEST_BLUE) ){ ++amount; }
+	modify_pt_and_abilities(player, card, event, amount, amount, 0);
+	return 0;
+}
+
+int card_mournful_zombie(int player, int card, event_t event){
+	/* CARD_ID_MOURNFUL_ZOMBIE	5404
+	Mournful Zombie	{2}{B}
+	Creature — Zombie
+	{W}, {T}: Target player gains 1 life. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.preferred_controller = player;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		gain_life(instance->targets[0].player, 1);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_W(1), 0, &td, "TARGET_PLAYER");
 }
 
 int card_order_chaos(int player, int card, event_t event){
@@ -2046,6 +2369,22 @@ int card_penumbra_bobcat(int player, int card, event_t event){
 	return 0;
 }
 
+int card_penumbra_kavu(int player, int card, event_t event){
+	/* CARD_ID_PENUMBRA_KAVU	5414
+	Penumbra Kavu	{4}{G}
+	Creature — Kavu
+	When this creature dies, create a 3/3 black Kavu creature token. */
+
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		token_generation_t token;
+		default_token_definition(player, card, CARD_ID_KAVU, &token);
+		token.pow = token.tou = 3;
+		token.color_forced = COLOR_TEST_BLACK;
+		generate_token(&token);
+	}
+	return 0;
+}
+
 int card_penumbra_wurm(int player, int card, event_t event){
 	/* Penumbra Wurm	|5|G|G
 	 * Creature - Wurm 6/6
@@ -2243,6 +2582,22 @@ int card_putrid_warrior(int player, int card, event_t event){
 	return 0;
 }
 
+int card_quagmire_druid(int player, int card, event_t event){
+	/* CARD_ID_QUAGMIRE_DRUID	5423
+	Quagmire Druid	{2}{B}
+	Creature — Zombie Druid
+	{G}, {T}, Sacrifice a creature: Destroy target enchantment. */
+
+	if( ! IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_ENCHANTMENT);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_CREATURE | GAA_CAN_TARGET, MANACOST_G(1), 0, &td, "TARGET_ENCHANTMENT");
+}
+
 int card_quicksilver_dagger(int player, int card, event_t event){
 	/* Quicksilver Dagger	|1|U|R	0x2008bd5
 	 * Enchantment - Aura
@@ -2367,6 +2722,33 @@ int card_rakavolver(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_savage_gorilla(int player, int card, event_t event){
+	/* CARD_ID_SAVAGE_GORILLA	5429
+	Savage Gorilla	{4}{G}
+	Creature — Ape
+	{U}{B}, {T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn. Draw a card. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, -3, -3);
+		draw_cards(player, 1);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST_BU(1, 1), 0, &td, "TARGET_CREATURE");
+}
+
+int card_shield_of_duty_and_reason(int player, int card, event_t event){
+	/* CARD_ID_SHIELD_OF_DUTY_AND_REASON	5430
+	Shield of Duty and Reason	{W}
+	Enchantment — Aura
+	Enchant creature
+	Enchanted creature has protection from green and from blue. */
+
+	return generic_aura(player, card, event, player, 0, 0, get_sleighted_protection(player, card, KEYWORD_PROT_GREEN) | get_sleighted_protection(player, card, KEYWORD_PROT_BLUE), 0, 0, 0, 0);
 }
 
 int card_soul_link(int player, int card, event_t event){
@@ -2783,6 +3165,28 @@ int card_symbiotic_deployment(int player, int card, event_t event){
 	return 0;
 }
 
+int card_tahngarth_s_glare(int player, int card, event_t event){
+	/* CARD_ID_TAHNGARTHS_GLARE	5444
+	Tahngarth's Glare	{R}
+	Sorcery
+	Look at the top three cards of target opponent's library, then put them back in any order. That player looks at the top three cards of your library, then puts them back in any order. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, 0);
+	td.zone = TARGET_ZONE_PLAYERS;
+	td.allowed_controller = 1-player;
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			int opponent = get_card_instance(player, card)->targets[0].player;
+			rearrange_top_x(opponent, player, 3);
+			rearrange_top_x(player, opponent, 3);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_OPPONENT", 1, NULL);
+}
+
 int card_temporal_spring(int player, int card, event_t event){
 	/* CARD_ID_TEMPORAL_SPRING	5445
 	Temporal Spring	|1|G|U
@@ -2818,6 +3222,23 @@ int card_tidal_courier( int player, int card, event_t event){
 	return generic_shade(player, card, event, 0, MANACOST_XU(3, 1), 0, 0, KEYWORD_FLYING, 0);
 }
 
+int card_tranquil_path(int player, int card, event_t event){
+	/* CARD_ID_TRANQUIL_PATH	5447
+	Tranquil Path	{4}{G}
+	Sorcery
+	Destroy all enchantments.
+	Draw a card. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		test_definition_t test;
+		default_test_definition(&test, TYPE_ENCHANTMENT);
+		new_manipulate_all(player, card, ANYBODY, &test, KILL_DESTROY);
+		draw_cards(player, 1);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
 int card_urborg_uprising(int player, int card, event_t event){
   /* Urborg Uprising	|4|B
    * Sorcery
@@ -2835,6 +3256,32 @@ int card_urborg_uprising(int player, int card, event_t event){
 	  kill_card(player, card, KILL_DESTROY);
 	}
   return rval;
+}
+
+int card_vodalian_mystic(int player, int card, event_t event){
+	/* CARD_ID_VODALIAN_MYSTIC	5452
+	Vodalian Mystic	{1}{U}
+	Creature — Merfolk Wizard
+	{T}: Target instant or sorcery spell becomes the color of your choice. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	counterspell_target_definition(player, card, &td, TYPE_INSTANT | TYPE_SORCERY | TYPE_INTERRUPT);
+	if( event == EVENT_RESOLVE_ACTIVATION && counterspell_validate(player, card, &td, 0) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int color = choose_a_color(player, get_deck_color(player, 1-player));
+		int p = instance->targets[0].player, c = instance->targets[0].card;
+		/* Stack objects need an unattached effect; battlefield attachment
+		 * cleanup would discard it before the spell resolves. */
+		int legacy = create_legacy_effect(player, instance->parent_card, mystic_spell_color_effect);
+		card_instance_t *effect = get_card_instance(player, legacy);
+		effect->targets[0] = instance->targets[0];
+		effect->targets[1].player = color_to_color_test(color);
+		effect->targets[1].card = get_card_instance(p, c)->timestamp;
+		get_card_instance(p, c)->regen_status |= KEYWORD_RECALC_SET_COLOR;
+		get_color(p, c);
+	}
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SPELL_ON_STACK, MANACOST0, 0, &td, NULL);
 }
 
 int card_whirlpool_rider(int player, int card, event_t event){
@@ -2964,4 +3411,17 @@ int card_wild_research(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+int card_yavimaya_s_embrace(int player, int card, event_t event){
+	/* CARD_ID_YAVIMAYAS_EMBRACE	5458
+	Yavimaya's Embrace	{5}{G}{U}{U}
+	Enchantment — Aura
+	Enchant creature
+	You control enchanted creature.
+	Enchanted creature gets +2/+2 and has trample. */
+
+	pump_ability_t pump;
+	default_pump_ability_definition(player, card, &pump, 2, 2, KEYWORD_TRAMPLE, 0);
+	pump_attached(player, card, event, &pump);
+	return card_control_magic(player, card, event);
 }

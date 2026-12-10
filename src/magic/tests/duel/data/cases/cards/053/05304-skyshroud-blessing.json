@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "card": "Skyshroud Blessing",
+  "csvid": 5304,
+  "cases": [
+    {
+      "name": "SkyshroudBlessing_ShroudAndExpiration",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Skyshroud Blessing",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "own",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mountain",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw",
+          "player": 0,
+          "zone": "library"
+        },
+        {
+          "name": "Stone Rain",
+          "ref": "probe",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 2
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5304
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SkyshroudBlessing_EmptyBoardStillDraws",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Skyshroud Blessing",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw",
+          "player": 0,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5304
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SkyshroudBlessing_ShroudAndExpiration__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Skyshroud Blessing",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "own",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Mountain",
+          "ref": "enemy",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Forest",
+          "ref": "draw",
+          "player": 1,
+          "zone": "library"
+        },
+        {
+          "name": "Stone Rain",
+          "ref": "probe",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "hand",
+          "value": 2
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 5304
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SkyshroudBlessing_LaterLandIsTargetable",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Skyshroud Blessing",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Island",
+          "ref": "later",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Stone Rain",
+          "ref": "probe",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Plains",
+          "ref": "draw",
+          "player": 0,
+          "zone": "library"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 0
+        },
+        {
+          "op": "play_land",
+          "ref": "later",
+          "value": 1
+        },
+        {
+          "op": "can_cast",
+          "ref": "probe",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "land",
+          "property": "in_play",
+          "value": 1
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

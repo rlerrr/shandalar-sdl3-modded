@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "card": "Blatant Thievery",
+  "csvid": 6068,
+  "cases": [
+    {
+      "name": "BlatantThievery_PermanentControl",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Blatant Thievery",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "zone": "battlefield",
+          "player": 1
+        },
+        {
+          "name": "Forest",
+          "ref": "other",
+          "zone": "battlefield",
+          "player": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 1,
+          "index": 106,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 1,
+          "value": 0,
+          "index": 106,
+          "zone": "battlefield"
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "assert_zone_multiplicity",
+          "player": 0,
+          "value": 1,
+          "index": 106,
+          "zone": "battlefield"
+        },
+        {
+          "op": "assert_card",
+          "ref": "other",
+          "property": "in_play",
+          "value": 1
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "BlatantThievery_LostTarget",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Blatant Thievery",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "zone": "battlefield",
+          "player": 1
+        },
+        {
+          "name": "Forest",
+          "ref": "other",
+          "zone": "battlefield",
+          "player": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_target",
+          "ref": "target",
+          "player": -1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "destroy",
+          "ref": "target"
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 106
+        },
+        {
+          "op": "assert_card",
+          "ref": "other",
+          "property": "in_play",
+          "value": 1
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "BlatantThievery_NoOpposingPermanent",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Blatant Thievery",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Forest",
+          "ref": "own",
+          "zone": "battlefield",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_cast",
+          "ref": "source",
+          "value": 0
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

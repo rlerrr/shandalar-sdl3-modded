@@ -4560,6 +4560,7 @@ int true_get_updated_casting_cost(int player, int card, int iid, event_t event, 
 
 						// Spells your opponents cast cost more/cost less/can't be played
 						case CARD_ID_ALHAMMARRET_HIGH_ARBITER:
+						case CARD_ID_LLAWAN_CEPHALID_EMPRESS:
 						case CARD_ID_DRAGONLORD_DROMOKA:
 						case CARD_ID_VOID_WINNOWER:
 						case CARD_ID_BRISELA_VOICE_OF_NIGHTMARES:
@@ -4590,6 +4591,8 @@ int true_get_updated_casting_cost(int player, int card, int iid, event_t event, 
 							// intentionally fall through
 
 						// Spells anybody casts cost more/cost less/can't be played.  See above for usage.
+						case CARD_ID_CORNERED_MARKET:
+						case CARD_ID_MANA_MAZE:
 						case CARD_ID_FEROZS_BAN:
 						case CARD_ID_IRINI_SENGIR:
 						{
@@ -11656,6 +11659,7 @@ int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
   card_instance_t *target_instance;
   int result;
   kill_t kill_mode;
+  bool source_duration_ended = false;
 
   instance = get_card_instance(player, card);
   if (instance->targets[3].player & PAUE_END_IF_TARGET_CHANGES_CONTROL)
@@ -11669,6 +11673,22 @@ int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
       if (event == EVENT_STATIC_EFFECTS || event == EVENT_CARDCONTROLLED || event == EVENT_CLEANUP)
         kill_card(player, card, KILL_EXILE);
       return 0;
+    }
+  }
+  flags = instance->targets[3].player;
+  if (flags & (PAUE_END_IF_SOURCE_UNTAP | PAUE_END_IF_SOURCE_LEAVES_PLAY))
+  {
+    /* These durations end immediately, including during characteristic queries.
+     * Latch expiry so reusing or retapping the source slot cannot renew it. */
+    source_duration_ended = instance->targets[9].card == -2 ||
+        !in_play(instance->targets[6].player, instance->targets[6].card) ||
+        ((flags & PAUE_END_IF_SOURCE_UNTAP) &&
+         !is_tapped(instance->targets[6].player, instance->targets[6].card));
+    if (source_duration_ended)
+    {
+      instance->targets[9].card = -2;
+      if (event == EVENT_POWER || event == EVENT_TOUGHNESS || event == EVENT_ABILITIES)
+        return 0;
     }
   }
   flags = instance->targets[1].player;
@@ -11834,7 +11854,7 @@ int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
         instance->targets[7].player = result - 1;
     }
   }
-  remove_effect = timed_out;
+  remove_effect = timed_out || source_duration_ended;
   if ((flags & 0x40) != 0)
   {
     result = end_of_combat_trigger(player, card, event, 2);
@@ -15370,6 +15390,7 @@ int generic_activated_ability_with_tapsubtype_as_cost(int player, int card, even
 	if( event == EVENT_ACTIVATE ){
 		card_instance_t *instance = get_card_instance(player, card);
 		int to_tap[req_tap];
+		int num_selected = 0;
 		int i;
 		for(i=0; i<req_tap; i++){
 			char buffer[500];
@@ -15385,6 +15406,7 @@ int generic_activated_ability_with_tapsubtype_as_cost(int player, int card, even
 						req_tap);
 			if( new_pick_target(td_subtype, buffer, 9, 1 | GS_LITERAL_PROMPT) ){
 				to_tap[i] = instance->targets[9].card;
+				++num_selected;
 				state_untargettable(player, to_tap[i], 1);
 
 			}
@@ -15392,7 +15414,7 @@ int generic_activated_ability_with_tapsubtype_as_cost(int player, int card, even
 				break;
 			}
 		}
-		for(i=0; i<instance->number_of_targets; i++){
+		for(i=0; i<num_selected; i++){
 			state_untargettable(player, to_tap[i], 0);
 		}
 		instance->number_of_targets = 0;

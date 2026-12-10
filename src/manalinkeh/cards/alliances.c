@@ -1,5 +1,38 @@
 #include "manalink.h"
 
+static int tidal_control_activation(int player, int card, event_t event){
+ target_definition_t td;
+ counterspell_target_definition(player, card, &td, 0);
+ td.required_color = COLOR_TEST_RED | COLOR_TEST_GREEN;
+ if( event == EVENT_CAN_ACTIVATE ){
+  return can_use_activated_abilities(player, card) && (can_pay_life(player, 2) || has_mana(player, COLOR_COLORLESS, 2))
+   && counterspell(player, card, EVENT_CAN_CAST, &td, 0);
+ }
+ if( event == EVENT_ACTIVATE ){
+  int choice = DIALOG(player, card, event, DLG_NO_STORAGE,
+   "Pay 2 life", can_pay_life(player, 2), 1, "Pay 2 mana", has_mana(player, COLOR_COLORLESS, 2), 1);
+  if( !choice ){ spell_fizzled = 1; return 0; }
+  if( choice == 1 ){ lose_life(player, 2); } else{ charge_mana(player, COLOR_COLORLESS, 2); }
+  if( spell_fizzled != 1 ){ counterspell(player, card, EVENT_CAST_SPELL, &td, 0); }
+ }
+ if( event == EVENT_RESOLVE_ACTIVATION && counterspell_validate(player, card, &td, 0) ){
+  card_instance_t *instance = get_card_instance(player, card);
+  real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
+ }
+ return 0;
+}
+
+static int tidal_control_opponent(int player, int card, event_t event){
+ card_instance_t *instance = get_card_instance(player, card);
+ int p = instance->damage_source_player, c = instance->damage_source_card;
+ if( !in_play(p, c) || get_card_instance(p, c)->timestamp != instance->targets[10].card || is_humiliated(p, c, AL_NM_NL_ACT) ){
+  if( event == EVENT_STATIC_EFFECTS ){ kill_card(player, card, KILL_EXILE); }
+  if( event != EVENT_RESOLVE_ACTIVATION ){ return 0; }
+ }
+ return tidal_control_activation(player, card, event);
+}
+
+
 static void al_lands(int player, int card, event_t event, int subtype, int untapped)
 {
 	if (event == EVENT_CAST_SPELL && affect_me(player, card) && IS_AI(player) && !(is_humiliated(player, card, AL_TRIG)) )
@@ -5375,11 +5408,29 @@ int card_sworn_defender(int player, int card, event_t event){
 	return 0;
 }
 
-/* CARD_ID_TIDAL_CONTROL	2370
-Tidal Control	|1|U|U
-Enchantment
-Cumulative upkeep |2 (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
-Pay 2 life or |2: Counter target |Sred or |Sgreen spell. Any player may activate this ability. */
+int card_tidal_control(int player, int card, event_t event){
+	/* CARD_ID_TIDAL_CONTROL	2370
+	Tidal Control	{1}{U}{U}
+	Enchantment
+	Cumulative upkeep {2} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)
+	Pay 2 life or {2}: Counter target red or green spell. Any player may activate this ability. */
+
+ cumulative_upkeep(player, card, event, MANACOST_X(2));
+ if( event == EVENT_STATIC_EFFECTS && in_play(player, card) ){
+  int found = 0;
+  for( int c = 0; c < active_cards_count[1-player]; ++c ){
+   card_instance_t *e = in_play(1-player, c);
+   if( e && e->info_slot_fn == tidal_control_opponent && e->damage_source_player == player
+     && e->damage_source_card == card && e->targets[10].card == get_card_instance(player, card)->timestamp ){ found = 1; break; }
+  }
+  if( !found ){
+   int legacy = create_legacy_activate_for_opponent(player, card, tidal_control_opponent, -1, -1);
+   get_card_instance(1-player, legacy)->targets[10].card = get_card_instance(player, card)->timestamp;
+  }
+ }
+ if( IS_GAA_EVENT(event) ){ return tidal_control_activation(player, card, event); }
+ return global_enchantment(player, card, event);
+}
 
 int card_undergrowth(int player, int card, event_t event){
 	/* CARD_ID_UNDERGROWTH	2372

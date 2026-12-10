@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "card": "Dominaria's Judgment",
+  "csvid": 5220,
+  "cases": [
+    {
+      "name": "DominariasJudgment_ProtectionPlains",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Plains",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swords to Plowshares",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_ProtectionIsland",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Island",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Unsummon",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_ProtectionSwamp",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Swamp",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Terror",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_ProtectionMountain",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Mountain",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_ProtectionForest",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Forest",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Giant Growth",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_NoOwnBasicTypes",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Mountain",
+          "ref": "enemyland",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_LaterCreatureDoesNotGainProtection",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Mountain",
+          "ref": "land",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 0,
+          "zone": "hand"
+        },
+        {
+          "name": "Lightning Bolt",
+          "ref": "spell",
+          "player": 1,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "cast",
+          "ref": "target",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "DominariasJudgment_ProtectionPlains__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Dominaria's Judgment",
+          "ref": "source",
+          "player": 1,
+          "zone": "hand"
+        },
+        {
+          "name": "Plains",
+          "ref": "land",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "target",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Wall of Ice",
+          "ref": "other",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Grizzly Bears",
+          "ref": "enemy",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swords to Plowshares",
+          "ref": "spell",
+          "player": 0,
+          "zone": "hand"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "other",
+          "value": 0
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "enemy",
+          "value": 1
+        },
+        {
+          "op": "cleanup"
+        },
+        {
+          "op": "can_target_creature",
+          "ref": "spell",
+          "other": "target",
+          "value": 1
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

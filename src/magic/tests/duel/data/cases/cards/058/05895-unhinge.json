@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "card": "Unhinge",
+  "csvid": 5895,
+  "cases": [
+    {
+      "name": "Unhinge_DiscardAndDraw",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Unhinge",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "zone": "library",
+          "player": 0
+        },
+        {
+          "name": "Forest",
+          "ref": "discard",
+          "zone": "hand",
+          "player": 1
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 1,
+          "value": 9
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 0,
+          "value": 8
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "hand",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 1
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5895
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "Unhinge_EmptyHandStillDraws",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Unhinge",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "zone": "library",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 1
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "hand",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 1,
+          "zone": "graveyard",
+          "value": 0
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5895
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "Unhinge_TargetSelf",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Unhinge",
+          "ref": "source",
+          "zone": "hand",
+          "player": 0
+        },
+        {
+          "name": "Island",
+          "ref": "draw",
+          "zone": "library",
+          "player": 0
+        },
+        {
+          "name": "Forest",
+          "ref": "discard",
+          "zone": "hand",
+          "player": 0
+        }
+      ],
+      "steps": [
+        {
+          "op": "choose_player",
+          "player": -1,
+          "value": 0
+        },
+        {
+          "op": "cast",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 1,
+          "value": 9
+        },
+        {
+          "op": "assert_mana",
+          "player": 0,
+          "color": 0,
+          "value": 8
+        },
+        {
+          "op": "choose_zone_card",
+          "player": 0,
+          "value": 91
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_zone",
+          "player": 0,
+          "zone": "hand",
+          "value": 1
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 5895
+        },
+        {
+          "op": "assert_zone_contains",
+          "player": 0,
+          "zone": "graveyard",
+          "value": 91
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

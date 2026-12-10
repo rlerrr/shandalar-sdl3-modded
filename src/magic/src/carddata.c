@@ -2,6 +2,7 @@
  * Magic.exe SHA256: 0170f02b1c381a20a97ca0c12e99c8d338453ce4edbfc99148e726d565bee0de
  * Cards.dat SHA256: 437dc637a6fd47c096c1ad5af86484fefbc27e03b4a8d42bd4fb43f4bb8ef885
  * Corrections SHA256: 71045f0addd3145ff3d5d50d561d2aae49e336381077670669bef320e70b5a87
+ * Null handlers SHA256: 16bdede041488229150cd7847554610fe056750ce6263a29bf8de6172ea06633
  */
 #include "cards.h"
 #include "carddata_generated.h"
@@ -31,6 +32,7 @@ extern int manalinkeh_card_abomination_of_gudul(int, int, event_t);
 extern int manalinkeh_card_abomination_of_llanowar(int, int, event_t);
 extern int manalinkeh_card_aboroth(int, int, event_t);
 extern int manalinkeh_card_aboshan_cephalid_emperor(int, int, event_t);
+extern int manalinkeh_card_aboshan_s_desire(int, int, event_t);
 extern int manalinkeh_card_abrade(int, int, event_t);
 extern int manalinkeh_card_abrupt_decay(int, int, event_t);
 extern int manalinkeh_card_absolute_grace(int, int, event_t);
@@ -70,6 +72,7 @@ extern int manalinkeh_card_academy_rector(int, int, event_t);
 extern int manalinkeh_card_academy_researchers(int, int, event_t);
 extern int manalinkeh_card_academy_rider(int, int, event_t);
 extern int manalinkeh_card_academy_ruins(int, int, event_t);
+extern int manalinkeh_card_accelerated_mutation(int, int, event_t);
 extern int manalinkeh_card_access_tunnel(int, int, event_t);
 extern int manalinkeh_card_acclaimed_contender(int, int, event_t);
 extern int manalinkeh_card_accomplished_alchemist(int, int, event_t);
@@ -185,6 +188,7 @@ extern int manalinkeh_card_aetherwind_basker(int, int, event_t);
 extern int manalinkeh_card_aetherworks_marvel(int, int, event_t);
 extern int manalinkeh_card_aeve_progenitor_ooze(int, int, event_t);
 extern int manalinkeh_card_affa_guard_hound(int, int, event_t);
+extern int manalinkeh_card_afflict(int, int, event_t);
 extern int manalinkeh_card_afiya_grove(int, int, event_t);
 extern int manalinkeh_card_afterlife(int, int, event_t);
 extern int manalinkeh_card_aftershock(int, int, event_t);
@@ -224,6 +228,7 @@ extern int manalinkeh_card_air_bladder(int, int, event_t);
 extern int manalinkeh_card_air_servant(int, int, event_t);
 extern int manalinkeh_card_airborne_aid(int, int, event_t);
 extern int manalinkeh_card_airdrop_aeronauts(int, int, event_t);
+extern int manalinkeh_card_airdrop_condor(int, int, event_t);
 extern int manalinkeh_card_aisling_leprechaun(int, int, event_t);
 extern int manalinkeh_card_ajani_adversary_of_tyrants(int, int, event_t);
 extern int manalinkeh_card_ajani_adversary_of_tyrants_emblem(int, int, event_t);
@@ -321,6 +326,7 @@ extern int manalinkeh_card_alms_beast(int, int, event_t);
 extern int manalinkeh_card_alms_of_the_vein(int, int, event_t);
 extern int manalinkeh_card_alpha_autority(int, int, event_t);
 extern int manalinkeh_card_alpha_brawl(int, int, event_t);
+extern int manalinkeh_card_alpha_kavu(int, int, event_t);
 extern int manalinkeh_card_alpha_status(int, int, event_t);
 extern int manalinkeh_card_alseid_of_lifes_bounty(int, int, event_t);
 extern int manalinkeh_card_altac_bloodseeker(int, int, event_t);
@@ -354,6 +360,7 @@ extern int manalinkeh_card_amphin_pathmage(int, int, event_t);
 extern int manalinkeh_card_ampryn_tactician(int, int, event_t);
 extern int manalinkeh_card_amrou_kithkin(int, int, event_t);
 extern int manalinkeh_card_amrou_seekers(int, int, event_t);
+extern int manalinkeh_card_amugaba(int, int, event_t);
 extern int manalinkeh_card_amulet_of_kroog(int, int, event_t);
 extern int manalinkeh_card_amulet_of_quoz(int, int, event_t);
 extern int manalinkeh_card_amulet_of_unmaking(int, int, event_t);
@@ -495,6 +502,7 @@ extern int manalinkeh_card_aphetto_alchemist(int, int, event_t);
 extern int manalinkeh_card_aphetto_dredging(int, int, event_t);
 extern int manalinkeh_card_aphetto_exterminator(int, int, event_t);
 extern int manalinkeh_card_aphetto_grifter(int, int, event_t);
+extern int manalinkeh_card_aphetto_vulture(int, int, event_t);
 extern int manalinkeh_card_apocalypse(int, int, event_t);
 extern int manalinkeh_card_apocalypse_chime(int, int, event_t);
 extern int manalinkeh_card_apocalypse_hydra(int, int, event_t);
@@ -707,6 +715,7 @@ extern int manalinkeh_card_ash_barrens(int, int, event_t);
 extern int manalinkeh_card_ash_zealot(int, int, event_t);
 extern int manalinkeh_card_ashcloud_phoenix(int, int, event_t);
 extern int manalinkeh_card_ashcoat_bear(int, int, event_t);
+extern int manalinkeh_card_ashen_firebeast(int, int, event_t);
 extern int manalinkeh_card_ashen_ghoul(int, int, event_t);
 extern int manalinkeh_card_ashen_powder(int, int, event_t);
 extern int manalinkeh_card_ashen_rider(int, int, event_t);
@@ -787,11 +796,13 @@ extern int manalinkeh_card_augury_owl(int, int, event_t);
 extern int manalinkeh_card_augusta_dean_of_order(int, int, event_t);
 extern int manalinkeh_card_aunties_hovel(int, int, event_t);
 extern int manalinkeh_card_aunties_snitch(int, int, event_t);
+extern int manalinkeh_card_aura_blast(int, int, event_t);
 extern int manalinkeh_card_aura_extraction(int, int, event_t);
 extern int manalinkeh_card_aura_finesse(int, int, event_t);
 extern int manalinkeh_card_aura_flux(int, int, event_t);
 extern int manalinkeh_card_aura_fracture(int, int, event_t);
 extern int manalinkeh_card_aura_gnarlid(int, int, event_t);
+extern int manalinkeh_card_aura_graft(int, int, event_t);
 extern int manalinkeh_card_aura_mutation(int, int, event_t);
 extern int manalinkeh_card_aura_of_silence(int, int, event_t);
 extern int manalinkeh_card_aura_shards(int, int, event_t);
@@ -816,6 +827,7 @@ extern int manalinkeh_card_auriok_survivors(int, int, event_t);
 extern int manalinkeh_card_auriok_transfixer(int, int, event_t);
 extern int manalinkeh_card_auriok_windwalker(int, int, event_t);
 extern int manalinkeh_card_aurochs_herd(int, int, event_t);
+extern int manalinkeh_card_aurora_griffin(int, int, event_t);
 extern int manalinkeh_card_aurora_of_emrakul(int, int, event_t);
 extern int manalinkeh_card_auspicious_ancestor(int, int, event_t);
 extern int manalinkeh_card_austere_command(int, int, event_t);
@@ -861,10 +873,13 @@ extern int manalinkeh_card_avatar_prodigal_sorcerer(int, int, event_t);
 extern int manalinkeh_card_avatar_reaper_king(int, int, event_t);
 extern int manalinkeh_card_avatar_royal_assassin(int, int, event_t);
 extern int manalinkeh_card_avatar_serra_angel(int, int, event_t);
+extern int manalinkeh_card_aven_archer(int, int, event_t);
 extern int manalinkeh_card_aven_brigadier(int, int, event_t);
+extern int manalinkeh_card_aven_fateshaper(int, int, event_t);
 extern int manalinkeh_card_aven_fisher(int, int, event_t);
 extern int manalinkeh_card_aven_fleetwing(int, int, event_t);
 extern int manalinkeh_card_aven_flock(int, int, event_t);
+extern int manalinkeh_card_aven_fogbringer(int, int, event_t);
 extern int manalinkeh_card_aven_initiate(int, int, event_t);
 extern int manalinkeh_card_aven_mindcensor(int, int, event_t);
 extern int manalinkeh_card_aven_riftwatcher(int, int, event_t);
@@ -872,8 +887,11 @@ extern int manalinkeh_card_aven_shrine(int, int, event_t);
 extern int manalinkeh_card_aven_sunstriker(int, int, event_t);
 extern int manalinkeh_card_aven_surveyor(int, int, event_t);
 extern int manalinkeh_card_aven_tactician(int, int, event_t);
+extern int manalinkeh_card_aven_trooper(int, int, event_t);
+extern int manalinkeh_card_aven_warcraft(int, int, event_t);
 extern int manalinkeh_card_aven_warhawk(int, int, event_t);
 extern int manalinkeh_card_aven_wind_guide(int, int, event_t);
+extern int manalinkeh_card_aven_windreader(int, int, event_t);
 extern int manalinkeh_card_avenger_en_dal(int, int, event_t);
 extern int manalinkeh_card_avenger_of_zendikar(int, int, event_t);
 extern int manalinkeh_card_avenging_angel(int, int, event_t);
@@ -970,9 +988,12 @@ extern int manalinkeh_card_baloth_cage_trap(int, int, event_t);
 extern int manalinkeh_card_baloth_null(int, int, event_t);
 extern int manalinkeh_card_baloth_pup(int, int, event_t);
 extern int manalinkeh_card_baloth_woodcrasher(int, int, event_t);
+extern int manalinkeh_card_balshan_beguiler(int, int, event_t);
+extern int manalinkeh_card_balshan_griffin(int, int, event_t);
 extern int manalinkeh_card_balthor_the_defiled(int, int, event_t);
 extern int manalinkeh_card_balthor_the_stout(int, int, event_t);
 extern int manalinkeh_card_balustrade_spy(int, int, event_t);
+extern int manalinkeh_card_bamboozle(int, int, event_t);
 extern int manalinkeh_card_bandage(int, int, event_t);
 extern int manalinkeh_card_bane_alley_broker(int, int, event_t);
 extern int manalinkeh_card_bane_of_bala_ged(int, int, event_t);
@@ -1000,6 +1021,8 @@ extern int manalinkeh_card_bar_the_door(int, int, event_t);
 extern int manalinkeh_card_baral_chief_of_compliance(int, int, event_t);
 extern int manalinkeh_card_barals_expertise(int, int, event_t);
 extern int manalinkeh_card_barbarian_guides(int, int, event_t);
+extern int manalinkeh_card_barbarian_lunatic(int, int, event_t);
+extern int manalinkeh_card_barbarian_outcast(int, int, event_t);
 extern int manalinkeh_card_barbarian_ring(int, int, event_t);
 extern int manalinkeh_card_barbed_back_wurm(int, int, event_t);
 extern int manalinkeh_card_barbed_battlegear(int, int, event_t);
@@ -1082,6 +1105,7 @@ extern int manalinkeh_card_battlegrace_angel(int, int, event_t);
 extern int manalinkeh_card_battleground_geist(int, int, event_t);
 extern int manalinkeh_card_battletide_alchemist(int, int, event_t);
 extern int manalinkeh_card_battlewand_oak(int, int, event_t);
+extern int manalinkeh_card_battlewise_aven(int, int, event_t);
 extern int manalinkeh_card_battlewise_hoplite(int, int, event_t);
 extern int manalinkeh_card_battlewise_valor(int, int, event_t);
 extern int manalinkeh_card_batwing_brume(int, int, event_t);
@@ -1247,6 +1271,7 @@ extern int manalinkeh_card_blaster_mage(int, int, event_t);
 extern int manalinkeh_card_blastfire_bolt(int, int, event_t);
 extern int manalinkeh_card_blasting_station(int, int, event_t);
 extern int manalinkeh_card_blastoderm(int, int, event_t);
+extern int manalinkeh_card_blatant_thievery(int, int, event_t);
 extern int manalinkeh_card_blaze(int, int, event_t);
 extern int manalinkeh_card_blaze_commando(int, int, event_t);
 extern int manalinkeh_card_blazing_archon(int, int, event_t);
@@ -1359,6 +1384,7 @@ extern int manalinkeh_card_bloodcrazed_neonate(int, int, event_t);
 extern int manalinkeh_card_bloodfire_colossus(int, int, event_t);
 extern int manalinkeh_card_bloodfire_dwarf(int, int, event_t);
 extern int manalinkeh_card_bloodfire_enforcer(int, int, event_t);
+extern int manalinkeh_card_bloodfire_infusion(int, int, event_t);
 extern int manalinkeh_card_bloodfire_kavu(int, int, event_t);
 extern int manalinkeh_card_bloodfire_mentor(int, int, event_t);
 extern int manalinkeh_card_bloodforged_battle_axe(int, int, event_t);
@@ -1416,6 +1442,7 @@ extern int manalinkeh_card_body_snatcher(int, int, event_t);
 extern int manalinkeh_card_bog_down(int, int, event_t);
 extern int manalinkeh_card_bog_elemental(int, int, event_t);
 extern int manalinkeh_card_bog_glider(int, int, event_t);
+extern int manalinkeh_card_bog_gnarr(int, int, event_t);
 extern int manalinkeh_card_bog_humbugs(int, int, event_t);
 extern int manalinkeh_card_bog_initiate(int, int, event_t);
 extern int manalinkeh_card_bog_rats(int, int, event_t);
@@ -1468,6 +1495,7 @@ extern int manalinkeh_card_bonecrusher_giant(int, int, event_t);
 extern int manalinkeh_card_bonehoard(int, int, event_t);
 extern int manalinkeh_card_boneknitter(int, int, event_t);
 extern int manalinkeh_card_bonescythe_sliver(int, int, event_t);
+extern int manalinkeh_card_boneshard_slasher(int, int, event_t);
 extern int manalinkeh_card_bonesplitter(int, int, event_t);
 extern int manalinkeh_card_bonesplitter_sliver(int, int, event_t);
 extern int manalinkeh_card_bonfire_of_the_damned(int, int, event_t);
@@ -1732,14 +1760,19 @@ extern int manalinkeh_card_cabal_archon(int, int, event_t);
 extern int manalinkeh_card_cabal_coffers(int, int, event_t);
 extern int manalinkeh_card_cabal_conditioning(int, int, event_t);
 extern int manalinkeh_card_cabal_initiate(int, int, event_t);
+extern int manalinkeh_card_cabal_inquisitor(int, int, event_t);
 extern int manalinkeh_card_cabal_interrogator(int, int, event_t);
 extern int manalinkeh_card_cabal_patriarch(int, int, event_t);
 extern int manalinkeh_card_cabal_pit(int, int, event_t);
 extern int manalinkeh_card_cabal_ritual(int, int, event_t);
 extern int manalinkeh_card_cabal_shrine(int, int, event_t);
+extern int manalinkeh_card_cabal_slaver(int, int, event_t);
 extern int manalinkeh_card_cabal_stronghold(int, int, event_t);
+extern int manalinkeh_card_cabal_surgeon(int, int, event_t);
 extern int manalinkeh_card_cabal_therapist(int, int, event_t);
 extern int manalinkeh_card_cabal_therapy(int, int, event_t);
+extern int manalinkeh_card_cabal_torturer(int, int, event_t);
+extern int manalinkeh_card_cabal_trainee(int, int, event_t);
 extern int manalinkeh_card_cache_riders(int, int, event_t);
 extern int manalinkeh_card_cached_defenses(int, int, event_t);
 extern int manalinkeh_card_cackling_counterpart(int, int, event_t);
@@ -1753,6 +1786,7 @@ extern int manalinkeh_card_calciderm(int, int, event_t);
 extern int manalinkeh_card_calcite_snapper(int, int, event_t);
 extern int manalinkeh_card_calculated_dismissal(int, int, event_t);
 extern int manalinkeh_card_caldera_hellion(int, int, event_t);
+extern int manalinkeh_card_caldera_kavu(int, int, event_t);
 extern int manalinkeh_card_calibrated_blast(int, int, event_t);
 extern int manalinkeh_card_calix_destinys_hand(int, int, event_t);
 extern int manalinkeh_card_call_for_unity(int, int, event_t);
@@ -1930,6 +1964,7 @@ extern int manalinkeh_card_cavern_harpy(int, int, event_t);
 extern int manalinkeh_card_cavern_lampad(int, int, event_t);
 extern int manalinkeh_card_cavern_of_souls(int, int, event_t);
 extern int manalinkeh_card_caverns_of_despair(int, int, event_t);
+extern int manalinkeh_card_cease_fire(int, int, event_t);
 extern int manalinkeh_card_celestial_ancient(int, int, event_t);
 extern int manalinkeh_card_celestial_archon(int, int, event_t);
 extern int manalinkeh_card_celestial_colonnade(int, int, event_t);
@@ -1939,6 +1974,7 @@ extern int manalinkeh_card_celestial_crusader(int, int, event_t);
 extern int manalinkeh_card_celestial_dawn(int, int, event_t);
 extern int manalinkeh_card_celestial_flare(int, int, event_t);
 extern int manalinkeh_card_celestial_force(int, int, event_t);
+extern int manalinkeh_card_celestial_gatekeeper(int, int, event_t);
 extern int manalinkeh_card_celestial_kirin(int, int, event_t);
 extern int manalinkeh_card_celestial_mantle(int, int, event_t);
 extern int manalinkeh_card_celestial_prism(int, int, event_t);
@@ -1958,18 +1994,23 @@ extern int manalinkeh_card_centaur_garden(int, int, event_t);
 extern int manalinkeh_card_centaur_glade(int, int, event_t);
 extern int manalinkeh_card_centaur_healer(int, int, event_t);
 extern int manalinkeh_card_centaur_omenreader(int, int, event_t);
+extern int manalinkeh_card_centaur_rootcaster(int, int, event_t);
 extern int manalinkeh_card_centaur_safeguard(int, int, event_t);
 extern int manalinkeh_card_centaur_token(int, int, event_t);
+extern int manalinkeh_card_centaur_veteran(int, int, event_t);
 extern int manalinkeh_card_centaur_vinecrasher(int, int, event_t);
 extern int manalinkeh_card_centaurs_herald(int, int, event_t);
+extern int manalinkeh_card_cephalid_aristocrat(int, int, event_t);
 extern int manalinkeh_card_cephalid_broker(int, int, event_t);
 extern int manalinkeh_card_cephalid_coliseum(int, int, event_t);
 extern int manalinkeh_card_cephalid_constable(int, int, event_t);
 extern int manalinkeh_card_cephalid_illusionist(int, int, event_t);
 extern int manalinkeh_card_cephalid_inkshrouder(int, int, event_t);
 extern int manalinkeh_card_cephalid_looter(int, int, event_t);
+extern int manalinkeh_card_cephalid_pathmage(int, int, event_t);
 extern int manalinkeh_card_cephalid_retainer(int, int, event_t);
 extern int manalinkeh_card_cephalid_sage(int, int, event_t);
+extern int manalinkeh_card_cephalid_scout(int, int, event_t);
 extern int manalinkeh_card_cephalid_shrine(int, int, event_t);
 extern int manalinkeh_card_cephalid_vandal(int, int, event_t);
 extern int manalinkeh_card_cerebral_eruption(int, int, event_t);
@@ -1994,6 +2035,7 @@ extern int manalinkeh_card_chainer_dementia_master(int, int, event_t);
 extern int manalinkeh_card_chainer_nightmare_adept(int, int, event_t);
 extern int manalinkeh_card_chainers_edict(int, int, event_t);
 extern int manalinkeh_card_chainers_torment(int, int, event_t);
+extern int manalinkeh_card_chainflinger(int, int, event_t);
 extern int manalinkeh_card_chains_of_mephistopheles(int, int, event_t);
 extern int manalinkeh_card_chalice_of_death(int, int, event_t);
 extern int manalinkeh_card_chalice_of_life(int, int, event_t);
@@ -2181,6 +2223,7 @@ extern int manalinkeh_card_circle_of_protection_white(int, int, event_t);
 extern int manalinkeh_card_circling_vultures(int, int, event_t);
 extern int manalinkeh_card_circu_dimir_lobotomist(int, int, event_t);
 extern int manalinkeh_card_circuitous_route(int, int, event_t);
+extern int manalinkeh_card_circular_logic(int, int, event_t);
 extern int manalinkeh_card_citadel_castellan(int, int, event_t);
 extern int manalinkeh_card_citadel_of_pain(int, int, event_t);
 extern int manalinkeh_card_citadel_siege(int, int, event_t);
@@ -2207,6 +2250,7 @@ extern int manalinkeh_card_clash_of_wills(int, int, event_t);
 extern int manalinkeh_card_clattering_augur(int, int, event_t);
 extern int manalinkeh_card_claustrophobia(int, int, event_t);
 extern int manalinkeh_card_claws_of_gix(int, int, event_t);
+extern int manalinkeh_card_claws_of_wirewood(int, int, event_t);
 extern int manalinkeh_card_clay_statue(int, int, event_t);
 extern int manalinkeh_card_cleanfall(int, int, event_t);
 extern int manalinkeh_card_cleanse(int, int, event_t);
@@ -2267,6 +2311,7 @@ extern int manalinkeh_card_cloudform(int, int, event_t);
 extern int manalinkeh_card_cloudgoat_ranger(int, int, event_t);
 extern int manalinkeh_card_cloudhoof_kirin(int, int, event_t);
 extern int manalinkeh_card_cloudpost(int, int, event_t);
+extern int manalinkeh_card_cloudreach_cavalry(int, int, event_t);
 extern int manalinkeh_card_cloudseeder(int, int, event_t);
 extern int manalinkeh_card_cloudshift(int, int, event_t);
 extern int manalinkeh_card_cloudshredder_sliver(int, int, event_t);
@@ -2277,12 +2322,14 @@ extern int manalinkeh_card_cloven_casting(int, int, event_t);
 extern int manalinkeh_card_clue(int, int, event_t);
 extern int manalinkeh_card_clutch_of_currents(int, int, event_t);
 extern int manalinkeh_card_clutch_of_the_undercity(int, int, event_t);
+extern int manalinkeh_card_clutch_of_undeath(int, int, event_t);
 extern int manalinkeh_card_coal_golem(int, int, event_t);
 extern int manalinkeh_card_coal_stoker(int, int, event_t);
 extern int manalinkeh_card_coalition_relic(int, int, event_t);
 extern int manalinkeh_card_coalition_victory(int, int, event_t);
 extern int manalinkeh_card_coastal_breach(int, int, event_t);
 extern int manalinkeh_card_coastal_discovery(int, int, event_t);
+extern int manalinkeh_card_coastal_drake(int, int, event_t);
 extern int manalinkeh_card_coastal_hornclaw(int, int, event_t);
 extern int manalinkeh_card_coastal_piracy(int, int, event_t);
 extern int manalinkeh_card_coastline_chimera(int, int, event_t);
@@ -2360,6 +2407,7 @@ extern int manalinkeh_card_compelling_argument(int, int, event_t);
 extern int manalinkeh_card_compelling_deterrence(int, int, event_t);
 extern int manalinkeh_card_complete_disregard(int, int, event_t);
 extern int manalinkeh_card_complex_automaton(int, int, event_t);
+extern int manalinkeh_card_complicate(int, int, event_t);
 extern int manalinkeh_card_composite_golem(int, int, event_t);
 extern int manalinkeh_card_compost(int, int, event_t);
 extern int manalinkeh_card_compulsion(int, int, event_t);
@@ -2478,6 +2526,7 @@ extern int manalinkeh_card_coralhelm_commander(int, int, event_t);
 extern int manalinkeh_card_coralhelm_guide(int, int, event_t);
 extern int manalinkeh_card_core_prowler(int, int, event_t);
 extern int manalinkeh_card_coretapper(int, int, event_t);
+extern int manalinkeh_card_cornered_market(int, int, event_t);
 extern int manalinkeh_card_corpse_augur(int, int, event_t);
 extern int manalinkeh_card_corpse_blockade(int, int, event_t);
 extern int manalinkeh_card_corpse_churn(int, int, event_t);
@@ -2544,6 +2593,7 @@ extern int manalinkeh_card_crackdown(int, int, event_t);
 extern int manalinkeh_card_crackdown_construct(int, int, event_t);
 extern int manalinkeh_card_crackle_with_power(int, int, event_t);
 extern int manalinkeh_card_crackleburr(int, int, event_t);
+extern int manalinkeh_card_crackling_club(int, int, event_t);
 extern int manalinkeh_card_crackling_doom(int, int, event_t);
 extern int manalinkeh_card_crackling_drake(int, int, event_t);
 extern int manalinkeh_card_crackling_perimeter(int, int, event_t);
@@ -2563,6 +2613,7 @@ extern int manalinkeh_card_crash_landing(int, int, event_t);
 extern int manalinkeh_card_crash_of_rhino_beetles(int, int, event_t);
 extern int manalinkeh_card_crash_through(int, int, event_t);
 extern int manalinkeh_card_crashing_boars(int, int, event_t);
+extern int manalinkeh_card_crashing_centaur(int, int, event_t);
 extern int manalinkeh_card_crater_elemental(int, int, event_t);
 extern int manalinkeh_card_crater_hellion(int, int, event_t);
 extern int manalinkeh_card_craterhoof_behemoth(int, int, event_t);
@@ -2573,6 +2624,7 @@ extern int manalinkeh_card_crawling_filth(int, int, event_t);
 extern int manalinkeh_card_crawling_sensation(int, int, event_t);
 extern int manalinkeh_card_crawlspace(int, int, event_t);
 extern int manalinkeh_card_crazed_armodon(int, int, event_t);
+extern int manalinkeh_card_crazed_firecat(int, int, event_t);
 extern int manalinkeh_card_creakwood_liege(int, int, event_t);
 extern int manalinkeh_card_cream_of_the_crop(int, int, event_t);
 extern int manalinkeh_card_creature_bond(int, int, event_t);
@@ -2606,6 +2658,7 @@ extern int manalinkeh_card_crippling_fatigue(int, int, event_t);
 extern int manalinkeh_card_crocodile_of_the_crossing(int, int, event_t);
 extern int manalinkeh_card_cromat(int, int, event_t);
 extern int manalinkeh_card_crook_of_condemnation(int, int, event_t);
+extern int manalinkeh_card_crookclaw_elder(int, int, event_t);
 extern int manalinkeh_card_crookclaw_transmuter(int, int, event_t);
 extern int manalinkeh_card_crooked_scales(int, int, event_t);
 extern int manalinkeh_card_crop_rotation(int, int, event_t);
@@ -2755,6 +2808,7 @@ extern int manalinkeh_card_cursebreak(int, int, event_t);
 extern int manalinkeh_card_cursecatcher(int, int, event_t);
 extern int manalinkeh_card_cursed_flesh(int, int, event_t);
 extern int manalinkeh_card_cursed_land(int, int, event_t);
+extern int manalinkeh_card_cursed_monstrosity(int, int, event_t);
 extern int manalinkeh_card_cursed_rack(int, int, event_t);
 extern int manalinkeh_card_cursed_ronin(int, int, event_t);
 extern int manalinkeh_card_cursed_scroll(int, int, event_t);
@@ -2924,6 +2978,7 @@ extern int manalinkeh_card_daze(int, int, event_t);
 extern int manalinkeh_card_dazzling_ramparts(int, int, event_t);
 extern int manalinkeh_card_dead_drop(int, int, event_t);
 extern int manalinkeh_card_dead_gone(int, int, event_t);
+extern int manalinkeh_card_dead_ringers(int, int, event_t);
 extern int manalinkeh_card_dead_weight(int, int, event_t);
 extern int manalinkeh_card_deadapult(int, int, event_t);
 extern int manalinkeh_card_deadbox(int, int, event_t);
@@ -2955,12 +3010,14 @@ extern int manalinkeh_card_death_frenzy(int, int, event_t);
 extern int manalinkeh_card_death_grasp(int, int, event_t);
 extern int manalinkeh_card_death_hood_cobra(int, int, event_t);
 extern int manalinkeh_card_death_match(int, int, event_t);
+extern int manalinkeh_card_death_mutation(int, int, event_t);
 extern int manalinkeh_card_death_of_a_thousand_stings(int, int, event_t);
 extern int manalinkeh_card_death_or_glory(int, int, event_t);
 extern int manalinkeh_card_death_pit_offering(int, int, event_t);
 extern int manalinkeh_card_death_pits_of_rath(int, int, event_t);
 extern int manalinkeh_card_death_pulse(int, int, event_t);
 extern int manalinkeh_card_death_rattle(int, int, event_t);
+extern int manalinkeh_card_death_s_head_buzzard(int, int, event_t);
 extern int manalinkeh_card_death_spark(int, int, event_t);
 extern int manalinkeh_card_death_ward(int, int, event_t);
 extern int manalinkeh_card_death_watch(int, int, event_t);
@@ -3079,6 +3136,7 @@ extern int manalinkeh_card_delifs_cube(int, int, event_t);
 extern int manalinkeh_card_delirium(int, int, event_t);
 extern int manalinkeh_card_delirium_skeins(int, int, event_t);
 extern int manalinkeh_card_delraich(int, int, event_t);
+extern int manalinkeh_card_deluge(int, int, event_t);
 extern int manalinkeh_card_delusion_of_mediocrity(int, int, event_t);
 extern int manalinkeh_card_delver_of_secrets(int, int, event_t);
 extern int manalinkeh_card_dematerialize(int, int, event_t);
@@ -3283,6 +3341,7 @@ extern int manalinkeh_card_disaster_radius(int, int, event_t);
 extern int manalinkeh_card_disciple_of_bolas(int, int, event_t);
 extern int manalinkeh_card_disciple_of_deceit(int, int, event_t);
 extern int manalinkeh_card_disciple_of_griselbrand(int, int, event_t);
+extern int manalinkeh_card_disciple_of_kangee(int, int, event_t);
 extern int manalinkeh_card_disciple_of_phenax(int, int, event_t);
 extern int manalinkeh_card_disciple_of_tevesh_szat(int, int, event_t);
 extern int manalinkeh_card_disciple_of_the_ring(int, int, event_t);
@@ -3341,6 +3400,7 @@ extern int manalinkeh_card_distress(int, int, event_t);
 extern int manalinkeh_card_disturbed_burial(int, int, event_t);
 extern int manalinkeh_card_disturbing_plot(int, int, event_t);
 extern int manalinkeh_card_divergent_transformations(int, int, event_t);
+extern int manalinkeh_card_diversionary_tactics(int, int, event_t);
 extern int manalinkeh_card_divert(int, int, event_t);
 extern int manalinkeh_card_divest(int, int, event_t);
 extern int manalinkeh_card_divide_by_zero(int, int, event_t);
@@ -3366,10 +3426,12 @@ extern int manalinkeh_card_djinn_of_infinite_deceits(int, int, event_t);
 extern int manalinkeh_card_djinn_of_wishes(int, int, event_t);
 extern int manalinkeh_card_docent_of_perfection(int, int, event_t);
 extern int manalinkeh_card_dockside_extortionist(int, int, event_t);
+extern int manalinkeh_card_dogged_hunter(int, int, event_t);
 extern int manalinkeh_card_dokai_weaver_of_life(int, int, event_t);
 extern int manalinkeh_card_dolmen_gate(int, int, event_t);
 extern int manalinkeh_card_domesticated_hydra(int, int, event_t);
 extern int manalinkeh_card_domestication(int, int, event_t);
+extern int manalinkeh_card_dominaria_s_judgment(int, int, event_t);
 extern int manalinkeh_card_dominate(int, int, event_t);
 extern int manalinkeh_card_dominating_licid(int, int, event_t);
 extern int manalinkeh_card_dominator_drone(int, int, event_t);
@@ -3478,6 +3540,7 @@ extern int manalinkeh_card_dragonshift(int, int, event_t);
 extern int manalinkeh_card_dragonskull_summit(int, int, event_t);
 extern int manalinkeh_card_dragonsoul_knight(int, int, event_t);
 extern int manalinkeh_card_dragonspeaker_shaman(int, int, event_t);
+extern int manalinkeh_card_dragonstalker(int, int, event_t);
 extern int manalinkeh_card_dragonstorm(int, int, event_t);
 extern int manalinkeh_card_drain_life(int, int, event_t);
 extern int manalinkeh_card_drain_power(int, int, event_t);
@@ -3542,6 +3605,7 @@ extern int manalinkeh_card_dreams_of_the_dead(int, int, event_t);
 extern int manalinkeh_card_dreamspoil_witches(int, int, event_t);
 extern int manalinkeh_card_dreamstealer(int, int, event_t);
 extern int manalinkeh_card_dreamstone_hedron(int, int, event_t);
+extern int manalinkeh_card_dreamwinder(int, int, event_t);
 extern int manalinkeh_card_dredge(int, int, event_t);
 extern int manalinkeh_card_dreg_mangler(int, int, event_t);
 extern int manalinkeh_card_dregs_of_sorrow(int, int, event_t);
@@ -3558,6 +3622,7 @@ extern int manalinkeh_card_drifting_djinn(int, int, event_t);
 extern int manalinkeh_card_drifting_meadow(int, int, event_t);
 extern int manalinkeh_card_drill_bit(int, int, event_t);
 extern int manalinkeh_card_drinker_of_sorrow(int, int, event_t);
+extern int manalinkeh_card_dripping_dead(int, int, event_t);
 extern int manalinkeh_card_dripping_tongue_zubera(int, int, event_t);
 extern int manalinkeh_card_driven_despair(int, int, event_t);
 extern int manalinkeh_card_driver_of_the_dead(int, int, event_t);
@@ -3597,6 +3662,7 @@ extern int manalinkeh_card_drudge_beetle(int, int, event_t);
 extern int manalinkeh_card_drudge_skeletons(int, int, event_t);
 extern int manalinkeh_card_drudge_spell(int, int, event_t);
 extern int manalinkeh_card_druid_of_the_sacred_beaker(int, int, event_t);
+extern int manalinkeh_card_druid_s_call(int, int, event_t);
 extern int manalinkeh_card_druidic_satchel(int, int, event_t);
 extern int manalinkeh_card_druids_deliverance(int, int, event_t);
 extern int manalinkeh_card_druids_familiar(int, int, event_t);
@@ -3665,6 +3731,7 @@ extern int manalinkeh_card_dwarven_driller(int, int, event_t);
 extern int manalinkeh_card_dwarven_hold(int, int, event_t);
 extern int manalinkeh_card_dwarven_lieutenant(int, int, event_t);
 extern int manalinkeh_card_dwarven_miner(int, int, event_t);
+extern int manalinkeh_card_dwarven_patrol(int, int, event_t);
 extern int manalinkeh_card_dwarven_pony(int, int, event_t);
 extern int manalinkeh_card_dwarven_recruiter(int, int, event_t);
 extern int manalinkeh_card_dwarven_ruins(int, int, event_t);
@@ -3672,6 +3739,7 @@ extern int manalinkeh_card_dwarven_sea_clan(int, int, event_t);
 extern int manalinkeh_card_dwarven_shrine(int, int, event_t);
 extern int manalinkeh_card_dwarven_soldier(int, int, event_t);
 extern int manalinkeh_card_dwarven_song(int, int, event_t);
+extern int manalinkeh_card_dwarven_strike_force(int, int, event_t);
 extern int manalinkeh_card_dwarven_thaumaturgist(int, int, event_t);
 extern int manalinkeh_card_dwarven_vigilantes(int, int, event_t);
 extern int manalinkeh_card_dwarven_warriors(int, int, event_t);
@@ -3689,9 +3757,11 @@ extern int manalinkeh_card_earl_of_squirrel(int, int, event_t);
 extern int manalinkeh_card_early_frost(int, int, event_t);
 extern int manalinkeh_card_early_harvest(int, int, event_t);
 extern int manalinkeh_card_earnest_fellowship(int, int, event_t);
+extern int manalinkeh_card_earsplitting_rats(int, int, event_t);
 extern int manalinkeh_card_earth_rift(int, int, event_t);
 extern int manalinkeh_card_earth_servant(int, int, event_t);
 extern int manalinkeh_card_earthbind(int, int, event_t);
+extern int manalinkeh_card_earthblighter(int, int, event_t);
 extern int manalinkeh_card_earthcraft(int, int, event_t);
 extern int manalinkeh_card_earthen_arms(int, int, event_t);
 extern int manalinkeh_card_earthen_goo(int, int, event_t);
@@ -3851,6 +3921,7 @@ extern int manalinkeh_card_elvish_champion(int, int, event_t);
 extern int manalinkeh_card_elvish_dreadlord(int, int, event_t);
 extern int manalinkeh_card_elvish_farmer(int, int, event_t);
 extern int manalinkeh_card_elvish_fury(int, int, event_t);
+extern int manalinkeh_card_elvish_guidance(int, int, event_t);
 extern int manalinkeh_card_elvish_harbinger(int, int, event_t);
 extern int manalinkeh_card_elvish_healer(int, int, event_t);
 extern int manalinkeh_card_elvish_herder(int, int, event_t);
@@ -3860,6 +3931,7 @@ extern int manalinkeh_card_elvish_hunter(int, int, event_t);
 extern int manalinkeh_card_elvish_impersonators(int, int, event_t);
 extern int manalinkeh_card_elvish_lyrist(int, int, event_t);
 extern int manalinkeh_card_elvish_mystic(int, int, event_t);
+extern int manalinkeh_card_elvish_pathcutter(int, int, event_t);
 extern int manalinkeh_card_elvish_pioneer(int, int, event_t);
 extern int manalinkeh_card_elvish_piper(int, int, event_t);
 extern int manalinkeh_card_elvish_promenade(int, int, event_t);
@@ -3875,10 +3947,12 @@ extern int manalinkeh_card_embargo(int, int, event_t);
 extern int manalinkeh_card_ember_eye_wolf(int, int, event_t);
 extern int manalinkeh_card_ember_fist_zubera(int, int, event_t);
 extern int manalinkeh_card_ember_hauler(int, int, event_t);
+extern int manalinkeh_card_ember_shot(int, int, event_t);
 extern int manalinkeh_card_ember_swallower(int, int, event_t);
 extern int manalinkeh_card_embercleave(int, int, event_t);
 extern int manalinkeh_card_embereth_shieldbreaker(int, int, event_t);
 extern int manalinkeh_card_emberhorn_minotaur(int, int, event_t);
+extern int manalinkeh_card_embermage_goblin(int, int, event_t);
 extern int manalinkeh_card_embermaw_hellion(int, int, event_t);
 extern int manalinkeh_card_embersmith(int, int, event_t);
 extern int manalinkeh_card_emberwilde_augur(int, int, event_t);
@@ -3990,6 +4064,7 @@ extern int manalinkeh_card_enraging_licid(int, int, event_t);
 extern int manalinkeh_card_enshrined_memories(int, int, event_t);
 extern int manalinkeh_card_enshrouding_mist(int, int, event_t);
 extern int manalinkeh_card_enslave(int, int, event_t);
+extern int manalinkeh_card_enslaved_dwarf(int, int, event_t);
 extern int manalinkeh_card_enslaved_horror(int, int, event_t);
 extern int manalinkeh_card_enslaved_scout(int, int, event_t);
 extern int manalinkeh_card_ensnare(int, int, event_t);
@@ -4062,6 +4137,7 @@ extern int manalinkeh_card_ertai_wizard_adept(int, int, event_t);
 extern int manalinkeh_card_ertais_familiar(int, int, event_t);
 extern int manalinkeh_card_erupting_dreadwolf(int, int, event_t);
 extern int manalinkeh_card_escape_artist(int, int, event_t);
+extern int manalinkeh_card_escape_routes(int, int, event_t);
 extern int manalinkeh_card_escape_to_the_wilds(int, int, event_t);
 extern int manalinkeh_card_escaped_shapeshifter(int, int, event_t);
 extern int manalinkeh_card_esper_battlemage(int, int, event_t);
@@ -4079,6 +4155,7 @@ extern int manalinkeh_card_essence_extraction(int, int, event_t);
 extern int manalinkeh_card_essence_filter(int, int, event_t);
 extern int manalinkeh_card_essence_flare(int, int, event_t);
 extern int manalinkeh_card_essence_flux(int, int, event_t);
+extern int manalinkeh_card_essence_fracture(int, int, event_t);
 extern int manalinkeh_card_essence_harvest(int, int, event_t);
 extern int manalinkeh_card_essence_leak(int, int, event_t);
 extern int manalinkeh_card_essence_of_the_wild(int, int, event_t);
@@ -4128,6 +4205,7 @@ extern int manalinkeh_card_ever_watching_threshold(int, int, event_t);
 extern int manalinkeh_card_everflame_eidolon(int, int, event_t);
 extern int manalinkeh_card_everflowing_chalice(int, int, event_t);
 extern int manalinkeh_card_everglades(int, int, event_t);
+extern int manalinkeh_card_everglove_courier(int, int, event_t);
 extern int manalinkeh_card_everlasting_torment(int, int, event_t);
 extern int manalinkeh_card_evermind(int, int, event_t);
 extern int manalinkeh_card_evernight_shade(int, int, event_t);
@@ -4166,7 +4244,9 @@ extern int manalinkeh_card_exhume(int, int, event_t);
 extern int manalinkeh_card_exile(int, int, event_t);
 extern int manalinkeh_card_exile_into_darkness(int, int, event_t);
 extern int manalinkeh_card_exorcist(int, int, event_t);
+extern int manalinkeh_card_exoskeletal_armor(int, int, event_t);
 extern int manalinkeh_card_exotic_curse(int, int, event_t);
+extern int manalinkeh_card_exotic_disease(int, int, event_t);
 extern int manalinkeh_card_expanded_anatomy(int, int, event_t);
 extern int manalinkeh_card_expansion_explosion(int, int, event_t);
 extern int manalinkeh_card_expedite(int, int, event_t);
@@ -4200,6 +4280,7 @@ extern int manalinkeh_card_extinction(int, int, event_t);
 extern int manalinkeh_card_extinguish_all_hope(int, int, event_t);
 extern int manalinkeh_card_extirpate(int, int, event_t);
 extern int manalinkeh_card_extortion(int, int, event_t);
+extern int manalinkeh_card_extra_arms(int, int, event_t);
 extern int manalinkeh_card_extract2(int, int, event_t);
 extern int manalinkeh_card_extract_from_darkness(int, int, event_t);
 extern int manalinkeh_card_extractor_demon(int, int, event_t);
@@ -4239,10 +4320,12 @@ extern int manalinkeh_card_fabled_passage(int, int, event_t);
 extern int manalinkeh_card_fabricate(int, int, event_t);
 extern int manalinkeh_card_fabrication_module(int, int, event_t);
 extern int manalinkeh_card_face_down_creature(int, int, event_t);
+extern int manalinkeh_card_face_of_fear(int, int, event_t);
 extern int manalinkeh_card_faceless_butcher(int, int, event_t);
 extern int manalinkeh_card_facevaulter(int, int, event_t);
 extern int manalinkeh_card_fact_or_fiction(int, int, event_t);
 extern int manalinkeh_card_fade_away(int, int, event_t);
+extern int manalinkeh_card_fade_from_memory(int, int, event_t);
 extern int manalinkeh_card_fade_into_antiquity(int, int, event_t);
 extern int manalinkeh_card_fae_of_wishes(int, int, event_t);
 extern int manalinkeh_card_fae_offering(int, int, event_t);
@@ -4376,6 +4459,7 @@ extern int manalinkeh_card_feed_the_clan(int, int, event_t);
 extern int manalinkeh_card_feed_the_pack(int, int, event_t);
 extern int manalinkeh_card_feed_the_swarm(int, int, event_t);
 extern int manalinkeh_card_feedback(int, int, event_t);
+extern int manalinkeh_card_feeding_frenzy(int, int, event_t);
 extern int manalinkeh_card_feeding_grounds(int, int, event_t);
 extern int manalinkeh_card_feeling_of_dread(int, int, event_t);
 extern int manalinkeh_card_feint(int, int, event_t);
@@ -4435,6 +4519,7 @@ extern int manalinkeh_card_festival_of_trokin(int, int, event_t);
 extern int manalinkeh_card_fetid_heath(int, int, event_t);
 extern int manalinkeh_card_fettergeist(int, int, event_t);
 extern int manalinkeh_card_feudkiller_verdict(int, int, event_t);
+extern int manalinkeh_card_fever_charm(int, int, event_t);
 extern int manalinkeh_card_feverd_convulsion(int, int, event_t);
 extern int manalinkeh_card_fevered_strength(int, int, event_t);
 extern int manalinkeh_card_fevered_visions(int, int, event_t);
@@ -4474,6 +4559,7 @@ extern int manalinkeh_card_filigree_crawler(int, int, event_t);
 extern int manalinkeh_card_filigree_familiar(int, int, event_t);
 extern int manalinkeh_card_filigree_sages(int, int, event_t);
 extern int manalinkeh_card_fill_with_fright(int, int, event_t);
+extern int manalinkeh_card_filthy_cur(int, int, event_t);
 extern int manalinkeh_card_fin_clade_fugitives(int, int, event_t);
 extern int manalinkeh_card_final_iteration(int, int, event_t);
 extern int manalinkeh_card_final_judgment(int, int, event_t);
@@ -4583,8 +4669,10 @@ extern int manalinkeh_card_flameshadow_conjuring(int, int, event_t);
 extern int manalinkeh_card_flameshot(int, int, event_t);
 extern int manalinkeh_card_flamespeaker_adept(int, int, event_t);
 extern int manalinkeh_card_flamespeakers_will(int, int, event_t);
+extern int manalinkeh_card_flamestick_courier(int, int, event_t);
 extern int manalinkeh_card_flametongue_kavu(int, int, event_t);
 extern int manalinkeh_card_flametongue_yearling(int, int, event_t);
+extern int manalinkeh_card_flamewave_invoker(int, int, event_t);
 extern int manalinkeh_card_flamewright(int, int, event_t);
 extern int manalinkeh_card_flaming_gambit(int, int, event_t);
 extern int manalinkeh_card_flaming_sword(int, int, event_t);
@@ -4605,6 +4693,7 @@ extern int manalinkeh_card_flayer_husk(int, int, event_t);
 extern int manalinkeh_card_flayer_of_the_hatebound(int, int, event_t);
 extern int manalinkeh_card_flaying_tendrils(int, int, event_t);
 extern int manalinkeh_card_fledgling_dragon(int, int, event_t);
+extern int manalinkeh_card_fledgling_imp(int, int, event_t);
 extern int manalinkeh_card_fledgling_mawcor(int, int, event_t);
 extern int manalinkeh_card_fledgling_osprey(int, int, event_t);
 extern int manalinkeh_card_fleecemane_lion(int, int, event_t);
@@ -4612,6 +4701,7 @@ extern int manalinkeh_card_fleet_footed_monk(int, int, event_t);
 extern int manalinkeh_card_fleetfeather_cockatrice(int, int, event_t);
 extern int manalinkeh_card_fleetfeather_sandals(int, int, event_t);
 extern int manalinkeh_card_fleetfoot_panther(int, int, event_t);
+extern int manalinkeh_card_fleeting_aven(int, int, event_t);
 extern int manalinkeh_card_fleeting_distraction(int, int, event_t);
 extern int manalinkeh_card_fleeting_image(int, int, event_t);
 extern int manalinkeh_card_fleeting_memories(int, int, event_t);
@@ -4640,6 +4730,7 @@ extern int manalinkeh_card_flint_golem(int, int, event_t);
 extern int manalinkeh_card_flinthoof_boar(int, int, event_t);
 extern int manalinkeh_card_flitterstep_eidolon(int, int, event_t);
 extern int manalinkeh_card_floating_dream_zubera(int, int, event_t);
+extern int manalinkeh_card_floating_shield(int, int, event_t);
 extern int manalinkeh_card_flock_of_rabid_sheep(int, int, event_t);
 extern int manalinkeh_card_flood2(int, int, event_t);
 extern int manalinkeh_card_flood_of_recollection(int, int, event_t);
@@ -4814,6 +4905,7 @@ extern int manalinkeh_card_freed_from_the_real(int, int, event_t);
 extern int manalinkeh_card_freejam_regent(int, int, event_t);
 extern int manalinkeh_card_freewind_equenaut(int, int, event_t);
 extern int manalinkeh_card_frenetic_efreet(int, int, event_t);
+extern int manalinkeh_card_frenetic_ogre(int, int, event_t);
 extern int manalinkeh_card_frenetic_raptor(int, int, event_t);
 extern int manalinkeh_card_frenetic_sliver(int, int, event_t);
 extern int manalinkeh_card_frenzied_fugue(int, int, event_t);
@@ -4829,6 +4921,7 @@ extern int manalinkeh_card_freyalises_winds(int, int, event_t);
 extern int manalinkeh_card_friendly_fire(int, int, event_t);
 extern int manalinkeh_card_frightcrawler(int, int, event_t);
 extern int manalinkeh_card_frightful_delusion(int, int, event_t);
+extern int manalinkeh_card_frightshroud_courier(int, int, event_t);
 extern int manalinkeh_card_frilled_mystic(int, int, event_t);
 extern int manalinkeh_card_frilled_sea_serpent(int, int, event_t);
 extern int manalinkeh_card_frog_tongue(int, int, event_t);
@@ -4867,6 +4960,7 @@ extern int manalinkeh_card_fumigate(int, int, event_t);
 extern int manalinkeh_card_fumiko_the_lowblood(int, int, event_t);
 extern int manalinkeh_card_funeral_charm(int, int, event_t);
 extern int manalinkeh_card_funeral_march(int, int, event_t);
+extern int manalinkeh_card_funeral_pyre(int, int, event_t);
 extern int manalinkeh_card_funeral_rites(int, int, event_t);
 extern int manalinkeh_card_fungal_behemoth(int, int, event_t);
 extern int manalinkeh_card_fungal_bloom(int, int, event_t);
@@ -5098,6 +5192,7 @@ extern int manalinkeh_card_ghost_town(int, int, event_t);
 extern int manalinkeh_card_ghostblade_eidolon(int, int, event_t);
 extern int manalinkeh_card_ghostfire_blade(int, int, event_t);
 extern int manalinkeh_card_ghostform(int, int, event_t);
+extern int manalinkeh_card_ghosthelm_courier(int, int, event_t);
 extern int manalinkeh_card_ghostly_changeling(int, int, event_t);
 extern int manalinkeh_card_ghostly_flicker(int, int, event_t);
 extern int manalinkeh_card_ghostly_possession(int, int, event_t);
@@ -5197,6 +5292,7 @@ extern int manalinkeh_card_glacial_ray(int, int, event_t);
 extern int manalinkeh_card_glacial_stalker(int, int, event_t);
 extern int manalinkeh_card_glacian_powerstone_engineer(int, int, event_t);
 extern int manalinkeh_card_glaciers(int, int, event_t);
+extern int manalinkeh_card_glade_gnarr(int, int, event_t);
 extern int manalinkeh_card_glade_watcher(int, int, event_t);
 extern int manalinkeh_card_gladehart_cavalry(int, int, event_t);
 extern int manalinkeh_card_glare_of_heresy(int, int, event_t);
@@ -5236,6 +5332,7 @@ extern int manalinkeh_card_glint_nest_crane(int, int, event_t);
 extern int manalinkeh_card_glint_sleeve_artisan(int, int, event_t);
 extern int manalinkeh_card_glint_sleeve_siphoner(int, int, event_t);
 extern int manalinkeh_card_glinting_creeper(int, int, event_t);
+extern int manalinkeh_card_glintwing_invoker(int, int, event_t);
 extern int manalinkeh_card_glissa_sunseeker(int, int, event_t);
 extern int manalinkeh_card_glissa_the_traitor(int, int, event_t);
 extern int manalinkeh_card_glissas_scorn(int, int, event_t);
@@ -5328,6 +5425,7 @@ extern int manalinkeh_card_goblin_legionnaire(int, int, event_t);
 extern int manalinkeh_card_goblin_lookout(int, int, event_t);
 extern int manalinkeh_card_goblin_lore(int, int, event_t);
 extern int manalinkeh_card_goblin_lyre(int, int, event_t);
+extern int manalinkeh_card_goblin_machinist(int, int, event_t);
 extern int manalinkeh_card_goblin_marshall(int, int, event_t);
 extern int manalinkeh_card_goblin_masons(int, int, event_t);
 extern int manalinkeh_card_goblin_matron(int, int, event_t);
@@ -5368,6 +5466,7 @@ extern int manalinkeh_card_goblin_token(int, int, event_t);
 extern int manalinkeh_card_goblin_traprunner(int, int, event_t);
 extern int manalinkeh_card_goblin_trashmaster(int, int, event_t);
 extern int manalinkeh_card_goblin_trenches(int, int, event_t);
+extern int manalinkeh_card_goblin_turncoat(int, int, event_t);
 extern int manalinkeh_card_goblin_tutor(int, int, event_t);
 extern int manalinkeh_card_goblin_vandal(int, int, event_t);
 extern int manalinkeh_card_goblin_war_buggy(int, int, event_t);
@@ -5439,6 +5538,7 @@ extern int manalinkeh_card_gor_muldrak_amphinologist(int, int, event_t);
 extern int manalinkeh_card_gore_vassal(int, int, event_t);
 extern int manalinkeh_card_goreclaw_terror_of_qal_sisma(int, int, event_t);
 extern int manalinkeh_card_gorehorn_minotaur(int, int, event_t);
+extern int manalinkeh_card_goretusk_firebeast(int, int, event_t);
 extern int manalinkeh_card_gorging_vulture(int, int, event_t);
 extern int manalinkeh_card_gorgon_flail(int, int, event_t);
 extern int manalinkeh_card_gorgon_recluse(int, int, event_t);
@@ -5455,6 +5555,7 @@ extern int manalinkeh_card_gosta_dirk(int, int, event_t);
 extern int manalinkeh_card_gouged_zealot(int, int, event_t);
 extern int manalinkeh_card_grab_the_reins(int, int, event_t);
 extern int manalinkeh_card_graceblade_artisan(int, int, event_t);
+extern int manalinkeh_card_graceful_antelope(int, int, event_t);
 extern int manalinkeh_card_graceful_reprieve(int, int, event_t);
 extern int manalinkeh_card_graceful_restoration(int, int, event_t);
 extern int manalinkeh_card_graf_harvest(int, int, event_t);
@@ -5483,6 +5584,7 @@ extern int manalinkeh_card_grasp_of_fate(int, int, event_t);
 extern int manalinkeh_card_grasp_of_phantoms(int, int, event_t);
 extern int manalinkeh_card_grasp_of_the_hieromancer(int, int, event_t);
 extern int manalinkeh_card_grasping_dunes(int, int, event_t);
+extern int manalinkeh_card_grassland_crusader(int, int, event_t);
 extern int manalinkeh_card_grasslands(int, int, event_t);
 extern int manalinkeh_card_gratuitous_violence(int, int, event_t);
 extern int manalinkeh_card_grave_betrayal(int, int, event_t);
@@ -5617,6 +5719,7 @@ extern int manalinkeh_card_grizzled_angler(int, int, event_t);
 extern int manalinkeh_card_grizzled_wolverine(int, int, event_t);
 extern int manalinkeh_card_grizzly_fate(int, int, event_t);
 extern int manalinkeh_card_grollub(int, int, event_t);
+extern int manalinkeh_card_grotesque_hybrid(int, int, event_t);
 extern int manalinkeh_card_grotesque_mutation(int, int, event_t);
 extern int manalinkeh_card_ground_assault(int, int, event_t);
 extern int manalinkeh_card_ground_rift(int, int, event_t);
@@ -5806,6 +5909,7 @@ extern int manalinkeh_card_harvest_hand(int, int, event_t);
 extern int manalinkeh_card_harvest_pyre(int, int, event_t);
 extern int manalinkeh_card_harvest_season(int, int, event_t);
 extern int manalinkeh_card_harvest_wurm(int, int, event_t);
+extern int manalinkeh_card_harvester_druid(int, int, event_t);
 extern int manalinkeh_card_harvester_of_souls(int, int, event_t);
 extern int manalinkeh_card_harvester_troll(int, int, event_t);
 extern int manalinkeh_card_harvestguard_alseids(int, int, event_t);
@@ -5815,6 +5919,7 @@ extern int manalinkeh_card_hatching_plans(int, int, event_t);
 extern int manalinkeh_card_hate_weaver(int, int, event_t);
 extern int manalinkeh_card_hateflayer(int, int, event_t);
 extern int manalinkeh_card_hatred(int, int, event_t);
+extern int manalinkeh_card_haunted_angel(int, int, event_t);
 extern int manalinkeh_card_haunted_cadaver(int, int, event_t);
 extern int manalinkeh_card_haunted_cloak(int, int, event_t);
 extern int manalinkeh_card_haunted_crossroads(int, int, event_t);
@@ -5979,6 +6084,7 @@ extern int manalinkeh_card_heroes_bane(int, int, event_t);
 extern int manalinkeh_card_heroes_podium(int, int, event_t);
 extern int manalinkeh_card_heroes_remembered(int, int, event_t);
 extern int manalinkeh_card_heroes_reunion(int, int, event_t);
+extern int manalinkeh_card_heroic_defiance(int, int, event_t);
 extern int manalinkeh_card_heroic_intervention(int, int, event_t);
 extern int manalinkeh_card_heroism(int, int, event_t);
 extern int manalinkeh_card_herons_grace_champion(int, int, event_t);
@@ -6053,6 +6159,7 @@ extern int manalinkeh_card_hixus_prison_warden(int, int, event_t);
 extern int manalinkeh_card_hoard_smelter_dragon(int, int, event_t);
 extern int manalinkeh_card_hoarders_greed(int, int, event_t);
 extern int manalinkeh_card_hoarding_dragon(int, int, event_t);
+extern int manalinkeh_card_hobble(int, int, event_t);
 extern int manalinkeh_card_hofri_ghostforge(int, int, event_t);
 extern int manalinkeh_card_hogaak_arisen_necropolis(int, int, event_t);
 extern int manalinkeh_card_hokori_dust_drinker(int, int, event_t);
@@ -6094,6 +6201,7 @@ extern int manalinkeh_card_honor_the_fallen(int, int, event_t);
 extern int manalinkeh_card_honor_troll(int, int, event_t);
 extern int manalinkeh_card_honor_worn_shaku(int, int, event_t);
 extern int manalinkeh_card_honorable_passage(int, int, event_t);
+extern int manalinkeh_card_honorable_scout(int, int, event_t);
 extern int manalinkeh_card_honored_hierarch(int, int, event_t);
 extern int manalinkeh_card_honored_hydra(int, int, event_t);
 extern int manalinkeh_card_honors_reward(int, int, event_t);
@@ -6215,6 +6323,7 @@ extern int manalinkeh_card_hunters_feast(int, int, event_t);
 extern int manalinkeh_card_hunters_insight(int, int, event_t);
 extern int manalinkeh_card_hunters_prowess(int, int, event_t);
 extern int manalinkeh_card_hunting_cheetah(int, int, event_t);
+extern int manalinkeh_card_hunting_drake(int, int, event_t);
 extern int manalinkeh_card_hunting_grounds(int, int, event_t);
 extern int manalinkeh_card_hunting_moa(int, int, event_t);
 extern int manalinkeh_card_hunting_pack(int, int, event_t);
@@ -6234,6 +6343,8 @@ extern int manalinkeh_card_hydroblast(int, int, event_t);
 extern int manalinkeh_card_hydroform(int, int, event_t);
 extern int manalinkeh_card_hydroid_krasis(int, int, event_t);
 extern int manalinkeh_card_hydrolash(int, int, event_t);
+extern int manalinkeh_card_hydromorph_guardian(int, int, event_t);
+extern int manalinkeh_card_hydromorph_gull(int, int, event_t);
 extern int manalinkeh_card_hydrosurge(int, int, event_t);
 extern int manalinkeh_card_hyena_umbra(int, int, event_t);
 extern int manalinkeh_card_hymn_of_rebirth(int, int, event_t);
@@ -6351,12 +6462,14 @@ extern int manalinkeh_card_implement_of_ferocity(int, int, event_t);
 extern int manalinkeh_card_implement_of_improvement(int, int, event_t);
 extern int manalinkeh_card_implement_of_malice(int, int, event_t);
 extern int manalinkeh_card_implements_of_sacrifice(int, int, event_t);
+extern int manalinkeh_card_implode(int, int, event_t);
 extern int manalinkeh_card_imposing_sovereign(int, int, event_t);
 extern int manalinkeh_card_imposing_vantasaur(int, int, event_t);
 extern int manalinkeh_card_imposing_visage(int, int, event_t);
 extern int manalinkeh_card_imprison(int, int, event_t);
 extern int manalinkeh_card_imprisoned_by_the_moon(int, int, event_t);
 extern int manalinkeh_card_improptu_raid(int, int, event_t);
+extern int manalinkeh_card_improvised_armor(int, int, event_t);
 extern int manalinkeh_card_imps_mischief(int, int, event_t);
 extern int manalinkeh_card_imps_taunt(int, int, event_t);
 extern int manalinkeh_card_impulse(int, int, event_t);
@@ -6414,6 +6527,7 @@ extern int manalinkeh_card_infantry_veteran(int, int, event_t);
 extern int manalinkeh_card_infected_vermin(int, int, event_t);
 extern int manalinkeh_card_infectious_bloodlust(int, int, event_t);
 extern int manalinkeh_card_infectious_horror(int, int, event_t);
+extern int manalinkeh_card_infectious_rage(int, int, event_t);
 extern int manalinkeh_card_infective_blinkmoth(int, int, event_t);
 extern int manalinkeh_card_infernal_caretaker(int, int, event_t);
 extern int manalinkeh_card_infernal_contract(int, int, event_t);
@@ -6486,6 +6600,7 @@ extern int manalinkeh_card_insidious_mist(int, int, event_t);
 extern int manalinkeh_card_insidious_will(int, int, event_t);
 extern int manalinkeh_card_insight(int, int, event_t);
 extern int manalinkeh_card_insist(int, int, event_t);
+extern int manalinkeh_card_insolence(int, int, event_t);
 extern int manalinkeh_card_insolent_neonate(int, int, event_t);
 extern int manalinkeh_card_inspiration(int, int, event_t);
 extern int manalinkeh_card_inspired_charge(int, int, event_t);
@@ -6496,6 +6611,7 @@ extern int manalinkeh_card_inspiring_roar(int, int, event_t);
 extern int manalinkeh_card_inspiring_statuary(int, int, event_t);
 extern int manalinkeh_card_inspiring_unicorn(int, int, event_t);
 extern int manalinkeh_card_inspiring_veteran(int, int, event_t);
+extern int manalinkeh_card_inspirit(int, int, event_t);
 extern int manalinkeh_card_instigator(int, int, event_t);
 extern int manalinkeh_card_instigator_gang(int, int, event_t);
 extern int manalinkeh_card_instill_energy(int, int, event_t);
@@ -6538,6 +6654,7 @@ extern int manalinkeh_card_inverter_of_truth(int, int, event_t);
 extern int manalinkeh_card_invigorate(int, int, event_t);
 extern int manalinkeh_card_invigorated_rampage(int, int, event_t);
 extern int manalinkeh_card_invigorating_boon(int, int, event_t);
+extern int manalinkeh_card_invigorating_falls(int, int, event_t);
 extern int manalinkeh_card_invincible_hymn(int, int, event_t);
 extern int manalinkeh_card_inviolability(int, int, event_t);
 extern int manalinkeh_card_invisibility(int, int, event_t);
@@ -6607,6 +6724,7 @@ extern int manalinkeh_card_ivy_seer(int, int, event_t);
 extern int manalinkeh_card_iwamori_the_open_fist(int, int, event_t);
 extern int manalinkeh_card_ixalans_binding(int, int, event_t);
 extern int manalinkeh_card_ixidor_reality_sculptor(int, int, event_t);
+extern int manalinkeh_card_ixidor_s_will(int, int, event_t);
 extern int manalinkeh_card_ixidron(int, int, event_t);
 extern int manalinkeh_card_izoni_thousand_eyed(int, int, event_t);
 extern int manalinkeh_card_izzet_boilerworks(int, int, event_t);
@@ -6647,6 +6765,7 @@ extern int manalinkeh_card_jade_leech(int, int, event_t);
 extern int manalinkeh_card_jade_mage(int, int, event_t);
 extern int manalinkeh_card_jade_monolith(int, int, event_t);
 extern int manalinkeh_card_jade_statue(int, int, event_t);
+extern int manalinkeh_card_jaded_response(int, int, event_t);
 extern int manalinkeh_card_jadelight_ranger(int, int, event_t);
 extern int manalinkeh_card_jadzi_oracle_of_arcavios(int, int, event_t);
 extern int manalinkeh_card_jagged_lightning(int, int, event_t);
@@ -6792,6 +6911,7 @@ extern int manalinkeh_card_kabira_crossroads(int, int, event_t);
 extern int manalinkeh_card_kabira_evangel(int, int, event_t);
 extern int manalinkeh_card_kabira_takedown(int, int, event_t);
 extern int manalinkeh_card_kabira_vindicator(int, int, event_t);
+extern int manalinkeh_card_kaboom(int, int, event_t);
 extern int manalinkeh_card_kaervek_the_merciless(int, int, event_t);
 extern int manalinkeh_card_kaerveks_hex(int, int, event_t);
 extern int manalinkeh_card_kaerveks_purge(int, int, event_t);
@@ -6816,6 +6936,7 @@ extern int manalinkeh_card_kalonian_twingrove(int, int, event_t);
 extern int manalinkeh_card_kamahl_fist_of_krosa(int, int, event_t);
 extern int manalinkeh_card_kamahl_heart_of_krosa(int, int, event_t);
 extern int manalinkeh_card_kamahl_pit_fighter(int, int, event_t);
+extern int manalinkeh_card_kamahl_s_sledge(int, int, event_t);
 extern int manalinkeh_card_kamahls_desire(int, int, event_t);
 extern int manalinkeh_card_kamahls_druidic_vow(int, int, event_t);
 extern int manalinkeh_card_kamahls_will(int, int, event_t);
@@ -6868,11 +6989,13 @@ extern int manalinkeh_card_kathari_remnant(int, int, event_t);
 extern int manalinkeh_card_kathari_screecher(int, int, event_t);
 extern int manalinkeh_card_kavu_aggressor(int, int, event_t);
 extern int manalinkeh_card_kavu_chameleon(int, int, event_t);
+extern int manalinkeh_card_kavu_glider(int, int, event_t);
 extern int manalinkeh_card_kavu_howler(int, int, event_t);
 extern int manalinkeh_card_kavu_lair(int, int, event_t);
 extern int manalinkeh_card_kavu_mauler(int, int, event_t);
 extern int manalinkeh_card_kavu_monarch(int, int, event_t);
 extern int manalinkeh_card_kavu_predator(int, int, event_t);
+extern int manalinkeh_card_kavu_recluse(int, int, event_t);
 extern int manalinkeh_card_kavu_runner(int, int, event_t);
 extern int manalinkeh_card_kavu_scout(int, int, event_t);
 extern int manalinkeh_card_kavu_titan(int, int, event_t);
@@ -6920,9 +7043,11 @@ extern int manalinkeh_card_keldon_berserker(int, int, event_t);
 extern int manalinkeh_card_keldon_champion(int, int, event_t);
 extern int manalinkeh_card_keldon_firebombers(int, int, event_t);
 extern int manalinkeh_card_keldon_halberdier(int, int, event_t);
+extern int manalinkeh_card_keldon_mantle(int, int, event_t);
 extern int manalinkeh_card_keldon_marauders(int, int, event_t);
 extern int manalinkeh_card_keldon_megaliths(int, int, event_t);
 extern int manalinkeh_card_keldon_necropolis(int, int, event_t);
+extern int manalinkeh_card_keldon_twilight(int, int, event_t);
 extern int manalinkeh_card_keldon_vandals(int, int, event_t);
 extern int manalinkeh_card_keldon_warlord(int, int, event_t);
 extern int manalinkeh_card_keleth_sunmane_familiar(int, int, event_t);
@@ -7151,10 +7276,12 @@ extern int manalinkeh_card_kresh_the_bloodbraided(int, int, event_t);
 extern int manalinkeh_card_kris_mage(int, int, event_t);
 extern int manalinkeh_card_krond_the_dawn_clad(int, int, event_t);
 extern int manalinkeh_card_krosa2(int, int, event_t);
+extern int manalinkeh_card_krosan_archer(int, int, event_t);
 extern int manalinkeh_card_krosan_avenger(int, int, event_t);
 extern int manalinkeh_card_krosan_beast(int, int, event_t);
 extern int manalinkeh_card_krosan_cloudscrapper(int, int, event_t);
 extern int manalinkeh_card_krosan_colossus(int, int, event_t);
+extern int manalinkeh_card_krosan_constrictor(int, int, event_t);
 extern int manalinkeh_card_krosan_drover(int, int, event_t);
 extern int manalinkeh_card_krosan_grip(int, int, event_t);
 extern int manalinkeh_card_krosan_groundshaker(int, int, event_t);
@@ -7164,6 +7291,7 @@ extern int manalinkeh_card_krosan_tusker(int, int, event_t);
 extern int manalinkeh_card_krosan_verge(int, int, event_t);
 extern int manalinkeh_card_krosan_vorine(int, int, event_t);
 extern int manalinkeh_card_krosan_warchief(int, int, event_t);
+extern int manalinkeh_card_krosan_wayfarer(int, int, event_t);
 extern int manalinkeh_card_krovikan_elementalist(int, int, event_t);
 extern int manalinkeh_card_krovikan_fetish(int, int, event_t);
 extern int manalinkeh_card_krovikan_horror(int, int, event_t);
@@ -7194,6 +7322,7 @@ extern int manalinkeh_card_kumena_tyrant_of_orazca(int, int, event_t);
 extern int manalinkeh_card_kunoros_hound_of_athreos(int, int, event_t);
 extern int manalinkeh_card_kuon_essence(int, int, event_t);
 extern int manalinkeh_card_kuon_ogre_ascendant(int, int, event_t);
+extern int manalinkeh_card_kurgadon(int, int, event_t);
 extern int manalinkeh_card_kuro_pit_lord(int, int, event_t);
 extern int manalinkeh_card_kuros_taken(int, int, event_t);
 extern int manalinkeh_card_kwain_itinerant_meddler(int, int, event_t);
@@ -7257,6 +7386,7 @@ extern int manalinkeh_card_lashknife_barrier(int, int, event_t);
 extern int manalinkeh_card_lashweed_lurker(int, int, event_t);
 extern int manalinkeh_card_lashwrithe(int, int, event_t);
 extern int manalinkeh_card_last_breath(int, int, event_t);
+extern int manalinkeh_card_last_caress(int, int, event_t);
 extern int manalinkeh_card_last_chance(int, int, event_t);
 extern int manalinkeh_card_last_ditch_effort(int, int, event_t);
 extern int manalinkeh_card_last_gasp(int, int, event_t);
@@ -7309,6 +7439,7 @@ extern int manalinkeh_card_lazav_dimir_mastermind(int, int, event_t);
 extern int manalinkeh_card_lazotep_chancellor(int, int, event_t);
 extern int manalinkeh_card_lazotep_plating(int, int, event_t);
 extern int manalinkeh_card_lazotep_reaver(int, int, event_t);
+extern int manalinkeh_card_lead_astray(int, int, event_t);
 extern int manalinkeh_card_lead_belly_chimera(int, int, event_t);
 extern int manalinkeh_card_lead_by_example(int, int, event_t);
 extern int manalinkeh_card_lead_golem(int, int, event_t);
@@ -7394,6 +7525,7 @@ extern int manalinkeh_card_leyline_tyrant(int, int, event_t);
 extern int manalinkeh_card_lhurgoyf(int, int, event_t);
 extern int manalinkeh_card_liability(int, int, event_t);
 extern int manalinkeh_card_liberate(int, int, event_t);
+extern int manalinkeh_card_liberated_dwarf(int, int, event_t);
 extern int manalinkeh_card_liberating_combustion(int, int, event_t);
 extern int manalinkeh_card_library_of_alexandria(int, int, event_t);
 extern int manalinkeh_card_library_of_lat_nam(int, int, event_t);
@@ -7495,6 +7627,7 @@ extern int manalinkeh_card_lim_dul_vault(int, int, event_t);
 extern int manalinkeh_card_lim_duls_cohort(int, int, event_t);
 extern int manalinkeh_card_lim_duls_hex(int, int, event_t);
 extern int manalinkeh_card_lim_duls_paladin(int, int, event_t);
+extern int manalinkeh_card_limestone_golem(int, int, event_t);
 extern int manalinkeh_card_limited_resources(int, int, event_t);
 extern int manalinkeh_card_limits_of_solidarity(int, int, event_t);
 extern int manalinkeh_card_lin_sivvi_defiant_hero(int, int, event_t);
@@ -7543,6 +7676,7 @@ extern int manalinkeh_card_llanowar_reborn(int, int, event_t);
 extern int manalinkeh_card_llanowar_sentinel(int, int, event_t);
 extern int manalinkeh_card_llanowar_tribe(int, int, event_t);
 extern int manalinkeh_card_llanowar_vanguard(int, int, event_t);
+extern int manalinkeh_card_llawan_cephalid_empress(int, int, event_t);
 extern int manalinkeh_card_loafing_giant(int, int, event_t);
 extern int manalinkeh_card_loam_dweller(int, int, event_t);
 extern int manalinkeh_card_loam_larva(int, int, event_t);
@@ -7568,6 +7702,7 @@ extern int manalinkeh_card_lonely_sandbar(int, int, event_t);
 extern int manalinkeh_card_long_forgotten_gohei(int, int, event_t);
 extern int manalinkeh_card_long_road_home(int, int, event_t);
 extern int manalinkeh_card_long_term_plans(int, int, event_t);
+extern int manalinkeh_card_longhorn_firebeast(int, int, event_t);
 extern int manalinkeh_card_longshot_squad(int, int, event_t);
 extern int manalinkeh_card_longtusk_cub(int, int, event_t);
 extern int manalinkeh_card_lonis_cryptozoologist(int, int, event_t);
@@ -7683,6 +7818,7 @@ extern int manalinkeh_card_macabre_waltz(int, int, event_t);
 extern int manalinkeh_card_macetail_hystrodon(int, int, event_t);
 extern int manalinkeh_card_machinate(int, int, event_t);
 extern int manalinkeh_card_mad_auntie(int, int, event_t);
+extern int manalinkeh_card_mad_dog(int, int, event_t);
 extern int manalinkeh_card_mad_prophet(int, int, event_t);
 extern int manalinkeh_card_madblind_mountain(int, int, event_t);
 extern int manalinkeh_card_madcap_experiment(int, int, event_t);
@@ -7702,6 +7838,7 @@ extern int manalinkeh_card_mage_il_vec(int, int, event_t);
 extern int manalinkeh_card_mage_ring_bully(int, int, event_t);
 extern int manalinkeh_card_mage_ring_network(int, int, event_t);
 extern int manalinkeh_card_mage_ring_responder(int, int, event_t);
+extern int manalinkeh_card_mage_s_guile(int, int, event_t);
 extern int manalinkeh_card_mage_slayer(int, int, event_t);
 extern int manalinkeh_card_magebane_armor(int, int, event_t);
 extern int manalinkeh_card_magefire_wings(int, int, event_t);
@@ -7732,6 +7869,7 @@ extern int manalinkeh_card_magnetic_mountain(int, int, event_t);
 extern int manalinkeh_card_magnetic_theft(int, int, event_t);
 extern int manalinkeh_card_magnify(int, int, event_t);
 extern int manalinkeh_card_magnifying_glass(int, int, event_t);
+extern int manalinkeh_card_magnigoth_treefolk(int, int, event_t);
 extern int manalinkeh_card_magnivore(int, int, event_t);
 extern int manalinkeh_card_magosi_the_waterveil(int, int, event_t);
 extern int manalinkeh_card_magus_of_the_abyss(int, int, event_t);
@@ -7750,6 +7888,7 @@ extern int manalinkeh_card_magus_of_the_vineyard(int, int, event_t);
 extern int manalinkeh_card_magus_of_the_wheel(int, int, event_t);
 extern int manalinkeh_card_magus_of_the_will(int, int, event_t);
 extern int manalinkeh_card_majestic_myriarch(int, int, event_t);
+extern int manalinkeh_card_major_teroh(int, int, event_t);
 extern int manalinkeh_card_make_a_stand(int, int, event_t);
 extern int manalinkeh_card_make_a_wish(int, int, event_t);
 extern int manalinkeh_card_make_mischief(int, int, event_t);
@@ -7797,6 +7936,7 @@ extern int manalinkeh_card_mana_geode(int, int, event_t);
 extern int manalinkeh_card_mana_geyser(int, int, event_t);
 extern int manalinkeh_card_mana_leak(int, int, event_t);
 extern int manalinkeh_card_mana_matrix(int, int, event_t);
+extern int manalinkeh_card_mana_maze(int, int, event_t);
 extern int manalinkeh_card_mana_reflection(int, int, event_t);
 extern int manalinkeh_card_mana_screw(int, int, event_t);
 extern int manalinkeh_card_mana_severance(int, int, event_t);
@@ -7813,6 +7953,7 @@ extern int manalinkeh_card_manamorphose(int, int, event_t);
 extern int manalinkeh_card_manaplasm(int, int, event_t);
 extern int manalinkeh_card_manaweft_sliver(int, int, event_t);
 extern int manalinkeh_card_mangara_of_corondor(int, int, event_t);
+extern int manalinkeh_card_mangara_s_equity(int, int, event_t);
 extern int manalinkeh_card_mangaras_blessing(int, int, event_t);
 extern int manalinkeh_card_manglehorn(int, int, event_t);
 extern int manalinkeh_card_maniacal_rage(int, int, event_t);
@@ -7914,11 +8055,13 @@ extern int manalinkeh_card_masako_the_humorless(int, int, event_t);
 extern int manalinkeh_card_mascot_exhibition(int, int, event_t);
 extern int manalinkeh_card_mask(int, int, event_t);
 extern int manalinkeh_card_mask_of_avacyn(int, int, event_t);
+extern int manalinkeh_card_mask_of_intolerance(int, int, event_t);
 extern int manalinkeh_card_mask_of_law_and_grace(int, int, event_t);
 extern int manalinkeh_card_mask_of_memory(int, int, event_t);
 extern int manalinkeh_card_mask_of_riddles(int, int, event_t);
 extern int manalinkeh_card_mask_of_the_mimic(int, int, event_t);
 extern int manalinkeh_card_masked_admirers(int, int, event_t);
+extern int manalinkeh_card_masked_gorgon(int, int, event_t);
 extern int manalinkeh_card_mass_appeal(int, int, event_t);
 extern int manalinkeh_card_mass_calcify(int, int, event_t);
 extern int manalinkeh_card_mass_hysteria(int, int, event_t);
@@ -8091,9 +8234,11 @@ extern int manalinkeh_card_metallurgic_summonings(int, int, event_t);
 extern int manalinkeh_card_metalspinners_puzzleknot(int, int, event_t);
 extern int manalinkeh_card_metalwork_colossus(int, int, event_t);
 extern int manalinkeh_card_metalworker(int, int, event_t);
+extern int manalinkeh_card_metamorphic_wurm(int, int, event_t);
 extern int manalinkeh_card_metathran_aerostat(int, int, event_t);
 extern int manalinkeh_card_metathran_elite(int, int, event_t);
 extern int manalinkeh_card_meteor_blast(int, int, event_t);
+extern int manalinkeh_card_meteor_crater(int, int, event_t);
 extern int manalinkeh_card_meteor_golem(int, int, event_t);
 extern int manalinkeh_card_meteor_shower(int, int, event_t);
 extern int manalinkeh_card_meteor_storm(int, int, event_t);
@@ -8136,6 +8281,7 @@ extern int manalinkeh_card_mikaeus_the_unhallowed(int, int, event_t);
 extern int manalinkeh_card_mikokoro_center_of_the_sea(int, int, event_t);
 extern int manalinkeh_card_mila_crafty_companion(int, int, event_t);
 extern int manalinkeh_card_militant_inquisitor(int, int, event_t);
+extern int manalinkeh_card_militant_monk(int, int, event_t);
 extern int manalinkeh_card_military_intelligence(int, int, event_t);
 extern int manalinkeh_card_militias_pride(int, int, event_t);
 extern int manalinkeh_card_millikin(int, int, event_t);
@@ -8213,12 +8359,14 @@ extern int manalinkeh_card_minister_of_inquiries(int, int, event_t);
 extern int manalinkeh_card_minister_of_pain(int, int, event_t);
 extern int manalinkeh_card_minotaur_explorer(int, int, event_t);
 extern int manalinkeh_card_minotaur_skullcleaver(int, int, event_t);
+extern int manalinkeh_card_minotaur_tactician(int, int, event_t);
 extern int manalinkeh_card_miracle_worker(int, int, event_t);
 extern int manalinkeh_card_miracolous_recovery(int, int, event_t);
 extern int manalinkeh_card_mirage_mirror(int, int, event_t);
 extern int manalinkeh_card_mirari2(int, int, event_t);
 extern int manalinkeh_card_miraris_wake(int, int, event_t);
 extern int manalinkeh_card_mire_blight(int, int, event_t);
+extern int manalinkeh_card_mire_kavu(int, int, event_t);
 extern int manalinkeh_card_mire_shade(int, int, event_t);
 extern int manalinkeh_card_mire_triton(int, int, event_t);
 extern int manalinkeh_card_miren_the_moaning_well(int, int, event_t);
@@ -8245,6 +8393,7 @@ extern int manalinkeh_card_mirror_sheen(int, int, event_t);
 extern int manalinkeh_card_mirror_sigil_sergeant(int, int, event_t);
 extern int manalinkeh_card_mirror_strike(int, int, event_t);
 extern int manalinkeh_card_mirror_universe(int, int, event_t);
+extern int manalinkeh_card_mirror_wall(int, int, event_t);
 extern int manalinkeh_card_mirrormade(int, int, event_t);
 extern int manalinkeh_card_mirrorpool(int, int, event_t);
 extern int manalinkeh_card_mirrorweave(int, int, event_t);
@@ -8257,6 +8406,7 @@ extern int manalinkeh_card_mischievous_quanar(int, int, event_t);
 extern int manalinkeh_card_misdirection(int, int, event_t);
 extern int manalinkeh_card_mise(int, int, event_t);
 extern int manalinkeh_card_misers_cage(int, int, event_t);
+extern int manalinkeh_card_misery_charm(int, int, event_t);
 extern int manalinkeh_card_misfortune(int, int, event_t);
 extern int manalinkeh_card_misguided_rage(int, int, event_t);
 extern int manalinkeh_card_mishra_artificer_prodigy(int, int, event_t);
@@ -8316,6 +8466,7 @@ extern int manalinkeh_card_mogg_conscripts(int, int, event_t);
 extern int manalinkeh_card_mogg_fanatic(int, int, event_t);
 extern int manalinkeh_card_mogg_flunkies(int, int, event_t);
 extern int manalinkeh_card_mogg_infestation(int, int, event_t);
+extern int manalinkeh_card_mogg_jailer(int, int, event_t);
 extern int manalinkeh_card_mogg_maniac(int, int, event_t);
 extern int manalinkeh_card_mogg_raider(int, int, event_t);
 extern int manalinkeh_card_mogg_salvage(int, int, event_t);
@@ -8403,6 +8554,7 @@ extern int manalinkeh_card_morbid_plunder(int, int, event_t);
 extern int manalinkeh_card_mordant_dragon(int, int, event_t);
 extern int manalinkeh_card_morgue_burst(int, int, event_t);
 extern int manalinkeh_card_morgue_thrull(int, int, event_t);
+extern int manalinkeh_card_morgue_toad(int, int, event_t);
 extern int manalinkeh_card_moriok_replica(int, int, event_t);
 extern int manalinkeh_card_moriok_rigger(int, int, event_t);
 extern int manalinkeh_card_morkrut_banshee(int, int, event_t);
@@ -8440,6 +8592,7 @@ extern int manalinkeh_card_mount_velus_manticore(int, int, event_t);
 extern int manalinkeh_card_mountain_titan(int, int, event_t);
 extern int manalinkeh_card_mountain_valley(int, int, event_t);
 extern int manalinkeh_card_mounted_archers(int, int, event_t);
+extern int manalinkeh_card_mournful_zombie(int, int, event_t);
 extern int manalinkeh_card_mourning(int, int, event_t);
 extern int manalinkeh_card_mourning_thrull(int, int, event_t);
 extern int manalinkeh_card_mournwhelk(int, int, event_t);
@@ -8457,6 +8610,7 @@ extern int manalinkeh_card_mu_yanling_sky_dancer(int, int, event_t);
 extern int manalinkeh_card_mu_yanling_sky_dancer_emblem(int, int, event_t);
 extern int manalinkeh_card_muck_drubb(int, int, event_t);
 extern int manalinkeh_card_muddle_the_mixture(int, int, event_t);
+extern int manalinkeh_card_mudhole(int, int, event_t);
 extern int manalinkeh_card_mudslide(int, int, event_t);
 extern int manalinkeh_card_mugging(int, int, event_t);
 extern int manalinkeh_card_mul_daya_channelers(int, int, event_t);
@@ -8588,6 +8742,8 @@ extern int manalinkeh_card_naked_singularity(int, int, event_t);
 extern int manalinkeh_card_nameless_inversion(int, int, event_t);
 extern int manalinkeh_card_nameless_one(int, int, event_t);
 extern int manalinkeh_card_nameless_race(int, int, event_t);
+extern int manalinkeh_card_nantuko_blightcutter(int, int, event_t);
+extern int manalinkeh_card_nantuko_calmer(int, int, event_t);
 extern int manalinkeh_card_nantuko_cultivator(int, int, event_t);
 extern int manalinkeh_card_nantuko_disciple(int, int, event_t);
 extern int manalinkeh_card_nantuko_elder(int, int, event_t);
@@ -8598,6 +8754,7 @@ extern int manalinkeh_card_nantuko_monastery_animated(int, int, event_t);
 extern int manalinkeh_card_nantuko_shade(int, int, event_t);
 extern int manalinkeh_card_nantuko_shaman(int, int, event_t);
 extern int manalinkeh_card_nantuko_shrine(int, int, event_t);
+extern int manalinkeh_card_nantuko_tracer(int, int, event_t);
 extern int manalinkeh_card_nantuko_vigilante(int, int, event_t);
 extern int manalinkeh_card_narcissism(int, int, event_t);
 extern int manalinkeh_card_narcolepsy(int, int, event_t);
@@ -8613,6 +8770,7 @@ extern int manalinkeh_card_nassari_dean_of_expression(int, int, event_t);
 extern int manalinkeh_card_nath_of_the_gilt_leaf(int, int, event_t);
 extern int manalinkeh_card_natural_affinity(int, int, event_t);
 extern int manalinkeh_card_natural_balance(int, int, event_t);
+extern int manalinkeh_card_natural_emergence(int, int, event_t);
 extern int manalinkeh_card_natural_end(int, int, event_t);
 extern int manalinkeh_card_natural_obsolescence(int, int, event_t);
 extern int manalinkeh_card_natural_order(int, int, event_t);
@@ -9070,6 +9228,7 @@ extern int manalinkeh_card_ondu_war_cleric(int, int, event_t);
 extern int manalinkeh_card_one_dozen_eyes(int, int, event_t);
 extern int manalinkeh_card_one_eyed_scarecrow(int, int, event_t);
 extern int manalinkeh_card_one_thousand_lashes(int, int, event_t);
+extern int manalinkeh_card_one_with_nature(int, int, event_t);
 extern int manalinkeh_card_one_with_the_machine(int, int, event_t);
 extern int manalinkeh_card_one_with_the_stars(int, int, event_t);
 extern int manalinkeh_card_ongoing_investigation(int, int, event_t);
@@ -9206,6 +9365,7 @@ extern int manalinkeh_card_orzhova_the_church_of_deals(int, int, event_t);
 extern int manalinkeh_card_osai_vultures(int, int, event_t);
 extern int manalinkeh_card_ostracize(int, int, event_t);
 extern int manalinkeh_card_otaria(int, int, event_t);
+extern int manalinkeh_card_otarian_juggernaut(int, int, event_t);
 extern int manalinkeh_card_otherworld_atlas(int, int, event_t);
 extern int manalinkeh_card_otherworldly_journey(int, int, event_t);
 extern int manalinkeh_card_otherworldly_outburst(int, int, event_t);
@@ -9337,6 +9497,9 @@ extern int manalinkeh_card_parasitic_strix(int, int, event_t);
 extern int manalinkeh_card_parch(int, int, event_t);
 extern int manalinkeh_card_pardic_arsonist(int, int, event_t);
 extern int manalinkeh_card_pardic_dragon(int, int, event_t);
+extern int manalinkeh_card_pardic_lancer(int, int, event_t);
+extern int manalinkeh_card_pardic_miner(int, int, event_t);
+extern int manalinkeh_card_pardic_swordsmith(int, int, event_t);
 extern int manalinkeh_card_parhelion_ii(int, int, event_t);
 extern int manalinkeh_card_parhelion_patrol(int, int, event_t);
 extern int manalinkeh_card_pariah(int, int, event_t);
@@ -9362,6 +9525,7 @@ extern int manalinkeh_card_pathbreaker_wurm(int, int, event_t);
 extern int manalinkeh_card_pathrazer_of_ulamog(int, int, event_t);
 extern int manalinkeh_card_pathway_arrows(int, int, event_t);
 extern int manalinkeh_card_patient_rebuilding(int, int, event_t);
+extern int manalinkeh_card_patriarch_s_desire(int, int, event_t);
 extern int manalinkeh_card_patriarchs_bidding(int, int, event_t);
 extern int manalinkeh_card_patricians_scorn(int, int, event_t);
 extern int manalinkeh_card_patrol_hound(int, int, event_t);
@@ -9390,6 +9554,7 @@ extern int manalinkeh_card_pearl_dragon(int, int, event_t);
 extern int manalinkeh_card_pearl_lake_ancient(int, int, event_t);
 extern int manalinkeh_card_pearl_medallion(int, int, event_t);
 extern int manalinkeh_card_pearl_shard(int, int, event_t);
+extern int manalinkeh_card_pearlspear_courier(int, int, event_t);
 extern int manalinkeh_card_peat_bog(int, int, event_t);
 extern int manalinkeh_card_peek(int, int, event_t);
 extern int manalinkeh_card_peel_from_reality(int, int, event_t);
@@ -9412,6 +9577,7 @@ extern int manalinkeh_card_pentagram_of_the_ages(int, int, event_t);
 extern int manalinkeh_card_pentarch_paladin(int, int, event_t);
 extern int manalinkeh_card_pentavus(int, int, event_t);
 extern int manalinkeh_card_penumbra_bobcat(int, int, event_t);
+extern int manalinkeh_card_penumbra_kavu(int, int, event_t);
 extern int manalinkeh_card_penumbra_spider(int, int, event_t);
 extern int manalinkeh_card_penumbra_wurm(int, int, event_t);
 extern int manalinkeh_card_people_of_the_woods(int, int, event_t);
@@ -9449,6 +9615,7 @@ extern int manalinkeh_card_petalmane_baku(int, int, event_t);
 extern int manalinkeh_card_petals_of_insight(int, int, event_t);
 extern int manalinkeh_card_petra_sphinx(int, int, event_t);
 extern int manalinkeh_card_petradon(int, int, event_t);
+extern int manalinkeh_card_petravark(int, int, event_t);
 extern int manalinkeh_card_petrified_field(int, int, event_t);
 extern int manalinkeh_card_petrified_wood_kin(int, int, event_t);
 extern int manalinkeh_card_petty_theft(int, int, event_t);
@@ -9485,6 +9652,7 @@ extern int manalinkeh_card_phylath_world_sculptor(int, int, event_t);
 extern int manalinkeh_card_phyresis(int, int, event_t);
 extern int manalinkeh_card_phyrexian_altar(int, int, event_t);
 extern int manalinkeh_card_phyrexian_arena(int, int, event_t);
+extern int manalinkeh_card_phyrexian_bloodstock(int, int, event_t);
 extern int manalinkeh_card_phyrexian_boon(int, int, event_t);
 extern int manalinkeh_card_phyrexian_broodlings(int, int, event_t);
 extern int manalinkeh_card_phyrexian_colossus(int, int, event_t);
@@ -9562,6 +9730,7 @@ extern int manalinkeh_card_pinion_feast(int, int, event_t);
 extern int manalinkeh_card_pinnacle_of_rage(int, int, event_t);
 extern int manalinkeh_card_pious_evangel(int, int, event_t);
 extern int manalinkeh_card_pious_kitsune(int, int, event_t);
+extern int manalinkeh_card_piper_s_melody(int, int, event_t);
 extern int manalinkeh_card_pir_imaginative_rascal(int, int, event_t);
 extern int manalinkeh_card_piracy_charm(int, int, event_t);
 extern int manalinkeh_card_piranha_marsh(int, int, event_t);
@@ -9608,6 +9777,7 @@ extern int manalinkeh_card_plagued_rusalka(int, int, event_t);
 extern int manalinkeh_card_plaguemaw_beast(int, int, event_t);
 extern int manalinkeh_card_planar_birth(int, int, event_t);
 extern int manalinkeh_card_planar_bridge(int, int, event_t);
+extern int manalinkeh_card_planar_chaos(int, int, event_t);
 extern int manalinkeh_card_planar_cleansing(int, int, event_t);
 extern int manalinkeh_card_planar_collapse(int, int, event_t);
 extern int manalinkeh_card_planar_despair(int, int, event_t);
@@ -9618,6 +9788,9 @@ extern int manalinkeh_card_planar_portal(int, int, event_t);
 extern int manalinkeh_card_planar_void(int, int, event_t);
 extern int manalinkeh_card_planebound_accomplice(int, int, event_t);
 extern int manalinkeh_card_planechase(int, int, event_t);
+extern int manalinkeh_card_planeswalker_s_favor(int, int, event_t);
+extern int manalinkeh_card_planeswalker_s_fury(int, int, event_t);
+extern int manalinkeh_card_planeswalker_s_mirth(int, int, event_t);
 extern int manalinkeh_card_planewide_celebration(int, int, event_t);
 extern int manalinkeh_card_plant_elemental(int, int, event_t);
 extern int manalinkeh_card_plant_token(int, int, event_t);
@@ -9856,6 +10029,7 @@ extern int manalinkeh_card_prowess_of_the_fair(int, int, event_t);
 extern int manalinkeh_card_prowlers_helm(int, int, event_t);
 extern int manalinkeh_card_prowling_felidar(int, int, event_t);
 extern int manalinkeh_card_prowling_nightstalker(int, int, event_t);
+extern int manalinkeh_card_prowling_pangolin(int, int, event_t);
 extern int manalinkeh_card_prowling_serpopard(int, int, event_t);
 extern int manalinkeh_card_prying_questions(int, int, event_t);
 extern int manalinkeh_card_psionic_blast(int, int, event_t);
@@ -9891,6 +10065,7 @@ extern int manalinkeh_card_pull_from_eternity(int, int, event_t);
 extern int manalinkeh_card_pull_from_the_deep(int, int, event_t);
 extern int manalinkeh_card_pull_from_tomorrow(int, int, event_t);
 extern int manalinkeh_card_pulmonic_sliver(int, int, event_t);
+extern int manalinkeh_card_pulsating_illusion(int, int, event_t);
 extern int manalinkeh_card_pulse_of_murasa(int, int, event_t);
 extern int manalinkeh_card_pulse_of_the_dross(int, int, event_t);
 extern int manalinkeh_card_pulse_of_the_fields(int, int, event_t);
@@ -9939,6 +10114,7 @@ extern int manalinkeh_card_putrid_leech(int, int, event_t);
 extern int manalinkeh_card_putrid_raptor(int, int, event_t);
 extern int manalinkeh_card_putrid_warrior(int, int, event_t);
 extern int manalinkeh_card_pygmy_hippo(int, int, event_t);
+extern int manalinkeh_card_pygmy_kavu(int, int, event_t);
 extern int manalinkeh_card_pygmy_pyrosaur(int, int, event_t);
 extern int manalinkeh_card_pygmy_troll(int, int, event_t);
 extern int manalinkeh_card_pyknite(int, int, event_t);
@@ -9977,6 +10153,7 @@ extern int manalinkeh_card_qasali_slingers(int, int, event_t);
 extern int manalinkeh_card_quag_sickness(int, int, event_t);
 extern int manalinkeh_card_quag_vampires(int, int, event_t);
 extern int manalinkeh_card_quagmire(int, int, event_t);
+extern int manalinkeh_card_quagmire_druid(int, int, event_t);
 extern int manalinkeh_card_quagmire_lamprey(int, int, event_t);
 extern int manalinkeh_card_quagnoth(int, int, event_t);
 extern int manalinkeh_card_quandrix_apprentice(int, int, event_t);
@@ -10042,6 +10219,7 @@ extern int manalinkeh_card_radiant_epicure(int, int, event_t);
 extern int manalinkeh_card_radiant_essence(int, int, event_t);
 extern int manalinkeh_card_radiant_flames(int, int, event_t);
 extern int manalinkeh_card_radiant_fountain(int, int, event_t);
+extern int manalinkeh_card_radiant_kavu(int, int, event_t);
 extern int manalinkeh_card_radiant_purge(int, int, event_t);
 extern int manalinkeh_card_radiant_scrollwielder(int, int, event_t);
 extern int manalinkeh_card_radiant_serra_archangel(int, int, event_t);
@@ -10259,6 +10437,7 @@ extern int manalinkeh_card_reaver_drone(int, int, event_t);
 extern int manalinkeh_card_rebbec_architect_of_ascension(int, int, event_t);
 extern int manalinkeh_card_rebel_informer(int, int, event_t);
 extern int manalinkeh_card_rebellion_of_the_flamekin(int, int, event_t);
+extern int manalinkeh_card_reborn_hero(int, int, event_t);
 extern int manalinkeh_card_reborn_hope(int, int, event_t);
 extern int manalinkeh_card_rebound(int, int, event_t);
 extern int manalinkeh_card_rebuff_the_wicked(int, int, event_t);
@@ -10317,6 +10496,7 @@ extern int manalinkeh_card_reflecting_pool(int, int, event_t);
 extern int manalinkeh_card_reflector_mage(int, int, event_t);
 extern int manalinkeh_card_reflexes(int, int, event_t);
 extern int manalinkeh_card_refocus(int, int, event_t);
+extern int manalinkeh_card_refresh(int, int, event_t);
 extern int manalinkeh_card_refreshing_rain(int, int, event_t);
 extern int manalinkeh_card_refuse_cooperate(int, int, event_t);
 extern int manalinkeh_card_regal_behemoth(int, int, event_t);
@@ -10419,6 +10599,7 @@ extern int manalinkeh_card_reservoir_walker(int, int, event_t);
 extern int manalinkeh_card_reset(int, int, event_t);
 extern int manalinkeh_card_reshape(int, int, event_t);
 extern int manalinkeh_card_reshape_the_earth(int, int, event_t);
+extern int manalinkeh_card_resilient_wanderer(int, int, event_t);
 extern int manalinkeh_card_resistance_fighter(int, int, event_t);
 extern int manalinkeh_card_resize(int, int, event_t);
 extern int manalinkeh_card_resolute_archangel(int, int, event_t);
@@ -10506,6 +10687,7 @@ extern int manalinkeh_card_revoke_existence(int, int, event_t);
 extern int manalinkeh_card_revoke_privileges(int, int, event_t);
 extern int manalinkeh_card_revolutionary_rebuff(int, int, event_t);
 extern int manalinkeh_card_revolutionist(int, int, event_t);
+extern int manalinkeh_card_reward_the_faithful(int, int, event_t);
 extern int manalinkeh_card_rewards_of_diversity(int, int, event_t);
 extern int manalinkeh_card_rewind(int, int, event_t);
 extern int manalinkeh_card_reya_dawnbringer(int, int, event_t);
@@ -10552,6 +10734,7 @@ extern int manalinkeh_card_riftwing_cloudskate(int, int, event_t);
 extern int manalinkeh_card_righteous_aura(int, int, event_t);
 extern int manalinkeh_card_righteous_autority(int, int, event_t);
 extern int manalinkeh_card_righteous_blow(int, int, event_t);
+extern int manalinkeh_card_righteous_cause(int, int, event_t);
 extern int manalinkeh_card_righteous_charge(int, int, event_t);
 extern int manalinkeh_card_righteous_confluence(int, int, event_t);
 extern int manalinkeh_card_righteous_fury(int, int, event_t);
@@ -10659,6 +10842,7 @@ extern int manalinkeh_card_robber_of_the_rich(int, int, event_t);
 extern int manalinkeh_card_roc_egg(int, int, event_t);
 extern int manalinkeh_card_roc_hatchling(int, int, event_t);
 extern int manalinkeh_card_rock_hydra(int, int, event_t);
+extern int manalinkeh_card_rock_jockey(int, int, event_t);
 extern int manalinkeh_card_rock_lobster(int, int, event_t);
 extern int manalinkeh_card_rock_slide(int, int, event_t);
 extern int manalinkeh_card_rock_token(int, int, event_t);
@@ -10769,6 +10953,7 @@ extern int manalinkeh_card_rules_engine(int, int, event_t);
 extern int manalinkeh_card_rumbling_crescendo(int, int, event_t);
 extern int manalinkeh_card_rumbling_slum(int, int, event_t);
 extern int manalinkeh_card_rummaging_goblin(int, int, event_t);
+extern int manalinkeh_card_rummaging_wizard(int, int, event_t);
 extern int manalinkeh_card_rumors_of_my_death(int, int, event_t);
 extern int manalinkeh_card_run_amok(int, int, event_t);
 extern int manalinkeh_card_run_wild(int, int, event_t);
@@ -10904,6 +11089,7 @@ extern int manalinkeh_card_salvaging_station(int, int, event_t);
 extern int manalinkeh_card_samite_alchemist(int, int, event_t);
 extern int manalinkeh_card_samite_archer(int, int, event_t);
 extern int manalinkeh_card_samite_blessing(int, int, event_t);
+extern int manalinkeh_card_samite_elder(int, int, event_t);
 extern int manalinkeh_card_samite_healer(int, int, event_t);
 extern int manalinkeh_card_samite_ministration(int, int, event_t);
 extern int manalinkeh_card_samite_sanctuary(int, int, event_t);
@@ -10938,6 +11124,7 @@ extern int manalinkeh_card_sandsteppe_mastodon(int, int, event_t);
 extern int manalinkeh_card_sandsteppe_outcast(int, int, event_t);
 extern int manalinkeh_card_sandsteppe_scavenger(int, int, event_t);
 extern int manalinkeh_card_sandstone_bridge(int, int, event_t);
+extern int manalinkeh_card_sandstone_deadfall(int, int, event_t);
 extern int manalinkeh_card_sandstone_needle(int, int, event_t);
 extern int manalinkeh_card_sandstone_oracle(int, int, event_t);
 extern int manalinkeh_card_sandstorm(int, int, event_t);
@@ -10996,6 +11183,8 @@ extern int manalinkeh_card_savaen_elves(int, int, event_t);
 extern int manalinkeh_card_savage_alliance(int, int, event_t);
 extern int manalinkeh_card_savage_beating(int, int, event_t);
 extern int manalinkeh_card_savage_conception(int, int, event_t);
+extern int manalinkeh_card_savage_firecat(int, int, event_t);
+extern int manalinkeh_card_savage_gorilla(int, int, event_t);
 extern int manalinkeh_card_savage_knucklebone(int, int, event_t);
 extern int manalinkeh_card_savage_offensive(int, int, event_t);
 extern int manalinkeh_card_savage_punch(int, int, event_t);
@@ -11115,6 +11304,7 @@ extern int manalinkeh_card_scrapheap_scrounger(int, int, event_t);
 extern int manalinkeh_card_scrapyard_mongrel(int, int, event_t);
 extern int manalinkeh_card_scrapyard_salvo(int, int, event_t);
 extern int manalinkeh_card_screaming_seahawk(int, int, event_t);
+extern int manalinkeh_card_screams_of_the_damned(int, int, event_t);
 extern int manalinkeh_card_screeching_bat(int, int, event_t);
 extern int manalinkeh_card_screeching_silcaw(int, int, event_t);
 extern int manalinkeh_card_screeching_skaab(int, int, event_t);
@@ -11152,6 +11342,7 @@ extern int manalinkeh_card_sea_gate_wreckage(int, int, event_t);
 extern int manalinkeh_card_sea_gods_revenge(int, int, event_t);
 extern int manalinkeh_card_sea_kings_blessing(int, int, event_t);
 extern int manalinkeh_card_sea_of_sand(int, int, event_t);
+extern int manalinkeh_card_sea_s_claim(int, int, event_t);
 extern int manalinkeh_card_sea_scryer(int, int, event_t);
 extern int manalinkeh_card_sea_serpent(int, int, event_t);
 extern int manalinkeh_card_sea_troll(int, int, event_t);
@@ -11196,6 +11387,7 @@ extern int manalinkeh_card_second_chance(int, int, event_t);
 extern int manalinkeh_card_second_harvest(int, int, event_t);
 extern int manalinkeh_card_second_sight(int, int, event_t);
 extern int manalinkeh_card_second_sunrise(int, int, event_t);
+extern int manalinkeh_card_second_thoughts(int, int, event_t);
 extern int manalinkeh_card_second_wind(int, int, event_t);
 extern int manalinkeh_card_secret_of_paradise(int, int, event_t);
 extern int manalinkeh_card_secret_plan(int, int, event_t);
@@ -11309,6 +11501,7 @@ extern int manalinkeh_card_serene_master(int, int, event_t);
 extern int manalinkeh_card_serene_offering(int, int, event_t);
 extern int manalinkeh_card_serene_remembrance(int, int, event_t);
 extern int manalinkeh_card_serene_steward(int, int, event_t);
+extern int manalinkeh_card_serene_sunset(int, int, event_t);
 extern int manalinkeh_card_serenity(int, int, event_t);
 extern int manalinkeh_card_serpent_assassin(int, int, event_t);
 extern int manalinkeh_card_serpent_generator(int, int, event_t);
@@ -11388,6 +11581,7 @@ extern int manalinkeh_card_shadrix_silverquill(int, int, event_t);
 extern int manalinkeh_card_shah_of_naar_isle(int, int, event_t);
 extern int manalinkeh_card_shaile_dean_of_radiance(int, int, event_t);
 extern int manalinkeh_card_shalai_voice_of_plenty(int, int, event_t);
+extern int manalinkeh_card_shaleskin_bruiser(int, int, event_t);
 extern int manalinkeh_card_shallow_grave(int, int, event_t);
 extern int manalinkeh_card_shaman_en_kor(int, int, event_t);
 extern int manalinkeh_card_shaman_of_the_great_hunt(int, int, event_t);
@@ -11456,6 +11650,7 @@ extern int manalinkeh_card_shidako_broodmistress(int, int, event_t);
 extern int manalinkeh_card_shield_dancer(int, int, event_t);
 extern int manalinkeh_card_shield_mare(int, int, event_t);
 extern int manalinkeh_card_shield_mate(int, int, event_t);
+extern int manalinkeh_card_shield_of_duty_and_reason(int, int, event_t);
 extern int manalinkeh_card_shield_of_kaldra(int, int, event_t);
 extern int manalinkeh_card_shield_of_the_ages(int, int, event_t);
 extern int manalinkeh_card_shield_of_the_avatar(int, int, event_t);
@@ -11467,6 +11662,7 @@ extern int manalinkeh_card_shielded_by_faith(int, int, event_t);
 extern int manalinkeh_card_shielded_passage(int, int, event_t);
 extern int manalinkeh_card_shieldhide_dragon(int, int, event_t);
 extern int manalinkeh_card_shielding_plax(int, int, event_t);
+extern int manalinkeh_card_shieldmage_elder(int, int, event_t);
 extern int manalinkeh_card_shieldmates_blessing(int, int, event_t);
 extern int manalinkeh_card_shields_of_velis_vel(int, int, event_t);
 extern int manalinkeh_card_shifting_ceratops(int, int, event_t);
@@ -11527,6 +11723,7 @@ extern int manalinkeh_card_shredding_winds(int, int, event_t);
 extern int manalinkeh_card_shreds_of_sanity(int, int, event_t);
 extern int manalinkeh_card_shrewd_hatchling(int, int, event_t);
 extern int manalinkeh_card_shrewd_negotiation(int, int, event_t);
+extern int manalinkeh_card_shriek_of_dread(int, int, event_t);
 extern int manalinkeh_card_shriekgeist(int, int, event_t);
 extern int manalinkeh_card_shriekhorn(int, int, event_t);
 extern int manalinkeh_card_shrieking_affliction(int, int, event_t);
@@ -11658,16 +11855,19 @@ extern int manalinkeh_card_simic_keyrune(int, int, event_t);
 extern int manalinkeh_card_simic_manipulator(int, int, event_t);
 extern int manalinkeh_card_simic_signet(int, int, event_t);
 extern int manalinkeh_card_simoon(int, int, event_t);
+extern int manalinkeh_card_simplify(int, int, event_t);
 extern int manalinkeh_card_simulacrum(int, int, event_t);
 extern int manalinkeh_card_sin_collector(int, int, event_t);
 extern int manalinkeh_card_sin_prodder(int, int, event_t);
 extern int manalinkeh_card_sindbad(int, int, event_t);
+extern int manalinkeh_card_singe(int, int, event_t);
 extern int manalinkeh_card_singing_bell_strike(int, int, event_t);
 extern int manalinkeh_card_singing_tree(int, int, event_t);
 extern int manalinkeh_card_single_combat(int, int, event_t);
 extern int manalinkeh_card_sinister_concoction(int, int, event_t);
 extern int manalinkeh_card_sinister_possession(int, int, event_t);
 extern int manalinkeh_card_sinister_starfish(int, int, event_t);
+extern int manalinkeh_card_sinister_strength(int, int, event_t);
 extern int manalinkeh_card_sink_into_takenuma(int, int, event_t);
 extern int manalinkeh_card_sins_of_the_past(int, int, event_t);
 extern int manalinkeh_card_sinuous_vermin(int, int, event_t);
@@ -11778,8 +11978,10 @@ extern int manalinkeh_card_skyscribing(int, int, event_t);
 extern int manalinkeh_card_skyshaper(int, int, event_t);
 extern int manalinkeh_card_skyship_plunderer(int, int, event_t);
 extern int manalinkeh_card_skyship_stalker(int, int, event_t);
+extern int manalinkeh_card_skyshooter(int, int, event_t);
 extern int manalinkeh_card_skyshroud_archer(int, int, event_t);
 extern int manalinkeh_card_skyshroud_behemoth(int, int, event_t);
+extern int manalinkeh_card_skyshroud_blessing(int, int, event_t);
 extern int manalinkeh_card_skyshroud_claim(int, int, event_t);
 extern int manalinkeh_card_skyshroud_cutter(int, int, event_t);
 extern int manalinkeh_card_skyshroud_elite(int, int, event_t);
@@ -11818,6 +12020,7 @@ extern int manalinkeh_card_sleep(int, int, event_t);
 extern int manalinkeh_card_sleeper_agent(int, int, event_t);
 extern int manalinkeh_card_sleepers_guile(int, int, event_t);
 extern int manalinkeh_card_sleepers_robe(int, int, event_t);
+extern int manalinkeh_card_sleeping_potion(int, int, event_t);
 extern int manalinkeh_card_sleight_of_hand(int, int, event_t);
 extern int manalinkeh_card_sleight_of_mind(int, int, event_t);
 extern int manalinkeh_card_slice_and_dice(int, int, event_t);
@@ -11825,6 +12028,7 @@ extern int manalinkeh_card_slice_in_twain(int, int, event_t);
 extern int manalinkeh_card_slime_molding(int, int, event_t);
 extern int manalinkeh_card_slimefoot_the_stowaway(int, int, event_t);
 extern int manalinkeh_card_slimy_kavu(int, int, event_t);
+extern int manalinkeh_card_slingshot_goblin(int, int, event_t);
 extern int manalinkeh_card_slinn_voda_the_rising_deep(int, int, event_t);
 extern int manalinkeh_card_slip_through_space(int, int, event_t);
 extern int manalinkeh_card_slippery_bogle(int, int, event_t);
@@ -11837,6 +12041,7 @@ extern int manalinkeh_card_slith_strider(int, int, event_t);
 extern int manalinkeh_card_slitherhead(int, int, event_t);
 extern int manalinkeh_card_slithering_shade(int, int, event_t);
 extern int manalinkeh_card_slithermuse(int, int, event_t);
+extern int manalinkeh_card_slithery_stalker(int, int, event_t);
 extern int manalinkeh_card_sliver_hive(int, int, event_t);
 extern int manalinkeh_card_sliver_hivelord(int, int, event_t);
 extern int manalinkeh_card_sliver_legion(int, int, event_t);
@@ -12056,6 +12261,7 @@ extern int manalinkeh_card_spark_fiend(int, int, event_t);
 extern int manalinkeh_card_spark_jolt(int, int, event_t);
 extern int manalinkeh_card_spark_mage(int, int, event_t);
 extern int manalinkeh_card_spark_of_creativity(int, int, event_t);
+extern int manalinkeh_card_spark_spray(int, int, event_t);
 extern int manalinkeh_card_spark_trooper(int, int, event_t);
 extern int manalinkeh_card_sparkcaster(int, int, event_t);
 extern int manalinkeh_card_sparkmage_apprentice(int, int, event_t);
@@ -12121,6 +12327,7 @@ extern int manalinkeh_card_spellbinder(int, int, event_t);
 extern int manalinkeh_card_spellbook(int, int, event_t);
 extern int manalinkeh_card_spellbound_dragon(int, int, event_t);
 extern int manalinkeh_card_spellbreaker_behemoth(int, int, event_t);
+extern int manalinkeh_card_spellgorger_barbarian(int, int, event_t);
 extern int manalinkeh_card_spellheart_chimera(int, int, event_t);
 extern int manalinkeh_card_spelljack(int, int, event_t);
 extern int manalinkeh_card_spellseeker(int, int, event_t);
@@ -12221,6 +12428,7 @@ extern int manalinkeh_card_spiritual_asylum(int, int, event_t);
 extern int manalinkeh_card_spiritual_focus(int, int, event_t);
 extern int manalinkeh_card_spiritual_sanctury(int, int, event_t);
 extern int manalinkeh_card_spiritual_visit(int, int, event_t);
+extern int manalinkeh_card_spiritualize(int, int, event_t);
 extern int manalinkeh_card_spite_of_mogis(int, int, event_t);
 extern int manalinkeh_card_spitebellows(int, int, event_t);
 extern int manalinkeh_card_spiteflame_witch(int, int, event_t);
@@ -12234,6 +12442,7 @@ extern int manalinkeh_card_spiteful_sliver(int, int, event_t);
 extern int manalinkeh_card_spiteful_visions(int, int, event_t);
 extern int manalinkeh_card_spitemare(int, int, event_t);
 extern int manalinkeh_card_spitfire_bastion(int, int, event_t);
+extern int manalinkeh_card_spitfire_handler(int, int, event_t);
 extern int manalinkeh_card_spitting_hydra(int, int, event_t);
 extern int manalinkeh_card_spitting_image(int, int, event_t);
 extern int manalinkeh_card_spitting_slug(int, int, event_t);
@@ -12287,6 +12496,7 @@ extern int manalinkeh_card_sprouting_thrinax(int, int, event_t);
 extern int manalinkeh_card_sprouting_vines(int, int, event_t);
 extern int manalinkeh_card_spur_grappler(int, int, event_t);
 extern int manalinkeh_card_spurnmage_advocate(int, int, event_t);
+extern int manalinkeh_card_spurred_wolverine(int, int, event_t);
 extern int manalinkeh_card_squadron_hawk(int, int, event_t);
 extern int manalinkeh_card_squall(int, int, event_t);
 extern int manalinkeh_card_squall_drifter(int, int, event_t);
@@ -12323,6 +12533,7 @@ extern int manalinkeh_card_staff_of_the_mind_magus(int, int, event_t);
 extern int manalinkeh_card_staff_of_the_sun_magus(int, int, event_t);
 extern int manalinkeh_card_staff_of_the_wild_magus(int, int, event_t);
 extern int manalinkeh_card_staff_of_zegon(int, int, event_t);
+extern int manalinkeh_card_stag_beetle(int, int, event_t);
 extern int manalinkeh_card_staggershock(int, int, event_t);
 extern int manalinkeh_card_stain_the_mind(int, int, event_t);
 extern int manalinkeh_card_stalking_assassin(int, int, event_t);
@@ -12353,6 +12564,7 @@ extern int manalinkeh_card_starfall(int, int, event_t);
 extern int manalinkeh_card_starfield_of_nyx(int, int, event_t);
 extern int manalinkeh_card_starke_of_rath(int, int, event_t);
 extern int manalinkeh_card_starlight(int, int, event_t);
+extern int manalinkeh_card_starlight_invoker(int, int, event_t);
 extern int manalinkeh_card_starlit_sanctum(int, int, event_t);
 extern int manalinkeh_card_starstorm(int, int, event_t);
 extern int manalinkeh_card_start_finish(int, int, event_t);
@@ -12378,6 +12590,8 @@ extern int manalinkeh_card_steal_enchantment(int, int, event_t);
 extern int manalinkeh_card_stealer_of_secrets(int, int, event_t);
 extern int manalinkeh_card_steam_augury(int, int, event_t);
 extern int manalinkeh_card_steam_blast(int, int, event_t);
+extern int manalinkeh_card_steam_vines(int, int, event_t);
+extern int manalinkeh_card_steamclaw(int, int, event_t);
 extern int manalinkeh_card_steel_dromedary(int, int, event_t);
 extern int manalinkeh_card_steel_golem(int, int, event_t);
 extern int manalinkeh_card_steel_hellkite(int, int, event_t);
@@ -12402,12 +12616,14 @@ extern int manalinkeh_card_steppe_glider(int, int, event_t);
 extern int manalinkeh_card_steppe_lynx(int, int, event_t);
 extern int manalinkeh_card_sterling_grove(int, int, event_t);
 extern int manalinkeh_card_stern_constable(int, int, event_t);
+extern int manalinkeh_card_stern_judge(int, int, event_t);
 extern int manalinkeh_card_stern_marshal(int, int, event_t);
 extern int manalinkeh_card_stern_mentor(int, int, event_t);
 extern int manalinkeh_card_stern_proctor(int, int, event_t);
 extern int manalinkeh_card_steward_of_valeron(int, int, event_t);
 extern int manalinkeh_card_stifle(int, int, event_t);
 extern int manalinkeh_card_stigma_lasher(int, int, event_t);
+extern int manalinkeh_card_still_life(int, int, event_t);
 extern int manalinkeh_card_stillmoon_cavalier(int, int, event_t);
 extern int manalinkeh_card_stingerfling_spider(int, int, event_t);
 extern int manalinkeh_card_stinging_barrier(int, int, event_t);
@@ -12433,6 +12649,7 @@ extern int manalinkeh_card_stitchers_supplier(int, int, event_t);
 extern int manalinkeh_card_stitchwing_skaab(int, int, event_t);
 extern int manalinkeh_card_stocking_tiger(int, int, event_t);
 extern int manalinkeh_card_stoic_angel(int, int, event_t);
+extern int manalinkeh_card_stoic_champion(int, int, event_t);
 extern int manalinkeh_card_stoic_rebuttal(int, int, event_t);
 extern int manalinkeh_card_stoke_the_flames(int, int, event_t);
 extern int manalinkeh_card_stolen_goods(int, int, event_t);
@@ -12447,6 +12664,7 @@ extern int manalinkeh_card_stone_giant(int, int, event_t);
 extern int manalinkeh_card_stone_haven_medic(int, int, event_t);
 extern int manalinkeh_card_stone_haven_outfitter(int, int, event_t);
 extern int manalinkeh_card_stone_haven_pilgrim(int, int, event_t);
+extern int manalinkeh_card_stone_kavu(int, int, event_t);
 extern int manalinkeh_card_stone_spirit(int, int, event_t);
 extern int manalinkeh_card_stone_tongue_basilisk(int, int, event_t);
 extern int manalinkeh_card_stonebound_mentor(int, int, event_t);
@@ -12468,6 +12686,7 @@ extern int manalinkeh_card_stoneshaker_shaman(int, int, event_t);
 extern int manalinkeh_card_stoneshock_giant(int, int, event_t);
 extern int manalinkeh_card_stonewise_fortifier(int, int, event_t);
 extern int manalinkeh_card_stonewood_invocation(int, int, event_t);
+extern int manalinkeh_card_stonewood_invoker(int, int, event_t);
 extern int manalinkeh_card_stonewright(int, int, event_t);
 extern int manalinkeh_card_stony_silence(int, int, event_t);
 extern int manalinkeh_card_stonybrook_angler(int, int, event_t);
@@ -12594,6 +12813,7 @@ extern int manalinkeh_card_sudden_reclamation(int, int, event_t);
 extern int manalinkeh_card_sudden_shock(int, int, event_t);
 extern int manalinkeh_card_sudden_spoiling(int, int, event_t);
 extern int manalinkeh_card_sudden_storm(int, int, event_t);
+extern int manalinkeh_card_sudden_strength(int, int, event_t);
 extern int manalinkeh_card_suffocating_blast(int, int, event_t);
 extern int manalinkeh_card_sulam_djinn(int, int, event_t);
 extern int manalinkeh_card_suleimans_legacy(int, int, event_t);
@@ -12691,6 +12911,7 @@ extern int manalinkeh_card_surging_dementia(int, int, event_t);
 extern int manalinkeh_card_surging_flame(int, int, event_t);
 extern int manalinkeh_card_surging_might(int, int, event_t);
 extern int manalinkeh_card_surging_sentinels(int, int, event_t);
+extern int manalinkeh_card_surprise_deployment(int, int, event_t);
 extern int manalinkeh_card_surrak_dragonclaw(int, int, event_t);
 extern int manalinkeh_card_surrak_the_hunt_caller(int, int, event_t);
 extern int manalinkeh_card_surrakar_marauder(int, int, event_t);
@@ -12733,12 +12954,14 @@ extern int manalinkeh_card_sweep_away(int, int, event_t);
 extern int manalinkeh_card_sweep_the_skies(int, int, event_t);
 extern int manalinkeh_card_sweet_gum_recluse(int, int, event_t);
 extern int manalinkeh_card_swell_of_growth(int, int, event_t);
+extern int manalinkeh_card_swelter(int, int, event_t);
 extern int manalinkeh_card_sweltering_suns(int, int, event_t);
 extern int manalinkeh_card_swift_end(int, int, event_t);
 extern int manalinkeh_card_swift_justice(int, int, event_t);
 extern int manalinkeh_card_swift_kick(int, int, event_t);
 extern int manalinkeh_card_swift_reckoning(int, int, event_t);
 extern int manalinkeh_card_swiftfoot_boots(int, int, event_t);
+extern int manalinkeh_card_swirling_sandstorm(int, int, event_t);
 extern int manalinkeh_card_switcheroo(int, int, event_t);
 extern int manalinkeh_card_sword_dancer(int, int, event_t);
 extern int manalinkeh_card_sword_of_body_and_mind(int, int, event_t);
@@ -12813,6 +13036,7 @@ extern int manalinkeh_card_tablet_of_epityr(int, int, event_t);
 extern int manalinkeh_card_tablet_of_the_guilds(int, int, event_t);
 extern int manalinkeh_card_tah_crop_elite(int, int, event_t);
 extern int manalinkeh_card_tah_crop_skirmisher(int, int, event_t);
+extern int manalinkeh_card_tahngarth_s_glare(int, int, event_t);
 extern int manalinkeh_card_tahngarth_talruum_hero(int, int, event_t);
 extern int manalinkeh_card_tahngarths_rage(int, int, event_t);
 extern int manalinkeh_card_taigam_sidisis_hand(int, int, event_t);
@@ -12890,6 +13114,7 @@ extern int manalinkeh_card_tar_snare(int, int, event_t);
 extern int manalinkeh_card_tariel_reckoner_of_souls(int, int, event_t);
 extern int manalinkeh_card_tariff(int, int, event_t);
 extern int manalinkeh_card_tarmogoyf(int, int, event_t);
+extern int manalinkeh_card_tarnished_citadel(int, int, event_t);
 extern int manalinkeh_card_tarox_bladewing(int, int, event_t);
 extern int manalinkeh_card_tarpan(int, int, event_t);
 extern int manalinkeh_card_tasigur_cruelty(int, int, event_t);
@@ -12902,6 +13127,7 @@ extern int manalinkeh_card_taste_of_paradise(int, int, event_t);
 extern int manalinkeh_card_tatsumasa_the_dragon_fang(int, int, event_t);
 extern int manalinkeh_card_tattermunge_maniac(int, int, event_t);
 extern int manalinkeh_card_tattermunge_witch(int, int, event_t);
+extern int manalinkeh_card_tattoo_ward(int, int, event_t);
 extern int manalinkeh_card_tatyova_benthic_druid(int, int, event_t);
 extern int manalinkeh_card_taunt(int, int, event_t);
 extern int manalinkeh_card_taunting_elf(int, int, event_t);
@@ -12975,6 +13201,7 @@ extern int manalinkeh_card_temporal_isolation(int, int, event_t);
 extern int manalinkeh_card_temporal_mastery(int, int, event_t);
 extern int manalinkeh_card_temporal_spring(int, int, event_t);
 extern int manalinkeh_card_temporal_trespass(int, int, event_t);
+extern int manalinkeh_card_temporary_insanity(int, int, event_t);
 extern int manalinkeh_card_temporary_truce(int, int, event_t);
 extern int manalinkeh_card_tempt_with_discovery(int, int, event_t);
 extern int manalinkeh_card_tempt_with_glory(int, int, event_t);
@@ -13018,6 +13245,7 @@ extern int manalinkeh_card_terramorphic_expanse(int, int, event_t);
 extern int manalinkeh_card_terrarion(int, int, event_t);
 extern int manalinkeh_card_terravore(int, int, event_t);
 extern int manalinkeh_card_terrifying_presence(int, int, event_t);
+extern int manalinkeh_card_territorial_dispute(int, int, event_t);
 extern int manalinkeh_card_territorial_gorge(int, int, event_t);
 extern int manalinkeh_card_territorial_kavu(int, int, event_t);
 extern int manalinkeh_card_terror(int, int, event_t);
@@ -13027,6 +13255,7 @@ extern int manalinkeh_card_teshar_ancestors_apostle(int, int, event_t);
 extern int manalinkeh_card_test_of_endurance(int, int, event_t);
 extern int manalinkeh_card_test_of_faith(int, int, event_t);
 extern int manalinkeh_card_test_of_talents(int, int, event_t);
+extern int manalinkeh_card_testament_of_faith(int, int, event_t);
 extern int manalinkeh_card_tethered_griffin(int, int, event_t);
 extern int manalinkeh_card_tethered_skirge(int, int, event_t);
 extern int manalinkeh_card_tethmos_high_priest(int, int, event_t);
@@ -13140,6 +13369,7 @@ extern int manalinkeh_card_thelonite_hermit(int, int, event_t);
 extern int manalinkeh_card_thelonite_monk(int, int, event_t);
 extern int manalinkeh_card_thelons_chant(int, int, event_t);
 extern int manalinkeh_card_thelons_curse(int, int, event_t);
+extern int manalinkeh_card_thermal_blast(int, int, event_t);
 extern int manalinkeh_card_thermo_alchemist(int, int, event_t);
 extern int manalinkeh_card_thermokarst(int, int, event_t);
 extern int manalinkeh_card_thermopod(int, int, event_t);
@@ -13197,6 +13427,7 @@ extern int manalinkeh_card_thought_prison(int, int, event_t);
 extern int manalinkeh_card_thought_reflection(int, int, event_t);
 extern int manalinkeh_card_thought_scour(int, int, event_t);
 extern int manalinkeh_card_thought_vessel(int, int, event_t);
+extern int manalinkeh_card_thoughtbound_primoc(int, int, event_t);
 extern int manalinkeh_card_thoughtcast(int, int, event_t);
 extern int manalinkeh_card_thoughtcutter_agent(int, int, event_t);
 extern int manalinkeh_card_thoughtflare(int, int, event_t);
@@ -13238,6 +13469,7 @@ extern int manalinkeh_card_thrasios_triton_hero(int, int, event_t);
 extern int manalinkeh_card_thrasta_tempests_roar(int, int, event_t);
 extern int manalinkeh_card_thraximundar(int, int, event_t);
 extern int manalinkeh_card_threads_of_disloyalty(int, int, event_t);
+extern int manalinkeh_card_threaten(int, int, event_t);
 extern int manalinkeh_card_three_dreams(int, int, event_t);
 extern int manalinkeh_card_three_tragedies(int, int, event_t);
 extern int manalinkeh_card_three_wishes(int, int, event_t);
@@ -13245,6 +13477,7 @@ extern int manalinkeh_card_thresher_beast(int, int, event_t);
 extern int manalinkeh_card_thresher_lizard(int, int, event_t);
 extern int manalinkeh_card_thrill_kill_assassin(int, int, event_t);
 extern int manalinkeh_card_thrilling_encore(int, int, event_t);
+extern int manalinkeh_card_thriss_nantuko_primus(int, int, event_t);
 extern int manalinkeh_card_thrive(int, int, event_t);
 extern int manalinkeh_card_thriving_ibex(int, int, event_t);
 extern int manalinkeh_card_throat_slitter(int, int, event_t);
@@ -13270,6 +13503,7 @@ extern int manalinkeh_card_thrun_the_last_troll(int, int, event_t);
 extern int manalinkeh_card_thumbscrew(int, int, event_t);
 extern int manalinkeh_card_thunder_brute(int, int, event_t);
 extern int manalinkeh_card_thunder_dragon(int, int, event_t);
+extern int manalinkeh_card_thunder_of_hooves(int, int, event_t);
 extern int manalinkeh_card_thunder_strike(int, int, event_t);
 extern int manalinkeh_card_thunder_thrash_elder(int, int, event_t);
 extern int manalinkeh_card_thunder_totem(int, int, event_t);
@@ -13301,6 +13535,7 @@ extern int manalinkeh_card_tibalt_the_fiend_blooded(int, int, event_t);
 extern int manalinkeh_card_tibor_and_lumia(int, int, event_t);
 extern int manalinkeh_card_ticking_gnomes(int, int, event_t);
 extern int manalinkeh_card_tidal_bore(int, int, event_t);
+extern int manalinkeh_card_tidal_control(int, int, event_t);
 extern int manalinkeh_card_tidal_courier(int, int, event_t);
 extern int manalinkeh_card_tidal_flats(int, int, event_t);
 extern int manalinkeh_card_tidal_force(int, int, event_t);
@@ -13439,6 +13674,7 @@ extern int manalinkeh_card_tormods_cryptkeeper(int, int, event_t);
 extern int manalinkeh_card_tornado(int, int, event_t);
 extern int manalinkeh_card_tornado_elemental(int, int, event_t);
 extern int manalinkeh_card_torrent_elemental(int, int, event_t);
+extern int manalinkeh_card_torrent_of_fire(int, int, event_t);
 extern int manalinkeh_card_torrent_of_souls(int, int, event_t);
 extern int manalinkeh_card_torrent_of_stone(int, int, event_t);
 extern int manalinkeh_card_torrential_gearhulk(int, int, event_t);
@@ -13479,6 +13715,7 @@ extern int manalinkeh_card_towering_wave_mystic(int, int, event_t);
 extern int manalinkeh_card_town_gossipmonger(int, int, event_t);
 extern int manalinkeh_card_town_sentry(int, int, event_t);
 extern int manalinkeh_card_toxic_deluge(int, int, event_t);
+extern int manalinkeh_card_toxic_stench(int, int, event_t);
 extern int manalinkeh_card_toxin_sliver(int, int, event_t);
 extern int manalinkeh_card_toymaker(int, int, event_t);
 extern int manalinkeh_card_tracker2(int, int, event_t);
@@ -13499,12 +13736,14 @@ extern int manalinkeh_card_trailblazer(int, int, event_t);
 extern int manalinkeh_card_trailblazers_boots(int, int, event_t);
 extern int manalinkeh_card_train_of_thoughts(int, int, event_t);
 extern int manalinkeh_card_trained_condor(int, int, event_t);
+extern int manalinkeh_card_trained_pronghorn(int, int, event_t);
 extern int manalinkeh_card_training_drone(int, int, event_t);
 extern int manalinkeh_card_training_grounds(int, int, event_t);
 extern int manalinkeh_card_traitorous_blood(int, int, event_t);
 extern int manalinkeh_card_traitorous_instinct(int, int, event_t);
 extern int manalinkeh_card_tranquil_domain(int, int, event_t);
 extern int manalinkeh_card_tranquil_grove(int, int, event_t);
+extern int manalinkeh_card_tranquil_path(int, int, event_t);
 extern int manalinkeh_card_tranquil_thicket(int, int, event_t);
 extern int manalinkeh_card_tranquillity(int, int, event_t);
 extern int manalinkeh_card_transcendence(int, int, event_t);
@@ -13533,6 +13772,7 @@ extern int manalinkeh_card_treacherous_link(int, int, event_t);
 extern int manalinkeh_card_treacherous_pit_dweller(int, int, event_t);
 extern int manalinkeh_card_treacherous_terrain(int, int, event_t);
 extern int manalinkeh_card_treacherous_urge(int, int, event_t);
+extern int manalinkeh_card_treacherous_werewolf(int, int, event_t);
 extern int manalinkeh_card_treachery(int, int, event_t);
 extern int manalinkeh_card_tread_upon(int, int, event_t);
 extern int manalinkeh_card_treasonous_ogre(int, int, event_t);
@@ -13560,6 +13800,7 @@ extern int manalinkeh_card_treetop_defense(int, int, event_t);
 extern int manalinkeh_card_treetop_rangers(int, int, event_t);
 extern int manalinkeh_card_treetop_village(int, int, event_t);
 extern int manalinkeh_card_treetop_village_ape(int, int, event_t);
+extern int manalinkeh_card_tremble(int, int, event_t);
 extern int manalinkeh_card_tremor(int, int, event_t);
 extern int manalinkeh_card_trench_behemoth(int, int, event_t);
 extern int manalinkeh_card_trench_gorger(int, int, event_t);
@@ -13582,6 +13823,7 @@ extern int manalinkeh_card_triangle_of_war(int, int, event_t);
 extern int manalinkeh_card_triassic_egg(int, int, event_t);
 extern int manalinkeh_card_tribal_flames(int, int, event_t);
 extern int manalinkeh_card_tribal_forcemage(int, int, event_t);
+extern int manalinkeh_card_tribal_golem(int, int, event_t);
 extern int manalinkeh_card_tribal_unity(int, int, event_t);
 extern int manalinkeh_card_tribute_mage(int, int, event_t);
 extern int manalinkeh_card_tribute_to_hunger(int, int, event_t);
@@ -13650,11 +13892,13 @@ extern int manalinkeh_card_tuktuk_scrapper(int, int, event_t);
 extern int manalinkeh_card_tuktuk_the_explorer(int, int, event_t);
 extern int manalinkeh_card_tuktuk_the_returned(int, int, event_t);
 extern int manalinkeh_card_tumble_magnet(int, int, event_t);
+extern int manalinkeh_card_tundra_kavu(int, int, event_t);
 extern int manalinkeh_card_tunnel(int, int, event_t);
 extern int manalinkeh_card_tunnel_ignus(int, int, event_t);
 extern int manalinkeh_card_tunnel_vision(int, int, event_t);
 extern int manalinkeh_card_tunneling_geopede(int, int, event_t);
 extern int manalinkeh_card_turbulent_dreams(int, int, event_t);
+extern int manalinkeh_card_turf_wound(int, int, event_t);
 extern int manalinkeh_card_turn_aside(int, int, event_t);
 extern int manalinkeh_card_turn_burn(int, int, event_t);
 extern int manalinkeh_card_turn_into_frog(int, int, event_t);
@@ -13674,6 +13918,7 @@ extern int manalinkeh_card_tuskguard_captain(int, int, event_t);
 extern int manalinkeh_card_tuvasa_the_sunlit(int, int, event_t);
 extern int manalinkeh_card_tuya_bearclaw(int, int, event_t);
 extern int manalinkeh_card_twiddle(int, int, event_t);
+extern int manalinkeh_card_twigwalker(int, int, event_t);
 extern int manalinkeh_card_twilight_drover(int, int, event_t);
 extern int manalinkeh_card_twilight_mire(int, int, event_t);
 extern int manalinkeh_card_twilight_prophet(int, int, event_t);
@@ -13757,6 +14002,7 @@ extern int manalinkeh_card_unchecked_growth(int, int, event_t);
 extern int manalinkeh_card_uncle_istvan(int, int, event_t);
 extern int manalinkeh_card_uncomfortable_chill(int, int, event_t);
 extern int manalinkeh_card_uncontrollable_anger(int, int, event_t);
+extern int manalinkeh_card_uncontrolled_infestation(int, int, event_t);
 extern int manalinkeh_card_uncovered_clues(int, int, event_t);
 extern int manalinkeh_card_undead_alchemist(int, int, event_t);
 extern int manalinkeh_card_undead_executioner(int, int, event_t);
@@ -13798,12 +14044,14 @@ extern int manalinkeh_card_unflinching_courage(int, int, event_t);
 extern int manalinkeh_card_unfulfilled_desires(int, int, event_t);
 extern int manalinkeh_card_unhallowed_cathar(int, int, event_t);
 extern int manalinkeh_card_unhallowed_pact(int, int, event_t);
+extern int manalinkeh_card_unhinge(int, int, event_t);
 extern int manalinkeh_card_unholy_fiend(int, int, event_t);
 extern int manalinkeh_card_unholy_grotto(int, int, event_t);
 extern int manalinkeh_card_unholy_heat(int, int, event_t);
 extern int manalinkeh_card_unholy_hunger(int, int, event_t);
 extern int manalinkeh_card_unholy_strenght(int, int, event_t);
 extern int manalinkeh_card_unified_front(int, int, event_t);
+extern int manalinkeh_card_unified_strike(int, int, event_t);
 extern int manalinkeh_card_unifying_theory(int, int, event_t);
 extern int manalinkeh_card_uninvited_geist(int, int, event_t);
 extern int manalinkeh_card_unity_of_purpose(int, int, event_t);
@@ -14019,6 +14267,7 @@ extern int manalinkeh_card_venom_sliver(int, int, event_t);
 extern int manalinkeh_card_venomous_breath(int, int, event_t);
 extern int manalinkeh_card_venomous_dragonfly(int, int, event_t);
 extern int manalinkeh_card_venomous_fangs(int, int, event_t);
+extern int manalinkeh_card_venomous_vines(int, int, event_t);
 extern int manalinkeh_card_venser_emblem(int, int, event_t);
 extern int manalinkeh_card_venser_shaper_savant(int, int, event_t);
 extern int manalinkeh_card_venser_the_sojourner(int, int, event_t);
@@ -14072,6 +14321,7 @@ extern int manalinkeh_card_veterans_armaments(int, int, event_t);
 extern int manalinkeh_card_veterans_voice(int, int, event_t);
 extern int manalinkeh_card_vex(int, int, event_t);
 extern int manalinkeh_card_vexing_arcanix(int, int, event_t);
+extern int manalinkeh_card_vexing_beetle(int, int, event_t);
 extern int manalinkeh_card_vexing_devil(int, int, event_t);
 extern int manalinkeh_card_vexing_scuttler(int, int, event_t);
 extern int manalinkeh_card_vexing_shusher(int, int, event_t);
@@ -14113,6 +14363,7 @@ extern int manalinkeh_card_vildin_pack_alpha(int, int, event_t);
 extern int manalinkeh_card_vildin_pack_outcast(int, int, event_t);
 extern int manalinkeh_card_vile_aggregate(int, int, event_t);
 extern int manalinkeh_card_vile_consumption(int, int, event_t);
+extern int manalinkeh_card_vile_deacon(int, int, event_t);
 extern int manalinkeh_card_vile_entomber(int, int, event_t);
 extern int manalinkeh_card_vile_rebirth(int, int, event_t);
 extern int manalinkeh_card_vile_redeemer(int, int, event_t);
@@ -14169,6 +14420,7 @@ extern int manalinkeh_card_visions2(int, int, event_t);
 extern int manalinkeh_card_visions_of_beyond(int, int, event_t);
 extern int manalinkeh_card_visions_of_brutality(int, int, event_t);
 extern int manalinkeh_card_vital_splicer(int, int, event_t);
+extern int manalinkeh_card_vitality_charm(int, int, event_t);
 extern int manalinkeh_card_vitalize(int, int, event_t);
 extern int manalinkeh_card_vitalizing_cascade(int, int, event_t);
 extern int manalinkeh_card_vitalizing_wind(int, int, event_t);
@@ -14186,6 +14438,7 @@ extern int manalinkeh_card_vivien_monsters_advocate(int, int, event_t);
 extern int manalinkeh_card_vivien_reid(int, int, event_t);
 extern int manalinkeh_card_vivien_reid_emblem(int, int, event_t);
 extern int manalinkeh_card_viviens_arkbow(int, int, event_t);
+extern int manalinkeh_card_vivify(int, int, event_t);
 extern int manalinkeh_card_vivisection(int, int, event_t);
 extern int manalinkeh_card_vizier_of_deferment(int, int, event_t);
 extern int manalinkeh_card_vizier_of_many_faces(int, int, event_t);
@@ -14197,6 +14450,7 @@ extern int manalinkeh_card_vizkopa_guildmage(int, int, event_t);
 extern int manalinkeh_card_vodalian_illusionist(int, int, event_t);
 extern int manalinkeh_card_vodalian_knights(int, int, event_t);
 extern int manalinkeh_card_vodalian_mage(int, int, event_t);
+extern int manalinkeh_card_vodalian_mystic(int, int, event_t);
 extern int manalinkeh_card_vodalian_serpent(int, int, event_t);
 extern int manalinkeh_card_vodalian_war_machine(int, int, event_t);
 extern int manalinkeh_card_voice_of_all(int, int, event_t);
@@ -14393,6 +14647,7 @@ extern int manalinkeh_card_warp_world(int, int, event_t);
 extern int manalinkeh_card_warpath(int, int, event_t);
 extern int manalinkeh_card_warped_devotion(int, int, event_t);
 extern int manalinkeh_card_warped_physique(int, int, event_t);
+extern int manalinkeh_card_warped_researcher(int, int, event_t);
 extern int manalinkeh_card_warping_wail(int, int, event_t);
 extern int manalinkeh_card_warping_wurm(int, int, event_t);
 extern int manalinkeh_card_warrant_warden(int, int, event_t);
@@ -14423,6 +14678,7 @@ extern int manalinkeh_card_waterfront_bouncer(int, int, event_t);
 extern int manalinkeh_card_waterspout_djinn(int, int, event_t);
 extern int manalinkeh_card_waterwhirl(int, int, event_t);
 extern int manalinkeh_card_wave_elemental(int, int, event_t);
+extern int manalinkeh_card_wave_of_indifference(int, int, event_t);
 extern int manalinkeh_card_wave_of_reckoning(int, int, event_t);
 extern int manalinkeh_card_wave_of_terror(int, int, event_t);
 extern int manalinkeh_card_wave_of_vitriol(int, int, event_t);
@@ -14488,6 +14744,7 @@ extern int manalinkeh_card_westvale_cult_leader(int, int, event_t);
 extern int manalinkeh_card_whale_token(int, int, event_t);
 extern int manalinkeh_card_whalebone_glider(int, int, event_t);
 extern int manalinkeh_card_wharf_infiltrator(int, int, event_t);
+extern int manalinkeh_card_wheel_and_deal(int, int, event_t);
 extern int manalinkeh_card_wheel_of_fate(int, int, event_t);
 extern int manalinkeh_card_wheel_of_fortune(int, int, event_t);
 extern int manalinkeh_card_wheel_of_misfortune(int, int, event_t);
@@ -14505,6 +14762,7 @@ extern int manalinkeh_card_whip_spine_drake(int, int, event_t);
 extern int manalinkeh_card_whip_vine(int, int, event_t);
 extern int manalinkeh_card_whipcorder(int, int, event_t);
 extern int manalinkeh_card_whipflare(int, int, event_t);
+extern int manalinkeh_card_whipkeeper(int, int, event_t);
 extern int manalinkeh_card_whiplash_trap(int, int, event_t);
 extern int manalinkeh_card_whippoorwill(int, int, event_t);
 extern int manalinkeh_card_whipstitched_zombie(int, int, event_t);
@@ -14638,6 +14896,7 @@ extern int manalinkeh_card_winterflame(int, int, event_t);
 extern int manalinkeh_card_wintermoon_mesa(int, int, event_t);
 extern int manalinkeh_card_winters_night(int, int, event_t);
 extern int manalinkeh_card_wipe_away(int, int, event_t);
+extern int manalinkeh_card_wipe_clean(int, int, event_t);
 extern int manalinkeh_card_wirecat(int, int, event_t);
 extern int manalinkeh_card_wirewood_channeler(int, int, event_t);
 extern int manalinkeh_card_wirewood_guardian(int, int, event_t);
@@ -14741,6 +15000,12 @@ extern int manalinkeh_card_worldpurge(int, int, event_t);
 extern int manalinkeh_card_worldslayer(int, int, event_t);
 extern int manalinkeh_card_worldspine_wurm(int, int, event_t);
 extern int manalinkeh_card_worm_harvest(int, int, event_t);
+extern int manalinkeh_card_wormfang_behemoth(int, int, event_t);
+extern int manalinkeh_card_wormfang_crab(int, int, event_t);
+extern int manalinkeh_card_wormfang_drake(int, int, event_t);
+extern int manalinkeh_card_wormfang_manta(int, int, event_t);
+extern int manalinkeh_card_wormfang_newt(int, int, event_t);
+extern int manalinkeh_card_wormfang_turtle(int, int, event_t);
 extern int manalinkeh_card_wormwood_treefolk(int, int, event_t);
 extern int manalinkeh_card_worn_powerstone(int, int, event_t);
 extern int manalinkeh_card_worry_beads(int, int, event_t);
@@ -14765,6 +15030,7 @@ extern int manalinkeh_card_wrenn_and_six(int, int, event_t);
 extern int manalinkeh_card_wrenn_and_six_emblem(int, int, event_t);
 extern int manalinkeh_card_wrens_run_hydra(int, int, event_t);
 extern int manalinkeh_card_wrens_run_vanquisher(int, int, event_t);
+extern int manalinkeh_card_wretched_anurid(int, int, event_t);
 extern int manalinkeh_card_wretched_confluence(int, int, event_t);
 extern int manalinkeh_card_wretched_gryff(int, int, event_t);
 extern int manalinkeh_card_wrexial_the_risen_deep(int, int, event_t);
@@ -14813,6 +15079,7 @@ extern int manalinkeh_card_yavimaya_enchantress(int, int, event_t);
 extern int manalinkeh_card_yavimaya_granger(int, int, event_t);
 extern int manalinkeh_card_yavimaya_hollow(int, int, event_t);
 extern int manalinkeh_card_yavimaya_kavu(int, int, event_t);
+extern int manalinkeh_card_yavimaya_s_embrace(int, int, event_t);
 extern int manalinkeh_card_yavimaya_sapherd(int, int, event_t);
 extern int manalinkeh_card_yawgmoth_thran_physician(int, int, event_t);
 extern int manalinkeh_card_yawgmoths_agenda(int, int, event_t);
@@ -14900,12 +15167,15 @@ extern int manalinkeh_card_zof_consumption(int, int, event_t);
 extern int manalinkeh_card_zof_shade(int, int, event_t);
 extern int manalinkeh_card_zombie(int, int, event_t);
 extern int manalinkeh_card_zombie_apocalypse(int, int, event_t);
+extern int manalinkeh_card_zombie_assassin(int, int, event_t);
+extern int manalinkeh_card_zombie_cannibal(int, int, event_t);
 extern int manalinkeh_card_zombie_cutthroat(int, int, event_t);
 extern int manalinkeh_card_zombie_infestation(int, int, event_t);
 extern int manalinkeh_card_zombie_master2(int, int, event_t);
 extern int manalinkeh_card_zombie_mob(int, int, event_t);
 extern int manalinkeh_card_zombie_musher(int, int, event_t);
 extern int manalinkeh_card_zombie_scavengers(int, int, event_t);
+extern int manalinkeh_card_zombie_trailblazer(int, int, event_t);
 extern int manalinkeh_card_zoologist(int, int, event_t);
 extern int manalinkeh_card_zozu_the_punisher(int, int, event_t);
 extern int manalinkeh_card_zuberi_golden_feather(int, int, event_t);
@@ -26378,11 +26648,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Abbey Matron", 2168, 2, -1, 32, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_abbey_matron, 0x00000000u, 0x00000011u, 0, 72, 0, 0, 0 }, /* 11429: Abbey Matron */
   { 0, "Abbot of Keral Keep", 15069, 2, -1, 16, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_abbot_of_keral_keep, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11430: Abbot of Keral Keep */
   { 0, "Abduction", 2921, 4, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_abduction, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11431: Abduction */
-  { 0, "Aboshan's Desire", 5461, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11432: Aboshan's Desire */
+  { 0, "Aboshan's Desire", 5461, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_aboshan_s_desire, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11432: Aboshan's Desire */
   { 0, "Absolute Grace", 3684, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_absolute_grace, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11433: Absolute Grace */
   { 0, "Absolute Law", 3685, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_absolute_law, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11434: Absolute Law */
   { 0, "Accelerate", 5762, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_expedite, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11435: Accelerate */
-  { 0, "Accelerated Mutation", 6472, 16, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11436: Accelerated Mutation */
+  { 0, "Accelerated Mutation", 6472, 16, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_accelerated_mutation, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11436: Accelerated Mutation */
   { 0, "Acceptable Losses", 5463, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11437: Acceptable Losses */
   { 0, "Acid-Spewer Dragon", 14663, 2, -1, 2, { 1, 5, 0 }, 3, 3, 1, 0, manalinkeh_card_acid_spewer_dragon, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11438: Acid-Spewer Dragon */
   { 0, "Acolyte of the Inferno", 15070, 2, -1, 16, { 1, 2, 0 }, 3, 1, 0, 0, manalinkeh_card_acolyte_of_the_inferno, 0x00000000u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 11439: Acolyte of the Inferno */
@@ -26398,7 +26668,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Aerie Ouphes", 9731, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11449: Aerie Ouphes */
   { 0, "Aesthir Glider", 2253, 66, -1, 0, { 0, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_vampire_interloper, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11450: Aesthir Glider */
   { 0, "Affa Guard Hound", 10864, 18, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_affa_guard_hound, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11451: Affa Guard Hound */
-  { 0, "Afflict", 5465, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11452: Afflict */
+  { 0, "Afflict", 5465, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_afflict, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11452: Afflict */
   { 0, "Agent of Acquisitions", 14015, 66, -1, 0, { 0, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11453: Agent of Acquisitions */
   { 0, "Agent of Masks", 8020, 2, -1, 34, { 2, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_subversion, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11454: Agent of Masks */
   { 0, "Agent of Shauku", 4792, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_agent_of_shauku, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 11455: Agent of Shauku */
@@ -26409,7 +26679,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ainok Artillerist", 14665, 2, -1, 8, { 1, 2, 0 }, 4, 1, 0, 0, manalinkeh_card_ainok_artillerist, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11460: Ainok Artillerist */
   { 0, "Ainok Survivalist", 14666, 2, -1, 8, { 1, 1, 0 }, 2, 1, 1, 0, manalinkeh_card_ainok_survivalist, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11461: Ainok Survivalist */
   { 0, "Air Bladder", 4661, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_air_bladder, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11462: Air Bladder */
-  { 0, "Airdrop Condor", 6040, 2, -1, 16, { 1, 4, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11463: Airdrop Condor */
+  { 0, "Airdrop Condor", 6040, 2, -1, 16, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_airdrop_condor, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11463: Airdrop Condor */
   { 0, "Akki Avalanchers", 7152, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 11464: Akki Avalanchers */
   { 0, "Akki Blizzard-Herder", 7434, 2, 3, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_hurloon_shaman, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11465: Akki Blizzard-Herder */
   { 0, "Akki Lavarunner", 7154, 2, 3, 16, { 1, 3, 0 }, 1, 1, 0, 0, NULL, 0x00004000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11466: Akki Lavarunner */
@@ -26436,7 +26706,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Aligned Hedron Network", 15262, 64, -1, 0, { 0, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_aligned_hedron_network, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11487: Aligned Hedron Network */
   { 0, "Alloy Golem", 4926, 66, -1, 0, { 0, 6, 0 }, 4, 4, 0, 0, manalinkeh_card_alloy_golem, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11488: Alloy Golem */
   { 0, "Ally Encampment", 15263, 1, -1, 63, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 11489: Ally Encampment */
-  { 0, "Alpha Kavu", 5199, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 11490: Alpha Kavu */
+  { 0, "Alpha Kavu", 5199, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_alpha_kavu, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 11490: Alpha Kavu */
   { 0, "Altar Golem", 9732, 66, -1, 0, { 0, 7, 0 }, 16384, 16384, 0, 0, NULL, 0x00000080u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11491: Altar Golem */
   { 0, "Altar of the Lost", 12133, 64, -1, 62, { 0, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 11492: Altar of the Lost */
   { 0, "Altar's Light", 6611, 16, -1, 32, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_revoke_existence, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11493: Altar's Light */
@@ -26445,7 +26715,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ambush", 2170, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_ambush, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11496: Ambush */
   { 0, "Amphibious Kavu", 5200, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11497: Amphibious Kavu */
   { 0, "Ampryn Tactician", 15077, 2, -1, 32, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_ampryn_tactician, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11498: Ampryn Tactician */
-  { 0, "Amugaba", 5466, 2, -1, 4, { 2, 5, 0 }, 6, 6, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11499: Amugaba */
+  { 0, "Amugaba", 5466, 2, -1, 4, { 2, 5, 0 }, 6, 6, 0, 0, manalinkeh_card_amugaba, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11499: Amugaba */
   { 0, "An-Havva Constable", 2172, 2, -1, 8, { 2, 1, 0 }, 2, 16385, 0, 0, manalinkeh_card_an_havva_constable, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11500: An-Havva Constable */
   { 0, "An-Havva Inn", 2173, 8, -1, 8, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_an_havva_inn, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11501: An-Havva Inn */
   { 0, "An-Havva Township", 2174, 1, -1, 57, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_an_havva_township, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 11502: An-Havva Township */
@@ -26485,7 +26755,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Apathy", 2931, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_apathy, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11536: Apathy */
   { 0, "Apes of Rath", 3081, 2, -1, 8, { 2, 2, 0 }, 5, 4, 0, 0, manalinkeh_card_lead_golem, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11537: Apes of Rath */
   { 0, "Aphetto Alchemist", 6046, 2, -1, 4, { 1, 1, 0 }, 1, 2, 1, 0, manalinkeh_card_aphetto_alchemist, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11538: Aphetto Alchemist */
-  { 0, "Aphetto Vulture", 6049, 2, 2, 2, { 2, 4, 0 }, 3, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11539: Aphetto Vulture */
+  { 0, "Aphetto Vulture", 6049, 2, 2, 2, { 2, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_aphetto_vulture, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11539: Aphetto Vulture */
   { 0, "Aphotic Wisps", 9467, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 11540: Aphotic Wisps */
   { 0, "Apocalypse Chime", 2178, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_apocalypse_chime, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 11541: Apocalypse Chime */
   { 0, "Apprentice Sorcerer", 3609, 2, -1, 4, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_capricious_sorcerer, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 11542: Apprentice Sorcerer */
@@ -26521,7 +26791,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ascending Aven", 6052, 2, -1, 4, { 2, 2, 0 }, 3, 2, 1, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11572: Ascending Aven */
   { 0, "Asha's Favor", 10110, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11573: Asha's Favor */
   { 0, "Ashaya, the Awoken World", 18690, 2, 14, 8, { 0, 0, 0 }, 4, 4, 0, 0, manalinkeh_card_barktooth_warbeard, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11574: Ashaya, the Awoken World */
-  { 0, "Ashen Firebeast", 5469, 2, -1, 16, { 2, 6, 0 }, 6, 6, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11575: Ashen Firebeast */
+  { 0, "Ashen Firebeast", 5469, 2, -1, 16, { 2, 6, 0 }, 6, 6, 0, 0, manalinkeh_card_ashen_firebeast, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11575: Ashen Firebeast */
   { 0, "Ashen Monstrosity", 7436, 2, -1, 16, { 2, 5, 0 }, 7, 4, 0, 0, manalinkeh_card_flameborn_hellion, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11576: Ashen Monstrosity */
   { 0, "Ashenmoor Cohort", 9470, 2, -1, 2, { 1, 5, 0 }, 4, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11577: Ashenmoor Cohort */
   { 0, "Ashes of the Fallen", 7603, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11578: Ashes of the Fallen */
@@ -26537,24 +26807,24 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Atarka's Command", 14852, 16, -1, 24, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_atarkas_command, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11588: Atarka's Command */
   { 0, "Augur il-Vec", 8886, 2, -1, 32, { 1, 1, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 11589: Augur il-Vec */
   { 0, "Aura Barbs", 7437, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11590: Aura Barbs */
-  { 0, "Aura Blast", 5202, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11591: Aura Blast */
+  { 0, "Aura Blast", 5202, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_aura_blast, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11591: Aura Blast */
   { 0, "Aura Finesse", 10871, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_aura_finesse, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11592: Aura Finesse */
-  { 0, "Aura Graft", 5472, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11593: Aura Graft */
+  { 0, "Aura Graft", 5472, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_aura_graft, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11593: Aura Graft */
   { 0, "Aura of Dominion", 7159, 4, -1, 4, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 17, 0, 0, 0 }, /* 11594: Aura of Dominion */
   { 0, "Auriok Bladewarden", 6615, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_auriok_bladewarden, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 11595: Auriok Bladewarden */
   { 0, "Auriok Siege Sled", 6858, 66, -1, 0, { 0, 6, 0 }, 3, 5, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 11596: Auriok Siege Sled */
   { 0, "Aurora Eidolon", 8168, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 11597: Aurora Eidolon */
-  { 0, "Aurora Griffin", 5203, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11598: Aurora Griffin */
+  { 0, "Aurora Griffin", 5203, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_aurora_griffin, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11598: Aurora Griffin */
   { 0, "Autumn's Veil", 11095, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_autumns_veil, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11599: Autumn's Veil */
   { 0, "Avaricious Dragon", 15084, 2, -1, 16, { 2, 2, 0 }, 4, 4, 0, 0, manalinkeh_card_grafted_skullcap, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11600: Avaricious Dragon */
   { 0, "Avatar of the Resolute", 14853, 2, -1, 8, { 2, 0, 0 }, 3, 2, 0, 0, manalinkeh_card_avatar_of_the_resolute, 0x00000480u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11601: Avatar of the Resolute */
-  { 0, "Aven Archer", 5474, 2, -1, 32, { 2, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 11602: Aven Archer */
+  { 0, "Aven Archer", 5474, 2, -1, 32, { 2, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_aven_archer, 0x00000020u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 11602: Aven Archer */
   { 0, "Aven Augur", 8888, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 11603: Aven Augur */
   { 0, "Aven Battle Priest", 15085, 2, -1, 32, { 1, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_angel_of_mercy, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11604: Aven Battle Priest */
   { 0, "Aven Envoy", 6335, 2, -1, 4, { 1, 0, 0 }, 0, 2, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11605: Aven Envoy */
   { 0, "Aven Farseer", 6479, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11606: Aven Farseer */
-  { 0, "Aven Fateshaper", 6059, 2, -1, 4, { 1, 6, 0 }, 4, 5, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11607: Aven Fateshaper */
-  { 0, "Aven Fogbringer", 5905, 2, -1, 4, { 1, 3, 0 }, 2, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11608: Aven Fogbringer */
+  { 0, "Aven Fateshaper", 6059, 2, -1, 4, { 1, 6, 0 }, 4, 5, 0, 0, manalinkeh_card_aven_fateshaper, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11607: Aven Fateshaper */
+  { 0, "Aven Fogbringer", 5905, 2, -1, 4, { 1, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_aven_fogbringer, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11608: Aven Fogbringer */
   { 0, "Aven Liberator", 6480, 2, -1, 32, { 2, 2, 0 }, 2, 3, 1, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11609: Aven Liberator */
   { 0, "Aven Mimeomancer", 10240, 2, -1, 36, { 2, 1, 0 }, 3, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11610: Aven Mimeomancer */
   { 0, "Aven Redeemer", 6336, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_sanctum_custodian, 0x00000020u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 11611: Aven Redeemer */
@@ -26562,10 +26832,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Aven Sunstriker", 14854, 2, -1, 32, { 2, 1, 0 }, 1, 1, 1, 0, manalinkeh_card_aven_sunstriker, 0x40000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11613: Aven Sunstriker */
   { 0, "Aven Tactician", 14855, 2, -1, 32, { 1, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_aven_tactician, 0x00000020u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11614: Aven Tactician */
   { 0, "Aven Trailblazer", 10112, 2, -1, 32, { 1, 2, 0 }, 2, 16384, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11615: Aven Trailblazer */
-  { 0, "Aven Trooper", 5770, 2, -1, 32, { 1, 3, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11616: Aven Trooper */
-  { 0, "Aven Warcraft", 5906, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11617: Aven Warcraft */
+  { 0, "Aven Trooper", 5770, 2, -1, 32, { 1, 3, 0 }, 1, 1, 0, 0, manalinkeh_card_aven_trooper, 0x00000020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11616: Aven Trooper */
+  { 0, "Aven Warcraft", 5906, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_aven_warcraft, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11617: Aven Warcraft */
   { 0, "Aven Warhawk", 6337, 2, -1, 32, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_aven_warhawk, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11618: Aven Warhawk */
-  { 0, "Aven Windreader", 5477, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 8, 0, 0, 0 }, /* 11619: Aven Windreader */
+  { 0, "Aven Windreader", 5477, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_aven_windreader, 0x00000020u, 0x00000001u, 0, 8, 0, 0, 0 }, /* 11619: Aven Windreader */
   { 0, "Avenging Angel", 3085, 2, -1, 32, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_avenging_angel, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11620: Avenging Angel */
   { 0, "Avenging Arrow", 12657, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11621: Avenging Arrow */
   { 0, "Avenging Druid", 3463, 2, -1, 8, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_avenging_druid, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11622: Avenging Druid */
@@ -26590,9 +26860,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Balloon Peddler", 4389, 2, -1, 4, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_balloon_peddler, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 11641: Balloon Peddler */
   { 0, "Ballynock Cohort", 9474, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11642: Ballynock Cohort */
   { 0, "Ballynock Trapper", 9737, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 11643: Ballynock Trapper */
-  { 0, "Balshan Beguiler", 5479, 2, -1, 4, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11644: Balshan Beguiler */
-  { 0, "Balshan Griffin", 5480, 2, -1, 4, { 2, 3, 0 }, 3, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11645: Balshan Griffin */
-  { 0, "Bamboozle", 5481, 8, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11646: Bamboozle */
+  { 0, "Balshan Beguiler", 5479, 2, -1, 4, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_balshan_beguiler, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11644: Balshan Beguiler */
+  { 0, "Balshan Griffin", 5480, 2, -1, 4, { 2, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_balshan_griffin, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11645: Balshan Griffin */
+  { 0, "Bamboozle", 5481, 8, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_bamboozle, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11646: Bamboozle */
   { 0, "Bandage", 3340, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_bandage, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 11647: Bandage */
   { 0, "Bane of Bala Ged", 15267, 2, -1, 0, { 0, 7, 0 }, 7, 5, 0, 0, manalinkeh_card_bane_of_bala_ged, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11648: Bane of Bala Ged */
   { 0, "Banewasp Affliction", 9916, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11649: Banewasp Affliction */
@@ -26601,8 +26871,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Barbarian Bully", 5908, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11652: Barbarian Bully */
   { 0, "Barbarian General", 4299, 2, -1, 16, { 1, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_shu_cavalry, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11653: Barbarian General */
   { 0, "Barbarian Horde", 4300, 2, -1, 16, { 1, 3, 0 }, 3, 3, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11654: Barbarian Horde */
-  { 0, "Barbarian Lunatic", 5482, 2, -1, 16, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11655: Barbarian Lunatic */
-  { 0, "Barbarian Outcast", 5773, 2, -1, 16, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11656: Barbarian Outcast */
+  { 0, "Barbarian Lunatic", 5482, 2, -1, 16, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_barbarian_lunatic, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11655: Barbarian Lunatic */
+  { 0, "Barbarian Outcast", 5773, 2, -1, 16, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_barbarian_outcast, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11656: Barbarian Outcast */
   { 0, "Barbarian Riftcutter", 7768, 2, -1, 16, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 11657: Barbarian Riftcutter */
   { 0, "Barbed Field", 4800, 4, -1, 16, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_barbed_field, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11658: Barbed Field */
   { 0, "Barbed Wire", 4390, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_barbed_wire, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 11659: Barbed Wire */
@@ -26627,7 +26897,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Battle-Rattle Shaman", 10876, 2, 3, 16, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11678: Battle-Rattle Shaman */
   { 0, "Battlefield Percher", 4669, 2, -1, 2, { 2, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_battlefield_percher, 0x00000020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11679: Battlefield Percher */
   { 0, "Battlegrowth", 6621, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11680: Battlegrowth */
-  { 0, "Battlewise Aven", 5911, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11681: Battlewise Aven */
+  { 0, "Battlewise Aven", 5911, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_battlewise_aven, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11681: Battlewise Aven */
   { 0, "Bay Falcon", 2406, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_serra_angel, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11682: Bay Falcon */
   { 0, "Bear Cub", 3631, 2, -1, 8, { 1, 1, 0 }, 2, 2, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11683: Bear Cub */
   { 0, "Beast Walkers", 2184, 2, -1, 32, { 2, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_beast_walkers, 0x00000000u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 11684: Beast Walkers */
@@ -26662,7 +26932,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Blackmail", 6067, 8, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11713: Blackmail */
   { 0, "Blade of Selves", 15500, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 11714: Blade of Selves */
   { 0, "Blaster Mage", 4396, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_blaster_mage, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11715: Blaster Mage */
-  { 0, "Blatant Thievery", 6068, 8, -1, 4, { 3, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11716: Blatant Thievery */
+  { 0, "Blatant Thievery", 6068, 8, -1, 4, { 3, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_blatant_thievery, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11716: Blatant Thievery */
   { 0, "Blazethorn Scarecrow", 9480, 66, -1, 0, { 0, 5, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11717: Blazethorn Scarecrow */
   { 0, "Blazing Blade Askari", 8488, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11718: Blazing Blade Askari */
   { 0, "Blazing Hellhound", 15086, 2, -1, 18, { 2, 2, 0 }, 4, 3, 0, 0, manalinkeh_card_blazing_hellhound, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11719: Blazing Hellhound */
@@ -26703,7 +26973,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Bloodbond Vampire", 15279, 2, -1, 2, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_bloodbond_vampire, 0x00000000u, 0x00200000u, 0, 9, 0, 0, 0 }, /* 11754: Bloodbond Vampire */
   { 0, "Bloodcurdler", 5492, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11755: Bloodcurdler */
   { 0, "Bloodcurdling Scream", 3590, 8, -1, 2, { 1, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_howl_from_beyond, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11756: Bloodcurdling Scream */
-  { 0, "Bloodfire Infusion", 5337, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11757: Bloodfire Infusion */
+  { 0, "Bloodfire Infusion", 5337, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_bloodfire_infusion, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11757: Bloodfire Infusion */
   { 0, "Bloodied Ghost", 9743, 2, -1, 34, { 2, 1, 1 }, 3, 3, 1, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11758: Bloodied Ghost */
   { 0, "Bloodpyre Elemental", 9924, 2, -1, 16, { 1, 4, 0 }, 4, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 11759: Bloodpyre Elemental */
   { 0, "Bloodrite Invoker", 10879, 2, -1, 2, { 1, 2, 0 }, 3, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11760: Bloodrite Invoker */
@@ -26716,7 +26986,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Body of Jukai", 7444, 2, -1, 8, { 2, 7, 0 }, 8, 5, 0, 0, manalinkeh_card_body_of_jukai, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11767: Body of Jukai */
   { 0, "Bog Elemental", 4802, 2, -1, 2, { 2, 3, 0 }, 5, 4, 0, 0, manalinkeh_card_bog_elemental, 0x00008000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11768: Bog Elemental */
   { 0, "Bog Glider", 4803, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_bog_glider, 0x00000020u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 11769: Bog Glider */
-  { 0, "Bog Gnarr", 5339, 2, -1, 8, { 1, 4, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11770: Bog Gnarr */
+  { 0, "Bog Gnarr", 5339, 2, -1, 8, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_bog_gnarr, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11770: Bog Gnarr */
   { 0, "Bog Hoodlums", 9076, 2, 3, 2, { 1, 5, 0 }, 4, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11771: Bog Hoodlums */
   { 0, "Bog Initiate", 4953, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_bog_initiate, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 11772: Bog Initiate */
   { 0, "Bog Wreckage", 5493, 1, -1, 2, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x08001000u, 0, 8, 0, 0, 0 }, /* 11773: Bog Wreckage */
@@ -26734,7 +27004,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Bojuka Brigand", 10733, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11785: Bojuka Brigand */
   { 0, "Boltwing Marauder", 14861, 2, -1, 18, { 2, 3, 0 }, 5, 4, 0, 0, manalinkeh_card_boltwing_marauder, 0x00000020u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11786: Boltwing Marauder */
   { 0, "Bonded Construct", 15090, 66, -1, 0, { 0, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11787: Bonded Construct */
-  { 0, "Boneshard Slasher", 5775, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11788: Boneshard Slasher */
+  { 0, "Boneshard Slasher", 5775, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_boneshard_slasher, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11788: Boneshard Slasher */
   { 0, "Bonethorn Valesk", 6483, 2, -1, 16, { 1, 4, 0 }, 4, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11789: Bonethorn Valesk */
   { 0, "Booby Trap", 3092, 64, -1, 0, { 0, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_booby_trap, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11790: Booby Trap */
   { 0, "Border Guard", 2898, 2, -1, 32, { 1, 2, 0 }, 1, 4, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11791: Border Guard */
@@ -26806,11 +27076,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Butcher Orgg", 6075, 2, -1, 16, { 3, 4, 0 }, 6, 6, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11857: Butcher Orgg */
   { 0, "Butcher's Glee", 14862, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_butchers_glee, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 11858: Butcher's Glee */
   { 0, "Cabal Executioner", 6077, 2, -1, 2, { 2, 2, 0 }, 2, 2, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11859: Cabal Executioner */
-  { 0, "Cabal Inquisitor", 5497, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 152, 0, 0, 0 }, /* 11860: Cabal Inquisitor */
-  { 0, "Cabal Slaver", 6078, 2, -1, 2, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11861: Cabal Slaver */
-  { 0, "Cabal Surgeon", 5778, 2, -1, 2, { 2, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11862: Cabal Surgeon */
-  { 0, "Cabal Torturer", 5779, 2, -1, 2, { 2, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11863: Cabal Torturer */
-  { 0, "Cabal Trainee", 5920, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 11864: Cabal Trainee */
+  { 0, "Cabal Inquisitor", 5497, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cabal_inquisitor, 0x00000000u, 0x00000001u, 0, 152, 0, 0, 0 }, /* 11860: Cabal Inquisitor */
+  { 0, "Cabal Slaver", 6078, 2, -1, 2, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_cabal_slaver, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11861: Cabal Slaver */
+  { 0, "Cabal Surgeon", 5778, 2, -1, 2, { 2, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_cabal_surgeon, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11862: Cabal Surgeon */
+  { 0, "Cabal Torturer", 5779, 2, -1, 2, { 2, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cabal_torturer, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11863: Cabal Torturer */
+  { 0, "Cabal Trainee", 5920, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_cabal_trainee, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 11864: Cabal Trainee */
   { 0, "Cackling Fiend", 3716, 2, 2, 2, { 2, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_lilianas_specter, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 11865: Cackling Fiend */
   { 0, "Cackling Flames", 8183, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11866: Cackling Flames */
   { 0, "Cackling Imp", 7025, 2, -1, 2, { 2, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_onyx_goblet, 0x00000020u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 11867: Cackling Imp */
@@ -26818,7 +27088,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Cairn Wanderer", 9090, 2, -1, 2, { 1, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_cairn_wanderer, 0x00080000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11869: Cairn Wanderer */
   { 0, "Calciform Pools", 8492, 1, -1, 37, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 11870: Calciform Pools */
   { 0, "Calculated Dismissal", 15092, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_calculated_dismissal, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 11871: Calculated Dismissal */
-  { 0, "Caldera Kavu", 5205, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11872: Caldera Kavu */
+  { 0, "Caldera Kavu", 5205, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_caldera_kavu, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 11872: Caldera Kavu */
   { 0, "Call for Blood", 7447, 16, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11873: Call for Blood */
   { 0, "Call of the Full Moon", 15093, 4, -1, 16, { 1, 1, 12 }, 0, 0, 0, 0, manalinkeh_card_call_of_the_full_moon, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11874: Call of the Full Moon */
   { 0, "Call the Scions", 15288, 8, -1, 0, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_call_the_scions, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11875: Call the Scions */
@@ -26865,19 +27135,19 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Cave Tiger", 3720, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_rabid_wolverines, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 11916: Cave Tiger */
   { 0, "Cavern Crawler", 4418, 2, -1, 16, { 1, 2, 0 }, 0, 3, 0, 0, manalinkeh_card_flowstone_mauler, 0x00000008u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 11917: Cavern Crawler */
   { 0, "Cavern Thoctar", 9933, 2, -1, 8, { 1, 5, 0 }, 5, 5, 0, 0, manalinkeh_card_wildfire_emissary, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 11918: Cavern Thoctar */
-  { 0, "Cease-Fire", 5505, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11919: Cease-Fire */
+  { 0, "Cease-Fire", 5505, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_cease_fire, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11919: Cease-Fire */
   { 0, "Ceaseless Searblades", 9093, 2, -1, 16, { 1, 3, 0 }, 2, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11920: Ceaseless Searblades */
   { 0, "Celestial Convergence", 4807, 4, -1, 32, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_celestial_convergence, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11921: Celestial Convergence */
   { 0, "Celestial Dawn", 2426, 4, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_celestial_dawn, 0x00000000u, 0x40000000u, 0, 1, 0, 0, 0 }, /* 11922: Celestial Dawn */
-  { 0, "Celestial Gatekeeper", 6348, 2, -1, 32, { 2, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11923: Celestial Gatekeeper */
-  { 0, "Centaur Rootcaster", 5923, 2, -1, 8, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11924: Centaur Rootcaster */
-  { 0, "Centaur Veteran", 5783, 2, -1, 8, { 1, 5, 0 }, 3, 3, 0, 0, NULL, 0x00000280u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11925: Centaur Veteran */
+  { 0, "Celestial Gatekeeper", 6348, 2, -1, 32, { 2, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_celestial_gatekeeper, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11923: Celestial Gatekeeper */
+  { 0, "Centaur Rootcaster", 5923, 2, -1, 8, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_centaur_rootcaster, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11924: Centaur Rootcaster */
+  { 0, "Centaur Veteran", 5783, 2, -1, 8, { 1, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_centaur_veteran, 0x00000280u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11925: Centaur Veteran */
   { 0, "Centaur Vinecrasher", 15504, 2, -1, 8, { 1, 3, 2 }, 1, 1, 0, 0, manalinkeh_card_centaur_vinecrasher, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11926: Centaur Vinecrasher */
   { 0, "Center Soul", 14863, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_emerge_unschated, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 11927: Center Soul */
-  { 0, "Cephalid Aristocrat", 5784, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11928: Cephalid Aristocrat */
+  { 0, "Cephalid Aristocrat", 5784, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_cephalid_aristocrat, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11928: Cephalid Aristocrat */
   { 0, "Cephalid Illusionist", 5785, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cephalid_illusionist, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 11929: Cephalid Illusionist */
-  { 0, "Cephalid Pathmage", 6349, 2, -1, 4, { 1, 2, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 11930: Cephalid Pathmage */
-  { 0, "Cephalid Scout", 5511, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11931: Cephalid Scout */
+  { 0, "Cephalid Pathmage", 6349, 2, -1, 4, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_cephalid_pathmage, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 11930: Cephalid Pathmage */
+  { 0, "Cephalid Scout", 5511, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cephalid_scout, 0x00000020u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11931: Cephalid Scout */
   { 0, "Cephalid Snitch", 5787, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 11932: Cephalid Snitch */
   { 0, "Ceremonial Guard", 4419, 2, -1, 16, { 1, 2, 0 }, 3, 4, 0, 0, manalinkeh_card_ceremonial_guard, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11933: Ceremonial Guard */
   { 0, "Cerulean Sphinx", 7790, 2, -1, 4, { 2, 4, 0 }, 5, 5, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11934: Cerulean Sphinx */
@@ -26889,7 +27159,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Chain of Silence", 6084, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11940: Chain of Silence */
   { 0, "Chain of Smog", 6085, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11941: Chain of Smog */
   { 0, "Chain of Vapor", 6086, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_chain_of_vapor, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 11942: Chain of Vapor */
-  { 0, "Chainflinger", 5513, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11943: Chainflinger */
+  { 0, "Chainflinger", 5513, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_chainflinger, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 11943: Chainflinger */
   { 0, "Chambered Nautilus", 4420, 2, -1, 4, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_chambered_nautilus, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11944: Chambered Nautilus */
   { 0, "Champion Lancer", 4361, 2, -1, 32, { 2, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_uncle_istvan, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11945: Champion Lancer */
   { 0, "Champion of Arashin", 14864, 2, -1, 32, { 1, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_child_of_night, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11946: Champion of Arashin */
@@ -26935,14 +27205,14 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Circle of Elders", 14865, 2, -1, 8, { 2, 2, 0 }, 2, 4, 0, 0, manalinkeh_card_circle_of_elders, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 11986: Circle of Elders */
   { 0, "Circle of Protection: Shadow", 3102, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_circle_of_protection_shadow, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 11987: Circle of Protection: Shadow */
   { 0, "Circle of Solace", 6089, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 11988: Circle of Solace */
-  { 0, "Circular Logic", 5792, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 11989: Circular Logic */
+  { 0, "Circular Logic", 5792, 32, -1, 4, { 1, 2, 11 }, 0, 0, 0, 0, manalinkeh_card_circular_logic, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 11989: Circular Logic */
   { 0, "Citadel Castellan", 15100, 2, -1, 40, { 2, 1, 0 }, 2, 3, 0, 0, manalinkeh_card_citadel_castellan, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11990: Citadel Castellan */
   { 0, "Citanul Centaurs", 3723, 2, -1, 8, { 1, 3, 0 }, 6, 3, 0, 0, manalinkeh_card_citanul_centaurs, 0x00020000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11991: Citanul Centaurs */
   { 0, "City of Solitude", 2681, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_city_of_solitude, 0x00000000u, 0x40000000u, 0, 1, 0, 0, 0 }, /* 11992: City of Solitude */
   { 0, "Clash of Realities", 7452, 4, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11993: Clash of Realities */
   { 0, "Clash of Wills", 15101, 32, -1, 4, { 1, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_clash_of_wills, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 11994: Clash of Wills */
   { 0, "Claws of Valakut", 10743, 4, -1, 16, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 11995: Claws of Valakut */
-  { 0, "Claws of Wirewood", 6493, 8, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 249, 0, 0, 0 }, /* 11996: Claws of Wirewood */
+  { 0, "Claws of Wirewood", 6493, 8, -1, 8, { 1, 3, 4 }, 0, 0, 0, 0, manalinkeh_card_claws_of_wirewood, 0x00000000u, 0x00000000u, 0, 249, 0, 0, 0 }, /* 11996: Claws of Wirewood */
   { 0, "Clear", 3727, 16, -1, 32, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_clear, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 11997: Clear */
   { 0, "Clear the Land", 4431, 8, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_clear_the_land, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11998: Clear the Land */
   { 0, "Cleric of the Forward Order", 15102, 2, -1, 32, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_cleric_of_the_forward_order, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 11999: Cleric of the Forward Order */
@@ -26964,14 +27234,14 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Cloudchaser Eagle", 3105, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_cloudchaser_eagle, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12015: Cloudchaser Eagle */
   { 0, "Cloudcrest Lake", 7182, 1, -1, 37, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_tempest_does_not_untap_land, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 12016: Cloudcrest Lake */
   { 0, "Cloudheath Drake", 9935, 66, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12017: Cloudheath Drake */
-  { 0, "Cloudreach Cavalry", 6352, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12018: Cloudreach Cavalry */
+  { 0, "Cloudreach Cavalry", 6352, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cloudreach_cavalry, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12018: Cloudreach Cavalry */
   { 0, "Clutch of Currents", 15296, 8, -1, 4, { 1, 0, 0 }, 0, 0, 1, 0, manalinkeh_card_clutch_of_currents, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12019: Clutch of Currents */
-  { 0, "Clutch of Undeath", 6494, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12020: Clutch of Undeath */
+  { 0, "Clutch of Undeath", 6494, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_clutch_of_undeath, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12020: Clutch of Undeath */
   { 0, "Coalhauler Swine", 7799, 2, -1, 16, { 2, 4, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12021: Coalhauler Swine */
   { 0, "Coalition Flag", 5345, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12022: Coalition Flag */
   { 0, "Coalition Honor Guard", 5346, 2, -1, 32, { 1, 3, 0 }, 2, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12023: Coalition Honor Guard */
   { 0, "Coastal Discovery", 15297, 8, -1, 4, { 1, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_coastal_discovery, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12024: Coastal Discovery */
-  { 0, "Coastal Drake", 5347, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12025: Coastal Drake */
+  { 0, "Coastal Drake", 5347, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_coastal_drake, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12025: Coastal Drake */
   { 0, "Coastal Wizard", 3611, 2, -1, 4, { 2, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_lady_sun, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12026: Coastal Wizard */
   { 0, "Coat with Venom", 14867, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_coat_with_venom, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12027: Coat with Venom */
   { 0, "Cobalt Golem", 6638, 66, -1, 0, { 0, 4, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12028: Cobalt Golem */
@@ -26993,7 +27263,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Commando Raid", 6090, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12044: Commando Raid */
   { 0, "Commune with Lava", 14870, 16, -1, 16, { 2, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_commune_with_lava, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12045: Commune with Lava */
   { 0, "Complete Disregard", 15298, 16, -1, 0, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_complete_disregard, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12046: Complete Disregard */
-  { 0, "Complicate", 6091, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 12047: Complicate */
+  { 0, "Complicate", 6091, 16, -1, 4, { 1, 2, 4 }, 0, 0, 0, 0, manalinkeh_card_complicate, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 12047: Complicate */
   { 0, "Compost", 4113, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_compost, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12048: Compost */
   { 0, "Conclave Equenaut", 7801, 2, -1, 32, { 2, 4, 1 }, 3, 3, 1, 0, manalinkeh_card_siege_wurm, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12049: Conclave Equenaut */
   { 0, "Conclave Naturalists", 15103, 2, -1, 8, { 1, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_reclamation_sage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12050: Conclave Naturalists */
@@ -27024,7 +27294,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Coral Net", 5795, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12075: Coral Net */
   { 0, "Coral Reef", 2194, 4, -1, 4, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_coral_reef, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 12076: Coral Reef */
   { 0, "Coralhelm Guide", 15300, 2, 1, 4, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_coralhelm_guide, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12077: Coralhelm Guide */
-  { 0, "Cornered Market", 4436, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12078: Cornered Market */
+  { 0, "Cornered Market", 4436, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_cornered_market, 0x00000000u, 0x40000000u, 0, 8, 0, 0, 0 }, /* 12078: Cornered Market */
   { 0, "Corpse Augur", 15506, 2, 2, 2, { 1, 3, 0 }, 4, 2, 0, 0, manalinkeh_card_corpse_augur, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12079: Corpse Augur */
   { 0, "Corpsehatch", 10895, 8, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12080: Corpsehatch */
   { 0, "Corpseweft", 14873, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_corpseweft, 0x00000000u, 0x00000001u, 0, 137, 0, 0, 0 }, /* 12081: Corpseweft */
@@ -27044,19 +27314,19 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Cowed by Wisdom", 7616, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00c00000u, 0, 9, 0, 0, 0 }, /* 12095: Cowed by Wisdom */
   { 0, "Crab Umbra", 10896, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12096: Crab Umbra */
   { 0, "Crabapple Cohort", 9501, 2, -1, 8, { 1, 4, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12097: Crabapple Cohort */
-  { 0, "Crackling Club", 5796, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12098: Crackling Club */
+  { 0, "Crackling Club", 5796, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_crackling_club, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12098: Crackling Club */
   { 0, "Cradle to Grave", 8758, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12099: Cradle to Grave */
   { 0, "Crafty Pathmage", 6095, 2, -1, 4, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_dwarven_warriors, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12100: Crafty Pathmage */
   { 0, "Crag Saurian", 4439, 2, -1, 16, { 3, 0, 0 }, 4, 4, 0, 0, manalinkeh_card_crag_saurian, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12101: Crag Saurian */
   { 0, "Crash", 4440, 16, -1, 16, { 1, 2, 0 }, 0, 0, 1, 0, manalinkeh_card_crash, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12102: Crash */
   { 0, "Crash of Rhinos", 2438, 2, -1, 8, { 2, 6, 0 }, 8, 4, 0, 0, card_dummy, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12103: Crash of Rhinos */
   { 0, "Crashing Boars", 3473, 2, -1, 8, { 2, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_crashing_boars, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12104: Crashing Boars */
-  { 0, "Crashing Centaur", 5523, 2, -1, 8, { 2, 4, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12105: Crashing Centaur */
+  { 0, "Crashing Centaur", 5523, 2, -1, 8, { 2, 4, 0 }, 3, 4, 0, 0, manalinkeh_card_crashing_centaur, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12105: Crashing Centaur */
   { 0, "Crater Elemental", 14874, 2, -1, 16, { 1, 2, 0 }, 0, 6, 0, 0, manalinkeh_card_crater_elemental, 0x00000000u, 0x00000009u, 0, 248, 0, 0, 0 }, /* 12106: Crater Elemental */
   { 0, "Craven Giant", 3356, 2, -1, 16, { 1, 2, 0 }, 4, 1, 0, 0, manalinkeh_card_vampire_interloper, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12107: Craven Giant */
   { 0, "Craven Knight", 2818, 2, -1, 2, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_vampire_interloper, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12108: Craven Knight */
   { 0, "Crawling Filth", 7454, 2, -1, 2, { 1, 5, 0 }, 2, 2, 0, 0, manalinkeh_card_crawling_filth, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12109: Crawling Filth */
-  { 0, "Crazed Firecat", 5797, 2, -1, 16, { 2, 5, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12110: Crazed Firecat */
+  { 0, "Crazed Firecat", 5797, 2, -1, 16, { 2, 5, 0 }, 4, 4, 0, 0, manalinkeh_card_crazed_firecat, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12110: Crazed Firecat */
   { 0, "Crazed Skirge", 3735, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_ambush_party, 0x00000020u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12111: Crazed Skirge */
   { 0, "Creakwood Ghoul", 9758, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12112: Creakwood Ghoul */
   { 0, "Credit Voucher", 4441, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_credit_voucher, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12113: Credit Voucher */
@@ -27065,7 +27335,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Crimson Acolyte", 4968, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_crimson_acolyte, 0x00004000u, 0x00000001u, 0, 89, 0, 0, 0 }, /* 12116: Crimson Acolyte */
   { 0, "Crimson Roc", 2440, 2, -1, 16, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_crimson_roc, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12117: Crimson Roc */
   { 0, "Crimson Wisps", 9503, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12118: Crimson Wisps */
-  { 0, "Crookclaw Elder", 6356, 2, -1, 4, { 1, 5, 0 }, 3, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12119: Crookclaw Elder */
+  { 0, "Crookclaw Elder", 6356, 2, -1, 4, { 1, 5, 0 }, 3, 2, 0, 0, manalinkeh_card_crookclaw_elder, 0x00000020u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12119: Crookclaw Elder */
   { 0, "Crosis's Attendant", 4969, 66, -1, 22, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_crosiss_attendant, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 12120: Crosis's Attendant */
   { 0, "Crossbow Ambush", 3357, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_crossbow_ambush, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 12121: Crossbow Ambush */
   { 0, "Crowd Favorites", 6096, 2, -1, 32, { 1, 6, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000011u, 0, 121, 0, 0, 0 }, /* 12122: Crowd Favorites */
@@ -27095,7 +27365,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Cunning Giant", 3651, 2, -1, 16, { 1, 5, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12146: Cunning Giant */
   { 0, "Curse of Chains", 9506, 4, -1, 36, { 1, 1, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12147: Curse of Chains */
   { 0, "Cursed Flesh", 3476, 4, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_cursed_flesh, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12148: Cursed Flesh */
-  { 0, "Cursed Monstrosity", 5527, 2, -1, 2, { 1, 4, 0 }, 4, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12149: Cursed Monstrosity */
+  { 0, "Cursed Monstrosity", 5527, 2, -1, 2, { 1, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_cursed_monstrosity, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12149: Cursed Monstrosity */
   { 0, "Cursed Totem", 2444, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_cursed_totem, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12150: Cursed Totem */
   { 0, "Curtain of Light", 7617, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12151: Curtain of Light */
   { 0, "Custodian of the Trove", 14876, 66, 0, 0, { 0, 3, 0 }, 2, 5, 0, 0, manalinkeh_card_rotting_legion, 0x00800000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12152: Custodian of the Trove */
@@ -27154,7 +27424,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Day's Undoing", 15108, 8, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_days_undoing, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12205: Day's Undoing */
   { 0, "Dazzling Beauty", 2446, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12206: Dazzling Beauty */
   { 0, "Dead Reckoning", 10751, 8, -1, 2, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12207: Dead Reckoning */
-  { 0, "Dead Ringers", 5350, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12208: Dead Ringers */
+  { 0, "Dead Ringers", 5350, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_dead_ringers, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12208: Dead Ringers */
   { 0, "Dead-Iron Sledge", 6646, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 12209: Dead-Iron Sledge */
   { 0, "Deadbridge Shaman", 15109, 2, -1, 2, { 1, 2, 0 }, 3, 1, 0, 0, manalinkeh_card_deadbridge_shaman, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12210: Deadbridge Shaman */
   { 0, "Deadly Grub", 8764, 2, -1, 2, { 1, 2, 0 }, 3, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12211: Deadly Grub */
@@ -27165,10 +27435,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Death Bomb", 5216, 16, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12216: Death Bomb */
   { 0, "Death Charmer", 4814, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_death_charmer, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12217: Death Charmer */
   { 0, "Death Cultist", 10900, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12218: Death Cultist */
-  { 0, "Death Mutation", 5351, 8, -1, 10, { 2, 6, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12219: Death Mutation */
+  { 0, "Death Mutation", 5351, 8, -1, 10, { 2, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_death_mutation, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12219: Death Mutation */
   { 0, "Death Stroke", 3360, 8, -1, 2, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_assassinate, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12220: Death Stroke */
   { 0, "Death Watch", 2687, 4, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_death_watch, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12221: Death Watch */
-  { 0, "Death's-Head Buzzard", 6501, 2, -1, 2, { 2, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12222: Death's-Head Buzzard */
+  { 0, "Death's-Head Buzzard", 6501, 2, -1, 2, { 2, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_death_s_head_buzzard, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12222: Death's-Head Buzzard */
   { 0, "Death-Mask Duplicant", 6877, 66, -1, 0, { 0, 7, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12223: Death-Mask Duplicant */
   { 0, "Deathbringer Regent", 14880, 2, -1, 2, { 2, 5, 0 }, 5, 6, 0, 0, manalinkeh_card_deathbringer_regent, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12224: Deathbringer Regent */
   { 0, "Deathcurse Ogre", 7192, 2, -1, 2, { 1, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_soulcage_fiend, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12225: Deathcurse Ogre */
@@ -27201,7 +27471,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Deflection", 1013, 32, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_deflection, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12252: Deflection */
   { 0, "Defy Gravity", 5930, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 12253: Defy Gravity */
   { 0, "Delirium", 2448, 16, -1, 18, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_delirium, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12254: Delirium */
-  { 0, "Deluge", 5536, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 12255: Deluge */
+  { 0, "Deluge", 5536, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_deluge, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 12255: Deluge */
   { 0, "Dementia Sliver", 8518, 2, -1, 6, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12256: Dementia Sliver */
   { 0, "Demon's Grasp", 15308, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_demons_grasp, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12257: Demon's Grasp */
   { 0, "Demon's Herald", 9948, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12258: Demon's Herald */
@@ -27231,7 +27501,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Disappear", 4115, 4, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_disappear, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12282: Disappear */
   { 0, "Disarm", 6648, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12283: Disarm */
   { 0, "Disciple of Grace", 3745, 2, -1, 32, { 1, 1, 4 }, 1, 2, 0, 0, manalinkeh_card_barkhide_mauler, 0x00000800u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 12284: Disciple of Grace */
-  { 0, "Disciple of Kangee", 5219, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12285: Disciple of Kangee */
+  { 0, "Disciple of Kangee", 5219, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_disciple_of_kangee, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12285: Disciple of Kangee */
   { 0, "Disciple of Law", 3746, 2, -1, 32, { 1, 1, 4 }, 1, 2, 0, 0, manalinkeh_card_barkhide_mauler, 0x00004000u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 12286: Disciple of Law */
   { 0, "Disciple of Malice", 6116, 2, -1, 2, { 1, 1, 4 }, 1, 2, 0, 0, manalinkeh_card_barkhide_mauler, 0x00008000u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 12287: Disciple of Malice */
   { 0, "Disciple of the Ring", 15113, 2, -1, 4, { 2, 3, 0 }, 3, 4, 0, 0, manalinkeh_card_disciple_of_the_ring, 0x00000000u, 0x0000401du, 0, 249, 0, 0, 0 }, /* 12288: Disciple of the Ring */
@@ -27247,7 +27517,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Dive Bomber", 6120, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_expendable_troops, 0x00000020u, 0x00000001u, 0, 105, 0, 0, 0 }, /* 12298: Dive Bomber */
   { 0, "Divebomber Griffin", 7821, 2, -1, 32, { 2, 3, 0 }, 3, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 12299: Divebomber Griffin */
   { 0, "Divergent Growth", 6509, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12300: Divergent Growth */
-  { 0, "Diversionary Tactics", 5357, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 49, 0, 0, 0 }, /* 12301: Diversionary Tactics */
+  { 0, "Diversionary Tactics", 5357, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_diversionary_tactics, 0x00000000u, 0x00000001u, 0, 49, 0, 0, 0 }, /* 12301: Diversionary Tactics */
   { 0, "Divert", 5543, 32, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_divert, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12302: Divert */
   { 0, "Divine Congregation", 8521, 8, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12303: Divine Congregation */
   { 0, "Divine Intervention", 614, 4, -1, 32, { 2, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_divine_intervention, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12304: Divine Intervention */
@@ -27258,9 +27528,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Djinn Monk", 18718, 2, -1, 4, { 0, 0, 0 }, 2, 2, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 1 }, /* 12309: Djinn Monk */
   { 0, "Djinn of the Lamp", 2850, 2, 6, 4, { 2, 5, 0 }, 5, 6, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12310: Djinn of the Lamp */
   { 0, "Do or Die", 4983, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12311: Do or Die */
-  { 0, "Dogged Hunter", 5545, 2, -1, 32, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12312: Dogged Hunter */
+  { 0, "Dogged Hunter", 5545, 2, -1, 32, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_dogged_hunter, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12312: Dogged Hunter */
   { 0, "Dogpile", 7823, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 12313: Dogpile */
-  { 0, "Dominaria's Judgment", 5220, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12314: Dominaria's Judgment */
+  { 0, "Dominaria's Judgment", 5220, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_dominaria_s_judgment, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12314: Dominaria's Judgment */
   { 0, "Dominator Drone", 15310, 2, -1, 0, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_dominator_drone, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12315: Dominator Drone */
   { 0, "Domineer", 6650, 4, -1, 4, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12316: Domineer */
   { 0, "Doom Cannon", 6121, 64, -1, 0, { 0, 6, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12317: Doom Cannon */
@@ -27286,7 +27556,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Dragonlord Silumgar", 14898, 2, 14, 6, { 2, 4, 0 }, 3, 5, 0, 0, manalinkeh_card_dragonlord_silumgar, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12337: Dragonlord Silumgar */
   { 0, "Dragonlord's Prerogative", 14899, 16, -1, 4, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_dragonlords_prerogative, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12338: Dragonlord's Prerogative */
   { 0, "Dragonlord's Servant", 14900, 2, 3, 16, { 1, 1, 0 }, 1, 3, 0, 0, manalinkeh_card_dragonlords_servant, 0x00000000u, 0x40000000u, 0, 1, 0, 0, 0 }, /* 12339: Dragonlord's Servant */
-  { 0, "Dragonstalker", 6517, 2, -1, 32, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12340: Dragonstalker */
+  { 0, "Dragonstalker", 6517, 2, -1, 32, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_dragonstalker, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12340: Dragonstalker */
   { 0, "Drain the Well", 9768, 8, -1, 10, { 2, 2, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12341: Drain the Well */
   { 0, "Drake Familiar", 7826, 2, -1, 4, { 1, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12342: Drake Familiar */
   { 0, "Drake Hatchling", 4456, 2, -1, 4, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_azimaet_drake, 0x00000020u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12343: Drake Hatchling */
@@ -27304,13 +27574,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Dream Thrush", 4985, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_dream_thrush, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12355: Dream Thrush */
   { 0, "Dreamcatcher", 7628, 2, -1, 4, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12356: Dreamcatcher */
   { 0, "Dreamscape Artist", 8770, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12357: Dreamscape Artist */
-  { 0, "Dreamwinder", 5546, 2, -1, 4, { 1, 3, 0 }, 4, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12358: Dreamwinder */
+  { 0, "Dreamwinder", 5546, 2, -1, 4, { 1, 3, 0 }, 4, 3, 0, 0, manalinkeh_card_dreamwinder, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12358: Dreamwinder */
   { 0, "Dredge", 4986, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_dredge, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12359: Dredge */
   { 0, "Dreg Reaver", 9951, 2, 2, 2, { 1, 4, 0 }, 4, 3, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12360: Dreg Reaver */
   { 0, "Drelnoch", 8361, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_drelnoch, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12361: Drelnoch */
   { 0, "Drift of the Dead", 1904, 2, 0, 2, { 1, 3, 0 }, 16384, 16384, 0, 0, manalinkeh_card_drift_of_the_dead, 0x00800000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12362: Drift of the Dead */
   { 0, "Drill-Skimmer", 6879, 66, -1, 0, { 0, 4, 0 }, 2, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12363: Drill-Skimmer */
-  { 0, "Dripping Dead", 6369, 2, 2, 2, { 2, 4, 0 }, 4, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12364: Dripping Dead */
+  { 0, "Dripping Dead", 6369, 2, 2, 2, { 2, 4, 0 }, 4, 1, 0, 0, manalinkeh_card_dripping_dead, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12364: Dripping Dead */
   { 0, "Dromad Purebred", 7829, 2, -1, 32, { 1, 4, 0 }, 1, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12365: Dromad Purebred */
   { 0, "Dromar's Attendant", 4987, 66, -1, 38, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_dromars_attendant, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 12366: Dromar's Attendant */
   { 0, "Dromoka Captain", 14901, 2, -1, 32, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_dromoka_captain, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12367: Dromoka Captain */
@@ -27327,7 +27597,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Drowner of Hope", 15313, 2, -1, 0, { 1, 5, 0 }, 5, 5, 0, 0, manalinkeh_card_drowner_of_hope, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12378: Drowner of Hope */
   { 0, "Drowner of Secrets", 9114, 2, 1, 4, { 1, 2, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12379: Drowner of Secrets */
   { 0, "Drudge Reavers", 8528, 18, -1, 2, { 1, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_drudge_skeletons, 0x00000200u, 0x00000001u, 0, 242, 0, 0, 0 }, /* 12380: Drudge Reavers */
-  { 0, "Druid's Call", 5548, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12381: Druid's Call */
+  { 0, "Druid's Call", 5548, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_druid_s_call, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12381: Druid's Call */
   { 0, "Duct Crawler", 3363, 2, -1, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_duct_crawler, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12382: Duct Crawler */
   { 0, "Dueling Grounds", 4989, 4, -1, 40, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_dueling_grounds, 0x00000000u, 0x04000000u, 0, 1, 0, 0, 0 }, /* 12383: Dueling Grounds */
   { 0, "Duergar Cave-Guard", 9772, 2, 4, 16, { 1, 3, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12384: Duergar Cave-Guard */
@@ -27342,10 +27612,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Dutiful Attendant", 14907, 2, -1, 2, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_dutiful_attendant, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12393: Dutiful Attendant */
   { 0, "Dwarven Landslide", 5361, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12394: Dwarven Landslide */
   { 0, "Dwarven Nomad", 2458, 2, 4, 16, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_dwarven_warriors, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12395: Dwarven Nomad */
-  { 0, "Dwarven Patrol", 5362, 2, 4, 16, { 1, 2, 0 }, 4, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12396: Dwarven Patrol */
+  { 0, "Dwarven Patrol", 5362, 2, 4, 16, { 1, 2, 0 }, 4, 2, 0, 0, manalinkeh_card_dwarven_patrol, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12396: Dwarven Patrol */
   { 0, "Dwarven Scorcher", 5933, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12397: Dwarven Scorcher */
   { 0, "Dwarven Sea Clan", 2198, 2, 4, 16, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_dwarven_sea_clan, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 12398: Dwarven Sea Clan */
-  { 0, "Dwarven Strike Force", 5552, 2, 4, 16, { 1, 4, 0 }, 4, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 89, 0, 0, 0 }, /* 12399: Dwarven Strike Force */
+  { 0, "Dwarven Strike Force", 5552, 2, 4, 16, { 1, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_dwarven_strike_force, 0x00000000u, 0x00000001u, 0, 89, 0, 0, 0 }, /* 12399: Dwarven Strike Force */
   { 0, "Dwarven Trader", 2199, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12400: Dwarven Trader */
   { 0, "Dwarven Vigilantes", 2694, 2, 4, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_dwarven_vigilantes, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12401: Dwarven Vigilantes */
   { 0, "Dwynen's Elite", 15115, 2, -1, 8, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_dwynens_elite, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12402: Dwynen's Elite */
@@ -27353,9 +27623,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Dying Wail", 4118, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_dying_wail, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12404: Dying Wail */
   { 0, "Dystopia", 2273, 4, -1, 2, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_dystopia, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12405: Dystopia */
   { 0, "Eager Cadet", 4363, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12406: Eager Cadet */
-  { 0, "Earsplitting Rats", 5934, 2, 7, 2, { 1, 3, 0 }, 2, 1, 0, 0, NULL, 0x00000200u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12407: Earsplitting Rats */
+  { 0, "Earsplitting Rats", 5934, 2, 7, 2, { 1, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_earsplitting_rats, 0x00000200u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12407: Earsplitting Rats */
   { 0, "Earth Surge", 8048, 4, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12408: Earth Surge */
-  { 0, "Earthblighter", 6370, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12409: Earthblighter */
+  { 0, "Earthblighter", 6370, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_earthblighter, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12409: Earthblighter */
   { 0, "Earthbrawn", 9348, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 68, 0, 0, 0 }, /* 12410: Earthbrawn */
   { 0, "Earthen Arms", 15315, 8, -1, 8, { 1, 1, 0 }, 0, 0, 1, 0, manalinkeh_card_earthen_arms, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12411: Earthen Arms */
   { 0, "Earthlink", 1907, 4, -1, 26, { 3, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_earthlink, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12412: Earthlink */
@@ -27384,16 +27654,16 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Elven Cache", 2697, 8, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_regrowth, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12435: Elven Cache */
   { 0, "Elven Palisade", 3483, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_elven_palisade, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 12436: Elven Palisade */
   { 0, "Elvish Eulogist", 9117, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 12437: Elvish Eulogist */
-  { 0, "Elvish Guidance", 6127, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12438: Elvish Guidance */
+  { 0, "Elvish Guidance", 6127, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_elvish_guidance, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12438: Elvish Guidance */
   { 0, "Elvish Handservant", 9118, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12439: Elvish Handservant */
   { 0, "Elvish Healer", 1912, 2, -1, 32, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_elvish_healer, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 12440: Elvish Healer */
   { 0, "Elvish Lookout", 4119, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00020000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12441: Elvish Lookout */
-  { 0, "Elvish Pathcutter", 6128, 2, -1, 8, { 1, 3, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12442: Elvish Pathcutter */
+  { 0, "Elvish Pathcutter", 6128, 2, -1, 8, { 1, 3, 0 }, 1, 2, 0, 0, manalinkeh_card_elvish_pathcutter, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 12442: Elvish Pathcutter */
   { 0, "Elvish Soultiller", 6372, 2, -1, 8, { 2, 3, 0 }, 5, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12443: Elvish Soultiller */
   { 0, "Ember Gale", 9525, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12444: Ember Gale */
-  { 0, "Ember Shot", 5936, 16, -1, 16, { 1, 6, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12445: Ember Shot */
+  { 0, "Ember Shot", 5936, 16, -1, 16, { 1, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_ember_shot, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12445: Ember Shot */
   { 0, "Ember Weaver", 10137, 2, -1, 8, { 1, 2, 0 }, 2, 3, 0, 0, NULL, 0x00000400u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12446: Ember Weaver */
-  { 0, "Embermage Goblin", 6130, 2, 3, 16, { 1, 3, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12447: Embermage Goblin */
+  { 0, "Embermage Goblin", 6130, 2, 3, 16, { 1, 3, 0 }, 1, 1, 0, 0, manalinkeh_card_embermage_goblin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12447: Embermage Goblin */
   { 0, "Embermaw Hellion", 15118, 2, -1, 16, { 2, 3, 0 }, 4, 5, 0, 0, manalinkeh_card_embermaw_hellion, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12448: Embermaw Hellion */
   { 0, "Emberstrike Duo", 9526, 2, -1, 18, { 1, 1, 1 }, 1, 1, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12449: Emberstrike Duo */
   { 0, "Emblazoned Golem", 5364, 66, -1, 0, { 0, 2, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12450: Emblazoned Golem */
@@ -27423,7 +27693,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Enigma Eidolon", 8203, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12474: Enigma Eidolon */
   { 0, "Enlightened Ascetic", 15119, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_war_priest_of_thune, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12475: Enlightened Ascetic */
   { 0, "Enshrouding Mist", 15120, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_enshrouding_mist, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 12476: Enshrouding Mist */
-  { 0, "Enslaved Dwarf", 5803, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 12477: Enslaved Dwarf */
+  { 0, "Enslaved Dwarf", 5803, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_enslaved_dwarf, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 12477: Enslaved Dwarf */
   { 0, "Enslaved Scout", 2277, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_enslaved_scout, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12478: Enslaved Scout */
   { 0, "Entangling Trap", 9121, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12479: Entangling Trap */
   { 0, "Entangling Vines", 10415, 4, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12480: Entangling Vines */
@@ -27440,13 +27710,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ersatz Gnomes", 2468, 66, -1, 0, { 0, 3, 0 }, 1, 1, 0, 0, manalinkeh_card_ersatz_gnomes, 0x00000000u, 0x00000003u, 0, 248, 0, 0, 0 }, /* 12491: Ersatz Gnomes */
   { 0, "Ertai's Meddling", 3137, 16, -1, 4, { 1, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12492: Ertai's Meddling */
   { 0, "Ertai's Trickery", 5227, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12493: Ertai's Trickery */
-  { 0, "Escape Routes", 5229, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12494: Escape Routes */
+  { 0, "Escape Routes", 5229, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_escape_routes, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12494: Escape Routes */
   { 0, "Escaped Null", 10923, 2, 2, 2, { 1, 3, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 12495: Escaped Null */
   { 0, "Esper Sojourners", 10267, 66, -1, 38, { 3, 0, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 12496: Esper Sojourners */
   { 0, "Essence Feed", 10924, 8, -1, 2, { 1, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12497: Essence Feed */
   { 0, "Essence Filter", 1918, 8, -1, 8, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_essence_filter, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12498: Essence Filter */
   { 0, "Essence Flare", 1919, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_essence_flare, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12499: Essence Flare */
-  { 0, "Essence Fracture", 6135, 8, -1, 4, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 249, 0, 0, 0 }, /* 12500: Essence Fracture */
+  { 0, "Essence Fracture", 6135, 8, -1, 4, { 2, 3, 4 }, 0, 0, 0, 0, manalinkeh_card_essence_fracture, 0x00000000u, 0x00000000u, 0, 249, 0, 0, 0 }, /* 12500: Essence Fracture */
   { 0, "Essence Leak", 4993, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_essence_leak, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12501: Essence Leak */
   { 0, "Ether Well", 2469, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_ether_well, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12502: Ether Well */
   { 0, "Ethercaste Knight", 10269, 66, -1, 36, { 2, 0, 0 }, 1, 3, 0, 0, manalinkeh_card_akrasan_squire, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12503: Ethercaste Knight */
@@ -27460,7 +27730,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Evaporate", 2201, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_evaporate, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12511: Evaporate */
   { 0, "Even the Odds", 8922, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 12512: Even the Odds */
   { 0, "Everbark Shaman", 9350, 2, -1, 8, { 1, 4, 0 }, 3, 5, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12513: Everbark Shaman */
-  { 0, "Everglove Courier", 6136, 2, -1, 8, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12514: Everglove Courier */
+  { 0, "Everglove Courier", 6136, 2, -1, 8, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_everglove_courier, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12514: Everglove Courier */
   { 0, "Evil Eye of Urborg", 8538, 2, -1, 2, { 1, 4, 0 }, 6, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12515: Evil Eye of Urborg */
   { 0, "Evolutionary Leap", 15123, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_evolutionary_leap, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 12516: Evolutionary Leap */
   { 0, "Excavation", 4822, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_excavation, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12517: Excavation */
@@ -27471,16 +27741,16 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Exhumer Thrull", 8049, 2, -1, 2, { 1, 5, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12522: Exhumer Thrull */
   { 0, "Exiled Boggart", 9124, 2, 3, 2, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12523: Exiled Boggart */
   { 0, "Exiled Doomsayer", 6523, 2, -1, 32, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12524: Exiled Doomsayer */
-  { 0, "Exoskeletal Armor", 5939, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12525: Exoskeletal Armor */
+  { 0, "Exoskeletal Armor", 5939, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_exoskeletal_armor, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12525: Exoskeletal Armor */
   { 0, "Exotic Curse", 4994, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_exotic_curse, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12526: Exotic Curse */
-  { 0, "Exotic Disease", 5230, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12527: Exotic Disease */
+  { 0, "Exotic Disease", 5230, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_exotic_disease, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12527: Exotic Disease */
   { 0, "Expedition Envoy", 15322, 2, -1, 32, { 1, 0, 0 }, 2, 1, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12528: Expedition Envoy */
   { 0, "Exploding Borders", 10140, 8, -1, 24, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_exploding_borders, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12529: Exploding Borders */
   { 0, "Explosive Growth", 4995, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_explosive_growth, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12530: Explosive Growth */
   { 0, "Exquisite Firecraft", 15124, 8, -1, 16, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_exquisite_firecraft, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12531: Exquisite Firecraft */
   { 0, "Extinguish", 3613, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_envelop, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 12532: Extinguish */
   { 0, "Extortion", 4461, 8, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_extortion, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12533: Extortion */
-  { 0, "Extra Arms", 6524, 4, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12534: Extra Arms */
+  { 0, "Extra Arms", 6524, 4, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_extra_arms, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12534: Extra Arms */
   { 0, "Extraplanar Lens", 6660, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_extraplanar_lens, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12535: Extraplanar Lens */
   { 0, "Extravagant Spirit", 4462, 2, -1, 4, { 1, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_extravagant_spirit, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12536: Extravagant Spirit */
   { 0, "Eye Spy", 3614, 8, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_eye_spy, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12537: Eye Spy */
@@ -27492,11 +27762,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Eyes of the Wisent", 9126, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12543: Eyes of the Wisent */
   { 0, "Ezuri's Predation", 15513, 8, -1, 8, { 3, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_ezuris_predation, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12544: Ezuri's Predation */
   { 0, "Ezuri, Claw of Progress", 15514, 2, 14, 12, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_ezuri_claw_of_progress, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12545: Ezuri, Claw of Progress */
-  { 0, "Face of Fear", 5562, 2, -1, 2, { 1, 5, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12546: Face of Fear */
+  { 0, "Face of Fear", 5562, 2, -1, 2, { 1, 5, 0 }, 3, 4, 0, 0, manalinkeh_card_face_of_fear, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12546: Face of Fear */
   { 0, "Faceless Devourer", 8539, 2, -1, 2, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12547: Faceless Devourer */
   { 0, "Faces of the Past", 6525, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12548: Faces of the Past */
   { 0, "Fade Away", 3491, 8, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_fade_away, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12549: Fade Away */
-  { 0, "Fade from Memory", 6138, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 12550: Fade from Memory */
+  { 0, "Fade from Memory", 6138, 16, -1, 2, { 1, 0, 4 }, 0, 0, 0, 0, manalinkeh_card_fade_from_memory, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 12550: Fade from Memory */
   { 0, "Faerie Miscreant", 15127, 2, -1, 4, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_faerie_miscreant, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12551: Faerie Miscreant */
   { 0, "Faerie Squadron", 4997, 2, -1, 4, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_faerie_squadron, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12552: Faerie Squadron */
   { 0, "Fallen Cleric", 6139, 2, 2, 2, { 1, 4, 0 }, 4, 2, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12553: Fallen Cleric */
@@ -27524,7 +27794,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Feast of the Unicorn", 2202, 4, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_feast_of_the_unicorn, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12575: Feast of the Unicorn */
   { 0, "Feebleness", 8542, 20, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_weakness, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12576: Feebleness */
   { 0, "Feedback Bolt", 7052, 16, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12577: Feedback Bolt */
-  { 0, "Feeding Frenzy", 6141, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12578: Feeding Frenzy */
+  { 0, "Feeding Frenzy", 6141, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_feeding_frenzy, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12578: Feeding Frenzy */
   { 0, "Felidar Cub", 15325, 2, -1, 32, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_kami_of_ancient_law, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12579: Felidar Cub */
   { 0, "Femeref Healer", 2474, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_samite_healer, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 12580: Femeref Healer */
   { 0, "Femeref Scouts", 2476, 2, -1, 32, { 1, 2, 0 }, 1, 4, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12581: Femeref Scouts */
@@ -27545,7 +27815,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Festering Wound", 4126, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_festering_wound, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12596: Festering Wound */
   { 0, "Fetid Horror", 2478, 2, -1, 2, { 1, 3, 0 }, 1, 2, 0, 0, manalinkeh_card_nantuko_shade, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 12597: Fetid Horror */
   { 0, "Fetid Imp", 15128, 2, -1, 2, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_moonglove_changeling, 0x00000020u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12598: Fetid Imp */
-  { 0, "Fever Charm", 6143, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12599: Fever Charm */
+  { 0, "Fever Charm", 6143, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_fever_charm, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12599: Fever Charm */
   { 0, "Fevered Strength", 2283, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_fevered_strength, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12600: Fevered Strength */
   { 0, "Fickle Efreet", 4826, 2, 5, 16, { 1, 3, 0 }, 5, 2, 0, 0, manalinkeh_card_fickle_efreet, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12601: Fickle Efreet */
   { 0, "Fiddlehead Kami", 7640, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12602: Fiddlehead Kami */
@@ -27557,7 +27827,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Fight to the Death", 10274, 16, -1, 48, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12608: Fight to the Death */
   { 0, "Fighting Chance", 3492, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_fighting_chance, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12609: Fighting Chance */
   { 0, "Filigree Fracture", 10144, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12610: Filigree Fracture */
-  { 0, "Filthy Cur", 5565, 2, -1, 2, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12611: Filthy Cur */
+  { 0, "Filthy Cur", 5565, 2, -1, 2, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_filthy_cur, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12611: Filthy Cur */
   { 0, "Final Fortune", 2479, 16, -1, 16, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_last_chance, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12612: Final Fortune */
   { 0, "Final Revels", 9136, 8, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12613: Final Revels */
   { 0, "Final-Sting Faerie", 9356, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12614: Final-Sting Faerie */
@@ -27584,8 +27854,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Flamekin Harbinger", 9141, 2, -1, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12635: Flamekin Harbinger */
   { 0, "Flameshadow Conjuring", 15131, 4, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_flameshadow_conjuring, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12636: Flameshadow Conjuring */
   { 0, "Flameshot", 4827, 8, -1, 16, { 1, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_flameshot, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12637: Flameshot */
-  { 0, "Flamestick Courier", 6144, 2, 3, 16, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 12638: Flamestick Courier */
-  { 0, "Flamewave Invoker", 6377, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12639: Flamewave Invoker */
+  { 0, "Flamestick Courier", 6144, 2, 3, 16, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_flamestick_courier, 0x00000000u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 12638: Flamestick Courier */
+  { 0, "Flamewave Invoker", 6377, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_flamewave_invoker, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12639: Flamewave Invoker */
   { 0, "Flaming Sword", 4468, 20, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_flaming_sword, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12640: Flaming Sword */
   { 0, "Flanking Troops", 4217, 2, -1, 32, { 2, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_seasoned_marshal, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12641: Flanking Troops */
   { 0, "Flare", 1925, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_flare, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12642: Flare */
@@ -27595,11 +27865,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Flay", 4828, 8, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_flay, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12646: Flay */
   { 0, "Flayed Nim", 6666, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12647: Flayed Nim */
   { 0, "Fledgling Griffin", 10763, 2, -1, 32, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_geyser_glider, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12648: Fledgling Griffin */
-  { 0, "Fledgling Imp", 5568, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12649: Fledgling Imp */
+  { 0, "Fledgling Imp", 5568, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_fledgling_imp, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 12649: Fledgling Imp */
   { 0, "Fleet-Footed Monk", 2903, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_fleet_footed_monk, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12650: Fleet-Footed Monk */
-  { 0, "Fleeting Aven", 6145, 2, -1, 4, { 2, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12651: Fleeting Aven */
+  { 0, "Fleeting Aven", 6145, 2, -1, 4, { 2, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_fleeting_aven, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12651: Fleeting Aven */
   { 0, "Flint Golem", 4690, 66, -1, 0, { 0, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_flint_golem, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12652: Flint Golem */
-  { 0, "Floating Shield", 5811, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 81, 0, 0, 0 }, /* 12653: Floating Shield */
+  { 0, "Floating Shield", 5811, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_floating_shield, 0x00000000u, 0x00000001u, 0, 81, 0, 0, 0 }, /* 12653: Floating Shield */
   { 0, "Floodbringer", 7465, 2, -1, 4, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12654: Floodbringer */
   { 0, "Floodchaser", 9358, 2, -1, 4, { 1, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12655: Floodchaser */
   { 0, "Flooded Woodlands", 1926, 4, -1, 6, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12656: Flooded Woodlands */
@@ -27657,11 +27927,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Fractured Loyalty", 6668, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12708: Fractured Loyalty */
   { 0, "Frazzle", 8052, 32, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 12709: Frazzle */
   { 0, "Freed from the Real", 7642, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_freed_from_the_real, 0x00000000u, 0x00000001u, 0, 145, 0, 0, 0 }, /* 12710: Freed from the Real */
-  { 0, "Frenetic Ogre", 5569, 2, -1, 16, { 1, 4, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12711: Frenetic Ogre */
+  { 0, "Frenetic Ogre", 5569, 2, -1, 16, { 1, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_frenetic_ogre, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12711: Frenetic Ogre */
   { 0, "Freyalise's Charm", 1936, 4, -1, 8, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_freyalises_charm, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 12712: Freyalise's Charm */
   { 0, "Freyalise's Radiance", 8365, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12713: Freyalise's Radiance */
   { 0, "Freyalise's Winds", 1937, 4, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_freyalises_winds, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12714: Freyalise's Winds */
-  { 0, "Frightshroud Courier", 6148, 2, 2, 2, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 12715: Frightshroud Courier */
+  { 0, "Frightshroud Courier", 6148, 2, 2, 2, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_frightshroud_courier, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 12715: Frightshroud Courier */
   { 0, "Frog Tongue", 3153, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_frog_tongue, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12716: Frog Tongue */
   { 0, "From Beyond", 15330, 4, -1, 0, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_from_beyond, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12717: From Beyond */
   { 0, "Frontline Sage", 10146, 2, -1, 4, { 1, 2, 0 }, 0, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12718: Frontline Sage */
@@ -27672,7 +27942,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Fugitive Druid", 3154, 2, -1, 8, { 1, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_fugitive_druid, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12723: Fugitive Druid */
   { 0, "Fugue", 3495, 8, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_fugue, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12724: Fugue */
   { 0, "Funeral March", 2206, 4, -1, 2, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_funeral_march, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12725: Funeral March */
-  { 0, "Funeral Pyre", 5947, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12726: Funeral Pyre */
+  { 0, "Funeral Pyre", 5947, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_funeral_pyre, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12726: Funeral Pyre */
   { 0, "Fungal Reaches", 8555, 1, -1, 25, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 12727: Fungal Reaches */
   { 0, "Fungus Elemental", 2978, 2, -1, 8, { 1, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_fungus_elemental, 0x00000000u, 0x00000019u, 0, 200, 0, 0, 0 }, /* 12728: Fungus Elemental */
   { 0, "Furious Assault", 4475, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_furious_assault, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12729: Furious Assault */
@@ -27714,7 +27984,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ghost Town", 3158, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_ghost_town, 0x00000000u, 0x00001001u, 0, 241, 0, 0, 0 }, /* 12765: Ghost Town */
   { 0, "Ghost-Lit Warder", 7648, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 12766: Ghost-Lit Warder */
   { 0, "Ghostflame Sliver", 8562, 2, -1, 18, { 2, 0, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12767: Ghostflame Sliver */
-  { 0, "Ghosthelm Courier", 6151, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12768: Ghosthelm Courier */
+  { 0, "Ghosthelm Courier", 6151, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_ghosthelm_courier, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12768: Ghosthelm Courier */
   { 0, "Ghostly Flame", 1947, 4, -1, 18, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12769: Ghostly Flame */
   { 0, "Ghostly Sentinel", 15332, 2, -1, 32, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_serra_angel, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12770: Ghostly Sentinel */
   { 0, "Ghostly Visit", 4276, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_doom_blade, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12771: Ghostly Visit */
@@ -27742,7 +28012,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Glacial Crevasses", 1950, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_glacial_crevasses, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 12793: Glacial Crevasses */
   { 0, "Glacial Wall", 1951, 2, 0, 4, { 1, 2, 0 }, 0, 7, 0, 0, card_dummy, 0x00800000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12794: Glacial Wall */
   { 0, "Glaciers", 1952, 4, -1, 36, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_glaciers, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12795: Glaciers */
-  { 0, "Glade Gnarr", 5376, 2, -1, 8, { 1, 5, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12796: Glade Gnarr */
+  { 0, "Glade Gnarr", 5376, 2, -1, 8, { 1, 5, 0 }, 4, 4, 0, 0, manalinkeh_card_glade_gnarr, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12796: Glade Gnarr */
   { 0, "Glade Watcher", 14921, 2, 0, 8, { 1, 1, 0 }, 3, 3, 0, 0, manalinkeh_card_glade_watcher, 0x00800000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 12797: Glade Watcher */
   { 0, "Glamer Spinners", 9544, 18, -1, 36, { 1, 4, 1 }, 2, 4, 1, 0, NULL, 0x00000020u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 12798: Glamer Spinners */
   { 0, "Glamerdye", 9792, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 12799: Glamerdye */
@@ -27756,7 +28026,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Glen Elendra Pranksters", 9156, 2, -1, 4, { 1, 3, 0 }, 1, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12807: Glen Elendra Pranksters */
   { 0, "Glimmerdust Nap", 9157, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12808: Glimmerdust Nap */
   { 0, "Glint", 14924, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_glint, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12809: Glint */
-  { 0, "Glintwing Invoker", 6385, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 120, 0, 0, 0 }, /* 12810: Glintwing Invoker */
+  { 0, "Glintwing Invoker", 6385, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_glintwing_invoker, 0x00000000u, 0x00000019u, 0, 120, 0, 0, 0 }, /* 12810: Glintwing Invoker */
   { 0, "Glissa Sunseeker", 6672, 2, 14, 8, { 2, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_glissa_sunseeker, 0x00000100u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12811: Glissa Sunseeker */
   { 0, "Glittering Lion", 4832, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_glittering_lion, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12812: Glittering Lion */
   { 0, "Glittering Lynx", 4833, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_glittering_lynx, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12813: Glittering Lynx */
@@ -27788,7 +28058,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Goblin Gardener", 4134, 2, 3, 16, { 1, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_polluted_dead, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12839: Goblin Gardener */
   { 0, "Goblin Glory Chaser", 15139, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_goblin_glory_chaser, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12840: Goblin Glory Chaser */
   { 0, "Goblin Lyre", 1953, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_goblin_lyre, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12841: Goblin Lyre */
-  { 0, "Goblin Machinist", 6155, 2, 3, 16, { 1, 4, 0 }, 0, 5, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12842: Goblin Machinist */
+  { 0, "Goblin Machinist", 6155, 2, 3, 16, { 1, 4, 0 }, 0, 5, 0, 0, manalinkeh_card_goblin_machinist, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 12842: Goblin Machinist */
   { 0, "Goblin Masons", 4136, 2, 3, 16, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_goblin_masons, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12843: Goblin Masons */
   { 0, "Goblin Medics", 4002, 2, 3, 16, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_goblin_medics, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12844: Goblin Medics */
   { 0, "Goblin Mountaineer", 9978, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000008u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12845: Goblin Mountaineer */
@@ -27800,7 +28070,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Goblin Spy", 5006, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_goblin_spy, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12851: Goblin Spy */
   { 0, "Goblin Striker", 6676, 2, 3, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_ambush_party, 0x00000100u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12852: Goblin Striker */
   { 0, "Goblin Swine-Rider", 2713, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_goblin_swine_rider, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12853: Goblin Swine-Rider */
-  { 0, "Goblin Turncoat", 6395, 2, 3, 2, { 1, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12854: Goblin Turncoat */
+  { 0, "Goblin Turncoat", 6395, 2, 3, 2, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_goblin_turncoat, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12854: Goblin Turncoat */
   { 0, "Goblin War Cry", 3655, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_goblin_war_cry, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12855: Goblin War Cry */
   { 0, "Goblin War Wagon", 6677, 66, -1, 0, { 0, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12856: Goblin War Wagon */
   { 0, "Godo's Irregulars", 7651, 2, -1, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_flowstone_salamander, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12857: Godo's Irregulars */
@@ -27810,7 +28080,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Golden Wish", 5951, 8, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_golden_wish, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12861: Golden Wish */
   { 0, "Goldmeadow Dodger", 9159, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12862: Goldmeadow Dodger */
   { 0, "Goliath Beetle", 4137, 2, -1, 8, { 1, 2, 0 }, 3, 1, 0, 0, card_dummy, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12863: Goliath Beetle */
-  { 0, "Goretusk Firebeast", 5952, 2, -1, 16, { 1, 5, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12864: Goretusk Firebeast */
+  { 0, "Goretusk Firebeast", 5952, 2, -1, 16, { 1, 5, 0 }, 2, 2, 0, 0, manalinkeh_card_goretusk_firebeast, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12864: Goretusk Firebeast */
   { 0, "Gorger Wurm", 10284, 2, -1, 24, { 2, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_gluttonous_slime, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12865: Gorger Wurm */
   { 0, "Gorilla Berserkers", 2290, 2, -1, 8, { 2, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_gorilla_berserkers, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12866: Gorilla Berserkers */
   { 0, "Gorilla Pack", 1958, 2, -1, 8, { 1, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_gorilla_pack, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12867: Gorilla Pack */
@@ -27818,13 +28088,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Govern the Guildless", 8215, 8, -1, 4, { 1, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 17, 0, 0, 0 }, /* 12869: Govern the Guildless */
   { 0, "Graceblade Artisan", 14925, 2, -1, 32, { 1, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_graceblade_artisan, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12870: Graceblade Artisan */
   { 0, "Graceful Adept", 7220, 2, -1, 4, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_spellbook, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12871: Graceful Adept */
-  { 0, "Graceful Antelope", 5572, 2, -1, 32, { 2, 2, 0 }, 1, 4, 0, 0, NULL, 0x00000010u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12872: Graceful Antelope */
+  { 0, "Graceful Antelope", 5572, 2, -1, 32, { 2, 2, 0 }, 1, 4, 0, 0, manalinkeh_card_graceful_antelope, 0x00000010u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12872: Graceful Antelope */
   { 0, "Grand Melee", 6163, 4, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12873: Grand Melee */
   { 0, "Granite Grip", 4004, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_granite_grip, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12874: Granite Grip */
   { 0, "Grappling Hook", 10552, 64, -1, 0, { 0, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 12875: Grappling Hook */
   { 0, "Grasp of Fate", 15517, 4, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_grasp_of_fate, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12876: Grasp of Fate */
   { 0, "Grasp of the Hieromancer", 15140, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_grasp_of_the_hieromancer, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12877: Grasp of the Hieromancer */
-  { 0, "Grassland Crusader", 6164, 2, -1, 32, { 1, 5, 0 }, 2, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12878: Grassland Crusader */
+  { 0, "Grassland Crusader", 6164, 2, -1, 32, { 1, 5, 0 }, 2, 4, 0, 0, manalinkeh_card_grassland_crusader, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 12878: Grassland Crusader */
   { 0, "Grave Birthing", 15336, 16, -1, 0, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_grave_birthing, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 12879: Grave Birthing */
   { 0, "Grave Consequences", 5953, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 12880: Grave Consequences */
   { 0, "Grave Peril", 8936, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_grave_peril, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12881: Grave Peril */
@@ -27862,7 +28132,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Grollub", 3497, 2, -1, 2, { 1, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_grollub, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12913: Grollub */
   { 0, "Grotag Siege-Runner", 10941, 2, 3, 16, { 1, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12914: Grotag Siege-Runner */
   { 0, "Grotag Thrasher", 10769, 2, -1, 16, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_mardu_roughrider, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12915: Grotag Thrasher */
-  { 0, "Grotesque Hybrid", 5817, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 120, 0, 0, 0 }, /* 12916: Grotesque Hybrid */
+  { 0, "Grotesque Hybrid", 5817, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_grotesque_hybrid, 0x00000000u, 0x00000001u, 0, 120, 0, 0, 0 }, /* 12916: Grotesque Hybrid */
   { 0, "Groundling Pouncer", 9795, 2, -1, 12, { 1, 1, 1 }, 2, 1, 1, 0, NULL, 0x00000000u, 0x00000019u, 0, 104, 0, 0, 0 }, /* 12917: Groundling Pouncer */
   { 0, "Groundskeeper", 4481, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_groundskeeper, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 12918: Groundskeeper */
   { 0, "Groundswell", 10770, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 12919: Groundswell */
@@ -27924,10 +28194,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Harsh Mercy", 6175, 8, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 12975: Harsh Mercy */
   { 0, "Harvest Gwyllion", 9799, 2, -1, 34, { 2, 2, 1 }, 2, 4, 1, 0, manalinkeh_card_scuzzback_scrapper, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12976: Harvest Gwyllion */
   { 0, "Harvest Mage", 4700, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12977: Harvest Mage */
-  { 0, "Harvester Druid", 5958, 2, -1, 8, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 12978: Harvester Druid */
+  { 0, "Harvester Druid", 5958, 2, -1, 8, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_harvester_druid, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 12978: Harvester Druid */
   { 0, "Hatchet Bully", 9800, 2, 3, 16, { 1, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 12979: Hatchet Bully */
   { 0, "Hate Weaver", 5011, 2, 2, 2, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_hate_weaver, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 12980: Hate Weaver */
-  { 0, "Haunted Angel", 5382, 2, -1, 32, { 1, 2, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12981: Haunted Angel */
+  { 0, "Haunted Angel", 5382, 2, -1, 32, { 1, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_haunted_angel, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12981: Haunted Angel */
   { 0, "Haunting Apparition", 2505, 2, -1, 6, { 2, 1, 0 }, 16385, 2, 0, 0, manalinkeh_card_haunting_apparition, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 12982: Haunting Apparition */
   { 0, "Haven of the Spirit Dragon", 14933, 1, -1, 63, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 12983: Haven of the Spirit Dragon */
   { 0, "Havoc", 3165, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_havoc, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 12984: Havoc */
@@ -27969,7 +28239,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Hero of Goma Fada", 15349, 2, -1, 32, { 1, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_hero_of_goma_fada, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13020: Hero of Goma Fada */
   { 0, "Hero's Demise", 7484, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13021: Hero's Demise */
   { 0, "Hero's Resolve", 3171, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_heros_resolve, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13022: Hero's Resolve */
-  { 0, "Heroic Defiance", 5240, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13023: Heroic Defiance */
+  { 0, "Heroic Defiance", 5240, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_heroic_defiance, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13023: Heroic Defiance */
   { 0, "Hexplate Golem", 11460, 66, -1, 0, { 0, 7, 0 }, 5, 7, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13024: Hexplate Golem */
   { 0, "Hidden Dragonslayer", 14937, 2, -1, 32, { 1, 1, 0 }, 2, 1, 1, 0, manalinkeh_card_hidden_dragonslayer, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13025: Hidden Dragonslayer */
   { 0, "Hidden Retreat", 3382, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_hidden_retreat, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13026: Hidden Retreat */
@@ -27983,13 +28253,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Hitchclaw Recluse", 15150, 2, -1, 8, { 1, 2, 0 }, 1, 4, 0, 0, card_dummy, 0x00000400u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13034: Hitchclaw Recluse */
   { 0, "Hixus, Prison Warden", 15151, 18, 14, 32, { 2, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_hixus_prison_warden, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 13035: Hixus, Prison Warden */
   { 0, "Hoar Shade", 1968, 2, -1, 2, { 1, 3, 0 }, 1, 2, 0, 0, manalinkeh_card_nantuko_shade, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 13036: Hoar Shade */
-  { 0, "Hobble", 5241, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13037: Hobble */
+  { 0, "Hobble", 5241, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_hobble, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13037: Hobble */
   { 0, "Hobgoblin Dragoon", 9805, 2, 3, 48, { 1, 2, 1 }, 1, 2, 1, 0, manalinkeh_card_golgari_longlegs, 0x00000120u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13038: Hobgoblin Dragoon */
   { 0, "Hold the Line", 7237, 16, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13039: Hold the Line */
   { 0, "Hollow Dogs", 3805, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_lurking_nightstalker, 0x00000000u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 13040: Hollow Dogs */
   { 0, "Hollow Warrior", 4839, 66, -1, 0, { 0, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_hollow_warrior, 0x00000000u, 0x00c00000u, 0, 8, 0, 0, 0 }, /* 13041: Hollow Warrior */
   { 0, "Honorable Passage", 2720, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_honorable_passage, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 13042: Honorable Passage */
-  { 0, "Honorable Scout", 5242, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13043: Honorable Scout */
+  { 0, "Honorable Scout", 5242, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_honorable_scout, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13043: Honorable Scout */
   { 0, "Honored Hierarch", 15152, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_honored_hierarch, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 13044: Honored Hierarch */
   { 0, "Hooded Kavu", 5013, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_hooded_kavu, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 13045: Hooded Kavu */
   { 0, "Hoodwink", 4494, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_hoodwink, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13046: Hoodwink */
@@ -28019,15 +28289,15 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Hungry Spriggan", 9566, 2, 3, 8, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_hungry_spriggan, 0x00000080u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 13070: Hungry Spriggan */
   { 0, "Hunt Down", 9175, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13071: Hunt Down */
   { 0, "Hunter of Eyeblights", 9176, 2, -1, 2, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13072: Hunter of Eyeblights */
-  { 0, "Hunting Drake", 5245, 2, -1, 4, { 1, 4, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13073: Hunting Drake */
+  { 0, "Hunting Drake", 5245, 2, -1, 4, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_hunting_drake, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13073: Hunting Drake */
   { 0, "Hunting Wilds", 8792, 8, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13074: Hunting Wilds */
   { 0, "Hurloon Shaman", 2992, 2, -1, 16, { 2, 1, 0 }, 2, 3, 0, 0, manalinkeh_card_hurloon_shaman, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13075: Hurloon Shaman */
   { 0, "Hurly-Burly", 9177, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13076: Hurly-Burly */
   { 0, "Hyalopterous Lemure", 1970, 2, -1, 2, { 1, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_hyalopterous_lemure, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 13077: Hyalopterous Lemure */
   { 0, "Hydroblast", 1971, 32, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_hydroblast, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 13078: Hydroblast */
   { 0, "Hydrolash", 15153, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_hydrolash, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13079: Hydrolash */
-  { 0, "Hydromorph Guardian", 5820, 2, -1, 4, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00004002u, 0, 249, 0, 0, 0 }, /* 13080: Hydromorph Guardian */
-  { 0, "Hydromorph Gull", 5821, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00004002u, 0, 249, 0, 0, 0 }, /* 13081: Hydromorph Gull */
+  { 0, "Hydromorph Guardian", 5820, 2, -1, 4, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_hydromorph_guardian, 0x00000000u, 0x00004002u, 0, 249, 0, 0, 0 }, /* 13080: Hydromorph Guardian */
+  { 0, "Hydromorph Gull", 5821, 2, -1, 4, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_hydromorph_gull, 0x00000020u, 0x00004002u, 0, 249, 0, 0, 0 }, /* 13081: Hydromorph Gull */
   { 0, "Hypervolt Grasp", 8073, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13082: Hypervolt Grasp */
   { 0, "Hypnotic Cloud", 5016, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_hypnotic_cloud, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13083: Hypnotic Cloud */
   { 0, "Ice Cauldron", 1973, 64, -1, 63, { 0, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 241, 0, 0, 0 }, /* 13084: Ice Cauldron */
@@ -28058,9 +28328,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Impact Tremors", 14940, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_impact_tremors, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13109: Impact Tremors */
   { 0, "Impelled Giant", 9809, 2, -1, 16, { 2, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000080u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13110: Impelled Giant */
   { 0, "Imperiosaur", 8948, 2, -1, 8, { 2, 2, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13111: Imperiosaur */
-  { 0, "Implode", 5246, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13112: Implode */
+  { 0, "Implode", 5246, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_implode, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13112: Implode */
   { 0, "Imposing Visage", 1983, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_imposing_visage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13113: Imposing Visage */
-  { 0, "Improvised Armor", 6182, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 241, 0, 0, 0 }, /* 13114: Improvised Armor */
+  { 0, "Improvised Armor", 6182, 4, -1, 32, { 1, 3, 4 }, 0, 0, 0, 0, manalinkeh_card_improvised_armor, 0x00000000u, 0x00000000u, 0, 241, 0, 0, 0 }, /* 13114: Improvised Armor */
   { 0, "Imps' Taunt", 3174, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_imps_taunt, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13115: Imps' Taunt */
   { 0, "Impulsive Maneuvers", 5583, 4, -1, 16, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13116: Impulsive Maneuvers */
   { 0, "Incendiary", 4143, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_incendiary, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13117: Incendiary */
@@ -28078,7 +28348,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Inescapable Brute", 9570, 2, -1, 16, { 1, 5, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13129: Inescapable Brute */
   { 0, "Infectious Bloodlust", 15154, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_infectious_bloodlust, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13130: Infectious Bloodlust */
   { 0, "Infectious Host", 7887, 2, 2, 2, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13131: Infectious Host */
-  { 0, "Infectious Rage", 5960, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13132: Infectious Rage */
+  { 0, "Infectious Rage", 5960, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_infectious_rage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13132: Infectious Rage */
   { 0, "Infernal Darkness", 1984, 4, -1, 2, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_infernal_darkness, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13133: Infernal Darkness */
   { 0, "Infernal Denizen", 1985, 2, -1, 2, { 1, 7, 0 }, 5, 7, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13134: Infernal Denizen */
   { 0, "Infernal Harvest", 2724, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_infernal_harvest, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13135: Infernal Harvest */
@@ -28103,9 +28373,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Inquisitor's Snare", 9573, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 13154: Inquisitor's Snare */
   { 0, "Insidious Bookworms", 2299, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_insidious_bookworms, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13155: Insidious Bookworms */
   { 0, "Insight", 3175, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_insight, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13156: Insight */
-  { 0, "Insolence", 5247, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13157: Insolence */
+  { 0, "Insolence", 5247, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_insolence, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13157: Insolence */
   { 0, "Inspiring Call", 14941, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_inspiring_call, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13158: Inspiring Call */
-  { 0, "Inspirit", 6184, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13159: Inspirit */
+  { 0, "Inspirit", 6184, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_inspirit, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13159: Inspirit */
   { 0, "Instigator", 4500, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_instigator, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13160: Instigator */
   { 0, "Instill Furor", 7888, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13161: Instill Furor */
   { 0, "Insubordination", 4501, 4, -1, 2, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_insubordination, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13162: Insubordination */
@@ -28113,7 +28383,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Into Thin Air", 7073, 16, -1, 4, { 1, 5, 0 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13164: Into Thin Air */
   { 0, "Into the Fray", 7666, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13165: Into the Fray */
   { 0, "Invasion Plans", 3385, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13166: Invasion Plans */
-  { 0, "Invigorating Falls", 5827, 8, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13167: Invigorating Falls */
+  { 0, "Invigorating Falls", 5827, 8, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_invigorating_falls, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13167: Invigorating Falls */
   { 0, "Inviolability", 4504, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_inviolability, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13168: Inviolability */
   { 0, "Iona's Judgment", 10779, 8, -1, 32, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_angelic_edict, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13169: Iona's Judgment */
   { 0, "Ire Shaman", 14942, 2, 9, 16, { 1, 1, 0 }, 2, 1, 1, 0, manalinkeh_card_ire_shaman, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13170: Ire Shaman */
@@ -28129,7 +28399,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Irradiate", 6689, 16, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13180: Irradiate */
   { 0, "Irresistible Prey", 10959, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13181: Irresistible Prey */
   { 0, "Ishi-Ishi, Akki Crackshot", 7496, 2, 14, 16, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13182: Ishi-Ishi, Akki Crackshot */
-  { 0, "Ixidor's Will", 6188, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 13183: Ixidor's Will */
+  { 0, "Ixidor's Will", 6188, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_ixidor_s_will, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 13183: Ixidor's Will */
   { 0, "Jabari's Influence", 2514, 16, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_jabaris_influence, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13184: Jabari's Influence */
   { 0, "Jace's Sanctum", 15158, 4, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_jaces_sanctum, 0x00000000u, 0x40000000u, 0, 9, 0, 0, 0 }, /* 13185: Jace's Sanctum */
   { 0, "Jace, Telepath Unbound", 15160, 4, 14, 4, { 0, 0, 9 }, 0, 0, 0, 0, manalinkeh_card_jace_telepath_unbound, 0x00000000u, 0x00400001u, 0, 17, 0, 0, 0 }, /* 13186: Jace, Telepath Unbound */
@@ -28137,7 +28407,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Jace, Vryn's Prodigy", 15159, 2, 14, 4, { 1, 1, 0 }, 0, 2, 0, 0, manalinkeh_card_jace_vryn_prodigy, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13188: Jace, Vryn's Prodigy */
   { 0, "Jaddi Lifestrider", 10961, 2, -1, 8, { 1, 4, 0 }, 2, 8, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13189: Jaddi Lifestrider */
   { 0, "Jaddi Offshoot", 15353, 2, 0, 8, { 1, 0, 0 }, 0, 3, 0, 0, manalinkeh_card_jaddi_offshoot, 0x00800000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13190: Jaddi Offshoot */
-  { 0, "Jaded Response", 5387, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 13191: Jaded Response */
+  { 0, "Jaded Response", 5387, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_jaded_response, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 13191: Jaded Response */
   { 0, "Jagged Lightning", 3812, 8, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_jagged_lightning, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13192: Jagged Lightning */
   { 0, "Jagwasp Swarm", 10781, 2, -1, 2, { 1, 3, 0 }, 3, 2, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13193: Jagwasp Swarm */
   { 0, "Jangling Automaton", 2996, 66, -1, 0, { 0, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_jangling_automaton, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13194: Jangling Automaton */
@@ -28165,7 +28435,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Junktroller", 7890, 66, 0, 0, { 0, 4, 0 }, 0, 6, 0, 0, NULL, 0x00800000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13216: Junktroller */
   { 0, "Just Fate", 3672, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_just_fate, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 13217: Just Fate */
   { 0, "Justice", 1993, 4, -1, 32, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_justice, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13218: Justice */
-  { 0, "Kaboom!", 6191, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13219: Kaboom! */
+  { 0, "Kaboom!", 6191, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_kaboom, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13219: Kaboom! */
   { 0, "Kabuto Moth", 7263, 2, -1, 32, { 1, 2, 0 }, 1, 2, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13220: Kabuto Moth */
   { 0, "Kaervek's Hex", 2520, 8, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_kaerveks_hex, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13221: Kaervek's Hex */
   { 0, "Kaervek's Purge", 2521, 8, -1, 18, { 2, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_kaerveks_purge, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13222: Kaervek's Purge */
@@ -28176,7 +28446,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Kalastria Nightwatch", 15355, 2, -1, 2, { 1, 4, 0 }, 4, 5, 0, 0, manalinkeh_card_kalastria_nightwatch, 0x00000000u, 0x00200000u, 0, 9, 0, 0, 0 }, /* 13227: Kalastria Nightwatch */
   { 0, "Kalemne's Captain", 15521, 2, -1, 32, { 2, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_kalemnes_captain, 0x00000000u, 0x00000019u, 0, 248, 0, 0, 0 }, /* 13228: Kalemne's Captain */
   { 0, "Kalemne, Disciple of Iroas", 15522, 2, 14, 48, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_kalemne_disciple_of_iroas, 0x40000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13229: Kalemne, Disciple of Iroas */
-  { 0, "Kamahl's Sledge", 5828, 8, -1, 16, { 2, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13230: Kamahl's Sledge */
+  { 0, "Kamahl's Sledge", 5828, 8, -1, 16, { 2, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_kamahl_s_sledge, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13230: Kamahl's Sledge */
   { 0, "Kamahl's Summons", 6192, 8, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13231: Kamahl's Summons */
   { 0, "Kami of Empty Graves", 7672, 2, -1, 2, { 1, 3, 0 }, 4, 1, 0, 0, manalinkeh_card_gibbering_kami, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13232: Kami of Empty Graves */
   { 0, "Kami of Lunacy", 7266, 2, -1, 2, { 2, 4, 0 }, 4, 1, 0, 0, manalinkeh_card_nightsoil_kami, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13233: Kami of Lunacy */
@@ -28197,9 +28467,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Kathari Screecher", 9996, 2, -1, 4, { 1, 2, 9 }, 2, 2, 0, 0, manalinkeh_card_kathari_screecher, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13248: Kathari Screecher */
   { 0, "Kavu Aggressor", 5021, 2, -1, 16, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_kavu_aggressor, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13249: Kavu Aggressor */
   { 0, "Kavu Climber", 5023, 2, -1, 8, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_carven_caryatid, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13250: Kavu Climber */
-  { 0, "Kavu Glider", 5390, 2, -1, 16, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000011u, 0, 120, 0, 0, 0 }, /* 13251: Kavu Glider */
+  { 0, "Kavu Glider", 5390, 2, -1, 16, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_kavu_glider, 0x00000000u, 0x00000011u, 0, 120, 0, 0, 0 }, /* 13251: Kavu Glider */
   { 0, "Kavu Primarch", 8953, 2, -1, 8, { 1, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13252: Kavu Primarch */
-  { 0, "Kavu Recluse", 5248, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13253: Kavu Recluse */
+  { 0, "Kavu Recluse", 5248, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_kavu_recluse, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13253: Kavu Recluse */
   { 0, "Kavu Runner", 5026, 2, -1, 16, { 1, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_kavu_runner, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13254: Kavu Runner */
   { 0, "Kavu Scout", 5027, 2, -1, 16, { 1, 2, 0 }, 0, 2, 0, 0, manalinkeh_card_kavu_scout, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13255: Kavu Scout */
   { 0, "Keen-Eyed Archers", 2907, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, card_dummy, 0x00000400u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13256: Keen-Eyed Archers */
@@ -28209,8 +28479,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Keldon Battlewagon", 4846, 66, -1, 0, { 0, 5, 0 }, 0, 3, 0, 0, manalinkeh_card_keldon_battlewagon, 0x00000080u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13260: Keldon Battlewagon */
   { 0, "Keldon Berserker", 4847, 2, -1, 16, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_keldon_berserker, 0x00000000u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 13261: Keldon Berserker */
   { 0, "Keldon Halberdier", 8589, 2, -1, 16, { 1, 4, 0 }, 4, 1, 1, 0, manalinkeh_card_keldon_halberdier, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13262: Keldon Halberdier */
-  { 0, "Keldon Mantle", 5249, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13263: Keldon Mantle */
-  { 0, "Keldon Twilight", 5250, 4, -1, 18, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13264: Keldon Twilight */
+  { 0, "Keldon Mantle", 5249, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_keldon_mantle, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13263: Keldon Mantle */
+  { 0, "Keldon Twilight", 5250, 4, -1, 18, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_keldon_twilight, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13264: Keldon Twilight */
   { 0, "Kelinore Bat", 10438, 2, -1, 2, { 1, 2, 0 }, 2, 1, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13265: Kelinore Bat */
   { 0, "Kelsinko Ranger", 1997, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_kelsinko_ranger, 0x00000000u, 0x00000001u, 0, 121, 0, 0, 0 }, /* 13266: Kelsinko Ranger */
   { 0, "Kill-Suit Cultist", 8228, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13267: Kill-Suit Cultist */
@@ -28270,10 +28540,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Krark-Clan Engineers", 7077, 2, 3, 16, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13321: Krark-Clan Engineers */
   { 0, "Krark-Clan Grunt", 6694, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13322: Krark-Clan Grunt */
   { 0, "Krark-Clan Ogre", 7079, 2, -1, 16, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 13323: Krark-Clan Ogre */
-  { 0, "Krosan Archer", 5592, 2, -1, 8, { 1, 3, 0 }, 2, 3, 0, 0, NULL, 0x00000400u, 0x00000011u, 0, 72, 0, 0, 0 }, /* 13324: Krosan Archer */
-  { 0, "Krosan Constrictor", 5829, 2, -1, 8, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000001u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13325: Krosan Constrictor */
+  { 0, "Krosan Archer", 5592, 2, -1, 8, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_krosan_archer, 0x00000400u, 0x00000011u, 0, 72, 0, 0, 0 }, /* 13324: Krosan Archer */
+  { 0, "Krosan Constrictor", 5829, 2, -1, 8, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_krosan_constrictor, 0x00000001u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13325: Krosan Constrictor */
   { 0, "Krosan Vorine", 6407, 2, -1, 8, { 1, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_krosan_vorine, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13326: Krosan Vorine */
-  { 0, "Krosan Wayfarer", 5965, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13327: Krosan Wayfarer */
+  { 0, "Krosan Wayfarer", 5965, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_krosan_wayfarer, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13327: Krosan Wayfarer */
   { 0, "Krovikan Fetish", 2009, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_krovikan_fetish, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13328: Krovikan Fetish */
   { 0, "Krovikan Mist", 8400, 2, -1, 4, { 1, 1, 0 }, 16384, 16384, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13329: Krovikan Mist */
   { 0, "Krovikan Plague", 2308, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_krovikan_plague, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13330: Krovikan Plague */
@@ -28282,7 +28552,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Kukemssa Serpent", 2525, 2, -1, 4, { 1, 3, 0 }, 4, 3, 0, 0, manalinkeh_card_kukemssa_serpent, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13333: Kukemssa Serpent */
   { 0, "Kumano's Blessing", 7507, 20, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13334: Kumano's Blessing */
   { 0, "Kumano's Pupils", 7291, 2, -1, 16, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13335: Kumano's Pupils */
-  { 0, "Kurgadon", 6546, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13336: Kurgadon */
+  { 0, "Kurgadon", 6546, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_kurgadon, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13336: Kurgadon */
   { 0, "Kurkesh, Onakke Ancient", 14127, 2, 14, 16, { 2, 2, 0 }, 4, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13337: Kurkesh, Onakke Ancient */
   { 0, "Kusari-Gama", 7293, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 13338: Kusari-Gama */
   { 0, "Kyren Archive", 4511, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_kyren_archive, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13339: Kyren Archive */
@@ -28308,7 +28578,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Lapis Lazuli Talisman", 2013, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_lapis_lazuli_talisman, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13359: Lapis Lazuli Talisman */
   { 0, "Laquatus's Disdain", 5966, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13360: Laquatus's Disdain */
   { 0, "Lashknife", 4710, 4, -1, 32, { 1, 1, 0 }, 0, 0, 1, 0, manalinkeh_card_lashknife, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13361: Lashknife */
-  { 0, "Last Caress", 5393, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13362: Last Caress */
+  { 0, "Last Caress", 5393, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_last_caress, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13362: Last Caress */
   { 0, "Last Kiss", 10976, 16, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_vicious_hunger, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13363: Last Kiss */
   { 0, "Last-Ditch Effort", 4016, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_last_ditch_effort, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13364: Last-Ditch Effort */
   { 0, "Latulla's Orders", 4849, 20, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_latullas_orders, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13365: Latulla's Orders */
@@ -28322,7 +28592,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Lavamancer's Skill", 6197, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13373: Lavamancer's Skill */
   { 0, "Lavastep Raider", 15365, 2, 3, 16, { 1, 0, 0 }, 1, 2, 0, 0, manalinkeh_card_lavastep_raider, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13374: Lavastep Raider */
   { 0, "Lawbringer", 4711, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_lawbringer, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13375: Lawbringer */
-  { 0, "Lead Astray", 5968, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 13376: Lead Astray */
+  { 0, "Lead Astray", 5968, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_lead_astray, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 13376: Lead Astray */
   { 0, "Lead Golem", 2526, 66, -1, 0, { 0, 5, 0 }, 3, 5, 0, 0, manalinkeh_card_lead_golem, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13377: Lead Golem */
   { 0, "Leaden Fists", 8957, 20, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13378: Leaden Fists */
   { 0, "Leaf Arrow", 10979, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13379: Leaf Arrow */
@@ -28344,7 +28614,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Leveler", 6702, 66, -1, 0, { 0, 5, 0 }, 10, 10, 0, 0, manalinkeh_card_leveler, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13395: Leveler */
   { 0, "Ley Line", 4520, 4, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_ley_line, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13396: Ley Line */
   { 0, "Liar's Pendulum", 6703, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13397: Liar's Pendulum */
-  { 0, "Liberated Dwarf", 5969, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 13398: Liberated Dwarf */
+  { 0, "Liberated Dwarf", 5969, 2, 4, 16, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_liberated_dwarf, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 13398: Liberated Dwarf */
   { 0, "Lich's Mirror", 10004, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13399: Lich's Mirror */
   { 0, "Lichenthrope", 2739, 2, -1, 8, { 2, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_lichenthrope, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13400: Lichenthrope */
   { 0, "Liege of the Axe", 6409, 2, -1, 32, { 1, 3, 0 }, 2, 3, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13401: Liege of the Axe */
@@ -28370,7 +28640,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Liliana, Heretical Healer", 15172, 2, 14, 2, { 2, 1, 0 }, 2, 3, 0, 0, manalinkeh_card_liliana_heretical_healer, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13421: Liliana, Heretical Healer */
   { 0, "Lim-D\373l's Cohort", 2020, 2, 2, 2, { 2, 1, 0 }, 2, 3, 0, 0, manalinkeh_card_lim_duls_cohort, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13422: Lim-Dûl's Cohort */
   { 0, "Lim-D\373l's Hex", 2021, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_lim_duls_hex, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13423: Lim-Dûl's Hex */
-  { 0, "Limestone Golem", 5601, 66, -1, 0, { 0, 6, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13424: Limestone Golem */
+  { 0, "Limestone Golem", 5601, 66, -1, 0, { 0, 6, 0 }, 3, 4, 0, 0, manalinkeh_card_limestone_golem, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13424: Limestone Golem */
   { 0, "Lingering Death", 6548, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13425: Lingering Death */
   { 0, "Lingering Mirage", 3819, 4, -1, 4, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_lingering_mirage, 0x00000000u, 0x00000000u, 0, 241, 0, 0, 0 }, /* 13426: Lingering Mirage */
   { 0, "Lingering Tormentor", 9819, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_lingering_tormentor, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13427: Lingering Tormentor */
@@ -28387,12 +28657,12 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Llanowar Druid", 3000, 2, -1, 8, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_llanowar_druid, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13438: Llanowar Druid */
   { 0, "Llanowar Elite", 5033, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_llanowar_elite, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13439: Llanowar Elite */
   { 0, "Llanowar Vanguard", 5034, 2, -1, 8, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_llanowar_vanguard, 0x00000000u, 0x00000011u, 0, 72, 0, 0, 0 }, /* 13440: Llanowar Vanguard */
-  { 0, "Llawan, Cephalid Empress", 5834, 2, 14, 4, { 1, 3, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13441: Llawan, Cephalid Empress */
+  { 0, "Llawan, Cephalid Empress", 5834, 2, 14, 4, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_llawan_cephalid_empress, 0x00000000u, 0x40000000u, 0, 9, 0, 0, 0 }, /* 13441: Llawan, Cephalid Empress */
   { 0, "Loafing Giant", 5035, 2, -1, 16, { 1, 4, 0 }, 4, 6, 0, 0, manalinkeh_card_loafing_giant, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13442: Loafing Giant */
   { 0, "Loch Korrigan", 9589, 2, -1, 2, { 1, 3, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 13443: Loch Korrigan */
   { 0, "Locust Miser", 7686, 2, 7, 2, { 2, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13444: Locust Miser */
   { 0, "Lodestone Bauble", 2314, 64, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_lodestone_bauble, 0x00000000u, 0x00000001u, 0, 137, 0, 0, 0 }, /* 13445: Lodestone Bauble */
-  { 0, "Longhorn Firebeast", 5835, 2, -1, 16, { 1, 2, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13446: Longhorn Firebeast */
+  { 0, "Longhorn Firebeast", 5835, 2, -1, 16, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_longhorn_firebeast, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13446: Longhorn Firebeast */
   { 0, "Looming Hoverguard", 6709, 2, -1, 4, { 2, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13447: Looming Hoverguard */
   { 0, "Looming Spires", 15368, 1, -1, 16, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_looming_spires, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 13448: Looming Spires */
   { 0, "Lord Magnus", 718, 2, 14, 40, { 3, 3, 0 }, 4, 3, 0, 0, manalinkeh_card_lord_magnus, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13449: Lord Magnus */
@@ -28427,11 +28697,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Lust for War", 10987, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_lust_for_war, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13478: Lust for War */
   { 0, "Lys Alana Scarblade", 9204, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13479: Lys Alana Scarblade */
   { 0, "Macetail Hystrodon", 6411, 2, -1, 16, { 1, 6, 4 }, 4, 4, 0, 0, manalinkeh_card_macetail_hystrodon, 0x00000100u, 0x00000000u, 0, 241, 0, 0, 0 }, /* 13480: Macetail Hystrodon */
-  { 0, "Mad Dog", 5605, 2, -1, 16, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13481: Mad Dog */
+  { 0, "Mad Dog", 5605, 2, -1, 16, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_mad_dog, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13481: Mad Dog */
   { 0, "Maddening Imp", 3194, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_maddening_imp, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13482: Maddening Imp */
   { 0, "Maddening Wind", 2024, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_maddening_wind, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13483: Maddening Wind */
   { 0, "Mage il-Vec", 3508, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_mage_il_vec, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13484: Mage il-Vec */
-  { 0, "Mage's Guile", 6201, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 13485: Mage's Guile */
+  { 0, "Mage's Guile", 6201, 16, -1, 4, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_mage_s_guile, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 13485: Mage's Guile */
   { 0, "Mage-Ring Bully", 15175, 2, -1, 16, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_mage_ring_bully, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13486: Mage-Ring Bully */
   { 0, "Mage-Ring Network", 15176, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mage_ring_network, 0x00000000u, 0x00001001u, 0, 73, 0, 0, 0 }, /* 13487: Mage-Ring Network */
   { 0, "Mage-Ring Responder", 15177, 66, -1, 0, { 0, 7, 0 }, 7, 7, 0, 0, manalinkeh_card_mage_ring_responder, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13488: Mage-Ring Responder */
@@ -28448,9 +28718,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Magnetic Flux", 6914, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 13499: Magnetic Flux */
   { 0, "Magnetic Web", 3196, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13500: Magnetic Web */
   { 0, "Magnify", 4153, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_magnify, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13501: Magnify */
-  { 0, "Magnigoth Treefolk", 5254, 2, -1, 8, { 1, 4, 0 }, 2, 6, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13502: Magnigoth Treefolk */
+  { 0, "Magnigoth Treefolk", 5254, 2, -1, 8, { 1, 4, 0 }, 2, 6, 0, 0, manalinkeh_card_magnigoth_treefolk, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13502: Magnigoth Treefolk */
   { 0, "Magus of the Wheel", 15525, 2, -1, 16, { 1, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_magus_of_the_wheel, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13503: Magus of the Wheel */
-  { 0, "Major Teroh", 5836, 2, 14, 32, { 1, 3, 0 }, 2, 3, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13504: Major Teroh */
+  { 0, "Major Teroh", 5836, 2, 14, 32, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_major_teroh, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13504: Major Teroh */
   { 0, "Makindi Patrol", 15370, 2, -1, 32, { 1, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_makindi_patrol, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13505: Makindi Patrol */
   { 0, "Makindi Sliderunner", 15371, 2, -1, 16, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_hedron_scrabbler, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13506: Makindi Sliderunner */
   { 0, "Malachite Golem", 6718, 66, -1, 0, { 0, 6, 0 }, 5, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13507: Malachite Golem */
@@ -28462,7 +28732,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mana Chains", 3003, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mana_chains, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13513: Mana Chains */
   { 0, "Mana Cylix", 5256, 64, -1, 62, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_viridian_acolyte, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 13514: Mana Cylix */
   { 0, "Mana Leech", 3824, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_mole_worms, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13515: Mana Leech */
-  { 0, "Mana Maze", 5038, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13516: Mana Maze */
+  { 0, "Mana Maze", 5038, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_mana_maze, 0x00000000u, 0x40000000u, 0, 1, 0, 0, 0 }, /* 13516: Mana Maze */
   { 0, "Mana Prism", 2533, 64, -1, 62, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_prismatic_lens, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 13517: Mana Prism */
   { 0, "Mana Seism", 7298, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13518: Mana Seism */
   { 0, "Mana Skimmer", 8602, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13519: Mana Skimmer */
@@ -28473,7 +28743,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Managorger Hydra", 15180, 2, -1, 8, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_managorger_hydra, 0x00000080u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13524: Managorger Hydra */
   { 0, "Manakin", 3198, 66, -1, 1, { 0, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_boreal_druid, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 13525: Manakin */
   { 0, "Mangara's Blessing", 2534, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_mangaras_blessing, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13526: Mangara's Blessing */
-  { 0, "Mangara's Equity", 2535, 4, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13527: Mangara's Equity */
+  { 0, "Mangara's Equity", 2535, 4, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_mangara_s_equity, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13527: Mangara's Equity */
   { 0, "Mangara's Tome", 2536, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13528: Mangara's Tome */
   { 0, "Maniacal Rage", 3511, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_maniacal_rage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13529: Maniacal Rage */
   { 0, "Manipulate Fate", 5039, 8, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_manipulate_fate, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13530: Manipulate Fate */
@@ -28497,9 +28767,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Martyrdom", 2316, 16, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 247, 0, 0, 0 }, /* 13548: Martyrdom */
   { 0, "Martyrs' Tomb", 5399, 4, -1, 34, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 13549: Martyrs' Tomb */
   { 0, "Masako the Humorless", 7300, 18, 14, 32, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_masako_the_humorless, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13550: Masako the Humorless */
-  { 0, "Mask of Intolerance", 5400, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13551: Mask of Intolerance */
+  { 0, "Mask of Intolerance", 5400, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_mask_of_intolerance, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13551: Mask of Intolerance */
   { 0, "Mask of Law and Grace", 4157, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mask_of_law_and_grace, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13552: Mask of Law and Grace */
-  { 0, "Masked Gorgon", 5973, 2, -1, 2, { 1, 4, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13553: Masked Gorgon */
+  { 0, "Masked Gorgon", 5973, 2, -1, 2, { 1, 4, 0 }, 5, 5, 0, 0, manalinkeh_card_masked_gorgon, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13553: Masked Gorgon */
   { 0, "Mass of Ghouls", 8973, 2, 2, 2, { 2, 3, 0 }, 5, 3, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13554: Mass of Ghouls */
   { 0, "Master Warcraft", 7899, 16, -1, 48, { 2, 2, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13555: Master Warcraft */
   { 0, "Master of Arms", 3007, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_master_of_arms, 0x00000100u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13556: Master of Arms */
@@ -28535,17 +28805,17 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Messenger Falcons", 10316, 2, -1, 44, { 2, 2, 1 }, 2, 2, 1, 0, NULL, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13586: Messenger Falcons */
   { 0, "Metal Fatigue", 6917, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 13587: Metal Fatigue */
   { 0, "Metallurgeon", 10013, 66, -1, 32, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13588: Metallurgeon */
-  { 0, "Metamorphic Wurm", 5610, 2, 10, 8, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13589: Metamorphic Wurm */
+  { 0, "Metamorphic Wurm", 5610, 2, 10, 8, { 2, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_metamorphic_wurm, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13589: Metamorphic Wurm */
   { 0, "Metamorphose", 6551, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13590: Metamorphose */
   { 0, "Metamorphosis", 441, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 13591: Metamorphosis */
   { 0, "Metathran Transport", 5042, 2, -1, 4, { 2, 1, 0 }, 1, 3, 0, 0, manalinkeh_card_fylamarid, 0x00000020u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 13592: Metathran Transport */
   { 0, "Metathran Zombie", 5043, 2, 2, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_drudge_skeletons, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13593: Metathran Zombie */
   { 0, "Meteor Blast", 15528, 8, -1, 16, { 3, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_meteor_blast, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13594: Meteor Blast */
-  { 0, "Meteor Crater", 5260, 1, -1, 62, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 13595: Meteor Crater */
+  { 0, "Meteor Crater", 5260, 1, -1, 62, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_meteor_crater, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 13595: Meteor Crater */
   { 0, "Midnight Charm", 8808, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13596: Midnight Charm */
   { 0, "Midnight Covenant", 7303, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13597: Midnight Covenant */
   { 0, "Might Weaver", 5045, 2, -1, 8, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_might_weaver, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 13598: Might Weaver */
-  { 0, "Militant Monk", 5838, 2, -1, 32, { 2, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 13599: Militant Monk */
+  { 0, "Militant Monk", 5838, 2, -1, 32, { 2, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_militant_monk, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 13599: Militant Monk */
   { 0, "Minamo Sightbender", 7517, 2, -1, 4, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13600: Minamo Sightbender */
   { 0, "Minamo's Meddling", 7518, 16, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 13601: Minamo's Meddling */
   { 0, "Mind Extraction", 5401, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13602: Mind Extraction */
@@ -28566,8 +28836,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Minister of Impediments", 8236, 2, -1, 36, { 1, 2, 1 }, 1, 1, 1, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 13617: Minister of Impediments */
   { 0, "Minister of Pain", 14959, 2, -1, 2, { 1, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_minister_of_pain, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13618: Minister of Pain */
   { 0, "Minotaur Illusionist", 5402, 2, -1, 20, { 2, 3, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13619: Minotaur Illusionist */
-  { 0, "Minotaur Tactician", 5403, 2, -1, 16, { 1, 3, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13620: Minotaur Tactician */
-  { 0, "Mire Kavu", 5261, 2, -1, 16, { 1, 3, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13621: Mire Kavu */
+  { 0, "Minotaur Tactician", 5403, 2, -1, 16, { 1, 3, 0 }, 1, 1, 0, 0, manalinkeh_card_minotaur_tactician, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13620: Minotaur Tactician */
+  { 0, "Mire Kavu", 5261, 2, -1, 16, { 1, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_mire_kavu, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13621: Mire Kavu */
   { 0, "Mire Shade", 2544, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_mire_shade, 0x00000000u, 0x00000001u, 0, 152, 0, 0, 0 }, /* 13622: Mire Shade */
   { 0, "Mire's Malice", 15375, 8, -1, 2, { 1, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_mires_malice, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13623: Mire's Malice */
   { 0, "Mire's Toll", 10799, 8, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13624: Mire's Toll */
@@ -28576,11 +28846,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mirror Match", 15529, 16, -1, 4, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_mirror_match, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 13627: Mirror Match */
   { 0, "Mirror Mockery", 14960, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_mirror_mockery, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13628: Mirror Mockery */
   { 0, "Mirror Strike", 4857, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_mirror_strike, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13629: Mirror Strike */
-  { 0, "Mirror Wall", 5976, 2, 0, 4, { 1, 3, 0 }, 3, 4, 0, 0, NULL, 0x00800000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13630: Mirror Wall */
+  { 0, "Mirror Wall", 5976, 2, 0, 4, { 1, 3, 0 }, 3, 4, 0, 0, manalinkeh_card_mirror_wall, 0x00800000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13630: Mirror Wall */
   { 0, "Mirrorwood Treefolk", 5262, 2, -1, 8, { 1, 3, 0 }, 2, 4, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 13631: Mirrorwood Treefolk */
   { 0, "Mischievous Poltergeist", 3010, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_mischievous_poltergeist, 0x00000220u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13632: Mischievous Poltergeist */
   { 0, "Misdirection", 4535, 32, -1, 4, { 2, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_misdirection, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13633: Misdirection */
-  { 0, "Misery Charm", 6204, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13634: Misery Charm */
+  { 0, "Misery Charm", 6204, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_misery_charm, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13634: Misery Charm */
   { 0, "Misfortune's Gain", 4224, 8, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_path_of_peace, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13635: Misfortune's Gain */
   { 0, "Mishra's Bauble", 8414, 64, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mishras_bauble, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13636: Mishra's Bauble */
   { 0, "Mishra's Groundbreaker", 2318, 64, -1, 0, { 0, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_mishras_groundbreaker, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 13637: Mishra's Groundbreaker */
@@ -28614,7 +28884,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mogg Assassin", 3518, 2, 3, 16, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_mogg_assassin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13665: Mogg Assassin */
   { 0, "Mogg Cannon", 3206, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_mogg_cannon, 0x00000000u, 0x00000001u, 0, 113, 0, 0, 0 }, /* 13666: Mogg Cannon */
   { 0, "Mogg Hollows", 3208, 1, -1, 25, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_tempest_does_not_untap_land, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 13667: Mogg Hollows */
-  { 0, "Mogg Jailer", 5263, 2, 3, 16, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13668: Mogg Jailer */
+  { 0, "Mogg Jailer", 5263, 2, 3, 16, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_mogg_jailer, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13668: Mogg Jailer */
   { 0, "Mogg Squad", 3210, 2, 3, 16, { 1, 1, 0 }, 3, 3, 0, 0, manalinkeh_card_mogg_squad, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13669: Mogg Squad */
   { 0, "Mogg Toady", 4719, 2, 3, 16, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_goblin_goon, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13670: Mogg Toady */
   { 0, "Mold Adder", 10449, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13671: Mold Adder */
@@ -28640,7 +28910,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Morbid Bloom", 10320, 8, -1, 10, { 2, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13691: Morbid Bloom */
   { 0, "Morbid Hunger", 5619, 8, -1, 2, { 2, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13692: Morbid Hunger */
   { 0, "Morgue Theft", 5620, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13693: Morgue Theft */
-  { 0, "Morgue Toad", 5264, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 13694: Morgue Toad */
+  { 0, "Morgue Toad", 5264, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_morgue_toad, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 13694: Morgue Toad */
   { 0, "Moriok Scavenger", 6730, 2, -1, 2, { 1, 3, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13695: Moriok Scavenger */
   { 0, "Mortal Wound", 2745, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mire_blight, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13696: Mortal Wound */
   { 0, "Mortuary Mire", 15378, 1, -1, 2, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_mortuary_mire, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 13697: Mortuary Mire */
@@ -28651,7 +28921,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mountain Stronghold", 729, 1, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13702: Mountain Stronghold */
   { 0, "Mountain Titan", 2042, 2, -1, 18, { 2, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_mountain_titan, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13703: Mountain Titan */
   { 0, "Mourner's Shield", 6731, 64, -1, 0, { 0, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 13704: Mourner's Shield */
-  { 0, "Mournful Zombie", 5404, 2, 2, 2, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13705: Mournful Zombie */
+  { 0, "Mournful Zombie", 5404, 2, 2, 2, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_mournful_zombie, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 13705: Mournful Zombie */
   { 0, "Mourning", 5047, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_mourning, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13706: Mourning */
   { 0, "Muck Drubb", 8811, 50, -1, 2, { 2, 3, 11 }, 3, 3, 0, 0, manalinkeh_card_muck_drubb, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 13707: Muck Drubb */
   { 0, "Muck Rats", 2829, 2, 7, 2, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13708: Muck Rats */
@@ -28659,7 +28929,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Mudbrawler Raiders", 9612, 2, 3, 24, { 2, 2, 1 }, 3, 3, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13710: Mudbrawler Raiders */
   { 0, "Mudbutton Clanger", 9391, 2, 3, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13711: Mudbutton Clanger */
   { 0, "Mudbutton Torchrunner", 9217, 2, 3, 16, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_pitchburn_devils, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13712: Mudbutton Torchrunner */
-  { 0, "Mudhole", 5624, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13713: Mudhole */
+  { 0, "Mudhole", 5624, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_mudhole, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13713: Mudhole */
   { 0, "Multani's Harmony", 5265, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 241, 0, 0, 0 }, /* 13714: Multani's Harmony */
   { 0, "Multani's Presence", 4024, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_multanis_presence, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13715: Multani's Presence */
   { 0, "Munda, Ambush Leader", 15379, 2, 14, 48, { 2, 2, 0 }, 3, 4, 0, 0, manalinkeh_card_munda_ambush_leader, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13716: Munda, Ambush Leader */
@@ -28690,15 +28960,15 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Nacre Talisman", 2047, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_nacre_talisman, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13741: Nacre Talisman */
   { 0, "Nakaya Shade", 4859, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_nakaya_shade, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 13742: Nakaya Shade */
   { 0, "Naked Singularity", 2048, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_naked_singularity, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13743: Naked Singularity */
-  { 0, "Nantuko Blightcutter", 5844, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000800u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13744: Nantuko Blightcutter */
-  { 0, "Nantuko Calmer", 5845, 2, -1, 8, { 2, 2, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13745: Nantuko Calmer */
-  { 0, "Nantuko Tracer", 5981, 2, -1, 8, { 1, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13746: Nantuko Tracer */
+  { 0, "Nantuko Blightcutter", 5844, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_nantuko_blightcutter, 0x00000800u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13744: Nantuko Blightcutter */
+  { 0, "Nantuko Calmer", 5845, 2, -1, 8, { 2, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_nantuko_calmer, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13745: Nantuko Calmer */
+  { 0, "Nantuko Tracer", 5981, 2, -1, 8, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_nantuko_tracer, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13746: Nantuko Tracer */
   { 0, "Narset Transcendent", 14965, 4, 14, 36, { 2, 2, 9 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00400001u, 0, 153, 0, 0, 0 }, /* 13747: Narset Transcendent */
   { 0, "Narset's Emblem", 14966, 128, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x40000000u, 0, 8, 0, 0, 0 }, /* 13748: #14966 */
   { 0, "Nath's Buffoon", 9220, 2, 3, 2, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13749: Nath's Buffoon */
   { 0, "Nath's Elite", 9221, 2, -1, 8, { 1, 4, 0 }, 4, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13750: Nath's Elite */
   { 0, "Natural Connection", 15382, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_rampant_growth, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 13751: Natural Connection */
-  { 0, "Natural Emergence", 5266, 4, -1, 24, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13752: Natural Emergence */
+  { 0, "Natural Emergence", 5266, 4, -1, 24, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_natural_emergence, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13752: Natural Emergence */
   { 0, "Natural Spring", 3213, 8, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_natural_spring, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13753: Natural Spring */
   { 0, "Nature's Cloak", 4377, 8, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_natures_cloak, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13754: Nature's Cloak */
   { 0, "Nature's Kiss", 3014, 4, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_natures_kiss, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 13755: Nature's Kiss */
@@ -28803,7 +29073,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ondu Giant", 11010, 2, -1, 8, { 1, 3, 0 }, 2, 4, 0, 0, manalinkeh_card_wild_wanderer, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13854: Ondu Giant */
   { 0, "Ondu Greathorn", 15392, 2, -1, 32, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_steppe_lynx, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13855: Ondu Greathorn */
   { 0, "Ondu Rising", 15393, 8, -1, 32, { 1, 1, 0 }, 0, 0, 1, 0, manalinkeh_card_ondu_rising, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13856: Ondu Rising */
-  { 0, "One with Nature", 6558, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13857: One with Nature */
+  { 0, "One with Nature", 6558, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_one_with_nature, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13857: One with Nature */
   { 0, "One with Nothing", 7709, 16, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13858: One with Nothing */
   { 0, "Onyx Talisman", 2053, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_onyx_talisman, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13859: Onyx Talisman */
   { 0, "Oona's Gatewarden", 9618, 2, 0, 6, { 1, 0, 1 }, 2, 1, 1, 0, manalinkeh_card_scuzzback_scrapper, 0x00800020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13860: Oona's Gatewarden */
@@ -28838,7 +29108,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ornate Kanzashi", 7531, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13889: Ornate Kanzashi */
   { 0, "Orzhov Euthanist", 8098, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13890: Orzhov Euthanist */
   { 0, "Ostiary Thrull", 8102, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_squall_drifter, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 13891: Ostiary Thrull */
-  { 0, "Otarian Juggernaut", 5642, 66, -1, 0, { 0, 4, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13892: Otarian Juggernaut */
+  { 0, "Otarian Juggernaut", 5642, 66, -1, 0, { 0, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_otarian_juggernaut, 0x00000000u, 0x01000000u, 0, 8, 0, 0, 0 }, /* 13892: Otarian Juggernaut */
   { 0, "Ouphe Vandals", 7097, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_ouphe_vandals, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13893: Ouphe Vandals */
   { 0, "Outbreak", 4861, 8, -1, 2, { 1, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_outbreak, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13894: Outbreak */
   { 0, "Outland Colossus", 15192, 2, -1, 8, { 2, 3, 0 }, 6, 6, 0, 0, manalinkeh_card_charging_rhino, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13895: Outland Colossus */
@@ -28869,18 +29139,18 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Parasitic Bond", 3846, 4, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_parasitic_bond, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13920: Parasitic Bond */
   { 0, "Parch", 4030, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_parch, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13921: Parch */
   { 0, "Pardic Firecat", 5645, 2, -1, 16, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_ambush_party, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13922: Pardic Firecat */
-  { 0, "Pardic Lancer", 5855, 2, -1, 16, { 1, 4, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13923: Pardic Lancer */
-  { 0, "Pardic Miner", 5646, 2, 4, 16, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13924: Pardic Miner */
-  { 0, "Pardic Swordsmith", 5647, 2, 4, 16, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13925: Pardic Swordsmith */
+  { 0, "Pardic Lancer", 5855, 2, -1, 16, { 1, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_pardic_lancer, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13923: Pardic Lancer */
+  { 0, "Pardic Miner", 5646, 2, 4, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_pardic_miner, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 13924: Pardic Miner */
+  { 0, "Pardic Swordsmith", 5647, 2, 4, 16, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_pardic_swordsmith, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13925: Pardic Swordsmith */
   { 0, "Paroxysm", 3530, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_paroxysm, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13926: Paroxysm */
   { 0, "Part the Waterveil", 15399, 8, -1, 4, { 2, 4, 0 }, 0, 0, 1, 0, manalinkeh_card_part_the_waterveil, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13927: Part the Waterveil */
   { 0, "Path of Peace", 3848, 8, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_path_of_peace, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13928: Path of Peace */
   { 0, "Pathbreaker Ibex", 15534, 2, -1, 8, { 2, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_pathbreaker_ibex, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13929: Pathbreaker Ibex */
   { 0, "Pathway Arrows", 15400, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_pathway_arrows, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13930: Pathway Arrows */
-  { 0, "Patriarch's Desire", 5648, 4, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13931: Patriarch's Desire */
+  { 0, "Patriarch's Desire", 5648, 4, -1, 2, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_patriarch_s_desire, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13931: Patriarch's Desire */
   { 0, "Patron of the Valiant", 15193, 2, -1, 32, { 2, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_patron_of_the_valiant, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13932: Patron of the Valiant */
   { 0, "Peace Talks", 2755, 8, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_peace_talks, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13933: Peace Talks */
-  { 0, "Pearlspear Courier", 6222, 2, -1, 32, { 1, 2, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 13934: Pearlspear Courier */
+  { 0, "Pearlspear Courier", 6222, 2, -1, 32, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_pearlspear_courier, 0x00000000u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 13934: Pearlspear Courier */
   { 0, "Pedantic Learning", 5651, 4, -1, 4, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13935: Pedantic Learning */
   { 0, "Peer Pressure", 6223, 8, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13936: Peer Pressure */
   { 0, "Pemmin's Aura", 6560, 4, -1, 4, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13937: Pemmin's Aura */
@@ -28888,7 +29158,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Pendrell Drake", 3850, 2, -1, 4, { 1, 3, 4 }, 2, 3, 0, 0, manalinkeh_card_barkhide_mauler, 0x00000020u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 13939: Pendrell Drake */
   { 0, "Pendrell Flux", 3851, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_pendrell_flux, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13940: Pendrell Flux */
   { 0, "Pentarch Ward", 8629, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13941: Pentarch Ward */
-  { 0, "Penumbra Kavu", 5414, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13942: Penumbra Kavu */
+  { 0, "Penumbra Kavu", 5414, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_penumbra_kavu, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13942: Penumbra Kavu */
   { 0, "Peregrine Mask", 7921, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 13943: Peregrine Mask */
   { 0, "Perilous Forays", 7922, 4, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_perilous_forays, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 13944: Perilous Forays */
   { 0, "Perish the Thought", 11017, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13945: Perish the Thought */
@@ -28898,7 +29168,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Pestilent Kathari", 10186, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 88, 0, 0, 0 }, /* 13949: Pestilent Kathari */
   { 0, "Petradon", 5857, 2, -1, 16, { 2, 6, 0 }, 5, 6, 0, 0, manalinkeh_card_petradon, 0x00000000u, 0x00000009u, 0, 73, 0, 0, 0 }, /* 13950: Petradon */
   { 0, "Petrahydrox", 8104, 2, -1, 20, { 1, 3, 1 }, 3, 3, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13951: Petrahydrox */
-  { 0, "Petravark", 5858, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13952: Petravark */
+  { 0, "Petravark", 5858, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_petravark, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13952: Petravark */
   { 0, "Petrified Plating", 8991, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13953: Petrified Plating */
   { 0, "Pewter Golem", 6756, 66, -1, 0, { 0, 5, 0 }, 4, 2, 0, 0, manalinkeh_card_skeletal_changeling, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13954: Pewter Golem */
   { 0, "Phantasmagorian", 8820, 2, -1, 2, { 2, 5, 0 }, 6, 6, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13955: Phantasmagorian */
@@ -28911,7 +29181,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Pharika's Disciple", 15194, 2, -1, 8, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_pharikas_disciple, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13962: Pharika's Disciple */
   { 0, "Phosphorescent Feast", 8992, 8, -1, 8, { 3, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13963: Phosphorescent Feast */
   { 0, "Phyrexian Battleflies", 5058, 2, -1, 2, { 1, 0, 0 }, 0, 1, 0, 0, manalinkeh_card_vampire_bats, 0x00000020u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13964: Phyrexian Battleflies */
-  { 0, "Phyrexian Bloodstock", 5272, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13965: Phyrexian Bloodstock */
+  { 0, "Phyrexian Bloodstock", 5272, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_phyrexian_bloodstock, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13965: Phyrexian Bloodstock */
   { 0, "Phyrexian Debaser", 4033, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_phyrexian_debaser, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13966: Phyrexian Debaser */
   { 0, "Phyrexian Defiler", 4034, 2, -1, 2, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_phyrexian_defiler, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13967: Phyrexian Defiler */
   { 0, "Phyrexian Denouncer", 4035, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_phyrexian_denouncer, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 13968: Phyrexian Denouncer */
@@ -28934,7 +29204,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Pinion Feast", 14977, 16, -1, 8, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_pinion_feast, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13985: Pinion Feast */
   { 0, "Pinpoint Avalanche", 6225, 16, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_flame_slash, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 13986: Pinpoint Avalanche */
   { 0, "Pious Warrior", 4551, 2, -1, 32, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_wall_of_essence, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13987: Pious Warrior */
-  { 0, "Piper's Melody", 5660, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13988: Piper's Melody */
+  { 0, "Piper's Melody", 5660, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_piper_s_melody, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13988: Piper's Melody */
   { 0, "Piracy", 3616, 8, -1, 4, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13989: Piracy */
   { 0, "Pit Imp", 3231, 2, -1, 2, { 1, 0, 0 }, 0, 1, 0, 0, manalinkeh_card_vampire_bats, 0x00000020u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 13990: Pit Imp */
   { 0, "Pit Raptor", 4863, 2, -1, 2, { 2, 2, 0 }, 4, 3, 0, 0, manalinkeh_card_pit_raptor, 0x00000120u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13991: Pit Raptor */
@@ -28942,12 +29212,12 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Pitiless Horde", 14978, 2, 9, 2, { 1, 2, 0 }, 5, 3, 1, 0, manalinkeh_card_pitiless_horde, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13993: Pitiless Horde */
   { 0, "Plague Dogs", 4170, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_plague_dogs, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 13994: Plague Dogs */
   { 0, "Plague Fiend", 4864, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_plague_fiend, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 13995: Plague Fiend */
-  { 0, "Planar Chaos", 5990, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13996: Planar Chaos */
+  { 0, "Planar Chaos", 5990, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_planar_chaos, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13996: Planar Chaos */
   { 0, "Planar Outburst", 15401, 8, -1, 32, { 2, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_planar_outburst, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 13997: Planar Outburst */
   { 0, "Planar Overlay", 5275, 8, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 13998: Planar Overlay */
-  { 0, "Planeswalker's Favor", 5276, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 13999: Planeswalker's Favor */
-  { 0, "Planeswalker's Fury", 5277, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 145, 0, 0, 0 }, /* 14000: Planeswalker's Fury */
-  { 0, "Planeswalker's Mirth", 5278, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14001: Planeswalker's Mirth */
+  { 0, "Planeswalker's Favor", 5276, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_planeswalker_s_favor, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 13999: Planeswalker's Favor */
+  { 0, "Planeswalker's Fury", 5277, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_planeswalker_s_fury, 0x00000000u, 0x00000001u, 0, 145, 0, 0, 0 }, /* 14000: Planeswalker's Fury */
+  { 0, "Planeswalker's Mirth", 5278, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_planeswalker_s_mirth, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14001: Planeswalker's Mirth */
   { 0, "Planeswalker's Mischief", 5279, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 17, 0, 0, 0 }, /* 14002: Planeswalker's Mischief */
   { 0, "Planeswalker's Scorn", 5280, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 145, 0, 0, 0 }, /* 14003: Planeswalker's Scorn */
   { 0, "Plated Crusher", 15402, 2, -1, 8, { 3, 4, 0 }, 7, 6, 0, 0, manalinkeh_card_aven_fleetwing, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14004: Plated Crusher */
@@ -29002,7 +29272,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Protective Bubble", 9239, 4, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14053: Protective Bubble */
   { 0, "Protective Sphere", 5073, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 14054: Protective Sphere */
   { 0, "Protomatter Powder", 10033, 64, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14055: Protomatter Powder */
-  { 0, "Prowling Pangolin", 6228, 2, -1, 2, { 2, 3, 0 }, 6, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14056: Prowling Pangolin */
+  { 0, "Prowling Pangolin", 6228, 2, -1, 2, { 2, 3, 0 }, 6, 5, 0, 0, manalinkeh_card_prowling_pangolin, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14056: Prowling Pangolin */
   { 0, "Psionic Gift", 5663, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_hermetic_study, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14057: Psionic Gift */
   { 0, "Psychic Battle", 5074, 4, -1, 4, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14058: Psychic Battle */
   { 0, "Psychic Overload", 6932, 4, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14059: Psychic Overload */
@@ -29014,7 +29284,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Psychotic Haze", 5865, 16, -1, 2, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14065: Psychotic Haze */
   { 0, "Pull Under", 7349, 16, -1, 2, { 1, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14066: Pull Under */
   { 0, "Pulling Teeth", 9409, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14067: Pulling Teeth */
-  { 0, "Pulsating Illusion", 5665, 2, -1, 4, { 1, 4, 0 }, 0, 1, 0, 0, NULL, 0x00000020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14068: Pulsating Illusion */
+  { 0, "Pulsating Illusion", 5665, 2, -1, 4, { 1, 4, 0 }, 0, 1, 0, 0, manalinkeh_card_pulsating_illusion, 0x00000020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14068: Pulsating Illusion */
   { 0, "Pulse of Llanowar", 5075, 4, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14069: Pulse of Llanowar */
   { 0, "Puppet Conjurer", 10034, 66, -1, 2, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 14070: Puppet Conjurer */
   { 0, "Pure Intentions", 7720, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14071: Pure Intentions */
@@ -29025,7 +29295,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Putrefaction", 4558, 4, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_putrefaction, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14076: Putrefaction */
   { 0, "Putrid Cyclops", 8994, 2, 2, 2, { 1, 2, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14077: Putrid Cyclops */
   { 0, "Pygmy Allosaurus", 2071, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, card_dummy, 0x00000001u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14078: Pygmy Allosaurus */
-  { 0, "Pygmy Kavu", 5283, 2, -1, 8, { 1, 3, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14079: Pygmy Kavu */
+  { 0, "Pygmy Kavu", 5283, 2, -1, 8, { 1, 3, 0 }, 1, 2, 0, 0, manalinkeh_card_pygmy_kavu, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14079: Pygmy Kavu */
   { 0, "Pygmy Pyrosaur", 4039, 2, -1, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_pygmy_pyrosaur, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14080: Pygmy Pyrosaur */
   { 0, "Pyknite", 2072, 2, -1, 8, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_pyknite, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14081: Pyknite */
   { 0, "Pyric Salamander", 2571, 2, -1, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_pyric_salamander, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14082: Pyric Salamander */
@@ -29035,7 +29305,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Qal Sisma Behemoth", 14983, 2, -1, 16, { 1, 2, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00c00000u, 0, 8, 0, 0, 0 }, /* 14086: Qal Sisma Behemoth */
   { 0, "Qarsi Deceiver", 14984, 2, -1, 4, { 1, 1, 0 }, 0, 4, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 248, 0, 0, 0 }, /* 14087: Qarsi Deceiver */
   { 0, "Qarsi Sadist", 14985, 2, -1, 2, { 1, 1, 0 }, 1, 3, 0, 0, manalinkeh_card_qarsi_sadist, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14088: Qarsi Sadist */
-  { 0, "Quagmire Druid", 5423, 2, 2, 2, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14089: Quagmire Druid */
+  { 0, "Quagmire Druid", 5423, 2, 2, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_quagmire_druid, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14089: Quagmire Druid */
   { 0, "Quagmire Lamprey", 4559, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_quagmire_lamprey, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 14090: Quagmire Lamprey */
   { 0, "Quagnoth", 8996, 2, -1, 8, { 1, 5, 0 }, 4, 5, 0, 0, manalinkeh_card_quagnoth, 0x00020000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14091: Quagnoth */
   { 0, "Quarantine Field", 15406, 4, -1, 32, { 2, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_quarantine_field, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14092: Quarantine Field */
@@ -29060,7 +29330,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Rabid Wolverines", 3540, 2, -1, 8, { 2, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_rabid_wolverines, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 14111: Rabid Wolverines */
   { 0, "Radiant Essence", 2573, 2, -1, 40, { 2, 1, 0 }, 2, 3, 0, 0, manalinkeh_card_radiant_essence, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14112: Radiant Essence */
   { 0, "Radiant Flames", 15407, 8, -1, 16, { 1, 2, 0 }, 0, 0, 1, 0, manalinkeh_card_radiant_flames, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14113: Radiant Flames */
-  { 0, "Radiant Kavu", 5287, 2, -1, 56, { 3, 0, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14114: Radiant Kavu */
+  { 0, "Radiant Kavu", 5287, 2, -1, 56, { 3, 0, 0 }, 3, 3, 0, 0, manalinkeh_card_radiant_kavu, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14114: Radiant Kavu */
   { 0, "Radiant Purge", 14986, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_radiant_purge, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14115: Radiant Purge */
   { 0, "Radiate", 5868, 16, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14116: Radiate */
   { 0, "Rage Weaver", 5080, 2, -1, 16, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_rage_weaver, 0x00000000u, 0x00000001u, 0, 25, 0, 0, 0 }, /* 14117: Rage Weaver */
@@ -29108,7 +29378,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Reap", 3241, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_reap, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14159: Reap */
   { 0, "Reave Soul", 15205, 8, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_reave_soul, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14160: Reave Soul */
   { 0, "Rebel Informer", 4868, 2, -1, 2, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_rebel_informer, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14161: Rebel Informer */
-  { 0, "Reborn Hero", 5870, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14162: Reborn Hero */
+  { 0, "Reborn Hero", 5870, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_reborn_hero, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14162: Reborn Hero */
   { 0, "Rebound", 3411, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_rebound, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14163: Rebound */
   { 0, "Rebuking Ceremony", 6943, 8, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14164: Rebuking Ceremony */
   { 0, "Reciprocate", 7354, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14165: Reciprocate */
@@ -29131,7 +29401,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Redwood Treefolk", 3029, 2, -1, 8, { 1, 4, 0 }, 3, 6, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14182: Redwood Treefolk */
   { 0, "Reef Shaman", 5428, 2, 1, 4, { 1, 0, 0 }, 0, 2, 0, 0, manalinkeh_card_dream_thrush, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14183: Reef Shaman */
   { 0, "Refraction Trap", 10818, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14184: Refraction Trap */
-  { 0, "Refresh", 5671, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14185: Refresh */
+  { 0, "Refresh", 5671, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_refresh, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14185: Refresh */
   { 0, "Regenerate", 10457, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_death_ward, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14186: Regenerate */
   { 0, "Reign of Terror", 2582, 8, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_reign_of_terror, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14187: Reign of Terror */
   { 0, "Reinforced Bulwark", 11029, 66, 0, 0, { 0, 3, 0 }, 0, 4, 0, 0, NULL, 0x00800000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 14188: Reinforced Bulwark */
@@ -29157,7 +29427,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Repel the Darkness", 11032, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 14208: Repel the Darkness */
   { 0, "Reroute", 7935, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14209: Reroute */
   { 0, "Rescue", 4181, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_rescue, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14210: Rescue */
-  { 0, "Resilient Wanderer", 5674, 2, -1, 32, { 2, 2, 0 }, 2, 3, 0, 0, NULL, 0x00000100u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14211: Resilient Wanderer */
+  { 0, "Resilient Wanderer", 5674, 2, -1, 32, { 2, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_resilient_wanderer, 0x00000100u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14211: Resilient Wanderer */
   { 0, "Resize", 8426, 16, -1, 8, { 1, 1, 20 }, 0, 0, 0, 0, manalinkeh_card_resize, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14212: Resize */
   { 0, "Resolute Blademaster", 15410, 2, -1, 48, { 2, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_resolute_blademaster, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14213: Resolute Blademaster */
   { 0, "Restless Bones", 8115, 2, -1, 2, { 1, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14214: Restless Bones */
@@ -29181,7 +29451,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Revered Elder", 4570, 2, -1, 32, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_revered_elder, 0x00000000u, 0x00000015u, 0, 248, 0, 0, 0 }, /* 14232: Revered Elder */
   { 0, "Reverse the Sands", 7358, 8, -1, 32, { 2, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_reverse_the_sands, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14233: Reverse the Sands */
   { 0, "Reviving Dose", 5088, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_revitalize, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14234: Reviving Dose */
-  { 0, "Reward the Faithful", 6569, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14235: Reward the Faithful */
+  { 0, "Reward the Faithful", 6569, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_reward_the_faithful, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14235: Reward the Faithful */
   { 0, "Rewards of Diversity", 5090, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_rewards_of_diversity, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14236: Rewards of Diversity */
   { 0, "Reweave", 7359, 16, -1, 4, { 1, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14237: Reweave */
   { 0, "Rhox Bodyguard", 10191, 2, -1, 40, { 2, 3, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14238: Rhox Bodyguard */
@@ -29200,7 +29470,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ridged Kusite", 8836, 2, -1, 2, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 14251: Ridged Kusite */
   { 0, "Ridgetop Raptor", 6427, 2, -1, 16, { 1, 3, 0 }, 2, 1, 0, 0, card_dummy, 0x40000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14252: Ridgetop Raptor */
   { 0, "Riftstone Portal", 5996, 1, -1, 41, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_plain_mana_producer, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 14253: Riftstone Portal */
-  { 0, "Righteous Cause", 6235, 4, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14254: Righteous Cause */
+  { 0, "Righteous Cause", 6235, 4, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_righteous_cause, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14254: Righteous Cause */
   { 0, "Righteous Confluence", 15535, 8, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_righteous_confluence, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14255: Righteous Confluence */
   { 0, "Righteous Indignation", 4572, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_righteous_indignation, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14256: Righteous Indignation */
   { 0, "Rime Dryad", 2080, 2, -1, 8, { 1, 0, 0 }, 1, 2, 0, 0, manalinkeh_card_rime_dryad, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14257: Rime Dryad */
@@ -29233,7 +29503,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Roc Hatchling", 3032, 2, -1, 16, { 1, 0, 0 }, 0, 1, 0, 0, manalinkeh_card_roc_hatchling, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14284: Roc Hatchling */
   { 0, "Rock Badger", 4580, 2, -1, 16, { 1, 4, 0 }, 3, 3, 0, 0, card_dummy, 0x00000008u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14285: Rock Badger */
   { 0, "Rock Basilisk", 2586, 2, -1, 24, { 2, 4, 0 }, 4, 5, 0, 0, manalinkeh_card_thicket_basilisk, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14286: Rock Basilisk */
-  { 0, "Rock Jockey", 6571, 2, 3, 16, { 1, 2, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14287: Rock Jockey */
+  { 0, "Rock Jockey", 6571, 2, 3, 16, { 1, 2, 0 }, 3, 3, 1, 0, manalinkeh_card_rock_jockey, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14287: Rock Jockey */
   { 0, "Rockcaster Platoon", 10049, 2, -1, 32, { 2, 5, 0 }, 5, 7, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14288: Rockcaster Platoon */
   { 0, "Rockshard Elemental", 6430, 2, -1, 16, { 2, 5, 0 }, 4, 3, 1, 0, manalinkeh_card_rockshard_elemental, 0x40000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14289: Rockshard Elemental */
   { 0, "Rockslide Ambush", 4318, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_seismic_strike, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14290: Rockslide Ambush */
@@ -29276,7 +29546,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ruination Guide", 15422, 2, -1, 0, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_ruination_guide, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14327: Ruination Guide */
   { 0, "Ruinous Path", 15423, 8, -1, 2, { 2, 1, 0 }, 0, 0, 1, 0, manalinkeh_card_ruinous_path, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14328: Ruinous Path */
   { 0, "Rumbling Aftershocks", 10823, 4, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14329: Rumbling Aftershocks */
-  { 0, "Rummaging Wizard", 6244, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14330: Rummaging Wizard */
+  { 0, "Rummaging Wizard", 6244, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_rummaging_wizard, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14330: Rummaging Wizard */
   { 0, "Run Wild", 6245, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_run_wild, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14331: Run Wild */
   { 0, "Rune of Protection: Artifacts", 3876, 4, -1, 32, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_rune_of_protection_artifacts, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 14332: Rune of Protection: Artifacts */
   { 0, "Rune of Protection: Black", 3877, 4, -1, 32, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_rune_of_protection_black, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 14333: Rune of Protection: Black */
@@ -29323,7 +29593,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Samite Archer", 5100, 2, -1, 36, { 2, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_samite_archer, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 14374: Samite Archer */
   { 0, "Samite Blessing", 3415, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_samite_blessing, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14375: Samite Blessing */
   { 0, "Samite Censer-Bearer", 9007, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14376: Samite Censer-Bearer */
-  { 0, "Samite Elder", 5293, 2, -1, 32, { 1, 2, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14377: Samite Elder */
+  { 0, "Samite Elder", 5293, 2, -1, 32, { 1, 2, 0 }, 1, 2, 0, 0, manalinkeh_card_samite_elder, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14377: Samite Elder */
   { 0, "Samite Ministration", 5101, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_samite_ministration, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14378: Samite Ministration */
   { 0, "Samite Pilgrim", 5294, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 14379: Samite Pilgrim */
   { 0, "Samite Sanctuary", 4883, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_samite_sanctuary, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 14380: Samite Sanctuary */
@@ -29336,7 +29606,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sandskin", 6247, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_gaseous_form, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14387: Sandskin */
   { 0, "Sandsteppe Scavenger", 15000, 2, -1, 8, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_sandsteppe_scavenger, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14388: Sandsteppe Scavenger */
   { 0, "Sandstone Bridge", 15427, 1, -1, 32, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_sandstone_bridge, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 14389: Sandstone Bridge */
-  { 0, "Sandstone Deadfall", 5682, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 14390: Sandstone Deadfall */
+  { 0, "Sandstone Deadfall", 5682, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_sandstone_deadfall, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 14390: Sandstone Deadfall */
   { 0, "Sandstone Oracle", 15537, 66, -1, 0, { 0, 7, 0 }, 4, 4, 0, 0, manalinkeh_card_sandstone_oracle, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14391: Sandstone Oracle */
   { 0, "Sandstorm Charger", 15001, 2, -1, 32, { 1, 4, 0 }, 3, 4, 1, 0, manalinkeh_card_aven_sunstriker, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14392: Sandstorm Charger */
   { 0, "Sandstorm Eidolon", 8278, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 57, 0, 0, 0 }, /* 14393: Sandstorm Eidolon */
@@ -29356,8 +29626,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sarkhan Unbroken", 15002, 4, 14, 28, { 3, 2, 9 }, 0, 0, 0, 0, manalinkeh_card_sarkhan_unbroken, 0x00000000u, 0x00400001u, 0, 153, 0, 0, 0 }, /* 14407: Sarkhan Unbroken */
   { 0, "Sarkhan's Rage", 15003, 16, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_sarkhans_rage, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14408: Sarkhan's Rage */
   { 0, "Sarkhan's Triumph", 15004, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_sarkhans_triumph, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14409: Sarkhan's Triumph */
-  { 0, "Savage Firecat", 5684, 2, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14410: Savage Firecat */
-  { 0, "Savage Gorilla", 5429, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14411: Savage Gorilla */
+  { 0, "Savage Firecat", 5684, 2, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_savage_firecat, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14410: Savage Firecat */
+  { 0, "Savage Gorilla", 5429, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_savage_gorilla, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14411: Savage Gorilla */
   { 0, "Savage Hunger", 10054, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 241, 0, 0, 0 }, /* 14412: Savage Hunger */
   { 0, "Savage Offensive", 5105, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_savage_offensive, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14413: Savage Offensive */
   { 0, "Savage Ventmaw", 15005, 2, -1, 24, { 2, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_savage_ventmaw, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14414: Savage Ventmaw */
@@ -29399,7 +29669,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Screaming Fury", 7115, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14450: Screaming Fury */
   { 0, "Screamreach Brawler", 15009, 2, 9, 16, { 1, 2, 0 }, 2, 3, 1, 0, manalinkeh_card_mardu_scout, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14451: Screamreach Brawler */
   { 0, "Screams from Within", 6950, 4, -1, 2, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14452: Screams from Within */
-  { 0, "Screams of the Damned", 5686, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14453: Screams of the Damned */
+  { 0, "Screams of the Damned", 5686, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_screams_of_the_damned, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14453: Screams of the Damned */
   { 0, "Screeching Buzzard", 6249, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_noxious_toad, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14454: Screeching Buzzard */
   { 0, "Screeching Drake", 3618, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_merfolk_traders, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14455: Screeching Drake */
   { 0, "Screeching Griffin", 7946, 2, -1, 32, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_spin_engine, 0x00000020u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 14456: Screeching Griffin */
@@ -29417,7 +29687,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sea Snidd", 5296, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_dream_thrush, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14468: Sea Snidd */
   { 0, "Sea Spirit", 2086, 2, -1, 4, { 1, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_wall_of_water, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14469: Sea Spirit */
   { 0, "Sea Troll", 2239, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_sea_troll, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14470: Sea Troll */
-  { 0, "Sea's Claim", 6250, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14471: Sea's Claim */
+  { 0, "Sea's Claim", 6250, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_sea_s_claim, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14471: Sea's Claim */
   { 0, "Seafarer's Quay", 780, 1, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14472: Seafarer's Quay */
   { 0, "Seafloor Debris", 5687, 1, -1, 4, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x08001000u, 0, 8, 0, 0, 0 }, /* 14473: Seafloor Debris */
   { 0, "Seal of the Guildpact", 15540, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_seal_of_the_guildpact, 0x00000000u, 0x40000000u, 0, 1, 0, 0, 0 }, /* 14474: Seal of the Guildpact */
@@ -29426,7 +29696,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Searing Rays", 5110, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_searing_rays, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14477: Searing Rays */
   { 0, "Searing Spear Askari", 2598, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_searing_spear_askari, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 14478: Searing Spear Askari */
   { 0, "Seasoned Tactician", 2344, 2, -1, 32, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_seasoned_tactician, 0x00000000u, 0x00000005u, 0, 249, 0, 0, 0 }, /* 14479: Seasoned Tactician */
-  { 0, "Second Thoughts", 5688, 16, -1, 32, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14480: Second Thoughts */
+  { 0, "Second Thoughts", 5688, 16, -1, 32, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_second_thoughts, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14480: Second Thoughts */
   { 0, "Second Wind", 9011, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_second_wind, 0x00000000u, 0x00000001u, 0, 145, 0, 0, 0 }, /* 14481: Second Wind */
   { 0, "Secretkeeper", 7736, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14482: Secretkeeper */
   { 0, "Secure the Wastes", 15010, 16, -1, 32, { 1, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_secure_the_wastes, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 14483: Secure the Wastes */
@@ -29454,7 +29724,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sentry Oak", 9253, 2, 0, 32, { 1, 4, 0 }, 3, 5, 0, 0, NULL, 0x00800000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14505: Sentry Oak */
   { 0, "Separatist Voidmage", 15214, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_voidwielder, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14506: Separatist Voidmage */
   { 0, "Serene Steward", 15432, 2, -1, 32, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_serene_steward, 0x00000000u, 0x00200000u, 0, 9, 0, 0, 0 }, /* 14507: Serene Steward */
-  { 0, "Serene Sunset", 6000, 16, -1, 8, { 1, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14508: Serene Sunset */
+  { 0, "Serene Sunset", 6000, 16, -1, 8, { 1, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_serene_sunset, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14508: Serene Sunset */
   { 0, "Serpent Skin", 7370, 20, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 244, 0, 0, 0 }, /* 14509: Serpent Skin */
   { 0, "Serpent of the Endless Sea", 10466, 2, -1, 4, { 1, 4, 0 }, 16384, 16384, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14510: Serpent of the Endless Sea */
   { 0, "Serpentine Basilisk", 6254, 2, -1, 8, { 2, 2, 0 }, 2, 3, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14511: Serpentine Basilisk */
@@ -29479,7 +29749,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Shadows of the Past", 15215, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_shadows_of_the_past, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14530: Shadows of the Past */
   { 0, "Shadowstorm", 3275, 8, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_shadowstorm, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14531: Shadowstorm */
   { 0, "Shahrazad", 457, 8, -1, 32, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14532: Shahrazad */
-  { 0, "Shaleskin Bruiser", 6256, 2, -1, 16, { 1, 6, 0 }, 4, 4, 0, 0, NULL, 0x00000080u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 14533: Shaleskin Bruiser */
+  { 0, "Shaleskin Bruiser", 6256, 2, -1, 16, { 1, 6, 0 }, 4, 4, 0, 0, manalinkeh_card_shaleskin_bruiser, 0x00000080u, 0x00000008u, 0, 8, 0, 0, 0 }, /* 14533: Shaleskin Bruiser */
   { 0, "Shaleskin Plower", 6434, 2, -1, 16, { 1, 3, 0 }, 3, 2, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14534: Shaleskin Plower */
   { 0, "Shaman of Forgotten Ways", 15015, 2, -1, 8, { 1, 2, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 14535: Shaman of Forgotten Ways */
   { 0, "Shaman of the Pack", 15216, 2, -1, 10, { 2, 1, 0 }, 3, 2, 0, 0, manalinkeh_card_shaman_of_the_pack, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14536: Shaman of the Pack */
@@ -29500,13 +29770,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sheltered Aerie", 15018, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_sheltered_aerie, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 14551: Sheltered Aerie */
   { 0, "Sheltering Prayers", 4886, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_sheltering_prayers, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14552: Sheltering Prayers */
   { 0, "Shield Mate", 3557, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_shield_mate, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14553: Shield Mate */
-  { 0, "Shield of Duty and Reason", 5430, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14554: Shield of Duty and Reason */
+  { 0, "Shield of Duty and Reason", 5430, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_shield_of_duty_and_reason, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14554: Shield of Duty and Reason */
   { 0, "Shield of the Righteous", 10341, 64, -1, 36, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 14555: Shield of the Righteous */
   { 0, "Shielded by Faith", 15541, 4, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_shielded_by_faith, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14556: Shielded by Faith */
   { 0, "Shieldhide Dragon", 15019, 2, -1, 32, { 1, 5, 0 }, 3, 3, 1, 0, manalinkeh_card_shieldhide_dragon, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14557: Shieldhide Dragon */
   { 0, "Shielding Plax", 8279, 4, -1, 12, { 1, 2, 1 }, 0, 0, 1, 0, manalinkeh_card_shielding_plax, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14558: Shielding Plax */
   { 0, "Shieldmage Advocate", 6002, 2, -1, 32, { 1, 2, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 14559: Shieldmage Advocate */
-  { 0, "Shieldmage Elder", 6259, 2, -1, 32, { 1, 5, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14560: Shieldmage Elder */
+  { 0, "Shieldmage Elder", 6259, 2, -1, 32, { 1, 5, 0 }, 2, 3, 0, 0, manalinkeh_card_shieldmage_elder, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14560: Shieldmage Elder */
   { 0, "Shifting Borders", 7741, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14561: Shifting Borders */
   { 0, "Shifting Wall", 3419, 66, 0, 0, { 0, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_endless_one, 0x00800000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14562: Shifting Wall */
   { 0, "Shimmering Barrier", 3895, 2, 0, 32, { 1, 1, 4 }, 1, 3, 0, 0, manalinkeh_card_barkhide_mauler, 0x00800100u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 14563: Shimmering Barrier */
@@ -29529,7 +29799,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Shoreline Salvager", 10831, 2, -1, 2, { 1, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14580: Shoreline Salvager */
   { 0, "Shoving Match", 4602, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14581: Shoving Match */
   { 0, "Shower of Sparks", 3901, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_shower_of_sparks, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14582: Shower of Sparks */
-  { 0, "Shriek of Dread", 5298, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 14583: Shriek of Dread */
+  { 0, "Shriek of Dread", 5298, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_shriek_of_dread, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 14583: Shriek of Dread */
   { 0, "Shrieking Drake", 2775, 2, -1, 4, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_whitemane_lion, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14584: Shrieking Drake */
   { 0, "Shrieking Specter", 4371, 2, -1, 2, { 1, 5, 0 }, 2, 2, 0, 0, manalinkeh_card_shrieking_specter, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14585: Shrieking Specter */
   { 0, "Shrine of the Forsaken Gods", 15438, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 14586: Shrine of the Forsaken Gods */
@@ -29578,10 +29848,10 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Silverstorm Samurai", 7560, 18, -1, 32, { 2, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000018u, 0, 2, 0, 0, 0 }, /* 14629: Silverstorm Samurai */
   { 0, "Simian Brawler", 8443, 2, -1, 8, { 1, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14630: Simian Brawler */
   { 0, "Simic Ragworm", 8284, 2, -1, 8, { 1, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_horseshoe_crab, 0x00000000u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 14631: Simic Ragworm */
-  { 0, "Simplify", 5697, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14632: Simplify */
-  { 0, "Singe", 5300, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14633: Singe */
+  { 0, "Simplify", 5697, 8, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_simplify, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14632: Simplify */
+  { 0, "Singe", 5300, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_singe, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14633: Singe */
   { 0, "Singe-Mind Ogre", 10345, 2, -1, 18, { 2, 2, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14634: Singe-Mind Ogre */
-  { 0, "Sinister Strength", 5301, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14635: Sinister Strength */
+  { 0, "Sinister Strength", 5301, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_sinister_strength, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14635: Sinister Strength */
   { 0, "Sinking Feeling", 9676, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14636: Sinking Feeling */
   { 0, "Sinstriker's Will", 8129, 4, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14637: Sinstriker's Will */
   { 0, "Sire of Stagnation", 15440, 2, -1, 0, { 2, 4, 0 }, 5, 7, 0, 0, manalinkeh_card_sire_of_stagnation, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14638: Sire of Stagnation */
@@ -29619,8 +29889,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Skyrider Elf", 15443, 2, -1, 12, { 2, -1, 0 }, 0, 0, 1, 0, manalinkeh_card_skyrider_elf, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14670: Skyrider Elf */
   { 0, "Skyrider Trainee", 8136, 2, -1, 32, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_fledgling_osprey, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14671: Skyrider Trainee */
   { 0, "Skyship Weatherlight", 5303, 64, 14, 0, { 0, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14672: Skyship Weatherlight */
-  { 0, "Skyshooter", 5702, 2, -1, 8, { 1, 1, 0 }, 1, 2, 0, 0, NULL, 0x00000400u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 14673: Skyshooter */
-  { 0, "Skyshroud Blessing", 5304, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14674: Skyshroud Blessing */
+  { 0, "Skyshooter", 5702, 2, -1, 8, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_skyshooter, 0x00000400u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 14673: Skyshooter */
+  { 0, "Skyshroud Blessing", 5304, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_skyshroud_blessing, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14674: Skyshroud Blessing */
   { 0, "Skyshroud Condor", 3279, 2, -1, 4, { 1, 1, 12 }, 2, 2, 0, 0, manalinkeh_card_illusory_angel, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14675: Skyshroud Condor */
   { 0, "Skyshroud Cutter", 4767, 2, -1, 8, { 1, 3, 0 }, 2, 2, 1, 0, manalinkeh_card_skyshroud_cutter, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14676: Skyshroud Cutter */
   { 0, "Skyshroud Troll", 3283, 2, -1, 8, { 2, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_gorilla_chieftain, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14677: Skyshroud Troll */
@@ -29635,17 +29905,17 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Slaughterhouse Bouncer", 8288, 2, -1, 2, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14686: Slaughterhouse Bouncer */
   { 0, "Sleeper Agent", 3906, 2, -1, 2, { 1, 0, 0 }, 3, 3, 0, 0, manalinkeh_card_sleeper_agent, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14687: Sleeper Agent */
   { 0, "Sleeper's Guile", 4059, 4, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_sleepers_guile, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14688: Sleeper's Guile */
-  { 0, "Sleeping Potion", 5305, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14689: Sleeping Potion */
+  { 0, "Sleeping Potion", 5305, 4, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_sleeping_potion, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14689: Sleeping Potion */
   { 0, "Slimy Kavu", 5120, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_slimy_kavu, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14690: Slimy Kavu */
   { 0, "Slingbow Trap", 10834, 16, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14691: Slingbow Trap */
-  { 0, "Slingshot Goblin", 5306, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14692: Slingshot Goblin */
+  { 0, "Slingshot Goblin", 5306, 2, 3, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_slingshot_goblin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14692: Slingshot Goblin */
   { 0, "Slinking Giant", 9677, 2, -1, 16, { 2, 2, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14693: Slinking Giant */
   { 0, "Slinking Serpent", 5121, 2, -1, 6, { 2, 2, 0 }, 2, 3, 0, 0, card_dummy, 0x00000004u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14694: Slinking Serpent */
   { 0, "Slinking Skirge", 4192, 2, -1, 2, { 1, 3, 0 }, 2, 1, 0, 0, manalinkeh_card_clue, 0x00000020u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 14695: Slinking Skirge */
   { 0, "Slipstream Eel", 6269, 2, -1, 4, { 2, 5, 4 }, 6, 6, 0, 0, manalinkeh_card_slipstream_eel, 0x00000000u, 0x00000000u, 0, 248, 0, 0, 0 }, /* 14696: Slipstream Eel */
   { 0, "Slipstream Serpent", 8668, 2, -1, 4, { 1, 7, 0 }, 6, 6, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14697: Slipstream Serpent */
   { 0, "Sliptide Serpent", 4771, 2, -1, 4, { 2, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_sliptide_serpent, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14698: Sliptide Serpent */
-  { 0, "Slithery Stalker", 5879, 2, -1, 2, { 2, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000001u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14699: Slithery Stalker */
+  { 0, "Slithery Stalker", 5879, 2, -1, 2, { 2, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_slithery_stalker, 0x00000001u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14699: Slithery Stalker */
   { 0, "Slobad, Goblin Tinkerer", 6958, 2, 14, 16, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_slobad_goblin_tinkerer, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14700: Slobad, Goblin Tinkerer */
   { 0, "Slow Motion", 4060, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_slow_motion, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14701: Slow Motion */
   { 0, "Sludge Crawler", 15445, 2, -1, 0, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_sludge_crawler, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14702: Sludge Crawler */
@@ -29721,7 +29991,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Souldrinker", 3293, 2, -1, 2, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_souldrinker, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14772: Souldrinker */
   { 0, "Soulgorger Orgg", 6006, 2, -1, 16, { 2, 3, 0 }, 6, 6, 0, 0, NULL, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14773: Soulgorger Orgg */
   { 0, "Soulsurge Elemental", 11045, 2, -1, 16, { 1, 3, 0 }, 16384, 1, 0, 0, NULL, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14774: Soulsurge Elemental */
-  { 0, "Spark Spray", 6582, 16, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 14775: Spark Spray */
+  { 0, "Spark Spray", 6582, 16, -1, 16, { 1, 0, 4 }, 0, 0, 0, 0, manalinkeh_card_spark_spray, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 14775: Spark Spray */
   { 0, "Sparring Golem", 5123, 66, -1, 0, { 0, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_elvish_berserker, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 14776: Sparring Golem */
   { 0, "Spawning Bed", 15449, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_spawning_bed, 0x00000000u, 0x00001001u, 0, 41, 0, 0, 0 }, /* 14777: Spawning Bed */
   { 0, "Spawning Breath", 11046, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14778: Spawning Breath */
@@ -29734,7 +30004,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Spell Snip", 10075, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 255, 0, 0, 0 }, /* 14785: Spell Snip */
   { 0, "Spell Syphon", 9682, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 14786: Spell Syphon */
   { 0, "Spellbane Centaur", 5705, 2, -1, 8, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_spellbane_centaur, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14787: Spellbane Centaur */
-  { 0, "Spellgorger Barbarian", 6007, 2, -1, 16, { 1, 3, 0 }, 3, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14788: Spellgorger Barbarian */
+  { 0, "Spellgorger Barbarian", 6007, 2, -1, 16, { 1, 3, 0 }, 3, 1, 0, 0, manalinkeh_card_spellgorger_barbarian, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14788: Spellgorger Barbarian */
   { 0, "Spelljack", 6008, 32, -1, 4, { 3, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_spelljack, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14789: Spelljack */
   { 0, "Spellshift", 8854, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14790: Spellshift */
   { 0, "Spellskite", 11688, 66, -1, 0, { 0, 2, 0 }, 0, 4, 0, 0, manalinkeh_card_spellskite, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14791: Spellskite */
@@ -29761,9 +30031,9 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Spirit Flare", 5882, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14812: Spirit Flare */
   { 0, "Spirit Loop", 8674, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14813: Spirit Loop */
   { 0, "Spirit Weaver", 5125, 2, -1, 32, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_spirit_weaver, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14814: Spirit Weaver */
-  { 0, "Spiritualize", 5711, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14815: Spiritualize */
+  { 0, "Spiritualize", 5711, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_spiritualize, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14815: Spiritualize */
   { 0, "Spiteful Bully", 4773, 2, 2, 2, { 1, 1, 0 }, 3, 3, 0, 0, manalinkeh_card_spiteful_bully, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14816: Spiteful Bully */
-  { 0, "Spitfire Handler", 6277, 2, 3, 16, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14817: Spitfire Handler */
+  { 0, "Spitfire Handler", 6277, 2, 3, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_spitfire_handler, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14817: Spitfire Handler */
   { 0, "Spitting Drake", 2782, 2, -1, 16, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_fire_drake, 0x00000020u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 14818: Spitting Drake */
   { 0, "Spitting Earth", 2620, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_seismic_strike, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14819: Spitting Earth */
   { 0, "Spitting Gourna", 6278, 2, -1, 8, { 2, 3, 1 }, 3, 4, 1, 0, manalinkeh_card_pine_walker, 0x00000400u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14820: Spitting Gourna */
@@ -29782,7 +30052,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sprout", 8677, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 14833: Sprout */
   { 0, "Spur Grappler", 4895, 2, -1, 16, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_spur_grappler, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14834: Spur Grappler */
   { 0, "Spurnmage Advocate", 6010, 2, -1, 32, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_spurnmage_advocate, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 14835: Spurnmage Advocate */
-  { 0, "Spurred Wolverine", 6279, 2, -1, 16, { 1, 4, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14836: Spurred Wolverine */
+  { 0, "Spurred Wolverine", 6279, 2, -1, 16, { 1, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_spurred_wolverine, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 14836: Spurred Wolverine */
   { 0, "Spy Network", 6280, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14837: Spy Network */
   { 0, "Squall", 4617, 8, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_squall, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14838: Squall */
   { 0, "Squall Line", 8678, 16, -1, 8, { 2, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_hurricane, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14839: Squall Line */
@@ -29790,7 +30060,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Squee's Toy", 3298, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_squees_toy, 0x00000000u, 0x00000005u, 0, 241, 0, 0, 0 }, /* 14841: Squee's Toy */
   { 0, "Squirming Mass", 4195, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_prickly_boggart, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14842: Squirming Mass */
   { 0, "Stabilizer", 6584, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14843: Stabilizer */
-  { 0, "Stag Beetle", 6281, 2, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14844: Stag Beetle */
+  { 0, "Stag Beetle", 6281, 2, -1, 8, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_stag_beetle, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14844: Stag Beetle */
   { 0, "Stalking Tiger", 2621, 2, -1, 8, { 1, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_charging_rhino, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14845: Stalking Tiger */
   { 0, "Stalwart Aven", 15224, 2, -1, 32, { 1, 2, 0 }, 1, 3, 0, 0, manalinkeh_card_knight_of_the_pilgrims_road, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14846: Stalwart Aven */
   { 0, "Stalwart Shield-Bearers", 11054, 2, 0, 32, { 1, 1, 0 }, 0, 3, 0, 0, NULL, 0x00800000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14847: Stalwart Shield-Bearers */
@@ -29803,7 +30073,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Standing Troops", 3571, 2, -1, 32, { 1, 2, 0 }, 1, 4, 0, 0, manalinkeh_card_serra_angel, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14854: Standing Troops */
   { 0, "Starfield of Nyx", 15225, 4, -1, 32, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_starfield_of_nyx, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14855: Starfield of Nyx */
   { 0, "Starlight", 2914, 8, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_starlight, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14856: Starlight */
-  { 0, "Starlight Invoker", 6444, 2, -1, 32, { 1, 1, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14857: Starlight Invoker */
+  { 0, "Starlight Invoker", 6444, 2, -1, 32, { 1, 1, 0 }, 1, 3, 0, 0, manalinkeh_card_starlight_invoker, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14857: Starlight Invoker */
   { 0, "Starlit Angel", 2915, 2, -1, 32, { 2, 3, 0 }, 3, 4, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14858: Starlit Angel */
   { 0, "Stasis Snare", 15451, 20, -1, 32, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_banisher_priest, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14859: Stasis Snare */
   { 0, "Steadfastness", 2916, 8, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_steadfastness, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14860: Steadfastness */
@@ -29811,8 +30081,8 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Steal Strength", 4897, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_leeching_bite, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14862: Steal Strength */
   { 0, "Steam Catapult", 3676, 2, -1, 32, { 2, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_kings_assassin, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 14863: Steam Catapult */
   { 0, "Steam Frigate", 3621, 2, -1, 4, { 1, 2, 0 }, 3, 3, 0, 0, manalinkeh_card_hammerhead_shark, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14864: Steam Frigate */
-  { 0, "Steam Vines", 5717, 4, -1, 16, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14865: Steam Vines */
-  { 0, "Steamclaw", 5718, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14866: Steamclaw */
+  { 0, "Steam Vines", 5717, 4, -1, 16, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_steam_vines, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14865: Steam Vines */
+  { 0, "Steamclaw", 5718, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_steamclaw, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 14866: Steamclaw */
   { 0, "Steamcore Weird", 8141, 2, -1, 4, { 1, 3, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14867: Steamcore Weird */
   { 0, "Steamflogger Boss", 9031, 2, 3, 16, { 1, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14868: Steamflogger Boss */
   { 0, "Steel Leaf Paladin", 5308, 2, -1, 40, { 2, 4, 0 }, 4, 4, 0, 0, manalinkeh_card_fleetfoot_panther, 0x00000100u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14869: Steel Leaf Paladin */
@@ -29821,13 +30091,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Steelshaper Apprentice", 6966, 2, -1, 32, { 2, 2, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 14872: Steelshaper Apprentice */
   { 0, "Stench of Decay", 2358, 16, -1, 2, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_stench_of_decay, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14873: Stench of Decay */
   { 0, "Stench of Evil", 2119, 8, -1, 2, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14874: Stench of Evil */
-  { 0, "Stern Judge", 5883, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14875: Stern Judge */
+  { 0, "Stern Judge", 5883, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_stern_judge, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14875: Stern Judge */
   { 0, "Stern Marshal", 2917, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_stern_marshal, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 14876: Stern Marshal */
   { 0, "Stifle", 6585, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_stifle, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14877: Stifle */
-  { 0, "Still Life", 5719, 4, -1, 8, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 14878: Still Life */
+  { 0, "Still Life", 5719, 4, -1, 8, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_still_life, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 14878: Still Life */
   { 0, "Stinging Barrier", 4624, 2, 0, 4, { 2, 2, 0 }, 0, 4, 0, 0, manalinkeh_card_stinging_barrier, 0x00800000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14879: Stinging Barrier */
   { 0, "Stingmoggie", 9437, 2, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14880: Stingmoggie */
-  { 0, "Stoic Champion", 6445, 2, -1, 32, { 2, 0, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14881: Stoic Champion */
+  { 0, "Stoic Champion", 6445, 2, -1, 32, { 2, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_stoic_champion, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14881: Stoic Champion */
   { 0, "Stoic Ephemera", 8297, 2, 0, 32, { 1, 2, 0 }, 5, 5, 0, 0, NULL, 0x00800020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14882: Stoic Ephemera */
   { 0, "Stolen Grain", 4282, 8, -1, 2, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_stolen_grain, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14883: Stolen Grain */
   { 0, "Stomper Cub", 11055, 2, -1, 8, { 2, 3, 0 }, 5, 3, 0, 0, card_dummy, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14884: Stomper Cub */
@@ -29835,11 +30105,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Stone Catapult", 4283, 2, -1, 2, { 1, 4, 0 }, 1, 2, 0, 0, manalinkeh_card_stone_catapult, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 14886: Stone Catapult */
   { 0, "Stone Haven Medic", 15452, 2, -1, 32, { 1, 1, 0 }, 1, 3, 0, 0, manalinkeh_card_stone_haven_medic, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 14887: Stone Haven Medic */
   { 0, "Stone Idol Trap", 10840, 16, -1, 16, { 1, 5, 0 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 14888: Stone Idol Trap */
-  { 0, "Stone Kavu", 5309, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14889: Stone Kavu */
+  { 0, "Stone Kavu", 5309, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_stone_kavu, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14889: Stone Kavu */
   { 0, "Stone Spirit", 2120, 2, -1, 16, { 1, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_stone_spirit, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14890: Stone Spirit */
   { 0, "Stonefury", 15453, 16, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_ground_assault, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14891: Stonefury */
   { 0, "Stonehands", 2121, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_stonehands, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 14892: Stonehands */
-  { 0, "Stonewood Invoker", 6446, 2, -1, 8, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14893: Stonewood Invoker */
+  { 0, "Stonewood Invoker", 6446, 2, -1, 8, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_stonewood_invoker, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 14893: Stonewood Invoker */
   { 0, "Storage Matrix", 4196, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_storage_matrix, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14894: Storage Matrix */
   { 0, "Storm Cauldron", 2359, 64, -1, 0, { 0, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_storm_cauldron, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14895: Storm Cauldron */
   { 0, "Storm Elemental", 2360, 2, -1, 4, { 1, 5, 0 }, 3, 4, 0, 0, manalinkeh_card_storm_elemental, 0x00000020u, 0x00000019u, 0, 120, 0, 0, 0 }, /* 14896: Storm Elemental */
@@ -29880,7 +30150,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Submerge", 4780, 16, -1, 4, { 1, 4, 0 }, 0, 0, 1, 0, manalinkeh_card_submerge, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14931: Submerge */
   { 0, "Subterranean Hangar", 4626, 1, -1, 2, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_subterranean_hangar, 0x00000000u, 0x00001001u, 0, 72, 0, 0, 0 }, /* 14932: Subterranean Hangar */
   { 0, "Subterranean Scout", 15226, 2, 3, 16, { 1, 1, 0 }, 2, 1, 0, 0, manalinkeh_card_subterranean_scout, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14933: Subterranean Scout */
-  { 0, "Sudden Strength", 6012, 16, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14934: Sudden Strength */
+  { 0, "Sudden Strength", 6012, 16, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_sudden_strength, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14934: Sudden Strength */
   { 0, "Suffer the Past", 11057, 16, -1, 2, { 1, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14935: Suffer the Past */
   { 0, "Suffocation", 2362, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14936: Suffocation */
   { 0, "Suicidal Charge", 10212, 4, -1, 18, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 81, 0, 0, 0 }, /* 14937: Suicidal Charge */
@@ -29902,7 +30172,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Suq'Ata Firewalker", 2624, 2, -1, 4, { 2, 1, 0 }, 0, 1, 0, 0, manalinkeh_card_suqata_firewalker, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 14953: Suq'Ata Firewalker */
   { 0, "Sure Strike", 15455, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_slaughter_cry, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14954: Sure Strike */
   { 0, "Surge of Righteousness", 15045, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_surge_of_righteousness, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14955: Surge of Righteousness */
-  { 0, "Surprise Deployment", 5317, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14956: Surprise Deployment */
+  { 0, "Surprise Deployment", 5317, 16, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_surprise_deployment, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 14956: Surprise Deployment */
   { 0, "Surrak, the Hunt Caller", 15046, 2, 14, 8, { 2, 2, 0 }, 5, 4, 0, 0, manalinkeh_card_surrak_the_hunt_caller, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14957: Surrak, the Hunt Caller */
   { 0, "Surrakar Banisher", 10844, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14958: Surrakar Banisher */
   { 0, "Surveilling Sprite", 7977, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_aven_fisher, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14959: Surveilling Sprite */
@@ -29915,14 +30185,14 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Sway of Illusion", 5138, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_sway_of_llusion, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14966: Sway of Illusion */
   { 0, "Swell of Courage", 9446, 16, -1, 32, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00020000u, 0, 68, 0, 0, 0 }, /* 14967: Swell of Courage */
   { 0, "Swell of Growth", 15457, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_swell_of_growth, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 14968: Swell of Growth */
-  { 0, "Swelter", 6014, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14969: Swelter */
+  { 0, "Swelter", 6014, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_swelter, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14969: Swelter */
   { 0, "Swerve", 10082, 32, -1, 20, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_deflection, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14970: Swerve */
   { 0, "Swift Maneuver", 8458, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 14971: Swift Maneuver */
   { 0, "Swift Reckoning", 15228, 24, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_swift_reckoning, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14972: Swift Reckoning */
   { 0, "Swift Silence", 8302, 32, -1, 36, { 3, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 14973: Swift Silence */
   { 0, "Swift Warkite", 15047, 2, -1, 18, { 2, 4, 0 }, 4, 4, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 14974: Swift Warkite */
   { 0, "Swirl the Mists", 7399, 4, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14975: Swirl the Mists */
-  { 0, "Swirling Sandstorm", 6015, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14976: Swirling Sandstorm */
+  { 0, "Swirling Sandstorm", 6015, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_swirling_sandstorm, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 14976: Swirling Sandstorm */
   { 0, "Swirling Spriggan", 9886, 2, 3, 8, { 2, 2, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 14977: Swirling Spriggan */
   { 0, "Swooping Talon", 6448, 2, -1, 32, { 2, 4, 0 }, 2, 6, 0, 0, NULL, 0x00000020u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 14978: Swooping Talon */
   { 0, "Sword of the Animist", 15229, 64, 14, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_sword_of_the_animist, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 14979: Sword of the Animist */
@@ -29932,7 +30202,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Synod Artificer", 6972, 2, -1, 4, { 1, 2, 0 }, 1, 2, 0, 0, NULL, 0x00000000u, 0x00020001u, 0, 248, 0, 0, 0 }, /* 14983: Synod Artificer */
   { 0, "Synod Sanctum", 6797, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 14984: Synod Sanctum */
   { 0, "Synthetic Destiny", 15543, 16, -1, 4, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_synthetic_destiny, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 14985: Synthetic Destiny */
-  { 0, "Tahngarth's Glare", 5444, 8, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14986: Tahngarth's Glare */
+  { 0, "Tahngarth's Glare", 5444, 8, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_tahngarth_s_glare, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14986: Tahngarth's Glare */
   { 0, "Tahngarth's Rage", 3307, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_tahngarths_rage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14987: Tahngarth's Rage */
   { 0, "Taigam's Strike", 15048, 8, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_taigams_strike, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 14988: Taigam's Strike */
   { 0, "Tail Slash", 15049, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_tail_slash, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 14989: Tail Slash */
@@ -29962,13 +30232,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Taoist Hermit", 4344, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_aven_fleetwing, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15013: Taoist Hermit */
   { 0, "Taoist Mystic", 4345, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_taoist_mystic, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15014: Taoist Mystic */
   { 0, "Tapestry of the Ages", 15050, 64, -1, 0, { 0, 4, 12 }, 0, 0, 0, 0, manalinkeh_card_tapestry_of_the_ages, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15015: Tapestry of the Ages */
-  { 0, "Tarnished Citadel", 5726, 1, -1, 63, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 15016: Tarnished Citadel */
+  { 0, "Tarnished Citadel", 5726, 1, -1, 63, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_tarnished_citadel, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 15016: Tarnished Citadel */
   { 0, "Tarpan", 2128, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_tarpan, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15017: Tarpan */
   { 0, "Task Mage Assembly", 4900, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_task_mage_assembly, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15018: Task Mage Assembly */
   { 0, "Tattered Drake", 7981, 2, 2, 4, { 1, 4, 0 }, 2, 2, 0, 0, manalinkeh_card_drudge_skeletons, 0x00000220u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15019: Tattered Drake */
   { 0, "Tatterkite", 9691, 66, -1, 0, { 0, 3, 0 }, 2, 1, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15020: Tatterkite */
   { 0, "Tattermunge Duo", 9692, 2, 3, 24, { 1, 2, 1 }, 2, 3, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15021: Tattermunge Duo */
-  { 0, "Tattoo Ward", 5727, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15022: Tattoo Ward */
+  { 0, "Tattoo Ward", 5727, 4, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_tattoo_ward, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15022: Tattoo Ward */
   { 0, "Taunt", 2858, 8, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_taunt, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15023: Taunt */
   { 0, "Taunting Challenge", 4346, 8, -1, 8, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_alluring_scent, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15024: Taunting Challenge */
   { 0, "Teardrop Kami", 7573, 2, -1, 4, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15025: Teardrop Kami */
@@ -29990,7 +30260,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Temporal Distortion", 5146, 4, -1, 4, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_temporal_distortion, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15041: Temporal Distortion */
   { 0, "Temporal Eddy", 8695, 8, -1, 4, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15042: Temporal Eddy */
   { 0, "Temporal Fissure", 6588, 8, -1, 4, { 1, 4, 12 }, 0, 0, 0, 0, manalinkeh_card_temporal_fissure, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15043: Temporal Fissure */
-  { 0, "Temporary Insanity", 5891, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15044: Temporary Insanity */
+  { 0, "Temporary Insanity", 5891, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_temporary_insanity, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15044: Temporary Insanity */
   { 0, "Tendrils of Despair", 3049, 8, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_tendrils_of_despair, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15045: Tendrils of Despair */
   { 0, "Terashi's Cry", 7404, 8, -1, 32, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15046: Terashi's Cry */
   { 0, "Terashi's Verdict", 7576, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 15047: Terashi's Verdict */
@@ -29998,16 +30268,16 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Terraformer", 7983, 2, -1, 4, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15049: Terraformer */
   { 0, "Terrain Generator", 4782, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_terrain_generator, 0x00000000u, 0x00001001u, 0, 137, 0, 0, 0 }, /* 15050: Terrain Generator */
   { 0, "Terrarion", 7984, 64, -1, 62, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_terrarion, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 15051: Terrarion */
-  { 0, "Territorial Dispute", 4630, 4, -1, 16, { 2, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15052: Territorial Dispute */
+  { 0, "Territorial Dispute", 4630, 4, -1, 16, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_territorial_dispute, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15052: Territorial Dispute */
   { 0, "Territorial Roc", 15051, 2, -1, 32, { 1, 1, 0 }, 1, 3, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15053: Territorial Roc */
-  { 0, "Testament of Faith", 5729, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 15054: Testament of Faith */
+  { 0, "Testament of Faith", 5729, 4, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_testament_of_faith, 0x00000000u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 15054: Testament of Faith */
   { 0, "Tethered Skirge", 4067, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_tethered_skirge, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15055: Tethered Skirge */
   { 0, "Thalakos Dreamsower", 3309, 2, -1, 4, { 1, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_thalakos_dreamsower, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15056: Thalakos Dreamsower */
   { 0, "Thalakos Lowlands", 3310, 1, -1, 37, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_tempest_does_not_untap_land, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 15057: Thalakos Lowlands */
   { 0, "Thalakos Mistfolk", 3311, 2, -1, 4, { 1, 2, 0 }, 2, 1, 0, 0, manalinkeh_card_thalakos_mistfolk, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15058: Thalakos Mistfolk */
   { 0, "Thalakos Sentry", 3313, 2, -1, 4, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_dauthi_marauder, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15059: Thalakos Sentry */
   { 0, "The Great Aurora", 15232, 8, -1, 8, { 3, 6, 0 }, 0, 0, 0, 0, manalinkeh_card_the_great_aurora, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15060: The Great Aurora */
-  { 0, "Thermal Blast", 5731, 16, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15061: Thermal Blast */
+  { 0, "Thermal Blast", 5731, 16, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_thermal_blast, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15061: Thermal Blast */
   { 0, "Thermal Flux", 8460, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15062: Thermal Flux */
   { 0, "Thermal Navigator", 7140, 66, -1, 0, { 0, 3, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 15063: Thermal Navigator */
   { 0, "Thief of Blood", 15544, 2, -1, 2, { 2, 4, 0 }, 1, 1, 0, 0, manalinkeh_card_thief_of_blood, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15064: Thief of Blood */
@@ -30022,19 +30292,19 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Thornwind Faeries", 4068, 2, -1, 4, { 2, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_prodigal_sorcerer, 0x00000020u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15073: Thornwind Faeries */
   { 0, "Thought Vessel", 15545, 64, -1, 1, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_thought_vessel, 0x00000000u, 0x00001000u, 0, 9, 0, 0, 0 }, /* 15074: Thought Vessel */
   { 0, "Thoughtbind", 7407, 32, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 15075: Thoughtbind */
-  { 0, "Thoughtbound Primoc", 6294, 2, -1, 16, { 1, 2, 0 }, 2, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15076: Thoughtbound Primoc */
+  { 0, "Thoughtbound Primoc", 6294, 2, -1, 16, { 1, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_thoughtbound_primoc, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15076: Thoughtbound Primoc */
   { 0, "Thoughtleech", 2130, 4, -1, 8, { 2, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_thoughtleech, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15077: Thoughtleech */
   { 0, "Thousand-legged Kami", 7408, 2, -1, 8, { 2, 6, 0 }, 6, 6, 0, 0, manalinkeh_card_promised_kannushi, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15078: Thousand-legged Kami */
   { 0, "Thran Forge", 3050, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_thran_forge, 0x00000000u, 0x00000001u, 0, 65, 0, 0, 0 }, /* 15079: Thran Forge */
   { 0, "Thran Turbine", 3926, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15080: Thran Turbine */
   { 0, "Thrashing Mudspawn", 6295, 2, -1, 2, { 2, 3, 0 }, 4, 4, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15081: Thrashing Mudspawn */
-  { 0, "Threaten", 6296, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15082: Threaten */
+  { 0, "Threaten", 6296, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_threaten, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15082: Threaten */
   { 0, "Thresher Beast", 4901, 2, -1, 8, { 2, 3, 0 }, 4, 4, 0, 0, manalinkeh_card_thresher_beast, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15083: Thresher Beast */
   { 0, "Thrill of the Hunt", 8703, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15084: Thrill of the Hunt */
-  { 0, "Thriss, Nantuko Primus", 6018, 2, 14, 8, { 2, 5, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 15085: Thriss, Nantuko Primus */
+  { 0, "Thriss, Nantuko Primus", 6018, 2, 14, 8, { 2, 5, 0 }, 5, 5, 0, 0, manalinkeh_card_thriss_nantuko_primus, 0x00000000u, 0x00000001u, 0, 72, 0, 0, 0 }, /* 15085: Thriss, Nantuko Primus */
   { 0, "Throwing Knife", 15236, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_throwing_knife, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 15086: Throwing Knife */
   { 0, "Thunder Wall", 2131, 2, 0, 4, { 2, 1, 0 }, 0, 2, 0, 0, manalinkeh_card_thunder_wall, 0x00800020u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 15087: Thunder Wall */
-  { 0, "Thunder of Hooves", 6297, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15088: Thunder of Hooves */
+  { 0, "Thunder of Hooves", 6297, 8, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_thunder_of_hooves, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15088: Thunder of Hooves */
   { 0, "Thunderblade Charge", 9041, 8, -1, 16, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15089: Thunderblade Charge */
   { 0, "Thunderbreak Regent", 15052, 2, -1, 16, { 2, 2, 0 }, 4, 4, 0, 0, manalinkeh_card_thunderbreak_regent, 0x00000020u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15090: Thunderbreak Regent */
   { 0, "Thunderclap", 4632, 16, -1, 16, { 1, 2, 0 }, 0, 0, 1, 0, manalinkeh_card_thunderclap, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15091: Thunderclap */
@@ -30043,7 +30313,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Thunderheads", 8147, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 15094: Thunderheads */
   { 0, "Thundering Wurm", 2872, 2, -1, 8, { 1, 2, 0 }, 4, 4, 0, 0, manalinkeh_card_fallow_wurm, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15095: Thundering Wurm */
   { 0, "Tidal Bore", 4634, 16, -1, 4, { 1, 1, 0 }, 0, 0, 1, 0, manalinkeh_card_tidal_bore, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15096: Tidal Bore */
-  { 0, "Tidal Control", 2370, 4, -1, 4, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15097: Tidal Control */
+  { 0, "Tidal Control", 2370, 4, -1, 4, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_tidal_control, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15097: Tidal Control */
   { 0, "Tidal Surge", 3443, 8, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_tidal_surge, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15098: Tidal Surge */
   { 0, "Tidal Visionary", 5150, 2, 1, 4, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_tidal_visionary, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15099: Tidal Visionary */
   { 0, "Tidal Warrior", 3444, 2, 1, 4, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_tidal_warrior, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15100: Tidal Warrior */
@@ -30086,7 +30356,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Tormented Angel", 4203, 2, -1, 32, { 1, 3, 0 }, 1, 5, 0, 0, card_dummy, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15137: Tormented Angel */
   { 0, "Torpid Moloch", 7989, 2, 0, 16, { 1, 0, 0 }, 3, 2, 0, 0, NULL, 0x00800000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 15138: Torpid Moloch */
   { 0, "Torpor Dust", 9701, 20, -1, 6, { 1, 2, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15139: Torpor Dust */
-  { 0, "Torrent of Fire", 6592, 8, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15140: Torrent of Fire */
+  { 0, "Torrent of Fire", 6592, 8, -1, 16, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_torrent_of_fire, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15140: Torrent of Fire */
   { 0, "Torrent of Lava", 2638, 8, -1, 16, { 2, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15141: Torrent of Lava */
   { 0, "Tortoise Formation", 10090, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15142: Tortoise Formation */
   { 0, "Total War", 2136, 4, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_total_war, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15143: Total War */
@@ -30101,7 +30371,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Towering Baloth", 6298, 2, -1, 8, { 2, 6, 0 }, 7, 6, 1, 0, manalinkeh_card_towering_baloth, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15152: Towering Baloth */
   { 0, "Town Sentry", 3679, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_town_sentry, 0x00000000u, 0x00000010u, 0, 8, 0, 0, 0 }, /* 15153: Town Sentry */
   { 0, "Toxic Iguanar", 10216, 2, -1, 16, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15154: Toxic Iguanar */
-  { 0, "Toxic Stench", 6019, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15155: Toxic Stench */
+  { 0, "Toxic Stench", 6019, 16, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_toxic_stench, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15155: Toxic Stench */
   { 0, "Toymaker", 4639, 66, -1, 0, { 0, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_toymaker, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 15156: Toymaker */
   { 0, "Trace of Abundance", 10362, 4, -1, 56, { 2, 0, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15157: Trace of Abundance */
   { 0, "Trade Secrets", 6299, 8, -1, 4, { 2, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15158: Trade Secrets */
@@ -30110,12 +30380,12 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Trailblazer", 2139, 16, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_trailblazer, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15161: Trailblazer */
   { 0, "Trained Cheetah", 4348, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_norwood_warrior, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 15162: Trained Cheetah */
   { 0, "Trained Orgg", 4376, 2, -1, 16, { 1, 6, 0 }, 6, 6, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15163: Trained Orgg */
-  { 0, "Trained Pronghorn", 6020, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15164: Trained Pronghorn */
+  { 0, "Trained Pronghorn", 6020, 2, -1, 32, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_trained_pronghorn, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15164: Trained Pronghorn */
   { 0, "Trait Doctoring", 13236, 8, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15165: Trait Doctoring */
   { 0, "Traitor's Clutch", 8707, 16, -1, 2, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 15166: Traitor's Clutch */
   { 0, "Traitor's Roar", 9704, 8, -1, 18, { 1, 4, 1 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15167: Traitor's Roar */
   { 0, "Tranquil Garden", 7413, 1, -1, 41, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_tempest_does_not_untap_land, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 15168: Tranquil Garden */
-  { 0, "Tranquil Path", 5447, 8, -1, 8, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15169: Tranquil Path */
+  { 0, "Tranquil Path", 5447, 8, -1, 8, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_tranquil_path, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15169: Tranquil Path */
   { 0, "Transgress the Mind", 15466, 8, -1, 0, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_transgress_the_mind, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15170: Transgress the Mind */
   { 0, "Transguild Courier", 8305, 66, -1, 62, { 0, 4, 0 }, 3, 3, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15171: Transguild Courier */
   { 0, "Trap Digger", 6593, 2, -1, 32, { 1, 3, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15172: Trap Digger */
@@ -30125,7 +30395,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Traveling Plague", 5741, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15176: Traveling Plague */
   { 0, "Treacherous Link", 4074, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_treacherous_link, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15177: Treacherous Link */
   { 0, "Treacherous Vampire", 6021, 2, -1, 2, { 1, 4, 0 }, 4, 4, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15178: Treacherous Vampire */
-  { 0, "Treacherous Werewolf", 6022, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15179: Treacherous Werewolf */
+  { 0, "Treacherous Werewolf", 6022, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_treacherous_werewolf, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15179: Treacherous Werewolf */
   { 0, "Tread Upon", 15053, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_tread_upon, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15180: Tread Upon */
   { 0, "Treefolk Healer", 5156, 2, -1, 8, { 1, 4, 0 }, 2, 3, 0, 0, manalinkeh_card_treefolk_healer, 0x00000000u, 0x00000005u, 0, 248, 0, 0, 0 }, /* 15181: Treefolk Healer */
   { 0, "Treefolk Mystic", 4075, 2, -1, 8, { 1, 3, 0 }, 2, 4, 0, 0, manalinkeh_card_treefolk_mystic, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15182: Treefolk Mystic */
@@ -30135,12 +30405,12 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Treetop Defense", 2873, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_treetop_defense, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 15186: Treetop Defense */
   { 0, "Treetop Rangers", 3932, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_treetop_rangers, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15187: Treetop Rangers */
   { 0, "Treetop Scout", 6594, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_treetop_rangers, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15188: Treetop Scout */
-  { 0, "Tremble", 5743, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15189: Tremble */
+  { 0, "Tremble", 5743, 8, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_tremble, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15189: Tremble */
   { 0, "Trenching Steed", 4903, 2, -1, 32, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_trenching_steed, 0x00000000u, 0x00000011u, 0, 72, 0, 0, 0 }, /* 15190: Trenching Steed */
   { 0, "Tresserhorn Skyknight", 8464, 2, 2, 2, { 2, 5, 0 }, 5, 3, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15191: Tresserhorn Skyknight */
   { 0, "Treva's Attendant", 5158, 66, -1, 44, { 0, 5, 0 }, 3, 3, 0, 0, manalinkeh_card_trevas_attendant, 0x00000000u, 0x00001001u, 0, 249, 0, 0, 0 }, /* 15192: Treva's Attendant */
   { 0, "Triangle of War", 2800, 64, -1, 0, { 0, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_triangle_of_war, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15193: Triangle of War */
-  { 0, "Tribal Golem", 6302, 66, -1, 0, { 0, 6, 0 }, 4, 4, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15194: Tribal Golem */
+  { 0, "Tribal Golem", 6302, 66, -1, 0, { 0, 6, 0 }, 4, 4, 0, 0, manalinkeh_card_tribal_golem, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15194: Tribal Golem */
   { 0, "Trickbind", 8709, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_trickbind, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 15195: Trickbind */
   { 0, "Trickery Charm", 6304, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15196: Trickery Charm */
   { 0, "Triclopean Sight", 9293, 20, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15197: Triclopean Sight */
@@ -30153,12 +30423,12 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Trumpeting Armodon", 3319, 2, 10, 8, { 1, 3, 0 }, 3, 3, 0, 0, manalinkeh_card_trumpeting_armodon, 0x00000000u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 15204: Trumpeting Armodon */
   { 0, "Truth or Tale", 8712, 16, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15205: Truth or Tale */
   { 0, "Tsabo's Assassin", 5162, 2, 2, 2, { 2, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_tsabos_assassin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15206: Tsabo's Assassin */
-  { 0, "Tundra Kavu", 5448, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15207: Tundra Kavu */
+  { 0, "Tundra Kavu", 5448, 2, -1, 16, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_tundra_kavu, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15207: Tundra Kavu */
   { 0, "Tunneler Wurm", 6023, 2, -1, 8, { 2, 6, 0 }, 6, 6, 0, 0, manalinkeh_card_patchwork_gnomes, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15208: Tunneler Wurm */
   { 0, "Tunneling Geopede", 15467, 2, -1, 16, { 1, 2, 0 }, 3, 2, 0, 0, manalinkeh_card_tunneling_geopede, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15209: Tunneling Geopede */
-  { 0, "Turf Wound", 5165, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15210: Turf Wound */
+  { 0, "Turf Wound", 5165, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_turf_wound, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15210: Turf Wound */
   { 0, "Turn Against", 15468, 16, -1, 0, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_act_of_treason, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15211: Turn Against */
-  { 0, "Twigwalker", 5744, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 15212: Twigwalker */
+  { 0, "Twigwalker", 5744, 2, -1, 8, { 1, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_twigwalker, 0x00000000u, 0x00000001u, 0, 73, 0, 0, 0 }, /* 15212: Twigwalker */
   { 0, "Twin Bolt", 15054, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_forked_bolt, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15213: Twin Bolt */
   { 0, "Twinning Glass", 9295, 64, -1, 0, { 0, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15214: Twinning Glass */
   { 0, "Twist Allegiance", 7586, 8, -1, 16, { 1, 6, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15215: Twist Allegiance */
@@ -30173,7 +30443,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Ulamog's Reclaimer", 15472, 2, -1, 0, { 1, 4, 0 }, 2, 5, 0, 0, manalinkeh_card_ulamogs_reclaimer, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15224: Ulamog's Reclaimer */
   { 0, "Ulamog, the Ceaseless Hunger", 15473, 2, 14, 0, { 0, 10, 0 }, 10, 10, 0, 0, manalinkeh_card_ulamog_the_ceaseless_hunger, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15225: Ulamog, the Ceaseless Hunger */
   { 0, "Umbra Mystic", 11071, 2, -1, 32, { 1, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15226: Umbra Mystic */
-  { 0, "Uncontrolled Infestation", 6597, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15227: Uncontrolled Infestation */
+  { 0, "Uncontrolled Infestation", 6597, 4, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_uncontrolled_infestation, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15227: Uncontrolled Infestation */
   { 0, "Undead Leotau", 10091, 2, 2, 2, { 1, 5, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 15228: Undead Leotau */
   { 0, "Undead Servant", 15241, 2, 2, 2, { 1, 3, 0 }, 3, 2, 0, 0, manalinkeh_card_undead_servant, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15229: Undead Servant */
   { 0, "Undercity Shade", 7995, 2, -1, 2, { 1, 4, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000019u, 0, 72, 0, 0, 0 }, /* 15230: Undercity Shade */
@@ -30184,11 +30454,11 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Undying Rage", 8714, 4, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_undying_rage, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15235: Undying Rage */
   { 0, "Unearthly Blizzard", 7416, 8, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15236: Unearthly Blizzard */
   { 0, "Unforge", 6985, 16, -1, 16, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15237: Unforge */
-  { 0, "Unhinge", 5895, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15238: Unhinge */
+  { 0, "Unhinge", 5895, 8, -1, 2, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_unhinge, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15238: Unhinge */
   { 0, "Unholy Citadel", 830, 1, -1, 0, { 0, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15239: Unholy Citadel */
   { 0, "Unholy Hunger", 15243, 16, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_unholy_hunger, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15240: Unholy Hunger */
   { 0, "Unified Front", 15475, 8, -1, 32, { 1, 3, 0 }, 0, 0, 1, 0, manalinkeh_card_unified_front, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15241: Unified Front */
-  { 0, "Unified Strike", 6308, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 15242: Unified Strike */
+  { 0, "Unified Strike", 6308, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_unified_strike, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 15242: Unified Strike */
   { 0, "Unified Will", 11072, 32, -1, 4, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00002000u, 0, 15, 0, 0, 0 }, /* 15243: Unified Will */
   { 0, "Unnatural Aggression", 15476, 16, -1, 0, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_unnatural_aggression, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15244: Unnatural Aggression */
   { 0, "Unnatural Hunger", 4643, 4, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_unnatural_hunger, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15245: Unnatural Hunger */
@@ -30251,7 +30521,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Venomous Breath", 2144, 16, -1, 8, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_venomous_breath, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 15302: Venomous Breath */
   { 0, "Venomous Dragonfly", 4646, 2, -1, 8, { 1, 3, 0 }, 1, 1, 0, 0, manalinkeh_card_venomous_dragonfly, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15303: Venomous Dragonfly */
   { 0, "Venomous Fangs", 3944, 4, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_venomous_fangs, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15304: Venomous Fangs */
-  { 0, "Venomous Vines", 6026, 8, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15305: Venomous Vines */
+  { 0, "Venomous Vines", 6026, 8, -1, 8, { 2, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_venomous_vines, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15305: Venomous Vines */
   { 0, "Venomspout Brackus", 6309, 2, -1, 8, { 1, 6, 0 }, 5, 5, 1, 0, NULL, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 15306: Venomspout Brackus */
   { 0, "Venser's Diffusion", 9048, 16, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15307: Venser's Diffusion */
   { 0, "Verdant Confluence", 15546, 8, -1, 8, { 2, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_verdant_confluence, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15308: Verdant Confluence */
@@ -30268,7 +30538,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Veteran's Reflexes", 10858, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 15319: Veteran's Reflexes */
   { 0, "Veteran's Sidearm", 15246, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_leonin_scimitar, 0x00000000u, 0x00000001u, 0, 153, 0, 0, 0 }, /* 15320: Veteran's Sidearm */
   { 0, "Veteran's Voice", 2377, 4, -1, 16, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_veterans_voice, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15321: Veteran's Voice */
-  { 0, "Vexing Beetle", 6455, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15322: Vexing Beetle */
+  { 0, "Vexing Beetle", 6455, 2, -1, 8, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_vexing_beetle, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15322: Vexing Beetle */
   { 0, "Vial of Dragonfire", 15058, 64, -1, 0, { 0, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_vial_of_dragonfire, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15323: Vial of Dragonfire */
   { 0, "Viashino Bey", 4080, 2, -1, 16, { 2, 2, 0 }, 4, 3, 0, 0, manalinkeh_card_viashino_bey, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15324: Viashino Bey */
   { 0, "Viashino Bladescout", 8722, 18, -1, 16, { 2, 1, 0 }, 2, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 6, 0, 0, 0 }, /* 15325: Viashino Bladescout */
@@ -30288,7 +30558,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Vigilant Drake", 4083, 2, -1, 4, { 1, 4, 0 }, 3, 3, 0, 0, manalinkeh_card_vigilant_drake, 0x00000020u, 0x00000001u, 0, 40, 0, 0, 0 }, /* 15339: Vigilant Drake */
   { 0, "Vigilant Sentry", 6027, 2, -1, 32, { 2, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 104, 0, 0, 0 }, /* 15340: Vigilant Sentry */
   { 0, "Vile Aggregate", 15482, 2, -1, 0, { 1, 2, 0 }, 16384, 5, 0, 0, manalinkeh_card_vile_aggregate, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15341: Vile Aggregate */
-  { 0, "Vile Deacon", 6456, 2, -1, 2, { 2, 2, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 15342: Vile Deacon */
+  { 0, "Vile Deacon", 6456, 2, -1, 2, { 2, 2, 0 }, 2, 2, 0, 0, manalinkeh_card_vile_deacon, 0x00000000u, 0x00000018u, 0, 8, 0, 0, 0 }, /* 15342: Vile Deacon */
   { 0, "Vindictive Mob", 8002, 2, -1, 2, { 2, 4, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15343: Vindictive Mob */
   { 0, "Vine Kami", 7424, 2, -1, 8, { 1, 6, 0 }, 4, 4, 0, 0, manalinkeh_card_vine_kami, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15344: Vine Kami */
   { 0, "Vine Snare", 15247, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_vine_snare, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15345: Vine Snare */
@@ -30308,13 +30578,13 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Viscid Lemures", 8724, 2, -1, 2, { 1, 4, 0 }, 4, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 15359: Viscid Lemures */
   { 0, "Vision Charm", 2807, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_vision_charm, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15360: Vision Charm */
   { 0, "Vital Surge", 7591, 16, -1, 8, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15361: Vital Surge */
-  { 0, "Vitality Charm", 6310, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 15362: Vitality Charm */
+  { 0, "Vitality Charm", 6310, 16, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_vitality_charm, 0x00000000u, 0x00000004u, 0, 15, 0, 0, 0 }, /* 15362: Vitality Charm */
   { 0, "Vithian Stinger", 10098, 2, -1, 16, { 1, 2, 0 }, 0, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15363: Vithian Stinger */
-  { 0, "Vivify", 5748, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15364: Vivify */
+  { 0, "Vivify", 5748, 16, -1, 8, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_vivify, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15364: Vivify */
   { 0, "Vizzerdrix", 1544, 2, -1, 4, { 1, 6, 0 }, 6, 6, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15365: Vizzerdrix */
   { 0, "Vodalian Hypnotist", 5180, 2, 1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_cat_burglar, 0x00000000u, 0x00000001u, 0, 152, 0, 0, 0 }, /* 15366: Vodalian Hypnotist */
   { 0, "Vodalian Merchant", 5181, 2, 1, 4, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_merfolk_traders, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15367: Vodalian Merchant */
-  { 0, "Vodalian Mystic", 5452, 2, 1, 4, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15368: Vodalian Mystic */
+  { 0, "Vodalian Mystic", 5452, 2, 1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_vodalian_mystic, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15368: Vodalian Mystic */
   { 0, "Vodalian Serpent", 5182, 2, -1, 4, { 1, 3, 0 }, 2, 2, 0, 0, manalinkeh_card_vodalian_serpent, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15369: Vodalian Serpent */
   { 0, "Void Attendant", 15483, 2, -1, 0, { 1, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_void_attendant, 0x00000000u, 0x00000001u, 0, 41, 0, 0, 0 }, /* 15370: Void Attendant */
   { 0, "Void Squall", 15060, 8, -1, 4, { 1, 4, 0 }, 0, 0, 0, 0, manalinkeh_card_void_squall, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15371: Void Squall */
@@ -30377,7 +30647,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Warmth", 3328, 4, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_warmth, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15428: Warmth */
   { 0, "Warning", 2152, 16, -1, 32, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_warning, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15429: Warning */
   { 0, "Warpath", 4654, 16, -1, 16, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_warpath, 0x00000000u, 0x00000000u, 0, 4, 0, 0, 0 }, /* 15430: Warpath */
-  { 0, "Warped Researcher", 6462, 2, -1, 4, { 1, 4, 0 }, 3, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15431: Warped Researcher */
+  { 0, "Warped Researcher", 6462, 2, -1, 4, { 1, 4, 0 }, 3, 4, 0, 0, manalinkeh_card_warped_researcher, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15431: Warped Researcher */
   { 0, "Warren Instigator", 10708, 2, 3, 16, { 2, 0, 0 }, 1, 1, 0, 0, NULL, 0x40000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15432: Warren Instigator */
   { 0, "Warren-Scourge Elf", 9307, 2, -1, 8, { 1, 1, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15433: Warren-Scourge Elf */
   { 0, "Warrior's Charge", 2920, 8, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_warriors_honor, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15434: Warrior's Charge */
@@ -30390,7 +30660,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Waterspout Weavers", 9460, 2, 1, 4, { 2, 3, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15441: Waterspout Weavers */
   { 0, "Waterveil Cavern", 7427, 1, -1, 7, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_tempest_does_not_untap_land, 0x00000000u, 0x00001000u, 0, 1, 0, 0, 0 }, /* 15442: Waterveil Cavern */
   { 0, "Wave Elemental", 2659, 2, -1, 4, { 2, 2, 0 }, 2, 3, 0, 0, manalinkeh_card_wave_elemental, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 15443: Wave Elemental */
-  { 0, "Wave of Indifference", 6315, 8, -1, 16, { 1, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15444: Wave of Indifference */
+  { 0, "Wave of Indifference", 6315, 8, -1, 16, { 1, -1, 0 }, 0, 0, 0, 0, manalinkeh_card_wave_of_indifference, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15444: Wave of Indifference */
   { 0, "Wave-Wing Elemental", 15488, 2, -1, 4, { 1, 5, 0 }, 3, 4, 0, 0, manalinkeh_card_steppe_lynx, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15445: Wave-Wing Elemental */
   { 0, "Wayfaring Giant", 5189, 2, -1, 32, { 1, 5, 0 }, 1, 3, 0, 0, manalinkeh_card_wayfaring_giant, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15446: Wayfaring Giant */
   { 0, "Waylay", 3954, 16, -1, 32, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_waylay, 0x00000000u, 0x00000000u, 0, 2, 0, 0, 0 }, /* 15447: Waylay */
@@ -30407,14 +30677,14 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Well-Laid Plans", 5190, 4, -1, 4, { 1, 2, 0 }, 0, 0, 0, 0, manalinkeh_card_well_laid_plans, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15458: Well-Laid Plans */
   { 0, "Wellgabber Apothecary", 9309, 2, 1, 32, { 1, 4, 0 }, 2, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15459: Wellgabber Apothecary */
   { 0, "Wellspring", 2660, 4, -1, 40, { 2, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_wellspring, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15460: Wellspring */
-  { 0, "Wheel and Deal", 6319, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15461: Wheel and Deal */
+  { 0, "Wheel and Deal", 6319, 16, -1, 4, { 1, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_wheel_and_deal, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15461: Wheel and Deal */
   { 0, "Whetwheel", 9051, 64, -1, 0, { 0, 4, 0 }, 0, 0, 1, 0, NULL, 0x00000000u, 0x00020001u, 0, 248, 0, 0, 0 }, /* 15462: Whetwheel */
   { 0, "Whim of Volrath", 3331, 16, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15463: Whim of Volrath */
   { 0, "Whimwader", 9716, 2, -1, 4, { 1, 4, 0 }, 6, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15464: Whimwader */
   { 0, "Whip Silk", 5191, 4, -1, 8, { 1, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_whip_silk, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15465: Whip Silk */
   { 0, "Whip-Spine Drake", 9052, 2, -1, 4, { 2, 3, 0 }, 3, 3, 1, 0, manalinkeh_card_whip_spine_drake, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15466: Whip-Spine Drake */
   { 0, "Whipgrass Entangler", 6464, 2, -1, 32, { 1, 2, 0 }, 1, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15467: Whipgrass Entangler */
-  { 0, "Whipkeeper", 5753, 2, 4, 16, { 2, 2, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15468: Whipkeeper */
+  { 0, "Whipkeeper", 5753, 2, 4, 16, { 2, 2, 0 }, 1, 1, 0, 0, manalinkeh_card_whipkeeper, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15468: Whipkeeper */
   { 0, "Whipstitched Zombie", 4915, 2, 2, 2, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_whipstitched_zombie, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15469: Whipstitched Zombie */
   { 0, "Whiptail Moloch", 8324, 2, -1, 16, { 1, 4, 0 }, 6, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15470: Whiptail Moloch */
   { 0, "Whiptail Wurm", 2874, 2, -1, 8, { 1, 6, 0 }, 8, 5, 0, 0, card_dummy, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15471: Whiptail Wurm */
@@ -30462,7 +30732,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Winter's Chill", 2159, 16, -1, 4, { 1, -1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 15513: Winter's Chill */
   { 0, "Winter's Night", 2383, 4, 16, 56, { 3, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_winters_night, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15514: Winter's Night */
   { 0, "Wintermoon Mesa", 4919, 1, -1, 1, { 0, 0, 0 }, 0, 0, 0, 0, manalinkeh_card_wintermoon_mesa, 0x00000000u, 0x00001001u, 0, 24, 0, 0, 0 }, /* 15515: Wintermoon Mesa */
-  { 0, "Wipe Clean", 6603, 16, -1, 32, { 1, 1, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 15516: Wipe Clean */
+  { 0, "Wipe Clean", 6603, 16, -1, 32, { 1, 1, 4 }, 0, 0, 0, 0, manalinkeh_card_wipe_clean, 0x00000000u, 0x00000000u, 0, 255, 0, 0, 0 }, /* 15516: Wipe Clean */
   { 0, "Wirecat", 3959, 66, -1, 0, { 0, 4, 0 }, 4, 3, 0, 0, manalinkeh_card_wirecat, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15517: Wirecat */
   { 0, "Wirefly Hive", 6997, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 241, 0, 0, 0 }, /* 15518: Wirefly Hive */
   { 0, "Wirewood Elf", 6321, 2, -1, 8, { 1, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_elvish_mystic, 0x00000000u, 0x00001000u, 0, 8, 0, 0, 0 }, /* 15519: Wirewood Elf */
@@ -30488,17 +30758,17 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Word of Blasting", 2163, 16, -1, 16, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_word_of_blasting, 0x00000000u, 0x00000000u, 0, 3, 0, 0, 0 }, /* 15539: Word of Blasting */
   { 0, "Word of Command", 289, 16, -1, 2, { 2, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 7, 0, 0, 0 }, /* 15540: Word of Command */
   { 0, "Worldgorger Dragon", 6030, 2, -1, 16, { 3, 3, 0 }, 7, 7, 0, 0, NULL, 0x000000a0u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15541: Worldgorger Dragon */
-  { 0, "Wormfang Behemoth", 6031, 2, -1, 4, { 2, 3, 0 }, 5, 5, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15542: Wormfang Behemoth */
-  { 0, "Wormfang Crab", 6032, 2, -1, 4, { 1, 3, 0 }, 3, 6, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15543: Wormfang Crab */
-  { 0, "Wormfang Drake", 6033, 2, -1, 4, { 1, 2, 0 }, 3, 4, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15544: Wormfang Drake */
-  { 0, "Wormfang Manta", 6034, 2, -1, 4, { 2, 5, 0 }, 6, 1, 0, 0, NULL, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15545: Wormfang Manta */
-  { 0, "Wormfang Newt", 6035, 2, -1, 4, { 1, 1, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15546: Wormfang Newt */
-  { 0, "Wormfang Turtle", 6036, 2, -1, 4, { 1, 2, 0 }, 2, 4, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15547: Wormfang Turtle */
+  { 0, "Wormfang Behemoth", 6031, 2, -1, 4, { 2, 3, 0 }, 5, 5, 0, 0, manalinkeh_card_wormfang_behemoth, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15542: Wormfang Behemoth */
+  { 0, "Wormfang Crab", 6032, 2, -1, 4, { 1, 3, 0 }, 3, 6, 0, 0, manalinkeh_card_wormfang_crab, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15543: Wormfang Crab */
+  { 0, "Wormfang Drake", 6033, 2, -1, 4, { 1, 2, 0 }, 3, 4, 0, 0, manalinkeh_card_wormfang_drake, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15544: Wormfang Drake */
+  { 0, "Wormfang Manta", 6034, 2, -1, 4, { 2, 5, 0 }, 6, 1, 0, 0, manalinkeh_card_wormfang_manta, 0x00000020u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15545: Wormfang Manta */
+  { 0, "Wormfang Newt", 6035, 2, -1, 4, { 1, 1, 0 }, 2, 2, 0, 0, manalinkeh_card_wormfang_newt, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15546: Wormfang Newt */
+  { 0, "Wormfang Turtle", 6036, 2, -1, 4, { 1, 2, 0 }, 2, 4, 0, 0, manalinkeh_card_wormfang_turtle, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15547: Wormfang Turtle */
   { 0, "Worms of the Earth", 390, 4, -1, 2, { 3, 2, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15548: Worms of the Earth */
   { 0, "Wormwood Dryad", 8733, 2, -1, 8, { 1, 2, 0 }, 3, 1, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 56, 0, 0, 0 }, /* 15549: Wormwood Dryad */
   { 0, "Worry Beads", 4659, 64, -1, 0, { 0, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_worry_beads, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15550: Worry Beads */
   { 0, "Worst Fears", 14006, 8, -1, 2, { 1, 7, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15551: Worst Fears */
-  { 0, "Wretched Anurid", 6332, 2, 2, 2, { 1, 1, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15552: Wretched Anurid */
+  { 0, "Wretched Anurid", 6332, 2, 2, 2, { 1, 1, 0 }, 3, 3, 0, 0, manalinkeh_card_wretched_anurid, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15552: Wretched Anurid */
   { 0, "Wretched Banquet", 10234, 8, -1, 2, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15553: Wretched Banquet */
   { 0, "Wretched Confluence", 15548, 16, -1, 2, { 2, 3, 0 }, 0, 0, 0, 0, manalinkeh_card_wretched_confluence, 0x00000000u, 0x00000000u, 0, 15, 0, 0, 0 }, /* 15554: Wretched Confluence */
   { 0, "Writ of Passage", 8327, 4, -1, 4, { 1, 0, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 17, 0, 0, 0 }, /* 15555: Writ of Passage */
@@ -30510,7 +30780,7 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Wurmskin Forger", 6841, 2, -1, 8, { 2, 5, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15561: Wurmskin Forger */
   { 0, "Yavimaya Ancients", 2384, 2, -1, 8, { 2, 3, 0 }, 2, 7, 0, 0, manalinkeh_card_yavimaya_ancients, 0x00000000u, 0x00000009u, 0, 72, 0, 0, 0 }, /* 15562: Yavimaya Ancients */
   { 0, "Yavimaya Kavu", 5195, 2, -1, 24, { 2, 2, 0 }, 16384, 16384, 0, 0, manalinkeh_card_yavimaya_kavu, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15563: Yavimaya Kavu */
-  { 0, "Yavimaya's Embrace", 5458, 4, -1, 12, { 3, 5, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15564: Yavimaya's Embrace */
+  { 0, "Yavimaya's Embrace", 5458, 4, -1, 12, { 3, 5, 0 }, 0, 0, 0, 0, manalinkeh_card_yavimaya_s_embrace, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15564: Yavimaya's Embrace */
   { 0, "Yawgmoth's Edict", 3963, 4, -1, 2, { 1, 1, 0 }, 0, 0, 0, 0, manalinkeh_card_yawgmoths_edict, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15565: Yawgmoth's Edict */
   { 0, "Yawning Fissure", 10489, 8, -1, 16, { 1, 4, 0 }, 0, 0, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 1, 0, 0, 0 }, /* 15566: Yawning Fissure */
   { 0, "Yellow Scarves Cavalry", 4321, 2, -1, 16, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_yellow_scarves_cavalry, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15567: Yellow Scarves Cavalry */
@@ -30549,14 +30819,14 @@ card_data_t global_cards_data[SHANDALAR_CARD_DATA_COUNT] = {
   { 0, "Zodiac Rabbit", 4356, 2, -1, 8, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000004u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15600: Zodiac Rabbit */
   { 0, "Zodiac Rat", 4297, 2, 7, 2, { 1, 0, 0 }, 1, 1, 0, 0, card_dummy, 0x00000001u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15601: Zodiac Rat */
   { 0, "Zodiac Snake", 4298, 2, -1, 2, { 1, 2, 0 }, 2, 2, 0, 0, card_dummy, 0x00000001u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15602: Zodiac Snake */
-  { 0, "Zombie Assassin", 5758, 2, 2, 2, { 1, 4, 0 }, 3, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15603: Zombie Assassin */
+  { 0, "Zombie Assassin", 5758, 2, 2, 2, { 1, 4, 0 }, 3, 2, 0, 0, manalinkeh_card_zombie_assassin, 0x00000000u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15603: Zombie Assassin */
   { 0, "Zombie Boa", 5459, 2, 2, 2, { 1, 4, 0 }, 3, 3, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 24, 0, 0, 0 }, /* 15604: Zombie Boa */
   { 0, "Zombie Brute", 6471, 2, 2, 2, { 1, 6, 0 }, 5, 4, 0, 0, manalinkeh_card_aven_warhawk, 0x00000080u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15605: Zombie Brute */
-  { 0, "Zombie Cannibal", 5759, 2, 2, 2, { 1, 0, 0 }, 1, 1, 0, 0, NULL, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15606: Zombie Cannibal */
+  { 0, "Zombie Cannibal", 5759, 2, 2, 2, { 1, 0, 0 }, 1, 1, 0, 0, manalinkeh_card_zombie_cannibal, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15606: Zombie Cannibal */
   { 0, "Zombie Horror", 18862, 2, -1, 2, { 0, 0, 0 }, 16384, 16384, 0, 0, manalinkeh_card_horror_token, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15607: Zombie Horror */
   { 0, "Zombie Mob", 2668, 2, 2, 2, { 2, 2, 0 }, 2, 0, 0, 0, manalinkeh_card_zombie_mob, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15608: Zombie Mob */
   { 0, "Zombie Musher", 8472, 2, 2, 2, { 1, 3, 0 }, 2, 3, 0, 0, manalinkeh_card_zombie_musher, 0x00000200u, 0x00000001u, 0, 248, 0, 0, 0 }, /* 15609: Zombie Musher */
-  { 0, "Zombie Trailblazer", 5899, 2, 2, 2, { 3, 0, 0 }, 2, 2, 0, 0, NULL, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15610: Zombie Trailblazer */
+  { 0, "Zombie Trailblazer", 5899, 2, 2, 2, { 3, 0, 0 }, 2, 2, 0, 0, manalinkeh_card_zombie_trailblazer, 0x00000000u, 0x00000001u, 0, 249, 0, 0, 0 }, /* 15610: Zombie Trailblazer */
   { 0, "Zulaport Cutthroat", 15492, 2, -1, 2, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_zulaport_cutthroat, 0x00000000u, 0x00000000u, 0, 9, 0, 0, 0 }, /* 15611: Zulaport Cutthroat */
   { 0, "Zuo Ci, the Mocking Sage", 4359, 2, 14, 8, { 2, 1, 0 }, 1, 2, 0, 0, manalinkeh_card_zuo_ci_the_mocking_sage, 0x00000000u, 0x00000000u, 0, 8, 0, 0, 0 }, /* 15612: Zuo Ci, the Mocking Sage */
   { 0, "Zuran Enchanter", 2167, 2, -1, 4, { 1, 1, 0 }, 1, 1, 0, 0, manalinkeh_card_zuran_enchanter, 0x00000000u, 0x00000001u, 0, 17, 0, 0, 0 }, /* 15613: Zuran Enchanter */

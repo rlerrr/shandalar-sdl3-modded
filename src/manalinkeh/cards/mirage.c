@@ -1,5 +1,21 @@
 #include "manalink.h"
 
+static int mangara_equity_damage(int player, int card, event_t event){
+ card_instance_t *instance = get_card_instance(player, card);
+ if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) ){
+  if( event == EVENT_TRIGGER ){ event_result |= RESOLVE_TRIGGER_MANDATORY; }
+  if( event == EVENT_RESOLVE_TRIGGER ){
+   int p = instance->targets[0].player, c = instance->targets[0].card;
+   if( in_play(p, c) && get_card_instance(p, c)->timestamp == instance->targets[1].card ){
+    damage_creature(p, c, instance->targets[1].player, player, card);
+   }
+   kill_card(player, card, KILL_EXILE);
+  }
+ }
+ return 0;
+}
+
+
 // ----- GENERAL FUNCTIONS ----
 
 static int check_unattach_from_phasing(int player, int card, int mode){
@@ -3029,6 +3045,48 @@ int card_jolt(int player, int card, event_t event){
 		ai_modifier_twiddle(player, card, 0);
 
 	return rval;
+}
+
+int card_mangara_s_equity(int player, int card, event_t event){
+	/* CARD_ID_MANGARAS_EQUITY	2535
+	Mangara's Equity	{1}{W}{W}
+	Enchantment
+	As this enchantment enters, choose black or red.
+	At the beginning of your upkeep, sacrifice this enchantment unless you pay {1}{W}.
+	Whenever a creature of the chosen color deals damage to you or a white creature you control, this enchantment deals that much damage to that creature. */
+
+ card_instance_t *instance = get_card_instance(player, card);
+ if( event == EVENT_RESOLVE_SPELL ){
+  int chosen = do_dialog(player, player, card, -1, -1, " Black\n Red", 0);
+  instance->targets[16].player = get_sleighted_color_test(player, card, chosen == 0 ? COLOR_TEST_BLACK : COLOR_TEST_RED);
+ }
+ upkeep_trigger_ability(player, card, event, player);
+ if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
+  if( !has_mana_multi(player, MANACOST_XW(1, 1))
+    || do_dialog(player, player, card, -1, -1, " Pay 1W\n Sacrifice", 0) != 0 ){
+   kill_card(player, card, KILL_SACRIFICE);
+  } else{
+   charge_mana_multi(player, MANACOST_XW(1, 1));
+   if( spell_fizzled == 1 ){ kill_card(player, card, KILL_SACRIFICE); }
+  }
+ }
+ if( event == EVENT_DEAL_DAMAGE && in_play(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+  card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
+  if( damage->internal_card_id == damage_card && damage->info_slot > 0
+    && (damage->targets[3].player & TYPE_CREATURE) && (damage->initial_color & instance->targets[16].player)
+    && damage->damage_target_player == player
+    && (damage->damage_target_card == -1 || (in_play(player, damage->damage_target_card)
+      && is_what(player, damage->damage_target_card, TYPE_CREATURE)
+      && (get_color(player, damage->damage_target_card) & get_sleighted_color_test(player, card, COLOR_TEST_WHITE)))) ){
+   int legacy = create_legacy_effect(player, card, mangara_equity_damage);
+   card_instance_t *effect = get_card_instance(player, legacy);
+   effect->targets[0].player = damage->damage_source_player;
+   effect->targets[0].card = damage->damage_source_card;
+   effect->targets[1].player = damage->info_slot;
+   effect->targets[1].card = get_card_instance(damage->damage_source_player, damage->damage_source_card)->timestamp;
+  }
+ }
+ return global_enchantment(player, card, event);
 }
 
 int card_wood2(int player, int card, event_t event){

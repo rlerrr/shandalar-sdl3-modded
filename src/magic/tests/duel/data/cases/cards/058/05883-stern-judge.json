@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "card": "Stern Judge",
+  "csvid": 5883,
+  "cases": [
+    {
+      "name": "SternJudge_CountSwampsEachPlayer",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Stern Judge",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "own0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Badlands",
+          "ref": "own1",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "enemy0",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "enemy1",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Underground Sea",
+          "ref": "enemy2",
+          "player": 1,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 18
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 17
+        },
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SternJudge_NoSwamps",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Stern Judge",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 20
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 20
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SternJudge_Sick",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Stern Judge",
+          "ref": "source",
+          "player": 0,
+          "zone": "battlefield",
+          "state": [
+            "sick"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    },
+    {
+      "name": "SternJudge_CountSwampsEachPlayer__OtherController",
+      "fixture": "empty_main",
+      "setup": [
+        {
+          "name": "Stern Judge",
+          "ref": "source",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "own0",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Badlands",
+          "ref": "own1",
+          "player": 1,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "enemy0",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Swamp",
+          "ref": "enemy1",
+          "player": 0,
+          "zone": "battlefield"
+        },
+        {
+          "name": "Underground Sea",
+          "ref": "enemy2",
+          "player": 0,
+          "zone": "battlefield"
+        }
+      ],
+      "steps": [
+        {
+          "op": "turn",
+          "player": 1,
+          "value": 0
+        },
+        {
+          "op": "present_ai_dialogs",
+          "value": 1
+        },
+        {
+          "op": "activate",
+          "ref": "source",
+          "value": 1
+        },
+        {
+          "op": "assert_card",
+          "ref": "source",
+          "property": "tapped",
+          "value": 1
+        },
+        {
+          "op": "resolve"
+        },
+        {
+          "op": "assert_life",
+          "player": 1,
+          "value": 18
+        },
+        {
+          "op": "assert_life",
+          "player": 0,
+          "value": 17
+        },
+        {
+          "op": "can_activate",
+          "ref": "source",
+          "value": 0
+        },
+        {
+          "op": "assert_choices_consumed"
+        }
+      ],
+      "seed": 123
+    }
+  ]
+}

@@ -1,4 +1,52 @@
 #include "manalink.h"
+
+static void infectious_rage_attach(int source_player, int source_card, int p, int c){
+ card_instance_t *effect = get_card_instance(source_player, source_card), *entry = get_card_instance(p, c);
+ entry->damage_target_player = entry->targets[0].player = effect->targets[15].player;
+ entry->damage_target_card = entry->targets[0].card = effect->targets[15].card;
+ entry->number_of_targets = 1;
+ set_special_flags3(p, c, SF3_IN_PLAY_DIRECTLY);
+ set_special_flags(p, c, SF_TARGETS_ALREADY_SET);
+}
+
+
+static int serene_sunset_effect(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	card_instance_t *damage = combat_damage_being_prevented(event);
+	if( damage && damage->damage_source_player == instance->damage_target_player && damage->damage_source_card == instance->damage_target_card ){
+		damage->info_slot = 0;
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_EXILE); }
+	return 0;
+}
+
+
+static int trained_pronghorn_prevent_damage(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	card_instance_t *damage = damage_being_prevented(event);
+	if( damage && damage->damage_target_player == instance->damage_target_player
+		&& damage->damage_target_card == instance->damage_target_card ){
+		prevent_damage(affected_card_controller, affected_card, -1);
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_REMOVE); }
+	return 0;
+}
+
+static const char* venomous_vines_target(int who_chooses, int player, int card, int source_player, int source_card){
+	return is_enchanted(player, card) ? NULL : "Select an enchanted permanent.";
+}
+
+
+static int mirror_wall_attack_until_eot(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_ABILITIES && affect_me(instance->damage_target_player, instance->damage_target_card)
+		&& in_play(instance->damage_target_player, instance->damage_target_card) ){
+		add_status(instance->damage_target_player, instance->damage_target_card, STATUS_WALL_CAN_ATTACK);
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_REMOVE); }
+	return 0;
+}
+
 #include "magic/src/duel_host.h"
 
 // Functions
@@ -141,6 +189,41 @@ int card_arcane_teachings(int player, int card, event_t event){
 	return card_hermetic_study(player, card, event);
 }
 
+int card_aven_fogbringer(int player, int card, event_t event){
+	/* CARD_ID_AVEN_FOGBRINGER	5905
+	Aven Fogbringer	{3}{U}
+	Creature — Bird Wizard
+	Flying
+	When this creature enters, return target land to its owner's hand. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_LAND);
+		card_instance_t *instance = get_card_instance(player, card);
+		instance->number_of_targets = 0;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_LAND") ){ bounce_permanent(instance->targets[0].player, instance->targets[0].card); }
+		instance->number_of_targets = 0;
+	}
+	return 0;
+}
+
+int card_aven_warcraft(int player, int card, event_t event){
+	/* CARD_ID_AVEN_WARCRAFT	5906
+	Aven Warcraft	{2}{W}
+	Instant
+	Creatures you control get +0/+2 until end of turn.
+	Threshold — If there are seven or more cards in your graveyard, choose a color. Creatures you control also gain protection from the chosen color until end of turn. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		int protection = has_threshold(player) ? select_a_protection(player) : 0;
+		pump_subtype_until_eot(player, card, player, -1, 0, 2, protection, 0);
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
+}
+
 int card_balthor_the_defiled(int player, int card, event_t event){
 	/* CARD_ID_BALTHOR_THE_DEFILED	5907
 	Balthor the Defiled	|2|B|B
@@ -272,6 +355,18 @@ int card_battlefield_scrounger(int player, int card, event_t event){
 		pump_until_eot(instance->parent_controller, instance->parent_card, instance->parent_controller, instance->parent_card, 3, 3);
 	}
 
+	return 0;
+}
+
+int card_battlewise_aven(int player, int card, event_t event){
+	/* CARD_ID_BATTLEWISE_AVEN	5911
+	Battlewise Aven	{3}{W}
+	Creature — Bird Soldier
+	Flying
+	Threshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and has first strike. */
+	if( !in_play(player, card) || is_humiliated(player, card, AL_STATIC) ){ return 0; }
+
+	if( has_threshold(player) ){ modify_pt_and_abilities(player, card, event, 1, 1, KEYWORD_FIRST_STRIKE); }
 	return 0;
 }
 
@@ -488,6 +583,34 @@ int card_cabal_therapy(int player, int card, event_t event){
 		}
 	}
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
+}
+
+int card_cabal_trainee(int player, int card, event_t event){
+	/* CARD_ID_CABAL_TRAINEE	5920
+	Cabal Trainee	{B}
+	Creature — Human Minion
+	Sacrifice this creature: Target creature gets -2/-0 until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, -2, 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME, MANACOST0, 0, &td, "TARGET_CREATURE");
+}
+
+int card_centaur_rootcaster(int player, int card, event_t event){
+	/* CARD_ID_CENTAUR_ROOTCASTER	5923
+	Centaur Rootcaster	{3}{G}
+	Creature — Centaur Druid
+	Whenever this creature deals combat damage to a player, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle. */
+
+	if( damage_dealt_by_me(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER | DDBM_TRIGGER_OPTIONAL) ){
+		tutor_basic_land(player, 1, 1);
+	}
+	return 0;
 }
 
 int card_cephalid_constable(int player, int card, event_t event){
@@ -719,6 +842,24 @@ int card_dwarven_driller(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_LAND");
 }
 
+int card_earsplitting_rats(int player, int card, event_t event){
+	/* CARD_ID_EARSPLITTING_RATS	5934
+	Earsplitting Rats	{3}{B}
+	Creature — Rat
+	When this creature enters, each player discards a card.
+	Discard a card: Regenerate this creature. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		APNAP(p, { discard(p, 0, player); };);
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		regenerate_or_shield(player, instance->parent_card, instance->parent_controller, instance->parent_card);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD | GAA_REGENERATION, MANACOST0, 0, NULL, NULL);
+}
+
 int card_elephant_guide(int player, int card, event_t event)
 {
   /* Elephant Guide	|2|G
@@ -731,6 +872,27 @@ int card_elephant_guide(int player, int card, event_t event)
 	generate_token_by_id(player, card, CARD_ID_ELEPHANT);
 
   return generic_aura(player, card, event, player, 3, 3, 0, 0, 0, 0, 0);
+}
+
+int card_ember_shot(int player, int card, event_t event){
+	/* CARD_ID_EMBER_SHOT	5936
+	Ember Shot	{6}{R}
+	Instant
+	Ember Shot deals 3 damage to any target.
+	Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			damage_target0(player, card, 3);
+			draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
 }
 
 int card_envelop(int player, int card, event_t event){
@@ -779,6 +941,17 @@ int card_epic_struggle(int player, int card, event_t event){
 // filth --> vanilla
 
 // elemental card --> rhino token
+
+int card_exoskeletal_armor(int player, int card, event_t event){
+	/* CARD_ID_EXOSKELETAL_ARMOR	5939
+	Exoskeletal Armor	{1}{G}
+	Enchantment — Aura
+	Enchant creature
+	Enchanted creature gets +X/+X, where X is the number of creature cards in all graveyards. */
+
+	int amount = count_graveyard_by_type(player, TYPE_CREATURE) + count_graveyard_by_type(1-player, TYPE_CREATURE);
+	return generic_aura(player, card, event, player, amount, amount, 0, 0, 0, 0, 0);
+}
 
 int card_firecat_blitz(int player, int card, event_t event){
 	/* CARD_ID_FIRECAT_BLITZ	5941
@@ -1011,6 +1184,34 @@ int card_forcemage_advocate(int player, int card, event_t event){
 	return 0;
 }
 
+int card_funeral_pyre(int player, int card, event_t event){
+	/* CARD_ID_FUNERAL_PYRE	5947
+	Funeral Pyre	{W}
+	Instant
+	Exile target card from a graveyard. Its owner creates a 1/1 white Spirit creature token with flying. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	test_definition_t test;
+	new_default_test_definition(&test, TYPE_ANY, "Select target card to exile.");
+	if( event == EVENT_RESOLVE_SPELL ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int owner = instance->targets[0].player;
+		int selected = validate_target_from_grave_source(player, card, owner, 1);
+		if( selected >= 0 ){
+			rfg_card_from_grave(owner, selected);
+			token_generation_t token;
+			default_token_definition(player, card, CARD_ID_SPIRIT, &token);
+			token.t_player = owner;
+			token.pow = token.tou = 1;
+			token.color_forced = COLOR_TEST_WHITE;
+			token.key_plus = KEYWORD_FLYING;
+			generate_token(&token);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_GRAVE_RECYCLER_BOTH_GRAVES, NULL, NULL, 1, &test);
+}
+
 int card_genesis(int player, int card, event_t event){
 	/* CARD_ID_GENESIS	5948
 	Genesis	|4|G
@@ -1065,6 +1266,26 @@ int card_golden_wish(int player, int card, event_t event){
 	 * You may choose an artifact or enchantment card you own from outside the game, reveal that card, and put it into your hand. Exile ~. */
 
 	return generic_wish(player, card, event, TYPE_ARTIFACT | TYPE_ENCHANTMENT, CARD_ID_MOAT );
+}
+
+int card_goretusk_firebeast(int player, int card, event_t event){
+	/* CARD_ID_GORETUSK_FIREBEAST	5952
+	Goretusk Firebeast	{5}{R}
+	Creature — Elemental Boar Beast
+	When this creature enters, it deals 4 damage to target player or planeswalker. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
+		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_PLAYER_OR_PLANESWALKER") ){
+			damage_target0(player, card, 4);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
 }
 
 int card_grip_of_amnesia(int player, int card, event_t event){
@@ -1157,6 +1378,27 @@ int card_hapless_researcher(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL);
 }
 
+int card_harvester_druid(int player, int card, event_t event){
+	/* CARD_ID_HARVESTER_DRUID	5958
+	Harvester Druid	{1}{G}
+	Creature — Human Druid
+	{T}: Add one mana of any color that a land you control could produce. */
+
+	int colors = 0;
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE || event == EVENT_COUNT_MANA ){
+		for( int c = 0; c < active_cards_count[player]; ++c ){
+			if( in_play(player, c) && is_what(player, c, TYPE_LAND) ){
+				colors |= get_colors_of_mana_land_could_produce_ignoring_costs(player, c) & COLOR_TEST_ANY_COLORED;
+			}
+		}
+		if( colors == 0 ){
+			if( event == EVENT_COUNT_MANA ){ return 0; }
+			if( event == EVENT_ACTIVATE ){ produce_mana_tapped(player, card, COLOR_COLORLESS, 0); return 0; }
+		}
+	}
+	return mana_producing_creature_all_one_color(player, card, event, 24, colors, colors ? 1 : 0);
+}
+
 int card_hunting_grounds(int player, int card, event_t event){
 	/* CARD_ID_HUNTING_GROUNDS	5959
 	Hunting Grounds	|G|W
@@ -1174,6 +1416,37 @@ int card_hunting_grounds(int player, int card, event_t event){
 	}
 
 	return global_enchantment(player, card, event);
+}
+
+int card_infectious_rage(int player, int card, event_t event){
+	/* CARD_ID_INFECTIOUS_RAGE	5960
+	Infectious Rage	{1}{R}
+	Enchantment — Aura
+	Enchant creature
+	Enchanted creature gets +2/-1.
+	When enchanted creature dies, choose a creature at random this Aura can enchant. Return this card to the battlefield attached to that creature. */
+
+ if( attached_creature_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+  int owner, index;
+  if( find_in_owners_graveyard(player, card, &owner, &index) ){
+   target_definition_t td;
+   default_target_definition(player, card, &td, TYPE_CREATURE);
+   td.flags |= TARGET_FLAG_IGNORE_SHROUD | TARGET_FLAG_FROM_AURA;
+   target_t eligible[302]; int count = 0;
+   for( int p = 0; p < 2; ++p ){
+    for( int c = 0; c < active_cards_count[p]; ++c ){
+     if( in_play(p, c) && would_validate_arbitrary_target(&td, p, c) ){
+      eligible[count].player = p; eligible[count++].card = c;
+     }
+    }
+   }
+   if( count ){
+    get_card_instance(player, card)->targets[15] = eligible[internal_rand(count)];
+    reanimate_permanent_with_function(player, card, owner, index, REANIMATE_DEFAULT, infectious_rage_attach);
+   }
+  }
+ }
+ return generic_aura(player, card, event, player, 2, -1, 0, 0, 0, 0, 0);
 }
 
 int card_jeska_warrior_adept(int player, int card, event_t event)
@@ -1322,6 +1595,23 @@ int card_krosan_verge(int player, int card, event_t event)
 	return mana_producer(player, card, event);
 }
 
+int card_krosan_wayfarer(int player, int card, event_t event){
+	/* CARD_ID_KROSAN_WAYFARER	5965
+	Krosan Wayfarer	{G}
+	Creature — Human Druid
+	Sacrifice this creature: You may put a land card from your hand onto the battlefield. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_LAND, "Select a land to put onto the battlefield.");
+		test.zone = TARGET_ZONE_HAND;
+		if( check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &test) ){
+			new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_VALUE, &test);
+		}
+	}
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL);
+}
+
 int card_lava_dart(int player, int card, event_t event){
 	/* Lava Dart	|R	0x20090c1
 	 * Instant
@@ -1370,6 +1660,46 @@ int card_lava_dart(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
 }
 
+int card_lead_astray(int player, int card, event_t event){
+	/* CARD_ID_LEAD_ASTRAY	5968
+	Lead Astray	{1}{W}
+	Instant
+	Tap up to two target creatures. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.allow_cancel = 3; /* Done selects zero, one, or two targets. */
+	if( event == EVENT_RESOLVE_SPELL ){
+		card_instance_t *instance = get_card_instance(player, card);
+		for( int i = 0; i < instance->number_of_targets; ++i ){
+			if( validate_target(player, card, &td, i) ){
+				tap_card(instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_OPTIONAL_TARGET, &td, "TARGET_CREATURE", 2, NULL);
+}
+
+int card_liberated_dwarf(int player, int card, event_t event){
+	/* CARD_ID_LIBERATED_DWARF	5969
+	Liberated Dwarf	{R}
+	Creature — Dwarf
+	{R}, Sacrifice this creature: Target green creature gets +1/+0 and gains first strike until end of turn. */
+
+	if( !IS_GAA_EVENT(event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_color = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+	td.preferred_controller = player;
+	if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		pump_ability_until_eot(player, instance->parent_card, instance->targets[0].player, instance->targets[0].card, 1, 0, KEYWORD_FIRST_STRIKE, 0);
+	}
+	return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME | GAA_CAN_TARGET, MANACOST_R(1), 0, &td, "TARGET_CREATURE");
+}
+
 int card_living_wish(int player, int card, event_t event){
 	/* CARD_ID_LIVING_WISH	5971
 	Living Wish	|1|G
@@ -1377,6 +1707,36 @@ int card_living_wish(int player, int card, event_t event){
 	You may choose a creature or land card you own from outside the game, reveal that card, and put it into your hand. Exile ~. */
 
 	return generic_wish(player, card, event, TYPE_CREATURE | TYPE_LAND, CARD_ID_GAEAS_CRADLE);
+}
+
+int card_masked_gorgon(int player, int card, event_t event){
+	/* CARD_ID_MASKED_GORGON	5973
+	Masked Gorgon	{4}{B}
+	Creature — Gorgon
+	Green creatures and white creatures have protection from Gorgons.
+	Threshold — This creature has protection from green and from white as long as there are seven or more cards in your graveyard. */
+
+	if( in_play(player, card) && !is_humiliated(player, card, AL_STATIC) ){
+		int colors = get_sleighted_color_test(player, card, COLOR_TEST_GREEN | COLOR_TEST_WHITE);
+		if( affected_card >= 0 && is_what(affected_card_controller, affected_card, TYPE_CREATURE)
+			&& (get_color(affected_card_controller, affected_card) & colors) ){
+			if( event == EVENT_ABILITIES ){ special_abilities2(affected_card_controller, affected_card, event, SP_KEYWORD2_GRANTED_PROT_MISC); }
+			if( event == EVENT_PROT_MISC ){
+				int p = -1, c = -1;
+				/* IPF_QUERY and IPF_ATTACH_AURA share the legacy value 6.
+				 * A real attachment still needs a Gorgon source. */
+				if( BYTE3(event_result) == IPF_QUERY && attacking_card < 0 ){ event_result |= 1; }
+				else{
+					get_protection_source(0, &p, &c);
+					if( p >= 0 && c >= 0 && has_subtype(p, c, SUBTYPE_GORGON) ){ event_result |= 1; }
+				}
+			}
+		}
+		if( has_threshold(player) && event == EVENT_ABILITIES && affect_me(player, card) ){
+			event_result |= get_sleighted_protection(player, card, KEYWORD_PROT_GREEN | KEYWORD_PROT_WHITE);
+		}
+	}
+	return 0;
 }
 
 int card_mental_note(int player, int card, event_t event){
@@ -1410,6 +1770,20 @@ int card_miraris_wake(int player, int card, event_t event){
 	}
 
 	return global_enchantment(player, card, event);
+}
+
+int card_mirror_wall(int player, int card, event_t event){
+	/* CARD_ID_MIRROR_WALL	5976
+	Mirror Wall	{3}{U}
+	Creature — Wall
+	Defender (This creature can't attack.)
+	{W}: This creature can attack this turn as though it didn't have defender. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		create_targetted_legacy_effect(player, instance->parent_card, &mirror_wall_attack_until_eot, instance->parent_controller, instance->parent_card);
+	}
+	return generic_activated_ability(player, card, event, 0, MANACOST_W(1), 0, NULL, NULL);
 }
 
 int card_mist_of_stagnation(int player, int card, event_t event){
@@ -1535,6 +1909,27 @@ int card_nantuko_monastery(int player, int card, event_t event){
 
 int card_nantuko_monastery_animated(int player, int card, event_t event){
 	return manland_animated(player, card, event, MANACOST_GW(1, 1));
+}
+
+int card_nantuko_tracer(int player, int card, event_t event){
+	/* CARD_ID_NANTUKO_TRACER	5981
+	Nantuko Tracer	{1}{G}
+	Creature — Insect Druid
+	When this creature enters, you may put target card from a graveyard on the bottom of its owner's library. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+	if( event == EVENT_ETB_ABILITY ){
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_ANY, "Select target card to put on the bottom of its owner's library.");
+		if( select_target_from_either_grave(player, card, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, AI_MAX_VALUE, &test, 0, 1) >= 0 ){
+			card_instance_t *instance = get_card_instance(player, card);
+			int owner = instance->targets[0].player;
+			int selected = validate_target_from_grave_source(player, card, owner, 1);
+			if( selected >= 0 ){ from_graveyard_to_deck(owner, selected, 2); }
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
 }
 
 int card_nomad_mythmaker(int player, int card, event_t event){
@@ -1731,6 +2126,26 @@ int prismatic_strands_legacy(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_planar_chaos(int player, int card, event_t event){
+	/* CARD_ID_PLANAR_CHAOS	5990
+	Planar Chaos	{2}{R}
+	Enchantment
+	At the beginning of your upkeep, flip a coin. If you lose the flip, sacrifice this enchantment.
+	Whenever a player casts a spell, that player flips a coin. If they lose the flip, counter that spell. */
+
+ if( upkeep_trigger(player, card, event) && !flip_a_coin(player, card) ){ kill_card(player, card, KILL_SACRIFICE); }
+ test_definition_t test;
+ default_test_definition(&test, TYPE_LAND);
+ test.type_flag = DOESNT_MATCH;
+ if( new_specific_spell_played(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY, &test) ){
+  int p = trigger_cause_controller, c = trigger_cause;
+  if( !flip_a_coin(p, card) && get_card_instance(p, c)->internal_card_id >= 0 ){
+   real_counter_a_spell(player, card, p, c);
+  }
+ }
+ return global_enchantment(player, card, event);
 }
 
 int card_prismatic_strands(int player, int card, event_t event){
@@ -1988,6 +2403,33 @@ int card_scalpelexis(int player, int card, event_t event){
 	return 0;
 }
 
+int card_serene_sunset(int player, int card, event_t event){
+	/* CARD_ID_SERENE_SUNSET	6000
+	Serene Sunset	{X}{G}
+	Instant
+	Prevent all combat damage X target creatures would deal this turn. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_CAN_CAST ){ return 1; }
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
+		int amount = instance->info_slot;
+		if( spell_fizzled != 1 && amount > 0 && pick_up_to_n_targets(&td, "TARGET_CREATURE", amount) != amount ){ spell_fizzled = 1; }
+	}
+	if( event == EVENT_RESOLVE_SPELL ){
+		for( int i = 0; i < instance->number_of_targets; ++i ){
+			if( validate_target(player, card, &td, i) ){
+				create_targetted_legacy_effect(player, card, serene_sunset_effect, instance->targets[i].player, instance->targets[i].card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return 0;
+}
+
 int card_silver_seraph(int player, int card, event_t event){
 	/* CARD_ID_SILVER_SERAPH	6003
 	Silver Seraph	|5|W|W|W
@@ -2163,6 +2605,20 @@ int card_soulcatchers_aerie(int player, int card, event_t event){
 	return global_enchantment(player, card, event);
 }
 
+int card_spellgorger_barbarian(int player, int card, event_t event){
+	/* CARD_ID_SPELLGORGER_BARBARIAN	6007
+	Spellgorger Barbarian	{3}{R}
+	Creature — Human Nightmare Barbarian
+	When this creature enters, discard a card at random.
+	When this creature leaves the battlefield, draw a card. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){ discard(player, DISC_RANDOM, player); }
+	leaves_play(player, card, event, 1, 1);
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){ draw_cards(player, 1); }
+	return 0;
+}
+
 int card_spirit_cairn(int player, int card, event_t event)
 {
 	/* Spirit Cairn	|2|W
@@ -2269,6 +2725,30 @@ int card_stitch_together(int player, int card, event_t event){
 	return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &this_test);
 }
 
+int card_sudden_strength(int player, int card, event_t event){
+	/* CARD_ID_SUDDEN_STRENGTH	6012
+	Sudden Strength	{3}{G}
+	Instant
+	Target creature gets +3/+3 until end of turn.
+	Draw a card. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 3, 3);
+			draw_cards(player, 1);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+}
+
 int card_sutured_ghoul(int player, int card, event_t event){
 	/* Sutured Ghoul	|4|B|B|B
 	 * Creature - Zombie 100/100
@@ -2315,6 +2795,48 @@ int card_sutured_ghoul(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+int card_swelter(int player, int card, event_t event){
+	/* CARD_ID_SWELTER	6014
+	Swelter	{3}{R}
+	Sorcery
+	Swelter deals 2 damage to each of two target creatures. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		for( int i = 0; i < instance->number_of_targets; ++i ){
+			if( validate_target(player, card, &td, i) ){
+				damage_creature(instance->targets[i].player, instance->targets[i].card, 2, player, card);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 2, NULL);
+}
+
+int card_swirling_sandstorm(int player, int card, event_t event){
+	/* CARD_ID_SWIRLING_SANDSTORM	6015
+	Swirling Sandstorm	{3}{R}
+	Sorcery
+	Threshold — Swirling Sandstorm deals 5 damage to each creature without flying if there are seven or more cards in your graveyard. */
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( has_threshold(player) ){
+			test_definition_t test;
+			default_test_definition(&test, TYPE_CREATURE);
+			test.keyword = KEYWORD_FLYING;
+			test.keyword_flag = DOESNT_MATCH;
+			new_damage_all(player, card, ANYBODY, 5, NDA_ALL_CREATURES, &test);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return basic_spell(player, card, event);
 }
 
 int card_sylvan_safekeeper(int player, int card, event_t event){
@@ -2391,6 +2913,85 @@ int card_thriss_nantuko_primus(int player, int card, event_t event){
 
 // valor --> vanilla
 
+int card_toxic_stench(int player, int card, event_t event){
+	/* CARD_ID_TOXIC_STENCH	6019
+	Toxic Stench	{1}{B}
+	Instant
+	Target nonblack creature gets -1/-1 until end of turn.
+	Threshold â€” If there are seven or more cards in your graveyard, instead destroy that creature. It can't be regenerated. */
+
+	if( ! IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			if( has_threshold(player) ){
+				kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
+			} else {
+				pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -1, -1);
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td, "Select target nonblack creature.", 1, NULL);
+}
+
+int card_trained_pronghorn(int player, int card, event_t event){
+	/* CARD_ID_TRAINED_PRONGHORN	6020
+	Trained Pronghorn	{1}{W}
+	Creature — Antelope
+	Discard a card: Prevent all damage that would be dealt to this creature this turn. */
+
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		create_targetted_legacy_effect(player, instance->parent_card, &trained_pronghorn_prevent_damage, instance->parent_controller, instance->parent_card);
+	}
+	return generic_activated_ability(player, card, event, GAA_DISCARD, MANACOST0, 0, NULL, NULL);
+}
+
+int card_treacherous_werewolf(int player, int card, event_t event){
+	/* CARD_ID_TREACHEROUS_WEREWOLF	6022
+	Treacherous Werewolf	{2}{B}
+	Creature — Werewolf Minion
+	Threshold — As long as there are seven or more cards in your graveyard, this creature gets +2/+2 and has "When this creature dies, you lose 4 life." */
+
+	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && in_play(player, card) && has_threshold(player) && !is_humiliated(player, card, AL_STATIC) ){
+		modify_pt_and_abilities(player, card, event, 2, 2, 0);
+	}
+	/* The ability must exist immediately before death, before this card itself
+	 * increases the graveyard count. Once triggered, it survives losing threshold. */
+	if( (event != EVENT_GRAVEYARD_FROM_PLAY || !affect_me(player, card) || has_threshold(player))
+		&& this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		lose_life(player, 4);
+	}
+	return 0;
+}
+
+int card_venomous_vines(int player, int card, event_t event){
+	/* CARD_ID_VENOMOUS_VINES	6026
+	Venomous Vines	{2}{G}{G}
+	Sorcery
+	Destroy target enchanted permanent. */
+
+	if( !IS_GS_EVENT(player, card, event) ){ return 0; }
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_PERMANENT);
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(venomous_vines_target);
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PERMANENT", 1, NULL);
+}
+
 int card_vigilant_sentry(int player, int card, event_t event){
 	/* CARD_ID_VIGILANT_SENTRY	6027
 	Vigilant Sentry	|1|W|W
@@ -2423,3 +3024,141 @@ int card_vigilant_sentry(int player, int card, event_t event){
 	return 0;
 }
 
+int card_wormfang_behemoth(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_BEHEMOTH	6031
+	Wormfang Behemoth	{3}{U}{U}
+	Creature — Nightmare Fish Beast
+	When this creature enters, exile all cards from your hand.
+	When this creature leaves the battlefield, return the exiled cards to their owner's hand. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		for( int c = active_cards_count[player]-1; c >= 0; --c ){
+			if( in_hand(player, c) ){
+				int legacy, index;
+				exiledby_remember(player, card, player, get_original_internal_card_id(player, c), &legacy, &index);
+				rfg_card_in_hand(player, c);
+			}
+		}
+	}
+	leaves_play(player, card, event, 1, 0);
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){ return_cards_exiled_by_me_to_hand(player, card); }
+	return 0;
+}
+
+int card_wormfang_crab(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_CRAB	6032
+	Wormfang Crab	{3}{U}
+	Creature — Nightmare Crab
+	This creature can't be blocked.
+	When this creature enters, an opponent chooses a permanent you control other than this creature and exiles it.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	unblockable(player, card, event);
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		base_target_definition(player, card, &td, TYPE_PERMANENT);
+		td.allowed_controller = td.preferred_controller = player;
+		td.who_chooses = 1-player;
+		td.illegal_abilities = 0;
+		td.special = TARGET_SPECIAL_NOT_ME;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_PERMANENT") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
+}
+
+int card_wormfang_drake(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_DRAKE	6033
+	Wormfang Drake	{2}{U}
+	Creature — Nightmare Drake
+	Flying
+	When this creature enters, sacrifice it unless you exile a creature you control other than this creature.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		base_target_definition(player, card, &td, TYPE_CREATURE);
+		td.allowed_controller = td.preferred_controller = player;
+		td.illegal_abilities = 0;
+		td.special = TARGET_SPECIAL_NOT_ME;
+		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		else{ kill_card(player, card, KILL_SACRIFICE); }
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
+}
+
+int card_wormfang_manta(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_MANTA	6034
+	Wormfang Manta	{5}{U}{U}
+	Creature — Nightmare Fish Beast
+	Flying
+	When this creature enters, you skip your next turn.
+	When this creature leaves the battlefield, you take an extra turn after this one. */
+
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){ skip_next_turn(player, card, player); }
+	leaves_play(player, card, event, 1, 0);
+	if( event == EVENT_LEAVES_PLAY_ABILITY ){ time_walk_effect(player, card); }
+	return 0;
+}
+
+int card_wormfang_newt(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_NEWT	6035
+	Wormfang Newt	{1}{U}
+	Creature — Nightmare Salamander Beast
+	When this creature enters, exile a land you control.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		base_target_definition(player, card, &td, TYPE_LAND);
+		td.allowed_controller = td.preferred_controller = player;
+		td.illegal_abilities = 0;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_LAND") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
+}
+
+int card_wormfang_turtle(int player, int card, event_t event){
+	/* CARD_ID_WORMFANG_TURTLE	6036
+	Wormfang Turtle	{2}{U}
+	Creature — Nightmare Turtle Beast
+	When this creature enters, exile a land you control.
+	When this creature leaves the battlefield, return the exiled card to the battlefield under its owner's control. */
+
+	return_from_oblivion(player, card, event);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	if( event == EVENT_ETB_ABILITY ){
+		target_definition_t td;
+		base_target_definition(player, card, &td, TYPE_LAND);
+		td.allowed_controller = td.preferred_controller = player;
+		td.illegal_abilities = 0;
+		td.allow_cancel = 0;
+		if( can_target(&td) && pick_target(&td, "TARGET_LAND") ){
+			card_instance_t *instance = get_card_instance(player, card);
+			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
+		get_card_instance(player, card)->number_of_targets = 0;
+	}
+	return 0;
+}

@@ -147,6 +147,7 @@ int gain_control_impl(int player, int card)
 	  memcpy_inst_and_ext(newinst, oldinst);
 
 	  newinst->ext->host_summoning_sickness = 1;
+  newinst->ext->turn_etb = (int16_t)turn_count;
       newinst->regen_status |= KEYWORD_RECALC_ABILITIES;
       newinst->state |= STATE_SUMMONSICK_BOTH;
 	  newinst->state &= ~(STATE_ATTACKING | STATE_BLOCKING);
