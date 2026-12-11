@@ -3,7 +3,7 @@
 #include "manalink.h"
 #include "magic/src/duel_host.h"
 
-/* Canonical recovered helper declarations. */
+/* Shared helper declarations. */
 int select_multiple_cards_from_graveyard_to_array(int player, int targ_player,
                                                        int must_select_all, int ai_selection_mode,
                                                        test_definition_t *this_test,
@@ -48,7 +48,6 @@ int show_deck_exe(int player, const int* deck, int num_cards, const char* prompt
 
 const char* hack_override_show_deck_done_button_label = NULL;
 
-/* ManalinkEh 2022: 0x2650b50; original functions/tutors.c:313. */
 static int effect_leonin_arbiter(int player, int card, event_t event){
 
 	if( event == EVENT_CLEANUP ){
@@ -237,7 +236,6 @@ void cultivate(int player){
 }
 
 // test only needs to be defined during EVENT_CAST_SPELL.
-/* ManalinkEh 2022: 0x2650b10; original functions/tutors.c:1154. */
 static int qsort_compare_int_descending(const void* lhs, const void* rhs){
 	return *(const int*)rhs - *(const int*)lhs;
 }
@@ -260,7 +258,6 @@ void descending_insertion_sort_on_player(int number, target_t* array){
 /* Legacy 208-byte test compatibility for the to-array selector.
  * Native 2022 entry and private part are recovered below. */
 
-/* ManalinkEh 2022: 0x2652ab0; original functions/tutors.c:1158. */
 void descending_qsort(int number, int* array){
 	qsort(array, number, sizeof(int), qsort_compare_int_descending);
 }
@@ -268,14 +265,12 @@ void descending_qsort(int number, int* array){
 // Chooses between two piles of cards each with number cards.
 // Preconditions: piles is an array of int[2][number].  Elements of piles[][] are internal_card_ids.  ai_selection_mode is AI_MAX_VALUE or AI_MIN_VALUE.  choice_txt is 11 chars or less.
 // Returns chosen pile, 0 or 1.
-/* ManalinkEh 2022: 0x2650b30; original functions/tutors.c:1162. */
 static int qsort_compare_target_player_descending(const void* lhs, const void* rhs){
 	return ((const target_t*)rhs)->player - ((const target_t*)lhs)->player;
 }
 
 // 1-who_chooses separates the top number cards of player's deck into two piles.  who_chooses picks a pile to put in player's hand.
 // The rest are put in put_rest_where, which must currently be TUTOR_GRAVE or TUTOR_BOTTOM_OF_DECK.
-/* ManalinkEh 2022: 0x2652ae0; original functions/tutors.c:1166. */
 void descending_qsort_on_player(int number, target_t* array){
 	qsort(array, number, sizeof(target_t), qsort_compare_target_player_descending);
 }
@@ -852,7 +847,6 @@ int show_bottom_of_deck(int player, int* deck, int num_cards, const char* prompt
 	return show_deck(player, &deck[count_in_deck - num_cards], num_cards, prompt, 0, str_Done);
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
 void rearrange_bottom_x(int t_player, int who_chooses, int number){
 	// t_player = target player
@@ -937,7 +931,6 @@ void put_top_x_on_bottom(int player, int t_player, int remaining ){
 	}
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int select_multiple_cards_from_graveyard_to_array(int player, int targ_player, int must_select_all,
                                                   int ai_selection_mode,
                                                   test_definition_t *this_test, int max_targets,
@@ -1031,10 +1024,8 @@ void tutor_multiple_card_from_hand(int who_chooses, int t_player, int who_gets_t
 	}
 }
 
-#ifndef SHANDALAR
-/* Recovered October 2022 typed consumers and compiler parts. */
+/* Shared typed consumers and private compiler helpers. */
 
-/* ManalinkEh 2022: 0x2650c40; original functions/tutors.c:10. */
 int show_deck(int player, const int *deck, int num_cards, const char *prompt,
               int suppress_done_label, const char *done_label)
 {
@@ -1051,7 +1042,6 @@ int show_deck(int player, const int *deck, int num_cards, const char *prompt,
   return result;
 }
 
-/* ManalinkEh 2022: 0x2650ca0; original functions/tutors.c:18. */
 int show_deck_force_expansion(int player, const int* deck, int num_cards, const char* prompt, int suppress_done_label,
 							  const char* done_label, expansion_t expansion)
 {
@@ -1062,7 +1052,6 @@ int show_deck_force_expansion(int player, const int* deck, int num_cards, const 
 	return rval;
 }
 
-/* ManalinkEh 2022: 0x2650cf0; original functions/tutors.c:28. */
 int get_average_value_from_zone(int targ_player, const int *s_location, int zone_count, test_definition_t *this_test, int my_test, int mode){
 	int total = 0;
 	int found = 0;
@@ -1082,7 +1071,6 @@ int get_average_value_from_zone(int targ_player, const int *s_location, int zone
 	return found ? total / found : 0;
 }
 
-/* ManalinkEh 2022: 0x2650de0; original functions/tutors.c:62. */
 int select_card_from_zone(int player, int targ_player, const int *s_location, int zone_count,
                           int must_select, int ai_selection_mode, int test_type,
                           test_definition_t *this_test)
@@ -1173,7 +1161,6 @@ int select_card_from_zone(int player, int targ_player, const int *s_location, in
   return candidate_count ? candidates[internal_rand(candidate_count)] : -1;
 }
 
-/* ManalinkEh 2022: 0x2650b80; original functions/tutors.c:152. */
 static void side_effects_to_tutor_deck_from_permanents(int player, int targ_player) {
 	// Ob Nixilis, Unshackled punish search and force sacrifice effect
 	if( player == targ_player ){
@@ -1188,7 +1175,6 @@ static void side_effects_to_tutor_deck_from_permanents(int player, int targ_play
 	return;
 }
 
-/* ManalinkEh 2022: 0x2651140; original functions/tutors.c:323. */
 int get_tutoring_denial(int player){
 	int i;
 	for(i=0; i<2; i++){
@@ -1237,7 +1223,6 @@ int get_tutoring_denial(int player){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2651300; original functions/tutors.c:178. */
 int new_select_a_card(int player, int targ_player, int search_location, int must_select, int ai_selection_mode, int test_type, test_definition_t *this_test){
 
 	if( search_location < 1 ){
@@ -1331,7 +1316,6 @@ int new_select_a_card(int player, int targ_player, int search_location, int must
 	return selected;
 }
 
-/* ManalinkEh 2022: 0x26515c0; original functions/tutors.c:272. */
 int select_a_card(int player, int targ_player, int search_location, int must_select, int ai_selection_mode, int test_type, int type, int flag1, int subtype, int flag2, int color, int flag3, int id, int flag4, int cc, int flag5){
 	test_definition_t this_test;
 	default_test_definition(&this_test, type);
@@ -1372,10 +1356,7 @@ static int select_a_card_from_deck_automatic(int player, int targ_player, int te
 	return -1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2651990; original functions/tutors.c:389. */
 int new_global_tutor(int player, int targ_player, int search_location, int destination, int must_select, int ai_selection_mode, test_definition_t *this_test){
 
 	int avoid_shuffle = this_test->no_shuffle;
@@ -1678,12 +1659,9 @@ int new_global_tutor(int player, int targ_player, int search_location, int desti
 	return rv == -2 ? rv : this_test->qty > 1 ? really_tutored : card_added;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 specialized activation costs. */
+/* Specialized activation costs. */
 
-/* ManalinkEh 2022: 0x26524d0; original functions/tutors.c:689. */
 int global_tutor(int player, int targ_player, int search_location, int destination, int must_select, int ai_selection_mode, int type, int flag1, int subtype, int flag2, int color, int flag3, int id, int flag4, int cc, int flag5){
 	test_definition_t this_test;
 	default_test_definition(&this_test, type);
@@ -1700,13 +1678,10 @@ int global_tutor(int player, int targ_player, int search_location, int destinati
 	return new_global_tutor(player, targ_player, search_location, destination, must_select, ai_selection_mode, &this_test);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 global tutoring and control transfer. */
+/* Global tutoring and control transfer. */
 
-/* ManalinkEh 2022: 0x26526c0; original functions/tutors.c:757.
- * Native behavior: the 50-byte local is passed with a formatting bound of 100. */
+/* Native behavior: the 50-byte local is passed with a formatting bound of 100. */
 int reveal_top_cards_of_library(int player, int num_cards)
 {
   int count = count_deck(player);
@@ -1729,7 +1704,6 @@ int reveal_top_cards_of_library(int player, int num_cards)
   return num_cards;
 }
 
-/* ManalinkEh 2022: 0x2654d60; original functions/tutors.c:796. */
 int reveal_top_cards_of_library_and_choose_fn_who_chooses(int src_player, int src_card, int t_player, int who_chooses, int num_cards, int must_select, tutor_t destination_chosen, int reveal_chosen, tutor_t destination_rest, int reveal_rest, test_definition_t* test, int (*fn)(int player, int card))
 {
 
@@ -1942,31 +1916,25 @@ int reveal_top_cards_of_library_and_choose_fn_who_chooses(int src_player, int sr
   return selected;	// position of the card chosen if only one card chosen; or number selected if more than one chosen; or its csvid if destination_chosen was TUTOR_GET_ID; or its card value if it was tutored to play or hand
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 library reveal and selection logic. */
-/* ManalinkEh 2022: 0x2655580; original functions/tutors.c:779. */
+/* Library reveal and selection logic. */
 int reveal_top_cards_of_library_and_choose(int src_player, int src_card, int t_player, int num_cards, int must_select, tutor_t destination_chosen, int reveal_chosen, tutor_t destination_rest, int reveal_rest, test_definition_t* test)
 {
 	return reveal_top_cards_of_library_and_choose_fn_who_chooses(src_player, src_card, t_player, src_player, num_cards, must_select, destination_chosen, reveal_chosen, destination_rest, reveal_rest, test, NULL);
 }
 
-/* ManalinkEh 2022: 0x2655740; original functions/tutors.c:784.
- * Native behavior: this frontend ignores fn and passes NULL to the worker. */
+/* Native behavior: this frontend ignores fn and passes NULL to the worker. */
 int reveal_top_cards_of_library_and_choose_fn(int src_player, int src_card, int t_player, int num_cards, int must_select, tutor_t destination_chosen, int reveal_chosen, tutor_t destination_rest, int reveal_rest,
 			test_definition_t* test, int (*fn)(int player, int card))
 {
 	return reveal_top_cards_of_library_and_choose_fn_who_chooses(src_player, src_card, t_player, src_player, num_cards, must_select, destination_chosen, reveal_chosen, destination_rest, reveal_rest, test, NULL);
 }
 
-/* ManalinkEh 2022: 0x26557a0; original functions/tutors.c:790. */
 int reveal_top_cards_of_library_and_choose_who_chooses(int src_player, int src_card, int t_player, int who_chooses, int num_cards, int must_select, tutor_t destination_chosen, int reveal_chosen, tutor_t destination_rest, int reveal_rest, test_definition_t* test)
 {
 	return reveal_top_cards_of_library_and_choose_fn_who_chooses(src_player, src_card, t_player, who_chooses, num_cards, must_select, destination_chosen, reveal_chosen, destination_rest, reveal_rest, test, NULL);
 }
 
-/* ManalinkEh 2022: 0x26555e0; original functions/tutors.c:1009. */
 int reveal_top_cards_of_library_and_choose_type(int src_player, int src_card, int t_player, int num_cards, int must_select, tutor_t destination_chosen, int reveal_chosen, tutor_t destination_rest, int reveal_rest, type_t legal_types)
 {
   test_definition_t test;
@@ -1988,7 +1956,6 @@ int reveal_top_cards_of_library_and_choose_type(int src_player, int src_card, in
   return reveal_top_cards_of_library_and_choose(src_player, src_card, t_player, num_cards, must_select, destination_chosen, reveal_chosen, destination_rest, reveal_rest, &test);
 }
 
-/* ManalinkEh 2022: 0x2651660; original functions/tutors.c:1180. */
 static int select_multiple_cards_from_graveyard_to_array_part(
     int player, int targ_player, int must_select_all, int ai_selection_mode,
     test_definition_t *this_test, int max_targets, target_t *ret_location)
@@ -2060,7 +2027,6 @@ static int select_multiple_cards_from_graveyard_to_array_part(
   return selected;
 }
 
-/* ManalinkEh 2022: 0x2652b10; original functions/tutors.c:1170. */
 int select_multiple_cards_from_graveyard(int player, int targ_player, int must_select_all /*if < 0, not enforced; but failing to select all is considered cancelling */, int ai_selection_mode, test_definition_t* this_test /*optional*/, int max_targets, target_t* ret_location){
 	//Compared to select_multiple_cards_from_graveyard_to_array(), this is for the general case, where card positions are stored int the caller's targets[] array. The only difference is the assert, obviously
 	if( max_targets == 0)
@@ -2071,10 +2037,7 @@ int select_multiple_cards_from_graveyard(int player, int targ_player, int must_s
 	return select_multiple_cards_from_graveyard_to_array(player, targ_player, must_select_all, ai_selection_mode, this_test, max_targets, ret_location);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2652b90; original functions/tutors.c:1180. */
 int select_multiple_cards_from_graveyard_to_array(int player, int targ_player, int must_select_all /*if < 0, not enforced; but failing to select all is considered cancelling */, int ai_selection_mode, test_definition_t* this_test /*optional*/, int max_targets, target_t* ret_location){
 	// Card positions are stored in a target_t ret_location of any size, not limited by the size of card_instance_t::targets[]. Useful when card positions do not have to be saved in the calling instance. Practically, qsort can sort ~100-200 values in a reasonable number of cycles (worst case n^2)
 	if( max_targets == 0)
@@ -2161,11 +2124,8 @@ int select_multiple_cards_from_graveyard_to_array(int player, int targ_player, i
 	return num_chosen;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 inline mechanics; native callers retain their expansions. */
-/* ManalinkEh 2022: 0x2652be0; original functions/tutors.c:1266. */
+/* Private inline mechanics; native callers retain their expansions. */
 int select_multiple_cards_from_either_graveyard(int player, int card, select_grave_t mode, int ai_mode_own_graveyard, int ai_mode_opponent_graveyard, test_definition_t* this_test /*optional*/, int max_targets, target_t* ret_location){
 	if( max_targets == 0)
 		return 0;
@@ -2305,4 +2265,3 @@ int select_multiple_cards_from_either_graveyard(int player, int card, select_gra
 
 	return num_chosen;
 }
-#endif

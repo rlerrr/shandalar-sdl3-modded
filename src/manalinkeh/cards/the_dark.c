@@ -857,7 +857,6 @@ Artifact
 									MANACOST0, 0, &td, "TARGET_DAMAGE");
 }
 
-/* ManalinkEh 2022: 0x2429bd0; original cards/the_dark.c:861. */
 int deep_water_legacy(int player, int card, event_t event){
 	if( event == EVENT_MODIFY_MANA_PROD ){
 	    int p;
@@ -1729,7 +1728,6 @@ int card_goblin_wizard(int player, int card, event_t event){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x242fb80; original cards/the_dark.c:1736. */
 int card_goblins_of_the_flarg(int player, int card, event_t event){
 	/*
 	Goblins of the Flarg |R

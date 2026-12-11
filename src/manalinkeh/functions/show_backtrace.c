@@ -63,7 +63,6 @@ backtrace_and_abort(const char* header)
   abort();
 }
 
-/* ManalinkEh 2022: 0x26c11d0; original functions/show_backtrace.c:50. */
 void fatal(const char *fmt, ...)
 {
   char buf[2000];

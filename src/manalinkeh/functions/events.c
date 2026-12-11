@@ -349,7 +349,6 @@ int dispatch_trigger_to_one_card(int player, int card, event_t event)
 xtrigger_t xtrigger_impl_value_dont_use_directly = 0;
 enable_xtrigger_flags_t enable_xtrigger_flags = 0;
 
-/* ManalinkEh 2022: 0x26cbdb0; original functions/events.c:155. */
 int dispatch_event_with_attacker_and_initial_event_result(int new_affected_card_controller, int new_affected_card,
 														  event_t event,
 														  int new_attacking_card_controller, int new_attacking_card,
@@ -377,7 +376,6 @@ int dispatch_event_with_attacker_and_initial_event_result(int new_affected_card_
   return new_event_result;
 }
 
-/* ManalinkEh 2022: 0x26cb5b0; original functions/events.c:223. */
 int dispatch_event_arbitrary_to_one_card_with_initial_event_result(int player, int card, event_t event, int new_affected_card_controller, int new_affected_card, int new_attacking_card_controller, int new_attacking_card, int initial_event_result)
 {
   push_affected_card_stack();
@@ -1175,11 +1173,9 @@ int get_abilities(int player, int card, event_t event, int new_attacking_card)
   return result;
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 void set_base_pt(int newval);
 void set_characteristic_pt(int newval);
 
-/* ManalinkEh 2022: 0x26cd650; original functions/events.c:1190. */
 void
 set_base_pt(int newval)
 {
@@ -1188,7 +1184,6 @@ set_base_pt(int newval)
   raw_characteristic_pt &= ~0x4000;	// if this had a characteristic-defining ability, it's now been overwritten
 }
 
-/* ManalinkEh 2022: 0x26cd690; original functions/events.c:1200. */
 void
 set_characteristic_pt(int newval)
 {
@@ -1388,8 +1383,6 @@ int current_trigger_or_event_is_forced(void)
   return 0;
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26cbf50; original functions/events.c:553. */
 void allow_response_to_trigger(int player, int card)
 {
   const char *name = get_displayed_card_name(player, card);
@@ -1399,10 +1392,8 @@ void allow_response_to_trigger(int player, int card)
                                                      EVENT_RESOLVE_TRIGGER);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 inline-only helpers; native code remains in their callers. */
+/* Inline-only helpers; native code retains their caller expansions. */
 static int has_ability_counters(int player, int card){
   card_instance_t* instance = get_card_instance(player, card);
   if (instance->special_counter_type >= COUNTER_DEATHTOUCH && instance->special_counter_type <= COUNTER_VIGILANCE)
@@ -1428,4 +1419,3 @@ static int has_ability_counters(int player, int card){
 
   return 0;
 }
-#endif

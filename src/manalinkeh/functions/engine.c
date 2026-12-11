@@ -4,7 +4,7 @@
 #include "magic/src/duel_host.h"
 #endif
 
-/* Canonical recovered helper declarations. */
+/* Shared helper declarations. */
 void allow_response_to_activation(int player, int card);
 int effect_asterisk(int player, int card, event_t event);
 int create_legacy_effect_exe(int player, int card, int iid, int t_player, int t_card);
@@ -183,9 +183,7 @@ void event_activate_then_duplicate_into_stack(int player, int card, int event, i
 
 // Returns the most common color either in Deck[] (if plr == -1), or in initial_library[plr].
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
-/* ManalinkEh 2022: 0x26a8b30; original functions/engine.c:226. */
 void hook_helper_for_startduel(void)
 {
   reset_duel_globals();
@@ -197,7 +195,6 @@ void hook_helper_for_startduel(void)
     }
 }
 
-/* ManalinkEh 2022: 0x26a9b30; original functions/engine.c:1401. */
 void count_mana(void)
 {
 	color_t c;
@@ -291,9 +288,7 @@ void count_mana(void)
 	return;
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
-/* ManalinkEh 2022: 0x26abfd0; original functions/engine.c:2502. */
 void undeclare_attacker(int player, int card)
 {
   card_instance_t* inst = get_card_instance(player, card);
@@ -319,23 +314,19 @@ void undeclare_attacker(int player, int card)
     }
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int is_being_cast(int player, int card);
 
-/* ManalinkEh 2022: 0x26a83e0; original functions/engine.c:2539. */
 static int qsort_compare_attacker_effectiveness(const void *lhs, const void *rhs)
 {
   return (unsigned int)(((const int *)lhs)[1] < ((const int *)rhs)[1]) -
          (unsigned int)(((const int *)rhs)[1] < ((const int *)lhs)[1]);
 }
 
-/* ManalinkEh 2022: 0x26a8410; original functions/engine.c:2547. */
 static int qsort_cardvalue_ascending(const void *lhs, const void *rhs)
 {
   return (unsigned int)(*(int *)rhs < *(int *)lhs) - (unsigned int)(*(int *)lhs < *(int *)rhs);
 }
 
-/* ManalinkEh 2022: 0x26adb20; original functions/engine.c:3232. */
 int is_being_cast(int player, int card)
 {
 	card_instance_t* inst = get_card_instance(player, card);
@@ -360,11 +351,8 @@ int is_being_cast(int player, int card)
 	return 0;
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26af860; original functions/engine.c:1523. */
 STATIC_ASSERT(offsetof(card_data_t, cc) + 1 == 0x2c, spell_cost_x_byte);
 STATIC_ASSERT(offsetof(card_data_t, type) == 0x28, spell_cost_type_byte);
-/* ManalinkEh 2022: 0x26a9420; original functions/engine.c:710. */
 int create_legacy_activate_from_iid(int player, int iid, int (*func_ptr)(int, int, event_t), int t_player, int t_card)
 {
   int legacy_card = add_card_to_hand(player, LEGACY_EFFECT_ACTIVATED);
@@ -400,9 +388,7 @@ int create_legacy_activate_from_iid(int player, int iid, int (*func_ptr)(int, in
   return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
 /* Pay through source-owned mana pools and keep the first payment for X-cost rollback. */
 int charge_spell_cost(card_data_t *cd, int player, int card)
 {
@@ -661,10 +647,7 @@ int charge_spell_cost(card_data_t *cd, int player, int card)
   return payment_result_or_mana_value;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26aa220; original functions/engine.c:1955. */
 int minimum_blockers(int player, int card)
 {
 	if( check_for_special_ability(player, card, SP_KEYWORD_MINBLOCKERS_3) )
@@ -674,10 +657,7 @@ int minimum_blockers(int player, int card)
 	return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26aa280; original functions/engine.c:1965. */
 static int is_legal_block_impl2(int blocking_player, int blocking_card, int blocked_player, int blocked_card, keyword_t abils, int landwalks)
 {
   // 0x434f90
@@ -766,10 +746,7 @@ static int is_legal_block_impl2(int blocking_player, int blocking_card, int bloc
 	return minimum_blockers(blocked_player, blocked_card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ab5a0; original functions/engine.c:2053. */
 int is_legal_block_impl(int blocking_player, int blocking_card, int blocked_player, int blocked_card,
 		    keyword_t abils, int ignored_previously_landwalks)
 {
@@ -806,10 +783,7 @@ int is_legal_block_impl(int blocking_player, int blocking_card, int blocked_play
     }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ab6b0; original functions/engine.c:2089. */
 int is_legal_block(int blocking_player, int blocking_card, int blocked_player,
                         int blocked_card)
 {
@@ -821,10 +795,7 @@ int is_legal_block(int blocking_player, int blocking_card, int blocked_player,
                                   blocking_player == 1 ? player1_landwalks : player0_landwalks);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26aa700; original functions/engine.c:2237. */
 static void enforce_minimum_blockers(void)
 {
   // Enforce minimum blockers
@@ -867,10 +838,7 @@ void manalinkeh_finish_blocker_selection(void)
 }
 #endif
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ab990; original functions/engine.c:2291. */
 void human_assign_blockers(int player)
 {
   if (ai_is_speculating == 1)
@@ -962,10 +930,7 @@ void human_assign_blockers(int player)
   enforce_minimum_blockers();
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26adc00; original functions/engine.c:3257. */
 int fx_activation_906(int player, int card, event_t event)
 {
   if (event != EVENT_RESOLVE_ACTIVATION && event != EVENT_RESOLVE_TRIGGER)
@@ -980,10 +945,7 @@ int fx_activation_906(int player, int card, event_t event)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26afd30; original functions/engine.c:3508. */
 int put_card_on_stack(int player, int card, int second_call)
 {
   card_instance_t *instance = get_card_instance(player, card);
@@ -1147,30 +1109,37 @@ failed:;
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ae510; original functions/engine.c:3479. */
-int put_card_on_stack2(int player, int card)
+int
+put_card_on_stack2(int player, int card)   // 0x433850
 {
-  int changed = g_current_action_event_code == 0xd3;
-  if (changed)
-    g_duel_state_00791418 = 1;
-  if (!put_card_on_stack(player, card, 0) || !put_card_on_stack(player, card, 1))
-  {
-    if (changed)
-      g_duel_state_00791418 = 0;
-    return 0;
-  }
-  int result = put_card_on_stack3(player, card) != 0;
-  if (changed)
-    g_duel_state_00791418 = 0;
-  return result;
+  int changed_g_duel_state_00791418_global = 0;
+
+  if (g_current_action_event_code == TRIGGER_SPELL_CAST)
+    {
+      g_duel_state_00791418 = 1;
+      changed_g_duel_state_00791418_global = 1;
+    }
+
+  if (put_card_on_stack(player, card, 0)
+      && put_card_on_stack(player, card, 1)
+      && put_card_on_stack3(player, card))
+    {
+      if (changed_g_duel_state_00791418_global)
+        g_duel_state_00791418 = 0;
+      return 1;
+    }
+  else
+    {
+      if (changed_g_duel_state_00791418_global)
+        g_duel_state_00791418 = 0;
+      return 0;
+    }
+
+  return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
 typedef struct
 {
   int card, effectiveness;
@@ -1179,291 +1148,72 @@ typedef struct
 
 typedef ai_combat_eval_entry_t ai_combat_data_t;
 
-/* ManalinkEh 2022: 0x26a8440; original functions/engine.c:1707. */
 static int mod_pow_unblocked(int pow_unblocked, int player, int card)
 {
-  int id = get_id(player, card), result = pow_unblocked;
-  if (id == 0x1744)
-    result += count_graveyard(ai_blocker_player);
-  else if (id < 0x1745)
-  {
-    if (id == 0x8fe)
-      result = 2;
-    else if (id == 0x908)
-      result = 4;
-    else if (id == 0x173)
-      result += 2;
-  }
-  else if (id == 0x1916)
-    result = 9999;
-  else if (id == 0x3372)
-    result = life[1 - player] - 1;
-  if (has_subtype(player, card, SUBTYPE_ROGUE) && check_battlefield_for_id(player, CARD_ID_STINKDRINKER_BANDIT))
-    result += 2;
-  return result;
+  int rv = pow_unblocked;
+  switch (get_id(player, card))
+	{
+	  case CARD_ID_LIM_DULS_PALADIN:	rv = 4;break;	// Lim-Dul's Paladin: ignore power, lose 4 life
+	  case CARD_ID_KEEPER_OF_TRESSERHORN:	rv = 2;break;	// Keeper of Tresserhorn: ignore power, lose 2 life
+	  case CARD_ID_MASTER_OF_CRUELTIES:	rv = life[1-player]-1; break;	// Master of Cruelties: ignore power, life becomes 1
+	  case CARD_ID_GUILTFEEDER: rv = (pow_unblocked + count_graveyard(ai_blocker_player)); break;	// I think I did this right
+	  case CARD_ID_MURK_DWELLERS: rv += 2; break;
+	  case CARD_ID_PHAGE_THE_UNTOUCHABLE: rv = 9999; break;
+	  default:	break;
+	}
+
+  if( has_subtype(player, card, SUBTYPE_ROGUE) && check_battlefield_for_id(player, CARD_ID_STINKDRINKER_BANDIT) )
+	  rv += 2;
+
+	return rv;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26aa890; original functions/engine.c:2195. */
+static int ai_blockers_guts(void);
+
 static void ai_assign_one_blocker(int player, int blockernum)
 {
-  int *assignment = ai_candidate_block_assignments;
-  int *attack_cards = combat_damage_attacker_cards;
-  int *num_blocks = ai_attacker_blocker_counts;
-  int *blocker_cards = ai_blocker_cards;
-  if (ai_blocker_count != blockernum)
-  {
-    card_instance_t *inst =
-        get_card_instance(ai_combat_defending_player, blocker_cards[blockernum]);
-    if (!(inst->state & 0x8000) || inst->blocking == 255)
+	// 0x4B1A50
+  if (blockernum == ai_blocker_count)
     {
-      assignment[blockernum] = -1;
-      ai_assign_one_blocker(player, blockernum + 1);
+      int rating = ai_blockers_guts();
+	//  int rating = EXE_FN(int, 0x4B1B90, void)();
+      if (rating > g_ai_attacker_count)
+	{
+	  g_ai_attacker_count = rating;
+	  memcpy(g_ai_combat_blocking_card_indices, ai_candidate_block_assignments, 16*4);
+	}
     }
-    uint32_t bit = 1u << (blockernum & 31);
-    for (int a = 0; a < combat_damage_attacker_count; ++a)
-    {
-      int count = num_blocks[a], card = attack_cards[a];
-      if (count < g_ai_combat_best_score ||
-          count < minimum_blockers(1 - ai_combat_defending_player, card))
-      {
-        if ((!check_for_special_ability(1 - ai_combat_defending_player, card, 0x200000) ||
-             num_blocks[a] < 1) &&
-            ((uint32_t)g_ai_attacker_power[a] & bit) &&
-            (!(inst->state & 0x8000) || inst->blocking == (uint32_t)attack_cards[a]))
-        {
-          ++num_blocks[a];
-          assignment[blockernum] = attack_cards[a];
-          ai_assign_one_blocker(player, blockernum + 1);
-          --num_blocks[a];
-        }
-      }
-    }
-    return;
-  }
-  ai_defensive_modifier = 0;
-  int life_if_unblocked = life[ai_combat_defending_player];
-  int cop_times = defending_cop_available_mana;
-  int outflanked[blockernum + 1];
-  memset(outflanked, 0, (blockernum + 1) * sizeof(int));
-  int cop_benefit[16], blockers_that_will_be_destroyed[16];
-  int num_cop_benefit = 0, rating = 0, rampage = 0;
-  for (int a = 0; a < combat_damage_attacker_count; ++a)
-  {
-    int attack_power = combat_damage_attacker_damage[a];
-    int attack_toughness = combat_damage_attacker_toughness[a];
-    int attacker = attack_cards[a];
-    ai_defensive_modifier += g_ai_attacker_toughness[a];
-    int attacker_flanking =
-        check_for_special_ability(1 - ai_combat_defending_player, attacker, 0x2000);
-    int num_destroyed = 0, any_blockers_have_banding = 0, any_destroyed = 0;
-    int total_pow = 0, total_tgh = 0, num_blocking = 0;
-    uint32_t attacker_bit = 1u << (a & 31);
-    for (int b = 0; b < ai_blocker_count; ++b)
-    {
-      if (assignment[b] != attacker)
-        continue;
-      ++num_blocking;
-      if (num_blocking == 2 &&
-          check_for_special_ability(1 - ai_combat_defending_player, attacker, 0x40))
-        rampage = dispatch_event_with_attacker(1 - ai_combat_defending_player, attacker,
-                                               (event_t)0x5e00, -1, 0x40);
-      ai_defensive_modifier += g_ai_blocker_power[b];
-      int original_tgh = combat_damage_blocker_toughness[b];
-      int tgh = original_tgh, flanked = 0;
-      if (attacker_flanking && !check_for_special_ability(ai_combat_defending_player,
-                                                               blocker_cards[b], 0x2000))
-      {
-        if (original_tgh < 2)
-        {
-          outflanked[b] = 1;
-          any_destroyed = 1;
-          blockers_that_will_be_destroyed[num_destroyed++] = b;
-          continue;
-        }
-        --tgh;
-        flanked = 1;
-      }
-      outflanked[b] = 0;
-      int pow = combat_damage_blocker_damage[b] - flanked;
-      total_pow += pow > 0 ? pow : 0;
-      total_tgh += tgh > 0 ? tgh : 0;
-      if (combat_damage_blocker_abilities[b] & 0x40)
-        any_blockers_have_banding = 1;
-      if ((uint32_t)g_ai_blocker_ability_counts[b] & attacker_bit)
-        total_pow += 99;
-      int destroys_this = ((uint32_t)g_ai_attacker_ability_counts[a] >> (b & 31)) & 1;
-      if (destroys_this)
-        any_destroyed = destroys_this;
-      else if (!any_destroyed && attack_power < original_tgh)
-      {
-        any_destroyed = 0;
-        continue;
-      }
-      if (!(combat_damage_blocker_abilities[b] & 0x200))
-        blockers_that_will_be_destroyed[num_destroyed++] = b;
-    }
-    int32_t combinations = 1u << (num_destroyed & 31);
-    if (rampage > 0)
-    {
-      rampage *= num_blocking - 1;
-      attack_power += rampage;
-      attack_toughness += rampage;
-    }
-    uint32_t attack_abils = combat_damage_attacker_abilities[a];
-    int new_life = life_if_unblocked, evaluate_damage = 0;
-    if (num_blocking < minimum_blockers(1 - ai_combat_defending_player, attacker))
-    {
-      if (!untapped_royal_assassin_count || untapped_royal_assassin_count <= g_ai_blocker_damage[a])
-      {
-        if (player_bits[1 - ai_combat_defending_player] & 0x80000)
-        {
-          int commander_damage =
-              check_special_flags2(1 - ai_combat_defending_player, attacker, 0x1000000);
-          if (!commander_damage)
-          {
-            int commander = get_commander_id(1 - ai_combat_defending_player, 1);
-            if (commander == get_id(1 - ai_combat_defending_player, attacker))
-              commander_damage = 1;
-            else
-            {
-              commander = get_commander_id(1 - ai_combat_defending_player, 2);
-              if (commander == get_id(1 - ai_combat_defending_player, attacker))
-                commander_damage = 1;
-            }
-          }
-          if (commander_damage)
-          {
-            int edh = locate_edh_card(1 - ai_combat_defending_player);
-            if (count_counters(1 - ai_combat_defending_player, edh, (counter_t)0x1c) +
-                    attack_power >=
-                21)
-              new_life -= 9999;
-          }
-        }
-        new_life -= mod_pow_unblocked(attack_power, 1 - ai_combat_defending_player, attacker);
-        evaluate_damage = 1;
-      }
-    }
-    else if ((attack_abils & 0x80) && total_tgh < attack_power)
-    {
-      new_life -= attack_power - total_tgh;
-      evaluate_damage = 1;
-    }
-    if (evaluate_damage)
-    {
-      if (defending_cop_color_mask && new_life < life_if_unblocked &&
-          (defending_cop_color_mask & get_color(1 - ai_combat_defending_player, attacker)))
-        cop_benefit[num_cop_benefit++] = life_if_unblocked - new_life;
-      life_if_unblocked = new_life;
-    }
-    if (num_blocking > 0 &&
-        ((attack_toughness <= total_pow && (!(attack_abils & 0x300) || num_destroyed < 1)) ||
-         (untapped_royal_assassin_count && g_ai_blocker_damage[a] < untapped_royal_assassin_count)))
-    {
-      int64_t convert_64 = (int64_t)g_ai_attacker_scores[a] *
-                           g_ai_combat_value_weights[3 - ai_combat_defending_player];
-      rating += (int)(convert_64 / 8);
-    }
-    int best_opinion = -1;
-    int effective_attack_power = any_destroyed ? 99 : attack_power;
-    total_pow -= num_blocking;
-    for (int32_t combo = 0; combo < combinations; ++combo)
-    {
-      int remaining = effective_attack_power, attack_rating = 0;
-      if (!any_destroyed && any_blockers_have_banding)
-      {
-        if (total_pow < effective_attack_power)
-        {
-          attack_rating = combo ? 9999 : 0;
-          for (int k = 0; k < num_destroyed; ++k)
-          {
-            if (!(combo & (1u << (k & 31))))
-              continue;
-            int n = blockers_that_will_be_destroyed[k];
-            if (combat_damage_blocker_toughness[n] <= effective_attack_power)
-            {
-              int value = g_ai_combat_candidate_cards[n];
-              remaining = is_protected_from(ai_combat_defending_player, blocker_cards[n],
-                                                 1 - ai_combat_defending_player, attacker,
-                                                 IPF_DAMAGE);
-              if (!remaining)
-              {
-                if (value < attack_rating)
-                  attack_rating = value;
-                break;
-              }
-            }
-            attack_rating = 0;
-            remaining = effective_attack_power;
-          }
-        }
-      }
-      else
-      {
-        for (int l = 0; l < num_destroyed; ++l)
-        {
-          if (!(combo & (1u << (l & 31))))
-            continue;
-          int n = blockers_that_will_be_destroyed[l];
-          if (!(combat_damage_blocker_abilities[n] & 0x100) ||
-              combat_damage_blocker_damage[n] < attack_toughness)
-          {
-            if (outflanked[n] || !is_protected_from(
-                                     ai_combat_defending_player, blocker_cards[n],
-                                     1 - ai_combat_defending_player, attacker, IPF_DAMAGE))
-              attack_rating += g_ai_combat_candidate_cards[n];
-          }
-          remaining -= combat_damage_blocker_toughness[n];
-          if (remaining < 0)
-            break;
-        }
-      }
-      if (remaining >= 0 && best_opinion < attack_rating)
-        best_opinion = attack_rating;
-    }
-    rating -= best_opinion;
-  }
-  rating += ai_defensive_modifier;
-  while (cop_times != 0 && num_cop_benefit > 0)
-  {
-    int best = 0, best_idx = 0;
-    for (int i = 0; i < num_cop_benefit; ++i)
-    {
-      if (best < cop_benefit[i])
-      {
-        best = cop_benefit[i];
-        best_idx = i;
-      }
-    }
-    if (!best)
-      break;
-    --cop_times;
-    life_if_unblocked += cop_benefit[best_idx];
-    cop_benefit[best_idx] = 0;
-  }
-  int penalty;
-  if (life_if_unblocked < 1)
-    penalty = life_if_unblocked * -96 + 999;
   else
-  {
-    int64_t rating_64 = (int64_t)(life[ai_combat_defending_player] - life_if_unblocked) *
-                        g_ai_combat_value_weights[ai_combat_defending_player];
-    penalty = (int)((rating_64 * 6) / life_if_unblocked);
-  }
-  if (g_ai_attacker_count < rating - penalty)
-  {
-    g_ai_attacker_count = rating - penalty;
-    memcpy(g_ai_combat_blocking_card_indices, assignment, 16 * sizeof(int));
-  }
+    {
+      card_instance_t* inst = get_card_instance(ai_blocker_player, ai_blocker_cards[blockernum]);
+
+      if (!(inst->state & STATE_UNKNOWN8000) || inst->blocking == 0xFF)
+	{
+	  ai_candidate_block_assignments[blockernum] = -1;
+	  ai_assign_one_blocker(player, blockernum + 1);
+	}
+	  int i;
+      for (i = 0; i < combat_damage_attacker_count; ++i)
+	{
+	//  card_instance_t* attacker_inst = get_card_instance(1-ai_speculation_opponent, combat_damage_attacker_cards[i]);
+	  if ((ai_attacker_blocker_counts[i] < g_ai_combat_best_score
+	       || ai_attacker_blocker_counts[i] < minimum_blockers(1-ai_blocker_player, combat_damage_attacker_cards[i]))
+	      && !(check_for_special_ability(1-ai_blocker_player, combat_damage_attacker_cards[i], SP_KEYWORD_MAXBLOCKERS_1)
+		   && ai_attacker_blocker_counts[i] >= 1)
+	      && (g_ai_attacker_power[i] & (1 << blockernum))
+	      && (!(inst->state & STATE_UNKNOWN8000) || inst->blocking == combat_damage_attacker_cards[i]))
+	    {
+	      ++ai_attacker_blocker_counts[i];
+	      ai_candidate_block_assignments[blockernum] = combat_damage_attacker_cards[i];
+	      ai_assign_one_blocker(player, blockernum + 1);
+	      --ai_attacker_blocker_counts[i];
+	    }
+	}
+    }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26abd60; original functions/engine.c:2408. */
 void ai_assign_blockers(int player)
 {
   setup_combat_damage_simulation(player);
@@ -1537,80 +1287,97 @@ void ai_assign_blockers(int player)
   enforce_minimum_blockers();
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ac0a0; original functions/engine.c:2586. */
-void setup_ai_combat_data(int player)
+void
+setup_ai_combat_data(int player)
 {
-  ai_combat_data_t(*data)[151] = ai_combat_eval_table;
-  int old_ai_is_speculating = ai_is_speculating;
-  int old_speculating_during_combat = g_duel_state_0093f4b0;
-  ai_is_speculating = 1;
-  g_duel_state_0093f4b0 = 1;
-  untapped_royal_assassin_count = 0;
-  memset(data, 0, sizeof(ai_combat_eval_table));
-  int final_check_abilities_cop_colors = 0;
-  int p = player;
-  for (int pass = 0; pass < 2; ++pass)
-  {
-    defending_cop_color_mask = 0;
+/*
+  for (int p = 0; p <= 1; ++p)
     for (int c = 0; c < active_cards_count[p]; ++c)
+      if (card_instance_t* inst = in_play(p, c))
+	inst->aux->pow_mod_unblocked = 0; */
+
+  int old_ai_is_speculating = ai_is_speculating;
+  ai_is_speculating = 1;
+  int old_g_duel_state_0093f4b0 = g_duel_state_0093f4b0;
+  g_duel_state_0093f4b0 = 1;
+  card_instance_t* inst;
+  int i, c, p;
+
+  untapped_royal_assassin_count = 0;
+  memset(ai_combat_eval_table, 0, sizeof(ai_combat_eval_table));
+
+  int final_defending_cop_color_mask = 0;
+
+  for (i = 0, p = player; i < 2; ++i, p = 1-p)
     {
-      card_instance_t *inst = in_play(p, c);
-      if (!inst)
-        continue;
-      uint32_t old_state = inst->state;
-      if (p == 1 - player)
-        inst->state = old_state | 8;
-      else if (p == 1)
-      {
-        if (check_for_special_ability(1, c, 8))
-          inst->state |= 4;
-        else
-          inst->state |= 0x14;
-      }
-      inst->regen_status |= 0xe000000;
-      check_abilities_power = get_abilities(p, c, EVENT_POWER, -1);
-      check_abilities_toughness = get_abilities(p, c, EVENT_TOUGHNESS, -1);
-      check_abilities_keywords = get_abilities(p, c, EVENT_ABILITIES, -1);
-      int old_activating_player = g_card_on_stack_controller;
-      g_card_on_stack_controller = p;
-      dispatch_event(p, c, EVENT_CHECK_ABILITIES);
-      g_card_on_stack_controller = old_activating_player;
-      data[p][c].potential_power += check_abilities_power;
-      data[p][c].potential_toughness += check_abilities_toughness;
-      data[p][c].abils |= check_abilities_keywords;
-      int indestructible = check_for_special_ability(p, c, 0x800);
-      uint32_t abils = data[p][c].abils;
-      if (indestructible)
-      {
-        abils |= 0x200;
-        data[p][c].abils = abils;
-      }
-      if (abils & 0x40000000)
-      {
-        data[p][c].abils = abils | 0x100;
-        if (data[p][c].potential_power > 0)
-          data[p][c].potential_power *= 2;
-      }
-      inst->state = old_state;
+      defending_cop_color_mask = 0;
+
+      for (c = 0; c < active_cards_count[p]; ++c)
+	if ((inst = in_play(p, c)))
+	  {
+	    uint32_t old_state = inst->state;
+
+	    if (p == 1-player)
+	      inst->state |= STATE_BLOCKING;
+	    else if (p == AI)
+	      {
+		if (check_for_special_ability(p, c, SP_KEYWORD_VIGILANCE))
+		  inst->state |= STATE_ATTACKING;
+		else
+		  inst->state |= STATE_TAPPED | STATE_ATTACKING;
+	      }
+
+	    inst->regen_status |= KEYWORD_RECALC_ABILITIES | KEYWORD_RECALC_POWER | KEYWORD_RECALC_TOUGHNESS;
+
+	    check_abilities_power = get_abilities(p, c, EVENT_POWER, -1);
+	    check_abilities_toughness = get_abilities(p, c, EVENT_TOUGHNESS, -1);
+	    check_abilities_keywords = get_abilities(p, c, EVENT_ABILITIES, -1);
+
+	    {
+	      int old_g_card_on_stack_controller = g_card_on_stack_controller;
+	      g_card_on_stack_controller = p;
+	      dispatch_event(p, c, EVENT_CHECK_ABILITIES);
+	      g_card_on_stack_controller = old_g_card_on_stack_controller;
+	    }
+
+	    ai_combat_eval_table[p][c].potential_power += check_abilities_power;
+	    ai_combat_eval_table[p][c].potential_toughness += check_abilities_toughness;
+	    ai_combat_eval_table[p][c].abils |= check_abilities_keywords;
+
+	    if (check_for_special_ability(p, c, SP_KEYWORD_INDESTRUCTIBLE))
+	      ai_combat_eval_table[p][c].abils |= KEYWORD_REGENERATION;
+
+	    if (ai_combat_eval_table[p][c].abils & KEYWORD_DOUBLE_STRIKE)
+	      {
+		ai_combat_eval_table[p][c].abils |= KEYWORD_FIRST_STRIKE;
+		if (ai_combat_eval_table[p][c].potential_power > 0)
+		  ai_combat_eval_table[p][c].potential_power *= 2;
+	      }
+
+	    inst->state = old_state;
+	  }
+
+      // We are actively disinterested in what circles of protection the attacking player has.
+      if (p == 1-player)
+	final_defending_cop_color_mask = defending_cop_color_mask;
     }
-    if (p == 1 - player)
-      final_check_abilities_cop_colors = defending_cop_color_mask;
-    p = 1 - p;
-  }
-  defending_cop_color_mask = final_check_abilities_cop_colors;
-  defending_cop_available_mana = final_check_abilities_cop_colors ? has_mana(player, 7, 1) : 0;
+
+  defending_cop_color_mask = final_defending_cop_color_mask;
+
+  // an activation cost, but we don't have a specific card to activate
+  if (defending_cop_color_mask)
+    defending_cop_available_mana = has_mana(player, COLOR_ANY, 1);
+  else
+    defending_cop_available_mana = 0;
+
   recalculate_all_cards_in_play();
+
   ai_is_speculating = old_ai_is_speculating;
-  g_duel_state_0093f4b0 = old_speculating_during_combat;
+  g_duel_state_0093f4b0 = old_g_duel_state_0093f4b0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ac340; original functions/engine.c:2674. */
 int ai_choose_attackers(int player)
 {
   typedef struct
@@ -2075,9 +1842,7 @@ int ai_choose_attackers(int player)
   return chosen_combo;
 }
 
-#endif
 
-#ifndef SHANDALAR
 #define payment_amt_to_apply_to_cost get_mana_payment_amount
 #define payment_apply_mana_in_pool_to_colorless_cost auto_pay_generic_mana
 #define payment_apply_mana_in_pool_to_cost auto_pay_colored_mana
@@ -2095,10 +1860,7 @@ int ai_choose_attackers(int player)
 #define payment_raw_mana_may_be_spent_as_color g_mana_color_conversions
 #define payment_WILDGUESS_whose_phase_to_run_to g_stop_phase_player
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ae610; original functions/engine.c:865. */
 int charge_mana(int player, color_t color, int amount)
 {
   int old_affected_card_controller = affected_card_controller;
@@ -2607,10 +2369,7 @@ int charge_mana(int player, color_t color, int amount)
   return total_paid;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26adc90; original functions/engine.c:3282. */
 void allow_response_to_activation(int player, int card)
 {
 
@@ -2622,10 +2381,7 @@ void allow_response_to_activation(int player, int card)
                                                      EVENT_ACTIVATE);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26add20; original functions/engine.c:3293. */
 int finalize_activation(int player, int card)
 {
 
@@ -2651,10 +2407,7 @@ int finalize_activation(int player, int card)
   return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a8540; original functions/engine.c:3320. */
 static void put_card_or_activation_onto_stack_impl(int player, int card, event_t event, int a4,
                                                  int a5)
 {
@@ -2721,10 +2474,7 @@ static void put_card_or_activation_onto_stack_impl(int player, int card, event_t
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ade00; original functions/engine.c:3320. */
 void put_card_or_activation_onto_stack(int player, int card, event_t event, int a4, int a5)
 {
   if (stack_size >= 32)
@@ -2732,10 +2482,7 @@ void put_card_or_activation_onto_stack(int player, int card, event_t event, int 
   put_card_or_activation_onto_stack_impl(player, card, event, a4, a5);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ade40; original functions/engine.c:3390. */
 void recopy_card_onto_stack(int a1)
 {
 
@@ -2791,10 +2538,7 @@ void recopy_card_onto_stack(int a1)
   stack_damage_targets[pos].card = stack_inst->damage_target_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26adfa0; original functions/engine.c:3761. */
 static int announce_put_card_on_stack3(int player, int card)
 {
   enum
@@ -2967,10 +2711,7 @@ int manalinkeh_finish_announced_spell(int player, int card)
 }
 #endif
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b0480; original functions/engine.c:3905. */
 int is_a_tappable_mana_source(int player, int card)
 {
   // 0x43a280
@@ -3001,10 +2742,7 @@ int is_a_tappable_mana_source(int player, int card)
 #endif
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b0500; original functions/engine.c:3959. */
 void force_activation_for_mana(int player, int card, color_test_t colors)
 {
   put_card_or_activation_onto_stack(player, card, EVENT_RESOLVE_ACTIVATION, player, 0);
@@ -3037,10 +2775,7 @@ void force_activation_for_mana(int player, int card, color_test_t colors)
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b0650; original functions/engine.c:3937. */
 void tap_card_for_mana(int player, int card)
 {
 #if 0	// Exe version
@@ -3062,15 +2797,10 @@ void tap_card_for_mana(int player, int card)
 #endif
 }
 
-#endif
 
-#ifndef SHANDALAR
 /* October 2022 public X-format override; native .bss @ 0x2775a80. */
 int override_xx;
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a8700; original functions/engine.c:8. */
 void count_colors_of_lands_in_play(void)
 {
   // 0x4725C0
@@ -3177,10 +2907,7 @@ void count_colors_of_lands_in_play(void)
 	land_can_be_played &= ~LCBP_LAND_HAS_BEEN_PLAYED;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a9e40; original functions/engine.c:120. */
 void recalculate_all_cards_in_play(void)
 {
   // Original at 0x4351C0
@@ -3283,10 +3010,7 @@ void recalculate_all_cards_in_play(void)
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a8bb0; original functions/engine.c:241. */
 void phase_changed(int player, int new_phase)
 {
 
@@ -3298,10 +3022,7 @@ void phase_changed(int player, int new_phase)
   dispatch_event(player, 0, EVENT_PHASE_CHANGED);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a8c00; original functions/engine.c:443. */
 int effect_asterisk(int player, int card, event_t event)
 {
   // 0x4a1bb0
@@ -3477,10 +3198,7 @@ int effect_asterisk(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a9140; original functions/engine.c:621. */
 int create_legacy_effect_exe(int player, int card, int iid, int t_player, int t_card)
 {
 
@@ -3535,10 +3253,7 @@ int create_legacy_effect_exe(int player, int card, int iid, int t_player, int t_
   return shandalar_create_legacy_effect(player, card, iid, t_player, t_card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a9320; original functions/engine.c:675. */
 int create_legacy_effect_from_iid(int player, int iid, int (*func_ptr)(int, int, event_t),
                                        int t_player, int t_card)
 {
@@ -3575,10 +3290,7 @@ int create_legacy_effect_from_iid(int player, int iid, int (*func_ptr)(int, int,
   return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a9520; original functions/engine.c:747. */
 void format_manacost_into_global_allpurpose_buffer(int ignored, int* mana_cost_array, int x_so_far, int max_x)
 {
   // 0x42f1f0
@@ -3662,10 +3374,7 @@ void format_manacost_into_global_allpurpose_buffer(int ignored, int* mana_cost_a
   sprintf(p, gs_prompt_grabmana_0, str);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a98c0; original functions/engine.c:1320. */
 int autotap_mana_source(int player, int card)
 {
   card_instance_t* inst = get_card_instance(player, card);
@@ -3754,9 +3463,7 @@ int autotap_mana_source(int player, int card)
   return rval;
 }
 
-#endif
 
-#ifndef SHANDALAR
 static int ai_blockers_guts(void)
 {
   int *assignment = ai_candidate_block_assignments;
@@ -3976,10 +3683,7 @@ static int ai_blockers_guts(void)
   return rating - penalty;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26ab730; original functions/engine.c:2152. */
 int can_attack(int player, int card)
 {
 
@@ -4022,9 +3726,7 @@ int can_attack(int player, int card)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
 static int any_can_block(int player)
 {
 	// 0x434E70
@@ -4046,9 +3748,7 @@ static int any_can_block(int player)
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
 static void check_pow_tgh_boost(iid_t iid, int player, int card, int *pow_loc, int *tgh_loc)
 {
   uint32_t ea = cards_data[iid].extra_ability;
@@ -4078,10 +3778,7 @@ static void check_pow_tgh_boost(iid_t iid, int player, int card, int *pow_loc, i
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b0680; original functions/engine.c:3991. */
 int card_instances_should_be_displayed_identically(card_instance_t *inst1,
                                                         card_instance_t *inst2)
 {
@@ -4109,10 +3806,7 @@ int card_instances_should_be_displayed_identically(card_instance_t *inst1,
             inst1->targets[18].card != inst2->targets[18].card));
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b07b0; original functions/engine.c:4026. */
 int determine_start_duel_winner(void)
 {
   // Replacement for the last part of start_duel().
@@ -4128,10 +3822,7 @@ int determine_start_duel_winner(void)
     return -1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26b0830; original functions/engine.c:4041. */
 int is_anyone_dead(void)
 {
   if (life[0] <= 0 || life[1] <= 0 || POISON_COUNTERS(0) >= 10 || POISON_COUNTERS(1) >= 10)
@@ -4153,11 +3844,8 @@ int is_anyone_dead(void)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 private inline definitions. See per-helper limits in the recovery evidence. */
-/* ManalinkEh 2022: 0x26b08d0; original functions/engine.c:256. */
+/* Private static-host inline adapters. */
 int untap_phase(int player)
 {
   // Reset globals that are reset each turn
@@ -4261,7 +3949,6 @@ int untap_phase(int player)
   return is_anyone_dead();
 }
 
-/* ManalinkEh 2022: 0x26b0ca0; original functions/engine.c:367. */
 int upkeep_phase(int player)
 {
 
@@ -4338,7 +4025,6 @@ speculate_more:
 return is_anyone_dead();
 }
 
-/* ManalinkEh 2022: 0x26b0f60; original functions/engine.c:4064. */
 int sub_495BE0(int plr)
 {
   int num_per_col[COLOR_WHITE + 1] = {0};
@@ -4396,4 +4082,3 @@ int sub_495BE0(int plr)
 
   return highest_idx;
 }
-#endif

@@ -1955,7 +1955,6 @@ void load_endduel_assets(HGDIOBJ *a1, COLORREF *a2, COLORREF *a3, HBRUSH *a4, HP
 #undef path_DuelArt
 
 /* The static application owns shutdown; the obsolete external MCU launcher is omitted. */
-/* ManalinkEh 2022: 0x2658e40; original functions/windows.c:2172. */
 void copy_to_display_start(void)
 {
   EnterCriticalSection(&critical_section_for_display);
@@ -1964,7 +1963,6 @@ void copy_to_display_start(void)
       raw_displayed_card_instances[player][card].ext = &card_ext[player][card];
 }
 
-/* ManalinkEh 2022: 0x2658eb0; original functions/windows.c:2189. */
 int copy_to_display_end(int any_changes)
 {
   if (memcmp(disp_card_ext, card_ext, sizeof(card_ext)) != 0)
@@ -2284,8 +2282,6 @@ void draw_smallcard_normal(HDC hdc, RECT *card_rect, int player, int card, int u
                                                             g_shared_offscreen_bits, card_rect);
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265cf80; original functions/windows.c:3224. */
 char *localtime_date(void)
 {
   static char buf[18];
@@ -2306,27 +2302,19 @@ int localtime_hour(void)
   return localtime_hour_minute() >> 16;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265d020; original functions/windows.c:3249. */
 int time_in_ms(void)
 {
   return (int)GetTickCount();
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265d090; original functions/windows.c:3266. */
 void sleepms(int ms)
 {
   Sleep(ms);
 }
 
-#endif
 
-#ifndef SHANDALAR
 #include <ctype.h>
 static const char *kws_strs[32], *spkws_strs[32];
 
@@ -2349,10 +2337,7 @@ void draw_fullcard_special_effect_card(HDC hdc, RECT *rect, int csvid, int playe
 LRESULT CALLBACK wndproc_ShowListCard_hook(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 LRESULT CALLBACK wndproc_FullCardClass_hook(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2657690; original functions/windows.c:672. */
 int memcpy_displayed_inst_and_ext(inst_and_ext_t *dest, int player, int card)
 {
   if (!dest || (unsigned)player >= 2 || (unsigned)card >= 150)
@@ -2366,10 +2351,7 @@ int memcpy_displayed_inst_and_ext(inst_and_ext_t *dest, int player, int card)
   return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26577b0; original functions/windows.c:1148. */
 LRESULT CALLBACK wndproc_ShowListCard_hook(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
   if (msg == WM_PAINT)
@@ -2429,7 +2411,6 @@ LRESULT CALLBACK wndproc_ShowListCard_hook(HWND hwnd, UINT msg, WPARAM wparam, L
   return wndproc_ShowListCard(hwnd, msg, wparam, lparam);
 }
 
-/* ManalinkEh 2022: 0x26590a0; original functions/windows.c:2239. */
 void legacy_name_or_text(char* str, int player, int card, event_t event)
 {
   ASSERT(event == EVENT_SET_LEGACY_EFFECT_NAME || event == EVENT_SET_LEGACY_EFFECT_TEXT);
@@ -2476,7 +2457,6 @@ void legacy_name_or_text(char* str, int player, int card, event_t event)
 	}
 }
 
-/* Native October 2022: 0x2659710. */
 void legacy_name(char *name, int player, int card)
 {
   extern int shandalar_is_legacy_effect_text_buffer(const char *text);
@@ -2484,10 +2464,7 @@ void legacy_name(char *name, int player, int card)
                       ? EVENT_SET_LEGACY_EFFECT_TEXT : EVENT_SET_LEGACY_EFFECT_NAME);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Native October 2022: 0x2659740. */
 void effect_card_text_replace_pipe_n(char* buf, int pow, int tgh)
 {
   /* Mingw doesn't come with posix regex.h, and using c++11's std::regex and std::string (which it requires) increases
@@ -2580,10 +2557,7 @@ void effect_card_text_replace_pipe_n(char* buf, int pow, int tgh)
   strcpy(begin_repl, replacement);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265b7c0; original functions/windows.c:2666. */
 void
 keywords_to_str(char* dest, keyword_t keywords, sp_keyword_t spkeywords)
 {
@@ -2709,10 +2683,7 @@ keywords_to_str(char* dest, keyword_t keywords, sp_keyword_t spkeywords)
   p += sprintf(p, "and %c%s", tolower(strs[num_strs - 1][0]), &strs[num_strs - 1][1]);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265bca0; original functions/windows.c:2792. */
 static void draw_fullcard_special_effect_card_impl(HDC hdc, RECT *rect, int csvid, int player,
                                                  int card)
 {
@@ -2906,20 +2877,14 @@ static void draw_fullcard_special_effect_card_impl(HDC hdc, RECT *rect, int csvi
   DrawFullCard(hdc, rect, &cp, version, 2, (*shandalar_option_expand_fullcard_text()), gs_illus_00789130);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265c8b0; original functions/windows.c:2792. */
 void draw_fullcard_special_effect_card(HDC hdc, RECT *rect, int csvid, int player, int card)
 {
   if (hdc && rect)
     draw_fullcard_special_effect_card_impl(hdc, rect, csvid, player, card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x265c8f0; original functions/windows.c:3095. */
 LRESULT CALLBACK wndproc_FullCardClass_hook(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
   static EXPANSION_t hack_force_expansion = 0;
@@ -3022,5 +2987,3 @@ LRESULT CALLBACK wndproc_FullCardClass_hook(HWND hwnd, UINT msg, WPARAM wparam, 
   LeaveCriticalSection(display_critical_section_for_painting);
   return 0;
 }
-
-#endif

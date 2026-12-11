@@ -8,7 +8,7 @@ static int create_targetted_legacy_effect_replace(int player, int card, int (*fu
 
 int can_pay_life_impl(int player, int amount, int flags);
 
-/* Canonical recovered helper declarations. */
+/* Shared helper declarations. */
 static card_instance_t *find_obliviation_legacy(int player, int card, int *out_player,
                                                 int *out_card, int *out_iid, int *out_owner);
 int is_what(int player, int card, int test_type);
@@ -494,7 +494,7 @@ int leaves_play(int player, int card, event_t event, int can_be_suppressed,
 
 #include <windows.h>
 
-/* Private callback recovered below; used by the October 2022 deflection helpers. */
+/* Private callback used by the deflection helpers below. */
 static const char* has_only_1_target_and_could_legally_change_target(int who_chooses, int player, int card, int source_player, int source_card);
 
 int discard_controller = 0;
@@ -7283,7 +7283,6 @@ int get_toughness(int player, int card)
 static event_t hack_current_event = 0;	// There's a couple exe variables that look like they always hold the current event (or maybe trigger), but I'm not 100% certain of any of them.
 
 // See effect_werewolf_ransacker() in dark_ascension.c for intended usage.
-/* ManalinkEh 2022: 0x26774f0; original functions/functions.c:629. */
 static card_instance_t* find_obliviation_legacy(int player, int card,
 												int* out_player, int* out_card, int* out_iid, int* out_owner)
 {
@@ -7317,14 +7316,12 @@ static card_instance_t* find_obliviation_legacy(int player, int card,
 
 // If test is NULL, then it defaults to all non-token cards.  Only needs to be called (and thus test only needs to be set) during EVENT_GRAVEYARD_FROM_PLAY.
 
-/* ManalinkEh 2022: 0x2679a60; original functions/functions.c:691. */
 int owner_of_obliviated_card(int player, int card){
 	int owner = -1;
 	find_obliviation_legacy(player, card, NULL, NULL, NULL, &owner);
 	return owner;
 }
 
-/* ManalinkEh 2022: 0x2682020; original functions/functions.c:717. */
 int check_for_death_trigger_removal(int player, int card){
 	if (is_what(player, card, TYPE_CREATURE) && (get_card_instance(player, card)->kill_code <= KILL_SACRIFICE || get_card_instance(player, card)->kill_code == KILL_STATE_BASED_ACTION)) {
 		int i, k;
@@ -7342,7 +7339,6 @@ int check_for_death_trigger_removal(int player, int card){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2679d40; original functions/functions.c:1048. */
 int get_special_flags(int player, int card, int type_of_special_flag){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( type_of_special_flag == 1 ){
@@ -7357,18 +7353,15 @@ int get_special_flags(int player, int card, int type_of_special_flag){
 	return -1;
 }
 
-/* ManalinkEh 2022: 0x2679db0; original functions/functions.c:1062. */
 int get_special_flags_by_instance(card_instance_t* instance){
 	return instance->ext->special_flags;
 }
 
-/* ManalinkEh 2022: 0x2679dd0; original functions/functions.c:1066. */
 int check_special_flags(int player, int card, int value){
 	card_instance_t *instance = get_card_instance( player, card );
 	return instance->ext->special_flags & value;
 }
 
-/* ManalinkEh 2022: 0x2679e00; original functions/functions.c:1071. */
 void set_special_flags(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7391,7 +7384,6 @@ void set_special_flags(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267a050; original functions/functions.c:1093. */
 void remove_special_flags(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7414,17 +7406,14 @@ void remove_special_flags(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267a110; original functions/functions.c:1115. */
 int get_special_flags2_by_instance(card_instance_t* instance){
 	return instance->ext->special_flags2;
 }
 
-/* ManalinkEh 2022: 0x267a130; original functions/functions.c:1119. */
 int check_special_flags2(int player, int card, int value){
 	return get_special_flags2_by_instance(get_card_instance(player, card)) & value;
 }
 
-/* ManalinkEh 2022: 0x267a160; original functions/functions.c:1123. */
 void set_special_flags2(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7447,7 +7436,6 @@ void set_special_flags2(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267a210; original functions/functions.c:1145. */
 void remove_special_flags2(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7470,18 +7458,15 @@ void remove_special_flags2(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267a2d0; original functions/functions.c:1167. */
 int get_special_flags3_by_instance(card_instance_t* instance){
 	return instance->ext->special_flags3;
 }
 
-/* ManalinkEh 2022: 0x267a2f0; original functions/functions.c:1171. */
 int check_special_flags3(int player, int card, int value){
 	return get_special_flags3_by_instance(get_card_instance(player, card)) & value;
 }
 
 int tutor(int, int, int (*func_ptr)(int, int),  int);	// deprecated
-/* ManalinkEh 2022: 0x267a320; original functions/functions.c:1175. */
 void set_special_flags3(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7504,7 +7489,6 @@ void set_special_flags3(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267a510; original functions/functions.c:1197. */
 void remove_special_flags3(int player, int card, int value){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance( player, card );
@@ -7527,7 +7511,6 @@ void remove_special_flags3(int player, int card, int value){
 	}
 }
 
-/* ManalinkEh 2022: 0x267b020; original functions/functions.c:2027. */
 int find_legacy_effect(int player, int card, int (*func_ptr)(int, int, event_t) ){
 	int result;
 	card_instance_t* leg_inst;
@@ -7542,46 +7525,45 @@ int find_legacy_effect(int player, int card, int (*func_ptr)(int, int, event_t) 
 	return -1;
 }
 
-/* ManalinkEh 2022: 0x267b5a0; original functions/functions.c:2135. */
-int create_legacy_activate_for_opponent(int player, int card, CardFunction func_ptr, int t_player,
-                                        int t_card)
+int create_legacy_activate_for_opponent(int player, int card, int (*func_ptr)(int, int, event_t), int t_player, int t_card)
 {
-  card_instance_t *instance;
-  int result;
-  card_instance_t *argument2;
-  int legacy;
-  int opponent;
+  int card_added = add_card_to_hand(1-player, get_card_instance(player, card)->internal_card_id);
+  ASSERT(card_added != -1);
+  card_instance_t* temp = get_card_instance(1-player, card_added);
 
-  instance = get_card_instance(player, card);
-  opponent = 1 - player;
-  result = add_card_to_hand(opponent, instance->internal_card_id);
-  if (result == -1)
-  {
-    backtrace_and_abort("functions/functions.c:2138\ncard_added != -1");
-  }
-  instance = get_card_instance(opponent, result);
-  instance->state = instance->state & 0xffffffdd | 0x20;
-  hand_count[opponent] = hand_count[opponent] + -1;
-  argument2 = get_card_instance(player, card);
-  memcpy_inst_and_ext(instance, argument2);
-  instance->state = instance->state & 0xffffffdd | 0x20;
-  legacy = create_legacy_activate(opponent, result, func_ptr);
-  obliterate_card(opponent, result);
-  instance = get_card_instance(opponent, legacy);
-  instance->damage_source_player = (int8_t)player;
-  instance->damage_source_card = card;
-  result = get_card_image_number((unsigned int)instance->display_pic_csv_id, player, card);
-  instance->display_pic_num = (uint16_t)result;
-  if (-1 < t_player)
-  {
-    instance->number_of_targets = '\x01';
-    instance->targets[0].player = t_player;
-    instance->targets[0].card = t_card;
-  }
+  // Make sure it's neither in hand nor on battlefield when it gets obliterated
+  temp->state = (temp->state | STATE_INVISIBLE) & ~STATE_IN_PLAY;
+  --hand_count[1-player];
+
+  /* So all the values on the created legacy are correct - create_legacy_effect copies card_color, mana_color, color, STATUS_SLEIGHTED, STATUS_HACKED,
+   * color_id[0..5], and hack_mode[0..5] from (player,card); and sets legacy->initial_color to (player,card)->color. */
+  memcpy_inst_and_ext(temp, get_card_instance(player, card));
+
+  // Still neither in hand nor on battlefield
+  temp->state = (temp->state | STATE_INVISIBLE) & ~STATE_IN_PLAY;
+
+  int legacy = create_legacy_activate(1-player, card_added, func_ptr);
+  obliterate_card(1-player, card_added);
+
+  // Fixup created legacy to point to original card as source
+  card_instance_t* leg = get_card_instance(1-player, legacy);
+  leg->damage_source_player = player;
+  leg->damage_source_card = card;
+
+  // And same art version
+  leg->display_pic_num = get_card_image_number(leg->display_pic_csv_id, player, card);
+
+  // Redundant attachment in targets[0], per create_targetted_legacy_effect()
+  if (t_player >= 0)
+	{
+	  leg->targets[0].player = t_player;
+	  leg->targets[0].card = t_card;
+	  leg->number_of_targets = 1;
+	}
+
   return legacy;
 }
 
-/* ManalinkEh 2022: 0x267c470; original functions/functions.c:3170. */
 int split_cards_id_table(int csvid, int half_played){
 	int result = -1;
 	if( half_played ){
@@ -7829,7 +7811,6 @@ int split_cards_id_table(int csvid, int half_played){
 	return result;
 }
 
-/* ManalinkEh 2022: 0x267cf50; original functions/functions.c:3417. */
 int dfc_front_to_back(int csvid){
   switch (csvid)
 	{
@@ -8165,7 +8146,6 @@ int dfc_front_to_back(int csvid){
   return 0;
 }
 
-/* ManalinkEh 2022: 0x267dce0; original functions/functions.c:3759. */
 int dfc_back_to_front(int csvid){
 
   switch (csvid)
@@ -8501,7 +8481,6 @@ int dfc_back_to_front(int csvid){
   return 0;
 }
 
-/* ManalinkEh 2022: 0x267eed0; original functions/functions.c:5054. */
 int grafdiggers_cages(int player, type_t type, tutor_from_t from){
 	// "player" is maintained as an argument in case a card is printed that affects only one player
 	int p;
@@ -8523,7 +8502,6 @@ int grafdiggers_cages(int player, type_t type, tutor_from_t from){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26955c0; original functions/functions.c:5075. */
 void put_into_play_transformed(int player, int card){
 	card_instance_t* inst = get_card_instance(player, card);
 
@@ -8557,7 +8535,6 @@ void put_into_play_transformed(int player, int card){
 	verify_legend_rule(player, card, cards_data[inst->targets[12].card].id);
 }
 
-/* ManalinkEh 2022: 0x26792c0; original functions/functions.c:7324. */
 static int no_combat_damage_this_turn_to(int player, int card, event_t event)
 {
   card_instance_t* damage = combat_damage_being_prevented(event);
@@ -8574,7 +8551,6 @@ static int no_combat_damage_this_turn_to(int player, int card, event_t event)
   return 0;
 }
 
-/* ManalinkEh 2022: 0x2681450; original functions/functions.c:7340. */
 void negate_combat_damage_this_turn_to(int player, int card, int t_player, int t_card, int alternate_legacy_text_number){
 	int leg = create_targetted_legacy_effect(player, card, &no_combat_damage_this_turn_to, t_player, t_card);
 	if( alternate_legacy_text_number > 0 ){
@@ -8593,7 +8569,6 @@ void negate_combat_damage_this_turn_to(int player, int card, int t_player, int t
 /* Legacy compatibility accessor: original target-slot storage.
  * The recovered extension-backed getter is below. */
 
-/* ManalinkEh 2022: 0x2681710; original functions/functions.c:7559. */
 void enters_the_battlefield_with_counters_fn(int player, int card, event_t event, counter_t type,
 											 int (*fn)(int player, int card))
 {
@@ -8606,7 +8581,6 @@ void enters_the_battlefield_with_counters_fn(int player, int card, event_t event
 	}
 }
 
-/* ManalinkEh 2022: 0x26817d0; original functions/functions.c:7590. */
 int count_basic_lands(int player, int subtype){
 
 	int result = 0;
@@ -8626,7 +8600,6 @@ int count_basic_lands(int player, int subtype){
 	return result;
 }
 
-/* ManalinkEh 2022: 0x269b2e0; original functions/functions.c:8011. */
 int lobotomy_effect(int player, int t_player, int csvid, int max, int flags){
 	// flags & 1 --> Must find all copies of the CSVID
 	// flags & 2 --> Do not shuffle at the end of the effect
@@ -8728,7 +8701,6 @@ int lobotomy_effect(int player, int t_player, int csvid, int max, int flags){
 	return (flags & LOBOTOMY_REPORT_ONLY_EXILED_FROM_HAND) ? exiled_from_hand : result;
 }
 
-/* ManalinkEh 2022: 0x26884f0; original functions/functions.c:8825. */
 void nobody_can_attack_this_turn_and_next_turn(int player, int card, int t_player)
 {
   int leg = create_legacy_effect(player, card, effect_nobody_can_attack_until_eot);
@@ -8743,7 +8715,6 @@ void nobody_can_attack_this_turn_and_next_turn(int player, int card, int t_playe
 	}
 }
 
-/* ManalinkEh 2022: 0x2679600; original functions/functions.c:9717. */
 int effect_this_dies(int player, int card, event_t event)
 {
   /* Local storage:
@@ -8779,157 +8750,112 @@ int effect_this_dies(int player, int card, event_t event)
   return 0;
 }
 
-/* ManalinkEh 2022: 0x2686130; original functions/functions.c:9752. */
-static int this_dies_trigger_impl(int player, int card, event_t event,
-                                       resolve_trigger_t trigger_mode, int who_gets_trigger,
-                                       int attached, int required_kill_code)
+static int this_dies_trigger_impl(int player, int card, event_t event, resolve_trigger_t trigger_mode, int who_gets_trigger, int attached, int required_kill_code)
 {
-  card_instance_t *instance;
-  card_instance_t *dying_instance;
-  int result;
-  unsigned int legacy_state;
-  unsigned int unused_flags;
-  target_t *unused_target_begin;
-  target_t *unused_target_end;
-  target_t *unused_target;
-  bool unused_condition;
-  unsigned char unused_byte;
-  int remaining_triggers;
-  int dying_player;
-  int dying_card;
-  card_instance_t *trigger_instance;
-  unused_byte = 0;
   if (event == EVENT_GRAVEYARD_FROM_PLAY)
-  {
-    if (attached == 0)
-    {
-      instance = in_play(player, card);
-      dying_player = player;
-      dying_card = card;
-      trigger_instance = instance;
-    }
-    else
-    {
-      trigger_instance = in_play(player, card);
-      if (trigger_instance == NULL)
-      {
-        return 0;
-      }
-      dying_player = (int)trigger_instance->damage_target_player;
-      if (trigger_instance->damage_target_player < '\0')
-      {
-        return 0;
-      }
-      dying_card = trigger_instance->damage_target_card;
-      if (dying_card < 0)
-      {
-        return 0;
-      }
-      instance = in_play(dying_player, dying_card);
-      if (who_gets_trigger == 3)
-      {
-        who_gets_trigger = (int)trigger_instance->damage_target_player;
-      }
-    }
-    if ((((instance == NULL) || (dying_card != affected_card)) ||
-         (dying_player != affected_card_controller)) ||
-        (((dying_instance = get_card_instance(dying_player, dying_card),
-           (get_special_flags2_by_instance(dying_instance) & SF2_WILL_BE_EXILED_IF_PUTTED_IN_GRAVE) != 0 ||
-               (result = check_for_death_trigger_removal(dying_player, dying_card), result != 0)) ||
-          (result = is_humiliated(player, card, AL_TRIG), result != 0))))
-    {
-      return 0;
-    }
-    if (required_kill_code == 0)
-    {
-      if (instance->kill_code == 4)
-      {
-        return 0;
-      }
-    }
-    else if ((unsigned int)instance->kill_code != required_kill_code)
-    {
-      return 0;
-    }
-    result = is_what(dying_player, dying_card, 2);
-    remaining_triggers = 1;
-    if (result != 0)
-    {
-      remaining_triggers = card_counts[player][CCOUNTS_TEYSA_KARLOV] + 1;
-    }
-    do
-    {
-      if (who_gets_trigger == player)
-      {
-        result = create_legacy_effect(who_gets_trigger, card, effect_this_dies);
-      }
-      else
-      {
-        if (1 - player != who_gets_trigger)
-        {
-          backtrace_and_abort("functions/functions.c:9804\nwho_gets_trigger == 1-player");
-        }
-        result = create_legacy_effect_for_opponent(player, card, effect_this_dies, -1, -1);
-      }
-      if (result == -1)
-      {
-        backtrace_and_abort("functions/functions.c:9808\nlegacy != -1");
-      }
-      instance = get_card_instance(who_gets_trigger, result);
-      dying_instance = get_card_instance(dying_player, dying_card);
-      if ((dying_instance->state & 0x1000) == 0)
-      {
-        legacy_state = instance->state & 0xffffefff;
-      }
-      else
-      {
-        legacy_state = instance->state | 0x1000;
-      }
-      instance->state = legacy_state;
-      /* The last-known flags moved out of targets[] in 2022. Death-trigger
-         callbacks still need them (for example SF_CORRECTLY_RESOLVED on Rancor). */
-      *instance->ext = *trigger_instance->ext;
-      memcpy(instance->targets, trigger_instance->targets, sizeof(instance->targets));
-      instance->number_of_targets = trigger_instance->number_of_targets;
-      instance->parent_controller = player;
-      instance->parent_card = card;
-      instance->eot_toughness0 = '\x01';
-      instance->eot_toughness3 = (uint8_t)trigger_mode;
-      instance->special_counters_byte = trigger_instance->special_counters_byte;
-      instance->special_counter_type = trigger_instance->special_counter_type;
-      instance->counters2 = trigger_instance->counters2;
-      instance->counters3 = trigger_instance->counters3;
-      instance->counters4 = trigger_instance->counters4;
-      instance->counters_byte = trigger_instance->counters_byte;
-      instance->counters5 = trigger_instance->counters5;
-      instance->counters_m1m1 = trigger_instance->counters_m1m1;
-      instance->damage_target_player = trigger_instance->damage_target_player;
-      instance->damage_target_card = trigger_instance->damage_target_card;
-      result = is_what(player, card, 2);
-      if (result != 0)
-      {
-        result = get_abilities(player, card, EVENT_POWER, -1);
-        instance->power = (int16_t)result;
-        result = get_abilities(player, card, EVENT_TOUGHNESS, -1);
-        instance->toughness = (int16_t)result;
-      }
-      remaining_triggers = remaining_triggers + -1;
-    } while (remaining_triggers != 0);
-  }
-  return (unsigned int)(event == EVENT_RESOLVE_THIS_DIES_TRIGGER);
+	{
+	  int t_player, t_card;
+	  card_instance_t* instance, *t_inst;
+
+	  if (attached)
+		{
+		  instance = in_play(player, card);
+
+		  if (!instance || instance->damage_target_player < 0 || instance->damage_target_card < 0)
+			return 0;
+
+		  t_player = instance->damage_target_player;
+		  t_card = instance->damage_target_card;
+
+		  t_inst = in_play(instance->damage_target_player, instance->damage_target_card);
+
+		  if( who_gets_trigger == 3 )
+			who_gets_trigger = instance->damage_target_player;
+		}
+	  else
+		{
+		  t_player = player;
+		  t_card = card;
+
+		  instance = t_inst = in_play(player, card);
+		}
+
+	  if (!t_inst || !affect_me(t_player, t_card)
+		  || check_special_flags2(t_player, t_card, SF2_WILL_BE_EXILED_IF_PUTTED_IN_GRAVE)
+		  || check_for_death_trigger_removal(t_player, t_card)
+		  || is_humiliated(player, card, AL_TRIG))
+		return 0;
+
+	  if( required_kill_code != 0 && t_inst->kill_code != required_kill_code )
+		return 0;
+
+	  if( required_kill_code == 0 && t_inst->kill_code == KILL_EXILE )
+		return 0;
+
+	  int amount = 1;
+	  if( is_what(t_player, t_card, TYPE_CREATURE) )
+		  amount += card_counts[player][CCOUNTS_TEYSA_KARLOV];
+	  while(amount)
+		{
+		  int legacy;
+		  if (player == who_gets_trigger)
+			legacy = create_legacy_effect(player, card, effect_this_dies);
+		  else
+			{
+			  ASSERT(who_gets_trigger == 1-player);
+			  legacy = create_legacy_effect_for_opponent(player, card, effect_this_dies, -1, -1);
+			}
+
+		  ASSERT(legacy != -1);
+		  card_instance_t* leg = get_card_instance(who_gets_trigger, legacy);
+		  if (get_owner(t_player, t_card) == 0)
+			leg->state &= ~STATE_OWNED_BY_OPPONENT;
+		  else
+			leg->state |= STATE_OWNED_BY_OPPONENT;
+
+		  /* Death callbacks also need last-known flags from the source-owned extension. */
+		  *leg->ext = *instance->ext;
+		  memcpy(leg->targets, instance->targets, sizeof(instance->targets));
+		  leg->number_of_targets = instance->number_of_targets;
+		  leg->parent_controller = player;
+		  leg->parent_card = card;
+		  leg->eot_toughness0 = 1;	// Always show the first alternate text if the text has alternates
+		  leg->eot_toughness3 = trigger_mode;
+
+		  // for e.g. Vexing Sphinx
+		  leg->special_counters_byte = instance->special_counters_byte;
+		  leg->special_counter_type = instance->special_counter_type;
+		  leg->counters2 = instance->counters2;
+		  leg->counters3 = instance->counters3;
+		  leg->counters4 = instance->counters4;
+		  leg->counters_byte = instance->counters_byte;
+		  leg->counters5 = instance->counters5;
+		  leg->counters_m1m1 = instance->counters_m1m1;
+
+		  leg->damage_target_player = instance->damage_target_player;
+		  leg->damage_target_card = instance->damage_target_card;
+
+		  // Store last known power/toughness
+		  if (is_what(player, card, TYPE_CREATURE))
+			{
+			  leg->power = get_power(player, card);
+			  leg->toughness = get_toughness(player, card);
+			}
+		  amount--;
+		}
+	}
+
+  return event == EVENT_RESOLVE_THIS_DIES_TRIGGER;
 }
 
-/* ManalinkEh 2022: 0x2689140; original functions/functions.c:9853. */
 int this_is_sacrificed_trigger(int player, int card, event_t event, resolve_trigger_t trigger_mode){
 	return this_dies_trigger_impl(player, card, event, trigger_mode, player, 0, KILL_SACRIFICE);
 }
 
-/* ManalinkEh 2022: 0x2689170; original functions/functions.c:9857. */
 int this_is_exiled_trigger(int player, int card, event_t event, resolve_trigger_t trigger_mode){
 	return this_dies_trigger_impl(player, card, event, trigger_mode, player, 0, KILL_EXILE);
 }
 
-/* ManalinkEh 2022: 0x268f070; original functions/functions.c:11362. */
 int life_total_can_change(int player){
 	if( check_battlefield_for_id(player, CARD_ID_PLATINUM_EMPERION) ||
 		check_for_id_legacy(player, CARD_ID_TEFERIS_PROTECTION) > -1 )
@@ -8937,7 +8863,6 @@ int life_total_can_change(int player){
 	return 1;
 }
 
-/* ManalinkEh 2022: 0x268fdf0; original functions/functions.c:12260. */
 /* Only the flags=1 specialization survives in the release. */
 static int how_much_life_can_i_pay_impl(int player, int flags){
 
@@ -8950,12 +8875,10 @@ static int how_much_life_can_i_pay_impl(int player, int flags){
 	return life[player];
 }
 
-/* ManalinkEh 2022: 0x26910e0; original functions/functions.c:12271. */
 int how_much_life_can_i_pay(int player){
 	return how_much_life_can_i_pay_impl(player, CPL_PAY_LIFE_FOR_SPELLS_OR_ACTIVATED_ABILITY);
 }
 
-/* ManalinkEh 2022: 0x268d9a0; original functions/functions.c:12547. */
 void dat_ability(int player, int card, event_t event, declare_attackers_trigger_t mode, int skip_store_attackers){
 // Declare attack trigger ability  ("When [this] attack..." or "When you attack...")
 // When using this for "global" abilities "When you attack with [test]", "skip_store_attackers" should be set and "store_attackers" should be implemented separately
@@ -8988,7 +8911,6 @@ void dat_ability(int player, int card, event_t event, declare_attackers_trigger_
 // Returns the first activation card currently on the stack controlled by player that was activated for {player,card}, or NULL if not found.
 
 // Resets {player,card}'s timestamp to now.
-/* ManalinkEh 2022: 0x2694000; original functions/functions.c:12637. */
 void multi_x_spell(int player, int card, event_t event, int num_x){
   if (event == EVENT_CAST_SPELL && affect_me(player, card)
 	  && !played_for_free(player, card) && !is_token(player, card))
@@ -9000,7 +8922,6 @@ void multi_x_spell(int player, int card, event_t event, int num_x){
 }
 
 // Uses {player, card}->targets[11].player.
-/* ManalinkEh 2022: 0x2691b80; original functions/functions.c:14308. */
 int get_toughness_sum(int player){
 
 	int result = 0;
@@ -9020,7 +8941,6 @@ int get_toughness_sum(int player){
 	return result;
 }
 
-/* ManalinkEh 2022: 0x26930f0; original functions/functions.c:15061. */
 int cast_counter_triggered_ability(int player, int card, int target_pos)
 {
 
@@ -9046,7 +8966,6 @@ int cast_counter_triggered_ability(int player, int card, int target_pos)
 	  return 0;
 	}
 }
-/* ManalinkEh 2022: 0x26931c0; original functions/functions.c:15087. */
 int validate_counter_triggered_ability(int player, int card, target_definition_t* td, int target_pos)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -9067,7 +8986,6 @@ int validate_counter_triggered_ability(int player, int card, target_definition_t
 
   return rval;
 }
-/* ManalinkEh 2022: 0x2677990; original functions/functions.c:15108. */
 static int counter_triggered_ability_legacy(int player, int card, event_t event)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -9094,7 +9012,6 @@ static int counter_triggered_ability_legacy(int player, int card, event_t event)
   return 0;
 }
 
-/* ManalinkEh 2022: 0x2693260; original functions/functions.c:15134. */
 int resolve_counter_triggered_ability(int player, int card, target_definition_t* td /*optional*/, int target_pos)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -9122,93 +9039,86 @@ int resolve_counter_triggered_ability(int player, int card, target_definition_t*
 }
 
 // Displays msg in the small horizontal window and sleeps for 2 seconds.
-/* ManalinkEh 2022: 0x2678680; original functions/functions.c:15201. */
-static const char *has_only_1_target_and_could_legally_change_target(int who_chooses, int player,
-                                                               int card, int source_player, int source_card)
+static const char* has_only_1_target_and_could_legally_change_target(int who_chooses, int player, int card, int source_player, int source_card)
 {
-  card_instance_t *instance;
-  const char *error;
-  int result;
+	card_instance_t* eff = get_card_instance(player, card);
+	if( eff->number_of_targets == 0 || eff->number_of_targets > 1)
+		return "must have only 1 target";
+	if( !(call_card_function(player, card, EVENT_CAN_CHANGE_TARGET)) )
+		return "this spell cannot change its target";
 
-  instance = get_card_instance(player, card);
-  error = "must have only 1 target";
-  if (instance->number_of_targets == '\x01')
-  {
-
-    result = call_card_function(player, card, EVENT_CAN_CHANGE_TARGET);
-    error = NULL;
-    if (result == 0)
-    {
-      return "this spell cannot change its target";
-    }
-  }
-  return error;
+	return NULL;
 }
 
-/* ManalinkEh 2022: 0x26934a0; original functions/functions.c:15212. */
-int deflect_one_target(int player, int card, event_t event, target_definition_t *td)
-{
-  int32_t new_target_player;
-  int player_00;
-  card_instance_t *instance;
-  int result;
-  card_instance_t *spell_instance;
+int deflect_one_target(int player, int card, event_t event, target_definition_t* td /*optional*/){
+
   target_definition_t td_default;
+  if (!td)
+	{
+		counterspell_target_definition(player, card, &td_default, TYPE_ANY);
+		td = &td_default;
+		td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
+		td->special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	}
 
-  if (td == NULL)
-  {
-    td = &td_default;
-    counterspell_target_definition(player, card, td, 0xff);
-    td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
-    td->special |= TARGET_SPECIAL_EXTRA_FUNCTION;
-  }
-  if ((td->extra == 0) && (td->special == 0))
-  {
-    td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
-    td->special = 0x8000;
-  }
-  instance = get_card_instance(player, card);
-  player_00 = card_on_stack_controller;
-  result = card_on_stack;
-  if (event != EVENT_CAN_CAST)
-  {
-    if (event == EVENT_CAST_SPELL)
-    {
-      if ((card == affected_card) && (player == affected_card_controller))
-      {
-        instance->targets[0].player = card_on_stack_controller;
-        instance->targets[0].card = result;
-        instance->number_of_targets = '\x01';
-        if (counterspell_validate(player, card, td, 0) == 0)
-        {
-          instance->targets[0].player = -1;
-          instance->targets[0].card = -1;
-          spell_fizzled = 1;
-        }
-        else
-        {
-          dispatch_event_arbitrary_to_one_card(player_00, result, EVENT_CHANGE_TARGET, player_00,
-                                               result, player, card);
-        }
-      }
-    }
-    else if ((event == EVENT_RESOLVE_SPELL) &&
-             (result = counterspell_validate(player, card, td, 0), result != 0))
-    {
-      spell_instance = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-      new_target_player = instance->targets[1].player;
-      spell_instance->targets[0].card = instance->targets[1].card;
-      spell_instance->targets[0].player = new_target_player;
-      new_target_player = instance->targets[2].player;
-      spell_instance->targets[1].card = instance->targets[2].card;
-      spell_instance->targets[1].player = new_target_player;
-    }
-    return 0;
-  }
-  return counterspell(player, card, EVENT_CAN_CAST, td, 0);
+  if( !td->extra && !td->special )
+	{
+		td->extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target);
+		td->special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	}
+
+	card_instance_t *instance = get_card_instance( player, card );
+
+	if (event == EVENT_CAN_CAST ){
+		return counterspell(player, card, event, td, 0);
+	}
+
+	if(event == EVENT_CAST_SPELL && affect_me(player, card) ){
+	//	int p = instance->targets[0].player = stack_cards[stack_size-2].player;
+	//	int c = instance->targets[0].card = stack_cards[stack_size-2].card;
+		int p = instance->targets[0].player = card_on_stack_controller;
+		int c = instance->targets[0].card = card_on_stack;
+		instance->number_of_targets = 1;
+		if( counterspell_validate(player, card, td, 0) ){
+		//	int old_attacking_card_controller = attacking_card_controller;
+		//	int old_attacking_card = attacking_card;
+		//	attacking_card_controller = player;
+		//	attacking_card = card;
+		//	set_special_flags2(p, c, SF2_MISDIRECTION);
+			dispatch_event_arbitrary_to_one_card(p, c, EVENT_CHANGE_TARGET, p, c, player, card);
+		//	call_card_function(p, c, EVENT_CHANGE_TARGET);
+		//	attacking_card_controller = old_attacking_card_controller;
+		//	attacking_card = old_attacking_card;
+		}
+		else{
+			instance->targets[0].player = -1;
+			instance->targets[0].card = -1;
+			spell_fizzled = 1;
+		}
+	}
+
+	if(event == EVENT_RESOLVE_SPELL){
+		if( counterspell_validate(player, card, td, 0) ){
+			int p = instance->targets[0].player;
+			int c = instance->targets[0].card;
+			card_instance_t* spell = get_card_instance(p, c);
+			spell->targets[0] = instance->targets[1];
+			spell->targets[1] = instance->targets[2];	// For select_target_from_either_grave()
+			/*if( is_x_spell(instance->targets[0].player, instance->targets[0].card) ){
+				if (!is_token(instance->targets[0].player, instance->targets[0].card)){
+					set_x_for_x_spells(instance->targets[0].player, instance->targets[0].card, event, get_card_instance(instance->targets[0].player, instance->targets[0].card)->info_slot);
+				}
+				set_special_flags2(instance->targets[0].player, instance->targets[0].card, SF2_X_SPELL);
+				/
+				x_value = 0; For avoiding problem with spells like Green Sun's Zenith and creatures with "X" in the casting cost.
+				/
+			}*/
+		}
+	}
+
+  return 0;
 }
 
-/* ManalinkEh 2022: 0x2693670; original functions/functions.c:15290. */
 int deflect_multi_targets(int player, int card, event_t event, target_definition_t* td /*optional*/){
 
   target_definition_t td_default;
@@ -9275,7 +9185,6 @@ int deflect_multi_targets(int player, int card, event_t event, target_definition
   return 0;
 }
 
-/* ManalinkEh 2022: 0x26835b0; original functions/functions.c:15649. */
 static int extra_combat_legacy(int player, int card, event_t event){
 
 	if( event == EVENT_PHASE_CHANGED && current_phase >= PHASE_MAIN2 && current_turn == player && get_card_instance(player, card)->targets[1].player > 65 ){
@@ -9288,7 +9197,6 @@ static int extra_combat_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26939a0; original functions/functions.c:15661. */
 int extra_combat_effect(int player, int card, event_t event, int untap, test_definition_t *this_test/*optional*/, int can_repeat){
 	//Untap = "Untap all creatures you control"; if this_test is set, only untap those creatures that conform to this_test (eg. Godo, Bandit Warlord, or Relentless Assault "Untap all attacking creatures")
 	//Can_repeat - set to 0 if card stipulates "if it's the first combat phase of the turn"
@@ -9334,7 +9242,6 @@ int extra_combat_effect(int player, int card, event_t event, int untap, test_def
 	return legacy;
 }
 
-/* ManalinkEh 2022: 0x2693e80; original functions/functions.c:15742. */
 int create_card_name_legacy_unattached(int player, int card, int id){
 	int legacy_card = create_legacy_effect_exe(player, card, LEGACY_EFFECT_ASWAN, -1, -1 );
 	card_instance_t *legacy = get_card_instance(player, legacy_card);
@@ -9461,7 +9368,6 @@ void cannot_block_alone(int player, int card, event_t event){
 	}
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int life_total_can_change(int player);
 
 int nightveil_specter_like_ability(int player, int card, event_t event, unsigned int flags, unsigned int cards_to_exile, unsigned int csvid_to_display){
@@ -9580,7 +9486,6 @@ int beginning_of_phase(int player, int card, event_t event, int aff_player, int 
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2697910; original functions/functions.c:17156. */
 int beginning_of_combat(int player, int card, event_t event, int aff_player){
 	if( event == EVENT_CHANGE_TYPE && (current_turn == aff_player || aff_player == ANYBODY) && !(player_has_legal_attacker(current_turn)) && !is_humiliated(player, card, AL_TRIG) )	//any_can_attack
 		event_flags |= EA_FORCE_ATTACK;
@@ -9627,7 +9532,6 @@ void popup(const char* title, const char* fmt, ...)
   }MessageBox(0, buf, title, MB_ICONERROR|MB_TASKMODAL);
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int deflect_one_target(int player, int card, event_t event, target_definition_t *td);
 int deflect_multi_targets(int player, int card, event_t event, target_definition_t *td);
 
@@ -9761,7 +9665,6 @@ static const char* is_not_karoo(int who_chooses, int player, int card, int unuse
 	return "AI helper function";
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 void multi_x_spell(int player, int card, event_t event, int num_x);
 
 int karoo(int player, int card, event_t event, int color1, int color2, int ai_card){
@@ -9908,7 +9811,6 @@ void play_land_sound_effect_force_color(int player, int card, int colors){
 	}
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
 void for_each_creature_damaged_by_me(int player, int card, event_t event, int flags,
                                      void (*fn)(intptr_t, intptr_t, int, int), intptr_t arg1, intptr_t arg2)
@@ -9970,7 +9872,6 @@ void for_each_creature_damaged_by_me(int player, int card, event_t event, int fl
   }
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 void dat_ability(int player, int card, event_t event, declare_attackers_trigger_t mode,
                  int skip_store_attackers);
 int dfc_front_to_back(int csvid);
@@ -10399,16 +10300,13 @@ void new_discard_card(int player, int card, int player_who_controls_effect, int 
 	discard_card_impl(player, card, player_who_controls_effect, flags);
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int pump_until_eot_merge_previous_alt(int player, int card, int t_player, int t_card, int power,
                                       int toughness, int alternate_txt);
 
-#ifndef SHANDALAR
 static int effect_pump_until_eot(int player, int card, event_t event);
 static int pump_ability_until_eot_with_precomputed_sleight_hack_suppress(
     int player, int card, int t_player, int t_card, pump_ability_t *pump);
 
-/* ManalinkEh 2022: 0x26775c0; original functions/functions.c:1219. */
 static int effect_pump_until_eot(int player, int card, event_t event)
 {
   if (event == EVENT_POWER || event == EVENT_TOUGHNESS)
@@ -10424,9 +10322,7 @@ static int effect_pump_until_eot(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int create_legacy_activate_for_opponent(int player, int card, CardFunction func_ptr, int t_player,
                                         int t_card);
 
@@ -10598,7 +10494,6 @@ void new_multidiscard(int player, int quantity, int flags, int player_who_contro
 	}
 }
 
-/* ManalinkEh 2022: 0x269f000; original functions/functions.c:531. */
 static int remove_until_upkeep_legacy(int player, int card, event_t event){
 	card_instance_t* instance;
 	upkeep_trigger_ability(player, card, event, player);
@@ -10633,7 +10528,6 @@ void multidiscard(int player, int quantity, int random){
 	new_multidiscard(player, quantity, random ? DISC_RANDOM : 0, player);
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 void sp_ability_trigger(int controller_of_trigger, event_t event, int trigger_mode, type_t type,
                         test_definition_t *test, int triggering_player, int triggering_card);
 void magecraft_trigger(int controller_of_trigger, event_t event, int trigger_mode, type_t type,
@@ -10657,15 +10551,12 @@ void new_discard_all(int player, int player_who_controls_effect){
 	}
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int can_counter_triggered_ability(int player, int card, event_t event, target_definition_t *td);
 
 void discard_all(int player){
 	new_discard_all(player, player);
 }
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267ab60; original functions/functions.c:1234. */
 int pump_until_eot(int player, int card, int t_player, int t_card, int power, int toughness){
 	int result = create_targetted_legacy_effect(player, card, effect_pump_until_eot, t_player, t_card);
 	card_instance_t* effect = get_card_instance(player, result);
@@ -10679,7 +10570,6 @@ int pump_until_eot(int player, int card, int t_player, int t_card, int power, in
 	return result;
 }
 
-#endif
 
 void new_timestamp(int player, int card)
 {
@@ -10689,7 +10579,6 @@ void new_timestamp(int player, int card)
 
 /* Retained legacy target-layout compatibility body for 0x2693060. */
 
-/* ManalinkEh 2022: 0x267b0a0; original functions/functions.c:2043. */
 target_t find_repeat_legacy_effect_alt(int player, int card, int (*func_ptr)(int, int, event_t),
 									   int target_player_id, int target_card, int alternate_legacy_text,
 									   int whose_control)
@@ -10724,7 +10613,6 @@ target_t find_repeat_legacy_effect_alt(int player, int card, int (*func_ptr)(int
 	return t;
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int attached_leaves_play(int triggering_player, int triggering_card, event_t event,
                          int can_be_suppressed, int can_be_duplicated);
 int test_leaves_play(int triggering_player, int triggering_card, event_t event, int controller,
@@ -10849,7 +10737,6 @@ void display_error_message(const char* msg){
   set_centerwindow_txt("");
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int query(int player, int card, iid_t iid, event_query_t quer);
 
 int you_may_spend_mana_as_though_it_were_mana_of_any_color_to_play_spell(int player, int card, event_t event, int type,
@@ -10943,7 +10830,6 @@ int is_this_dying(int player, int card){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26a2080; original functions/functions.c:743. */
 int leaves_play(int player, int card, event_t event, int can_be_suppressed, int can_be_duplicated){
 	if( trigger_condition == TRIGGER_LEAVE_PLAY && (!is_humiliated(player, card, AL_TRIG) || !can_be_suppressed) ){
 
@@ -10999,10 +10885,8 @@ int leaves_play(int player, int card, event_t event, int can_be_suppressed, int 
 	return 0;
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int this_is_sacrificed_trigger(int player, int card, event_t event, resolve_trigger_t trigger_mode);
 
-/* ManalinkEh 2022: 0x26a33f0; original functions/functions.c:799. */
 int other_leaves_play_mode(int triggering_player, int triggering_card, int t_player, int t_card,
                            event_t event, resolve_trigger_t mode, int can_be_suppressed,
                            int can_be_duplicated)
@@ -11092,13 +10976,11 @@ int other_leaves_play_mode(int triggering_player, int triggering_card, int t_pla
   return 0;
 }
 
-/* ManalinkEh 2022: 0x26a3630; original functions/functions.c:856. */
 int other_leaves_play(int triggering_player, int triggering_card, int t_player, int t_card, event_t event, int can_be_suppressed, int can_be_duplicated)
 {
 	return other_leaves_play_mode(triggering_player, triggering_card, t_player, t_card, event, RESOLVE_TRIGGER_MANDATORY, can_be_suppressed, can_be_duplicated);
 }
 
-/* ManalinkEh 2022: 0x26a3680; original functions/functions.c:861. */
 int attached_leaves_play_mode(int triggering_player, int triggering_card, event_t event, resolve_trigger_t mode, int can_be_suppressed, int can_be_duplicated){
   if (trigger_condition == TRIGGER_LEAVE_PLAY
 	  && affect_me(triggering_player, triggering_card)
@@ -11112,13 +10994,11 @@ int attached_leaves_play_mode(int triggering_player, int triggering_card, event_
   return 0;
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int validate_counter_triggered_ability(int player, int card, target_definition_t *td,
                                        int target_pos);
 int resolve_counter_triggered_ability(int player, int card, target_definition_t *td,
                                       int target_pos);
 
-/* ManalinkEh 2022: 0x26a3750; original functions/functions.c:874. */
 int attached_leaves_play(int triggering_player, int triggering_card, event_t event, int can_be_suppressed, int can_be_duplicated){
 	return attached_leaves_play_mode(triggering_player, triggering_card, event, RESOLVE_TRIGGER_MANDATORY, can_be_suppressed, can_be_duplicated);
 }
@@ -11175,7 +11055,6 @@ int whenever_i_deal_damage_to_a_player(int player, int card, int event, ddbm_fla
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26780e0; original functions/functions.c:19052. */
 static int count_harmonic_prodigy(int player, int card){
 	int c;
 	int result = 0;
@@ -11408,7 +11287,6 @@ void return_cards_exiled_by_me_to_play(int player, int card){
 	}
 }
 
-/* ManalinkEh 2022: 0x26a7dd0; original functions/functions.c:19793. */
 int query(int player, int card, iid_t iid, event_query_t quer){
 	int old_attacking_card = attacking_card;
 	attacking_card = quer;
@@ -11425,7 +11303,6 @@ int query(int player, int card, iid_t iid, event_query_t quer){
 	return rval;
 }
 
-/* ManalinkEh 2022: 0x26a2e90; original functions/functions.c:19809. */
 static int end_the_turn_legacy(int player, int card, event_t event){
 
 	if( event == EVENT_PHASE_CHANGED && (current_phase == PHASE_MAIN1 || current_phase == PHASE_MAIN2) ){
@@ -11471,7 +11348,6 @@ static int end_the_turn_legacy(int player, int card, event_t event){
 
 /* End retained legacy leaves-play test interface: 26a3a80. */
 
-/* ManalinkEh 2022: 0x26a7e80; original functions/functions.c:19846. */
 int end_the_turn(int player, int card, event_t event){
 	//disable spells
 	int card_added1 = target_player_cant_cast_type(player, card, ANYBODY, TYPE_CREATURE|TYPE_ENCHANTMENT|TYPE_ARTIFACT|TARGET_TYPE_PLANESWALKER|TYPE_SPELL|TYPE_EFFECT);
@@ -11519,13 +11395,11 @@ int end_the_turn(int player, int card, event_t event){
 
 /* End retained legacy spell-trigger interface: 26a8120. */
 
-/* ManalinkEh 2022: 0x26a8160; original functions/functions.c:19968. */
 void magecraft_trigger(int controller_of_trigger, event_t event, int trigger_mode, type_t type, test_definition_t *test,
 						int triggering_player, int triggering_card){
 	return sp_ability_trigger_impl(controller_of_trigger, event, trigger_mode, type, test, triggering_player, triggering_card, 1);
 }
 
-/* ManalinkEh 2022: 0x26a81a0; original functions/functions.c:19973. */
 const char* get_color_text(int player, char *buffer, int clr){
 	if (ai_is_speculating == 1){
 		return "";
@@ -11575,10 +11449,8 @@ const char* get_color_text(int player, char *buffer, int clr){
 	return buffer;
 }
 
-#ifndef SHANDALAR
-/* Recovered October 2022 typed consumers and compiler parts. */
+/* Shared typed consumers and private compiler helpers. */
 
-/* ManalinkEh 2022: 0x267ac00; original functions/functions.c:1247. */
 int pump_until_eot_merge_previous_alt(int player, int card, int t_player, int t_card, int power, int toughness,
 									  int alternate_txt)
 {
@@ -11615,17 +11487,13 @@ int pump_until_eot_merge_previous_alt(int player, int card, int t_player, int t_
   return fxc;
 }
 
-/* ManalinkEh 2022: 0x267ad30; original functions/functions.c:1288. */
 int pump_until_eot_merge_previous(int player, int card, int t_player, int t_card, int power, int toughness)
 {
 	return pump_until_eot_merge_previous_alt(player, card, t_player, t_card, power, toughness, 0);
 }
 
-#endif
 
-#ifndef SHANDALAR
 
-/* ManalinkEh 2022: 0x267a730; original functions/functions.c:1293. */
 void default_pump_ability_definition(int player, int card, pump_ability_t *pump, int pow, int tou, int key, int skey){
 	pump->source_p = player;
 	pump->source_c = card;
@@ -11641,12 +11509,9 @@ void default_pump_ability_definition(int player, int card, pump_ability_t *pump,
 	pump->disabling_mode = 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 ability writers and Aura pump consumers. */
+/* Ability writers and Aura pump consumers. */
 
-/* ManalinkEh 2022: 0x26a2390; original functions/functions.c:1308. */
 int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
 {
   subtype_t subtype;
@@ -11926,15 +11791,12 @@ int legacy_effect_pump_ability_until_eot(int player, int card, event_t event)
   return flags & (int)(flags ^ 0xffffffff) >> 0x1f;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 pump effects and cleanup helpers. */
+/* Pump effects and cleanup helpers. */
 static int effect_pump_until_eot(int player, int card, event_t event);
 static int pump_ability_until_eot_with_precomputed_sleight_hack_suppress(
     int player, int card, int t_player, int t_card, pump_ability_t *pump);
 
-/* ManalinkEh 2022: 0x267a790; original functions/functions.c:1480. */
 void get_sleighted_hacked_suppressed_ability(int player, int card, int t_player, int* p_ability, int* p_sp_ability)
 {
   int ability = *p_ability;
@@ -11988,57 +11850,41 @@ void get_sleighted_hacked_suppressed_ability(int player, int card, int t_player,
   *p_sp_ability = sp_ability;
 }
 
-/* ManalinkEh 2022: 0x267ad70; original functions/functions.c:1533. */
-static int pump_ability_until_eot_with_precomputed_sleight_hack_suppress(
-    int player, int card, int t_player, int t_card, pump_ability_t *pump)
-{
-  keyword_t keywords;
-  subtype_t added_subtype;
-  color_test_t added_color;
-  int legacy_card;
-  card_instance_t *instance;
-
-  if ((pump->paue_flags & 0x10000) != 0)
-  {
-    untap_card(t_player, t_card);
-  }
-  legacy_card = create_targetted_legacy_effect(player, card, legacy_effect_pump_ability_until_eot,
-                                           t_player, t_card);
-  instance = get_card_instance(player, legacy_card);
-  instance->number_of_targets = '\x01';
-  instance->targets[0].player = t_player;
-  keywords = pump->key_mod;
-  instance->targets[0].card = t_card;
-  instance->targets[1].player = keywords;
-  instance->targets[1].card = pump->skey_mod;
-  instance->counter_power = (int16_t)pump->pow_mod;
-  instance->counter_toughness = (int16_t)pump->tou_mod;
-  instance->targets[3].player = pump->paue_flags;
-  instance->targets[3].card = pump->eot_removal_method;
-  instance->targets[5].player = pump->can_block_additional_creatures;
-  instance->targets[6].player = pump->source_p;
-  instance->targets[6].card = pump->source_c;
-  added_subtype = pump->subtype;
-  added_color = pump->color;
-  instance->targets[4].player = 1;
-  instance->targets[8].player = added_subtype;
-  instance->targets[8].card = added_color;
-  if (pump->paue_flags & PAUE_END_IF_TARGET_CHANGES_CONTROL)
-  {
-    instance->targets[9].player = t_player;
-    instance->targets[9].card = -1;
-    event_flags |= EA_CONTROLLED;
-  }
-  instance = in_play(t_player, t_card);
-  if (instance != NULL)
-  {
-    instance->regen_status = instance->regen_status | 0x8000000;
-    get_abilities(t_player, t_card, EVENT_ABILITIES, -1);
-  }
-  return legacy_card;
+static int pump_ability_until_eot_with_precomputed_sleight_hack_suppress(int player, int card, int t_player, int t_card, pump_ability_t *pump){
+	if( pump->paue_flags & PAUE_UNTAP ){
+		untap_card(t_player, t_card);
+	}
+	int legacy_card = create_targetted_legacy_effect(player, card, &legacy_effect_pump_ability_until_eot, t_player, t_card);
+	card_instance_t *legacy_instance = get_card_instance(player, legacy_card);
+	legacy_instance->targets[0].player = t_player;
+	legacy_instance->targets[0].card = t_card;
+	legacy_instance->number_of_targets = 1;
+	legacy_instance->targets[1].player = pump->key_mod;
+	legacy_instance->targets[1].card = pump->skey_mod;
+	legacy_instance->counter_power = pump->pow_mod;
+	legacy_instance->counter_toughness = pump->tou_mod;
+	legacy_instance->targets[3].player = pump->paue_flags;
+	legacy_instance->targets[3].card = pump->eot_removal_method;
+	legacy_instance->targets[4].player = 1;
+	legacy_instance->targets[5].player = pump->can_block_additional_creatures;
+	legacy_instance->targets[6].player = pump->source_p;
+	legacy_instance->targets[6].card = pump->source_c;
+	//targets[7].player is the countdown timer
+	legacy_instance->targets[8].player = pump->subtype;
+	legacy_instance->targets[8].card = pump->color;
+	if (pump->paue_flags & PAUE_END_IF_TARGET_CHANGES_CONTROL){
+		legacy_instance->targets[9].player = t_player;
+		legacy_instance->targets[9].card = -1;
+		event_flags |= EA_CONTROLLED;
+	}
+	card_instance_t* targ = in_play(t_player, t_card);
+	if( targ ){
+		targ->regen_status |= KEYWORD_RECALC_ABILITIES;
+		get_abilities(t_player, t_card, EVENT_ABILITIES, -1);
+	}
+	return legacy_card;
 }
 
-/* ManalinkEh 2022: 0x267ae90; original functions/functions.c:1563. */
 int pump_ability(int player, int card, int t_player, int t_card, pump_ability_t *pump){
 	if (pump->key_mod || pump->skey_mod){
 		get_sleighted_hacked_suppressed_ability(player, card, t_player, &pump->key_mod, &pump->skey_mod);
@@ -12046,7 +11892,6 @@ int pump_ability(int player, int card, int t_player, int t_card, pump_ability_t 
 	return pump_ability_until_eot_with_precomputed_sleight_hack_suppress(player, card, t_player, t_card, pump);
 }
 
-/* ManalinkEh 2022: 0x267af00; original functions/functions.c:1570. */
 int pump_ability_until_eot(int player, int card, int t_player, int t_card, int power, int toughness, int ability, int sp_ability)
 {
 	pump_ability_t pump;
@@ -12057,7 +11902,6 @@ int pump_ability_until_eot(int player, int card, int t_player, int t_card, int p
 	return pump_ability(player, card, t_player, t_card, &pump);
 }
 
-/* ManalinkEh 2022: 0x267b1b0; original functions/functions.c:1580. */
 int pump_ability_until_eot_no_repeat_alt(int player, int card, int t_player, int t_card, int ability, int sp_ability,
 										 int alternate_legacy_text_number)
 {
@@ -12082,13 +11926,11 @@ int pump_ability_until_eot_no_repeat_alt(int player, int card, int t_player, int
   return eff;
 }
 
-/* ManalinkEh 2022: 0x267b300; original functions/functions.c:1607. */
 int pump_ability_until_eot_no_repeat(int player, int card, int t_player, int t_card, int ability, int sp_ability)
 {
   return pump_ability_until_eot_no_repeat_alt(player, card, t_player, t_card, ability, sp_ability, -1);
 }
 
-/* ManalinkEh 2022: 0x26825d0; original functions/functions.c:1612. */
 void pump_ability_by_test(int player, int card, int t_player, pump_ability_t *pump, test_definition_t *this_test){
 	if (pump->key_mod || pump->skey_mod){
 		get_sleighted_hacked_suppressed_ability(player, card, t_player, &pump->key_mod, &pump->skey_mod);
@@ -12110,7 +11952,6 @@ void pump_ability_by_test(int player, int card, int t_player, pump_ability_t *pu
 	}
 }
 
-/* ManalinkEh 2022: 0x267af90; original functions/functions.c:1633. */
 int can_block_additional_until_eot(int player, int card, int t_player, int t_card, int num_additional){
 	int legacy_card = create_targetted_legacy_effect(player, card, &legacy_effect_pump_ability_until_eot, t_player, t_card);
 	card_instance_t *legacy_instance = get_card_instance(player, legacy_card);
@@ -12126,7 +11967,6 @@ int can_block_additional_until_eot(int player, int card, int t_player, int t_car
 	return legacy_card;
 }
 
-/* ManalinkEh 2022: 0x2685dd0; original functions/functions.c:1648. */
 void pump_creatures_until_eot(int player, int card, int t_player, int alternate_legacy_text_number, int power, int toughness, int ability, int sp_ability, test_definition_t *this_test /* optional */){
 
 	int i, count;
@@ -12166,7 +12006,6 @@ void pump_creatures_until_eot(int player, int card, int t_player, int alternate_
 	}
 }
 
-/* ManalinkEh 2022: 0x2686520; original functions/functions.c:1689. */
 void pump_creatures_until_eot_no_repeat(int player, int card, int t_player, int alternate_legacy_text_number, int ability, int sp_ability, test_definition_t *this_test /* optional */){
 
 	int i, count;
@@ -12214,7 +12053,6 @@ void pump_creatures_until_eot_no_repeat(int player, int card, int t_player, int 
 	}
 }
 
-/* ManalinkEh 2022: 0x2682750; original functions/functions.c:1737. */
 void pump_creatures_until_eot_merge_pt_alternate_legacy_text(int player, int card, int t_player, int power, int toughness, test_definition_t *this_test /* optional */, int alt_text_number)
 {
   int p, c;
@@ -12237,13 +12075,11 @@ void pump_creatures_until_eot_merge_pt_alternate_legacy_text(int player, int car
 		  }
 }
 
-/* ManalinkEh 2022: 0x2682890; original functions/functions.c:1761. */
 void pump_creatures_until_eot_merge_pt(int player, int card, int t_player, int power, int toughness, test_definition_t *this_test /* optional */)
 {
   pump_creatures_until_eot_merge_pt_alternate_legacy_text(player, card, t_player, power, toughness, this_test, 0);
 }
 
-/* ManalinkEh 2022: 0x2686030; original functions/functions.c:1766. */
 int pump_subtype_until_eot(int player, int card, int t_player, int subtype, int power, int toughness, int ability, int sp_ability ){
 	// subtype = -1 --> pump all creatures.  But you should just call pump_creatures_until_eot() instead then.
 
@@ -12256,7 +12092,6 @@ int pump_subtype_until_eot(int player, int card, int t_player, int subtype, int 
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26860b0; original functions/functions.c:1778. */
 void pump_color_until_eot(int player, int card, int t_player, int clr, int power, int toughness, int ability, int sp_ability ){
 	// clr = -1 --> pump all creatures
 
@@ -12268,7 +12103,6 @@ void pump_color_until_eot(int player, int card, int t_player, int clr, int power
 	pump_creatures_until_eot(player, card, t_player, 0, power, toughness, ability, sp_ability, &this_test);
 }
 
-/* ManalinkEh 2022: 0x267f4a0; original functions/functions.c:5667. */
 int enters_the_battlefield_as_copy_of_any(int player, int card, event_t event, target_definition_t* td, const char* prompt)
 {
   target_t tgt = { -1, -1 };
@@ -12293,7 +12127,6 @@ int enters_the_battlefield_as_copy_of_any(int player, int card, event_t event, t
   return tgt.card >= 0;
 }
 
-/* ManalinkEh 2022: 0x2686bb0; original functions/functions.c:5847. */
 void shapeshift_all(int src_player, int src_card, int t_player, test_definition_t* test, int turn_into_player, int turn_into_card, int mode)
 {
   int test_score = new_get_test_score(test);
@@ -12334,7 +12167,6 @@ void shapeshift_all(int src_player, int src_card, int t_player, test_definition_
  break2:;
 }
 
-/* ManalinkEh 2022: 0x2684210; original functions/functions.c:6906. */
 static int new_specific_cip_impl(int controller_of_trigger, event_t event, int trigger_mode, type_t type,
 								test_definition_t *test, int triggering_player, int triggering_card )
 {
@@ -12391,7 +12223,6 @@ static int new_specific_cip_impl(int controller_of_trigger, event_t event, int t
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2684410; original functions/functions.c:6885. */
 int specific_cip(int player, int card, event_t event, int t_player, int trigger_mode, int type, int flag1, int subtype, int flag2, int color, int flag3, int id, int flag4, int cc, int flag5)
 {
   if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) && reason_for_trigger_controller == player)
@@ -12413,24 +12244,19 @@ int specific_cip(int player, int card, event_t event, int t_player, int trigger_
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2684560; original functions/functions.c:6962. */
 int new_specific_cip(int player, int card, event_t event, int t_player, int trigger_mode, test_definition_t *this_test){
 	return new_specific_cip_impl(player, event, trigger_mode, 0, this_test, player, card);
 }
 
-/* ManalinkEh 2022: 0x2684500; original functions/functions.c:6966. */
 int new_specific_cip_global(int player, event_t event, int trigger_mode, type_t type, test_definition_t *this_test,
 							int triggering_player, int triggering_card )
 {
 	return new_specific_cip_impl(player, event, trigger_mode, type, this_test, triggering_player, triggering_card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 activated-ability core. */
+/* Activated-ability core. */
 
-/* ManalinkEh 2022: 0x2681550; original functions/functions.c:7536. */
 int cannot_attack(int player, int card, event_t event){
 
 	if (event == EVENT_ABILITIES && affect_me(player, card)
@@ -12441,7 +12267,6 @@ int cannot_attack(int player, int card, event_t event){
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26888a0; original functions/functions.c:9038. */
 int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, int black, int blue, int green, int red, int white){
 	// uses "targets[17].card" as storage
 	// bit 12-15 --> -1 colorless mana (min 1) x bit set
@@ -12496,7 +12321,6 @@ int get_cost_mod_for_activated_abilities(int player, int card, int orig_cost, in
 	return result;
 }
 
-/* ManalinkEh 2022: 0x2690310; original functions/functions.c:9438. */
 int generic_shade_amt_can_pump(int player, int card, int pump, int life_to_pay, int cless, int black, int blue, int green, int red, int white, int limit)
 {
   if (pump <= 0 || !can_use_activated_abilities(player, card))
@@ -12591,7 +12415,6 @@ int generic_shade_amt_can_pump(int player, int card, int pump, int life_to_pay, 
   return amt * pump;
 }
 
-/* ManalinkEh 2022: 0x2694580; original functions/functions.c:9944. */
 static void count_for_gfp_ability_and_store_values_impl(int player, int card, int event,
                                                         int t_player, int type,
                                                         test_definition_t *this_test,
@@ -12829,22 +12652,18 @@ static void count_for_gfp_ability_and_store_values_impl(int player, int card, in
   return;
 }
 
-/* ManalinkEh 2022: 0x2694c90; original functions/functions.c:10062. */
 void count_for_gfp_ability_and_store_values_extra(int player, int card, int event, int t_player, int type, int(*extra_check)(int player, int card), int mode, int storage_location){
 	count_for_gfp_ability_and_store_values_impl(player, card, event, t_player, type, NULL, extra_check, mode, storage_location);
 }
 
-/* ManalinkEh 2022: 0x2694ce0; original functions/functions.c:10066. */
 void count_for_gfp_ability_and_store_values(int player, int card, int event, int t_player, int type, test_definition_t *this_test/*optional*/, int mode, int storage_location){
 	count_for_gfp_ability_and_store_values_impl(player, card, event, t_player, type, this_test, NULL, mode, storage_location);
 }
 
-/* ManalinkEh 2022: 0x2694d30; original functions/functions.c:10070. */
 void count_for_gfp_ability(int player, int card, int event, int t_player, int type, test_definition_t *this_test/*optional*/){
 	count_for_gfp_ability_and_store_values_impl(player, card, event, t_player, type, this_test, NULL, 0, 0);
 }
 
-/* ManalinkEh 2022: 0x2689440; original functions/functions.c:10074. */
 int resolve_gfp_ability(int player, int card, event_t event, resolve_trigger_t trig_mode){
 	card_instance_t *instance;
 	if( trigger_condition == TRIGGER_GRAVEYARD_FROM_PLAY && player == reason_for_trigger_controller && (instance = in_play(player, card)) != NULL && instance->targets[11].player > 0 &&
@@ -12868,7 +12687,6 @@ int resolve_gfp_ability(int player, int card, event_t event, resolve_trigger_t t
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x268b720; original functions/functions.c:11106. */
 int charge_mana_from_id_with_cost_mod(int player/*to_charge*/, int card/*to_charge_for - optional; set to -1 to omit*/, event_t event, int csvid, int cost_mod)
 {
   /****************************************************************************************************************
@@ -12979,229 +12797,143 @@ static void write_attack_count(card_instance_t *instance, int32_t *storage, int3
     instance->info_slot = count;
 }
 
-/* ManalinkEh 2022: 0x268d340; original functions/functions.c:12407. */
-void store_attackers(int player, int card, event_t event, declare_attackers_trigger_t mode,
-                          int attacker_player, int attacker_card, test_definition_t *test)
+void store_attackers(int player, int card, event_t event, declare_attackers_trigger_t mode, int attacker_player, int attacker_card, test_definition_t* test)
 {
-  int result;
-  int32_t stored_count;
-  card_instance_t *attacker;
-  card_instance_t *instance;
-  int32_t count;
-  int32_t *storage;
-  if (event == EVENT_DECLARE_ATTACKERS)
-  {
-    result = is_humiliated(player, card, AL_TRIG);
-    if ((result == 0) && (((current_turn == attacker_player || (attacker_player == 2)) &&
-                          (number_of_attackers_declared != 0))))
-    {
-      instance = get_card_instance(player, card);
-      if ((mode & DAT_STORE_IN_INFO_SLOT) == 0)
-      {
-        if ((mode & DAT_STORE_IN_TARGETS_3) == 0)
-        {
-          storage = &instance->targets[1].player;
-          stored_count = instance->targets[1].player;
-        }
-        else
-        {
-          storage = &instance->targets[3].player;
-          stored_count = instance->targets[3].player;
-        }
-      }
-      else
-      {
-        storage = NULL;
-        stored_count = instance->info_slot;
-      }
-      if (stored_count < 0)
-      {
-        write_attack_count(instance, storage, 0);
-      }
-      if ((mode & DAT_ATTACKS_ALONE) == 0)
-      {
-        if (((mode & DAT_ATTACKS_WITH_3_OR_MORE) != 0) && (number_of_attackers_declared < 3))
-        {
-          return;
-        }
-      }
-      else
-      {
-        if (number_of_attackers_declared != 1)
-        {
-          return;
-        }
-        if ((mode & DAT_ATTACKS_WITH_3_OR_MORE) != 0)
-        {
-          return;
-        }
-      }
-      if (test != NULL)
-      {
-        test->state = test->state | 4;
-        result = check_battlefield_for_special_card(player, card, current_turn, 4, test);
-        if (result < (int)(unsigned int)test->qty)
-        {
-          return;
-        }
-      }
-      if ((((mode & DAT_ATTACKS_WITH_2_OR_MORE) == 0) || (1 < number_of_attackers_declared)) &&
-          (((mode & DAT_BATTALION) == 0 ||
-            ((2 < number_of_attackers_declared &&
-              (attacker = get_card_instance(attacker_player, attacker_card),
-               (attacker->state & 4) != 0))))))
-      {
-        result = attacker_card;
-        if (attacker_card < 0)
-        {
-          result = active_cards_count[current_turn] + -1;
-          if (result < 0)
-          {
-            return;
-          }
-          attacker_card = 0;
-        }
-        do
-        {
-          attacker = in_play(current_turn, attacker_card);
+	if (event == EVENT_DECLARE_ATTACKERS && !(is_humiliated(player, card, AL_TRIG)))
+	{
+	  if (attacker_player != current_turn && attacker_player != ANYBODY)
+		return;
 
-          if ((((attacker != NULL) && ((attacker->state & 4) != 0)) &&
-               ((((mode & DAT_ATTACKS_PLAYER) == 0 ||
-                  (attacker = get_card_instance(current_turn, attacker_card),
-                   (attacker->ext->special_flags & SF_ATTACKING_PWALKER) == 0)) &&
-                 (((mode & DAT_ATTACKS_PLANESWALKER) == 0 ||
-                   (attacker = get_card_instance(current_turn, attacker_card),
-                    (attacker->ext->special_flags & SF_ATTACKING_PWALKER) != 0)))))) &&
-              ((test == NULL ||
-                (((test->not_me == 0 || ((test->not_me == 1 && ((card != attacker_card ||
-                                                                 (current_turn != player)))))) &&
-                  (new_make_test_in_play(current_turn, attacker_card, -1, test) != 0))))))
-          {
-            count = read_attack_count(instance, storage);
-            if (((mode & DAT_TRACK) != 0) && ((int)count < 0x40))
-            {
-              ((unsigned char *)&instance->targets[2].player)[count] = (unsigned char)attacker_card;
-              count = read_attack_count(instance, storage);
-            }
-            write_attack_count(instance, storage, count + 1);
-          }
-          attacker_card = attacker_card + 1;
-        } while (attacker_card <= result);
-      }
-    }
-  }
-  else if (event == EVENT_CLEANUP)
-  {
-    instance = get_card_instance(player, card);
-    storage = NULL;
-    if (((mode & DAT_STORE_IN_INFO_SLOT) == 0) &&
-        (storage = &instance->targets[1].player, (mode & DAT_STORE_IN_TARGETS_3) != 0))
-    {
-      storage = &instance->targets[3].player;
-    }
-    write_attack_count(instance, storage, 0);
-    return;
-  }
-  return;
+	  if (number_of_attackers_declared == 0)
+		return;
+
+	  card_instance_t* instance = get_card_instance(player, card);
+	  int32_t* storage = ((mode & DAT_STORE_IN_INFO_SLOT) ? NULL
+						  : (mode & DAT_STORE_IN_TARGETS_3) ? &instance->targets[3].player
+						  : &instance->targets[1].player);
+	  if (read_attack_count(instance, storage) < 0)
+		write_attack_count(instance, storage, 0);
+
+	  if ((mode & DAT_ATTACKS_ALONE) && number_of_attackers_declared != 1)
+		return;
+
+	  if ((mode & DAT_ATTACKS_WITH_3_OR_MORE) && number_of_attackers_declared < 3)
+		return;
+
+	  if( test != NULL ){
+		  test->state |= STATE_ATTACKING;
+		  if( check_battlefield_for_special_card(player, card, current_turn, CBFSC_GET_COUNT, test) < test->qty )
+			return;
+	}
+	  if ((mode & DAT_ATTACKS_WITH_2_OR_MORE) && number_of_attackers_declared < 2){
+		return;
+	  }
+
+		if ( mode & DAT_BATTALION ){
+			if( number_of_attackers_declared < 3){
+				return;
+			}
+			if( ! is_attacking(attacker_player, attacker_card) ){
+				return;
+			}
+		}
+
+	  unsigned char* attackers = (unsigned char*)(&instance->targets[2].player);
+
+	  int c, begin, last;
+	  if (attacker_card >= 0)
+		begin = last = attacker_card;
+	  else
+		{
+		  begin = 0;
+		  last = active_cards_count[current_turn] - 1;
+		}
+
+	  for (c = begin; c <= last; ++c)
+		if (in_play_and_attacking(current_turn, c)
+			&& !((mode & DAT_ATTACKS_PLAYER) && check_special_flags(current_turn, c, SF_ATTACKING_PWALKER))
+			&& !((mode & DAT_ATTACKS_PLANESWALKER) && !check_special_flags(current_turn, c, SF_ATTACKING_PWALKER))
+			&& (!test
+				|| ((test->not_me == 0 || (test->not_me == 1 && !(current_turn == player && c == card)))
+					&& new_make_test_in_play(current_turn, c, -1, test))))
+		  {
+			if ((mode & DAT_TRACK) && read_attack_count(instance, storage) < 64)
+			  attackers[read_attack_count(instance, storage)] = c;
+
+			write_attack_count(instance, storage, read_attack_count(instance, storage) + 1);
+		  }
+	}
+
+	if( event == EVENT_CLEANUP ){
+		card_instance_t* instance = get_card_instance(player, card);
+		int32_t* storage = ((mode & DAT_STORE_IN_INFO_SLOT) ? NULL
+							: (mode & DAT_STORE_IN_TARGETS_3) ? &instance->targets[3].player
+							: &instance->targets[1].player);
+		write_attack_count(instance, storage, 0);
+	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int charge_mana_from_id_with_cost_mod(int player, int card, event_t event, int csvid, int cost_mod);
 
-/* ManalinkEh 2022: 0x268d6a0; original functions/functions.c:12483. */
-int resolve_declare_attackers_trigger(int player, int card, event_t event,
-                                      declare_attackers_trigger_t mode)
-{
-  unsigned char attacker;
-  xtrigger_t condition;
-  int result;
-  card_instance_t *instance;
-  declare_attackers_trigger_t trigger_mode;
-  int32_t stored_count;
-  int32_t *storage;
-  condition = trigger_condition;
-  if (trigger_condition == TRIGGER_XTRIGGER)
-  {
-    condition = xtrigger_impl_value_dont_use_directly;
-  }
-  if ((((condition != XTRIGGER_ATTACKING) || (card != affected_card)) ||
-       (player != affected_card_controller)) ||
-      ((reason_for_trigger_controller != player ||
-        (result = is_humiliated(player, card, AL_TRIG), result != 0))))
-  {
-    return 0;
-  }
-  instance = get_card_instance(player, card);
-  if ((mode & DAT_STORE_IN_INFO_SLOT) == 0)
-  {
-    if ((mode & DAT_STORE_IN_TARGETS_3) == 0)
-    {
-      storage = &instance->targets[1].player;
-      stored_count = instance->targets[1].player;
-    }
-    else
-    {
-      storage = &instance->targets[3].player;
-      stored_count = instance->targets[3].player;
-    }
-  }
-  else
-  {
-    storage = NULL;
-    stored_count = instance->info_slot;
-  }
-  if (stored_count < 1)
-  {
-    return 0;
-  }
-  result = 0;
-  if (event != EVENT_TRIGGER)
-  {
-    if (event == EVENT_RESOLVE_TRIGGER)
-    {
-      result = read_attack_count(instance, storage);
-      if ((mode & DAT_SEPARATE_TRIGGERS) != 0)
-      {
-        attacker = ((unsigned char *)&instance->targets[2].player)[result];
-        if (1 < result)
-        {
-          instance->state = instance->state & 0xfffffeff;
-        }
-        write_attack_count(instance, storage, read_attack_count(instance, storage) - 1);
-        return attacker + 1;
-      }
-    }
-    else if (event != EVENT_END_TRIGGER)
-    {
-      return 0;
-    }
-    write_attack_count(instance, storage, 0);
-    return result;
-  }
-  trigger_mode = mode & 0xf;
-  if (trigger_mode == DAT_RESOLVE_TRIGGER_DUH)
-    trigger_mode = duh_mode(player) ? DAT_RESOLVE_TRIGGER_MANDATORY : DAT_RESOLVE_TRIGGER_OPTIONAL;
-  else if (trigger_mode == 0)
-    trigger_mode = DAT_RESOLVE_TRIGGER_MANDATORY;
-  event_result = event_result | trigger_mode;
+int resolve_declare_attackers_trigger(int player, int card, event_t event, declare_attackers_trigger_t mode){
+  // Stores an internal count of attackers in (player,card)->targets[1].player; returns that amount.
+  if (xtrigger_condition() == XTRIGGER_ATTACKING && affect_me(player, card) && reason_for_trigger_controller == player && !(is_humiliated(player, card, AL_TRIG)))
+	{
+	  card_instance_t* instance = get_card_instance(player, card);
+	  int32_t* storage = ((mode & DAT_STORE_IN_INFO_SLOT) ? NULL
+						  : (mode & DAT_STORE_IN_TARGETS_3) ? &instance->targets[3].player
+						  : &instance->targets[1].player);
+	  if (read_attack_count(instance, storage) <= 0)
+		return 0;
+
+	  if (event == EVENT_TRIGGER)
+		{
+		  int trigger_mode = mode & ((1<<4) - 1);
+
+		  if (trigger_mode == DAT_RESOLVE_TRIGGER_DUH)
+			trigger_mode = duh_mode(player) ? DAT_RESOLVE_TRIGGER_MANDATORY : DAT_RESOLVE_TRIGGER_OPTIONAL;
+		  else if (trigger_mode == 0)
+			trigger_mode = DAT_RESOLVE_TRIGGER_MANDATORY;
+
+		  event_result |= trigger_mode;
+		}
+
+	  if (event == EVENT_RESOLVE_TRIGGER)
+		{
+		  if (mode & DAT_SEPARATE_TRIGGERS)
+			{
+			  unsigned char* attackers = (unsigned char*)(&instance->targets[2].player);
+			  int c = attackers[read_attack_count(instance, storage)];
+			  if (read_attack_count(instance, storage) > 1){
+				  instance->state &= ~STATE_PROCESSING;
+			  }
+			  write_attack_count(instance, storage, read_attack_count(instance, storage) - 1);
+			  return c + 1;
+			}
+		  else
+			{
+			  int amt = read_attack_count(instance, storage);
+			  write_attack_count(instance, storage, 0);
+			  return amt;
+			}
+		}
+
+	  if (event == EVENT_END_TRIGGER)
+		write_attack_count(instance, storage, 0);
+	}
+
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 specialized activation costs. */
-/* ManalinkEh 2022: 0x268d7e0; original functions/functions.c:12534. */
+/* Specialized activation costs. */
 int declare_attackers_trigger(int player, int card, event_t event, declare_attackers_trigger_t mode, int attacker_player, int attacker_card)
 {
 	store_attackers(player, card, event, mode, attacker_player, attacker_card, NULL);
 	return resolve_declare_attackers_trigger(player, card, event, mode);
 }
 
-/* ManalinkEh 2022: 0x268d840; original functions/functions.c:9701. */
 int when_attacks_pump_self(int player, int card, event_t event, int power, int toughness)
 {
   if (declare_attackers_trigger(player, card, event, 0, player, card))
@@ -13218,19 +12950,15 @@ int when_attacks_pump_self(int player, int card, event_t event, int power, int t
   return 0;
 }
 
-/* ManalinkEh 2022: 0x268d940; original functions/functions.c:12541. */
 int declare_attackers_trigger_test(int player, int card, event_t event, declare_attackers_trigger_t mode, int attacker_player, int attacker_card, test_definition_t* test)
 {
 	store_attackers(player, card, event, mode, attacker_player, attacker_card, test);
 	return resolve_declare_attackers_trigger(player, card, event, mode);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 attacker/keyword helpers. */
+/* Attacker/keyword helpers. */
 
-/* ManalinkEh 2022: 0x268e850; original functions/functions.c:13220. */
 int charge_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
 		cless+=(black+blue+green+red+white);
@@ -13262,7 +12990,6 @@ int charge_mana_for_activated_ability(int player, int card, int cless, int black
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x268e9e0; original functions/functions.c:2604. */
 int charge_mana_for_activated_ability_while_resolving(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white)
 {
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
@@ -13274,7 +13001,6 @@ int charge_mana_for_activated_ability_while_resolving(int player, int card, even
   return result;
 }
 
-/* ManalinkEh 2022: 0x26901c0; original functions/functions.c:13251. */
 int has_mana_for_activated_ability(int player, int card, int cless, int black, int blue, int green, int red, int white){
 	// This will break if any of these are -1 to indicate {X}
 	if( check_special_flags2(player, card, SF2_MYCOSYNTH_LATTICE) ){
@@ -13295,7 +13021,6 @@ int has_mana_for_activated_ability(int player, int card, int cless, int black, i
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x2692a40; original functions/functions.c:14935. */
 int counterspell_validate(int player, int card, target_definition_t* td /*optional*/, int target_num){
 	int valid;
 	if (td){
@@ -13319,7 +13044,6 @@ int counterspell_validate(int player, int card, target_definition_t* td /*option
 	return 1;
 }
 
-/* ManalinkEh 2022: 0x2692b30; original functions/functions.c:14863. */
 int counterspell(int player, int card, event_t event, target_definition_t* td /*optional*/, int target_num){
 	card_instance_t* instance = get_card_instance(player, card);
 
@@ -13392,12 +13116,9 @@ int counterspell(int player, int card, event_t event, target_definition_t* td /*
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 entry-trigger helpers. */
+/* Entry-trigger helpers. */
 
-/* ManalinkEh 2022: 0x269c8c0; original functions/functions.c:13396. */
 static int granted_generic_activated_ability_impl(int granting_player, int granting_card, int granted_to_player,
                                       int granted_to_card, event_t event, int mode, int cless,
                                       int black, int blue, int green, int red, int white,
@@ -13959,7 +13680,6 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
   return 0;
 }
 
-/* ManalinkEh 2022: 0x269e2b0; original functions/functions.c:11835. */
 int granted_generic_activated_ability(int granting_player, int granting_card, int granted_to_player,
                                       int granted_to_card, event_t event, int mode, int cless,
                                       int black, int blue, int green, int red, int white,
@@ -14006,10 +13726,7 @@ int vanilla_creature_pumper(int player, int card, event_t event, int req_cless, 
 									 0, td, "TARGET_CREATURE");
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 int deflect_away_from_me(int player, int card, event_t event, int mode, int cless, int black,
                          int blue, int green, int red, int white, uint32_t variable_costs,
                          target_definition_t *td, int must_be_creature);
@@ -14018,14 +13735,12 @@ static const char *has_only_1_target_and_could_legally_change_target_and_targets
                                                                               int targeting_player,
                                                                               int targeting_card);
 
-/* ManalinkEh 2022: 0x269db00; original functions/functions.c:13271. */
 int generic_activated_ability(int player, int card, event_t event, int mode, int cless, int black, int blue, int green, int red, int white,
 							  uint32_t variable_costs, target_definition_t *td, const char *prompt)
 {
   return granted_generic_activated_ability(player, card, player, card, event, mode, cless, black, blue, green, red, white, variable_costs, td, prompt);
 }
 
-/* ManalinkEh 2022: 0x269e690; original functions/functions.c:13279. */
 int attachment_granting_activated_ability(int player, int card, event_t event, int mode,
 										  int cless, int black, int blue, int green, int red, int white,
 										  uint32_t variable_costs, target_definition_t *td, const char *prompt)
@@ -14066,10 +13781,7 @@ int attachment_granting_activated_ability(int player, int card, event_t event, i
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269e810; original functions/functions.c:13321. */
 int equipment_granting_activated_ability(int player, int card, event_t event, const char* dialog_option, int equip_cost, int mode,
 										 int cless, int black, int blue, int green, int red, int white,
 										 uint32_t variable_costs, target_definition_t *td, const char *prompt)
@@ -14129,7 +13841,6 @@ int equipment_granting_activated_ability(int player, int card, event_t event, co
 #undef GRANTED
 }
 
-/* ManalinkEh 2022: 0x2678000; original functions/functions.c:15356. */
 static const char* has_only_1_target_and_could_legally_change_target_and_targets_me(int who_chooses, int player, int card, int targeting_player, int targeting_card)
 {
 	card_instance_t* eff = get_card_instance(player, card);
@@ -14147,85 +13858,70 @@ static const char* has_only_1_target_and_could_legally_change_target_and_targets
 	return NULL;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269e400; original functions/functions.c:15373. */
-int deflect_away_from_me(int player, int card, event_t event, int mode, int cless, int black,
-                         int blue, int green, int red, int white, uint32_t variable_costs,
-                         target_definition_t *td, int must_be_creature)
-{
-  int32_t new_target_player;
-  int saved_attacking_player;
-  card_instance_t *instance;
-  int result;
-  int saved_attacking_card;
-  int stack_player;
-  card_instance_t *spell_instance;
+int deflect_away_from_me(int player, int card, event_t event, int mode, int cless, int black, int blue, int green, int red, int white, uint32_t variable_costs, target_definition_t* td /*optional*/, int must_be_creature){
+	//one target
+
   target_definition_t td_default;
+  if (!td)
+	{
+		counterspell_target_definition(player, card, &td_default, TYPE_ANY);
+		td_default.extra = target_predicate_extra(has_only_1_target_and_could_legally_change_target_and_targets_me);
+		td_default.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+		td = &td_default;
+	}
 
-  if (td == NULL)
-  {
-    td = &td_default;
-    counterspell_target_definition(player, card, td, 0xff);
-    td_default.special = td_default.special | 0x8000;
-    td_default.extra = (intptr_t)has_only_1_target_and_could_legally_change_target_and_targets_me;
-  }
-  instance = get_card_instance(player, card);
-  if (event != EVENT_CAN_ACTIVATE)
-  {
-    if (event == EVENT_ACTIVATE)
-    {
-      if ((1 < stack_size) && (result = granted_generic_activated_ability(
-                                   player, card, player, card, EVENT_ACTIVATE, mode | 0x400, cless,
-                                   black, blue, green, red, white, variable_costs, td, NULL),
-                               stack_player = card_on_stack_controller, result != 0))
-      {
+	//	quicksilver_dragon_card = card;
 
-        instance->number_of_targets = '\x01';
-        instance->targets[0].player = stack_player;
-        result = card_on_stack;
-        instance->targets[0].card = card_on_stack;
-        if (counterspell_validate(player, card, td, 0) != 0)
-        {
+	card_instance_t *instance = get_card_instance( player, card );
 
-          if (must_be_creature != 0)
-          {
-            set_special_flags2(stack_player, result, 0x4000);
-          }
-          saved_attacking_player = attacking_card_controller;
-          saved_attacking_card = attacking_card;
-          attacking_card_controller = player;
-          attacking_card = card;
-          call_card_function(stack_player, result, EVENT_CHANGE_TARGET);
-          attacking_card = saved_attacking_card;
-          attacking_card_controller = saved_attacking_player;
-          remove_special_flags2(stack_player, result, 0x4000);
-        }
-      }
-    }
-    else if ((event == EVENT_RESOLVE_ACTIVATION) &&
-             (stack_player = counterspell_validate(player, card, td, 0), stack_player != 0))
-    {
+	if (event == EVENT_CAN_ACTIVATE ){
+		return generic_activated_ability(player, card, event, GAA_SPELL_ON_STACK | mode, cless, black, blue, green, red, white, variable_costs, td, NULL);
+	}
 
-      spell_instance = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-      new_target_player = instance->targets[1].player;
-      spell_instance->targets[0].card = instance->targets[1].card;
-      spell_instance->targets[0].player = new_target_player;
-    }
-    return 0;
-  }
-  return granted_generic_activated_ability(player, card, player, card, EVENT_CAN_ACTIVATE,
-                                                 mode | 0x400, cless, black, blue, green, red,
-                                                 white, variable_costs, td, NULL);
+	if(event == EVENT_ACTIVATE ){
+		if( stack_size >= 2 && generic_activated_ability(player, card, event, GAA_SPELL_ON_STACK | mode, cless, black, blue, green, red, white, variable_costs, td, NULL) ){
+			int p = instance->targets[0].player = card_on_stack_controller;
+			int c = instance->targets[0].card = card_on_stack;
+			instance->number_of_targets = 1;
+			if( counterspell_validate(player, card, td, 0) ){
+				if( must_be_creature )
+					set_special_flags2(p, c, SF2_QUICKSILVER_DRAGON);
+				int old_attacking_card_controller = attacking_card_controller;
+				int old_attacking_card = attacking_card;
+				attacking_card_controller = player;
+				attacking_card = card;
+				call_card_function(p, c, EVENT_CHANGE_TARGET);
+				attacking_card_controller = old_attacking_card_controller;
+				attacking_card = old_attacking_card;
+				remove_special_flags2(p, c, SF2_QUICKSILVER_DRAGON);
+			}
+		}
+	}
+
+	if(event == EVENT_RESOLVE_ACTIVATION){
+		if( counterspell_validate(player, card, td, 0) ){
+			int p = instance->targets[0].player, c = instance->targets[0].card;
+			card_instance_t* targ = get_card_instance(p, c);
+
+			targ->targets[0] = instance->targets[1];
+		/*	if( is_x_spell(p, c) ){
+				if (!is_token(p, c)){
+					set_x_for_x_spells(p, c, event, targ->info_slot);
+				}
+				set_special_flags2(p, c, SF2_X_SPELL);
+				/
+				x_value = 0; For avoiding problem with spells like Green Sun's Zenith and creatures with "X" in the casting cost.
+				/
+			} */
+		}
+	}
+	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 death-trigger counting and resolution. */
+/* Death-trigger counting and resolution. */
 
-/* ManalinkEh 2022: 0x26a0250; original functions/functions.c:15783. */
 int generic_spell(int player, int card, event_t event, int flags, target_definition_t *td,
                   const char *prompt, int max_targets, test_definition_t *this_test)
 {
@@ -14886,72 +14582,61 @@ int generic_spell(int player, int card, event_t event, int flags, target_definit
   return 0;
 }
 
-/* ManalinkEh 2022: 0x26a1550; original functions/functions.c:11588. */
-int vanilla_pump(int player, int card, event_t event, target_definition_t *td, int power,
-                 int toughness, int keyword, int sp_keyword)
-{
-  uint32_t hack_side_effect = (uint32_t)keyword & 0x1f000000U;
-  target_definition_t td_prompt = *td;
-  const char *prompt = "TARGET_CREATURE";
-  if (td_prompt.allowed_controller == player)
-    prompt = "TARGET_CREATURE_YOU_CONTROL";
-  else if (td_prompt.allowed_controller == 1 - player)
-    prompt = "TARGET_CREATURE_OPPONENTS_CONTROL";
-  bool regenerates = hack_side_effect == 0x0a000000U || hack_side_effect == 0x18000000U;
-  /* These spells create a regeneration shield; Oracle does not require the
-     target to be dying. Resolution below uses regenerate_or_shield(). */
-  if (event == EVENT_RESOLVE_SPELL)
-  {
-    if (valid_target(td))
-    {
-      card_instance_t *instance = get_card_instance(player, card);
-      int leg;
-      if ((keyword & 0xe0ffffffU) == 0 && sp_keyword == 0)
-        leg = pump_until_eot(player, card, instance->targets[0].player,
-                             instance->targets[0].card, power, toughness);
-      else
-        leg = pump_ability_until_eot(player, card, instance->targets[0].player,
-                                     instance->targets[0].card, power, toughness,
-                                     keyword & 0xe0ffffffU, sp_keyword);
-      if (hack_side_effect == 0x03000000U)
-      {
-        if (leg >= 0)
-          alternate_legacy_text(1, player, leg);
-        int cantrip_leg = cantrip(player, card, 1);
-        if (cantrip_leg >= 0)
-          alternate_legacy_text(2, player, cantrip_leg);
-      }
-      else if (hack_side_effect <= 0x03000000U)
-      {
-        if (hack_side_effect == 0x01000000U)
-          draw_a_card(player);
-        else if (hack_side_effect == 0x02000000U)
-          scry(player, 1);
-      }
-      else if (regenerates)
-      {
-        if (leg >= 0)
-          alternate_legacy_text(1, player, leg);
-        int regen_leg = regenerate_or_shield(player, card, instance->targets[0].player,
-                                             instance->targets[0].card);
-        if (regen_leg >= 0)
-          alternate_legacy_text(2, player, regen_leg);
-        if (hack_side_effect == 0x18000000U)
-          return 1;
-      }
-      else if (hack_side_effect == 0x04000000U)
-      {
-        if (leg >= 0)
-          alternate_legacy_text(1, player, leg);
-        return 1;
-      }
-    }
-    kill_card(player, card, KILL_DESTROY);
-  }
-  return generic_spell(player, card, event, 1, td, prompt, 1, NULL);
+int vanilla_pump(int player, int card, event_t event, target_definition_t *td, int power, int toughness, int keyword, int sp_keyword){
+
+	int hack_side_effect = keyword & KEYWORD_RECALC_ALL;
+
+	target_definition_t td_prompt;
+	memcpy(&td_prompt, td, sizeof(target_definition_t));
+	const char* prompt;
+	prompt = "TARGET_CREATURE";
+	if( td_prompt.allowed_controller == player ){
+		prompt = "TARGET_CREATURE_YOU_CONTROL";
+	}
+	else if( td_prompt.allowed_controller == 1-player ){
+		prompt = "TARGET_CREATURE_OPPONENTS_CONTROL";
+	}
+
+	/* Regeneration shields can target a creature before it is dying. */
+
+	if(event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(td) ){
+			card_instance_t* instance = get_card_instance(player, card);
+			keyword &= ~KEYWORD_RECALC_ALL;
+			int leg;
+			if (keyword || sp_keyword){
+				leg = pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, power, toughness, keyword, sp_keyword);
+			} else {
+				leg = pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, power, toughness);
+			}
+			switch (hack_side_effect){
+				case VANILLA_PUMP_DRAW_A_CARD:	draw_a_card(player);	break;
+				case VANILLA_PUMP_SCRY_1:		scry(player, 1);		break;
+				case VANILLA_PUMP_CANTRIP:
+					if (leg >= 0) alternate_legacy_text(1, player, leg);
+					int cantrip_leg = cantrip(player, card, 1);
+					if (cantrip_leg >= 0) alternate_legacy_text(2, player, cantrip_leg);
+					break;
+				case VANILLA_PUMP_DONT_KILL_CARD:
+					if (leg >= 0) alternate_legacy_text(1, player, leg);
+					return 1;
+				case VANILLA_PUMP_REGENERATE:
+				case VANILLA_PUMP_REGENERATE_DONT_KILL_CARD:
+					if (leg >= 0) alternate_legacy_text(1, player, leg);
+					int regen_leg = regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card);
+					if (regen_leg >= 0) alternate_legacy_text(2, player, regen_leg);
+					if (hack_side_effect == VANILLA_PUMP_REGENERATE_DONT_KILL_CARD){
+						return 1;
+					}
+					break;
+			}
+		}
+		kill_card(player, card, KILL_DESTROY);
+	}
+
+	return generic_spell(player, card, event, GS_CAN_TARGET, td, prompt, 1, NULL);
 }
 
-/* ManalinkEh 2022: 0x26a1900; original functions/functions.c:11658. */
 int vanilla_instant_pump(int player, int card, event_t event, int allowed_controller, int preferred_controller, int power, int toughness, int keyword, int sp_keyword)
 {
   if (event == EVENT_CHECK_PUMP && (power || toughness || (sp_keyword & SP_KEYWORD_INDESTRUCTIBLE)))
@@ -14993,7 +14678,6 @@ int vanilla_instant_pump(int player, int card, event_t event, int allowed_contro
   return vanilla_pump(player, card, event, &td, power, toughness, keyword, sp_keyword);
 }
 
-/* ManalinkEh 2022: 0x26a4540; original functions/functions.c:18743. */
 int generic_activated_ability_with_sacrifice_as_cost(int player, int card, event_t event, generic_activated_ability_flags_t flags,
 													int cless, int black, int blue, int green, int red, int white, int gvc_costs,
 													target_definition_t *td, const char *prompt, type_t type, test_definition_t *test,
@@ -15119,7 +14803,6 @@ int generic_activated_ability_with_sacrifice_as_cost(int player, int card, event
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26a4c00; original functions/functions.c:18868. */
 int generic_activated_ability_with_target_in_grave(int player, int card, event_t event, generic_activated_ability_flags_t flags,
 													int cless, int black, int blue, int green, int red, int white, int gvc_costs,
 													target_definition_t *td, const char *prompt, type_t type, test_definition_t *test,
@@ -15256,12 +14939,9 @@ int generic_activated_ability_with_target_in_grave(int player, int card, event_t
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 action and copy helpers. */
+/* Action and copy helpers. */
 
-/* ManalinkEh 2022: 0x26a5370; original functions/functions.c:19061. */
 void etb_ability(int player, int card, event_t event, resolve_trigger_t trigger_mode){
 	if (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) && player == reason_for_trigger_controller
 	  && player == trigger_cause_controller && card == trigger_cause
@@ -15301,7 +14981,6 @@ void etb_ability(int player, int card, event_t event, resolve_trigger_t trigger_
 	}
 }
 
-/* ManalinkEh 2022: 0x26a5a60; original functions/functions.c:19100. */
 void etb_ability_global(int controller_of_trigger, event_t event, int trigger_mode, type_t type, test_definition_t *test,
 						int triggering_player, int triggering_card)
 {
@@ -15369,12 +15048,9 @@ void etb_ability_global(int controller_of_trigger, event_t event, int trigger_mo
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 specific enters-play helpers. */
+/* Specific enters-play helpers. */
 
-/* ManalinkEh 2022: 0x26a66a0; original functions/functions.c:19344. */
 int generic_activated_ability_with_tapsubtype_as_cost(int player, int card, event_t event, generic_activated_ability_flags_t flags,
 													int cless, int black, int blue, int green, int red, int white, int gvc_costs,
 													target_definition_t *td, const char *prompt, target_definition_t *td_subtype,
@@ -15433,15 +15109,13 @@ int generic_activated_ability_with_tapsubtype_as_cost(int player, int card, even
 	return 0;
 }
 
-/* ManalinkEh 2022: 0x26a8080; original functions/functions.c:19896. */
 void disable_legend_rule(int player, int card, event_t event, int t_player){
 	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && in_play(player, card) && !is_humiliated(player, card, AL_STATIC) )
 		disable_legend_rule_impl(t_player);
 }
 
-/* Recovered native October 2022 spell-cast trigger interfaces. */
+/* Spell-cast trigger interfaces. */
 
-/* ManalinkEh 2022: 0x2684f40; original functions/functions.c:19902. */
 static void sp_ability_trigger_impl(int controller_of_trigger, event_t event, int trigger_mode, type_t type, test_definition_t *test,
 						int triggering_player, int triggering_card, int allow_copies)
 {
@@ -15503,23 +15177,19 @@ static void sp_ability_trigger_impl(int controller_of_trigger, event_t event, in
 	}
 }
 
-/* ManalinkEh 2022: 0x26a8120; original functions/functions.c:19963. */
 void sp_ability_trigger(int controller_of_trigger, event_t event, int trigger_mode, type_t type, test_definition_t *test,
 						int triggering_player, int triggering_card){
 	return sp_ability_trigger_impl(controller_of_trigger, event, trigger_mode, type, test, triggering_player, triggering_card, 0);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 life-gain and loss-prevention helpers. */
+/* Life-gain and loss-prevention helpers. */
 
 #define life_gain_context_push push_affected_card_stack
 #define life_gain_context_pop pop_affected_card_stack
 int life_to_lose_on_gain_life;
 int suspend_cannot_lose_the_game;
 
-/* ManalinkEh 2022: 0x268f730; original functions/functions.c:11288. */
 static void gain_life_impl(int player, int amount, int from_lifelink){
 	if( player == ANYBODY ){
 		gain_life(current_turn, amount);
@@ -15563,17 +15233,14 @@ static void gain_life_impl(int player, int amount, int from_lifelink){
 		lose_life(player, life_to_lose_on_gain_life);
 }
 
-/* ManalinkEh 2022: 0x268f900; original functions/functions.c:11331. */
 void gain_life(int player, int amount){
 	return gain_life_impl(player, amount, 0);
 }
 
-/* ManalinkEh 2022: 0x268f9f0; original functions/functions.c:11335. */
 void gain_life_from_lifelink(int player, int amount){
 	return gain_life_impl(player, amount, 1);
 }
 
-/* ManalinkEh 2022: 0x268be60; original functions/functions.c:11341. */
 int trigger_gain_life(int player, int card, event_t event, int who_gains, resolve_trigger_t trigger_mode)
 {
   int amt;
@@ -15595,7 +15262,6 @@ int trigger_gain_life(int player, int card, event_t event, int who_gains, resolv
   return 0;
 }
 
-/* ManalinkEh 2022: 0x268f0b0; original functions/functions.c:11369. */
 int player_can_gain_life_as_cost(int player){
 	if( player_bits[player] & PB_CANT_GAIN_LIFE ){
 		return 0;
@@ -15606,7 +15272,6 @@ int player_can_gain_life_as_cost(int player){
 	return 1;
 }
 
-/* ManalinkEh 2022: 0x2685c90; original functions/functions.c:14700. */
 static int can_lose_the_game_impl(int player)
 {
   for (int controller = 0; controller < 2; ++controller)
@@ -15641,7 +15306,6 @@ static int can_lose_the_game_impl(int player)
   return 1;
 }
 
-/* ManalinkEh 2022: 0x26927f0; original functions/functions.c:14700. */
 int can_lose_the_game(int player){	//see aether_revolt.c > card_exquisite_archangel()
 	if( suspend_cannot_lose_the_game )
 		return 1;
@@ -15676,7 +15340,6 @@ int can_lose_the_game(int player){	//see aether_revolt.c > card_exquisite_archan
 	return 1;
 }
 
-/* ManalinkEh 2022: 0x2692810; original functions/functions.c:14734. */
 void lose_the_game(int player){
 	if (check_battlefield_for_id(player, CARD_ID_EXQUISITE_ARCHANGEL) ){
 		life[player] = -1;
@@ -15701,12 +15364,9 @@ void lose_the_game(int player){
 
 #undef life_gain_context_push
 #undef life_gain_context_pop
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 cannot-lose protection helpers. */
+/* Cannot-lose protection helpers. */
 
-/* ManalinkEh 2022: 0x269a810; original functions/functions.c:75. */
 void ereboss_titan_effect(int player){
 	int count = count_graveyard(player)-1;
 	while( count > -1 ){
@@ -15725,7 +15385,6 @@ void ereboss_titan_effect(int player){
 	}
 }
 
-/* ManalinkEh 2022: 0x2685a40; original functions/functions.c:562. */
 int remove_until_upkeep_impl(int player, int card, int t_player, int t_card, int whose_upkeep, int discard_cards_equal_to_toughness){
 	int legacy = -1;
 	if( in_play(t_player, t_card) ){
@@ -15760,132 +15419,91 @@ int remove_until_upkeep_impl(int player, int card, int t_player, int t_card, int
 	return legacy;
 }
 
-/* ManalinkEh 2022: 0x2685c10; original functions/functions.c:596. */
 int remove_until_upkeep(int player, int card, int t_player, int t_card, int whose_upkeep){
 	return remove_until_upkeep_impl(player, card, t_player, t_card, whose_upkeep, 0);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 native life-loss engine. */
+/* Native life-loss engine. */
 
-/* ManalinkEh 2022: 0x2685c50; original functions/functions.c:600. */
 int remove_until_upkeep_discard_cards_equal_to_toughness(int player, int card, int t_player, int t_card, int whose_upkeep){
 	return remove_until_upkeep_impl(player, card, t_player, t_card, whose_upkeep, 1);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered native October 2022 leaves-play test interfaces. */
+/* Leaves-play test interfaces. */
 
-/* ManalinkEh 2022: 0x26a3790; original functions/functions.c:878. */
-int test_leaves_play_mode(int triggering_player, int triggering_card, event_t event,
-                               int controller, resolve_trigger_t mode, test_definition_t *test,
-                               int can_be_suppressed, int can_be_duplicated)
+int test_leaves_play_mode(int triggering_player, int triggering_card, event_t event, int controller, resolve_trigger_t mode, test_definition_t *test, int can_be_suppressed, int can_be_duplicated)
 {
-  int result;
-  int remaining_triggers;
-  if (test->not_me == 1 && trigger_cause_controller == triggering_player
-      && trigger_cause == triggering_card)
-    return 0;
-  if ((((trigger_condition == TRIGGER_LEAVE_PLAY) && (triggering_card == affected_card)) &&
-       (triggering_player == affected_card_controller)) &&
-      (((result = new_make_test_in_play(trigger_cause_controller, trigger_cause, 0, test),
-         result != 0 && (reason_for_trigger_controller == triggering_player)) &&
-        ((trigger_cause_controller == controller || (controller == 2))))))
-  {
-    result = is_humiliated(triggering_player, triggering_card, AL_TRIG);
-    if (((result == 0) || (can_be_suppressed == 0)) &&
-        ((result = is_this_dying(trigger_cause_controller, trigger_cause),
-          result == 0 ||
-              ((result = check_for_death_trigger_removal(trigger_cause_controller, trigger_cause),
-                can_be_suppressed == 0 || (result == 0))))))
-    {
-      if (event == EVENT_TRIGGER)
-      {
-        if (can_be_suppressed != 0)
-        {
-          event_result = event_result | mode;
-          return 0;
-        }
-        if (((can_be_duplicated == 0) ||
-             (result = is_what(trigger_cause_controller, trigger_cause, 2), result == 0)) ||
-            (result = is_this_dying(trigger_cause_controller, trigger_cause), result == 0))
-        {
-          result = 1;
-        }
-        else
-        {
-          result = card_counts[triggering_player][CCOUNTS_TEYSA_KARLOV] + 1;
-        }
-        do
-        {
-          if (is_what(triggering_player, triggering_card, 0x80) == 0)
-          {
-            call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
-          }
-          else
-          {
-            dispatch_event_arbitrary_to_one_card(triggering_player, triggering_card,
-                                                 EVENT_LEAVES_PLAY_ABILITY,
-                                                 trigger_cause_controller, trigger_cause, -1, -1);
-          }
-          result = result + -1;
-        } while (result != 0);
-      }
-      else
-      {
-        if ((event == EVENT_RESOLVE_TRIGGER) && (can_be_suppressed != 0))
-        {
-          if ((can_be_duplicated == 0) ||
-              ((result = is_what(trigger_cause_controller, trigger_cause, 2),
-                result == 0 ||
-                    (result = is_this_dying(trigger_cause_controller, trigger_cause), result == 0))))
-          {
-            remaining_triggers = 1;
-            result = remaining_triggers;
-          }
-          else
-          {
-            remaining_triggers = card_counts[triggering_player][CCOUNTS_TEYSA_KARLOV] + 1;
-            result = remaining_triggers;
-          }
-          do
-          {
-            if (is_what(triggering_player, triggering_card, 0x80) == 0)
-            {
-              call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
-            }
-            else
-            {
-              dispatch_event_arbitrary_to_one_card(triggering_player, triggering_card,
-                                                   EVENT_LEAVES_PLAY_ABILITY,
-                                                   trigger_cause_controller, trigger_cause, -1, -1);
-            }
-            remaining_triggers = remaining_triggers + -1;
-          } while (remaining_triggers != 0);
-          return result;
-        }
-      }
-    }
-  }
+  if (test->not_me == 1 && trigger_cause_controller == triggering_player && trigger_cause == triggering_card)
+	return 0;
+
+  if (trigger_condition == TRIGGER_LEAVE_PLAY
+	  && affect_me(triggering_player, triggering_card)
+	  && new_make_test_in_play(trigger_cause_controller, trigger_cause, 0, test)
+	  && reason_for_trigger_controller == triggering_player
+	  && (trigger_cause_controller == controller || controller == ANYBODY)
+	  && (!is_humiliated(triggering_player, triggering_card, AL_TRIG) || !can_be_suppressed) )
+	{
+	  if( is_this_dying(trigger_cause_controller, trigger_cause) && check_for_death_trigger_removal(trigger_cause_controller, trigger_cause) && can_be_suppressed ){
+		return 0;
+	  }
+
+	  if (event == EVENT_TRIGGER)
+		{
+		  if (!can_be_suppressed)
+			{
+				  int amount = 1;
+				  if( can_be_duplicated )
+					{
+					  if( is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) && is_this_dying(trigger_cause_controller, trigger_cause) )
+						amount += card_counts[triggering_player][CCOUNTS_TEYSA_KARLOV];
+					}
+				  while(amount)
+					{
+					  if( is_what(triggering_player, triggering_card, TYPE_EFFECT) )
+						dispatch_event_arbitrary_to_one_card(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY, trigger_cause_controller, trigger_cause, -1, -1);
+					  else
+						call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
+					  amount--;
+					}
+				  return amount;
+			}
+		  event_result |= mode;
+		}
+	  else if (event == EVENT_RESOLVE_TRIGGER )
+		{
+		  if (!can_be_suppressed)
+				return 0;
+
+		  int amount = 1;
+		  if( can_be_duplicated )
+			{
+			  if( is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) && is_this_dying(trigger_cause_controller, trigger_cause) )
+				amount += card_counts[triggering_player][CCOUNTS_TEYSA_KARLOV];
+			}
+		  int num = amount;
+		  while(amount)
+			{
+			  if( is_what(triggering_player, triggering_card, TYPE_EFFECT) )
+				dispatch_event_arbitrary_to_one_card(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY, trigger_cause_controller, trigger_cause, -1, -1);
+			  else
+				call_card_function(triggering_player, triggering_card, EVENT_LEAVES_PLAY_ABILITY);
+			  amount--;
+			}
+			return num;
+		}
+	}
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
-/* ManalinkEh 2022: 0x26a3a80; original functions/functions.c:939. */
 int test_leaves_play(int triggering_player, int triggering_card, event_t event, int controller, test_definition_t *test, int can_be_suppressed, int can_be_duplicated)
 {
 	return test_leaves_play_mode(triggering_player, triggering_card, event, controller, RESOLVE_TRIGGER_MANDATORY, test, can_be_suppressed, can_be_duplicated);
 }
 
-/* ManalinkEh 2022: 0x2683c00; original functions/functions.c:2855. */
 int upkeep_trigger_mode_impl(int player, int card, event_t event, resolve_trigger_t trigger_mode, int no_check)
 {
 	int upk = 0;
@@ -15910,10 +15528,7 @@ int upkeep_trigger_mode_impl(int player, int card, event_t event, resolve_trigge
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a2d40; original functions/functions.c:5013. */
 int effect_unearth(int player, int card, event_t event)
 {
   int p;
@@ -15960,10 +15575,7 @@ int effect_unearth(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2683db0; original functions/functions.c:5039. */
 static int haste_and_exile_your_upkeep(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -15979,10 +15591,7 @@ static int haste_and_exile_your_upkeep(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269ba70; original functions/functions.c:5286. */
 /* Mass reanimation stages all recipients before any enter the battlefield. */
 static int new_reanimate_all_impl(int player, int card, int targ_player,
                                   test_definition_t *this_test, reanimate_mode_t action,
@@ -16395,10 +16004,8 @@ static int new_reanimate_all_impl(int player, int card, int targ_player,
   return reanimated_count;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 haste/delayed-removal family. */
+/* Haste/delayed-removal family. */
 static int haste_and_kill_at_eot(int player, int card, event_t event, int kill_mode);
 int haste_and_remove_eot(int player, int card, event_t event);
 int haste_and_sacrifice_eot(int player, int card, event_t event);
@@ -16410,7 +16017,6 @@ void haste_and_sacrifice_token_at_end_of_next_turn(token_generation_t *token, in
 void haste_and_remove_token_at_end_of_next_turn(token_generation_t *token, int beast,
                                                      int number);
 
-/* ManalinkEh 2022: 0x269c810; original functions/functions.c:5532. */
 int new_reanimate_all(int player, int card, int targ_player, test_definition_t *this_test, reanimate_mode_t action){
 	return new_reanimate_all_impl(player, card, targ_player, this_test, action, 0, NULL, NULL);
 }
@@ -16424,7 +16030,6 @@ int new_reanimate_all_with_function(int player, int card, int targ_player,
                                COUNTER_P1_P1, NULL, before_etb);
 }
 
-/* ManalinkEh 2022: 0x269c830; original functions/functions.c:5536. */
 void reanimate_all(int player, int card, int targ_player, int type, int flag1, int subtype, int flag2, int color, int flag3, int id, int flag4, int cc, int flag5, reanimate_mode_t action)
 {
 	test_definition_t test;
@@ -16441,74 +16046,62 @@ void reanimate_all(int player, int card, int targ_player, int type, int flag1, i
 	new_reanimate_all(player, card, targ_player, &test, action);
 }
 
-/* ManalinkEh 2022: 0x2683090; original functions/functions.c:5703. */
 static int shapeshift_target_effect(int player, int card, event_t event)
 {
-  unsigned int mode;
-  int card_00;
-  CardFunction func_ptr;
-  card_instance_t *instance;
-  int result;
-  card_instance_t *current_instance;
-  unsigned int copies_token_characteristics;
-  int target_player;
+  /* Local storage:
+   * targets[0]: Redundant copy of {instance->damage_target_player, instance->damage_target_card}
+   * targets[1].player: mode
+   * targets[1].card: internal_card_id to change into
+   * targets[2].player: effect to add, if SHAPESHIFT_EFFECT_WHEN_REMOVE is set
+   * targets[7].player & targets[8].card: token characteristic-setting effects
+   * targets[10].player: previous special_infos (when copying a token, it has to set them on the card being copied to; this is used to restore them afterward)
+   */
+  card_instance_t* instance = get_card_instance(player, card);
+  int t_player = instance->damage_target_player, t_card = instance->damage_target_card;
 
-  instance = get_card_instance(player, card);
-  mode = instance->targets[1].player;
-  card_00 = instance->damage_target_card;
-  target_player = (int)instance->damage_target_player;
-  func_ptr = (CardFunction)target_load_pointer(&instance->targets[2]);
-  copies_token_characteristics = mode & 0x400000;
-  if (event == EVENT_CHANGE_TYPE && card_00 == affected_card &&
-      (result = instance->targets[1].card, affected_card_controller == target_player) && result != -1 &&
-      ((((unsigned int)land_can_be_played >> 16) & 2) == 0))
-  {
-    event_result = result;
-    if (copies_token_characteristics)
-      set_special_flags2(target_player, card_00, 0x400);
-    else if (!(mode & 1))
-      return 0;
-  }
-  if (copies_token_characteristics)
-    token_characteristic_setting_effects(player, card, event, target_player, card_00);
-  bool expired = (mode & 1) && eot_trigger(player, card, event);
-  if (!expired)
-  {
-    if (event != EVENT_STATIC_EFFECTS || !(mode & 0x800000) ||
-        count_counters(target_player, card_00, mode >> 0x18))
-      return 0;
-  }
-  if (((mode & 2) != 0) && (func_ptr != (CardFunction)(intptr_t)-1))
-  {
-    create_targetted_legacy_activate((int)instance->damage_source_player,
-                                     instance->damage_source_card, func_ptr, target_player, card_00);
-  }
-  if ((copies_token_characteristics != 0) &&
-      (current_instance = get_card_instance(player, card),
-       (current_instance->ext->special_flags2 & SF2_TEMPORARY_COPY_OF_TOKEN) == 0))
-  {
-    set_special_infos(target_player, card_00, instance->targets[10].player);
-  }
-  if (((mode & 8) != 0) && (instance = get_card_instance(player, card),
-                            (instance->ext->special_flags3 & 0x1000000U) != SF3_0))
-  {
-    remove_special_flags(target_player, card_00, 0x1000000);
-  }
-  kill_card(player, card, KILL_EXILE);
-  instance = get_card_instance(target_player, card_00);
-  instance->regen_status = instance->regen_status | 0x1000000;
-  get_abilities(target_player, card_00, EVENT_CHANGE_TYPE, -1);
-  instance = in_play(target_player, card_00);
-  if (instance == NULL)
-  {
-    return 0;
-  }
-  result = get_id(target_player, card_00);
-  verify_legend_rule(target_player, card_00, result);
+  int mode = instance->targets[1].player;
+  int iid = instance->targets[1].card;
+  CardFunction effect_fn = (CardFunction)target_load_pointer(&instance->targets[2]);
+  int counter_type = BYTE3(mode);
+
+  if (event == EVENT_CHANGE_TYPE && affect_me(t_player, t_card)
+	  && iid != -1 && !(land_can_be_played & LCBP_DURING_EVENT_CHANGE_TYPE_SECOND_PASS))
+	{
+	  event_result = iid;
+	  if (mode & SHAPESHIFT_IMPL_COPYING_TOKEN)
+		set_special_flags2(t_player, t_card, SF2_TEMPORARY_COPY_OF_TOKEN);
+	}
+
+  if (mode & SHAPESHIFT_IMPL_COPYING_TOKEN)
+	token_characteristic_setting_effects(player, card, event, t_player, t_card);
+
+  if (((mode & SHAPESHIFT_UNTIL_EOT) && eot_trigger(player, card, event))
+	  || (event == EVENT_STATIC_EFFECTS && (mode & SHAPESHIFT_IMPL_COUNTER_FLAG)
+		  && !count_counters(t_player, t_card, counter_type)))
+	{
+	  if ((mode & SHAPESHIFT_EFFECT_WHEN_REMOVE) && effect_fn != (CardFunction)(intptr_t)-1)
+		create_targetted_legacy_activate(instance->damage_source_player, instance->damage_source_card,
+										 effect_fn,
+										 t_player, t_card);
+
+	  if ((mode & SHAPESHIFT_IMPL_COPYING_TOKEN) && !check_special_flags2(player, card, SF2_TEMPORARY_COPY_OF_TOKEN))	// ie, another shapeshift effect isn't overwriting it too
+		set_special_infos(t_player, t_card, instance->targets[10].player);
+
+	  if ((mode & SHAPESHIFT_RESET_DLR_AT_EOE) && check_special_flags3(player, card, SF3_LEGEND_RULE_DISABLED))
+		remove_special_flags(t_player, t_card, SF3_LEGEND_RULE_DISABLED);
+
+	  kill_card(player, card, KILL_EXILE);
+
+	  card_instance_t* aff = get_card_instance(t_player, t_card);
+	  aff->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
+	  get_abilities(t_player, t_card, EVENT_CHANGE_TYPE, -1);
+	  if (in_play(t_player, t_card))
+		verify_legend_rule(t_player, t_card, get_id(t_player, t_card));
+	}
+
   return 0;
 }
 
-/* ManalinkEh 2022: 0x26867e0; original functions/functions.c:5769. */
 int real_shapeshift_target(int src_player, int src_card, int t_player, int t_card, int turn_into_player, int turn_into_card, int mode)
 {
   int legacy = create_targetted_legacy_effect_replace(src_player, src_card, &shapeshift_target_effect, t_player, t_card);
@@ -16575,7 +16168,6 @@ int real_shapeshift_target(int src_player, int src_card, int t_player, int t_car
   return legacy;
 }
 
-/* ManalinkEh 2022: 0x267f930; original functions/functions.c:6234. */
 void replace_all_instances_of_one_color_word_with_another(int player, int card, int t_player, int t_card){
 	int options[6] = {0, 1, 1, 1, 1, 1};
 	int i;
@@ -16631,7 +16223,6 @@ void replace_all_instances_of_one_color_word_with_another(int player, int card, 
 	}
 }
 
-/* ManalinkEh 2022: 0x267fdc0; original functions/functions.c:6289. */
 void replace_all_instances_of_one_basic_land_type_word_with_another(int player, int card, int t_player, int t_card){
 
 	int options[6] = {0, 1, 1, 1, 1, 1};
@@ -16688,7 +16279,6 @@ void replace_all_instances_of_one_basic_land_type_word_with_another(int player, 
 	}
 }
 
-/* ManalinkEh 2022: 0x269ad40; original functions/functions.c:6972. */
 int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_t *test,
                                            int flags)
 {
@@ -16813,10 +16403,8 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
   return (int32_t)packed_result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 reanimation family. */
+/* Reanimation family. */
 static int new_reanimate_all_impl(int player, int card, int targ_player,
                                   test_definition_t *this_test, reanimate_mode_t action,
                                   counter_t counter_type, int (*effect_fn)(int, int, event_t),
@@ -16845,7 +16433,6 @@ void ereboss_titan_effect(int player);
 int upkeep_trigger_mode_impl(int player, int card, event_t event,
                                   resolve_trigger_t trigger_mode, int no_check);
 
-/* ManalinkEh 2022: 0x2699e10; original functions/functions.c:7761. */
 static int discard_card_by_int_id(int player, int int_crd_id, int effect, test_definition_t *this_test, int source_of_effect){
 	int result = -1;
 	int count = active_cards_count[player]-1;
@@ -16886,7 +16473,6 @@ static int discard_card_by_int_id(int player, int int_crd_id, int effect, test_d
 	return result;
 }
 
-/* ManalinkEh 2022: 0x2699f60; original functions/functions.c:7811. */
 int new_effect_coercion(ec_definition_t *this_definition, test_definition_t *this_test){
 	int initial_index = 0;
 	int ai_index = 0;
@@ -17001,7 +16587,6 @@ int new_effect_coercion(ec_definition_t *this_definition, test_definition_t *thi
 	return result;
 }
 
-/* ManalinkEh 2022: 0x26a3060; original functions/functions.c:11961. */
 /* The surviving release worker covers for_life == 1. */
 static void cannot_lose_the_game_impl(int player, int card, event_t event, int who_cant_lose, int for_life, int for_poison, int for_draw_on_empty_deck){
 
@@ -17094,17 +16679,14 @@ static void cannot_lose_the_game_impl(int player, int card, event_t event, int w
 	}
 }
 
-/* ManalinkEh 2022: 0x26a33c0; original functions/functions.c:12052. */
 void cannot_lose_the_game(int player, int card, event_t event, int who_cant_lose){
 	cannot_lose_the_game_impl(player, card, event, who_cant_lose, 1, 1, 1);
 }
 
-/* ManalinkEh 2022: 0x26a3390; original functions/functions.c:12056. */
 void cannot_lose_the_game_for_having_less_than_0_life(int player, int card, event_t event, int who_cant_lose){
 	cannot_lose_the_game_impl(player, card, event, who_cant_lose, 1, 0, 0);
 }
 
-/* ManalinkEh 2022: 0x268f1b0; original functions/functions.c:12300. */
 int lose_life(int player, int amount)
 {
   if (amount <= 0)
@@ -17212,48 +16794,59 @@ int lose_life(int player, int amount)
   return amount;
 }
 
-/* ManalinkEh 2022: 0x268ecf0; original functions/functions.c:13906.
- * Built-in chooser UI is stubbed; see functions/choose_a_card.cpp. */
-int new_card_from_list(int player, int mode, test_definition_t *test)
-{
-  if (ai_is_speculating == 1)
-    return -1;
+/* Named-card selection uses the source-owned picker in choose_a_card.cpp. */
+int new_card_from_list(int player, int mode, test_definition_t *test){
+	// bitflags for mode :
+	// 1 --> must return a correct value
+	// 2 --> Will return a CSVID
+	// 4 --> Will return an Internal Card Id
 
-  type_t types = test->type;
-  if (types == TYPE_ANY)
-    types |= TARGET_TYPE_PLANESWALKER;
+	if (ai_is_speculating == 1)
+		return -1;
 
-  switch (test->type_flag)
-  {
-  case DOESNT_MATCH:
-    types = ~types;
-    break;
-  case F1_NO_CREATURE:
-    types &= ~TYPE_CREATURE;
-    break;
-  case F1_NO_PWALKER:
-    types &= ~TARGET_TYPE_PLANESWALKER;
-    break;
-  case F1_NONARTIFACT_CREATURE:
-    types = (types & ~TYPE_ARTIFACT) | TYPE_CREATURE;
-    break;
-  }
+	type_t typs = test->type;
+	if (typs == TYPE_ANY)
+		typs |= TARGET_TYPE_PLANESWALKER;
 
-  color_test_t colors = test->color_flag == 2 ? -2 : -1;
-  int selected;
-  if (mode & 1)
-    selected = choose_a_card_test_ct(test->message, test, colors, types);
-  else
-    selected = choose_a_card_test_ct_allow_cancel(test->message, test, colors, types);
+	switch (test->type_flag){
+		case DOESNT_MATCH:
+			typs = ~typs;
+			break;
+		case F1_NO_CREATURE:
+			typs &= ~TYPE_CREATURE;
+			break;
+		case F1_NO_PWALKER:
+			typs &= ~TARGET_TYPE_PLANESWALKER;
+			break;
+		case F1_NONARTIFACT_CREATURE:
+			typs |= TYPE_CREATURE;
+			typs &= ~TYPE_ARTIFACT;
+			break;
+		default:
+			break;
+	}
 
-  if (selected < 0)
-    return -1;
-  if ((mode & 6) == 4)
-    return get_internal_card_id_from_csv_id(selected);
-  return selected;
+	/* No calls to this restrict color except Glittering Wish (multicolor), and the best we can do for that is disable
+	 * colorless. */
+	color_test_t cols = -1;
+	if (test->color_flag == F3_MULTICOLORED)
+		cols = ~COLOR_TEST_COLORLESS;
+
+	int csvid;
+	if (mode & 1)
+		csvid = choose_a_card_test_ct(test->message, test, cols, typs);
+	else
+		csvid = choose_a_card_test_ct_allow_cancel(test->message, test, cols, typs);
+
+	if (csvid < 0)
+		return -1;
+
+	if ((mode & 4) && !(mode & 2))
+		return get_internal_card_id_from_csv_id(csvid);
+	else
+		return csvid;
 }
 
-/* ManalinkEh 2022: 0x2691e10; original functions/functions.c:14372. */
 int reveal_cards_from_your_hand(int player, int card, test_definition_t *this_test){
 
 	int choice = 0;
@@ -17306,7 +16899,6 @@ int reveal_cards_from_your_hand(int player, int card, test_definition_t *this_te
 	return result;
 }
 
-/* ManalinkEh 2022: 0x2692630; original functions/functions.c:14669. */
 void mana_into_string(int cless, int black, int blue, int green, int red, int white, test_definition_t *this_test){
 	char buffer[100];
 	int k;
@@ -17337,57 +16929,50 @@ void mana_into_string(int cless, int black, int blue, int green, int red, int wh
 	strcpy(this_test->message, buffer);
 }
 
-/* ManalinkEh 2022: 0x2691090; original functions/functions.c:16759. */
 static const char* has_mana_to_cast_target(int who_chooses, int player, int card, int targeting_player, int targeting_card)
 {
   return has_mana_to_cast_id(who_chooses, hack_current_event, get_id(player, card)) ? NULL : "not enough mana";
 }
 
-/* ManalinkEh 2022: 0x2696b60; original functions/functions.c:16763. */
-int can_play_cards_as_though_they_had_flash(int player, int card, event_t event,
-                                            target_definition_t *td, const char *prompt,
-                                            int literal)
+int can_play_cards_as_though_they_had_flash(int player, int card, event_t event, target_definition_t* td, const char* prompt, int literal)
 {
-  card_instance_t *instance;
-  int result;
-  if ((event != EVENT_CAN_ACTIVATE) && (event != EVENT_ACTIVATE))
-  {
-    return 0;
-  }
-  bool automatic =
-      ai_is_speculating == 1 || (player == 1 && (((unsigned char)trace_mode & 2) == 0));
-  if ((automatic || event == EVENT_CAN_ACTIVATE) && td->extra == -1)
-  {
-    td->special |= 0x8000;
-    td->extra = (intptr_t)has_mana_to_cast_target;
-  }
+  if (event != EVENT_CAN_ACTIVATE && event != EVENT_ACTIVATE)
+	return 0;
+
+  if ((IS_AI(player) || event == EVENT_CAN_ACTIVATE) && td->extra == -1)
+	{
+	  td->special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+	  td->extra = target_predicate_extra(has_mana_to_cast_target);
+	}
+
   hack_current_event = event;
+
   if (event == EVENT_CAN_ACTIVATE)
-    return can_target(td);
+	return can_target(td);
+
   if (event == EVENT_ACTIVATE)
-  {
-    if (literal == 0)
-    {
-      load_text(NULL, prompt);
-      prompt = text_lines[0];
-    }
-    instance = get_card_instance(player, card);
-    instance->number_of_targets = '\0';
-    result = pick_next_target_noload(td, prompt);
-    if ((result != 0) && (result = charge_mana_from_id_with_cost_mod(
-                              player, instance->targets[0].card, EVENT_ACTIVATE, -1, 0),
-                          result != 0))
-    {
-      result = instance->targets[0].card;
-      instance->number_of_targets = '\0';
-      play_card_in_hand_for_free(instance->targets[0].player, result);
-      cant_be_responded_to = 1;
-    }
-  }
+	{
+	  if (!literal)
+		{
+		  load_text(0, prompt);
+		  prompt = text_lines[0];
+		}
+
+	  card_instance_t* instance = get_card_instance(player, card);
+	  instance->number_of_targets = 0;
+	  if (pick_next_target_noload(td, prompt)
+		  && charge_mana_from_id(player, instance->targets[0].card, event, -1))
+		{
+		  instance->number_of_targets = 0;
+		  play_card_in_hand_for_free(instance->targets[0].player, instance->targets[0].card);
+		  cant_be_responded_to = 1;	// The spell will be respondable to, but this (fake) activation won't
+		}
+	}
+
   return 0;
+
 }
 
-/* ManalinkEh 2022: 0x2677c50; original functions/functions.c:18225. */
 static int fx_permanents_destroyed_this_way_accumulate(int player, int card, event_t event)
 {
   card_instance_t* inst = get_card_instance(player, card);
@@ -17495,10 +17080,7 @@ static int fx_permanents_destroyed_this_way_accumulate(int player, int card, eve
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269f880; original functions/functions.c:18336. */
 card_instance_t* legacy_permanents_destroyed_this_way_accumulate(int src_player, int src_card, card_instance_t* previous_effect, int tgt_player, int tgt_card)
 {
   // It is obscene that not even effect cards can use their full targets array.
@@ -17520,7 +17102,6 @@ card_instance_t* legacy_permanents_destroyed_this_way_accumulate(int src_player,
   return previous_effect;
 }
 
-/* ManalinkEh 2022: 0x269fe40; original functions/functions.c:18459. */
 int exile_top_x_card_you_may_play_them(int player, int card, int howmany, test_definition_t *test, int t_player, mpcfe_mode_t flags){
 	int amount = MIN( howmany, count_deck(t_player) );
 	int legacy = -1;
@@ -17548,10 +17129,7 @@ int exile_top_x_card_you_may_play_them(int player, int card, int howmany, test_d
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678910; original functions/functions.c:18504. */
 static int haste_and_kill_at_eot(int player, int card, event_t event, int kill_mode){
 
 	if( get_card_instance(player, card)->damage_target_player > -1 ){
@@ -17600,26 +17178,17 @@ static int haste_and_kill_at_eot(int player, int card, event_t event, int kill_m
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678ac0; original functions/functions.c:18552. */
 static int generic_haste_and_kill_at_eot_legacy(int player, int card, event_t event ){
 	return haste_and_kill_at_eot(player, card, event, get_card_instance(player, card)->targets[1].card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678a80; original functions/functions.c:18556. */
 int haste_and_remove_eot(int player, int card, event_t event ){
 	return haste_and_kill_at_eot(player, card, event, KILL_EXILE);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695730; original functions/functions.c:5108. */
 static int reanimate_permanent_impl(int player, int card, int target_graveyard, int selected, reanimate_mode_t action, counter_t counter_type, int (*effect_fn)(int, int, event_t), void (*before_etb)(int, int, int, int)){
 	// player = who get the reanimate card
 	// target_graveyard = the player who owns the graveyard in which the cards to reanimate is
@@ -17761,10 +17330,7 @@ static int reanimate_permanent_impl(int player, int card, int target_graveyard, 
 	return card_added;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269b760; original functions/functions.c:5249. */
 int reanimate_permanent(int player, int card, int target_graveyard, int selected, reanimate_mode_t action){
 	int rvalue = reanimate_permanent_impl(player, card, target_graveyard, selected, action, COUNTER_invalid, NULL, NULL);
 	if( rvalue != -1 && !(rvalue & REANIMATE_UNDER_OWNER_CONTROL) && is_what(player, rvalue, TYPE_CREATURE) ){
@@ -17773,10 +17339,7 @@ int reanimate_permanent(int player, int card, int target_graveyard, int selected
 	return rvalue;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269b8f0; original functions/functions.c:5258. */
 int reanimate_permanent_with_effect(int player, int card, int target_graveyard, int selected, reanimate_mode_t action, int (*effect_fn)(int, int, event_t)){
 	int rvalue = reanimate_permanent_impl(player, card, target_graveyard, selected, action, COUNTER_invalid, effect_fn, NULL);
 	if( rvalue != -1 && !(rvalue & REANIMATE_UNDER_OWNER_CONTROL) && is_what(player, rvalue, TYPE_CREATURE) ){
@@ -17785,10 +17348,7 @@ int reanimate_permanent_with_effect(int player, int card, int target_graveyard, 
 	return rvalue;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269b970; original functions/functions.c:5267. */
 int reanimate_permanent_with_counter_and_effect(int player, int card, int target_graveyard, int selected, reanimate_mode_t action, counter_t counter_type, int (*effect_fn)(int, int, event_t))
 {
 	int rvalue = reanimate_permanent_impl(player, card, target_graveyard, selected, action, counter_type, effect_fn, NULL);
@@ -17798,10 +17358,7 @@ int reanimate_permanent_with_counter_and_effect(int player, int card, int target
 	return rvalue;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269b9f0; original functions/functions.c:5278. */
 int reanimate_permanent_with_function(int player, int card, int target_graveyard, int selected, reanimate_mode_t action, void (*before_etb)(int, int, int, int)){
 	int rvalue = reanimate_permanent_impl(player, card, target_graveyard, selected, action, COUNTER_invalid, NULL, before_etb);
 	if( rvalue != -1 && !(rvalue & REANIMATE_UNDER_OWNER_CONTROL) && is_what(player, rvalue, TYPE_CREATURE) ){
@@ -17810,18 +17367,12 @@ int reanimate_permanent_with_function(int player, int card, int target_graveyard
 	return rvalue;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678aa0; original functions/functions.c:18560. */
 int haste_and_sacrifice_eot(int player, int card, event_t event ){
 	return haste_and_kill_at_eot(player, card, event, KILL_SACRIFICE);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a0080; original functions/functions.c:18564. */
 int haste_and_remove_at_beginning_of_next_end_step(int player, int card, int t_player, int t_card, int kill_mode){
 	int legacy = -1;
 	switch( kill_mode ){
@@ -17856,33 +17407,22 @@ int haste_and_remove_at_beginning_of_next_end_step(int player, int card, int t_p
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a01a0; original functions/functions.c:18598. */
 void haste_and_sacrifice_token_at_end_of_next_turn(token_generation_t* token, int beast, int number)
 {
 	haste_and_remove_at_beginning_of_next_end_step(token->s_player, token->s_card, token->t_player, beast, KILL_SACRIFICE);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a01e0; original functions/functions.c:18603. */
 void haste_and_remove_token_at_end_of_next_turn(token_generation_t* token, int beast, int number)
 {
 	haste_and_remove_at_beginning_of_next_end_step(token->s_player, token->s_card, token->t_player, beast, KILL_EXILE);
 }
 
-#endif
 
-#ifndef SHANDALAR
 /* October 2022 shared cycling state at 0x2775470. */
 int card_is_being_cycled = 0;
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679820; original functions/functions.c:125. */
 int is_valid_card(int id){
 	if( id < 0 || id > (available_slots-1) ){
 		return 0;
@@ -17907,28 +17447,19 @@ int is_valid_card(int id){
    return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26798f0; original functions/functions.c:197. */
 const char* get_card_name_by_id(int csvid)
 {
   return cards_ptr[csvid]->name;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679910; original functions/functions.c:202. */
 const char* get_card_name_by_instance(card_instance_t* instance)
 {
   return cards_ptr[cards_data[instance->internal_card_id].id]->name;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679940; original functions/functions.c:207. */
 const char* get_card_or_subtype_name(int subtype_or_csvid)
 {
   if (subtype_or_csvid < 0)
@@ -17943,10 +17474,7 @@ const char* get_card_or_subtype_name(int subtype_or_csvid)
 	return "";
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679c30; original functions/functions.c:1013. */
 int tap_card(int player, int card)
 {
   // 0x4a3170
@@ -17961,10 +17489,7 @@ int tap_card(int player, int card)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679c90; original functions/functions.c:1027. */
 void untap_card(int player, int card)
 {
   // inlined in untap_phase()
@@ -17979,19 +17504,13 @@ void untap_card(int player, int card)
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679d10; original functions/functions.c:1043. */
 void untap_card_no_event(int player, int card)
 {
   get_card_instance(player, card)->state &= ~STATE_TAPPED;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267a900; original functions/functions.c:1847. */
 int count_shrines( int player, int card ){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_ENCHANTMENT);
@@ -18002,10 +17521,7 @@ int count_shrines( int player, int card ){
 	return target_available(player, card, &td);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bbb0; original functions/functions.c:2402. */
 int count_cards_by_id(int player, int id){
 	int total = 0;
 	int i;
@@ -18023,10 +17539,7 @@ int count_cards_by_id(int player, int id){
 	return total;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268ff90; original functions/functions.c:2449. */
 int has_mana_multi(int player, int colorless, int black, int blue, int green, int red, int white){
 	int krrik_offset = 0;
 	if(card_flags[player] & CFLAGS_KRRIK)
@@ -18044,10 +17557,7 @@ int has_mana_multi(int player, int colorless, int black, int blue, int green, in
 	return check_mana_multi(player);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268fe30; original functions/functions.c:2466. */
 int has_mana_multi_a(int player, int colorless, int black, int blue, int green, int red, int white)
 {
   int krrik_offset = 0;
@@ -18085,10 +17595,7 @@ int has_mana_multi_a(int player, int colorless, int black, int blue, int green, 
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bc50; original functions/functions.c:2503. */
 int charge_mana_multi(int player, int colorless, int black, int blue, int green, int red, int white){
 	PAY_MANA_COLORLESS =	colorless;
 	PAY_MANA_BLACK =		black;
@@ -18103,10 +17610,7 @@ int charge_mana_multi(int player, int colorless, int black, int blue, int green,
 	return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bcb0; original functions/functions.c:2517. */
 int charge_mana_multi_a(int player, int colorless, int black, int blue, int green, int red, int white, int artifact){
 	PAY_MANA_COLORLESS =	colorless;
 	PAY_MANA_BLACK =		black;
@@ -18122,10 +17626,7 @@ int charge_mana_multi_a(int player, int colorless, int black, int blue, int gree
 	return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bd20; original functions/functions.c:2534. */
 int charge_mana_while_resolving(int player, int card, event_t event, int charged_player, color_t color, int amount)
 {
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
@@ -18137,10 +17638,7 @@ int charge_mana_while_resolving(int player, int card, event_t event, int charged
   return spell_fizzled == 1 ? 0 : 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bda0; original functions/functions.c:2545. */
 int charge_mana_while_resolving_csvid(int csvid, event_t event, int charged_player, color_t color, int amount)
 {
   int card_added = add_card_to_hand(charged_player, get_internal_card_id_from_csv_id(csvid));
@@ -18159,10 +17657,7 @@ int charge_mana_while_resolving_csvid(int csvid, event_t event, int charged_play
   return spell_fizzled == 1 ? 0 : 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267be70; original functions/functions.c:2563. */
 int charge_mana_multi_while_resolving(int player, int card, event_t event, int charged_player, int colorless, int black, int blue, int green, int red, int white)
 {
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
@@ -18174,10 +17669,7 @@ int charge_mana_multi_while_resolving(int player, int card, event_t event, int c
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267bf30; original functions/functions.c:2574. */
 int charge_mana_multi_while_resolving_csvid(int csvid, event_t event, int charged_player, int colorless, int black, int blue, int green, int red, int white)
 {
   int card_added = add_card_to_hand(charged_player, get_internal_card_id_from_csv_id(csvid));
@@ -18196,10 +17688,7 @@ int charge_mana_multi_while_resolving_csvid(int csvid, event_t event, int charge
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c030; original functions/functions.c:2592. */
 int charge_mana_hybrid_while_resolving(int player, int card, event_t event, int amt_colored, color_t first_color, color_t second_color, int amt_colorless)
 {
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
@@ -18211,10 +17700,7 @@ int charge_mana_hybrid_while_resolving(int player, int card, event_t event, int 
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c0c0; original functions/functions.c:2626. */
 int is_basic_land_by_id(int id){
 if( id == CARD_ID_FOREST || id == CARD_ID_ISLAND || id == CARD_ID_SWAMP || id == CARD_ID_PLAINS || id == CARD_ID_MOUNTAIN || id == CARD_ID_SNOW_COVERED_FOREST ||
 	            id == CARD_ID_SNOW_COVERED_ISLAND || id == CARD_ID_SNOW_COVERED_MOUNTAIN || id == CARD_ID_SNOW_COVERED_PLAINS || id == CARD_ID_SNOW_COVERED_SWAMP || id == CARD_ID_WASTES)
@@ -18224,20 +17710,14 @@ if( id == CARD_ID_FOREST || id == CARD_ID_ISLAND || id == CARD_ID_SWAMP || id ==
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c110; original functions/functions.c:2615. */
 int is_basic_land(int player, int card)
 {
   return player == -1 ? is_basic_land_by_id(cards_data[card].id) :
          is_what(player, card, TYPE_LAND) && has_subtype(player, card, SUBTYPE_BASIC);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c190; original functions/functions.c:2828. */
 int choose_a_color(int player, int ai_choice){
 	int result = -1;
 	while(result == -1){
@@ -18246,10 +17726,7 @@ int choose_a_color(int player, int ai_choice){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c1d0; original functions/functions.c:2836. */
 int choose_a_color_from(int player, int ai_choice, color_test_t available_colors){
 	int result = -1;
 	while(result == -1){
@@ -18258,10 +17735,7 @@ int choose_a_color_from(int player, int ai_choice, color_test_t available_colors
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267c3a0; original functions/functions.c:2935. */
 int get_global_color_hack(int player){
 	//This function is now all but depreciated - it may be ready for removal, I'm not sure. The only thing I see using it is painters_servant_hack,
 	//  which I don't think is used anywhere.
@@ -18307,10 +17781,7 @@ int get_global_color_hack(int player){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267ea70; original functions/functions.c:4094. */
 int get_color(int player, int card)
 {
   int result = get_abilities(player, card, EVENT_SET_COLOR, -1);
@@ -18324,10 +17795,7 @@ int get_color(int player, int card)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267eaf0; original functions/functions.c:4103. */
 int get_color_by_internal_id_no_hack(int internal_id){
 
 	int clr = cards_data[internal_id].color;
@@ -18348,10 +17816,7 @@ int get_color_by_internal_id_no_hack(int internal_id){
 	return clr;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267eb80; original functions/functions.c:4193. */
 int is_creature_dead(void){
 	int p=0;
 	for(p=0;p<2;p++){
@@ -18368,10 +17833,7 @@ int is_creature_dead(void){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267ed20; original functions/functions.c:4847. */
 static int split_cards_cmc_table_by_id(int csvid, int half_played)
 {
   int first = split_cards_id_table(csvid, 1);
@@ -18387,10 +17849,7 @@ static int split_cards_cmc_table_by_id(int csvid, int half_played)
   return result + get_cmc_by_internal_id(get_internal_card_id_from_csv_id(second));
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267ecb0; original functions/functions.c:4938. */
 int get_cmc_by_internal_id(int iid)
 {
   int result = cards_data[iid].cc[0];
@@ -18403,10 +17862,7 @@ int get_cmc_by_internal_id(int iid)
   return split < 0 ? result : split;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694100; original functions/functions.c:4885. */
 int get_cmc(int player, int card)
 {
   if (player == -1)
@@ -18446,10 +17902,7 @@ int get_cmc(int player, int card)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2682fe0; original functions/functions.c:4973. */
 int legacy_change_color(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 	int p = instance->targets[0].player;
@@ -18472,10 +17925,7 @@ int legacy_change_color(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f030; original functions/functions.c:5568. */
 void cloning(int player, int card, int t_player, int t_card){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( t_player == -1 ){
@@ -18531,10 +17981,7 @@ void cloning(int player, int card, int t_player, int t_card){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f2d0; original functions/functions.c:5624. */
 void cloning_and_verify_legend(int player, int card, int t_player, int t_card)
 {
   cloning(player, card, t_player, t_card);
@@ -18547,10 +17994,7 @@ void cloning_and_verify_legend(int player, int card, int t_player, int t_card)
 	verify_legend_rule(player, card, get_id(player, card));
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f570; original functions/functions.c:5692. */
 int enters_the_battlefield_as_copy_of_any_creature(int player, int card, event_t event)
 {
   target_definition_t td;
@@ -18562,9 +18006,7 @@ int enters_the_battlefield_as_copy_of_any_creature(int player, int card, event_t
   return enters_the_battlefield_as_copy_of_any(player, card, event, &td, "SELECT_A_CREATURE");
 }
 
-#endif
 
-#ifndef SHANDALAR
 static int create_targetted_legacy_effect_replace(int player, int card, int (*func_ptr)(int, int, event_t), int target_player_id, int target_card){
 	int eff = find_repeat_legacy_effect(player, card, func_ptr, target_player_id, target_card);
 	if (eff != -1){
@@ -18573,10 +18015,7 @@ static int create_targetted_legacy_effect_replace(int player, int card, int (*fu
 	return create_targetted_legacy_effect(player, card, func_ptr, target_player_id, target_card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2686b30; original functions/functions.c:5836. */
 int shapeshift_target(int src_player, int src_card, int t_player, int t_card, int turn_into_player, int turn_into_card, int mode)
 {
   int legacy = real_shapeshift_target(src_player, src_card, t_player, t_card, turn_into_player, turn_into_card, mode);
@@ -18587,10 +18026,7 @@ int shapeshift_target(int src_player, int src_card, int t_player, int t_card, in
   return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f5e0; original functions/functions.c:5887. */
 void land_animation(int player, int card){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -18608,10 +18044,7 @@ void land_animation(int player, int card){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f6a0; original functions/functions.c:5991. */
 int is_colorless(int player, int card){
 	if( get_color(player, card) < 2 ){
 		return 1;
@@ -18619,10 +18052,7 @@ int is_colorless(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f6d0; original functions/functions.c:5998. */
 int is_target(int player, int card, int controller_of_effect)
 {
   int i, j;
@@ -18637,10 +18067,7 @@ int is_target(int player, int card, int controller_of_effect)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f7a0; original functions/functions.c:6116. */
 int get_colors_to_sleight_from_text(int csvid)
 {
 	char *txt = cards_ptr[csvid]->rules_text;
@@ -18669,10 +18096,7 @@ int get_colors_to_sleight_from_text(int csvid)
 	return colors_to_sleight;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678430; original functions/functions.c:6145. */
 static int get_colors_to_hack_from_rules_text(int csvid)
 {
 	char *txt = cards_ptr[csvid]->rules_text;
@@ -18701,10 +18125,7 @@ static int get_colors_to_hack_from_rules_text(int csvid)
 	return colors_to_sleight;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678330; original functions/functions.c:6173. */
 static int get_colors_to_hack_from_type_text(int csvid)
 {
 	const char *txt = cards_ptr[csvid]->type_text;
@@ -18733,20 +18154,14 @@ static int get_colors_to_hack_from_type_text(int csvid)
 	return colors_to_sleight;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f8a0; original functions/functions.c:6201. */
 int get_colors_to_hack_from_csvid(int csvid){
 	int result = get_colors_to_hack_from_type_text(csvid);
 	result |= get_colors_to_hack_from_rules_text(csvid);
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f8c0; original functions/functions.c:6208. */
 int get_hacked_color(int player, int card, int color)
 {
 	// 0x004A65A0
@@ -18760,10 +18175,7 @@ int get_hacked_color(int player, int card, int color)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x267f900; original functions/functions.c:6221. */
 int get_sleighted_color(int player, int card, int color)
 {
   card_instance_t *instance;
@@ -18776,10 +18188,7 @@ int get_sleighted_color(int player, int card, int color)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680270; original functions/functions.c:6346. */
 const char* get_sleighted_color_text(int player, int card, const char* fmt, int orig_color_t){
 	if (ai_is_speculating == 1){
 		return "";
@@ -18805,10 +18214,7 @@ const char* get_sleighted_color_text(int player, int card, const char* fmt, int 
 	return buf;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26802f0; original functions/functions.c:6372. */
 const char* get_sleighted_color_text2(int player, int card, const char* fmt, int orig_color_t_1, int orig_color_t_2){
 	if (ai_is_speculating == 1){
 		return "";
@@ -18835,10 +18241,7 @@ const char* get_sleighted_color_text2(int player, int card, const char* fmt, int
 	return buf;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26803c0; original functions/functions.c:6398. */
 int get_sleighted_color_test(int player, int card, int orig_color_test){
 	if (card < 0 || player < 0){
 		return orig_color_test;
@@ -18867,10 +18270,7 @@ int get_sleighted_color_test(int player, int card, int orig_color_test){
 	return COLOR_TEST_BLACK << (get_sleighted_color(player, card, orig_color_test) - 1);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26804d0; original functions/functions.c:4124. */
 int get_color_by_internal_id(int player, int internal_id){
 
 	//find which card is hacking cards in GY
@@ -18931,10 +18331,7 @@ int get_color_by_internal_id(int player, int internal_id){
 	return clr;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26806c0; original functions/functions.c:4185. */
 int get_color_real_or_iid(int player_or_owner, int player_or_negone, int card_or_iid)
 {
   // That player=-1 card=iid convention has always been a terrible idea.
@@ -18943,10 +18340,7 @@ int get_color_real_or_iid(int player_or_owner, int player_or_negone, int card_or
 		  : get_color_by_internal_id(player_or_owner, card_or_iid));	// a card not-in-play
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26806f0; original functions/functions.c:4995. */
 void change_color(int player, int card, int t_player, int t_card, color_test_t new_color, change_color_t mode){
 	// mode = 1 -> Add
 	// mode = 2 -> Set
@@ -18965,10 +18359,7 @@ void change_color(int player, int card, int t_player, int t_card, color_test_t n
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26807a0; original functions/functions.c:6426. */
 int get_sleighted_protection(int player, int card, int orig_prot){
 	switch (orig_prot){
 		// The common cases - exactly one color and nothing else
@@ -18994,10 +18385,7 @@ int get_sleighted_protection(int player, int card, int orig_prot){
 	return KEYWORD_PROT_BLACK << (get_sleighted_color(player, card, orig_prot) - 1);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26808c0; original functions/functions.c:6454. */
 const char* get_hacked_land_text(int player, int card, const char* fmt, ...){
 	static char buf[500];
 	if (ai_is_speculating == 1){
@@ -19065,10 +18453,7 @@ const char* get_hacked_land_text(int player, int card, const char* fmt, ...){
 	return buf;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680af0; original functions/functions.c:6521. */
 int get_hacked_walk(int player, int card, int orig_walk){
 	switch (orig_walk){
 		// The common cases - exactly one landwalk ability and nothing else
@@ -19094,10 +18479,7 @@ int get_hacked_walk(int player, int card, int orig_walk){
 	return KEYWORD_SWAMPWALK << (get_hacked_color(player, card, orig_walk) - 1);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680be0; original functions/functions.c:6546. */
 int get_hacked_subtype(int player, int card, int orig_subtype){
 	if (card < 0 || player < 0){
 		return orig_subtype;
@@ -19147,20 +18529,14 @@ int get_hacked_subtype(int player, int card, int orig_subtype){
 	return subtypes[get_hacked_color(player, card, orig_color_t)][column];
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680da0; original functions/functions.c:6703. */
 int color_to_color_test(int color){
 	if( color == COLOR_ANY )
 		return COLOR_TEST_ANY_COLORED;
   return (1 << color);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680dc0; original functions/functions.c:6709. */
 int keyword_to_color(int keyword){
 
 	int i;
@@ -19172,10 +18548,7 @@ int keyword_to_color(int keyword){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2680e20; original functions/functions.c:6763. */
 int is_token(int player, int card){
 
 	card_instance_t *affected = get_card_instance(player, card);
@@ -19187,10 +18560,7 @@ int is_token(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26812d0; original functions/functions.c:7156. */
 int is_attacking(int player, int card){
   card_instance_t *instance = get_card_instance(player, card);
   if( instance->state & STATE_ATTACKING ){
@@ -19200,20 +18570,14 @@ int is_attacking(int player, int card){
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2681300; original functions/functions.c:7165. */
 card_instance_t* in_play_and_attacking(int player, int card)
 {
   card_instance_t* instance = in_play(player, card);
   return instance && (instance->state & STATE_ATTACKING) ? instance : NULL;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26845a0; original functions/functions.c:7194. */
 int get_deck_color(int player, int whose_deck){
 	if (player >= 0 && !IS_AI(player) && player != whose_deck){
 		return COLOR_BLACK;	// don't give away the AI's colors
@@ -19266,10 +18630,7 @@ int get_deck_color(int player, int whose_deck){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2684730; original functions/functions.c:6720. */
 int select_a_color(int player){
 
   int ai_choice = 0;
@@ -19284,10 +18645,7 @@ int select_a_color(int player){
   return keyword;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679240; original functions/functions.c:7301. */
 int no_combat_damage_this_turn(int player, int card, event_t event)
 {
   card_instance_t *damage = combat_damage_being_prevented(event);
@@ -19303,10 +18661,7 @@ int no_combat_damage_this_turn(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2681af0; original functions/functions.c:8124. */
 int is_planeswalker(int player, int card){
 
 	if( player == -1 ){
@@ -19325,10 +18680,7 @@ int is_planeswalker(int player, int card){
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2681b50; original functions/functions.c:6596. */
 type_t get_type_with_iid(int player, int card, int iid){
 	type_t typ = cards_data[iid].type;
 	if ((typ & (TYPE_INSTANT | TYPE_INTERRUPT)) && (typ & (TYPE_PERMANENT | TYPE_SORCERY))){
@@ -19363,10 +18715,7 @@ type_t get_type_with_iid(int player, int card, int iid){
 	return typ;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2681c50; original functions/functions.c:6630. */
 type_t get_type(int player, int card)
 {
   int iid;
@@ -19382,10 +18731,7 @@ type_t get_type(int player, int card)
   return get_type_with_iid(player, card, iid);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2681ca0; original functions/functions.c:6645. */
 int is_what(int player, int card, int test_type){
 	// Equivalent to (test_type & get_type(player, card)) ? 1 : 0, but avoids unnecessary calls to check_special_flags() and is_planeswalker().
 	int typ;
@@ -19444,10 +18790,7 @@ int is_what(int player, int card, int test_type){
 	return typ & test_type ? 1 : 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2682100; original functions/functions.c:945. */
 int is_sick(int player, int card){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( (instance->state & STATE_SUMMON_SICK) ){
@@ -19458,10 +18801,7 @@ int is_sick(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2682170; original functions/functions.c:955. */
 int is_animated_and_sick(int player, int card){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( (instance->state & STATE_SUMMON_SICK) ){
@@ -19472,10 +18812,7 @@ int is_animated_and_sick(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26828d0; original functions/functions.c:1857. */
 int count_subtype(int what_player, int type, int subtype)
 {
 	int p, c, count = 0;
@@ -19487,10 +18824,7 @@ int count_subtype(int what_player, int type, int subtype)
 	return count;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2682d30; original functions/functions.c:1868. */
 int check_battlefield_for_subtype(int what_player, int type, int subtype)
 {
   int p, c;
@@ -19502,10 +18836,7 @@ int check_battlefield_for_subtype(int what_player, int type, int subtype)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2683b50; original functions/functions.c:2844. */
 int count_permanents_by_type(int player, type_t type)
 {
   int p, c, count = 0;
@@ -19517,10 +18848,7 @@ int count_permanents_by_type(int player, type_t type)
   return count;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2683e60; original functions/functions.c:6744. */
 int count_permanents_by_color(int player, int selected_type, int selected_color){
 	if (player == ANYBODY){
 		return (count_permanents_by_color(0, selected_type, selected_color)
@@ -19540,10 +18868,7 @@ int count_permanents_by_color(int player, int selected_type, int selected_color)
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2684ee0; original functions/functions.c:8112. */
 int is_mana_producer_land(int player, int card){
 	int crd = card;
 	if( player !=-1 ){
@@ -19556,10 +18881,7 @@ int is_mana_producer_land(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26942c0; original functions/functions.c:8357. */
 int get_most_common_cmc_nonland(int player)
 {
   int c, cmc[17] = {0};
@@ -19579,10 +18901,7 @@ int get_most_common_cmc_nonland(int player)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694390; original functions/functions.c:8376. */
 int get_most_common_cmc_in_hand(int player, type_t type)
 {
   int c, cmc[17] = {0};
@@ -19602,10 +18921,7 @@ int get_most_common_cmc_in_hand(int player, type_t type)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694440; original functions/functions.c:8395. */
 int get_highest_cmc(int player, type_t type){
 	int p, c, result = 0;
 	for(p=0; p<2; p++){
@@ -19623,10 +18939,7 @@ int get_highest_cmc(int player, type_t type){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26944f0; original functions/functions.c:8412. */
 int get_highest_cmc_nonland(int player)
 {
   int c, result = 0;
@@ -19641,10 +18954,7 @@ int get_highest_cmc_nonland(int player)
   return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687680; original functions/functions.c:8439. */
 void choose_to_untap(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -19681,10 +18991,7 @@ void choose_to_untap(int player, int card, event_t event){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687840; original functions/functions.c:8476. */
 int choosing_to_untap(int player, int card, event_t event)
 {
   if (event == EVENT_UNTAP && affect_me(player, card))
@@ -19711,10 +19018,7 @@ int choosing_to_untap(int player, int card, event_t event)
   return event == EVENT_CHOOSING_TO_UNTAP;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687990; original functions/functions.c:8502. */
 void add_state(int player, int card, int st){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -19737,10 +19041,7 @@ void add_state(int player, int card, int st){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687a50; original functions/functions.c:8524. */
 void remove_state(int player, int card, int st){
 	if( card != -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -19767,19 +19068,13 @@ void remove_state(int player, int card, int st){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687d40; original functions/functions.c:8550. */
 void add_status(int player, int card, int st){
 	card_instance_t *instance = get_card_instance(player, card);
 	instance->token_status |= st;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687d70; original functions/functions.c:8555. */
 void remove_status(int player, int card, int st){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( instance->token_status & st ){
@@ -19787,10 +19082,7 @@ void remove_status(int player, int card, int st){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687da0; original functions/functions.c:8562. */
 void state_untargettable(int player, int card, int mode){
 	// mode = 1 --> Give
 	// mode = 0 --> Remove
@@ -19806,10 +19098,7 @@ void state_untargettable(int player, int card, int mode){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2686f00; original functions/functions.c:8856. */
 int fog_effect_legacy(int player, int card, event_t event ){
 	/*
 	 * targets[0].player: prevent damage to this player and his creatures (or by this player's creatures, if
@@ -19906,10 +19195,7 @@ int fog_effect_legacy(int player, int card, event_t event ){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26885d0; original functions/functions.c:8952. */
 int fog_special2(int player, int card, int t_player, fog_special_flags_t flags, int param){
 	 // set the "fog effects" flag for Planeswalkers
 	 if( !(flags & FOG_ONLY_DAMAGE_TO_T_PLAYER) ){
@@ -19940,34 +19226,22 @@ int fog_special2(int player, int card, int t_player, fog_special_flags_t flags, 
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2688700; original functions/functions.c:8982. */
 int fog_special(int player, int card, int t_player, int flags){
 	return fog_special2(player, card, t_player, flags, 0);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2688730; original functions/functions.c:8986. */
 int fog_effect(int player, int card){
 	return fog_special2(player, card, ANYBODY, FOG_COMBAT_DAMAGE_ONLY, 0);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2688770; original functions/functions.c:8990. */
 int colors_shared(int clr1, int clr2){
 	return clr1 & clr2 & COLOR_TEST_ANY_COLORED;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2688780; original functions/functions.c:8994. */
 int has_my_colors(int player, int card, int t_player, int t_card ){
 
 	int clrs[2];
@@ -19987,10 +19261,7 @@ int has_my_colors(int player, int card, int t_player, int t_card ){
 	return colors_shared(clrs[0], clrs[1]);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2683660; original functions/functions.c:9225. */
 int no_damage_this_turn(int player, int card, event_t event)
 {
   card_instance_t *instance = get_card_instance(player, card);
@@ -20020,18 +19291,12 @@ int no_damage_this_turn(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2688d80; original functions/functions.c:9261. */
 void negate_damage_this_turn(int player, int card, int t_player, int t_card, int override ){
 	create_targetted_legacy_effect(player, card, &no_damage_this_turn, t_player, t_card);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2689800; original functions/functions.c:10171. */
 void remove_summoning_sickness(int player, int card ){
 	card_instance_t *this = get_card_instance(player, card);
 	if( this->state & STATE_SUMMON_SICK ){
@@ -20039,19 +19304,14 @@ void remove_summoning_sickness(int player, int card ){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
 static int get_updated_casting_cost_with_cost_mod(int player, int card, int iid, event_t event, int cless, int cost_mod){
 	if( cless != -1 )
 		cless -= cost_mod;
 	return MAX(0, true_get_updated_casting_cost(player, card, iid, event, cless));
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268b5f0; original functions/functions.c:11021. */
 int is_monocolor_hybrid(card_ptr_t* cp)
 {
   // All existing monocolor hybrid casting costs start with "|2C", where C is a color; no other cards do.
@@ -20059,10 +19319,7 @@ int is_monocolor_hybrid(card_ptr_t* cp)
   return c && c[0] == '|' && c[1] == '2' && (c[2] == 'B' || c[2] == 'U' || c[2] == 'G' || c[2] == 'R' || c[2] == 'W');
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268bf20; original functions/functions.c:11439. */
 int check_state(int player, int card, int state ){
 	card_instance_t *this = get_card_instance(player, card);
 	if( this->state & state ){
@@ -20071,10 +19328,7 @@ int check_state(int player, int card, int state ){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268bf50; original functions/functions.c:11447. */
 int check_status(int player, int card, int status ){
 	card_instance_t *this = get_card_instance(player, card);
 	if( this->token_status & status ){
@@ -20083,10 +19337,7 @@ int check_status(int player, int card, int status ){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c010; original functions/functions.c:11472. */
 void untap_lands(int player, int card, int num_lands){
 	int i =0;
 	card_instance_t *instance = get_card_instance( player, card );
@@ -20107,10 +19358,7 @@ void untap_lands(int player, int card, int num_lands){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c6e0; original functions/functions.c:11785. */
 int count_creatures_by_power(int player, int pow, int mode){
 	// Flags for mode
 	// 0 -> equal
@@ -20136,10 +19384,7 @@ int count_creatures_by_power(int player, int pow, int mode){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c7a0; original functions/functions.c:11810. */
 int count_creatures_by_toughness(int player, int pow, int mode){
 	// Flags for mode
 	// 0 -> equal
@@ -20165,19 +19410,13 @@ int count_creatures_by_toughness(int player, int pow, int mode){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c860; original functions/functions.c:11862. */
 int real_count_colors(int clr){
 	clr &= COLOR_TEST_ANY_COLORED;
 	return num_bits_set(clr);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c8b0; original functions/functions.c:11867. */
 int count_colors(int player, int card){
 
 	int clr;
@@ -20193,10 +19432,7 @@ int count_colors(int player, int card){
 	return real_count_colors(clr);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268c950; original functions/functions.c:11882. */
 int evaluate_colors(int color1, int color2){
 	if( color2 != COLOR_TEST_COLORLESS ){
 		int i;
@@ -20209,10 +19445,7 @@ int evaluate_colors(int color1, int color2){
 	return 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268db60; original functions/functions.c:12601. */
 int charge_mana_for_x_spell(int player, int card, int num_x)
 {
 #ifdef MANALINKEH_STATIC
@@ -20307,19 +19540,13 @@ int charge_mana_for_multi_x(int player, int color, int num_x)
   return fizzled ? 0 : amount;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268dc30; original functions/functions.c:12632. */
 int charge_mana_for_double_x(int player, int color)
 {
   return charge_mana_for_multi_x(player, color, 2);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268e7a0; original functions/functions.c:13190. */
 int has_dead_creature(int player){
 	int i;
 	for(i=0; i<2; i++){
@@ -20337,10 +19564,7 @@ int has_dead_creature(int player){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268ea80; original functions/functions.c:13776. */
 int prevent_all_damage(int player, int card, event_t event)
 {
   if (event == EVENT_PREVENT_DAMAGE)
@@ -20353,10 +19577,7 @@ int prevent_all_damage(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26837c0; original functions/functions.c:13791. */
 static int prevent_all_damage_to_target_legacy(int player, int card, event_t event)
 {
   card_instance_t *instance = get_card_instance(player, card);
@@ -20388,10 +19609,7 @@ static int prevent_all_damage_to_target_legacy(int player, int card, event_t eve
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268eaf0; original functions/functions.c:13832. */
 int prevent_all_damage_to_target(int player, int card, int t_player, int t_card, int mode){
 	int legacy = -1;
 	if( t_card != -1 ){
@@ -20409,10 +19627,7 @@ int prevent_all_damage_to_target(int player, int card, int t_player, int t_card,
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268edc0; original functions/functions.c:13955. */
 int name_a_card(int player, int ai_player, test_definition_t *test, int mode){
 	// bitflags for mode :
 	// 1 --> must return a correct value
@@ -20438,10 +19653,7 @@ int name_a_card(int player, int ai_player, test_definition_t *test, int mode){
 	return -1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2691a40; original functions/functions.c:14277. */
 int count_defenders(int player)
 {
   int p, c, rval = 0;
@@ -20454,10 +19666,7 @@ int count_defenders(int player)
   return rval;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2691ae0; original functions/functions.c:14289. */
 int get_power_sum(int player){
 
 	int result = 0;
@@ -20477,10 +19686,7 @@ int get_power_sum(int player){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692070; original functions/functions.c:14424. */
 int get_highest_power(int player ){
 
 	int result = 0;
@@ -20502,10 +19708,7 @@ int get_highest_power(int player ){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26925a0; original functions/functions.c:14654. */
 int is_stolen(int player, int card){
 	if( player == HUMAN && check_state(player, card, STATE_OWNED_BY_OPPONENT) ){
 		return 1;
@@ -20516,55 +19719,40 @@ int is_stolen(int player, int card){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26928c0; original functions/functions.c:14756. */
-int card_generic_animated_land(int player, int card, event_t event)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  if (instance->targets[5].player > 0)
-  {
-    instance->display_pic_csv_id = instance->targets[5].player;
-  }
-  if (instance->targets[5].card > 0)
-  {
-    instance->display_pic_num = instance->targets[5].card;
-  }
-  if (event == EVENT_POWER && affect_me(player, card) && instance->targets[7].player > 0)
-  {
-    set_base_pt(instance->targets[7].player - 1);
-  }
-  if (event == EVENT_TOUGHNESS && affect_me(player, card) && instance->targets[7].card > 0)
-  {
-    set_base_pt(instance->targets[7].card - 1);
-  }
-  if (event == EVENT_ABILITIES && affect_me(player, card) && instance->targets[8].player > 0)
-  {
-    event_result |= instance->targets[8].player;
-  }
-  if (event == EVENT_SET_COLOR && affect_me(player, card) && instance->targets[6].player > 0)
-  {
-    event_result = instance->targets[6].player;
-  }
-  if (instance->targets[8].card > 0)
-  {
-    special_abilities(player, card, event, instance->targets[8].card, player, card);
-  }
-  int result = 0;
-  /* Keep the native callback separate from the color in targets[6].player. */
-  CardFunction ptFunction = (CardFunction)target_load_pointer(&instance->targets[9]);
-  if (ptFunction && ptFunction != (CardFunction)(intptr_t)-1)
-  {
-    result = ptFunction(player, card, event);
-  }
-  return result;
+int card_generic_animated_land(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	if( instance->targets[5].player > 0 ){
+		instance->display_pic_csv_id = instance->targets[5].player;
+	}
+	if( instance->targets[5].card > 0 ){
+		instance->display_pic_num = instance->targets[5].card;
+	}
+	if( event == EVENT_POWER && affect_me(player, card) && instance->targets[7].player > 0 ){
+		set_base_pt(instance->targets[7].player-1);
+	}
+	if( event == EVENT_TOUGHNESS && affect_me(player, card) && instance->targets[7].card > 0 ){
+		set_base_pt(instance->targets[7].card-1);
+	}
+	if( event == EVENT_ABILITIES && affect_me(player, card) && instance->targets[8].player > 0 ){
+		event_result |= instance->targets[8].player;
+	}
+	if( event == EVENT_SET_COLOR && affect_me(player, card) && instance->targets[6].player > 0 ){
+		event_result = instance->targets[6].player;
+	}
+	if( instance->targets[8].card > 0 ){
+		special_abilities(player, card, event, instance->targets[8].card, player, card);
+	}
+	int result = 0;
+	/* The callback must not overlap the color in targets[6].player. */
+	CardFunction ptFunction = (CardFunction)target_load_pointer(&instance->targets[9]);
+	if (ptFunction && ptFunction != (CardFunction)(intptr_t)-1){
+		result = ptFunction(player, card, event);
+	}
+	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692dd0; original functions/functions.c:14958. */
 int can_counter_activated_ability(int player, int card, event_t event, target_definition_t* td /*optional*/)
 {
   target_definition_t td_default;
@@ -20584,10 +19772,7 @@ int can_counter_activated_ability(int player, int card, event_t event, target_de
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692e80; original functions/functions.c:14977. */
 int cast_counter_activated_ability(int player, int card, int target_pos)
 {
   if (stack_size >= 2)  // since this will be on the stack by now too
@@ -20607,10 +19792,7 @@ int cast_counter_activated_ability(int player, int card, int target_pos)
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692ef0; original functions/functions.c:14996. */
 int validate_counter_activated_ability(int player, int card, target_definition_t* td /*optional*/, int target_pos)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -20640,19 +19822,13 @@ int validate_counter_activated_ability(int player, int card, target_definition_t
   return rval;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692fc0; original functions/functions.c:15025. */
 void raw_counter_activated_ability(int tgt_player, int tgt_card)
 {
   get_card_instance(tgt_player, tgt_card)->internal_card_id = -1;         // kill_card(), like counterspell uses, works for some effects (like Prodigal Sorcerer's), but not others (like fetchlands'), probably because this is at instant speed.  This always works.
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2692ff0; original functions/functions.c:15030. */
 int resolve_counter_activated_ability(int player, int card, target_definition_t* td /*optional*/, int target_pos)
 {
   if (validate_counter_activated_ability(player, card, td, target_pos))
@@ -20665,10 +19841,7 @@ int resolve_counter_activated_ability(int player, int card, target_definition_t*
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693060; original functions/functions.c:15042. */
 int can_counter_triggered_ability( int player, int card, event_t event, target_definition_t* td /*optional*/)
 {
   target_definition_t td_default;
@@ -20688,10 +19861,7 @@ int can_counter_triggered_ability( int player, int card, event_t event, target_d
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x268cab0; original functions/functions.c:15433. */
 int type_change_legacy(int player, int card, event_t event){
 	// Compare XmorgrantFX at 0x457FA0
 
@@ -20785,10 +19955,7 @@ int type_change_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693880; original functions/functions.c:15528. */
 int turn_into_artifact(int player, int card, int t_player, int t_card, int mode){
 	int legacy = -1;
 	if( t_player != -1 && t_card != -1 ){
@@ -20804,10 +19971,7 @@ int turn_into_artifact(int player, int card, int t_player, int t_card, int mode)
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694d70; original functions/functions.c:15543. */
 int turn_into_creature(int player, int card, int t_player, int t_card, int mode, int pow, int tou){
 	// pow / tou = 0 --> Don't set any new P/T, use the one already present on the card (Vehicles)
 	// pow / tou = -1 --> P/T equal to CMC of the "animated" permanent
@@ -20834,10 +19998,7 @@ int turn_into_creature(int player, int card, int t_player, int t_card, int mode,
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694ea0; original functions/functions.c:14787. */
 int real_land_animation2(int player, int card, int t_player, int t_card, int mode, int pow, int tou, int key, int s_key, int clr){
 	// bitfields for mode
 	// 1--> ends at eot
@@ -20856,10 +20017,7 @@ int real_land_animation2(int player, int card, int t_player, int t_card, int mod
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695040; original functions/functions.c:15569. */
 int artifact_animation(int player, int card, int t_player, int t_card, int mode, int pow, int tou, int abilities, int sp_abilities){
 	// pow / tou = -1 sets the corresponding parameter to the CMC of (t_player, t_card)
 	/* Flags
@@ -20877,10 +20035,7 @@ int artifact_animation(int player, int card, int t_player, int t_card, int mode,
 	return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693940; original functions/functions.c:15586. */
 int is_hardcoded_card(int player, int card)
 {
   (void)player;
@@ -20888,10 +20043,7 @@ int is_hardcoded_card(int player, int card)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678c50; original functions/functions.c:15710. */
 static void alternate_legacy_text_impl(int textnum, int player, int legacycard)
 {
   card_instance_t *instance = get_card_instance(player, legacycard);
@@ -20907,10 +20059,7 @@ static void alternate_legacy_text_impl(int textnum, int player, int legacycard)
   instance->eot_toughness = (instance->eot_toughness & ~0x300) | textnum;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26813f0; original functions/functions.c:7317. */
 void negate_combat_damage_this_turn(int player, int card, int t_player, int t_card, int alternate_legacy_text_number){
 	int leg = create_targetted_legacy_effect(player, card, &no_combat_damage_this_turn, t_player, t_card);
 	if( alternate_legacy_text_number > 0 ){
@@ -20918,10 +20067,7 @@ void negate_combat_damage_this_turn(int player, int card, int t_player, int t_ca
     }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693bc0; original functions/functions.c:15710. */
 int alternate_legacy_text(int textnum, int player, int legacycard){
 	if (legacycard >= 0){
 		card_instance_t* instance = get_card_instance(player, legacycard);
@@ -20933,10 +20079,7 @@ int alternate_legacy_text(int textnum, int player, int legacycard){
 	return legacycard;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693c00; original functions/functions.c:15734. */
 int create_card_name_legacy(int player, int card, int id){
 	int legacy_card = create_legacy_effect_exe(player, card, LEGACY_EFFECT_ASWAN, player, card );
 	card_instance_t *legacy = get_card_instance(player, legacy_card);
@@ -20944,10 +20087,7 @@ int create_card_name_legacy(int player, int card, int id){
 	return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26786e0; original functions/functions.c:15749. */
 static int subtype_name_legacy(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 	if (event == EVENT_SET_LEGACY_EFFECT_NAME && instance->targets[0].player > -1 ){
@@ -20959,10 +20099,7 @@ static int subtype_name_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693ee0; original functions/functions.c:15760. */
 int create_subtype_name_legacy(int player, int card, int subtype){
 	int legacy_card = create_targetted_legacy_effect(player, card, &subtype_name_legacy, player, card);
 	get_card_instance(player, legacy_card)->targets[0].player = subtype;
@@ -20970,10 +20107,7 @@ int create_subtype_name_legacy(int player, int card, int subtype){
 	return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2693f40; original functions/functions.c:15767. */
 int create_hardcoded_subtype_name_legacy(int player, int card, int subtype){
 	int legacy_card = create_legacy_effect_exe(player, card, LEGACY_EFFECT_ASWAN, player, card );
 	card_instance_t *legacy = get_card_instance(player, legacy_card);
@@ -20981,10 +20115,7 @@ int create_hardcoded_subtype_name_legacy(int player, int card, int subtype){
 	return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26940a0; original functions/functions.c:16233. */
 int is_x_spell(int player, int card){
 	card_data_t* card_d;
 	if( player != -1 ){
@@ -21001,10 +20132,7 @@ int is_x_spell(int player, int card){
 	return check_special_flags2(player, card, SF2_X_SPELL);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695480; original functions/functions.c:16311. */
 void untap_permanents_during_opponents_untap(int player, int card, type_t types, int* where_to_store){
 	if (current_phase == PHASE_UNTAP && current_turn == 1-player){
 		if (*where_to_store != 77){
@@ -21016,10 +20144,7 @@ void untap_permanents_during_opponents_untap(int player, int card, type_t types,
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695540; original functions/functions.c:16322. */
 void damage_target_creature_or_player(int to_damage_player, int to_damage_card, int dmg_amount, int dmg_source_player, int dmg_source_card){
 	if( to_damage_card != -1 ){
 		damage_creature(to_damage_player, to_damage_card, dmg_amount, dmg_source_player, dmg_source_card);
@@ -21029,10 +20154,7 @@ void damage_target_creature_or_player(int to_damage_player, int to_damage_card, 
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695570; original functions/functions.c:16331. */
 void true_transform(int player, int card){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -21045,10 +20167,7 @@ void true_transform(int player, int card){
 	instance->targets[13].card = id;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269db70; original functions/functions.c:5904. */
 int manland_shared(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -21111,10 +20230,7 @@ int manland_shared(int player, int card, event_t event, int colorless, int black
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269df80; original functions/functions.c:5966. */
 int manland_animated(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white){
 	card_instance_t *instance = get_card_instance(player, card);
 	if( get_id(player, card) != CARD_ID_STALKING_STONES_ANIMATED && eot_trigger(player, card, event ) ){
@@ -21128,19 +20244,13 @@ int manland_animated(int player, int card, event_t event, int colorless, int bla
 	return manland_shared(player, card, event, colorless, black, blue, green, red, white);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269e0b0; original functions/functions.c:5979. */
 int manland_normal(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white){
 	double_faced_card(player, card, event);
 	return manland_shared(player, card, event, colorless, black, blue, green, red, white);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2695e20; original functions/functions.c:16384. */
 void type_uncounterable(int player, int card, event_t event, int t_player, int type,
                              test_definition_t *this_test)
 {
@@ -21157,10 +20267,7 @@ void type_uncounterable(int player, int card, event_t event, int t_player, int t
     event_result |= 1;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2685200; original functions/functions.c:16424. */
 int my_damage_cannot_be_prevented(int player, int card, event_t event){
   if (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY)
   {
@@ -21185,10 +20292,7 @@ int my_damage_cannot_be_prevented(int player, int card, event_t event){
 
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2683470; original functions/functions.c:16446. */
 int damage_cannot_be_prevented_until_eot_legacy(int player, int card, event_t event)
 {
   if (event == EVENT_PREVENT_DAMAGE || event == EVENT_CHECK_DAMAGE_PREVENTABILITY)
@@ -21202,27 +20306,18 @@ int damage_cannot_be_prevented_until_eot_legacy(int player, int card, event_t ev
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696100; original functions/functions.c:16461. */
 int damage_cannot_be_prevented_until_eot(int player, int card){
 	return create_legacy_effect(player, card, &damage_cannot_be_prevented_until_eot_legacy);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696130; original functions/functions.c:16465. */
 int is_artifact_creature_by_internal_id(int iid, intptr_t unused1, int unused2, int unused3)
 {
   return is_what(-1, iid, TYPE_CREATURE) && is_what(-1, iid, TYPE_ARTIFACT) ? 1 : 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696190; original functions/functions.c:16469. */
 void global_type_change(int player, int card, event_t event, int t_player, int added_type,
                              test_definition_t *this_test, int pow, int tou, int key,
                              int subtype, int clr)
@@ -21294,10 +20389,7 @@ void global_type_change(int player, int card, event_t event, int t_player, int a
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696490; original functions/functions.c:14805. */
 static int global_type_animation_legacy(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -21328,10 +20420,7 @@ static int global_type_animation_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2694f40; original functions/functions.c:14835. */
 int land_animation2(int player, int card, int t_player, int t_card, int mode, int pow, int tou, int key, int s_key, int clr, test_definition_t *this_test){
 	int legacy = -1;
 	if( t_card != -1 ){
@@ -21360,10 +20449,7 @@ int land_animation2(int player, int card, int t_player, int t_card, int mode, in
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678d10; original functions/functions.c:16525. */
 static void type_text_impl(char *buf, int maxlen, type_t type, type_text_t flags)
 {
 
@@ -21433,10 +20519,7 @@ static void type_text_impl(char *buf, int maxlen, type_t type, type_text_t flags
 #undef TYPE
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26965d0; original functions/functions.c:16525. */
 char* type_text(char* buf, int maxlen, type_t type, type_text_t flags)
 {
   if (ai_is_speculating == 1){
@@ -21513,10 +20596,7 @@ char* type_text(char* buf, int maxlen, type_t type, type_text_t flags)
 #undef TYPE
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696610; original functions/functions.c:16601. */
 void untap_only_1_permanent_per_upkeep(int player, int card, event_t event, int t_player, int type){
 	target_definition_t td;
 	default_target_definition(player, card, &td, type);
@@ -21552,10 +20632,7 @@ void untap_only_1_permanent_per_upkeep(int player, int card, event_t event, int 
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696810; original functions/functions.c:16637. */
 void twiddle(int player, int card, int tgtnum)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -21580,10 +20657,7 @@ void twiddle(int player, int card, int tgtnum)
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696930; original functions/functions.c:16662. */
 void ai_modifier_twiddle(int player, int card, int tgtnum)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -21600,10 +20674,7 @@ void ai_modifier_twiddle(int player, int card, int tgtnum)
 	ai_modifier -= 96;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696a00; original functions/functions.c:16678. */
 void remove_from_combat(int player, int card)
 {
   card_instance_t* instance = get_card_instance(player, card);
@@ -21619,10 +20690,7 @@ void remove_from_combat(int player, int card)
   instance->state &= ~(STATE_ATTACKING | STATE_BLOCKING);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2677b70; original functions/functions.c:16703. */
 static int get_pt_for_creature_with_variable_pt(int player, int iid, event_t event)
 {
   if (cards_data[iid].id == CARD_ID_GRIST_THE_HUNGER_TIDE)
@@ -21660,10 +20728,7 @@ static int get_pt_for_creature_with_variable_pt(int player, int iid, event_t eve
   return curr;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696aa0; original functions/functions.c:16731. */
 int get_base_power(int player, int card)
 {
 	card_instance_t* instance = get_card_instance(player, card);
@@ -21673,18 +20738,12 @@ int get_base_power(int player, int card)
 	return get_pt_for_creature_with_variable_pt(player, iid, EVENT_POWER);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696ae0; original functions/functions.c:16740. */
 int get_base_power_iid(int owner, int iid){
 	return get_pt_for_creature_with_variable_pt(owner, iid, EVENT_POWER);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696b00; original functions/functions.c:16744. */
 int get_base_toughness(int player, int card)
 {
 	card_instance_t* instance = get_card_instance(player, card);
@@ -21694,19 +20753,13 @@ int get_base_toughness(int player, int card)
 	return get_pt_for_creature_with_variable_pt(player, iid, EVENT_TOUGHNESS);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696b40; original functions/functions.c:16753. */
 int get_base_toughness_iid(int owner, int iid)
 {
 	return get_pt_for_creature_with_variable_pt(owner, iid, EVENT_TOUGHNESS);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696e30; original functions/functions.c:16852. */
 void if_a_card_would_be_put_into_graveyard_from_play_exile_it_instead(int player, int card, int event, int t_player, test_definition_t* test /*optional*/)
 {
 	card_instance_t* aff;
@@ -21721,10 +20774,7 @@ void if_a_card_would_be_put_into_graveyard_from_play_exile_it_instead(int player
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2696f20; original functions/functions.c:16868. */
 int if_a_card_would_be_put_into_graveyard_from_library_do_something_instead(int player, int card, int event, int t_player, resolve_trigger_t trigger_mode, test_definition_t* test /*optional*/)
 {
   enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_MILL;
@@ -21747,10 +20797,7 @@ int if_a_card_would_be_put_into_graveyard_from_library_do_something_instead(int 
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2697040; original functions/functions.c:16892. */
 int if_a_card_would_be_put_into_graveyard_from_anywhere_but_library_do_something_instead(int player, int card, int event, int t_player, resolve_trigger_t trigger_mode, test_definition_t* test /*optional*/)
 {
   enable_xtrigger_flags |= ENABLE_XTRIGGER_REPLACE_CARD_TO_GY_FROM_ANYWHERE_BUT_LIBRARY;
@@ -21774,10 +20821,7 @@ int if_a_card_would_be_put_into_graveyard_from_anywhere_but_library_do_something
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2697150; original functions/functions.c:16943. */
 void if_a_card_would_be_put_into_graveyard_from_anywhere_exile_it_instead(int player, int card, int event, int t_player, test_definition_t* test /*optional*/)
 {
   if (if_a_card_would_be_put_into_graveyard_from_library_do_something_instead(player, card, event, t_player, RESOLVE_TRIGGER_MANDATORY, test))
@@ -21794,10 +20838,7 @@ void if_a_card_would_be_put_into_graveyard_from_anywhere_exile_it_instead(int pl
   if_a_card_would_be_put_into_graveyard_from_play_exile_it_instead(player, card, event, t_player, test);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679080; original functions/functions.c:17071. */
 static void prevent_all_my_damage_impl(int player, int card, event_t event, int flags)
 {
   card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
@@ -21818,10 +20859,7 @@ static void prevent_all_my_damage_impl(int player, int card, event_t event, int 
   }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2697740; original functions/functions.c:17071. */
 void prevent_all_my_damage(int player, int card, event_t event, int flags){
 	if( event == EVENT_PREVENT_DAMAGE ){
 		card_instance_t *source = get_card_instance(affected_card_controller, affected_card);
@@ -21847,10 +20885,7 @@ void prevent_all_my_damage(int player, int card, event_t event, int flags){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2679180; original functions/functions.c:17096. */
 static int prevent_all_damage_dealt_by_target_legacy(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -21865,20 +20900,14 @@ static int prevent_all_damage_dealt_by_target_legacy(int player, int card, event
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2697760; original functions/functions.c:17110. */
 int prevent_all_damage_dealt_by_target(int player, int card, int t_player, int t_card, int ddbm_flags){
 	int legacy = create_targetted_legacy_effect(player, card, &prevent_all_damage_dealt_by_target_legacy, t_player, t_card);
 	get_card_instance(player, legacy)->targets[1].player = ddbm_flags;
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269f2e0; original functions/functions.c:18129. */
 card_instance_t* has_activation_on_stack(int player, int card)
 {
   int c;
@@ -21891,10 +20920,7 @@ card_instance_t* has_activation_on_stack(int player, int card)
   return NULL;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269f930; original functions/functions.c:18357. */
 int get_card_name(int player, int card){
 	int csvid = player == -1 ? cards_data[card].id : get_id(player, card);
 	if( player != -1 ){
@@ -21920,10 +20946,7 @@ int get_card_name(int player, int card){
 	return csvid;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269fa60; original functions/functions.c:18382. */
 int has_same_name(int player, int card, int player2, int card2){
 	int id1 = get_card_name(player, card);
 	int id2 = get_card_name(player2, card2);
@@ -21950,10 +20973,7 @@ int has_same_name(int player, int card, int player2, int card2){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269fb40; original functions/functions.c:18408. */
 void damage_creature_and_all_the_others_with_the_same_name(int player, int card, int t_player, int t_card, int dmg){
 	int id = get_card_name(t_player, t_card);
 	if( id != -1 ){
@@ -21967,10 +20987,7 @@ void damage_creature_and_all_the_others_with_the_same_name(int player, int card,
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269fbf0; original functions/functions.c:18421. */
 int tutor_card_with_the_same_name(int player, int card, int who_tutors, int t_player, int tutor_from, int tutor_to, int must_tutor){
 	int id = get_card_name(player, card);
 	//Special hack, see: http://www.slightlymagic.net/forum/viewtopic.php?f=86&t=17522#p195229
@@ -21991,10 +21008,7 @@ int tutor_card_with_the_same_name(int player, int card, int who_tutors, int t_pl
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x269fcf0; original functions/functions.c:18441. */
 int count_permanents_by_name(int player, type_t type, int csvid){
 	int result = 0;
 	if( csvid == -1 ){ //AKA a card with no name (a face-down card, maybe)
@@ -22013,10 +21027,7 @@ int count_permanents_by_name(int player, type_t type, int csvid){
 	return result;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a3f20; original functions/functions.c:18701. */
 int prevent_damage(int damage_player, int damage_card_index, int amount)
 {
   card_instance_t *damage = get_card_instance(damage_player, damage_card_index);
@@ -22037,10 +21048,7 @@ int prevent_damage(int damage_player, int damage_card_index, int amount)
   return original;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a3f70; original functions/functions.c:8183. */
 static int effect_prevent_the_next_n_damage(int player, int card, event_t event)
 {
   if (event == EVENT_PREVENT_DAMAGE)
@@ -22095,10 +21103,7 @@ static int effect_prevent_the_next_n_damage(int player, int card, event_t event)
   return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2687320; original functions/functions.c:8269. */
 void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, int amount,
                                     prevent_t flags, int redir_to_player, int redir_to_card)
 {
@@ -22162,10 +21167,7 @@ void prevent_the_next_n_damage(int player, int card, int t_player, int t_card, i
       }
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a4230; original functions/functions.c:15594. */
 int prevent_damage_until_eot_legacy(int player, int card, event_t event){
 	// instance->targets[0] = source of damage
 	// instance->targets[1].player = max amount of damage to prevent. If left to "-1", all damage did by source will be prevented until EOT.
@@ -22200,10 +21202,7 @@ int prevent_damage_until_eot_legacy(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a4350; original functions/functions.c:15628. */
 int prevent_damage_until_eot(int player, int card, int t_player, int t_card, int max_dmg){
 	// t_player, t_card must be a damage card
 	prevent_damage(t_player, t_card, max_dmg);
@@ -22220,10 +21219,7 @@ int prevent_damage_until_eot(int player, int card, int t_player, int t_card, int
 	return legacy;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a5250; original functions/functions.c:19023. */
 int ai_name_a_random_csvid(int player, int card, int t_player, type_t type, test_definition_t *test){
 	const int max_rounds = 10;
 	int csvid = -1;
@@ -22253,69 +21249,50 @@ int ai_name_a_random_csvid(int player, int card, int t_player, type_t type, test
 	return csvid;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a6340; original functions/functions.c:19302. */
-void ai_modifier_for_act_of_treason(int player, int card)
-{
-
-  card_instance_t *instance = get_card_instance(player, card);
-  if (instance->targets[0].player > -1)
-  {
-    if (is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE))
-    {
-      int pow = get_power(instance->targets[0].player, instance->targets[0].card);
-      if (instance->targets[0].player == player)
-      {
-        int mod = -(pow * 8);
-        if (check_state(instance->targets[0].player, instance->targets[0].card, STATE_SUMMONSICK_NOATTACK) &&
-            current_phase < PHASE_DECLARE_ATTACKERS && current_turn == player)
-        {
-          mod = pow * 8;
-        }
-        if (is_tapped(instance->targets[0].player, instance->targets[0].card) &&
-            current_phase < PHASE_DECLARE_BLOCKERS && current_turn == 1 - player)
-        {
-          mod = pow * 8;
-        }
-        ai_modifier += mod;
-      }
-      else
-      {
-        int mod = pow * 8;
-        if ((get_card_instance(instance->targets[0].player, instance->targets[0].card)
-                 ->regen_status &
-             KEYWORD_DEFENDER) &&
-            check_for_special_ability(instance->targets[0].player, instance->targets[0].card,
-                                           SP_KEYWORD_CANNOT_BLOCK))
-        {
-          mod = -(pow * 8);
-        }
-        ai_modifier += mod;
-      }
-    }
-    else
-    {
-      int cmc = get_cmc(instance->targets[0].player, instance->targets[0].card);
-      if (instance->targets[0].player == player)
-      {
-        ai_modifier +=
-            (is_tapped(instance->targets[0].player, instance->targets[0].card) ? (cmc * 8)
-                                                                               : -(cmc * 8));
-      }
-      else
-      {
-        ai_modifier += (cmc * 8);
-      }
-    }
-  }
+void ai_modifier_for_act_of_treason(int player, int card){
+	// Generic, so it could be assigned to Instants too.
+	card_instance_t *instance = get_card_instance(player, card);
+	if( instance->targets[0].player > -1 ){
+		if( is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE) ){
+			int pow = get_power(instance->targets[0].player, instance->targets[0].card);
+			if( instance->targets[0].player == player ){
+				int mod = -(pow*8);
+				if( check_state(instance->targets[0].player, instance->targets[0].card, STATE_SUMMONSICK_NOATTACK) && current_phase < PHASE_DECLARE_ATTACKERS &&
+					current_turn == player )
+				{
+					mod = pow*8;
+				}
+				if( is_tapped(instance->targets[0].player, instance->targets[0].card) && current_phase < PHASE_DECLARE_BLOCKERS &&
+					current_turn == 1-player )
+				{
+					mod = pow*8;
+				}
+				ai_modifier += mod;
+			}
+			else{
+				int mod = pow*8;
+				if( (get_card_instance(instance->targets[0].player, instance->targets[0].card)->regen_status & KEYWORD_DEFENDER) &&
+					check_for_special_ability(instance->targets[0].player, instance->targets[0].card, SP_KEYWORD_CANNOT_BLOCK) )
+				{
+					mod = -(pow*8);
+				}
+				ai_modifier += mod;
+			}
+		}
+		else{
+			int cmc = get_cmc(instance->targets[0].player, instance->targets[0].card);
+			if( instance->targets[0].player == player ){
+				ai_modifier += (is_tapped(instance->targets[0].player, instance->targets[0].card) ? (cmc * 8) : -(cmc * 8));
+			}
+			else{
+				ai_modifier += (cmc * 8);
+			}
+		}
+	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a6500; original functions/functions.c:19277. */
 int aot_like_spell(int player, int card, event_t event, target_definition_t *td, const char *msg, int additional_flags){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -22341,10 +21318,7 @@ int aot_like_spell(int player, int card, event_t event, target_definition_t *td,
 	return generic_spell(player, card, event, flags, td, msg, 1, NULL);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a6a90; original functions/functions.c:19400. */
 void ai_modifier_for_targeted_card_drawing(int player, int card, int target_pos, int cards_to_draw){
 	card_instance_t *instance = get_card_instance(player, card);
 	int targeted_player = instance->targets[target_pos].player;
@@ -22398,35 +21372,24 @@ void ai_modifier_for_targeted_card_drawing(int player, int card, int target_pos,
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a6f40; original functions/functions.c:19479. */
-void ai_modifier_for_haste_granting_effects(int player, int card)
-{
-  card_instance_t *instance = get_card_instance(player, card);
-  int mod = -48;
-  if (check_state(instance->targets[0].player, instance->targets[0].card, STATE_SUMMONSICK_BOTH))
-  {
-    mod = 0;
-    if (current_turn == player && current_phase < PHASE_DECLARE_ATTACKERS)
-    {
-      mod += 48;
-    }
-    int iid =
-        get_card_instance(instance->targets[0].player, instance->targets[0].card)->internal_card_id;
-    if (cards_data[iid].extra_ability & EA_ACT_ABILITY)
-    {
-      mod += 24;
-    }
-  }
-  ai_modifier += mod;
+void ai_modifier_for_haste_granting_effects(int player, int card){
+	card_instance_t *instance = get_card_instance( player, card );
+	int mod = -48;
+	if( check_state(instance->targets[0].player, instance->targets[0].card, STATE_SUMMONSICK_BOTH) ){
+		mod = 0;
+		if( current_turn == player && current_phase < PHASE_DECLARE_ATTACKERS ){
+			mod += 48;
+		}
+		int iid = get_card_instance(instance->targets[0].player,  instance->targets[0].card)->internal_card_id;
+		if( cards_data[iid].extra_ability & EA_ACT_ABILITY ){
+			mod += 24;
+		}
+	}
+	ai_modifier += mod;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678770; original functions/functions.c:19495. */
 static int legacy_name_with_rfg_check(int player, int card, event_t event){
 	// instance->targets[1].player = owner of the exile card
 	// instance->targets[1].card = internal card id of the exile card
@@ -22450,10 +21413,7 @@ static int legacy_name_with_rfg_check(int player, int card, event_t event){
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a6fe0; original functions/functions.c:19518. */
 int create_legacy_name_with_rfg_check(int player, int card, int owner, int iid){
 	// Create a card-name legacy attached to a permanent which checks if "iid" is still in its "owner"'s exiled zone.
 	// If not, the legacy will self-destruct.
@@ -22464,10 +21424,7 @@ int create_legacy_name_with_rfg_check(int player, int card, int owner, int iid){
 	return legacy_card;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a7050; original functions/functions.c:19528. */
 void ai_modifier_for_land_untappers(int player, int card, int target_pos){
 	card_instance_t *instance = get_card_instance( player, card );
 	int iid = get_card_instance(instance->targets[target_pos].player, instance->targets[target_pos].card)->internal_card_id;
@@ -22475,10 +21432,7 @@ void ai_modifier_for_land_untappers(int player, int card, int target_pos){
 					cards_ptr[cards_data[iid].id]->ai_base_value : -48);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x2678530; original functions/functions.c:19535. */
 static const char* has_activated_ability(int who_chooses, int player, int card, int unused_source_player, int unused_source_card)
 {
   int iid = get_card_instance(player, card)->internal_card_id;
@@ -22488,63 +21442,46 @@ static const char* has_activated_ability(int who_chooses, int player, int card, 
 	return "AI helper function";
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a70d0; original functions/functions.c:19544. */
-int select_permanent_to_disable(int player, int card, target_definition_t *td,
-                                     const char *prompt, test_definition_t *test)
+int select_permanent_to_disable(int player, int card, target_definition_t *td, const char *prompt, test_definition_t *test)
 {
-  td->allow_cancel = 0;
-  td->illegal_abilities = 0;
-  if (IS_AI(player))
-  {
-    td->special = TARGET_SPECIAL_EXTRA_FUNCTION;
-    td->extra = target_predicate_extra(has_activated_ability);
-  }
+	td->allow_cancel = 0;
+	td->illegal_abilities = 0;
+	if( IS_AI(player) ){
+		td->special = TARGET_SPECIAL_EXTRA_FUNCTION;
+		td->extra = target_predicate_extra(has_activated_ability);
+	}
 
-  card_instance_t *instance = get_card_instance(player, card);
+	card_instance_t *instance = get_card_instance(player, card);
 
-  int choice = 1;
-  if (IS_AI(player))
-  {
-    state_untargettable(player, card, 1);
-  }
-  if (can_target(td))
-  {
-    choice = do_dialog(player, player, card, -1, -1,
-                       " Select a card in play\n Choose a card from a list", 0);
-  }
-  int csvid = 0;
-  if (choice == 0)
-  {
-    if (new_pick_target(td, prompt, 0, GS_LITERAL_PROMPT))
-    {
-      csvid = get_card_name(instance->targets[0].player, instance->targets[0].card);
-    }
-  }
-  else
-  {
-    if (IS_AI(player))
-    {
-      csvid = ai_name_a_random_csvid(player, card, 1 - player, 0, test);
-    }
-    else
-    {
-      csvid = new_card_from_list(player, 3, test);
-    }
-  }
-  if (IS_AI(player))
-  {
-    state_untargettable(player, card, 0);
-  }
-  return csvid;
+	int choice = 1;
+	if( IS_AI(player) ){
+		state_untargettable(player, card, 1);
+	}
+	if( can_target(td) ){
+		choice = do_dialog(player, player, card, -1, -1, " Select a card in play\n Choose a card from a list", 0);
+	}
+	int csvid = 0;
+	if( choice == 0 ){
+		if( new_pick_target(td, prompt, 0, GS_LITERAL_PROMPT) ){
+			csvid = get_card_name(instance->targets[0].player, instance->targets[0].card);
+		}
+	}
+	else{
+		if( IS_AI(player) ){
+			csvid = ai_name_a_random_csvid(player, card, 1-player, 0, test);
+		}
+		else{
+			csvid = new_card_from_list(player, 3, test);
+		}
+	}
+	if( IS_AI(player) ){
+		state_untargettable(player, card, 0);
+	}
+	return csvid;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a7330; original functions/functions.c:19582. */
 void activated_abilities_disabler_enters_bf(int player, int card, int action){
 
 	int csvid = get_card_instance(player, card)->info_slot;
@@ -22553,10 +21490,7 @@ void activated_abilities_disabler_enters_bf(int player, int card, int action){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26a7370; original functions/functions.c:19590. */
 int activated_abilities_disabler(int player, int card, event_t event, int action){
 
 	if( event == EVENT_ABILITIES && ! affect_me(player, card) && ! (is_humiliated(player, card, AL_STATIC)) ){
@@ -22571,11 +21505,8 @@ int activated_abilities_disabler(int player, int card, event_t event, int action
 	return 0;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 inline helpers; existing native callers contain the expansions. */
-/* ManalinkEh 2022: 0x26a7450; original functions/functions.c:19604. */
+/* Inline helpers; existing native callers contain the expansions. */
 void ai_mod_for_tap_effects(int player, int card, int target_pos){
 	// Intended for permanents like Icy Manipulator or one-shot effects that could only tap target permanent
 
@@ -22638,7 +21569,6 @@ void ai_mod_for_tap_effects(int player, int card, int target_pos){
 	ai_modifier += mod;
 }
 
-/* ManalinkEh 2022: 0x26a7700; original functions/functions.c:19666. */
 void ai_mod_for_untap_effects(int player, int card, int target_pos, int total_mana_spent){
 
 	card_instance_t *instance = get_card_instance(player, card);
@@ -22705,7 +21635,6 @@ static void disable_legend_rule_impl(int t_player){
 	if( t_player == AI || t_player == ANYBODY )
 		player_bits[AI] |= PB_LEGEND_RULE_DISABLED;
 }
-#endif
 
 /* SDL host helper retained during the 2022 migration. */
 int legacy_effect_custom(int player, int card, event_t event){

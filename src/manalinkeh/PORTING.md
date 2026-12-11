@@ -119,7 +119,7 @@ stubs.
 
 ## October 2022 migration
 
-The recovered October 2022 source is integrated into the static target. MOK
+The real October 2022 source is integrated into the static target. MOK
 annotations resolve EXE references to source functions and shared storage. AI
 snapshots save named host and extension state; no contiguous EXE memory ranges
 are copied. Card extensions and display extensions have independent banks, and
@@ -163,3 +163,65 @@ limited by its existing 14-bit card-ID field. The storm reimplementation remains
 preserved on `codex/storm-reimplementation-2020`, outside this integration branch.
 
 See README.md for the source revision and card-data reconstruction command.
+
+### Real-source cleanup, December 10, 2026
+
+This cleanup starts from `1e6d2d90` (after the real-source integration and the
+newer supported-mod card handlers), using original source `77d31488` from
+`manalink3-src`. The recovery markers were an imperfect inventory: most marked
+functions already matched the original source, or differed only in necessary
+static-host bindings. No card source is replaced solely because of its label.
+
+Twenty-four reviewed helper implementations are based on the real bodies in
+`deck.c`, `engine.c`, `functions.c` and `targets.c`. Nineteen have executable token
+changes; the other five retain equivalent source expressions or formatting.
+The updates cover counterspell preparation, death and leaves-play triggers,
+retargeting, pump creation, tracked attackers, animated/copy callbacks, flash
+activation, card-name selection, AI combat setup and blocker recursion. The
+recursive blocker search again calls the shared scoring routine instead of
+containing a duplicate inlined copy.
+
+Preserved adaptations include continuous counter immunity, copied extension
+flags and independent extension ownership, five-argument predicates,
+pointer-sized callback slots, control-change expiry, legal regeneration-shield
+targeting, cancellation sentinels, the canonical combat bank size, SDL asset IO
+and the headless target-selection contract. The newer turn-entry timestamp,
+spell/color and raid tracking, source-duration expiry, casting restrictions and
+tap-subtype selection fixes remain intact. All newer card-handler files remain
+byte-identical to the starting commit.
+
+The 534 obsolete recovered-address labels were removed from eleven C/C++ units;
+that annotation cleanup changes no executable tokens. Genuine static-host
+adapters remain where the original source assumes injected EXE calls, binary
+memory layouts, native window handles, or gameplay input that the static bridge
+owns. These include the mana-payment/snapshot path, shared spell announcement,
+protection validation and display/dialog callbacks.
+
+The complete current native catalog has 372,985 cases: 348,071 behavior,
+24,458 smoke, 407 template, 46 binding and three AI cases. The saved starting
+executable and cleaned executable match in every outcome, failure signature
+and emitted observation. Both retain 125 existing unexpected failures and
+123 unexpected passes; no expectations were changed. All 266 enabled compiled
+controls pass on native and Wasm (37 remain disabled), as do layout and target
+predicate checks. The x64 game builds. The full Wasm catalog also completed
+all 372,985 cases: 367,652 passed, 4,920 known failures, 165 unimplemented,
+125 unexpected failures and 123 unexpected passes. Its unexpected-case set
+matches the starting native checkpoint. The 47 native/Wasm classification or
+failure-signature differences are confined to cases classified as known
+failures on native; 27 of those pass on Wasm. A pre-cleanup Wasm executable
+was not captured, so the exact before/after observation comparison is native.
+Detailed local results are in the ignored
+`out/real-source-cleanup-20261210/full-validation.json`.
+The working changes are uncommitted; no source-hash locks or generated patch
+files were added.
+
+The subsequent guard cleanup removes 318 port-added `#ifndef SHANDALAR`
+wrappers from nine helper C/C++ units, preserving their bodies. The static
+card library is compiled with `MANALINKEH_STATIC` and without `SHANDALAR`;
+shared-header conditionals and the eleven original `packs.c` guards remain.
+All nine units have identical preprocessed tokens before and after on both
+native and Wasm, with diagnostic line numbers normalized. The native test
+driver and x64 game rebuild, and all 266 enabled native compiled controls pass
+(37 disabled). The full catalog was not rerun for this directive-only cleanup.
+Local compiler comparisons and results are in
+`out/real-source-cleanup-20261210/guard-cleanup/report.json`.

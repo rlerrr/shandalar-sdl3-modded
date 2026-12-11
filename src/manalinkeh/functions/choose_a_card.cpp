@@ -7,7 +7,6 @@
 #include "manalink.h"
 #include "magic/src/duel_host.h"
 
-#ifndef SHANDALAR
 /* October 2022 named-card picker. Native dialog template and message contracts
  * are recorded in docs/recovery-evidence/cpp-chooser-recovery.json. */
 enum ChooseACardCtrl {
@@ -528,10 +527,8 @@ extern "C" void choose_a_card_get_last_options(color_test_t *cols, type_t *typs)
                               ? types_by_button[last_btn_type - CTL_CREATURES] : TYPE_ANY);
   }
 }
-#endif
 
-#ifndef SHANDALAR
-/* Recovered October 2022 inline-only helpers; native code remains in their callers. */
+/* Inline-only helpers; native code retains their caller expansions. */
 static int
 color_test_to_ctl(color_test_t col)
 {
@@ -599,10 +596,7 @@ ctl_to_type(int ctl)
 	  default:					return TYPE_ANY;
 	}
 }
-#endif
 
-#ifndef SHANDALAR
 /* Original chooser enum operators, recovered from native inline instances. */
 OP_BITWISE(color_test_t)
 OP_BITWISE(type_t)
-#endif

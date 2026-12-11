@@ -7,7 +7,7 @@
 
 static void increase_trap_condition_impl(int player, int trap, int val, int add);
 
-/* Canonical recovered helper declarations. */
+/* Shared helper declarations. */
 int get_stormcolor_count(int player, color_t clr);
 void increment_storm_count(int player, int mode);
 int get_specific_storm_count(int player);
@@ -1638,7 +1638,6 @@ static int prized_amalgam_legacy(int player, int card, event_t event){
  GC_PUNISHING_FIRE = (int)(1U<<31),
 	};
 
-/* ManalinkEh 2022: 0x26c5ff0; original functions/rules_engine.c:439. */
 int companion_effect(int player, int card, event_t event){
 	if( event == EVENT_CAN_ACTIVATE )
 		return can_sorcery_be_played(player, event) && has_mana(player, COLOR_COLORLESS, 3);
@@ -1707,7 +1706,6 @@ static void resolve_graveyard_eot_triggers(int player, int card, event_t event )
 	}
 }
 
-/* ManalinkEh 2022: 0x26c7f10; original functions/rules_engine.c:1534. */
 int get_aftermath(int player, int card){
 	return get_flashback(player, card);
 }
@@ -3860,7 +3858,6 @@ void set_trap_condition(int player, int trap, int value)
   increase_trap_condition_impl(player, trap, value, 0);
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
 static void beginning_of_combat_effects(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
@@ -3889,7 +3886,6 @@ static void beginning_of_combat_effects(int player, int card, event_t event){
 	}
 }
 
-/* Recovered October 2022 implementations; see docs/recovery-progress.md. */
 
 int card_rules_engine(int player, int card, event_t event ){
 	card_instance_t *instance = get_card_instance(player,card);
@@ -3990,7 +3986,6 @@ int card_rules_engine(int player, int card, event_t event ){
 }
 
 /* October 2022 storm backing-state layout checks. */
-#ifndef SHANDALAR
 STATIC_ASSERT(sizeof(rules_engine_card) == 8, storm_native_card_slots);
 STATIC_ASSERT(sizeof(rules_engine_globals_t) == 152, storm_native_globals_bytes);
 STATIC_ASSERT(offsetof(rules_engine_globals_t, targets) == 0, storm_native_offset_targets);
@@ -4015,10 +4010,7 @@ STATIC_ASSERT(COUNTER_VORTEX == 38, storm_native_COUNTER_VORTEX);
 STATIC_ASSERT(COUNTER_CHARGE == 123, storm_native_COUNTER_CHARGE);
 STATIC_ASSERT(sizeof(storm_mode_t) == 4, storm_native_mode_bytes);
 STATIC_ASSERT(STORM_CREATURE == 64, storm_canonical_creature_mode);
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c7890; original functions/rules_engine.c:84. */
 int limit_allowed_in_deck(int csvid)
 {
   /* This only needs to deal with basic lands and with explicit limits on the card, i.e. not restrictions/bans.
@@ -4054,10 +4046,7 @@ int limit_allowed_in_deck(int csvid)
   return 4;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c78f0; original functions/rules_engine.c:365. */
 int random_rogue(void)
 {
   extern int shandalar_select_random_rogue(int difficulty);
@@ -4065,10 +4054,7 @@ int random_rogue(void)
   return shandalar_select_random_rogue(opponent_skill);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c7f70; original functions/rules_engine.c:1599. */
 void increment_storm_count(int player, int mode){
 	// increment the storm count and stormcreature count if it's the case
 	int rec = get_rules_engine_card(player);
@@ -4106,10 +4092,7 @@ void increment_storm_count(int player, int mode){
 	}
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c81a0; original functions/rules_engine.c:1735. */
 int get_specific_storm_count(int player){
 
 	int rec = get_rules_engine_card(player);
@@ -4119,19 +4102,13 @@ int get_specific_storm_count(int player){
 	return count_counters(player, rec, COUNTER_VORTEX);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c81e0; original functions/rules_engine.c:1744. */
 int get_storm_count(void){
 	int total = get_specific_storm_count(AI)+get_specific_storm_count(HUMAN);
 	return total;
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c8240; original functions/rules_engine.c:1749. */
 int get_stormcreature_count(int k){
 	int rec = get_rules_engine_card(k);
 	if( rec == -1 ){
@@ -4140,10 +4117,7 @@ int get_stormcreature_count(int k){
 	return count_counters(k, rec, COUNTER_BLOOD);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c8280; original functions/rules_engine.c:1757. */
 int get_storminstantsorcery_count(int k){
 	int rec = get_rules_engine_card(k);
 	if( rec == -1 ){
@@ -4152,22 +4126,9 @@ int get_storminstantsorcery_count(int k){
 	return count_counters(k, rec, COUNTER_CHARGE);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022 inline reset_storm_count: owner 0x26c9140; DIE 0x68be08e. */
 
-/* End ManalinkEh 2022 inline reset_storm_count. */
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022 inline keep_storm_count: owner 0x26c9140; DIE 0x68be050. */
-
-/* End ManalinkEh 2022 inline keep_storm_count. */
-#endif
-
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c82c0; original functions/rules_engine.c:1765. */
 int get_stormenchantment_count(int k){
 	int rec = get_rules_engine_card(k);
 	if( rec == -1 ){
@@ -4176,10 +4137,7 @@ int get_stormenchantment_count(int k){
 	return count_counters(k, rec, COUNTER_DEVOTION);
 }
 
-#endif
 
-#ifndef SHANDALAR
-/* ManalinkEh 2022: 0x26c90c0; original functions/rules_engine.c:1773. */
 int get_stormcolor_count(int player, color_t clr)
 {
   if (clr >= COLOR_BLACK && clr <= COLOR_WHITE)
@@ -4188,7 +4146,6 @@ int get_stormcolor_count(int player, color_t clr)
 	return 0;
 }
 
-#endif
 
 #define DUEL_RULE_STATE(X) X(vanguard_avatar) X(vcount) X(companion) X(ccount) X(settings) X(actual_event) X(challenge) X(rules_engine_card) X(deadbox_card) X(starting_life_total) X(force_init_upkeep) X(hack_allow_sorcery_if_rules_engine_is_only_effect) X(other_game_mode)
 
