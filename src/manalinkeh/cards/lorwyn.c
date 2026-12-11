@@ -298,8 +298,11 @@ static int hideaway(int player, int card, event_t event, int mana_color){
 			this_test.no_shuffle = 1;
 			int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 1, AI_MAX_CMC, -1, &this_test);
 			int iid = deck_ptr[player][selected];
-			int leg, idx;
-			exiledby_remember(player, card, player, iid, &leg, &idx);
+			// The link travels with the land across control changes and is copied
+			// onto the activation even if the land subsequently leaves play.
+			card_instance_t* land = get_card_instance(player, card);
+			land->targets[4].player = player;
+			land->targets[4].card = iid;
 			rfg_card_in_deck(player, selected);
 			amount--;
 			if( amount > 0 ){
@@ -323,24 +326,23 @@ static int hideaway(int player, int card, event_t event, int mana_color){
 	if( event == EVENT_ACTIVATE ){
 		int abils[4] = {0, 1, 0, 0};
 		int choice = instance->info_slot = CHOICE_MANA;
-		int leg = 0;
-		int idx = 0;
-		if( exiledby_find_any(player, card, &leg, &idx) && ! IS_AI(player) ){
-			abils[3] = 1;
-		}
+		int iid = instance->targets[4].card;
+		int linked = iid >= 0 && check_rfg(instance->targets[4].player, cards_data[iid].id);
+		abils[3] = linked && !IS_AI(player);
 		int c[6] = {0};
 		c[mana_color] = 2;
-		if( generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, c[0], c[1], c[2], c[3], c[4], c[5], 0, NULL, NULL) &&
-			call_card_function(player, card, EVENT_CAN_ACTIVATE_HIDEAWAY_LAND) )
-		{
-			if( exiledby_choose(player, card, get_id(player, card), EXBY_FIRST_FOUND | EXBY_TEST_CAN_CAST, 0, "Cards", 1) ){
-				abils[2] = 1;
-			}
-		}
+		// The "if" clause restricts playing the card, not activating the land.
+		abils[2] = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, c[0], c[1], c[2], c[3], c[4], c[5], 0, NULL, NULL);
 		if( ! paying_mana() ){
+			// Avoid spending mana on an empty activation when choosing autonomously.
+			int priority = 10;
+			if( IS_AI(player) && (!linked || !call_card_function(player, card, EVENT_CAN_ACTIVATE_HIDEAWAY_LAND)
+								 || !can_legally_play_iid(player, iid)) ){
+				priority = 0;
+			}
 			choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Get mana", abils[1], 5,
-							"Play the exiled card", abils[2], 10,
+							"Play the exiled card", abils[2], priority,
 							"Show exiled card", abils[3], 1);
 			if( ! choice ){
 				spell_fizzled = 1;
@@ -353,6 +355,7 @@ static int hideaway(int player, int card, event_t event, int mana_color){
 		}
 
 		if( choice == CHOICE_PLAY_EXILED_CARD ){
+			instance->targets[5].card = instance->timestamp;
 			add_state(player, card, STATE_TAPPED);
 			c[mana_color] = 1;
 			generic_activated_ability(player, card, event, 0, c[0], c[1], c[2], c[3], c[4], c[5], 0, NULL, NULL);
@@ -362,24 +365,44 @@ static int hideaway(int player, int card, event_t event, int mana_color){
 		}
 
 		if( choice == CHOICE_SHOW_EXILED_CARD ){
-			exiledby_choose(player, card, get_id(player, card), EXBY_CHOOSE, 0, "Cards", 1);
+			int cards[] = {iid, -1};
+			show_deck(player, cards, 1, "Exiled card", 0, str_Done);
 			spell_fizzled = 1;
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( instance->info_slot == CHOICE_PLAY_EXILED_CARD ){
-			int csvid = get_id(instance->parent_controller, instance->parent_card);
-      intptr_t rval = exiledby_choose(instance->parent_controller, instance->parent_card, csvid, EXBY_CHOOSE | EXBY_TEST_CAN_CAST, 0, "Card", 1);
-			int* loc = (int*)rval;
-			if( loc ){
-				int *loc2 = exiledby_find(instance->parent_controller, instance->parent_card, *loc, NULL, NULL);
-				int iid = *loc2 & ~0x80000000;
-				*loc2 = -1;
-				if( check_rfg(player, cards_data[iid].id) ){
-					play_card_in_exile_for_free(player, player, cards_data[iid].id);
+			card_data_t* land = &cards_data[instance->original_internal_card_id];
+			if( !call_card_fn(land->code_pointer, instance, player, card, EVENT_CAN_ACTIVATE_HIDEAWAY_LAND) ){
+				return 0;
+			}
+			int owner = instance->targets[4].player;
+			int iid = instance->targets[4].card;
+			if( iid < 0 || !check_rfg(owner, cards_data[iid].id) || !can_legally_play_iid(player, iid) ){
+				return 0;
+			}
+			card_instance_t* source = NULL;
+			if( instance->parent_card >= 0 && in_play(instance->parent_controller, instance->parent_card) ){
+				source = get_card_instance(instance->parent_controller, instance->parent_card);
+				if( source->timestamp != instance->targets[5].card ){
+					source = NULL;
+				} else if( source->targets[4].card != iid ){
+					return 0; // Another activation already used this link.
 				}
 			}
+			if( !IS_AI(player) ){
+				char prompt[200];
+				int cards[] = {iid, -1};
+				scnprintf(prompt, sizeof(prompt), "Card cards exiled by %s", cards_ptr[land->id]->name);
+				if( show_deck(player, cards, 1, prompt, 0, str_Done) < 0 ){
+					return 0;
+				}
+			}
+			if( source ){
+				source->targets[4].card = -1;
+			}
+			play_card_in_exile_for_free(player, owner, cards_data[iid].id);
 		}
 	}
 

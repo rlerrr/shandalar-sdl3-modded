@@ -11110,19 +11110,13 @@ int spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(int player, in
 
 	card_instance_t* instance = get_card_instance(player, card);
 
+	// Choosing zero targets is legal even with an empty or shrouded graveyard.
 	if (event == EVENT_CAN_CAST || event == EVENT_CAN_CHANGE_TARGET){
-		if( t_player == player ){
-			return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, test) >= 0;
-		}
-		if( t_player == 1-player ){
-			return generic_spell(player, card, event, GS_GRAVE_RECYCLER_OPP_GRAVE, NULL, NULL, 1, test) >=0;
-		}
-		if( t_player == ANYBODY ){
-			return generic_spell(player, card, event, GS_GRAVE_RECYCLER_BOTH_GRAVES, NULL, NULL, 1, test) >=0;
-		}
+		return 1;
 	}
 
 	if ((event == EVENT_CAST_SPELL && affect_me(player, card)) || event == EVENT_CHANGE_TARGET){
+		int pos = t_player == ANYBODY ? 1 : 0;
 		if( t_player == ANYBODY ){
 			target_definition_t td;
 			default_target_definition(player, card, &td, 0);
@@ -11133,11 +11127,10 @@ int spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(int player, in
 			t_player = instance->targets[0].player;
 			instance->number_of_targets = 0;
 		}
-		int pos = t_player == ANYBODY ? 1 : 0;
 		int max_targ = MIN(count_graveyard_by_type(t_player, TYPE_ANY), max_targets);
-		max_targ = MIN(max_targ, 10);
-		int ai_mode =  IS_AI(player) == t_player ? AI_MAX_VALUE : AI_MIN_VALUE;
-		int result = select_multiple_cards_from_graveyard(player, t_player, 0, ai_mode, test, max_targ, &instance->targets[pos]);
+		max_targ = MIN(max_targ, 19 - pos);
+		int ai_mode =  player == t_player ? AI_MAX_VALUE : AI_MIN_VALUE;
+		int result = select_up_to_graveyard_targets(player, t_player, ai_mode, test, max_targ, &instance->targets[pos]);
 		instance->info_slot = result + pos;
 	}
 
@@ -11147,7 +11140,7 @@ int spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(int player, in
 		int i, num_validated = 0, selected, num_targets = 0;
 		for (i = pos; i < instance->info_slot; ++i){
 			++num_targets;
-			if( (selected = validate_target_from_grave(player, card, validating_player, i)) != -1){
+			if( (selected = validate_target_from_grave_source(player, card, validating_player, i)) != -1){
 				int card_added = add_card_to_hand(validating_player, get_grave(validating_player)[selected]);
 				remove_card_from_grave(validating_player, selected);
 				put_on_top_of_deck(validating_player, card_added);
@@ -11156,7 +11149,7 @@ int spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(int player, in
 		}
 
 		if (num_validated > 1){
-			rearrange_top_x(t_player, player, num_validated);
+			rearrange_top_x(validating_player, player, num_validated);
 		}
 		if (num_validated == 0 && num_targets > 0){
 			spell_fizzled = 1;

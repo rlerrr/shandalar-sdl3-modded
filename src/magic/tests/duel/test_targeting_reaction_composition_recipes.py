@@ -140,7 +140,7 @@ class TargetingGuards(unittest.TestCase):
                 self.assertTrue(any(x['op']=='cast'and x.get('ref','').startswith('trigger')for x in seq));self.assertTrue(any(x['op']=='resolve'for x in seq))
     def test_kira_countered_preserves_rule_grave_expectation(self):
         for p in (0,1):
-            seq=self.case(m.KIRA,'countered',p)['steps'];self.assertFalse(any(x['op']=='resolve_response'for x in seq))
+            seq=self.case(m.KIRA,'countered',p)['steps'];self.assertTrue(any(x['op']=='resolve_response'for x in seq))
             self.assertTrue(any(x['op']=='assert_zone_multiplicity'and x['player']==p and x['zone']=='graveyard'and x['index']==m.KIRA and x['value']==1 for x in seq))
     def test_other_cards_keep_explicit_announcements(self):
         seq=self.case(m.OPALINE,'own_target')['steps'];self.assertTrue(any(x['op']=='announce_spell'and x.get('ref')=='trigger0'for x in seq))

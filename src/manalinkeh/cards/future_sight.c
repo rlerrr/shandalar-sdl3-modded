@@ -140,15 +140,15 @@ int cast_spell_with_delve(int player, int card)
                       c->req.req_white);
     if (spell_fizzled != 1)
     {
-      int result = get_id(player, card) == CARD_ID_SOULFLAYER ? 0 : 2;
+      int inherited = 0;
       const int *grave = get_grave(player);
       for (i = 0; i < trc; i++)
       {
-        if (get_id(player, card) == CARD_ID_SOULFLAYER)
+        if (id == CARD_ID_SOULFLAYER && is_what(-1, grave[instance->targets[i].player], TYPE_CREATURE))
         {
           int ability_mask = KEYWORD_FIRST_STRIKE | KEYWORD_DOUBLE_STRIKE | KEYWORD_TRAMPLE |
                              KEYWORD_FLYING | KEYWORD_REACH;
-          result |= (cards_data[grave[instance->targets[i].player]].static_ability & ability_mask);
+          inherited |= (cards_data[grave[instance->targets[i].player]].static_ability & ability_mask);
         }
         else if (get_id(player, card) == CARD_ID_MURKTIDE_REGENT &&
                  is_what(-1, grave[instance->targets[i].player], TYPE_SPELL))
@@ -157,7 +157,10 @@ int cast_spell_with_delve(int player, int card)
         }
         rfg_card_from_grave(player, instance->targets[i].player);
       }
-      return result;
+      // A successful payment may grant no abilities. Keep it separate from the payment result.
+      if (id == CARD_ID_SOULFLAYER)
+        instance->targets[1].player = inherited;
+      return 2;
     }
     else
     {

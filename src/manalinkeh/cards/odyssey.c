@@ -2374,7 +2374,7 @@ int ability_decompose(int player, int card, event_t event)
 	  && pick_target(&td, "TARGET_GRAVEYARD"))
 	{
 	  instance->number_of_targets = 0;
-	  select_multiple_cards_from_graveyard(player, instance->targets[0].player, 0, player == instance->targets[0].player ? AI_MIN_VALUE : AI_MAX_VALUE,
+	  select_up_to_graveyard_targets(player, instance->targets[0].player, player == instance->targets[0].player ? AI_MIN_VALUE : AI_MAX_VALUE,
 										   NULL, 3, &instance->targets[1]);
 	}
 
@@ -2385,7 +2385,7 @@ int ability_decompose(int player, int card, event_t event)
 		if (instance->targets[i].player != -1)
 		  {
 			++num_targets;
-			int selected = validate_target_from_grave(player, card, instance->targets[0].player, i);
+			int selected = validate_target_from_grave_source(player, card, instance->targets[0].player, i);
 			if (selected != -1)
 			  {
 				rfg_card_from_grave(instance->targets[0].player, selected);

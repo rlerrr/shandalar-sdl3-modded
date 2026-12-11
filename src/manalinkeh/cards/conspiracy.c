@@ -943,78 +943,6 @@ int card_enclave_elite(int player, int card, event_t event){
 	return 0;
 }
 
-static int counter_first_spell_ability_that_targets_me_every_turn(int player, int card, event_t event){
-
-	if( ! is_humiliated(player, card, AL_TRIG) ){
-		if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) && player == reason_for_trigger_controller ){
-			int trig = 0;
-			if( ! is_what(trigger_cause_controller, trigger_cause, TYPE_LAND) ){
-				card_instance_t *instance = get_card_instance(trigger_cause_controller, trigger_cause);
-				int i;
-				for(i=0; i<instance->number_of_targets; i++){
-					if( instance->targets[i].card == card && instance->targets[i].player == player &&
-						! check_special_flags2(instance->targets[i].player, instance->targets[i].card, SF2_KIRA_GREAT_GLASS_SPINNER)
-					  ){
-						trig = 1;
-						break;
-					}
-				}
-			}
-
-			if( trig > 0 ){
-				if(event == EVENT_TRIGGER){
-					event_result |= RESOLVE_TRIGGER_MANDATORY;
-				}
-				else if(event == EVENT_RESOLVE_TRIGGER){
-						card_instance_t *instance = get_card_instance(trigger_cause_controller, trigger_cause);
-						int i;
-						for(i=0; i<instance->number_of_targets; i++){
-							if( instance->targets[i].card == card && instance->targets[i].player == player ){
-								set_special_flags2(instance->targets[i].player, instance->targets[i].card, SF2_KIRA_GREAT_GLASS_SPINNER);
-							}
-						}
-						real_counter_a_spell(player, card, trigger_cause_controller, trigger_cause);
-				}
-			}
-		}
-
-		/*
-		if ( stack_size >= 1 ){
-			if( stack_data[stack_size - 1].generating_event != EVENT_RESOLVE_TRIGGER &&
-				cards_data[stack_data[stack_size - 1].internal_card_id].id != 904
-			  ){
-				int trig = 0;
-				card_instance_t *instance = get_card_instance(stack_cards[stack_size - 1].player, stack_cards[stack_size - 1].card);
-				int i;
-				for(i=0; i<instance->number_of_targets; i++){
-					if( instance->targets[i].card == card && instance->targets[i].player == player &&
-						! check_special_flags2(instance->targets[i].player, instance->targets[i].card, SF2_KIRA_GREAT_GLASS_SPINNER)
-					 ){
-						trig = 1;
-						break;
-					}
-				}
-				if( trig == 1 ){
-					for(i=0; i<instance->number_of_targets; i++){
-						if( instance->targets[i].card == card && instance->targets[i].player == player &&
-							! check_special_flags2(instance->targets[i].player, instance->targets[i].card, SF2_KIRA_GREAT_GLASS_SPINNER)
-						 ){
-							set_special_flags2(instance->targets[i].player, instance->targets[i].card, SF2_KIRA_GREAT_GLASS_SPINNER);
-						}
-					}
-					instance->internal_card_id = -1;
-				}
-			}
-		}
-		*/
-
-		if( event == EVENT_CLEANUP ){
-			remove_special_flags2(player, card, SF2_KIRA_GREAT_GLASS_SPINNER);
-		}
-	}
-	return 0;
-}
-
 int card_jetting_glasskite(int player, int card, event_t event){
 	/*
 	  Jetting Glasskite |4|U|U REPRINT
@@ -1023,7 +951,7 @@ int card_jetting_glasskite(int player, int card, event_t event){
 	  Whenever ~ becomes the target of a spell or ability for the first time in a turn, counter that spell or ability.
 	  4/4
 	*/
-	counter_first_spell_ability_that_targets_me_every_turn(player, card, event);
+	counter_first_target_each_turn(player, card, event, 0);
 	return 0;
 }
 

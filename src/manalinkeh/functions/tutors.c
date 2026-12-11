@@ -2027,6 +2027,16 @@ static int select_multiple_cards_from_graveyard_to_array_part(
   return selected;
 }
 
+// Preserve the identity of each target if a response shifts graveyard positions.
+// Resolve these targets with validate_target_from_grave_source().
+int select_up_to_graveyard_targets(int player, int owner, int ai_mode, test_definition_t* test, int limit, target_t* targets){
+	int count = select_multiple_cards_from_graveyard(player, owner, 0, ai_mode, test, limit, targets);
+	for (int i = 0; i < count; ++i){
+		targets[i].card = graveyard_source[owner][targets[i].player];
+	}
+	return count;
+}
+
 int select_multiple_cards_from_graveyard(int player, int targ_player, int must_select_all /*if < 0, not enforced; but failing to select all is considered cancelling */, int ai_selection_mode, test_definition_t* this_test /*optional*/, int max_targets, target_t* ret_location){
 	//Compared to select_multiple_cards_from_graveyard_to_array(), this is for the general case, where card positions are stored int the caller's targets[] array. The only difference is the assert, obviously
 	if( max_targets == 0)

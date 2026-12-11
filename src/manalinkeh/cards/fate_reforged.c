@@ -2702,19 +2702,7 @@ int card_soulflayer(int player, int card, event_t event){
 	*/
 	card_instance_t *instance = get_card_instance(player, card);
 
-	modify_cost_for_delve(player, card, event);
-
-	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		if( ! played_for_free(player, card) && ! is_token(player, card) && instance->info_slot == 1){
-			int result = cast_spell_with_delve(player, card);
-			if( ! result ){
-				spell_fizzled = 1;
-			}
-			else{
-				instance->targets[1].player = result;
-			}
-		}
-	}
+	delve(player, card, event);
 
 	if( event == EVENT_ABILITIES && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) && instance->targets[1].player > 0 ){
 		event_result |= instance->targets[1].player;

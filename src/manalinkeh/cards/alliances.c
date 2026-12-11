@@ -2983,34 +2983,7 @@ int card_reinforcements(int player, int card, event_t event){
 	test_definition_t this_test;
 	new_default_test_definition(&this_test, TYPE_CREATURE, "Select up to 3 creature cards.");
 
-	card_instance_t* instance = get_card_instance(player, card);
-
-	if (event == EVENT_CAN_CAST){
-		return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 0, &this_test);
-	}
-	if (event == EVENT_CAST_SPELL && affect_me(player, card)){
-		if (count_graveyard_by_type(player, TYPE_CREATURE) <= 0 || graveyard_has_shroud(player)){
-			ai_modifier -= 48;
-		}
-		select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &this_test, 3, &instance->targets[0]);
-	}
-
-	if (event == EVENT_RESOLVE_SPELL){
-		int i, num_validated = 0;
-		for (i = 0; i < 3; ++i){
-			int selected = validate_target_from_grave(player, card, player, i);
-			if (selected != -1){
-				from_graveyard_to_deck(player, selected, 1);
-				++num_validated;
-			}
-		}
-		if (num_validated > 1){
-			rearrange_top_x(player, player, num_validated);
-		}
-		kill_card(player, card, KILL_DESTROY);
-	}
-
-	return 0;
+	return spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(player, card, event, player, 3, &this_test, 0);
 }
 
 int card_reprisal(int player, int card, event_t event){

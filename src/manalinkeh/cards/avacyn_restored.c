@@ -464,9 +464,13 @@ int card_cloudshift(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL){
 		if( valid_target(&td) ){
-			blink_effect_controller(instance->targets[0].player, instance->targets[0].card, 0);
-			kill_card(player, card, KILL_DESTROY );
+			if( get_id(player, card) == CARD_ID_MOMENTARY_BLINK ){
+				blink_effect(instance->targets[0].player, instance->targets[0].card, NULL);
+			} else {
+				blink_effect_controller(instance->targets[0].player, instance->targets[0].card, NULL);
+			}
 		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return 0;

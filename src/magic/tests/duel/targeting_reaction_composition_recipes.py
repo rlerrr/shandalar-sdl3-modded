@@ -333,11 +333,6 @@ class FollowerBoard(Board):
         target=self.target()if target is None else target;n,p,z=self.cards[r];kind=self.oracle[n]['type_line'].split(' — ')[0];eligible=self.eligible(target,p,kind)
         self.cast_start(r,target);countered=self.reward(target,p,kind,eligible)
         self.resolve();self.apply_spell(r,target,countered=countered);self.state()
-    def resolve(self,response=False):
-        # Actual capture has only the parent left after Counterspell itself is
-        # countered early. Ordinary drain exposes the preserved correct source-
-        # GRAVE/Counterspell-GRAVE Oracle receipts, without a false two-item gate.
-        return super().resolve(False if self.id==KIRA and self.scene=='countered'and response else response)
     def state(self):
         super().state()
         for r in self.created:

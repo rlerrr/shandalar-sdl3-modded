@@ -1070,48 +1070,8 @@ int bone_harvest_impl(int player, int card, event_t event, int draw_else_slowtri
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_CREATURE, "Select any target creature cards.");
 
-	card_instance_t* instance = get_card_instance(player, card);
-
-	if (event == EVENT_CAN_CAST){
-		return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);
-	}
-
-	if (event == EVENT_CAST_SPELL && affect_me(player, card)){
-		int max_targ = MIN(count_graveyard_by_type(player, TYPE_CREATURE), 18);
-		instance->info_slot = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &test, max_targ, &instance->targets[0]);
-	}
-
-	if (event == EVENT_RESOLVE_SPELL){
-		int i, num_validated = 0, selected, num_targets = 0;
-		for (i = 0; i < instance->info_slot; ++i){
-			++num_targets;
-			if( (selected = validate_target_from_grave(player, card, player, i)) != -1){
-				int card_added = add_card_to_hand(player, get_grave(player)[selected]);
-				remove_card_from_grave(player, selected);
-				put_on_top_of_deck(player, card_added);
-				++num_validated;
-			}
-		}
-
-		if (num_validated > 1){
-			rearrange_top_x(player, player, num_validated);
-		}
-		if (num_validated == 0 && num_targets > 0){
-			spell_fizzled = 1;
-		}
-		else{
-			 if( draw_else_slowtrip ){
-				 draw_a_card(player);
-			 }
-			 else{
-				  cantrip(player, card, 1);
-			 }
-		}
-
-		kill_card(player, card, KILL_DESTROY);
-	}
-
-	return 0;
+	int limit = MIN(18, count_graveyard_by_type(player, TYPE_CREATURE));
+	return spell_puts_up_to_x_target_cards_from_graveyard_on_top_of_deck(player, card, event, player, limit, &test, draw_else_slowtrip ? 1 : 2);
 }
 
 int card_bone_harvest(int player, int card, event_t event)

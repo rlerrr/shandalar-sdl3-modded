@@ -5858,9 +5858,6 @@ int card_shred_memory(int player, int card, event_t event){
 		return 0;
 	}
 
-	test_definition_t test;
-	new_default_test_definition(&test, TYPE_ANY, "Select target card to exile.");
-
 	card_instance_t* instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -5881,7 +5878,8 @@ int card_shred_memory(int player, int card, event_t event){
 		else{
 			t_player = player;
 		}
-		select_multiple_cards_from_graveyard(player, t_player, 0, player == t_player ? AI_MIN_VALUE : AI_MAX_VALUE, NULL, 4,
+		instance->targets[0].player = t_player;
+		select_up_to_graveyard_targets(player, t_player, player == t_player ? AI_MIN_VALUE : AI_MAX_VALUE, NULL, 4,
 											&instance->targets[1]);
 		return 0;
 	}
@@ -5889,7 +5887,7 @@ int card_shred_memory(int player, int card, event_t event){
 	if(event == EVENT_RESOLVE_SPELL ){
 		int i;
 		for (i = 1; i <= 4; ++i){
-			int selected = validate_target_from_grave(player, card, instance->targets[0].player, i);
+			int selected = validate_target_from_grave_source(player, card, instance->targets[0].player, i);
 			if (selected != -1){
 				rfg_card_from_grave(instance->targets[0].player, selected);
 			}
@@ -5897,7 +5895,7 @@ int card_shred_memory(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return generic_spell(player, card, event, GS_GRAVE_RECYCLER_BOTH_GRAVES, NULL, NULL, 1, &test);
+	return event == EVENT_CAN_CAST;
 }
 
 int card_simic_signet(int player, int card, event_t event){

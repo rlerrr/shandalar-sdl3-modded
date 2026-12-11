@@ -474,6 +474,64 @@ const target_t* any_creature_becomes_target_of_spell_or_effect(int player, int c
   return any_becomes_target(player, card, event, controller_of_target, 0, TYPE_CREATURE, -1, TYPE_EFFECT|TYPE_NONEFFECT, ANYBODY, RESOLVE_TRIGGER_MANDATORY);
 }
 
+void counter_first_target_each_turn(int player, int card, event_t event, int all_creatures){
+	if (event == EVENT_CLEANUP){
+		remove_special_flags2(player, all_creatures ? -1 : card, SF2_KIRA_GREAT_GLASS_SPINNER);
+		return;
+	}
+	if (!in_play(player, card) || is_humiliated(player, card, all_creatures ? AL_STATIC : AL_TRIG)){
+		return;
+	}
+
+	int spell = trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card)
+				&& player == reason_for_trigger_controller && (event == EVENT_TRIGGER || event == EVENT_RESOLVE_TRIGGER);
+	int ability = event == EVENT_PLAY_ABILITY || event == EVENT_TAPPED_TO_PLAY_ABILITY;
+	if (!spell && !ability){
+		return;
+	}
+
+	int p = spell ? trigger_cause_controller : affected_card_controller;
+	int c = spell ? trigger_cause : affected_card;
+	target_t proxy = {-1, -1};
+	if (ability){
+		// The source holds the newly chosen targets until the activation is recopied.
+		// Counter only its stack object, never the permanent that paid the cost.
+		if (stack_size < 1){
+			return;
+		}
+		proxy = stack_cards[stack_size - 1];
+		card_instance_t* activation = get_card_instance(proxy.player, proxy.card);
+		if (activation->internal_card_id != activation_card || activation->parent_controller != p || activation->parent_card != c){
+			return;
+		}
+	}
+
+	card_instance_t* source = get_card_instance(p, c);
+	int counter = 0;
+	for (int i = 0; i < source->number_of_targets; ++i){
+		target_t t = source->targets[i];
+		if (t.player != player || t.card < 0 || (!all_creatures && t.card != card)
+			|| !in_play(player, t.card) || !is_what(player, t.card, TYPE_CREATURE)
+			|| is_humiliated(player, t.card, AL_TRIG)
+			|| check_special_flags2(player, t.card, SF2_KIRA_GREAT_GLASS_SPINNER)){
+			continue;
+		}
+		if (event == EVENT_TRIGGER){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+			return;
+		}
+		set_special_flags2(player, t.card, SF2_KIRA_GREAT_GLASS_SPINNER);
+		counter = 1;
+	}
+	if (counter){
+		if (spell){
+			real_counter_a_spell(player, card, p, c);
+		} else {
+			raw_counter_activated_ability(proxy.player, proxy.card);
+		}
+	}
+}
+
 int attached_creature_gains_sacrifice_when_becomes_target(int player, int card, event_t event)
 {
   card_instance_t* instance;
