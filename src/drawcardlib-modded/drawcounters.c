@@ -8,6 +8,19 @@ WINGDIAPI BOOL WINAPI AlphaBlend(HDC,int,int,int,int,HDC,int,int,int,int,BLENDFU
 
 int suppress_next_counters = 0;
 
+static int
+prepare_counter_image(void)
+{
+  if (!get_card_image(CARDCOUNTERS))
+    return 0;
+  if (counters_renderer == RENDERER_GDIPLUS)
+    {
+      make_gpic_from_pic(CARDCOUNTERS);
+      return gpics[CARDCOUNTERS] != NULL;
+    }
+  return 1;
+}
+
 void
 draw_special_counters(HDC hdc, const RECT* rect, int player, int card)
 {
@@ -52,6 +65,9 @@ draw_special_counters(HDC hdc, const RECT* rect, int player, int card)
   if (num <= 0)
 	return;
 
+  if (!prepare_counter_image())
+	return;
+
   RECT r;
   get_special_counter_rect(&r, rect, num);
 
@@ -69,7 +85,7 @@ draw_special_counters(HDC hdc, const RECT* rect, int player, int card)
   else
 	{
 	  BITMAP bmp;
-	  GetObject(pics[CARDCOUNTERS], sizeof(BITMAP), &bmp);
+	  GetObject(get_card_image(CARDCOUNTERS), sizeof(BITMAP), &bmp);
 	  src_width = bmp.bmWidth / counters_num_columns;
 	  src_height = bmp.bmHeight / counters_num_rows;
 	}
@@ -94,7 +110,7 @@ draw_special_counters(HDC hdc, const RECT* rect, int player, int card)
   if (counters_renderer != RENDERER_GDIPLUS)
 	{
 	  savedc = SaveDC(hdc);
-	  SelectObject(*spare_hdc, pics[CARDCOUNTERS]);
+	  SelectObject(*spare_hdc, get_card_image(CARDCOUNTERS));
 
 	  blend.BlendOp = AC_SRC_OVER;
 	  blend.BlendFlags = 0;
@@ -132,7 +148,7 @@ get_special_counter_rect(RECT* rect_dest, const RECT* rect_src, int num)
   if (!rect_dest)
 	return;
 
-  if (!rect_src || num <= 0 || !ensure_card_images_ready())
+  if (!rect_src || num <= 0 || !ensure_card_images_ready() || !prepare_counter_image())
 	{
 	  SetRect(rect_dest, 0, 0, 0, 0);
 	  return;
@@ -155,7 +171,7 @@ get_special_counter_rect(RECT* rect_dest, const RECT* rect_src, int num)
   else
 	{
 	  BITMAP bmp;
-	  GetObject(pics[CARDCOUNTERS], sizeof(BITMAP), &bmp);
+	  GetObject(get_card_image(CARDCOUNTERS), sizeof(BITMAP), &bmp);
 	  src_width = bmp.bmWidth / counters_num_columns;
 	  src_height = bmp.bmHeight / counters_num_rows;
 	}
@@ -221,6 +237,9 @@ draw_standard_counters(HDC hdc, const RECT* rect, int player, int card)
   if (!counters && !counters2 && !counters3 && !counters4 && !counters5 && !counters_m1m1)
 	return;
 
+  if (!prepare_counter_image())
+	return;
+
   if (parent == PARENT_SHANDALAR)
 	EnterCriticalSection(critical_section_for_drawing);
 
@@ -235,7 +254,7 @@ draw_standard_counters(HDC hdc, const RECT* rect, int player, int card)
   else
 	{
 	  BITMAP bmp;
-	  GetObject(pics[CARDCOUNTERS], sizeof(BITMAP), &bmp);
+	  GetObject(get_card_image(CARDCOUNTERS), sizeof(BITMAP), &bmp);
 	  src_width = bmp.bmWidth / counters_num_columns;
 	  src_height = bmp.bmHeight / counters_num_rows;
 	}
@@ -252,7 +271,7 @@ draw_standard_counters(HDC hdc, const RECT* rect, int player, int card)
   if (counters_renderer != RENDERER_GDIPLUS)
 	{
 	  savedc = SaveDC(hdc);
-	  SelectObject(*spare_hdc, pics[CARDCOUNTERS]);
+	  SelectObject(*spare_hdc, get_card_image(CARDCOUNTERS));
 
 	  blend.BlendOp = AC_SRC_OVER;
 	  blend.BlendFlags = 0;
@@ -330,6 +349,9 @@ draw_counters_for_fullcard(HDC hdc, const RECT* rect, counter_t counter_type, in
   if (!hdc || !rect || num <= 0 || counter_type == COUNTER_invalid)
 	return;
 
+  if (!prepare_counter_image())
+	return;
+
   int wid = rect->right - rect->left;
   int hgt = rect->bottom - rect->top;
 
@@ -350,7 +372,7 @@ draw_counters_for_fullcard(HDC hdc, const RECT* rect, counter_t counter_type, in
   else
 	{
 	  BITMAP bmp;
-	  GetObject(pics[CARDCOUNTERS], sizeof(BITMAP), &bmp);
+	  GetObject(get_card_image(CARDCOUNTERS), sizeof(BITMAP), &bmp);
 	  src_width = bmp.bmWidth / counters_num_columns;
 	  src_height = bmp.bmHeight / counters_num_rows;
 	}
@@ -366,7 +388,7 @@ draw_counters_for_fullcard(HDC hdc, const RECT* rect, counter_t counter_type, in
 
   if (counters_renderer != RENDERER_GDIPLUS)
 	{
-	  SelectObject(*spare_hdc, pics[CARDCOUNTERS]);
+	  SelectObject(*spare_hdc, get_card_image(CARDCOUNTERS));
 
 	  blend.BlendOp = AC_SRC_OVER;
 	  blend.BlendFlags = 0;

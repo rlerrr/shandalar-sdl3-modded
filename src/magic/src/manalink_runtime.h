@@ -26,6 +26,7 @@ typedef struct ManalinkRuntimeSnapshot {
   int challenge_round;
   int challenge_modes[4];
   int added_counters;
+  unsigned char wish_collection_used[500];
   unsigned char rules[1024];
 } ManalinkRuntimeSnapshot;
 

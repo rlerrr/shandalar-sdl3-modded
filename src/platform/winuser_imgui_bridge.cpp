@@ -572,23 +572,27 @@ void draw_builtin_control(HWND window)
 
       int count = static_cast<int>(SendMessageA(window, LB_GETCOUNT, 0, 0));
       bool multiple = (style & LBS_MULTIPLESEL) != 0;
-      for (int i = 0; i < count; ++i) {
-        text[0] = '\0';
-        SendMessageA(window, LB_GETTEXT, i, (LPARAM)text);
-        bool selected = multiple ? SendMessageA(window, LB_GETSEL, i, 0) > 0 :
-                                   SendMessageA(window, LB_GETCURSEL, 0, 0) == i;
-        ImGui::PushID(i);
-        if (ImGui::Selectable(text, selected) && !drag_scrolling) {
-          if (multiple)
-            SendMessageA(window, LB_SETSEL, !selected, i);
-          else
-            SendMessageA(window, LB_SETCURSEL, i, 0);
-          SetFocus(window);
-          send_control_command(window, LBN_SELCHANGE);
-          if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
-            send_control_command(window, LBN_DBLCLK);
+      ImGuiListClipper clipper;
+      clipper.Begin(count);
+      while (clipper.Step()) {
+        for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i) {
+          text[0] = '\0';
+          SendMessageA(window, LB_GETTEXT, i, (LPARAM)text);
+          bool selected = multiple ? SendMessageA(window, LB_GETSEL, i, 0) > 0 :
+                                     SendMessageA(window, LB_GETCURSEL, 0, 0) == i;
+          ImGui::PushID(i);
+          if (ImGui::Selectable(text, selected) && !drag_scrolling) {
+            if (multiple)
+              SendMessageA(window, LB_SETSEL, !selected, i);
+            else
+              SendMessageA(window, LB_SETCURSEL, i, 0);
+            SetFocus(window);
+            send_control_command(window, LBN_SELCHANGE);
+            if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+              send_control_command(window, LBN_DBLCLK);
+          }
+          ImGui::PopID();
         }
-        ImGui::PopID();
       }
       ImGui::EndListBox();
     }

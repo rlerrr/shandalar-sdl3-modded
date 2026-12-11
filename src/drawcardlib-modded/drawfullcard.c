@@ -14,7 +14,7 @@ blt_expansion_symbol(HDC hdc, const RECT* dest_rect, EXPANSION_t expansion, rari
 #define EXPANSIONS_WIDE	8	// Number of expansions wide (times four rarities)
 #define EXPANSIONS_TALL	25	// Number of expansions tall
 
-  if (!hdc || !dest_rect || !pics[EXPANSION_SYMBOLS])
+  if (!hdc || !dest_rect)
 	return;
 
   int src_x, src_y;
@@ -78,6 +78,9 @@ blt_expansion_symbol(HDC hdc, const RECT* dest_rect, EXPANSION_t expansion, rari
   src_x += 4 * (src_y / EXPANSIONS_TALL);
   src_y %= EXPANSIONS_TALL;
 
+  if (!get_card_image(EXPANSION_SYMBOLS))
+	return;
+
   GpGraphics* gfx;
 
   make_gpic_from_pic(EXPANSION_SYMBOLS);
@@ -112,10 +115,10 @@ blt_expansion_symbol(HDC hdc, const RECT* dest_rect, EXPANSION_t expansion, rari
 void
 blt_dfc_symbol(HDC hdc, const RECT* dest_rect, uint8_t dfc_sym)
 {
-  if (!hdc || !dest_rect || !pics[DFC_SYMBOLS])
+  if (!hdc || !dest_rect || dfc_sym > DFC_SYMBOL_MAX)
 	return;
 
-  if (dfc_sym > DFC_SYMBOL_MAX)
+  if (!get_card_image(DFC_SYMBOLS))
 	return;
   int src_x = dfc_sym % 2;
   int src_y = dfc_sym / 2;
@@ -155,7 +158,7 @@ static int
 blt_powertoughness_box(HDC hdc, const RECT* dest_rect, PicHandleNames frame, GpImageAttributes* alpha_xform)
 {
   PicHandleNames ptbox = FRAMEPART_FROM_BASE(POWERTOUGHNESS_MODERN, cfg);
-  if (!hdc || !dest_rect || !pics[ptbox])
+  if (!hdc || !dest_rect || !get_card_image(ptbox))
 	return 0;
 
   typedef enum
@@ -1154,6 +1157,9 @@ draw_fullcard_watermark(HDC hdc, const Rarities* r, const RECT* rect_rulestext)
   if (wmark->expansions && !cfg->fullcard_watermark_outside_set && !wmark->expansions[r->default_expansion])
 	return;
 
+  if (!get_card_image(WATERMARKS))
+	return;
+
   RECT rect_watermark;
   CopyRect(&rect_watermark, &cfg->fullcard_watermark);
   if (rect_rulestext->top < cfg->fullcard_rulestext.top)	// i.e., it was expanded
@@ -1729,10 +1735,10 @@ draw_card_back_no_crit(HDC hdc, const RECT* dest_rect)
   else
 	{
 	  int savedc = SaveDC(hdc);
-	  SelectObject(*spare_hdc, pics[CARDBACK]);
+	  SelectObject(*spare_hdc, get_card_image(CARDBACK));
 
 	  BITMAP bmp;
-	  GetObject(pics[CARDBACK], sizeof(BITMAP), &bmp);
+	  GetObject(get_card_image(CARDBACK), sizeof(BITMAP), &bmp);
 	  int src_width = bmp.bmWidth;
 	  int src_height = bmp.bmHeight;
 

@@ -106,12 +106,18 @@ static BOOL valid_index(ControlState *state, WPARAM index)
 
 static int sorted_insert_index(ControlState *state, LPCSTR text)
 {
-  size_t index;
+  size_t first = 0, last = state->count;
   const char *candidate = text ? text : "";
-  for (index = 0; index < state->count; ++index)
-    if (SDL_strcasecmp(candidate, state->items[index].text) < 0)
-      return (int)index;
-  return (int)state->count;
+  /* Insert after equal names, matching the original stable ordering.  Large
+     card pickers must not scan every preceding item for each insertion. */
+  while (first < last) {
+    size_t middle = first + (last - first) / 2;
+    if (SDL_strcasecmp(candidate, state->items[middle].text) < 0)
+      last = middle;
+    else
+      first = middle + 1;
+  }
+  return (int)first;
 }
 
 static int set_updown_position(ControlState *state, HWND window, int position)

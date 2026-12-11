@@ -298,6 +298,13 @@ if(SHANDALAR_BUILD_TESTS)
   set_property(TARGET mok_legacy_effect_test PROPERTY EXCLUDE_FROM_ALL FALSE)
 endif()
 
+add_executable(card_image_cache_test EXCLUDE_FROM_ALL ../drawcardlib-modded/tests/image_cache_test.c)
+target_compile_definitions(card_image_cache_test PRIVATE SHANDALAR_SDL_WIN32_COMPAT SHANDALAR_MODDED_LIBS)
+target_link_libraries(card_image_cache_test PRIVATE shandalar_duel_engine)
+if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN AND SHANDALAR_MODDED_ASSET_DIR)
+  add_test(NAME card_image_cache_test COMMAND card_image_cache_test "${SHANDALAR_MODDED_ASSET_DIR}")
+endif()
+
 add_executable(adventure_deck_test EXCLUDE_FROM_ALL tests/adventure_deck_test.c)
 target_include_directories(adventure_deck_test PRIVATE "${SHANDALAR_SRC_ROOT}")
 if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)

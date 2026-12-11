@@ -433,6 +433,105 @@ rem_font(const char* fontname)
   RemoveFontResource(buf);
 }
 
+/* Decode configured images only when a renderer first requests them.  The
+   original eager pass loaded every frameset and large unused symbol sheet. */
+static unsigned char image_requested[FRAME_MAX_LOADED + 1];
+
+HANDLE
+get_card_image(PicHandleNames i)
+{
+  if (i < 0 || i > FRAME_MAX_LOADED || !frames_pic_names[i])
+    return NULL;
+  if (pics[i] || image_requested[i])
+    return pics[i];
+  image_requested[i] = 1;  // Also guards popup reentry and repeated failures.
+  switch (BASE_FRAMEPART(i))
+    {
+      case POWERTOUGHNESS_MODERN:
+        if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_powertoughness_box_visible)
+          return NULL;
+        break;
+
+      case TOMBSTONE_MODERN:
+        if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_tombstone_visible)
+          return NULL;
+        break;
+
+      case TYPE_ICON_MODERN:
+        if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_type_icon_visible)
+          return NULL;
+        break;
+
+      case TRIGGERING_MODERN:
+        if (!configs[FRAMESET_OF_FRAMEPART(i)].smallcard_triggering_visible)
+          return NULL;
+        break;
+
+      case EXPANSION_SYMBOLS:
+        {   // Don't read unless at least one set has visible expansions, either on smallcard or fullcard
+          int fs;
+          for (fs = 0; fs <= MAX_FRAMESET; ++fs)
+            if (configs[fs].smallcard_expansion_visible || configs[fs].fullcard_expansion_visible)
+              goto found;
+          //otherwise
+          return NULL;
+        found:
+          break;
+        }
+
+      case DFC_SYMBOLS:
+        {   // Don't read unless at least one set has visible dfc symbols
+          int fs;
+          for (fs = 0; fs <= MAX_FRAMESET; ++fs)
+            if (configs[fs].fullcard_dfc_visible || configs[fs].smallcard_dfc_visible)
+              goto found2;
+          //otherwise
+          return NULL;
+        found2:
+          break;
+        }
+    }
+
+  for (int j = 0; j <= FRAME_MAX_LOADED; ++j)
+    if (pics[j] && frames_pic_names[j] && !strcasecmp(frames_pic_names[i], frames_pic_names[j]))
+      {
+        pics[i] = pics[j];
+        frames_dup_of[i] = frames_dup_of[j] >= 0 ? frames_dup_of[j] : j;
+        goto ready;
+      }
+
+  char path[3 * MAX_PATH + 1];
+  int change_colors = frames_pic_names[i][0] == '>';
+  const char* filename = frames_pic_names[i] + change_colors;
+  snprintf(path, sizeof(path), "%s\\CARDART\\%s", base_dir, filename);
+  pics[i] = LoadImage(path, palette, 0, 0);
+  if (!pics[i])
+    {
+      popup("drawcardlib.dll", "Could not load %s=\n\"%s\"", get_pichandlename(i, 0), path);
+      return NULL;
+    }
+  if (change_colors)
+    {
+      BITMAP bmp;
+      GetObject(pics[i], sizeof(bmp), &bmp);
+      unsigned char* bits = bmp.bmBits;
+      for (int px = 0; px < bmp.bmWidth * bmp.bmHeight; ++px, bits += 4)
+        {
+          unsigned char r = bits[2], g = bits[1], b = bits[0];
+          bits[0] = r; bits[1] = b; bits[2] = g;
+        }
+    }
+ready:
+  if (i == WATERMARKS)
+    {
+      BITMAP bmp;
+      GetObject(pics[i], sizeof(bmp), &bmp);
+      watermark_size_x = bmp.bmWidth / watermarks_num_columns;
+      watermark_size_y = bmp.bmHeight / watermarks_num_rows;
+    }
+  return pics[i];
+}
+
 void
 del_fonts_and_imgs(void)
 {
@@ -442,6 +541,10 @@ del_fonts_and_imgs(void)
 	  pics[i] = NULL;	// just set null if this image is a shallow copy of another
 	else
 	  del_obj(&pics[i]);
+
+  memset(image_requested, 0, sizeof(image_requested));
+  for (i = 0; i <= FRAME_MAX_LOADED; ++i)
+    frames_dup_of[i] = -1;
 
   for (i = 0; i < FRAME_MAX_LOADED + 2; ++i)
 	if (frames_pic_names[i])
@@ -475,115 +578,7 @@ prepare_fonts_and_imgs(void)
   ADD_FONT(FONT7NAME);
 #undef ADD_FONT
 
-  int i, any_failures = 0;
-  for (i = 0; frames_pic_names[i]; ++i)
-	{
-	  switch (BASE_FRAMEPART(i))
-		{
-		  case POWERTOUGHNESS_MODERN:
-			if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_powertoughness_box_visible)
-			  continue;
-			break;
-
-		  case TOMBSTONE_MODERN:
-			if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_tombstone_visible)
-			  continue;
-			break;
-
-		  case TYPE_ICON_MODERN:
-			if (!configs[FRAMESET_OF_FRAMEPART(i)].fullcard_type_icon_visible)
-			  continue;
-			break;
-
-		  case TRIGGERING_MODERN:
-			if (!configs[FRAMESET_OF_FRAMEPART(i)].smallcard_triggering_visible)
-			  continue;
-			break;
-
-		  case EXPANSION_SYMBOLS:
-			{	// Don't read unless at least one set has visible expansions, either on smallcard or fullcard
-			  int fs;
-			  for (fs = 0; fs <= MAX_FRAMESET; ++fs)
-				if (configs[fs].smallcard_expansion_visible || configs[fs].fullcard_expansion_visible)
-				  goto found;
-			  //otherwise
-			  continue;
-			found:
-			  break;
-			}
-
-		  case DFC_SYMBOLS:
-			{	// Don't read unless at least one set has visible dfc symbols
-			  int fs;
-			  for (fs = 0; fs <= MAX_FRAMESET; ++fs)
-				if (configs[fs].fullcard_dfc_visible || configs[fs].smallcard_dfc_visible)
-				  goto found2;
-			  //otherwise
-			  continue;
-			found2:
-			  break;
-			}
-		}
-
-	  int j;
-	  for (j = 0; j < i; ++j)
-		// If this has the same name as a previously loaded image, just copy the pointer.
-		// Strcasecmp on the (previously canonicalized) filenames is sufficient for our purposes; opening the files and calling GetFileInformationByHandle() it the robust way, but it's much slower.
-		if (pics[j] && !strcasecmp(frames_pic_names[i], frames_pic_names[j]))
-		  {
-			pics[i] = pics[j];
-			frames_dup_of[i] = j;	// ...and mark it so we don't try to free it later
-			goto outer_continue;
-		  }
-
-	  int change_colors = frames_pic_names[i][0] == '>';
-	  const char* filename = frames_pic_names[i];
-	  if (change_colors)
-		++filename;
-	  snprintf(buf, 3 * MAX_PATH + 1, "%s\\CARDART\\%s",
-			   base_dir,
-			   filename);
-	  if (!(pics[i] = LoadImage(buf, palette, 0, 0)))
-		{
-		  popup("drawcardlib.dll", "Could not load %s=\n\"%s\"", get_pichandlename(i, 0), buf);
-		  free(frames_pic_names[i]);
-		  frames_pic_names[i] = strdup("\1");	// so anything else pointing to it gets a popup instead of being identified as a duplicate
-		  any_failures = 1;
-		}
-
-	  if (change_colors)
-		{
-		  BITMAP bmp;
-		  GetObject(pics[i], sizeof(BITMAP), &bmp);
-
-		  unsigned char* bits = bmp.bmBits;
-		  int sz = bmp.bmWidth * bmp.bmHeight;
-		  int px;
-		  for (px = 0; px < sz; ++px)
-			{
-			  unsigned char r = bits[2];
-			  unsigned char g = bits[1];
-			  unsigned char b = bits[0];
-			  bits[0] = r;
-			  bits[1] = b;
-			  bits[2] = g;
-			  bits += 4;
-			}
-		}
-
-	  if (i == WATERMARKS)
-		{
-		  BITMAP bmp;
-		  GetObject(pics[WATERMARKS], sizeof(BITMAP), &bmp);
-		  watermark_size_x = bmp.bmWidth / watermarks_num_columns;
-		  watermark_size_y = bmp.bmHeight / watermarks_num_rows;
-		}
-
-	outer_continue:;
-	}
-
-  if (any_failures)
-	return 0;
+  int i;
 
   int decrement;
 
@@ -980,7 +975,7 @@ read_watermark_section(int first_time)
   int darken = get_cfg_int_raw(WATERMARKSTXT, "SaturationDarken", 75);
   watermark_saturation_darken = darken / 100.0;
 
-  if (!first_time)
+  if (!first_time && pics[WATERMARKS])
 	{
 	  BITMAP bmp;
 	  GetObject(pics[WATERMARKS], sizeof(BITMAP), &bmp);

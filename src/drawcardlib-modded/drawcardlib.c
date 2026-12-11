@@ -281,6 +281,7 @@ close_gdiplus(void)
 	  }
 
   GdiplusShutdown(gdiplus_token);
+  gdiplus_token = 0;
 }
 
 void
@@ -456,6 +457,8 @@ make_frame_from_2_overlays(PicHandleNames target, PicHandleNames background, Pic
 	make_frame(overlay1);
   if (overlay2 != PICHANDLE_INVALID && !gpics[overlay2])
 	make_frame(overlay2);
+  if (!gpics[background] || !gpics[overlay1] || (overlay2 != PICHANDLE_INVALID && !gpics[overlay2]))
+	return;
 
   UINT width, height;
   GdipGetImageWidth(gpics[background], &width);
@@ -492,6 +495,8 @@ make_hybrid_frame_with_overlay(Config* config, PicHandleNames target, PicHandleN
 	make_frame(right);
   if (overlay != PICHANDLE_INVALID && !gpics[overlay])
 	make_frame(overlay);
+  if (!gpics[left] || !gpics[right] || (overlay != PICHANDLE_INVALID && !gpics[overlay]))
+	return;
 
   UINT lwidth, lheight, rwidth, rheight;
   GdipGetImageWidth(gpics[left], &lwidth);
@@ -1869,8 +1874,10 @@ make_gpic_from_pic(PicHandleNames picnum)
 {
   if (!gpics[picnum])
 	{
-	  BITMAP bmp;
-	  GetObject(pics[picnum], sizeof(BITMAP), &bmp);
+	  BITMAP bmp = {0};
+	  HANDLE image = get_card_image(picnum);
+	  if (!image || !GetObject(image, sizeof(BITMAP), &bmp))
+		return;
 
 	  int just_initted = init_gdiplus();
 
@@ -1881,7 +1888,8 @@ make_gpic_from_pic(PicHandleNames picnum)
 		  if (picnum != CARDCOUNTERS)
 			{
 			  make_gpic_from_pic(CARDCOUNTERS);	// Otherwise the first card with counters tends not to draw them.
-			  GetObject(pics[CARDCOUNTERS], sizeof(BITMAP), &bmp);
+			  if (!GetObject(get_card_image(CARDCOUNTERS), sizeof(BITMAP), &bmp))
+				return;
 			}
 
 		  // Premultiply alpha for gdi rendering
@@ -1904,6 +1912,8 @@ gdip_blt_whole(HDC hdc, const RECT* dest_rect, PicHandleNames frame, GpImageAttr
 {
   if (!gpics[frame])
 	make_frame(frame);
+  if (!gpics[frame])
+	return;
 
   if (alpha_xform)
 	{
@@ -1930,6 +1940,8 @@ gdip_blt(HDC hdc, const RECT* dest_rect, PicHandleNames frame, int src_x, int sr
 {
   if (!gpics[frame])
 	make_frame(frame);
+  if (!gpics[frame])
+	return;
 
   GpGraphics* gfx = NULL;
 

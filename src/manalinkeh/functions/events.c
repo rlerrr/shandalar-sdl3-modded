@@ -2,6 +2,7 @@
 // Low-level event, trigger, and card function handling.
 
 #include "manalink.h"
+#include "../zone_actions.h"
 #include "../damage_prevention.h"
 #include "../base_characteristics.h"
 #include "magic/src/duel_host.h"
@@ -66,6 +67,7 @@ extern int timestamp_card[500];
 extern int timestamp_player[500];
 void dispatch_event_raw(event_t event)
 {
+  if (event == EVENT_CLEANUP) manalinkeh_zone_actions_cleanup();
   // 0x435a40
 
   if (duel_host_is_headless() && duel_host_capture().remaining_steps < 8)

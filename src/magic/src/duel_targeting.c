@@ -16,8 +16,64 @@
 #include "magic/src/duel_runtime.h"
 #include "global_strings.h"
 #include "shared_startup.h"
+#include "manalinkeh/zone_actions.h"
 
 int choose_ai_main_phase_action(int player);
+int activate(int who_activates, int player, int card);
+int check_duel_finished(void);
+
+int g_duel_zone_actions_enabled;
+
+/* Run on the game thread, after the UI's selection modal has returned. The
+ * temporary legacy owns the pending activation; no Rules Engine is involved. */
+static int handle_zone_action_selection(int player, int card)
+{
+  if (player < 0 || player > 1) return 0;
+  int zone = card >= DUEL_GRAVEYARD_ACTION_BASE && card < DUEL_GRAVEYARD_ACTION_LIMIT;
+  int index = zone ? card - DUEL_GRAVEYARD_ACTION_BASE : card;
+  if (card >= DUEL_EXILE_ACTION_BASE && card < DUEL_EXILE_ACTION_LIMIT)
+  {
+    int selection = card - DUEL_EXILE_ACTION_BASE;
+    zone = 2 + selection / 500;
+    index = selection % 500;
+  }
+  if (!zone && (index < 0 || index >= g_active_cards_count[player] ||
+      (PLAYER_CARD_INSTANCE(player, index).state & (STATE_IN_PLAY | STATE_INVISIBLE)) ||
+      PLAYER_CARD_INSTANCE(player, index).internal_card_id < 0)) return 0;
+  if (!manalinkeh_zone_action_available(player, zone, index)) return zone;
+  if (!zone)
+  {
+    char prompt[160];
+    int iid = PLAYER_CARD_INSTANCE(player, index).internal_card_id;
+    snprintf(prompt, sizeof(prompt), " %s\n %s\n Cancel\n",
+      global_cards_data[iid].type & TYPE_LAND ? "Play land" : "Cast",
+      manalinkeh_hand_action_label(player, index));
+    int choice = do_dialog(player, player, index, -1, -1, prompt, 0);
+    if (choice == 0) return 0;
+    if (choice != 1) return 1;
+  }
+  int proxy = manalinkeh_prepare_zone_action(player, zone, index);
+  if (proxy >= 0)
+  {
+    g_spell_fizzled = 0;
+    if (activate(player, player, proxy)) resolve_activated_ability(player, proxy);
+    manalinkeh_release_zone_action(player, proxy);
+    g_spell_fizzled = 0;
+    TENTATIVE_reassess_all_cards(0, 0xff);
+  }
+  return 1;
+}
+
+int duel_handle_zone_action_selection(int player, int card)
+{
+  /* Main-phase prompts often point directly into this shared buffer. Menus
+   * and mana payment reuse it; preserve the prompt before resuming selection. */
+  char saved_prompt[sizeof(g_ui_message_buffer)];
+  memcpy(saved_prompt, g_ui_message_buffer, sizeof(saved_prompt));
+  int handled = handle_zone_action_selection(player, card);
+  memcpy(g_ui_message_buffer, saved_prompt, sizeof(saved_prompt));
+  return handled;
+}
 
 int can_target(target_definition_t *td)
 {
@@ -797,6 +853,10 @@ int select_card_for_action(int player,
     modal_required_type = required_type;
   }
 
+select_zone_action_again:
+  g_duel_zone_actions_enabled = (required_type == 0 || required_type == 0xff)
+    && g_trigger_condition == -1
+    && !(g_land_can_be_played & (LCBP_CHARGING_MANA | LCBP_DAMAGE_PREVENTION));
   run_target_selection_modal(player,
                              arg_2,
                              prompt,
@@ -809,6 +869,20 @@ int select_card_for_action(int player,
                              &selected_target,
                              0,
                              0);
+
+  int zone_actions_enabled = g_duel_zone_actions_enabled;
+  g_duel_zone_actions_enabled = 0;
+  if (zone_actions_enabled && g_target_selection_status_code == 0 &&
+      selected_target.player == player && duel_handle_zone_action_selection(player, selected_target.card))
+  {
+    if (check_duel_finished())
+    {
+      g_target_selection_status_code = -2;
+      g_target_player_choice = -1;
+      return -1;
+    }
+    goto select_zone_action_again;
+  }
 
   strcpy(g_text_lines[0], "");
   if (selected_target.player != -1)

@@ -470,6 +470,17 @@ INT_PTR CALLBACK dlgproc_duel_coin_flip_animation(HWND hwnd, UINT msg, WPARAM wp
   }
 }
 
+/* DIALOG_MULLIGAN in modded assets uses newer multi-argument formats.
+   These status lines describe the native opening-hand redraw instead. */
+void format_duel_mulligan_status(char* text, int capacity, const char* name, int reason)
+{
+  const char* status = reason == 1 ? "has no lands and will take a mulligan"
+                     : reason == 2 ? "has all lands and will take a mulligan"
+                     : reason ? "will take a mulligan" : "keeps their opening hand";
+  if (text && capacity > 0)
+    snprintf(text, (size_t)capacity, "%s %s", name ? name : "Opponent", status);
+}
+
 // FUNCTION: MAGIC 0x0049a6c8
 // FUNCTION: SHANDALAR 0x00536086
 INT_PTR CALLBACK dlgproc_duel_redraw_ante(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
@@ -536,27 +547,8 @@ INT_PTR CALLBACK dlgproc_duel_redraw_ante(HWND hwnd, UINT msg, WPARAM wparam, LP
     SetDlgItemTextA(hwnd, 0x447, g_text_lines[3]);
     if ((g_duel_network_flags & 2) == 0)
     {
-      if (context->ante_result != 0)
-      {
-        if (context->ante_result == 1)
-        {
-          sprintf(text, g_text_lines[4], player_name);
-        }
-        else if (context->ante_result == 2)
-        {
-          sprintf(text, g_text_lines[5], player_name);
-        }
-        else
-        {
-          sprintf(text, g_text_lines[6], player_name);
-        }
-        SetDlgItemTextA(hwnd, 0x443, text);
-      }
-      else
-      {
-        sprintf(text, g_text_lines[7], player_name);
-        SetDlgItemTextA(hwnd, 0x443, text);
-      }
+      format_duel_mulligan_status(text, sizeof(text), player_name, context->ante_result);
+      SetDlgItemTextA(hwnd, 0x443, text);
       if (context->ante_result != 0)
       {
         SetDlgItemTextA(hwnd, 0x444, g_text_lines[10]);
@@ -620,14 +612,7 @@ INT_PTR CALLBACK dlgproc_duel_redraw_ante(HWND hwnd, UINT msg, WPARAM wparam, LP
       }
     }
     context->opponent_mulligan_accepted = 0;
-    if (context->ante_info != 0)
-    {
-      sprintf(text, g_text_lines[8], player_name);
-    }
-    else
-    {
-      sprintf(text, g_text_lines[9], player_name);
-    }
+    format_duel_mulligan_status(text, sizeof(text), player_name, context->ante_info ? 3 : 0);
     SetDlgItemTextA(hwnd, 0x445, text);
     ShowWindow(GetDlgItem(hwnd, 0x445), SW_HIDE);
     context->mulligan_accepted = 0;
@@ -767,18 +752,7 @@ INT_PTR CALLBACK dlgproc_duel_redraw_ante(HWND hwnd, UINT msg, WPARAM wparam, LP
         copy_opponent_name_prefix(player_name);
         if (context->opponent_mulligan_accepted != 0)
         {
-          if (ante_info == 1)
-          {
-            sprintf(text, g_text_lines[4], player_name);
-          }
-          else if (ante_info == 2)
-          {
-            sprintf(text, g_text_lines[5], player_name);
-          }
-          else
-          {
-            sprintf(text, g_text_lines[6], player_name);
-          }
+          format_duel_mulligan_status(text, sizeof(text), player_name, ante_info ? ante_info : 3);
           SetDlgItemTextA(hwnd, 0x443, text);
           ShowWindow(GetDlgItem(hwnd, 0x443), SW_SHOW);
         }
@@ -802,14 +776,7 @@ INT_PTR CALLBACK dlgproc_duel_redraw_ante(HWND hwnd, UINT msg, WPARAM wparam, LP
       {
         load_text(global_ui_strings_filename, "DIALOG_MULLIGAN");
         copy_opponent_name_prefix(player_name);
-        if (context->opponent_mulligan_accepted != 0)
-        {
-          sprintf(text, g_text_lines[8], player_name);
-        }
-        else
-        {
-          sprintf(text, g_text_lines[9], player_name);
-        }
+        format_duel_mulligan_status(text, sizeof(text), player_name, context->opponent_mulligan_accepted ? 3 : 0);
         SetDlgItemTextA(hwnd, 0x445, text);
         ShowWindow(GetDlgItem(hwnd, 0x445), SW_SHOW);
       }
@@ -1580,10 +1547,9 @@ int run_duel_coin_flip_dialogs(unsigned int *starting_player,
   *out_flag = redraw_ante_context.opponent_mulligan_accepted;
   g_duel_surface_reset_state = 0;
   resize_duel_hand_window(g_duel_life_window_hwnd);
-  if (mulligan_result != 0)
-  {
-    PostMessageA(g_duel_full_card_window_hwnd, 0x40c, 0, 0);
-  }
+  /* The hand view is reconciled by the caller after redealing.  A posted
+     clear can arrive after that refresh (especially after an Asyncify yield),
+     leaving a seven-card engine hand displayed as empty. */
   UpdateWindow(g_duel_window_hwnd);
   return 1;
 }

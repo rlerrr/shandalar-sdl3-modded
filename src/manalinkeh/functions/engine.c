@@ -1,5 +1,6 @@
 // -*- c-basic-offset:2 -*-
 #include "manalink.h"
+#include "../zone_actions.h"
 #ifdef MANALINKEH_STATIC
 #include "magic/src/duel_host.h"
 #endif
@@ -2420,7 +2421,7 @@ static void put_card_or_activation_onto_stack_impl(int player, int card, event_t
 
   int stack_card;
   if (event == EVENT_RESOLVE_SPELL || event == EVENT_RESOLVE_TRIGGER ||
-      instance->internal_card_id <= 4)
+      (instance->internal_card_id <= 4 && !manalinkeh_is_zone_action(player, card)))
     stack_card = card;
   else
   {
@@ -2533,6 +2534,11 @@ void recopy_card_onto_stack(int a1)
 
   if (ai_is_speculating != 1)
     g_stack_prompt_flags[pos] = a1;
+
+  /* The UI dispatcher stays hidden on the battlefield. Its stack copy is a
+   * real activated ability and must remain visible and targetable. */
+  if (manalinkeh_is_zone_action(stack_cards[pos].player, stack_cards[pos].card))
+    stack_inst->state = (stack_inst->state & ~STATE_INVISIBLE) | STATE_JUST_CAST;
 
   stack_damage_targets[pos].player = stack_inst->damage_target_player;
   stack_damage_targets[pos].card = stack_inst->damage_target_card;

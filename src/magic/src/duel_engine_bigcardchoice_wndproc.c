@@ -371,7 +371,6 @@ LRESULT CALLBACK wndproc_MAGICGAME_BigCardChoiceClass(HWND hwnd, UINT msg, WPARA
           UpdateWindow(hwnd);
           if (msg == WM_LBUTTONUP)
           {
-            Sleep(750);
             SendMessageA(GetParent(hwnd),
                          WM_COMMAND,
                          MAKELONG(GetDlgCtrlID(hwnd), new_selected),

@@ -112,6 +112,22 @@ extern int g_duel_cached_active_cards_count_player_1;
 extern char global_base_directory[];
 extern int global_available_slots;
 extern card_ptr_t global_raw_cards_storage[];
+
+void duel_debug_add_mana_for_card(int player, int card)
+{
+  if (player < 0 || player > 1 || card < 0 || card >= g_active_cards_count[player]) return;
+  int iid = global_card_instances[player][card].internal_card_id;
+  if (iid < 0) return;
+  card_data_t* data = &global_cards_data[iid];
+  const casting_cost_t* cost = &global_raw_cards_storage[data->id].req;
+  /* cc[0] is a combined colored total, even for multicolor cards. */
+  int mana[6] = {
+    cost->req_colorless == 40 ? abs((int)(char)data->cc[1]) : cost->req_colorless,
+    cost->req_black, cost->req_blue, cost->req_green, cost->req_red, cost->req_white
+  };
+  for (int color = 0; color < 6; ++color)
+    if (mana[color] > 0) produce_mana(player, color, mana[color]);
+}
 extern BITMAPINFO g_duel_backbuffer_bmi;
 extern int g_duel_modal_action_active;
 extern target_selection_request_t g_duel_action_request_copy;
@@ -2822,7 +2838,6 @@ LRESULT CALLBACK wndproc_MAGICGAME_CardClass(HWND hwnd, UINT msg, WPARAM wparam,
   card_id_t command_preview_card_id;
   int command_player_and_card[2];
   HWND command_child_hwnd;
-  int command_unused_3a0;
   HWND command_previous_z_order;
   int msg_404_compare_result;
   card_instance_t msg_404_snapshot;
@@ -3480,13 +3495,7 @@ LRESULT CALLBACK wndproc_MAGICGAME_CardClass(HWND hwnd, UINT msg, WPARAM wparam,
     case 0x262:
       if (g_duel_cheats_state != 0)
       {
-        command_unused_3a0 = global_card_instances[player][card].internal_card_id;
-        produce_mana(player,
-                     single_color_test_bit_to_color_t(
-                         (int)global_cards_data[global_card_instances[player][card].internal_card_id].color),
-                     (int)(char)global_cards_data[command_unused_3a0].cc[0]);
-        produce_mana(player, 0,
-                     abs((int)(char)global_cards_data[command_unused_3a0].cc[1]));
+        duel_debug_add_mana_for_card(player, card);
         if ((g_duel_network_flags & 2) != 0 && player == g_active_player)
         {
           for (scratch = 0; scratch < 8; scratch++)

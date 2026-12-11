@@ -11,6 +11,7 @@
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
 #include "magic/src/shared_startup.h"
+#include "manalinkeh/zone_actions.h"
 
 #ifndef SHANDALAR
 extern HWND global_main_hwnd;
@@ -71,7 +72,11 @@ int g_expanded_graveyard_window_extra_bytes = 0;
 int g_graveyard_card_id_window_long_offset = 0;
 
 // GLOBAL: MAGIC 0x0055e028
-int g_graveyard_cards_window_extra_bytes = 4;
+int g_graveyard_cards_window_extra_bytes = 16;
+
+static target_selection_result_t graveyard_action_selection;
+extern int g_duel_modal_action_active;
+extern target_selection_request_t g_duel_action_request_copy;
 
 // GLOBAL: MAGIC 0x00637918
 HBITMAP g_view_antes_background_bitmap;
@@ -310,6 +315,9 @@ HWND create_expanded_graveyard_window(HWND hwnd, int show_graveyard)
     {
       created_card_count++;
       SendMessageA(card_window, 0x401, cards[card_index], 0);
+      SetWindowLongA(card_window, 4, (int)player);
+      SetWindowLongA(card_window, 8, card_index);
+      SetWindowLongA(card_window, 12, show_graveyard ? 1 : 2);
       card_x += x_step;
       if (created_card_count % cards_per_row == 0)
       {
@@ -707,6 +715,27 @@ LRESULT CALLBACK wndproc_GraveyardCards(HWND hwnd, UINT msg, WPARAM wparam, LPAR
   case WM_LBUTTONDOWN:
     card_id = GetWindowLongA(hwnd, g_graveyard_card_id_window_long_offset);
     SendMessageA(g_duel_card_preview_window_hwnd, 0x401, card_id, 0);
+    if (g_duel_modal_action_active && g_duel_zone_actions_enabled &&
+        (g_duel_action_request_copy.player == -1 || g_duel_action_request_copy.player == 0))
+    {
+      int owner = GetWindowLongA(hwnd, 4);
+      int zone = GetWindowLongA(hwnd, 12);
+      int index = GetWindowLongA(hwnd, 8);
+      int cards[500];
+      int count = zone == 1 ? copy_cached_graveyard_cards_and_get_count(cards, owner)
+        : copy_cached_exile_cards_and_get_count(cards, owner);
+      if ((zone == 2 || (zone == 1 && owner == 0)) &&
+          index >= 0 && index < count && cards[index] == card_id)
+      {
+        graveyard_action_selection.selection_code = 0;
+        graveyard_action_selection.target_player = 0;
+        graveyard_action_selection.target_card = zone == 1 ? DUEL_GRAVEYARD_ACTION_BASE + index
+          : DUEL_EXILE_ACTION_BASE + owner * 500 + index;
+        SendMessageA(owner == 0 ? g_duel_player_graveyard_window_hwnd : g_phasebar_your_untap_window_hwnd,
+          0x400, 0, 0);
+        PostMessageA(g_duel_window_hwnd, 0x464, 0, (LPARAM)&graveyard_action_selection);
+      }
+    }
     return 0;
 
   case WM_QUERYNEWPALETTE:

@@ -25,6 +25,19 @@
 extern "C" int ai_opinion_of_gamestate_continued(int player, int score);
 extern "C" int manalinkeh_charge_mana_for_multi_x(int player, int color, int count);
 extern "C" int g_max_x_value, g_spell_fizzled;
+extern "C" int duel_handle_zone_action_selection(int, int);
+extern "C" int manalinkeh_get_rules_engine_infos(int);
+extern "C" int manalinkeh_zone_action_available(int, int, int);
+extern "C" int manalinkeh_prepare_zone_action(int, int, int);
+extern "C" void manalinkeh_release_zone_action(int, int);
+extern "C" int activate(int, int, int);
+extern "C" void duel_debug_add_mana_for_card(int, int);
+extern "C" void format_duel_mulligan_status(char*, int, const char*, int);
+extern "C" int deck[500], g_duel_mode_flags, g_duel_creature_type;
+extern "C" int manalinkeh_get_internal_card_id_from_csv_id(int);
+extern "C" int manalinkeh_wish_collection_slot(int);
+extern "C" char g_ui_message_buffer[3000];
+extern "C" int manalinkeh_create_may_play_card_from_exile_effect(int, int, int, int, int);
 extern "C" int manalinkeh_get_storm_count(void);
 extern "C" int manalinkeh_put_into_play(int, int);
 extern "C" int manalinkeh_reveal_top_cards_of_library(int player, int count);
@@ -8072,4 +8085,378 @@ TEST(ContinuousCounterProtection, IntrinsicProtectionSurvivesLossOfTheContinuous
     duel_test_resolve_response();EXPECT_TRUE(duel_test_inspect(spell).in_play);
     EXPECT_EQ(duel_test_stack_size(),0);EXPECT_EQ(duel_test_finish_choice_plan(),0);duel_test_check_invariants();
   }
+}
+
+
+TEST(ZoneActions, HandCastCancelAndCyclingWithoutRulesEngine) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9021); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1); duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 4050, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_set_mana(owner, 0, 2);
+    ASSERT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+    EXPECT_TRUE(manalinkeh_zone_action_available(owner, 0, source.card));
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 2, -1);
+    EXPECT_EQ(duel_handle_zone_action_selection(owner, source.card), 1);
+    EXPECT_TRUE(duel_test_inspect(source).in_hand); EXPECT_EQ(duel_test_mana(owner, 0), 2);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    EXPECT_EQ(duel_handle_zone_action_selection(owner, source.card), 0);
+    EXPECT_TRUE(duel_test_inspect(source).in_hand); EXPECT_EQ(duel_test_mana(owner, 0), 2);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+    EXPECT_EQ(duel_handle_zone_action_selection(owner, source.card), 1);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_HAND, 0), 91);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 4050);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0); EXPECT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(ZoneActions, SelectedGraveyardReturnWithoutRulesEngine) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9022); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1); duel_test_prepare_fixture();
+    duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 106, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 11165, 0);
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 1, source.card));
+    duel_test_set_mana(owner, 0, 1); duel_test_set_mana(owner, 1, 1);
+    EXPECT_TRUE(manalinkeh_zone_action_available(owner, 1, source.card));
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 1, 0));
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x10000 + source.card), 1);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 1);
+    auto returned = duel_test_permanent_at(owner, 0);
+    EXPECT_EQ(duel_test_inspect(returned).csvid, 11165); EXPECT_TRUE(duel_test_inspect(returned).tapped);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 106);
+    EXPECT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(ZoneActions, FlashbackWithoutRulesEngine) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9023); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1); duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_GRAVEYARD, 5800, 0);
+    for (int id : {91, 188, 106}) duel_test_add(owner, DUEL_ZONE_LIBRARY, id, 0);
+    duel_test_set_mana(owner, 0, 1); duel_test_set_mana(owner, 2, 1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    duel_test_decision(DUEL_CHOICE_TARGET, owner, owner, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x10000 + source.card), 1);
+    EXPECT_EQ(duel_test_life(owner), 17); EXPECT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 2);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_GRAVEYARD), 0);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), 5800);
+    EXPECT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+
+TEST(ZoneActions, CyclingCanBeCounteredWithoutRulesEngine) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9024); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1); duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 4050, 0);
+    auto counter = duel_test_add(1-owner, DUEL_ZONE_HAND, 16692, 0);
+    duel_test_add(owner, DUEL_ZONE_LIBRARY, 91, 0);
+    duel_test_set_mana(owner, 0, 2);
+    duel_test_set_mana(1-owner, 0, 1); duel_test_set_mana(1-owner, 2, 2);
+    int proxy = manalinkeh_prepare_zone_action(owner, 0, source.card);
+    ASSERT_GE(proxy, 0); ASSERT_TRUE(activate(owner, owner, proxy));
+    ASSERT_EQ(duel_test_stack_size(), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 4050);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0);
+    auto pending = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+    for (int replay : {0, 1}) {
+      if (replay) duel_test_restore(pending.get());
+      ASSERT_TRUE(duel_test_can_cast(counter));
+      ASSERT_TRUE(duel_test_cast(counter)); ASSERT_EQ(duel_test_stack_size(), 2); duel_test_resolve();
+      EXPECT_EQ(duel_test_stack_size(), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_HAND), 0);
+      EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_LIBRARY), 1);
+      EXPECT_EQ(duel_test_mana(owner, 0), 0);
+      EXPECT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+      EXPECT_EQ(duel_test_finish_choice_plan(), 0);
+      manalinkeh_release_zone_action(owner, proxy); duel_test_check_invariants();
+    }
+  }
+}
+
+
+TEST(ExileZoneActions, IntrinsicCastingPaysAndConsumesOneCopyWithoutRulesEngine) {
+  for (int owner : {0, 1}) for (int id : {16091, 12426, 18516}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " id=" << id);
+    duel_test_reset(9030); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1);
+    duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_EXILE, id, 0);
+    duel_test_add(owner, DUEL_ZONE_EXILE, id, 0);
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 2, source.card));
+    duel_test_set_mana(owner, 0, id == 16091 ? 3 : id == 12426 ? 2 : 1);
+    if (id == 12426) duel_test_set_mana(owner, 2, 2);
+    if (id == 18516) duel_test_set_mana(owner, 4, 2);
+    ASSERT_TRUE(manalinkeh_zone_action_available(owner, 2, source.card));
+    EXPECT_FALSE(manalinkeh_zone_action_available(1-owner, 3, source.card));
+    duel_test_set_turn(1-owner, 0);
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 2, source.card));
+    duel_test_set_turn(owner, 0);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+    EXPECT_EQ(duel_handle_zone_action_selection(owner, 0x20000 + source.card), 1);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 2);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20000 + source.card), 1);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_BATTLEFIELD, 0), id);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_EXILE, 0), id);
+    for (int c = 0; c < 6; ++c) EXPECT_EQ(duel_test_mana(owner, c), 0);
+    EXPECT_EQ(duel_test_stack_size(), 0); EXPECT_EQ(manalinkeh_get_rules_engine_infos(owner), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(ExileZoneActions, IntrinsicCreatureIsCounteredAsASpell) {
+  for (int owner : {0, 1}) for (int counter_id : {48, 16692}) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " counter=" << counter_id);
+    duel_test_reset(9031); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1);
+    duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_EXILE, 12426, 0);
+    duel_test_add(1-owner, DUEL_ZONE_HAND, counter_id, 0);
+    duel_test_set_mana(owner, 0, 2); duel_test_set_mana(owner, 2, 2); duel_test_set_mana(1-owner, 2, 2); duel_test_set_mana(1-owner, 0, counter_id == 48 ? 0 : 1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    duel_test_spell_response_decision(1-owner, counter_id);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20000 + source.card), 1);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 0);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_GRAVEYARD, 0), 12426);
+    EXPECT_EQ(duel_test_zone_csvid(1-owner, DUEL_ZONE_GRAVEYARD, 0), counter_id);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0); EXPECT_EQ(duel_test_stack_size(), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(ExileZoneActions, LiveGrantKeepsCostsCancellationAndExpiry) {
+  for (int owner : {0, 1}) {
+    ASSERT_NO_FATAL_FAILURE(resolve_impulse_with_real_exile(owner));
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 2, 1));
+    duel_test_set_mana(owner, 0, 1); duel_test_set_mana(owner, 3, 1); duel_test_refresh();
+    ASSERT_TRUE(manalinkeh_zone_action_available(owner, 2, 1));
+    duel_host_present_ai_dialogs(1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 1, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20001), 1);
+    EXPECT_TRUE(manalinkeh_zone_action_available(owner, 2, 1));
+    EXPECT_EQ(duel_test_mana(owner, 0), 1); EXPECT_EQ(duel_test_mana(owner, 3), 1);
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20001), 1);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_BATTLEFIELD, 0), 106);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 3);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0); EXPECT_EQ(duel_test_mana(owner, 3), 0);
+    ASSERT_TRUE(manalinkeh_zone_action_available(owner, 2, 1)); // Forest is now at index 1.
+    duel_test_cleanup();
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 2, 1));
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+
+TEST(ExileZoneActions, ForeignExileRequiresTheActorsOwnLiveGrant) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9032); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1);
+    duel_test_prepare_fixture();
+    auto provider = duel_test_add(owner, DUEL_ZONE_BATTLEFIELD, 91, 0);
+    auto source = duel_test_add(1-owner, DUEL_ZONE_EXILE, 106, 0);
+    EXPECT_FALSE(manalinkeh_zone_action_available(owner, 3, source.card));
+    // Install the production permission effect as fixture state: free, until end of turn.
+    ASSERT_GE(manalinkeh_create_may_play_card_from_exile_effect(owner, provider.card, 1-owner, 106, 9), 0);
+    ASSERT_TRUE(manalinkeh_zone_action_available(owner, 3, source.card));
+    EXPECT_FALSE(manalinkeh_zone_action_available(1-owner, 2, source.card));
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20000 + 500 + source.card), 1);
+    EXPECT_EQ(duel_test_zone_count(1-owner, DUEL_ZONE_EXILE), 0);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 2);
+    EXPECT_EQ(duel_test_zone_csvid(owner, DUEL_ZONE_BATTLEFIELD, 1), 106);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(ExileZoneActions, TorrentElementalUsesItsReturnAbility) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9033); duel_test_set_turn(owner, 0); duel_host_present_ai_dialogs(1);
+    duel_test_prepare_fixture();
+    auto source = duel_test_add(owner, DUEL_ZONE_EXILE, 14645, 0);
+    duel_test_set_mana(owner, 0, 3); duel_test_set_mana(owner, 1, 2);
+    ASSERT_TRUE(manalinkeh_zone_action_available(owner, 2, source.card));
+    duel_test_decision(DUEL_CHOICE_DIALOG, owner, 0, -1);
+    ASSERT_EQ(duel_handle_zone_action_selection(owner, 0x20000 + source.card), 1);
+    ASSERT_EQ(duel_test_zone_count(owner, DUEL_ZONE_BATTLEFIELD), 1);
+    auto returned = duel_test_permanent_at(owner, 0);
+    EXPECT_EQ(duel_test_inspect(returned).csvid, 14645); EXPECT_TRUE(duel_test_inspect(returned).tapped);
+    EXPECT_EQ(duel_test_zone_count(owner, DUEL_ZONE_EXILE), 0);
+    EXPECT_EQ(duel_test_mana(owner, 0), 0); EXPECT_EQ(duel_test_mana(owner, 1), 0);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+
+TEST(ZoneActionPresentation, RealCardCancelLastAndPromptSurviveTheDialog) {
+  struct Receipt { int calls = 0, source = -1, cancel; std::string prompt; };
+  for (int zone : {0, 1, 2}) {
+    duel_test_reset(9034); duel_test_set_turn(0, 0); duel_test_prepare_fixture();
+    int id = zone == 0 ? 4050 : zone == 1 ? 5800 : 12426;
+    auto source = duel_test_add(0, zone == 0 ? DUEL_ZONE_HAND : zone == 1 ? DUEL_ZONE_GRAVEYARD : DUEL_ZONE_EXILE, id, 0);
+    duel_test_set_mana(0, 0, 2); duel_test_set_mana(0, 2, 2);
+    Receipt receipt; receipt.cancel = zone == 0 ? 2 : 1;
+    DuelHost host = {&receipt, [](void* context, const DuelChoiceRequest* request, DuelChoiceAnswer* answer) -> int {
+      if (request->kind != DUEL_CHOICE_DIALOG) return 0;
+      auto& r = *static_cast<Receipt*>(context);
+      ++r.calls; r.source = request->source_csvid; r.prompt = request->prompt;
+      // Native do_dialog and mana payment reuse this scratch buffer.
+      std::strcpy(g_ui_message_buffer, "|B|U|G|R|W");
+      answer->value = r.cancel; answer->card = -1;
+      return 1;
+    }, nullptr, nullptr};
+    duel_host_install(&host, 9034, 100000);
+    const char* original = "Cast spells, play a land, or activate abilities.";
+    std::strcpy(g_ui_message_buffer, original);
+    int selected = source.card + (zone == 1 ? 0x10000 : zone == 2 ? 0x20000 : 0);
+    EXPECT_EQ(duel_handle_zone_action_selection(0, selected), 1);
+    EXPECT_EQ(receipt.calls, 1); EXPECT_EQ(receipt.source, id);
+    EXPECT_EQ(receipt.prompt.substr(receipt.prompt.size() - 8), " Cancel\n");
+    EXPECT_EQ(receipt.prompt.find("Cancel"), receipt.prompt.rfind("Cancel"));
+    if (zone == 0) EXPECT_EQ(receipt.prompt, " Cast\n Cycle\n Cancel\n");
+    if (zone == 1) EXPECT_EQ(receipt.prompt, " Flashback Deep Analysis\n Cancel\n");
+    EXPECT_STREQ(g_ui_message_buffer, original);
+    EXPECT_EQ(duel_test_zone_count(0, DUEL_ZONE_HAND), zone == 0 ? 1 : 0);
+    EXPECT_EQ(duel_test_stack_size(), 0); duel_test_check_invariants();
+  }
+  duel_test_reset(9034); // Restore the ordinary scripted input host.
+}
+
+
+TEST(DebugMana, AddsEveryPrintedColorAndKeepsExistingMana) {
+  struct Cost { int id; int mana[6]; };
+  const Cost costs[] = {
+    {1357, {0, 0, 1, 1, 0, 1}},  // Rhox War Monk: GWU.
+    {1503, {0, 3, 2, 0, 2, 0}},  // Cruel Ultimatum: UUBBBRR.
+    {10408, {1, 1, 0, 0, 0, 0}}  // Doom Blade: 1B.
+  };
+  for (int owner : {0, 1}) for (const auto& cost : costs) {
+    SCOPED_TRACE(testing::Message() << "owner=" << owner << " card=" << cost.id);
+    duel_test_reset(9040); duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, cost.id, 0);
+    duel_test_prepare_fixture(); duel_test_set_mana(owner, 4, 2);
+    duel_debug_add_mana_for_card(owner, source.card);
+    for (int color = 0; color < 6; ++color)
+      EXPECT_EQ(duel_test_mana(owner, color), cost.mana[color] + (color == 4 ? 2 : 0));
+    duel_test_check_invariants();
+  }
+}
+
+TEST(DebugMana, MulticolorCreatureCanActuallyBeCastWithTheAddedMana) {
+  for (int owner : {0, 1}) {
+    duel_test_reset(9041); duel_test_set_turn(owner, 0);
+    auto source = duel_test_add(owner, DUEL_ZONE_HAND, 1357, 0);
+    duel_test_prepare_fixture();
+    duel_debug_add_mana_for_card(owner, source.card);
+    ASSERT_TRUE(duel_test_cast(source));
+    for (int color = 0; color < 6; ++color) EXPECT_EQ(duel_test_mana(owner, color), 0);
+    duel_test_resolve(); EXPECT_TRUE(duel_test_inspect(source).in_play);
+    EXPECT_EQ(duel_test_stack_size(), 0); duel_test_check_invariants();
+  }
+}
+
+namespace {
+struct WishCollectionGuard {
+  int entries[500], mode = g_duel_mode_flags, creature = g_duel_creature_type;
+  WishCollectionGuard() { std::copy(deck, deck + 500, entries); }
+  ~WishCollectionGuard() {
+    std::copy(entries, entries + 500, deck);
+    g_duel_mode_flags = mode; g_duel_creature_type = creature;
+  }
+};
+}
+
+TEST(WishCollection, CampaignUsesSpareCopiesAndSnapshotsRestoreAvailability) {
+  duel_test_reset(9042); duel_test_set_turn(0, 0);
+  WishCollectionGuard collection;
+  auto wish = duel_test_add(0, DUEL_ZONE_HAND, 5929, 0);
+  duel_test_prepare_fixture();
+  g_duel_mode_flags = 1; g_duel_creature_type = 0;
+  std::fill(deck, deck + 500, -1);
+  int bears = manalinkeh_get_internal_card_id_from_csv_id(106);
+  int bolt = manalinkeh_get_internal_card_id_from_csv_id(188);
+  ASSERT_GE(bears, 0); ASSERT_GE(bolt, 0);
+  deck[0] = bears | 0x80000; deck[1] = bolt | 0x10000;
+  EXPECT_EQ(manalinkeh_wish_collection_slot(bolt), -1);
+  EXPECT_EQ(manalinkeh_wish_collection_slot(bears), 0);
+  duel_debug_add_mana_for_card(0, wish.card);
+  duel_test_decision(DUEL_CHOICE_CARD_NAME, 0, 106, -1);
+  auto saved = std::unique_ptr<DuelTestSnapshot, decltype(&duel_test_free_snapshot)>(duel_test_capture(), duel_test_free_snapshot);
+  for (int replay = 0; replay < 2; ++replay) {
+    if (replay) duel_test_restore(saved.get());
+    EXPECT_EQ(manalinkeh_wish_collection_slot(bears), 0);
+    ASSERT_TRUE(duel_test_cast(wish)); duel_test_resolve();
+    EXPECT_EQ(duel_test_life(0), 10);
+    EXPECT_EQ(duel_test_zone_count(0, DUEL_ZONE_HAND), 1);
+    EXPECT_EQ(duel_test_zone_csvid(0, DUEL_ZONE_HAND, 0), 106);
+    EXPECT_EQ(manalinkeh_wish_collection_slot(bears), -1);
+    duel_test_ai_roundtrip();
+    EXPECT_EQ(manalinkeh_wish_collection_slot(bears), -1);
+    EXPECT_EQ(deck[0], bears | 0x80000);
+    EXPECT_EQ(deck[1], bolt | 0x10000);
+    EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+  }
+}
+
+TEST(WishCollection, StandaloneWishRetainsTheFullImplementedPool) {
+  duel_test_reset(9043); duel_test_set_turn(0, 0);
+  WishCollectionGuard collection;
+  auto wish = duel_test_add(0, DUEL_ZONE_HAND, 5929, 0);
+  duel_test_prepare_fixture();
+  g_duel_mode_flags = 1; g_duel_creature_type = -1;
+  std::fill(deck, deck + 500, -1);
+  duel_debug_add_mana_for_card(0, wish.card);
+  duel_test_decision(DUEL_CHOICE_CARD_NAME, 0, 188, -1);
+  ASSERT_TRUE(duel_test_cast(wish)); duel_test_resolve();
+  ASSERT_EQ(duel_test_zone_count(0, DUEL_ZONE_HAND), 1);
+  EXPECT_EQ(duel_test_zone_csvid(0, DUEL_ZONE_HAND, 0), 188);
+  EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+}
+
+TEST(WishCollection, DuplicateCopiesAreConsumedSeparatelyAndEmptyPoolCanBeCancelled) {
+  duel_test_reset(9044); duel_test_set_turn(0, 0);
+  WishCollectionGuard collection;
+  DuelTestRef wishes[3];
+  for (auto& wish : wishes) wish = duel_test_add(0, DUEL_ZONE_HAND, 5929, 0);
+  duel_test_prepare_fixture();
+  g_duel_mode_flags = 1; g_duel_creature_type = 0;
+  std::fill(deck, deck + 500, -1);
+  int bears = manalinkeh_get_internal_card_id_from_csv_id(106);
+  deck[0] = deck[1] = bears | 0x80000;
+  for (int i = 0; i < 3; ++i) {
+    duel_debug_add_mana_for_card(0, wishes[i].card);
+    duel_test_decision(DUEL_CHOICE_CARD_NAME, 0, i < 2 ? 106 : -1, -1);
+    ASSERT_TRUE(duel_test_cast(wishes[i])); duel_test_resolve();
+    EXPECT_EQ(manalinkeh_wish_collection_slot(bears), i == 0 ? 1 : -1);
+  }
+  EXPECT_EQ(duel_test_zone_count(0, DUEL_ZONE_HAND), 2);
+  EXPECT_EQ(duel_test_life(0), 2);
+  EXPECT_EQ(deck[0], bears | 0x80000); EXPECT_EQ(deck[1], bears | 0x80000);
+  EXPECT_EQ(duel_test_finish_choice_plan(), 0); duel_test_check_invariants();
+}
+
+TEST(MulliganPresentation, StatusUsesExplicitArgumentsAndBoundsTheMessage) {
+  char text[200];
+  format_duel_mulligan_status(text, sizeof(text), "Saltrem Tor", 0);
+  EXPECT_STREQ(text, "Saltrem Tor keeps their opening hand");
+  EXPECT_EQ(std::string(text).find("(null)"), std::string::npos);
+  for (int reason : {1, 2, 3}) {
+    format_duel_mulligan_status(text, sizeof(text), "Opponent %s", reason);
+    EXPECT_EQ(std::string(text).find("Opponent %s"), 0);
+    EXPECT_NE(std::string(text).find("mulligan"), std::string::npos);
+  }
+  struct { char text[8]; char guard[8]; } bounded;
+  std::memset(&bounded, 'X', sizeof(bounded));
+  format_duel_mulligan_status(bounded.text, sizeof(bounded.text), "A very long opponent name", 0);
+  EXPECT_EQ(bounded.text[7], '\0');
+  EXPECT_EQ(std::string(bounded.guard, sizeof(bounded.guard)), "XXXXXXXX");
 }

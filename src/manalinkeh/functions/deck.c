@@ -240,6 +240,8 @@ static const card_instance_t card_instance_template =
 
 void initialize_card_extensions(void)
 {
+  extern unsigned char manalinkeh_wish_collection_used[500];
+  memset(manalinkeh_wish_collection_used, 0, sizeof(manalinkeh_wish_collection_used));
   for (int player = 0; player < 2; ++player)
     for (int card = 0; card < 151; ++card) {
       card_ext[player][card] = card_ext_template;

@@ -287,6 +287,7 @@ extern HFONT fonts[MAX_FONTHANDLES + 1];
 extern ULONG_PTR gdiplus_token;
 extern GpBitmap* gpics[MAX_PICHANDLES_PLUS_1];
 extern HANDLE pics[MAX_PICHANDLES_PLUS_1];
+HANDLE get_card_image(PicHandleNames picnum);
 extern HPALETTE palette;
 extern Parent parent;
 

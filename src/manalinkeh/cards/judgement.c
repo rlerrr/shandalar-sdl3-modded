@@ -1,4 +1,25 @@
 #include "manalink.h"
+#include "../wish_pool.h"
+
+extern int g_duel_mode_flags, g_duel_creature_type;
+unsigned char manalinkeh_wish_collection_used[500];
+
+int manalinkeh_wish_collection_slot(int iid)
+{
+  for (int slot = 0; slot < 500; ++slot)
+    if (deck[slot] != -1 && (deck[slot] & ADVENTURE_DECK_AVAILABLE)
+        && !manalinkeh_wish_collection_used[slot] && adventure_deck_card_id(deck[slot]) == iid)
+      return slot;
+  return -1;
+}
+
+static int campaign_wish_filter(int iid, intptr_t context, int player, int card)
+{
+  const test_definition_t* original = (const test_definition_t*)context;
+  return manalinkeh_wish_collection_slot(iid) >= 0
+    && (!original->special_selection_function
+        || original->special_selection_function(iid, original->value_for_special_selection_function, player, card));
+}
 
 static void infectious_rage_attach(int source_player, int source_card, int p, int c){
  card_instance_t *effect = get_card_instance(source_player, source_card), *entry = get_card_instance(p, c);
@@ -57,9 +78,19 @@ void generic_wish_effect(int player, int card, test_definition_t *test, int ai_c
 	}
 	int iid = -1;
 	if( player == HUMAN ){
-		iid = new_card_from_list(player, 5, test);
-		if (iid >= 0)
-			add_card_to_hand(player, iid);
+		int campaign = (g_duel_mode_flags & 1) && g_duel_creature_type >= 0;
+		test_definition_t owned = *test;
+		if (campaign){
+			owned.special_selection_function = campaign_wish_filter;
+			owned.value_for_special_selection_function = (intptr_t)test;
+		}
+		/* Wishes say "may choose"; an empty collection must remain cancellable. */
+		iid = new_card_from_list(player, 4, campaign ? &owned : test);
+		if (iid >= 0){
+			int slot = campaign ? manalinkeh_wish_collection_slot(iid) : -1;
+			if (add_card_to_hand(player, iid) >= 0 && slot >= 0)
+				manalinkeh_wish_collection_used[slot] = 1;
+		}
 	}
 	else{
 		int id = new_select_a_card(player, player, TUTOR_FROM_DECK, 0, AI_MAX_VALUE, -1, test);

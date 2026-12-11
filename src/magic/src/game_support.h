@@ -8,6 +8,7 @@
 #include "network.h"
 
 extern card_data_t global_cards_data[];
+void format_duel_mulligan_status(char* text, int capacity, const char* name, int reason);
 extern const unsigned char wizard_card_color_preference_table[18];
 
 /* Calls injected inside MOK engine functions, in addition to its JMP stubs. */
@@ -44,6 +45,10 @@ typedef struct
   int target_card;
   int unused;
 } target_selection_result_t;
+
+/* Only broad action prompts accept encoded graveyard card selections. */
+extern int g_duel_zone_actions_enabled;
+int duel_handle_zone_action_selection(int player, int card);
 
 typedef int(__cdecl *in_play_card_callback_t)(int source_player,
                                               int source_card,

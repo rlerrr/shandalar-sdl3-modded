@@ -1,5 +1,6 @@
 #include "manalink.h"
 #include "../graveyard_deaths.h"
+#include "../wish_pool.h"
 #include "magic/src/manalink_runtime.h"
 
 extern int mulligans_complete[2];
@@ -53,6 +54,7 @@ void manalinkeh_capture_runtime_snapshot(ManalinkRuntimeSnapshot *snapshot)
   snapshot->challenge_modes[2] = challenge3;
   snapshot->challenge_modes[3] = challenge4;
   snapshot->added_counters = counters_added;
+  memcpy(snapshot->wish_collection_used, manalinkeh_wish_collection_used, sizeof(snapshot->wish_collection_used));
   if (duel_rules_snapshot_size() > sizeof(snapshot->rules))
     backtrace_and_abort("Static rules snapshot exceeds its storage");
   memset(snapshot->rules, 0, sizeof(snapshot->rules));
@@ -86,6 +88,7 @@ void manalinkeh_restore_runtime_snapshot(const ManalinkRuntimeSnapshot *snapshot
   challenge3 = snapshot->challenge_modes[2];
   challenge4 = snapshot->challenge_modes[3];
   counters_added = snapshot->added_counters;
+  memcpy(manalinkeh_wish_collection_used, snapshot->wish_collection_used, sizeof(snapshot->wish_collection_used));
   duel_rules_snapshot_restore(snapshot->rules);
 }
 

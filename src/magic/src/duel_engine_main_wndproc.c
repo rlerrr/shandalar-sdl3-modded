@@ -8,6 +8,7 @@
 #include "cardartlib/src/assert.h"
 #include "cardartlib/src/palette.h"
 #include "defs.h"
+#include "card_id.h"
 #include "magic/src/duel_engine.h"
 #include "magic/src/duel_runtime.h"
 #include "magic/src/game_support.h"
@@ -138,6 +139,10 @@ INT_PTR CALLBACK still_thinking_dialog_proc(HWND hwnd, UINT msg, WPARAM wparam, 
 #define PICK_CARD_TYPE_INSTANT_ID 1041
 #define PICK_CARD_TYPE_LAND_ID 1042
 #define PICK_CARD_TYPE_PLANESWALKER_ID 1043
+#define PICK_CARD_SEARCH_ID 1865
+#define PICK_CARD_SEARCH_LABEL_ID 1866
+#define PICK_CARD_ALL_COLORS_ID 1867
+#define PICK_CARD_ALL_TYPES_ID 1868
 
 #define PICK_CARD_COLOR_BLACK 0x2
 #define PICK_CARD_COLOR_BLUE 0x4
@@ -164,7 +169,7 @@ typedef struct
 
 // GLOBAL: MAGIC 0x0057d8a8
 // GLOBAL: SHANDALAR 0x00580d70
-PickCardDialogContext g_pick_card_dialog_context = {PICK_CARD_COLOR_BLACK, PICK_CARD_TYPE_CREATURE, NULL};
+PickCardDialogContext g_pick_card_dialog_context = {0, 0, NULL};
 
 // GLOBAL: MAGIC 0x006f6df4
 PickCardDialogContext *g_pick_card_dialog_context_ptr;
@@ -365,7 +370,9 @@ void notify_duel_action(int player, unsigned int value)
           display_flags = get_displayed_card_display_flags(player_index, card_index);
           card_flags = get_displayed_card_ui_flags(player_index, card_index);
 
-          if (((internal_card_id == -1) ||
+          /* Rules Engine is internal bookkeeping, including legacy AI zone
+             actions. Hide its view without changing its simulation state. */
+          if (((internal_card_id == -1) || card_id == CARD_ID_RULES_ENGINE ||
                (((display_flags & 0x10000) != 0) && (g_duel_interface_options.show_invisible_effect_cards == 0))) ||
               ((g_damage_card_internal_card_id == internal_card_id) && (get_displayed_card_special_counters(player_index, card_index) == 0)))
           {
@@ -1830,6 +1837,7 @@ int can_use_current_duel_selection(void)
 
 static __inline int pick_card_color_matches(card_ptr_t *card, unsigned int color_filter)
 {
+  if (color_filter == 0) return 1;
   if (color_filter == PICK_CARD_COLOR_GOLD)
   {
     return card->color == CP_COLOR_MULTI;
@@ -1870,6 +1878,7 @@ static __inline int pick_card_color_matches(card_ptr_t *card, unsigned int color
 
 static __inline int pick_card_type_matches(card_ptr_t *card, unsigned int type_filter, int internal_id)
 {
+  if (type_filter == 0) return 1;
   int planeswalker = manalinkeh_is_planeswalker(-1, internal_id);
   if ((type_filter & PICK_CARD_TYPE_LAND) != 0 && card->card_type == CP_TYPE_LAND)
   {
@@ -1917,6 +1926,8 @@ static __inline int pick_card_type_matches(card_ptr_t *card, unsigned int type_f
 // FUNCTION: MAGIC 0x00506b4c
 static void populate_pick_card_list(HWND listbox, unsigned int color_filter, unsigned int type_filter)
 {
+  char search[256] = "";
+  GetDlgItemTextA(GetParent(listbox), PICK_CARD_SEARCH_ID, search, sizeof(search));
   SendMessageA(listbox, LB_RESETCONTENT, 0, 0);
   // Debug selection uses the engine registry, not the original expansion/DRM
   // bitmap, which only supports CSV IDs 0..1023.
@@ -1935,6 +1946,14 @@ static void populate_pick_card_list(HWND listbox, unsigned int color_filter, uns
     {
       continue;
     }
+    if (search[0])
+    {
+      const char* name = card->full_name;
+      int matches = 0;
+      for (; *name && !matches; ++name)
+        matches = _strnicmp(name, search, strlen(search)) == 0;
+      if (!matches) continue;
+    }
     int list_index = SendMessageA(listbox, LB_ADDSTRING, 0, (LPARAM)card->full_name);
     if (list_index != LB_ERR && list_index != LB_ERRSPACE)
     {
@@ -1943,67 +1962,54 @@ static void populate_pick_card_list(HWND listbox, unsigned int color_filter, uns
   }
 }
 
-static __inline void check_pick_card_filter_buttons(HWND hwnd, PickCardDialogContext *context)
+static void check_pick_card_filter_buttons(HWND hwnd, PickCardDialogContext *context)
 {
-  if ((context->color_filter & PICK_CARD_COLOR_BLACK) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_BLACK_ID);
-  }
-  else if ((context->color_filter & PICK_CARD_COLOR_BLUE) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_BLUE_ID);
-  }
-  else if ((context->color_filter & PICK_CARD_COLOR_GREEN) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_GREEN_ID);
-  }
-  else if ((context->color_filter & PICK_CARD_COLOR_RED) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_RED_ID);
-  }
-  else if ((context->color_filter & PICK_CARD_COLOR_WHITE) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_WHITE_ID);
-  }
-  else
-  {
-    CheckRadioButton(hwnd, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_GOLD_ID, PICK_CARD_COLOR_GOLD_ID);
-  }
+  const int colors[] = {PICK_CARD_ALL_COLORS_ID, PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_BLUE_ID,
+    PICK_CARD_COLOR_GREEN_ID, PICK_CARD_COLOR_RED_ID, PICK_CARD_COLOR_WHITE_ID, PICK_CARD_COLOR_GOLD_ID};
+  const unsigned int color_values[] = {0, PICK_CARD_COLOR_BLACK, PICK_CARD_COLOR_BLUE,
+    PICK_CARD_COLOR_GREEN, PICK_CARD_COLOR_RED, PICK_CARD_COLOR_WHITE, PICK_CARD_COLOR_GOLD};
+  const int types[] = {PICK_CARD_ALL_TYPES_ID, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_ARTIFACT_ID,
+    PICK_CARD_TYPE_ENCHANTMENT_ID, PICK_CARD_TYPE_SORCERY_ID, PICK_CARD_TYPE_INSTANT_ID,
+    PICK_CARD_TYPE_LAND_ID, PICK_CARD_TYPE_PLANESWALKER_ID};
+  const unsigned int type_values[] = {0, PICK_CARD_TYPE_CREATURE, PICK_CARD_TYPE_ARTIFACT,
+    PICK_CARD_TYPE_ENCHANTMENT, PICK_CARD_TYPE_SORCERY, PICK_CARD_TYPE_INSTANT | PICK_CARD_TYPE_INTERRUPT,
+    PICK_CARD_TYPE_LAND, PICK_CARD_TYPE_PLANESWALKER};
+  for (int i = 0; i < 7; ++i) CheckDlgButton(hwnd, colors[i], context->color_filter == color_values[i]);
+  for (int i = 0; i < 8; ++i) CheckDlgButton(hwnd, types[i], context->type_filter == type_values[i]);
+}
 
-  if ((context->type_filter & PICK_CARD_TYPE_LAND) != 0)
+static void add_pick_card_all_button(HWND hwnd, const int* controls, int count, int id)
+{
+  RECT first, second;
+  GetWindowRect(GetDlgItem(hwnd, controls[0]), &first);
+  GetWindowRect(GetDlgItem(hwnd, controls[1]), &second);
+  MapWindowPoints(NULL, hwnd, (LPPOINT)&first, 2);
+  MapWindowPoints(NULL, hwnd, (LPPOINT)&second, 2);
+  int step = second.top - first.top;
+  for (int i = 0; i < count; ++i)
   {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_LAND_ID);
+    HWND control = GetDlgItem(hwnd, controls[i]);
+    RECT rect;
+    GetWindowRect(control, &rect);
+    MapWindowPoints(NULL, hwnd, (LPPOINT)&rect, 2);
+    MoveWindow(control, rect.left, rect.top + step, rect.right - rect.left, rect.bottom - rect.top, TRUE);
   }
-  else if ((context->type_filter & PICK_CARD_TYPE_CREATURE) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_CREATURE_ID);
-  }
-  else if ((context->type_filter & PICK_CARD_TYPE_PLANESWALKER) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_PLANESWALKER_ID);
-  }
-  else if ((context->type_filter & PICK_CARD_TYPE_ENCHANTMENT) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_ENCHANTMENT_ID);
-  }
-  else if ((context->type_filter & PICK_CARD_TYPE_SORCERY) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_SORCERY_ID);
-  }
-  else if ((context->type_filter & (PICK_CARD_TYPE_INSTANT | PICK_CARD_TYPE_INTERRUPT)) != 0)
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_INSTANT_ID);
-  }
-  else
-  {
-    CheckRadioButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_PLANESWALKER_ID, PICK_CARD_TYPE_ARTIFACT_ID);
-  }
+  HWND all = CreateWindowExA(0, "BUTTON", "All", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTORADIOBUTTON,
+    first.left, first.top, first.right - first.left, first.bottom - first.top,
+    hwnd, (HMENU)(intptr_t)id, g_app_instance, NULL);
+  SendMessageA(all, WM_SETFONT, SendMessageA(GetDlgItem(hwnd, controls[0]), WM_GETFONT, 0, 0), FALSE);
 }
 
 static __inline void set_pick_card_filter_from_command(PickCardDialogContext *context, unsigned int command)
 {
   switch (command)
   {
+  case PICK_CARD_ALL_COLORS_ID:
+    context->color_filter = 0;
+    break;
+  case PICK_CARD_ALL_TYPES_ID:
+    context->type_filter = 0;
+    break;
   case PICK_CARD_COLOR_BLACK_ID:
     context->color_filter = PICK_CARD_COLOR_BLACK;
     break;
@@ -2067,6 +2073,7 @@ static __inline void select_first_pick_card(HWND hwnd)
   int selected_csvid;
 
   listbox = GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID);
+  EnableWindow(GetDlgItem(hwnd, IDOK), SendMessageA(listbox, LB_GETCOUNT, 0, 0) > 0);
   if (SendMessageA(listbox, LB_GETCOUNT, 0, 0) > 0)
   {
     SendMessageA(listbox, LB_SETCURSEL, 0, 0);
@@ -2084,16 +2091,34 @@ static INT_PTR CALLBACK dlgproc_pick_card_from_list(HWND hwnd, UINT msg, WPARAM 
 {
   int selected_index;
   int selected_card;
-  int show_color_filters;
   int list_selected_index;
   int list_selected_card;
-  int color_count;
-  int color_index;
 
   switch (msg)
   {
   case WM_INITDIALOG:
     g_pick_card_dialog_context_ptr = (PickCardDialogContext *)lparam;
+    {
+      HWND list = GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID);
+      RECT rect;
+      GetWindowRect(list, &rect);
+      MapWindowPoints(NULL, hwnd, (LPPOINT)&rect, 2);
+      int height = max(22, (rect.bottom - rect.top) / 8);
+      int label_width = min(60, (rect.right - rect.left) / 3);
+      HWND label = CreateWindowExA(0, "STATIC", "Search:", WS_CHILD | WS_VISIBLE,
+          rect.left, rect.top + 3, label_width, height, hwnd,
+          (HMENU)(intptr_t)PICK_CARD_SEARCH_LABEL_ID, g_app_instance, NULL);
+      HWND search = CreateWindowExA(0, "EDIT", "",
+          WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL,
+          rect.left + label_width, rect.top, rect.right - rect.left - label_width, height,
+          hwnd, (HMENU)(intptr_t)PICK_CARD_SEARCH_ID, g_app_instance, NULL);
+      HFONT font = (HFONT)SendMessageA(list, WM_GETFONT, 0, 0);
+      SendMessageA(label, WM_SETFONT, (WPARAM)font, FALSE);
+      SendMessageA(search, WM_SETFONT, (WPARAM)font, FALSE);
+      SendMessageA(search, EM_LIMITTEXT, 255, 0);
+      MoveWindow(list, rect.left, rect.top + height + 5, rect.right - rect.left,
+          rect.bottom - rect.top - height - 5, TRUE);
+    }
     if (g_pick_card_dialog_context_ptr->prompt != NULL)
     {
       SetWindowTextA(hwnd, g_pick_card_dialog_context_ptr->prompt);
@@ -2101,91 +2126,36 @@ static INT_PTR CALLBACK dlgproc_pick_card_from_list(HWND hwnd, UINT msg, WPARAM 
     SendDlgItemMessageA(hwnd, PICK_CARD_FULLCARD_ID, 0x401, (WPARAM)-1, 0);
     SetWindowLongA(GetDlgItem(hwnd, PICK_CARD_FULLCARD_ID), 0xc, 1);
 
-    color_count = 0;
-    for (color_index = 0; color_index < 5; ++color_index)
     {
-      if ((g_pick_card_dialog_context_ptr->color_filter & (1 << (byte)color_index)) != 0)
-      {
-        ++color_count;
-      }
-    }
-
-    if (color_count > 1)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_GOLD_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->color_filter & PICK_CARD_COLOR_BLACK) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_BLACK_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->color_filter & PICK_CARD_COLOR_BLUE) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_BLUE_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->color_filter & PICK_CARD_COLOR_GREEN) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_GREEN_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->color_filter & PICK_CARD_COLOR_RED) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_RED_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->color_filter & PICK_CARD_COLOR_WHITE) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_WHITE_ID, 1);
-    }
-    else
-    {
-      CheckDlgButton(hwnd, PICK_CARD_COLOR_WHITE_ID, 1);
-    }
-
-    if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_LAND) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_LAND_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_CREATURE) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_CREATURE_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_PLANESWALKER) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_PLANESWALKER_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_ENCHANTMENT) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_ENCHANTMENT_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_SORCERY) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_SORCERY_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_INSTANT) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_INSTANT_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_INTERRUPT) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_INSTANT_ID, 1);
-    }
-    else if ((g_pick_card_dialog_context_ptr->type_filter & PICK_CARD_TYPE_ARTIFACT) != 0)
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_ARTIFACT_ID, 1);
-    }
-    else
-    {
-      CheckDlgButton(hwnd, PICK_CARD_TYPE_ARTIFACT_ID, 1);
+      const int colors[] = {PICK_CARD_COLOR_BLACK_ID, PICK_CARD_COLOR_BLUE_ID, PICK_CARD_COLOR_GREEN_ID,
+        PICK_CARD_COLOR_RED_ID, PICK_CARD_COLOR_WHITE_ID, PICK_CARD_COLOR_GOLD_ID};
+      const int types[] = {PICK_CARD_TYPE_CREATURE_ID, PICK_CARD_TYPE_ARTIFACT_ID, PICK_CARD_TYPE_ENCHANTMENT_ID,
+        PICK_CARD_TYPE_SORCERY_ID, PICK_CARD_TYPE_INSTANT_ID, PICK_CARD_TYPE_LAND_ID, PICK_CARD_TYPE_PLANESWALKER_ID};
+      add_pick_card_all_button(hwnd, colors, 6, PICK_CARD_ALL_COLORS_ID);
+      add_pick_card_all_button(hwnd, types, 7, PICK_CARD_ALL_TYPES_ID);
+      check_pick_card_filter_buttons(hwnd, g_pick_card_dialog_context_ptr);
     }
 
     populate_pick_card_list(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID),
                             g_pick_card_dialog_context_ptr->color_filter,
                             g_pick_card_dialog_context_ptr->type_filter);
     select_first_pick_card(hwnd);
-    SetFocus(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID));
+    SetFocus(GetDlgItem(hwnd, PICK_CARD_SEARCH_ID));
     return 0;
 
   case WM_COMMAND:
     switch ((int)(wparam & 0xffff))
     {
+    case PICK_CARD_SEARCH_ID:
+      if (HIWORD(wparam) == EN_CHANGE)
+      {
+        populate_pick_card_list(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID),
+            g_pick_card_dialog_context_ptr->color_filter, g_pick_card_dialog_context_ptr->type_filter);
+        select_first_pick_card(hwnd);
+      }
+      else if (HIWORD(wparam) == BN_CLICKED && IsWindowEnabled(GetDlgItem(hwnd, IDOK)))
+        SendMessageA(hwnd, WM_COMMAND, IDOK, 0);
+      break;
     case PICK_CARD_LISTBOX_ID:
       if (HIWORD(wparam) == LBN_SELCHANGE)
       {
@@ -2199,48 +2169,14 @@ static INT_PTR CALLBACK dlgproc_pick_card_from_list(HWND hwnd, UINT msg, WPARAM 
       }
       break;
 
+    case PICK_CARD_ALL_COLORS_ID:
+    case PICK_CARD_ALL_TYPES_ID:
     case PICK_CARD_COLOR_BLACK_ID:
     case PICK_CARD_COLOR_BLUE_ID:
     case PICK_CARD_COLOR_GREEN_ID:
     case PICK_CARD_COLOR_RED_ID:
     case PICK_CARD_COLOR_WHITE_ID:
     case PICK_CARD_COLOR_GOLD_ID:
-      if (HIWORD(wparam) == 0)
-      {
-        g_pick_card_dialog_context_ptr->color_filter = 0;
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_BLACK_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_BLACK;
-        }
-        else if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_WHITE_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_WHITE;
-        }
-        else if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_BLUE_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_BLUE;
-        }
-        else if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_RED_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_RED;
-        }
-        else if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_GREEN_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_GREEN;
-        }
-        else if (IsDlgButtonChecked(hwnd, PICK_CARD_COLOR_GOLD_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->color_filter = PICK_CARD_COLOR_GOLD;
-        }
-
-        populate_pick_card_list(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID),
-                                g_pick_card_dialog_context_ptr->color_filter,
-                                g_pick_card_dialog_context_ptr->type_filter);
-        select_first_pick_card(hwnd);
-        SetFocus(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID));
-      }
-      break;
-
     case PICK_CARD_TYPE_CREATURE_ID:
     case PICK_CARD_TYPE_ARTIFACT_ID:
     case PICK_CARD_TYPE_ENCHANTMENT_ID:
@@ -2248,63 +2184,19 @@ static INT_PTR CALLBACK dlgproc_pick_card_from_list(HWND hwnd, UINT msg, WPARAM 
     case PICK_CARD_TYPE_INSTANT_ID:
     case PICK_CARD_TYPE_LAND_ID:
     case PICK_CARD_TYPE_PLANESWALKER_ID:
-      if (HIWORD(wparam) == 0)
+      if (HIWORD(wparam) == BN_CLICKED)
       {
-        g_pick_card_dialog_context_ptr->type_filter = 0;
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_LAND_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_LAND;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_PLANESWALKER_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_PLANESWALKER;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_CREATURE_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_CREATURE;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_ENCHANTMENT_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_ENCHANTMENT;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_SORCERY_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_SORCERY;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_INSTANT_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_INSTANT | PICK_CARD_TYPE_INTERRUPT;
-        }
-        if (IsDlgButtonChecked(hwnd, PICK_CARD_TYPE_ARTIFACT_ID) != 0)
-        {
-          g_pick_card_dialog_context_ptr->type_filter |= PICK_CARD_TYPE_ARTIFACT;
-        }
-
+        set_pick_card_filter_from_command(g_pick_card_dialog_context_ptr, LOWORD(wparam));
+        check_pick_card_filter_buttons(hwnd, g_pick_card_dialog_context_ptr);
         populate_pick_card_list(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID),
-                                g_pick_card_dialog_context_ptr->color_filter,
-                                g_pick_card_dialog_context_ptr->type_filter);
+            g_pick_card_dialog_context_ptr->color_filter, g_pick_card_dialog_context_ptr->type_filter);
         select_first_pick_card(hwnd);
-        SetFocus(GetDlgItem(hwnd, PICK_CARD_LISTBOX_ID));
-
-        if ((wparam & 0xffff) == PICK_CARD_TYPE_LAND_ID || (wparam & 0xffff) == PICK_CARD_TYPE_ARTIFACT_ID)
-        {
-          show_color_filters = 0;
-        }
-        else
-        {
-          show_color_filters = 1;
-        }
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_BLACK_ID), show_color_filters);
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_BLUE_ID), show_color_filters);
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_GREEN_ID), show_color_filters);
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_RED_ID), show_color_filters);
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_WHITE_ID), show_color_filters);
-        ShowWindow(GetDlgItem(hwnd, PICK_CARD_COLOR_GOLD_ID), show_color_filters);
       }
       break;
 
     case IDOK:
       selected_index = SendDlgItemMessageA(hwnd, PICK_CARD_LISTBOX_ID, LB_GETCURSEL, 0, 0);
+      if (selected_index == LB_ERR) break;
       selected_card = SendDlgItemMessageA(hwnd, PICK_CARD_LISTBOX_ID, LB_GETITEMDATA, selected_index, 0);
       EndDialog(hwnd, selected_card);
       break;
@@ -2337,14 +2229,8 @@ int pick_internal_card_from_list_dialog_for_owner(HWND owner, char *prompt,
   int card_index;
 
   g_pick_card_dialog_context.prompt = prompt;
-  if (initial_card_id != -1)
-  {
-    g_pick_card_dialog_context.color_filter = initial_card_id;
-  }
-  if (filter != -1)
-  {
-    g_pick_card_dialog_context.type_filter = filter;
-  }
+  g_pick_card_dialog_context.color_filter = initial_card_id == -1 ? 0 : initial_card_id;
+  g_pick_card_dialog_context.type_filter = filter == -1 ? 0 : filter;
 
   dialog_result = DialogBoxParamA(g_app_instance,
                                   (LPCSTR)0xe0,

@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../zone_actions.h"
 static int get_updated_casting_cost_with_cost_mod(int player, int card, int iid, event_t event, int cless, int cost_mod);
 static void disable_legend_rule_impl(int t_player);
 static int create_targetted_legacy_effect_replace(int player, int card, int (*func_ptr)(int, int, event_t), int target_player_id, int target_card);
@@ -1126,12 +1127,13 @@ int can_sorcery_be_played(int player, event_t event){
 			return 1;
 		}
 
-		/* A rules engine activation is a special case, since it'll indirectly call other card functions that themselves will call this with EVENT_CAN_ACTIVATE
-		 * or similar instead of the original EVENT_ACTIVATE.  So we set hack_allow_sorcery_if_rules_engine_is_only_effect at the start of card_rules_engine()'s
-		 * EVENT_CAN_ACTIVATE and clear it at the end. */
+		/* Zone-action dispatchers indirectly call other handlers with their own
+         * ability events. Ignore the dispatcher's sole stack entry while it
+         * offers/pays an action, including the legacy Rules Engine menu. */
 		if (hack_allow_sorcery_if_rules_engine_is_only_effect){
 			card_instance_t* instance = get_card_instance(stack_cards[0].player, stack_cards[0].card);
-			if (cards_data[instance->original_internal_card_id].id == CARD_ID_RULES_ENGINE){
+			if (cards_data[instance->original_internal_card_id].id == CARD_ID_RULES_ENGINE
+                || manalinkeh_is_zone_action(stack_cards[0].player, stack_cards[0].card)){
 				return 1;
 			}
 		}

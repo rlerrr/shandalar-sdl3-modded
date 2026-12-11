@@ -154,7 +154,23 @@ int real_play_spell_for_free(int player, int card, int special_flags){
 
 	if( totally_bletcherous_hack_put_card_on_stack0_without_resetting_x_value(player, card) ){
 		put_card_on_stack(player, card, 1);
-		put_card_on_stack3(player, card) ;
+		if (special_flags & SF_PLAYED_FROM_EXILE)
+		{
+			/* Exile casts run inside a permission callback. Expose the actual
+			 * pending spell, rather than that callback, during its response window. */
+			int saved_player = card_on_stack_controller, saved_card = card_on_stack;
+			card_instance_t* pending = get_card_instance(player, card);
+			int just_cast = pending->state & STATE_JUST_CAST;
+			card_on_stack_controller = player;
+			card_on_stack = card;
+			pending->state &= ~STATE_JUST_CAST;
+			put_card_on_stack3(player, card);
+			if (pending->internal_card_id == internal_id) pending->state |= just_cast;
+			card_on_stack_controller = saved_player;
+			card_on_stack = saved_card;
+		}
+		else
+			put_card_on_stack3(player, card);
 
 		if(  card_d->type & TYPE_LAND ){
 			land_can_be_played |= LCBP_LAND_HAS_BEEN_PLAYED;

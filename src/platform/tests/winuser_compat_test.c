@@ -218,6 +218,33 @@ int main(void)
     CHECK(strcmp(text, "Alpha") == 0);
     CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, 0, 0) == 11);
     CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, 1, 0) == 22);
+    CHECK(SendMessageA(sorted_listbox, LB_ADDSTRING, 0, (LPARAM)"ALPHA") == 1);
+    CHECK(SendMessageA(sorted_listbox, LB_SETITEMDATA, 1, 33) == 0);
+    CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, 0, 0) == 11);
+    CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, 1, 0) == 33);
+    CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, 2, 0) == 22);
+
+    /* Exercise a card-sized pool, including names inserted out of order.
+       Display order must keep each card's identity attached to its name. */
+    SendMessageA(sorted_listbox, LB_RESETCONTENT, 0, 0);
+    Uint64 started = SDL_GetTicksNS();
+    for (int i = 0; i < 16384; ++i) {
+      int id = (i * 7919) % 16384;
+      SDL_snprintf(text, sizeof(text), "Card %05d", id);
+      LRESULT index = SendMessageA(sorted_listbox, LB_ADDSTRING, 0, (LPARAM)text);
+      CHECK(index >= 0);
+      CHECK(SendMessageA(sorted_listbox, LB_SETITEMDATA, index, id) == 0);
+    }
+    fprintf(stdout, "Sorted picker: 16384 cards populated in %.1f ms\n",
+            (double)(SDL_GetTicksNS() - started) / 1000000.0);
+    CHECK(SendMessageA(sorted_listbox, LB_GETCOUNT, 0, 0) == 16384);
+    for (int i = 0; i < 16384; ++i) {
+      char expected[32];
+      SDL_snprintf(expected, sizeof(expected), "Card %05d", i);
+      CHECK(SendMessageA(sorted_listbox, LB_GETTEXT, i, (LPARAM)text) == 10);
+      CHECK(strcmp(text, expected) == 0);
+      CHECK(SendMessageA(sorted_listbox, LB_GETITEMDATA, i, 0) == i);
+    }
   }
   popup = CreateWindowExA(0, "CompatTest", "popup", WS_POPUP,
                           0, 0, 20, 20, parent, NULL, NULL, NULL);

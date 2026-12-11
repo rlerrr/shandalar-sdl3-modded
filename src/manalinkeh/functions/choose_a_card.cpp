@@ -15,7 +15,8 @@ enum ChooseACardCtrl {
   CTL_WHITE = 1036, CTL_CREATURES = 1037, CTL_ARTIFACTS = 1038,
   CTL_ENCHANTMENTS = 1039, CTL_SORCERIES = 1040, CTL_INSTANTS = 1041,
   CTL_LANDS = 1042, CTL_ALL_COLORS = 1043, CTL_ALL_TYPES = 1044,
-  CTL_PLANESWALKERS = 1045, CTL_MULTICOLOR = 1046, CTL_COLORLESS = 1864
+  CTL_PLANESWALKERS = 1045, CTL_MULTICOLOR = 1046, CTL_COLORLESS = 1864,
+  CTL_SEARCH = 1865, CTL_SEARCH_LABEL = 1866
 };
 
 struct choose_a_card_args_t {
@@ -153,7 +154,8 @@ static int eligible_card_iid(csvid_t csvid, color_test_t want_col, type_t want_t
 }
 
 static int dlgproc_choose_a_card_helper(HWND hwnd, color_test_t want_col,
-                                        type_t want_type, test_definition_t *constraints)
+                                        type_t want_type, test_definition_t *constraints,
+                                        const char* search)
 {
   choose_a_card_strcsvids.clear();
   SendMessageA(hwnd, LB_RESETCONTENT, 0, 0);
@@ -161,7 +163,13 @@ static int dlgproc_choose_a_card_helper(HWND hwnd, color_test_t want_col,
   {
     int iid = eligible_card_iid(csvid, want_col, want_type, constraints);
     if (iid >= 0)
-      choose_a_card_strcsvids.emplace_back(cards_data[iid].name, csvid);
+    {
+      const char* name = cards_data[iid].name;
+      bool matches = !*search;
+      for (const char* pos = name; !matches && *pos; ++pos)
+        matches = _strnicmp(pos, search, strlen(search)) == 0;
+      if (matches) choose_a_card_strcsvids.emplace_back(name, csvid);
+    }
   }
   std::sort(choose_a_card_strcsvids.begin(), choose_a_card_strcsvids.end(),
             [](const StrCsvid &a, const StrCsvid &b) {
@@ -173,6 +181,18 @@ static int dlgproc_choose_a_card_helper(HWND hwnd, color_test_t want_col,
     SendMessageA(hwnd, LB_ADDSTRING, 0, (LPARAM)entry.first);
 
   return choose_a_card_strcsvids.size();
+}
+
+static void refresh_card_choice_list(HWND hwnd, const choose_a_card_args_t& args)
+{
+  char search[256] = "";
+  GetDlgItemTextA(hwnd, CTL_SEARCH, search, sizeof(search));
+  int count = dlgproc_choose_a_card_helper(GetDlgItem(hwnd, CTL_LISTBOX), args.colors,
+                                          args.types, args.constraints, search);
+  SendDlgItemMessageA(hwnd, CTL_LISTBOX, LB_SETCURSEL, count ? 0 : -1, 0);
+  SendDlgItemMessageA(hwnd, CTL_FULLCARD, WM_USER + 1,
+                      count ? choose_a_card_strcsvids[0].second.raw : -1, 0);
+  EnableWindow(GetDlgItem(hwnd, CTL_OK), count > 0);
 }
 
 static INT_PTR CALLBACK dlgproc_choose_a_card(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
@@ -210,6 +230,27 @@ static INT_PTR CALLBACK dlgproc_choose_a_card(HWND hwnd, UINT msg, WPARAM wparam
       prev_selected = prev_drawn_selected = -1;
       if (args.prompt)
         SetWindowTextA(hwnd, args.prompt);
+      /* Make room above the existing list using its scaled client rectangle. */
+      HWND list = GetDlgItem(hwnd, CTL_LISTBOX);
+      RECT list_rect;
+      GetWindowRect(list, &list_rect);
+      MapWindowPoints(NULL, hwnd, reinterpret_cast<LPPOINT>(&list_rect), 2);
+      int row_height = (std::max)(22, (list_rect.bottom - list_rect.top) / 8);
+      int label_width = (std::min)(60, (list_rect.right - list_rect.left) / 3);
+      HWND label = CreateWindowExA(0, "STATIC", "Search:", WS_CHILD | WS_VISIBLE,
+          list_rect.left, list_rect.top + 3, label_width, row_height,
+          hwnd, reinterpret_cast<HMENU>(CTL_SEARCH_LABEL), main_hinstance, NULL);
+      HWND search = CreateWindowExA(0, "EDIT", "",
+          WS_CHILD | WS_VISIBLE | WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL,
+          list_rect.left + label_width, list_rect.top,
+          list_rect.right - list_rect.left - label_width, row_height,
+          hwnd, reinterpret_cast<HMENU>(CTL_SEARCH), main_hinstance, NULL);
+      HFONT font = reinterpret_cast<HFONT>(SendMessageA(list, WM_GETFONT, 0, 0));
+      SendMessageA(label, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+      SendMessageA(search, WM_SETFONT, reinterpret_cast<WPARAM>(font), FALSE);
+      SendMessageA(search, EM_LIMITTEXT, 255, 0);
+      MoveWindow(list, list_rect.left, list_rect.top + row_height + 5,
+          list_rect.right - list_rect.left, list_rect.bottom - list_rect.top - row_height - 5, TRUE);
       SendDlgItemMessageA(hwnd, CTL_FULLCARD, WM_USER + 1, -1, 0);
       SetWindowLongA(GetDlgItem(hwnd, CTL_FULLCARD), 12, 1);
       normalize_card_choice_filters(args.colors, args.types);
@@ -248,8 +289,8 @@ static INT_PTR CALLBACK dlgproc_choose_a_card(HWND hwnd, UINT msg, WPARAM wparam
       last_btn_type = args.initial_btn_type;
       if (!args.allow_cancel)
         ShowWindow(GetDlgItem(hwnd, CTL_CANCEL), SW_HIDE);
-      if (dlgproc_choose_a_card_helper(GetDlgItem(hwnd, CTL_LISTBOX), args.colors, args.types, args.constraints) > 0)
-        SetFocus(GetDlgItem(hwnd, CTL_LISTBOX));
+      refresh_card_choice_list(hwnd, args);
+      SetFocus(search);
       return FALSE;
     }
 
@@ -326,14 +367,28 @@ static INT_PTR CALLBACK dlgproc_choose_a_card(HWND hwnd, UINT msg, WPARAM wparam
     case WM_COMMAND:
     {
       int control = LOWORD(wparam);
+      if (control == CTL_SEARCH && HIWORD(wparam) == EN_CHANGE)
+      {
+        keys_input.clear();
+        prev_selected = prev_drawn_selected = -1;
+        refresh_card_choice_list(hwnd, args);
+        return TRUE;
+      }
+      if (control == CTL_SEARCH && HIWORD(wparam) == BN_CLICKED)
+      {
+        if (IsWindowEnabled(GetDlgItem(hwnd, CTL_OK)))
+          SendMessageA(hwnd, WM_COMMAND, CTL_OK, 0);
+        return TRUE;
+      }
       if (control == CTL_OK || (control == CTL_CANCEL && args.allow_cancel))
       {
         int result = -1;
         if (control == CTL_OK)
         {
           LRESULT selected = SendDlgItemMessageA(hwnd, CTL_LISTBOX, LB_GETCURSEL, 0, 0);
-          if (selected >= 0 && static_cast<size_t>(selected) < choose_a_card_strcsvids.size())
-            result = choose_a_card_strcsvids[selected].second.raw;
+          if (selected < 0 || static_cast<size_t>(selected) >= choose_a_card_strcsvids.size())
+            return TRUE;
+          result = choose_a_card_strcsvids[selected].second.raw;
         }
         if (winbk_chooseacard)
         {
@@ -403,8 +458,8 @@ static INT_PTR CALLBACK dlgproc_choose_a_card(HWND hwnd, UINT msg, WPARAM wparam
         if (!(args.colors & COLOR_TEST_ANY))
           args.colors = static_cast<color_test_t>(args.colors | COLOR_TEST_COLORLESS);
       }
-      if (dlgproc_choose_a_card_helper(GetDlgItem(hwnd, CTL_LISTBOX), args.colors, args.types, args.constraints) > 0)
-        SetFocus(GetDlgItem(hwnd, CTL_LISTBOX));
+      prev_drawn_selected = -1;
+      refresh_card_choice_list(hwnd, args);
       if (IsDlgButtonChecked(hwnd, control))
       {
         if (type_control)

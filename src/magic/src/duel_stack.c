@@ -19,6 +19,7 @@
 #include "shared_startup.h"
 #include "manalinkeh/inspired_trigger.h"
 #include "manalinkeh/blocked_trigger.h"
+#include "manalinkeh/zone_actions.h"
 
 extern void manalinkeh_increase_trap_condition(int player, int trap, int amount);
 extern void manalinkeh_discard_card(int player, int card);
@@ -2065,6 +2066,8 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
       ((g_current_action_event_code == EVENT_RESOLVE_TRIGGER && top_event == EVENT_RESOLVE_TRIGGER &&
         duel_host_choice_ready(DUEL_CHOICE_PRIORITY, reason_for_trigger_controller)) ||
        (g_current_action_event_code == EVENT_ACTIVATE && top_event == EVENT_RESOLVE_ACTIVATION &&
+        duel_host_spell_response_ready(reason_for_trigger_controller)) ||
+       (g_current_action_event_code == EVENT_CAST_SPELL && top_event == EVENT_RESOLVE_SPELL &&
         duel_host_spell_response_ready(reason_for_trigger_controller)));
   can_respond = scripted_stack_response ||
       player_can_stop_at_phase(reason_for_trigger_controller, g_current_phase);
@@ -2360,6 +2363,17 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
         }
       }
     }
+  }
+
+  /* Hand/graveyard abilities can be the human's only available fast effect.
+   * Discover them without relying on a Rules Engine permanent in the scan. */
+  if (g_duel_ai_mode_state != 1 && g_trigger_condition == -1 &&
+      (g_response_card_type_mask & TYPE_INSTANT) &&
+      !(g_land_can_be_played & (LCBP_CHARGING_MANA | LCBP_DAMAGE_PREVENTION)) &&
+      manalinkeh_has_zone_actions(g_active_player))
+  {
+    can_respond = 1;
+    response_mask |= 2;
   }
 
   if (interrupts_available || can_respond || num_candidates)
