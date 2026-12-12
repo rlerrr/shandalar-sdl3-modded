@@ -1016,7 +1016,7 @@ int card_muzzio_visionary_architect(int player, int card, event_t event){
 		int amount = check_battlefield_for_special_card(player, card, player, CBFSC_GET_MAX_CMC, &this_test);
 		if( amount > 0 ){
 			int result = reveal_x_and_choose_a_card_type(player, card, amount, TYPE_ARTIFACT);
-			if( result != -1 ){
+			if( result >= 0 ){
 				set_special_flags(player, result, SF_PLAYED_FROM_DECK);
 				put_into_play(player, result);
 			}

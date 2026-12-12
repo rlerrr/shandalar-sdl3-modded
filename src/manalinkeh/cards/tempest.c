@@ -3915,7 +3915,7 @@ int card_rathi_dragon(int player, int card, event_t event){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_LAND, "Select a Mountain to sacrifice.");
 		test.subtype = SUBTYPE_MOUNTAIN;
-		int sac[2] = {-1, -1};
+		int sac[2] = {0, 0};
 		int i;
 		for(i=0; i<2; i++){
 			sac[i] = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);

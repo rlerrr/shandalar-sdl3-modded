@@ -4197,12 +4197,14 @@ int card_burn_from_within(int player, int card, event_t event){
 	card_instance_t* instance = get_card_instance(player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) ){
+		if( valid_target(&td) && instance->info_slot > 0 ){
 			if( instance->targets[0].card != -1 && is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE) ){
 				exile_if_would_be_put_into_graveyard(player, card, instance->targets[0].player, instance->targets[0].card, 1);
 			}
 			int dmg = damage_target0(player, card, instance->info_slot);
-			get_card_instance(player, dmg)->targets[10].card = CARD_ID_BURN_FROM_WITHIN;
+			if( dmg >= 0 ){
+				get_card_instance(player, dmg)->targets[10].card = CARD_ID_BURN_FROM_WITHIN;
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

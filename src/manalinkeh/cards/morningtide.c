@@ -2232,11 +2232,11 @@ int card_rage_forger(int player, int card, event_t event)
 		store_attackers(player, card, event, DAT_TRACK, player, -1, &test);
 	}
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 0);
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 1);
 	if ( event == EVENT_DAT_ABILITY )
 	{
 		card_instance_t* instance = get_card_instance(player, card);
-		int amt = instance->info_slot;
+		int amt = MIN(instance->info_slot, 64);
 		unsigned char* attackers = (unsigned char*)(&instance->targets[2].player);
 		for (--amt; amt >= 0; --amt){
 			if (in_play(current_turn, attackers[amt]))

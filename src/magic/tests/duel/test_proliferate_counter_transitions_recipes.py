@@ -38,7 +38,7 @@ class Guards(unittest.TestCase):
  def test_default_seeded_mana_is_explicitly_cleared(self):
   b=board(m.STEADY,'loyalty');self.assertTrue(all(('set_mana','','','',p,0,0,0,c) in b.steps[:16] for p in (0,1) for c in range(6)))
  def test_paid_walker_actual_entry_counters_then_manual_advance(self):
-  b=board(m.STEADY,'loyalty');self.assertEqual([x[1] for x in b.steps if x[0]=='cast'],['walker','source']);self.assertEqual(b.counts['walker'],{'loyalty':4});self.assertEqual([x[5] for x in b.steps if x[0]=='assert_counter' and x[1]=='walker'],[3,4]);self.assertEqual([x[5] for x in b.steps if x[0]=='choose_dialog'],[1,0]);self.assertFalse(any(x[0]=='choose_done_target' for x in b.steps));self.assertEqual(b.objects['deck0_0']['zone'],'hand')
+  b=board(m.STEADY,'loyalty');self.assertEqual([x[1] for x in b.steps if x[0]=='cast'],['walker','source']);self.assertEqual(b.counts['walker'],{'loyalty':4});self.assertEqual([x[5] for x in b.steps if x[0]=='assert_counter' and x[1]=='walker'],[3,4]);self.assertEqual([x[5] for x in b.steps if x[0]=='choose_dialog'],[1]);self.assertFalse(any(x[0]=='choose_done_target' for x in b.steps));self.assertEqual(b.objects['deck0_0']['zone'],'hand')
  def test_actual_opposing_counter_control_not_arbitrary_AI_choice(self):
   b=board(m.STEADY,'subset');self.assertEqual(b.counts['foreign_walker'],{'loyalty':3});self.assertEqual(b.counts['walker'],{'loyalty':4});self.assertGreaterEqual(sum(x[0]=='advance_turn' for x in b.steps),2);self.assertEqual(sum(x[0]=='choose_done_target' for x in b.steps),1)
  def test_multikind_is_real_modular_entry_plus_paid_tap_charge(self):

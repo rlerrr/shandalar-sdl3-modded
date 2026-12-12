@@ -1339,7 +1339,7 @@ int card_bloodline_shaman(int player, int card, event_t event){
 		int *deck = deck_ptr[player];
 		if( deck[0] != -1 ){
 			reveal_card_iid(player, card, deck[0]);
-			if( is_what(-1, deck[0], TYPE_CREATURE) && has_subtype(-1, deck[0], subt) ){
+			if( is_what(-1, deck[0], TYPE_CREATURE) && has_subtype_by_id(player, cards_data[deck[0]].id, subt) ){
 				add_card_to_hand(player, deck[0]);
 				remove_card_from_deck(player, 0);
 			}

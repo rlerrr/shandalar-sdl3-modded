@@ -5149,10 +5149,18 @@ int card_viral_drake(int player, int card, event_t event){
 	|3|U: Proliferate. (You choose any number of permanents and/or players with counters on them, then give each another counter of a kind already there.) */
 
 	if( event == EVENT_ACTIVATE ){
-		if( POISON_COUNTERS(1-player) || count_minus1_minus1_counters(1-player, -1) ){
+		int good = POISON_COUNTERS(1-player);
+		int friendly = 0;
+		for( int c = 0; !good && c < active_cards_count[1-player]; ++c ){
+			good = in_play(1-player, c) && count_minus1_minus1_counters(1-player, c);
+		}
+		for( int c = 0; !friendly && c < active_cards_count[player]; ++c ){
+			friendly = in_play(player, c) && count_1_1_counters(player, c);
+		}
+		if( good ){
 			ai_modifier += 48;
 		}
-		if( count_1_1_counters(player, -1) ){
+		if( friendly ){
 			ai_modifier += 24;
 		}
 	}

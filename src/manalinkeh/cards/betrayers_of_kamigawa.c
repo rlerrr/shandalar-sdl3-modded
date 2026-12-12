@@ -282,21 +282,19 @@ static int patron(int player, int card, event_t event, int subtype){
 			default_test_definition(&test, TYPE_CREATURE);
 			test.subtype = subtype;
 
-			int choice = CHOICE_SAC;
-			if( has_mana_to_cast_iid(player, get_card_instance(player, card)->internal_card_id, event) ){
-				choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
+			int normal = can_sorcery_be_played(player, event) && has_mana_to_cast_iid(player, event, instance->internal_card_id);
+			int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
 								get_subtype_text("Pay a %s offering", subtype), 1, 5,
-								"Play normally", 1, 1);
-				if( ! choice ){
-					spell_fizzled = 1;
-					return 0;
-				}
+								"Play normally", normal, 1);
+			if( !choice ){
+				spell_fizzled = 1;
+				return 0;
 			}
 
 			if( choice == CHOICE_SAC ){
 				int sac = new_sacrifice(player, card, player, SAC_AS_COST | SAC_JUST_MARK | SAC_RETURN_CHOICE, &test);
 				if( sac ){
-					card_ptr_t* c1 = cards_ptr[ get_id(instance->targets[0].player, instance->targets[0].card) ];
+					card_ptr_t* c1 = cards_ptr[ get_id(BYTE2(sac), BYTE3(sac)) ];
 					int costs[6];
 					card_ptr_t* c = cards_ptr[ get_id(player, card) ];
 					costs[0] = get_updated_casting_cost(player, card, -1, event, c->req.req_colorless)-c1->req.req_colorless;
@@ -314,6 +312,8 @@ static int patron(int player, int card, event_t event, int subtype){
 					charge_mana_multi(player, costs[0], costs[1], costs[2], costs[3], costs[4], costs[5]);
 					if( spell_fizzled != 1 ){
 						kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
+					} else {
+						state_untargettable(BYTE2(sac), BYTE3(sac), 0);
 					}
 				}
 				else{
@@ -2077,8 +2077,7 @@ Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until
 		}
 		if( instance->info_slot == 67 ){
 			if( valid_target(&td) ){
-				card_instance_t *target = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-				prevent_damage(target->targets[0].player, target->targets[0].card, 1);
+				prevent_damage(instance->targets[0].player, instance->targets[0].card, 1);
 			}
 		}
 	}
@@ -2229,7 +2228,7 @@ static int patron_of_the_nezumi_effect(int player, int card, event_t event){
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		int amount = BYTE0(result);
 		for(;amount>0;amount--)
-			lose_life(1-player, amount);
+			lose_life(1-player, 1);
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -2287,7 +2286,7 @@ int card_patron_of_the_nezumi(int player, int card, event_t event){
 		if( result ){
 			int amount = BYTE0(result);
 			for(;amount>0;amount--)
-				lose_life(1-player, amount);
+				lose_life(1-player, 1);
 		}
 	}
 
@@ -3239,6 +3238,31 @@ ARCANE_WITH_SPLICE(card_torrent_of_stone, MANACOST_X(-10))
 #undef DECL_TD
 }
 
+static void toshiro_cast_instants(int player, event_t event, int amount){
+	// The number of deaths limits casts, not the list of eligible instants.
+	while( amount-- > 0 && !graveyard_has_shroud(player) ){
+		int choices[500], positions[500], count = 0;
+		const int* grave = get_grave(player);
+		for( int i = 0; i < 500 && grave[i] != -1; ++i ){
+			if( is_what(-1, grave[i], TYPE_INSTANT | TYPE_INTERRUPT) && can_play_iid(player, event, grave[i]) ){
+				choices[count] = grave[i];
+				positions[count++] = i;
+			}
+		}
+		if( !count ){
+			break;
+		}
+
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_ANY, "Select an Instant to play");
+		int selected = select_card_from_zone(player, player, choices, count, 0, AI_MAX_VALUE, -1, &test);
+		if( selected < 0 || !charge_mana_from_id(player, -1, event, cards_data[choices[selected]].id) ){
+			break;
+		}
+		play_card_in_grave_for_free_and_exile_it(player, player, positions[selected]);
+	}
+}
+
 static int toshiro_effect(int player, int card, event_t event){
 
 	//In case something is copying this and then reverts to its original form.
@@ -3276,41 +3300,7 @@ static int toshiro_effect(int player, int card, event_t event){
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
-		int cont = 1, amount = BYTE0(result);
-		while( cont ){
-				int playable[2][amount];
-				int pc = 0;
-				const int *grave = get_grave(player);
-				int i = 0;
-				while( grave[i] != -1 ){
-						if( is_what(-1, grave[i], TYPE_INSTANT | TYPE_INTERRUPT) && can_play_iid(player, event, grave[i]) ){
-							playable[0][pc] = grave[i];
-							playable[1][pc] = i;
-							pc++;
-							if( pc == amount ){
-								break;
-							}
-						}
-						i++;
-				}
-
-				if( pc ){
-					test_definition_t this_test;
-					new_default_test_definition(&this_test, TYPE_ANY, "Select an Instant to play");
-
-					int selected = select_card_from_zone(player, player, playable[0], pc, 0, AI_MAX_VALUE, -1, &this_test);
-					if( selected != -1 ){
-						if( charge_mana_from_id(player, card, event, cards_data[playable[0][selected]].id) ){
-							play_card_in_grave_for_free_and_exile_it(player, player, playable[1][selected]);
-							pc--;
-							cont = pc > 0 ? 1 : 0;
-						}
-					}
-					else{
-						cont = 0;
-					}
-				}
-		}
+		toshiro_cast_instants(player, event, BYTE0(result));
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -3362,41 +3352,7 @@ int card_toshiro_umezawa(int player, int card, event_t event){
 
 	int amount = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 	if( amount && ! graveyard_has_shroud(player) ){
-		int cont = 1;
-		while( cont ){
-				int playable[2][amount];
-				int pc = 0;
-				const int *grave = get_grave(player);
-				int i = 0;
-				while( grave[i] != -1 ){
-						if( is_what(-1, grave[i], TYPE_INSTANT | TYPE_INTERRUPT) && can_play_iid(player, event, grave[i]) ){
-							playable[0][pc] = grave[i];
-							playable[1][pc] = i;
-							pc++;
-							if( pc == amount ){
-								break;
-							}
-						}
-						i++;
-				}
-
-				if( pc ){
-					test_definition_t this_test;
-					new_default_test_definition(&this_test, TYPE_ANY, "Select an Instant to play");
-
-					int selected = select_card_from_zone(player, player, playable[0], pc, 0, AI_MAX_VALUE, -1, &this_test);
-					if( selected != -1 ){
-						if( charge_mana_from_id(player, card, event, cards_data[playable[0][selected]].id) ){
-							play_card_in_grave_for_free_and_exile_it(player, player, playable[1][selected]);
-							pc--;
-							cont = pc > 0 ? 1 : 0;
-						}
-					}
-					else{
-						cont = 0;
-					}
-				}
-		}
+		toshiro_cast_instants(player, event, amount);
 	}
 
 	return bushido(player, card, event, 1);

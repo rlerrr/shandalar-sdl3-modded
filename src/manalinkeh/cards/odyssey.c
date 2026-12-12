@@ -2248,7 +2248,7 @@ int card_cultural_exchanges(int player, int card, event_t event){
 			}
 			APNAP(p,{
 						int c;
-						for( c=active_cards_count[p]-1; c > -1; c++ ){
+						for( c=active_cards_count[p]-1; c > -1; c-- ){
 							if( in_play(p, c) && marked[p][c] ){
 								remove_state(p, c, STATE_TARGETTED);
 								gain_control_permanently(1-p, p, c);
@@ -3569,15 +3569,16 @@ int card_holistic_wisdom(int player, int card, event_t event){
 				return 0;
 			}
 			int hand_value = get_base_value(player, selected);
-			int grave_value = get_base_value(-1, get_grave(player)[sel2]);
+			int grave_value = get_base_value(-1, sel2);
 			ai_modifier += ((grave_value - hand_value) * 2);
+			get_card_instance(player, card)->targets[1].card = get_type(player, selected);
 			rfg_card_in_hand(player, selected);
 		}
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int selected = validate_target_from_grave_source(player, card, player, 0);
-		if( selected != -1  ){
+		if( selected != -1 && (cards_data[get_grave(player)[selected]].type & get_card_instance(player, card)->targets[1].card & TYPE_NONEFFECT) ){
 			add_card_to_hand(player, get_grave(player)[selected]);
 			remove_card_from_grave(player, selected);
 		}

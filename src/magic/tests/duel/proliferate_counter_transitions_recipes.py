@@ -95,7 +95,6 @@ class Board(ReceiptBoard):
   for r in selected:
    if isinstance(r,int):self.emit('choose_player',player=0,value=r)
    else:self.emit('choose_target',ref=r,player=0)
-   self.emit('choose_dialog',player=0,value=0)
   if leave:self.emit('choose_done_target',player=0)
  def increment(self,selected):
   for r in selected:

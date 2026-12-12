@@ -591,7 +591,12 @@ int card_doublecast(int player, int card, event_t event){
 		return 0;
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		create_legacy_effect(player, card, &doublecast_legacy);
+		int legacy = create_legacy_effect(player, card, &doublecast_legacy);
+		// A copy may resolve during cast-trigger dispatch. Its new effect
+		// starts with the next spell, not another pass over the current cast.
+		if( legacy >= 0 && g_nested_trigger_depth > 0 ){
+			add_state(player, legacy, STATE_PROCESSING);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 

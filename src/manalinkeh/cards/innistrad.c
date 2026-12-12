@@ -6867,12 +6867,12 @@ int card_trepanation_blade(int player, int card, event_t event)
 
 	if( is_equipping(player, card) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		store_attackers(player, card, event, 0, instance->damage_target_player, instance->damage_target_card, NULL);
+		store_attackers(player, card, event, DAT_TRACK, instance->damage_target_player, instance->damage_target_card, NULL);
 		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);
 		if ( event == EVENT_DAT_ABILITY )
 		{
 			int pump = 0;
-			int *deck = deck_ptr[1-player];
+			int *deck = deck_ptr[1-current_turn];
 			while (deck[pump] != -1 && !is_what(-1, deck[pump], TYPE_LAND)){
 				pump++;
 			}
@@ -6884,7 +6884,7 @@ int card_trepanation_blade(int player, int card, event_t event)
 				if (in_play(current_turn, BYTE0(instance->targets[2].player))){
 					pump_until_eot(player, card, current_turn, BYTE0(instance->targets[2].player), pump, 0);
 				}
-				mill(1-player, pump);
+				mill(1-current_turn, pump);
 			}
 		}
 	}

@@ -2703,6 +2703,7 @@ static int burn_away_legacy(int player, int card, event_t event){
 
 		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(p, c) && !check_for_death_trigger_removal(p, c) ){
 			if( is_this_dying(p, c) ){
+				instance->targets[0].player = p;
 				instance->damage_target_player = instance->damage_target_card = -1;
 				instance->targets[11].player = 66;
 			}
@@ -2711,8 +2712,7 @@ static int burn_away_legacy(int player, int card, event_t event){
 
 	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){  // Not a permanent, so don't honor Teysa Karlov
 		card_instance_t *instance = get_card_instance(player, card);
-		get_card_instance(instance->damage_target_player, instance->damage_target_card)->kill_code = KILL_EXILE;
-		rfg_whole_graveyard(instance->damage_target_player);
+		rfg_whole_graveyard(instance->targets[0].player);
 	}
 	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);

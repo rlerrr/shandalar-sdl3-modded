@@ -100,7 +100,8 @@ void copy_token_definition(int player, int card, token_generation_t *token, int 
 
 int copy_token_characteristics_for_clone(int player, int card, int t_player, int t_card)
 {
-  int csvid = get_id(t_player, t_card);
+  // A death trigger may copy a creature after its live card id has been cleared.
+  int csvid = get_backup_id(t_player, t_card);
 
   if (cards_ptr[csvid]->card_type == 8)	// A token defined in manalink.csv
 	{

@@ -778,7 +778,7 @@ int card_call_to_the_kindred(int player, int card, event_t event){
 		upkeep_trigger_ability_mode(player, card, event, player, RESOLVE_TRIGGER_AI(player));
 
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-			card_instance_t *target = get_card_instance( instance->damage_target_player, instance->damage_target_card);
+			int host_player = instance->damage_target_player, host_card = instance->damage_target_card;
 
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
@@ -796,7 +796,7 @@ int card_call_to_the_kindred(int player, int card, event_t event){
 				int par = 0;
 				for(i=0; i<to_look; i++){
 					if( is_what(-1, deck_ptr[player][i], TYPE_CREATURE) &&
-						shares_creature_subtype(-1, deck_ptr[player][i], -1, target->internal_card_id) )
+						shares_creature_subtype_by_iid(host_player, host_card, player, deck_ptr[player][i]) )
 					{
 						if( get_cmc_by_id(cards_data[deck_ptr[player][i]].id) > par ){
 							par = get_cmc_by_id(cards_data[deck_ptr[player][i]].id);
@@ -805,7 +805,7 @@ int card_call_to_the_kindred(int player, int card, event_t event){
 					}
 				}
 			}
-			if( selected != -1 && shares_creature_subtype(-1, deck_ptr[player][selected], -1, target->internal_card_id) ){
+			if( selected >= 0 && shares_creature_subtype_by_iid(host_player, host_card, player, deck_ptr[player][selected]) ){
 				int card_added = add_card_to_hand(player, deck_ptr[player][selected]);
 				remove_card_from_deck(player, selected);
 				set_special_flags(player, card_added, SF_PLAYED_FROM_DECK);	

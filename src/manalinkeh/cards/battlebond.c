@@ -260,7 +260,12 @@ int card_bonus_round(int player, int card, event_t event){
 	if( !IS_GS_EVENT(player, card, event) )
 		return 0;
 	if( event == EVENT_RESOLVE_SPELL ){
-		create_legacy_effect(player, card, &bonus_round_legacy);
+		int legacy = create_legacy_effect(player, card, &bonus_round_legacy);
+		// A copy may resolve during cast-trigger dispatch. Its new effect
+		// starts with the next spell, not another pass over the current cast.
+		if( legacy >= 0 && g_nested_trigger_depth > 0 ){
+			add_state(player, legacy, STATE_PROCESSING);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return basic_spell(player, card, event);

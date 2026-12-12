@@ -394,7 +394,7 @@ int card_red_suns_zenith(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			int dc = damage_target0(player, card, instance->info_slot);
-			if( instance->targets[0].card > -1 && is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE) ){
+			if( dc >= 0 && instance->targets[0].card > -1 && is_what(instance->targets[0].player, instance->targets[0].card, TYPE_CREATURE) ){
 				get_card_instance(player, dc)->targets[3].card |= DMG_EXILE_IF_LETHALLY_DAMAGED_THIS_WAY;
 			}
 			if( !is_token(player, card) ){

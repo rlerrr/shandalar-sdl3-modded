@@ -168,9 +168,33 @@ void proliferate_manual_single_permanent_or_player(int player, int card, int p, 
 	}
 }
 
+// Proliferate adds one counter of every kind already present. The single-kind
+// helpers above are also used by cards that explicitly choose just one kind.
+static void proliferate_selected(int player, int card, int p, int c){
+	if( c == -1 ){
+		for( int type = 0; type <= PCOUNTER_MAX_PCOUNTERS; ++type ){
+			if( count_player_counters(p, type) > 0 ){
+				add_player_counters(p, type, 1);
+			}
+		}
+	} else {
+		// Snapshot the kinds before any counter placement or replacement effects.
+		counter_t kinds[9]; // special, four visible, +1/+1, -1/-1, two hidden
+		int n = 0;
+		for( int type = 0; type < COUNTER_invalid; ++type ){
+			if( count_counters(p, c, type) > 0 ){
+				kinds[n++] = type;
+			}
+		}
+		for( int i = 0; i < n; ++i ){
+			add_counter(player, card, p, c, kinds[i]);
+		}
+	}
+}
+
 void proliferate(int player, int card)
 {
-	// You choose any number of permanents and/or players with counters on them, then give each another counter of a kind already there.
+	// You choose any number of permanents and/or players with counters on them, then give each another counter of each kind already there.
 
 	enum{
 		CHOICE_AUTO = 1,
@@ -187,11 +211,15 @@ void proliferate(int player, int card)
 	if( choice == CHOICE_AUTO )
 	{
 		APNAP(p,{
-					proliferate_auto_single_permanent_or_player(player, card, p, -1);
+					if( p == player ? ENERGY_COUNTERS(p) || EXPERIENCE_COUNTERS(p) : POISON_COUNTERS(p) ){
+						proliferate_selected(player, card, p, -1);
+					}
 					int c;
 					for(c=active_cards_count[p]-1; c>-1; c--){
 						if (in_play(p, c) && is_what(p, c, TYPE_PERMANENT) && count_counters(p, c, -1) > 0 ){
-							proliferate_auto_single_permanent_or_player(player, card, p, c);
+							if( choose_existing_counter_type(player, player, card, p, c, CECT_AI_CAN_CANCEL | CECT_AI_NO_DIALOG, -1, -1) != COUNTER_invalid ){
+								proliferate_selected(player, card, p, c);
+							}
 						}
 					}
 				};
@@ -229,11 +257,12 @@ void proliferate(int player, int card)
 
 			if (tgt.card != -1)
 			{
-				proliferate_manual_single_permanent_or_player(player, card, tgt.player, tgt.card, 1);
+				state_untargettable(tgt.player, tgt.card, 1);
+				proliferate_selected(player, card, tgt.player, tgt.card);
 			}
 			else{
 				if( chosen_players[tgt.player] != 1 ){
-					proliferate_manual_single_permanent_or_player(player, card, tgt.player, tgt.card, 0);
+					proliferate_selected(player, card, tgt.player, tgt.card);
 					chosen_players[tgt.player] = 1;
 					if( chosen_players[1 - tgt.player] || ! count_player_counters(1 - tgt.player, PCOUNTER_invalid) ){
 						td.zone = TARGET_ZONE_IN_PLAY;	// no more targettable chosen_players

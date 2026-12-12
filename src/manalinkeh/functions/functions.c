@@ -6021,7 +6021,7 @@ int resolve_damage_trigger(int player, int card, event_t event, ddbm_flags_t mod
 				if( !(mode & DDBM_REPORT_DAMAGE_DEALT) ){
 					instance->targets[16].player = 0;
 				}
-				if( get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD ){	//kill backup cards ( see damage_dealt_by_me_arbitrary() )
+				if( card >= 0 && (get_card_instance(player, card)->token_status & STATUS_TRIGGER_CARD) ){	//kill backup cards ( see damage_dealt_by_me_arbitrary() )
 					destroy_attached_auras_and_obliterate_card(player, card);
 					obliterate_card(player, card);
 				}
