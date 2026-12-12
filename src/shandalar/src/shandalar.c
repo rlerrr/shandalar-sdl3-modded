@@ -9,6 +9,7 @@
 #include <setjmp.h>
 #include <time.h>
 #include <errno.h>
+#include <math.h>
 
 #include "platform/legacy_io.h"
 #include "defs.h"
@@ -34,10 +35,79 @@
 #include <emscripten.h>
 #endif
 
+#define OVERWORLD_LOGIC_INTERVAL_NS (60ULL * 1000000ULL)
+#define WORLD_SETTINGS_REGISTRY_PATH \
+  "Software\\MicroProse\\Magic: The Gathering\\WorldSettings"
+
+// This may seem low but it's higher than original (16.67), and much higher when movement speed drops
+#define DEFAULT_OVERWORLD_TARGET_FPS 20.0
+
+double g_overworld_target_fps = DEFAULT_OVERWORLD_TARGET_FPS;
+
 #ifdef MODERN_FIXES
 #endif
 
 DIBSurface *GetPrimaryPage(int unused);
+
+static void LoadOverworldTargetFpsFromRegistry(void)
+{
+  static const char default_value[] = "20";
+  BYTE value[64];
+  DWORD type;
+  DWORD value_size;
+  HKEY settings_key;
+  char *parse_end;
+  double parsed_value;
+  int value_is_valid;
+
+  g_overworld_target_fps = DEFAULT_OVERWORLD_TARGET_FPS;
+  if (RegCreateKeyExA(HKEY_CURRENT_USER, WORLD_SETTINGS_REGISTRY_PATH, 0, NULL, 0,
+                      KEY_ALL_ACCESS, NULL, &settings_key, NULL) != ERROR_SUCCESS)
+  {
+    return;
+  }
+
+  type = 0;
+  memset(value, 0, sizeof(value));
+  value_size = sizeof(value) - 1;
+  value_is_valid = 0;
+  if ((RegQueryValueExA(settings_key, "TargetFPS", NULL, &type, value, &value_size) == ERROR_SUCCESS) &&
+      (type == REG_SZ) && (value_size > 1) && (value_size <= sizeof(value)))
+  {
+    value[sizeof(value) - 1] = '\0';
+    errno = 0;
+    parse_end = NULL;
+    parsed_value = strtod((const char *)value, &parse_end);
+    while ((parse_end != NULL) && isspace((unsigned char)*parse_end))
+    {
+      parse_end++;
+    }
+    if ((errno != ERANGE) && (parse_end != (char *)value) && (parse_end != NULL) &&
+        (*parse_end == '\0') && isfinite(parsed_value) &&
+        (parsed_value >= 1.0) && (parsed_value <= 1000.0))
+    {
+      g_overworld_target_fps = parsed_value;
+      value_is_valid = 1;
+    }
+  }
+
+  if (!value_is_valid)
+  {
+    RegSetValueExA(settings_key, "TargetFPS", 0, REG_SZ,
+                   (const BYTE *)default_value, sizeof(default_value));
+  }
+  RegCloseKey(settings_key);
+}
+
+static uint64_t GetOverworldFrameIntervalNs(void)
+{
+  double target_fps = g_overworld_target_fps;
+  if (target_fps <= 0.0)
+  {
+    target_fps = 30.0;
+  }
+  return (uint64_t)(1000000000.0 / target_fps);
+}
 
 
 // GLOBAL: SHANDALAR 0x007483f8
@@ -448,7 +518,6 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color);
 // FUNCTION: SHANDALAR 0x0055db50
 int RunAdventureSession(void)
 {
-  Uint32 last_tick;
   int temp_value;
   int initialized_world;
   unsigned int tile_mask;
@@ -457,7 +526,6 @@ int RunAdventureSession(void)
   int loop_index;
   int proceed_to_main_loop;
   int pending_ui_action_queued;
-  int mouse_snapshot_updated;
 
   initialized_world = 0;
   proceed_to_main_loop = 0;
@@ -537,9 +605,12 @@ opening_menu:
       {
         g_world_player_x = internal_rand(0x40) * 0x20 + 0x10;
         g_world_player_y = internal_rand(0x40) * 0x20 + 0x10;
-        tile_mask = GetWorldTileMagicMask(GetWorldTileType(g_world_player_x / 0x20, g_world_player_y / 0x20));
+        tile_mask = GetWorldTileMagicMask(GetWorldTileType(AdventureWorldTileFromCoordinate(g_world_player_x),
+                                                          AdventureWorldTileFromCoordinate(g_world_player_y)));
       } while ((g_deck_color_bitmap & tile_mask) == 0);
-    } while ((GetWorldMapPixelFlags(g_world_player_x / 0x20, g_world_player_y / 0x20) & 0x10) != 0);
+    } while ((GetWorldMapPixelFlags(AdventureWorldTileFromCoordinate(g_world_player_x),
+                                    AdventureWorldTileFromCoordinate(g_world_player_y)) &
+              0x10) != 0);
 
     SaveGameToSlot(3);
     break;
@@ -620,47 +691,85 @@ opening_menu:
   }
   else
   {
-    last_tick = 0;
-    do
     {
-      ConsumeUiTickCount();
-      RenderAdventureWorldScene(g_world_player_x, g_world_player_y, g_world_scene_force_redraw);
-      g_world_scene_force_redraw = 0;
+      uint64_t last_frame_ns;
+      uint64_t last_tick_ns;
 
-      while ((int)(SDL_GetTicks() - last_tick) < 0x3c)
+      last_frame_ns = SDL_GetTicksNS();
+      last_tick_ns = last_frame_ns;
+
+      do
       {
+        uint64_t now_ns = SDL_GetTicksNS();
+        uint64_t frame_start_ns = now_ns;
+        uint64_t frame_interval_ns = GetOverworldFrameIntervalNs();
+        double frame_delta_seconds = (double)(now_ns - last_frame_ns) / 1000000000.0;
+        last_frame_ns = now_ns;
+
+        if ((now_ns - last_tick_ns) >= OVERWORLD_LOGIC_INTERVAL_NS)
+        {
+          ConsumeUiTickCount();
+
+          if ((g_mouse_button_down_mask & 2U) != 0)
+          {
+            RunRightClickMenuAndQueueInput();
+          }
+          pending_ui_action_queued = (g_pending_ui_action_code != 0);
+          QueuePendingMenuActionInput();
+
+          UpdateAdventureWorldInputAndLogic();
+          UpdateWorldLairAndMonsterSlots();
+
+          TickWorldMagicSlotTimers();
+          UpdateMenuControlSelection(g_mouse_x_snapshot, g_mouse_y_snapshot, g_mouse_button_down_mask);
+          g_monster_timer = g_monster_timer + 1;
+          if (pending_ui_action_queued)
+          {
+            ClearInputAndWaitForMouseRelease();
+          }
+          ClearQueuedKeyInput();
+
+          // Modal locations and duels can hold this call for a long time.
+          // Restart both clocks when they return so their elapsed time affects
+          // neither world movement nor fixed-cadence logic.
+          if ((SDL_GetTicksNS() - now_ns) >= OVERWORLD_LOGIC_INTERVAL_NS)
+          {
+            now_ns = SDL_GetTicksNS();
+            last_tick_ns = now_ns;
+            last_frame_ns = now_ns;
+          }
+          else
+          {
+            last_tick_ns += OVERWORLD_LOGIC_INTERVAL_NS;
+
+            // Drop stale backlog from a host hitch instead of replaying it as
+            // a burst of overworld movement over subsequent frames.
+            if ((now_ns - last_tick_ns) >= OVERWORLD_LOGIC_INTERVAL_NS)
+            {
+              last_tick_ns = now_ns;
+            }
+          }
+        }
+
+        AdvanceAdventureWorldPlayer(frame_delta_seconds);
+        RenderAdventureWorldScene(g_world_player_x, g_world_player_y, g_world_scene_force_redraw);
+        g_world_scene_force_redraw = 0;
+
+        shandalar_host_pump();
+        setjmp(g_adventure_world_exit_jump_buffer);
+
+        // Keep rendering independently configurable from the 60 ms gameplay
+        // cadence. The target is a double so fractional refresh rates work.
+        while ((SDL_GetTicksNS() - frame_start_ns) < frame_interval_ns)
+        {
 #ifdef __EMSCRIPTEN__
-        emscripten_sleep(0);
+          emscripten_sleep(0);
 #else
-        SDL_Delay(1);
+          SDL_Delay(1);
 #endif
-      }
-      last_tick = SDL_GetTicks();
-
-      if ((g_mouse_button_down_mask & 2U) != 0)
-      {
-        RunRightClickMenuAndQueueInput();
-      }
-      pending_ui_action_queued = (g_pending_ui_action_code != 0);
-      mouse_snapshot_updated = QueuePendingMenuActionInput();
-
-      UpdateAdventureWorldInputAndMovement();
-      UpdateWorldLairAndMonsterSlots();
-
-      TickWorldMagicSlotTimers();
-      if (mouse_snapshot_updated == 0)
-      {
-        UpdateMouseSnapshot();
-      }
-      UpdateMenuControlSelection(g_mouse_x_snapshot, g_mouse_y_snapshot, g_mouse_button_down_mask);
-      g_monster_timer = g_monster_timer + 1;
-      if (pending_ui_action_queued)
-      {
-        ClearInputAndWaitForMouseRelease();
-      }
-      ClearQueuedKeyInput();
-      setjmp(g_adventure_world_exit_jump_buffer);
-    } while (g_adventure_world_exit_requested == 0);
+        }
+      } while (g_adventure_world_exit_requested == 0);
+    }
   }
 
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
@@ -957,8 +1066,8 @@ void RunDebugEncounterCreatureMenu(void)
   }
 
   g_lair_or_monster_slots[slot_index].entry_type = (ShandalarEntryType)creature_index;
-  g_lair_or_monster_slots[slot_index].world_x = g_world_player_x;
-  g_lair_or_monster_slots[slot_index].world_y = g_world_player_y;
+  g_lair_or_monster_slots[slot_index].world_x = QuantizeAdventureWorldCoordinate(g_world_player_x);
+  g_lair_or_monster_slots[slot_index].world_y = QuantizeAdventureWorldCoordinate(g_world_player_y);
   g_lair_or_monster_slots[slot_index].color = monster_color;
 
   RunWorldLairMonsterEncounter(slot_index, monster_color);
@@ -1204,6 +1313,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance, PSTR cmdLine, in
   srand(GetTickCount());
   set_global_base_directory(global_base_directory);
   _chdir(global_base_directory);
+  LoadOverworldTargetFpsFromRegistry();
 
   if (LoadAdvStringsFile("AdvStrings.txt") == 0)
   {
