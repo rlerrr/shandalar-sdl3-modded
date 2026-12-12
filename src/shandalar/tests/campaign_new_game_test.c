@@ -154,6 +154,10 @@ static void check_full_campaign_availability(const char *fixture_directory, cons
   fclose(fixture);
   shandalar_card_pool_initialize(fixture_directory);
   check(shandalar_card_pool_ready(), "Load default campaign pool");
+  check(CampaignCardForSale(test_iid("Stalking Stones")),
+        "The printed Stalking Stones remains collectible");
+  check(!CampaignCardForSale(test_iid("Stalking Stones Animated")),
+        "Starter decks must exclude animated forms");
   const char *enabled[] = {"Bastion Mastodon", "Blooming Marsh", "Aegis Automaton",
                           "Battlefield Scavenger", "Cowl Prowler", "Grizzly Bears"};
   for (unsigned int i = 0; i < sizeof(enabled) / sizeof(enabled[0]); ++i)

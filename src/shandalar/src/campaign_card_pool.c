@@ -44,9 +44,10 @@ void shandalar_card_pool_initialize(const char *directory)
           (global_cards_data[iid].code_pointer != card_dummy || CardDatabaseCardWasCoded(csvid)) &&
           raw->card_type > CP_TYPE_NONE && raw->card_type != CP_TYPE_TOKEN &&
           raw->card_type <= CP_TYPE_PLANESWALKER &&
-          /* Modern Cards.dat marks back faces with expansion 0x1000. Its flags
-           * field contains format legality, including banned-in-Vintage bit 2. */
-          raw->expansion != 0x1000 && global_cards_data[iid].cc[2] != 3;
+          /* Cards.dat uses zero for in-game forms such as Stalking Stones
+           * Animated and 0x1000 for back faces. Both can have real handlers. */
+          raw->expansion != 0 && raw->expansion != 0x1000 &&
+          global_cards_data[iid].cc[2] != 3;
       cards[iid].basic_land = iid < 5;
     }
   }

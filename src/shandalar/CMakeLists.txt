@@ -357,7 +357,10 @@ if(SHANDALAR_BUILD_TESTS AND WIN32)
   add_test(NAME coded_card_mask_test COMMAND campaign_new_game_test --coded-mask-only)
   if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/concise.csv")
     add_test(NAME campaign_new_game_test COMMAND campaign_new_game_test "${SHANDALAR_MODDED_ASSET_DIR}")
-    set_tests_properties(campaign_new_game_test PROPERTIES TIMEOUT 20)
+    add_test(NAME campaign_availability_test COMMAND campaign_new_game_test --availability-only "${SHANDALAR_MODDED_ASSET_DIR}")
+    # Both modes write the same temporary Shandalar.ini fixture.
+    set_tests_properties(campaign_new_game_test campaign_availability_test PROPERTIES
+                         TIMEOUT 20 RESOURCE_LOCK campaign_card_pool_fixture)
   endif()
   set(mok_test_engine_source "${CMAKE_CURRENT_BINARY_DIR}/generated/mok_test_engine.c")
   add_custom_command(OUTPUT "${mok_test_engine_source}"
