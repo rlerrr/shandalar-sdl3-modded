@@ -98,7 +98,7 @@ class FullRemovalSearchGuards(unittest.TestCase):
    b=matrix(c,'replay',0);ops=[s[0] for s in b.steps];self.assertIn('capture',ops);self.assertIn('restore',ops);self.assertEqual(ops.count('cast'),2);self.assertEqual(ops[-1],'assert_recorded_state')
 
 class MeasuredExtraMenuGuard(unittest.TestCase):
- def test_actual_wave_artifact_only_human_menu_acknowledged_by_pass(self):
-  self.assertEqual([s[5] for s in matrix(m.WAVE,'artifact_only',0).steps if s[0]=='choose_dialog'],[1])
-  self.assertFalse(any(s[0] in ('choose_dialog','choose_zone_card') for s in matrix(m.WAVE,'artifact_only',1).steps))
+ def test_wave_artifact_only_offers_no_land_search(self):
+  for p in (0,1):
+   self.assertFalse(any(s[0] in ('choose_dialog','choose_zone_card') for s in matrix(m.WAVE,'artifact_only',p).steps))
   for p in (0,1):self.assertEqual(matrix(m.WAVE,'artifact_only',p).shuffles,[0,0])

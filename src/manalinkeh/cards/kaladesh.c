@@ -7899,11 +7899,20 @@ int card_verdant_crescendo(int player, int card, event_t event){
 	*/
 
 	if(event == EVENT_RESOLVE_SPELL ){
-		tutor_basic_land(player, 1, 1);
-
 		test_definition_t test;
+		new_default_test_definition(&test, TYPE_LAND, "Choose a basic land card.");
+		test.subtype = SUBTYPE_BASIC;
+		test.no_shuffle = 1;
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_MAX_VALUE, &test);
+
 		new_default_test_definition(&test, TYPE_ANY, "Select a card named Nissa, Nature's Artisan");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
+		test.id = CARD_ID_NISSA_NATURES_ARTISAN;
+		test.no_shuffle = 1;
+		if( !new_special_count_grave(player, &test) ||
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_HAND, 0, AI_FIRST_FOUND, &test) < 0 ){
+			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
+		}
+		shuffle(player);
 
 		kill_card(player, card, KILL_DESTROY);
 	}

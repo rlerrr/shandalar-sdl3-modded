@@ -2388,10 +2388,10 @@ int card_wave_of_vitriol(int player, int card, event_t event){
 					int c;
 					for(c=150; c > -1; c--){
 						if( marked[p][c] ){
-							if( is_what(p, marked[p][c], TYPE_LAND) ){
+							if( is_what(p, c, TYPE_LAND) ){
 								land_sacrificed[p]++;
 							}
-							kill_card(p, marked[p][c], KILL_SACRIFICE);
+							kill_card(p, c, KILL_SACRIFICE);
 						}
 					}
 				}
@@ -2404,8 +2404,7 @@ int card_wave_of_vitriol(int player, int card, event_t event){
 							new_default_test_definition(&this_test, TYPE_LAND, "Select a basic land card.");
 							this_test.subtype = SUBTYPE_BASIC;
 							this_test.qty = land_sacrificed[p];
-							new_global_tutor(p, p, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_FIRST_FOUND, &this_test);
-							shuffle(p);
+							new_global_tutor(p, p, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_FIRST_FOUND, &this_test);
 						}
 					}
 				};
@@ -2413,7 +2412,7 @@ int card_wave_of_vitriol(int player, int card, event_t event){
 		kill_card(player, card, KILL_DESTROY);
 	}
 
-	return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
+	return generic_spell(player, card, event, 0, NULL, NULL, 0, NULL);
 }
 
 int card_wolfcallers_howl(int player, int card, event_t event){

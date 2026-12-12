@@ -525,7 +525,9 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
     }
     else if (mode & GA_GRAVE_ABILITY_MASK)
     {
-      int fake = add_card_to_hand(player, graveyard[selected]);
+      // Payment can exile the source itself (Salvage Titan).
+      int source_iid = graveyard[selected];
+      int fake = add_card_to_hand(player, source_iid);
       if (fake < 0)
         goto activate_failed;
       add_state(player, fake, STATE_INVISIBLE);
@@ -556,7 +558,7 @@ int zone_actions(int player, int card, event_t event, int zone, int selected_ind
       else
       {
         instance->targets[2].player = mode;
-        instance->targets[2].card = graveyard[selected];
+        instance->targets[2].card = source_iid;
         if ((mode & GA_SCAVENGE) == GA_SCAVENGE)
         {
           card_instance_t *activation = get_card_instance(player, fake);

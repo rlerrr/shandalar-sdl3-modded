@@ -3946,7 +3946,7 @@ int card_golem_foundry(int player, int card, event_t event){
 	 * Whenever you cast an artifact spell, you may put a charge counter on ~.
 	 * Remove three charge counters from ~: Put a 3/3 colorless Golem artifact creature token onto the battlefield. */
 
-	sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ARTIFACT, NULL, player, card);	
+	sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), TYPE_ARTIFACT, NULL, player, card);
 
 	if( event == EVENT_SP_ABILITY )
 		add_counter(player, card, player, card, COUNTER_CHARGE);
@@ -6196,7 +6196,8 @@ int card_tunnel_ignus(int player, int card, event_t event){
 	etb_ability_global(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_LAND, NULL, player, card);
 
 	if( event == EVENT_ETB_ABILITY ){
-		if( get_trap_condition(1-player, TRAP_LANDS_PLAYED) > 1 ){
+		// The rules engine records this land at the end of the entry trigger.
+		if( get_trap_condition(1-player, TRAP_LANDS_PLAYED) > 0 ){
 			damage_player(1-player, 3, player, card);
 		}
 	}

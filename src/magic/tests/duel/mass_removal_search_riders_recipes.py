@@ -174,9 +174,7 @@ class MatrixBoard(_ControlBoard):
   c,k=self.csvid,self.mode
   if c in (ASHES,WAVE):
    if k=='only_basics':return
-   if k=='artifact_only':
-    if c==WAVE and self.owner==0:self.emit('choose_dialog',player=0,value=1)
-    return
+   if k=='artifact_only':return
    self.emit('choose_dialog',player=0,value=1 if k=='decline' else 0)
    if k=='decline':return
   if c==SETTLE and k=='no_attackers':return

@@ -31,6 +31,7 @@
         "blink_source_0",
         "nonmatching_entry_0",
         "source_destroyed_0",
+        "empty_library_0",
         "search_1",
         "payment_1",
         "insufficient_mana_1",
@@ -53,7 +54,9 @@
         "bounce_recast_1",
         "blink_source_1",
         "nonmatching_entry_1",
-        "source_destroyed_1"
+        "source_destroyed_1",
+        "empty_library_1",
+        "whole_decline_0"
       ],
       "params": {
         "schema": 1,
@@ -76,11 +79,11 @@
           ]
         },
         "presentation": {
-          "human_optional_trigger": false,
+          "human_optional_trigger": true,
           "sequential_single_search": true
         }
       }
     }
   ],
-  "recipe_coverage": "Whole-Oracle actual Creature entry multi-tutor; exact name/type/mana-value predicate, up-to/any-number quantity and hidden-zone fail-to-find, owned hand destination, complete card/zone conservation and one shuffle per accepted search. Real optional-trigger whole decline where offered, actual costs/countering/reentry and snapshots, both controllers. Extra full printed clauses and unoffered Grozoth whole-action/empty-library intent are explicit gaps; pending controls are unexecuted/noncoverage."
+  "recipe_coverage": "Whole-Oracle actual Creature entry multi-tutor; exact name/type/mana-value predicate, up-to/any-number quantity and hidden-zone fail-to-find, owned hand destination, complete card/zone conservation and one shuffle per accepted search. Real optional-trigger whole decline where offered, actual costs/countering/reentry and snapshots, both controllers. Extra full printed clauses and AI whole-search decline are explicit gaps; pending controls are unexecuted/noncoverage."
 }

@@ -2416,16 +2416,8 @@ int card_grave_strenght(int player, int card, event_t event){
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			int *deck = deck_ptr[player];
-			int amount = 0;
-			int milled = 0;
-			while( deck[0] != -1 && milled < 3 ){
-					if( is_what(-1, deck[milled], TYPE_CREATURE) ){
-						amount++;
-					}
-					milled++;
-			}
-			mill(player, milled);
+			mill(player, 3);
+			int amount = count_graveyard_by_type(player, TYPE_CREATURE);
 			add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, amount);
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -4318,7 +4310,7 @@ int card_wildcall(int player, int card, event_t event){
 	if(event == EVENT_RESOLVE_SPELL ){
 		int result = manifest(player, card);
 		if( result > -1 ){
-			add_1_1_counters(player, card, player, card, get_card_instance(player, card)->info_slot);
+			add_1_1_counters(player, card, player, result, get_card_instance(player, card)->info_slot);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

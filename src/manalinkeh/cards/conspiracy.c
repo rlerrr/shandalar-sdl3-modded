@@ -1705,7 +1705,7 @@ int card_mana_geyser(int player, int card, event_t event){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_LAND);
 		this_test.state = STATE_TAPPED;
-		produce_mana(player, COLOR_RED, check_battlefield_for_special_card(player, card, ANYBODY, CBFSC_GET_COUNT, &this_test));
+		produce_mana(player, COLOR_RED, check_battlefield_for_special_card(player, card, 1-player, CBFSC_GET_COUNT, &this_test));
 		kill_card(player, card, KILL_DESTROY);
 	}
 

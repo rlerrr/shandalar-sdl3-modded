@@ -25,7 +25,7 @@ class EntryTutorTest(unittest.TestCase):
         d=self.declaration(name);p=tutor.spec(d,self.oracle[name]);d['variants']=[f'{mode}_{owner}']
         return tutor.expand(name,self.rows[name]['csvid'],d,p,d['variants'],self.rows,self.oracle)[0]
 
-    def test_all_six_expand_291_valid_whole_oracle_cases(self):
+    def test_all_six_expand_294_valid_whole_oracle_cases(self):
         total=0
         for name in tutor.pins()['sources']:
             d=self.declaration(name);p=tutor.spec(d,self.oracle[name]);d['variants']=tutor.variants(p)
@@ -37,7 +37,7 @@ class EntryTutorTest(unittest.TestCase):
                 for s in c['steps']:
                     self.assertIn(s['op'],OPS)
                     if 'property' in s:self.assertIn(s['property'],PROPERTIES)
-        self.assertEqual(total,291)
+        self.assertEqual(total,294)
 
     def test_full_identity_type_cost_and_unmodeled_clauses_are_pinned(self):
         for name in tutor.pins()['sources']:
@@ -80,7 +80,7 @@ class EntryTutorTest(unittest.TestCase):
         zone=next(i for i,x in enumerate(s) if x['op']=='choose_zone_card');resolve=next(i for i,x in enumerate(s) if x['op']=='resolve')
         self.assertLess(cast,trigger);self.assertLess(trigger,zone);self.assertLess(zone,resolve)
         self.assertFalse(any(x['op']=='choose_trigger' for x in self.case('Howling Wolf',owner=1)['steps']))
-        self.assertFalse(any(x['op']=='choose_trigger' for x in self.case('Grozoth')['steps']))
+        self.assertTrue(any(x['op']=='choose_trigger' for x in self.case('Grozoth')['steps']))
 
     def test_whole_decline_zero_shuffle_is_not_accepted_hidden_fail_one_shuffle(self):
         declined=self.case('Howling Wolf','whole_decline')['steps'];accepted=self.case('Howling Wolf','accepted_zero')['steps']
@@ -106,10 +106,10 @@ class EntryTutorTest(unittest.TestCase):
             self.assertFalse(any(x['op'] in ('choose_zone_card','choose_optional_zone') for x in s))
             self.assertIn(dict(op='assert_shuffle_count',player=owner,value=1),s)
         modes=tutor.variants(self.parameters('Grozoth'))
-        self.assertFalse(any('whole_decline' in x or 'empty_library' in x for x in modes))
-        pending=tutor.pins()['pending_controls'];self.assertEqual(len(pending),4)
+        self.assertTrue({'whole_decline_0','empty_library_0','empty_library_1'} <= set(modes))
+        pending=tutor.pins()['pending_controls'];self.assertEqual(len(pending),1)
         self.assertEqual({p['status'] for p in pending},{'unexecuted_noncoverage'})
-        self.assertEqual({p['expected']['own_shuffle_count'] for p in pending},{0,1})
+        self.assertEqual({p['expected']['own_shuffle_count'] for p in pending},{0})
         for p in pending:self.assertEqual(p['oracle'],self.oracle['Grozoth'])
 
     def test_search_observer_checks_full_offered_oracle_predicate_without_forcing(self):

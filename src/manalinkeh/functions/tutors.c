@@ -1559,27 +1559,30 @@ int new_global_tutor(int player, int targ_player, int search_location, int desti
 					case TUTOR_PLAY_TAPPED:
 					case TUTOR_PLAY_ATTACKING:
 					{
-						card_added = new_search_location == TUTOR_FROM_HAND ? tutored[q] : add_card_to_hand(targ_player, tutored[q]);
-						card_instance_t *instance = get_card_instance(targ_player, card_added);
+						// Cards entering from a library, graveyard or exile must see
+						// their new controller before any entry abilities trigger.
+						int controller = new_search_location == TUTOR_FROM_HAND ? targ_player : player;
+						card_added = new_search_location == TUTOR_FROM_HAND ? tutored[q] : add_card_to_hand(controller, tutored[q]);
+						card_instance_t *instance = get_card_instance(controller, card_added);
 						if( player != targ_player ){
 							if( player == HUMAN ){
-								add_state(targ_player, card_added, STATE_OWNED_BY_OPPONENT);
+								add_state(controller, card_added, STATE_OWNED_BY_OPPONENT);
 							}
 							else{
-								remove_state(targ_player, card_added, STATE_OWNED_BY_OPPONENT);
+								remove_state(controller, card_added, STATE_OWNED_BY_OPPONENT);
 							}
 						}
 						if( destination == TUTOR_PLAY_TAPPED || destination == TUTOR_PLAY_ATTACKING ){
 							instance->state |= STATE_TAPPED;
 						}
 						if( new_search_location == TUTOR_FROM_GRAVE ){
-							set_special_flags3(targ_player, card_added, SF3_REANIMATED);
+							set_special_flags3(controller, card_added, SF3_REANIMATED);
 						}
 						if( new_search_location == TUTOR_FROM_DECK ){
-							set_special_flags(targ_player, card_added, SF_PLAYED_FROM_DECK);
+							set_special_flags(controller, card_added, SF_PLAYED_FROM_DECK);
 						}
-						put_into_play(targ_player, card_added);
-						if( player != targ_player ){
+						put_into_play(controller, card_added);
+						if( player != controller ){
 							int temp_ca = gain_control_impl(targ_player, card_added);
 							card_added = temp_ca;
 							instance = get_card_instance(player, card_added);

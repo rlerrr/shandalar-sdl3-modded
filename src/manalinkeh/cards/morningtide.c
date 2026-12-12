@@ -2154,7 +2154,7 @@ int card_orchard_warden(int player, int card, event_t event){
 		test.subtype = SUBTYPE_TREEFOLK;
 		test.not_me = 1;
 
-		etb_ability_global(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);
+		etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), 0, &test, player, card);
 	}
 
 	if( event == EVENT_ETB_ABILITY ){

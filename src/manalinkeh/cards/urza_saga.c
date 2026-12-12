@@ -5935,7 +5935,7 @@ int card_wildfire(int player, int card, event_t event){
 				};
 		);
 		new_damage_all(player, card, 2, 4, NDA_ALL_CREATURES, NULL);
-		kill_card(player, card, KILL_EXILE);
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return basic_spell(player, card, event);

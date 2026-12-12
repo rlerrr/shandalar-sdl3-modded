@@ -1020,7 +1020,7 @@ int card_clarion_ultimatum(int player, int card, event_t event){
 		this_test.special_selection_function = &check_clarion_ultimatum_targets;
 		this_test.qty = selected;
 		this_test.value_for_special_selection_function = card;
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_FIRST_FOUND, &this_test);
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY_TAPPED, 0, AI_FIRST_FOUND, &this_test);
 
 		kill_card(player, card, KILL_DESTROY );
 	}
@@ -4250,17 +4250,9 @@ int card_salvage_titan(int player, int card, event_t event){
 	  for (i = 0; i < 3; ++i)
 		rfg_card_from_grave(player, instance->targets[i].player);
 
-	  // If no Salvage Titans left in graveyard, then fizzle; otherwise, obliterate the first one found (it'll be added to player's hand at resolution)
-	  int pos = seek_grave_for_id_to_reanimate(player, card, player, CARD_ID_SALVAGE_TITAN, REANIMATEXTRA_LEAVE_IN_GRAVEYARD);
-	  if (pos == -1)
-		spell_fizzled = 1;
-	  else
-		{
-		  /* Done here instead of activate_cards_in_hand() because it might end up being a different Salvage Titan being raised - if there are two or more in
-		   * his graveyard, it's not reasonable to make the user guess which one will make the effect fizzle */
-		  remove_card_from_grave(player, pos);
-		  return GAPAID_REMAIN_IN_GRAVE;
-		}
+	  // The zone action tracks this exact card through resolution. If it
+	  // was exiled to pay its own cost there is nothing left to return.
+	  return GAPAID_REMOVE;
 	}
 
   return 0;

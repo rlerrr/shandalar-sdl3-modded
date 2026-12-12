@@ -4470,12 +4470,13 @@ static int kry_shield_effect(int player, int card, event_t event){
 
 		card_instance_t *damage = damage_being_prevented(event);
 		if( damage ){
-			if( damage->damage_target_player == p && damage->damage_target_card == c ){
+			if( damage->damage_source_player == p && damage->damage_source_card == c &&
+				(!instance->targets[0].player || (damage->token_status & (STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE))) ){
 				prevent_damage(affected_card_controller, affected_card, -1);
 			}
 		}
 		if( event == EVENT_TOUGHNESS && affect_me(p, c) ){
-			event_result += get_cmc(p, c);
+			event_result += instance->targets[0].card;
 		}
 	}
 
@@ -4484,6 +4485,15 @@ static int kry_shield_effect(int player, int card, event_t event){
 	}
 
 	return 0;
+}
+
+static void prevent_creature_damage_and_boost(int player, int card, target_t target, int combat_only){
+	int legacy = create_targetted_legacy_effect(player, card, &kry_shield_effect, target.player, target.card);
+	if( legacy >= 0 ){
+		card_instance_t* effect = get_card_instance(player, legacy);
+		effect->targets[0].player = combat_only;
+		effect->targets[0].card = get_cmc(target.player, target.card);
+	}
 }
 
 int card_kry_shield(int player, int card, event_t event){
@@ -4506,8 +4516,7 @@ int card_kry_shield(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			create_targetted_legacy_effect(instance->parent_controller, instance->parent_card,
-											&kry_shield_effect, instance->targets[0].player, instance->targets[0].card);
+			prevent_creature_damage_and_boost(instance->parent_controller, instance->parent_card, instance->targets[0], 0);
 		}
 	}
 
@@ -7557,7 +7566,7 @@ int card_subdue(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			create_targetted_legacy_effect(player, card, &kry_shield_effect, instance->targets[0].player, instance->targets[0].card);
+			prevent_creature_damage_and_boost(player, card, instance->targets[0], 1);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

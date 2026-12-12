@@ -2306,7 +2306,7 @@ int card_dryads_caress(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		gain_life(player, count_permanents_by_type(player, TYPE_CREATURE));
+		gain_life(player, count_permanents_by_type(ANYBODY, TYPE_CREATURE));
 		if( get_card_instance( player, card )->targets[1].player == 2 ){
 			test_definition_t test;
 			default_test_definition(&test, TYPE_CREATURE);
@@ -3670,13 +3670,16 @@ int card_grozoth(int player, int card, event_t event){
 		}
 	}
 
-	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_ANY, "Select a card with CMC 9.");
-		while( new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test) > -1 ){
+		test.cmc = 9;
+		test.no_shuffle = 1;
+		while( deck_ptr[player][0] != -1 && new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test) > -1 ){
 		}
+		shuffle(player);
 	}
 
 	return generic_activated_ability(player, card, event, 0, MANACOST_X(4), 0, NULL, NULL);

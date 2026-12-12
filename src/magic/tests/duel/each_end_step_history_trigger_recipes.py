@@ -336,10 +336,8 @@ class HistoryBoard(EndStepBoard):
             if mode == 'token_flight':
                 self.real_next_turn()
                 self.real_next_turn()
-                if self.p['role'] == 'angel':
-                    # Untap leaves the bounded phase at untap. Continue to
-                    # main phase on the already established same active turn.
-                    self.emit('turn', player=self.player, value=0)
+                # Finish untap and continue to first main on this same turn.
+                self.emit('turn', player=self.player, value=0)
                 self.flying_combat(self.created[0])
             elif mode == 'next_turn_reset':
                 self.real_next_turn()

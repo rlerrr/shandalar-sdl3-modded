@@ -2713,6 +2713,11 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_DEATHLESS_KNIGHT ||
 			cards_data[card].id == CARD_ID_LIGHTNING_PHOENIX ||
 			cards_data[card].id == CARD_ID_ROWAN_SCHOLAR_OF_SPARKS ||
+			cards_data[card].id == CARD_ID_REGAL_BLOODLORD ||
+			cards_data[card].id == CARD_ID_RESPLENDENT_ANGEL ||
+			cards_data[card].id == CARD_ID_CRESTED_SUNMARE ||
+			cards_data[card].id == CARD_ID_ARCHFIEND_OF_DESPAIR ||
+			cards_data[card].id == CARD_ID_RIX_MAADI_GUILDMAGE ||
 			cards_data[card].id == CARD_ID_SWEET_GUM_RECLUSE
 		  ){
 			result |= REF_TRAP_CONDITIONS;
@@ -2728,6 +2733,7 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_SIFT_THROUGH_SANDS ||
 			cards_data[card].id == CARD_ID_RASHMI_ETERNITIES_CRAFTER ||
 			cards_data[card].id == CARD_ID_VIAL_SMASHER_THE_FIERCE ||
+			cards_data[card].id == CARD_ID_LAMBHOLT_ELDER ||
 			cards_data[card].id == CARD_ID_VOLCANIC_TORRENT
 			
 		  ){
@@ -3288,13 +3294,17 @@ static void check_trap_conditions(int player, int card, event_t event){
 	}
 #endif
 
+	// Count this land after both players have checked for earlier entries.
+	// The human rules object receives EVENT_END_TRIGGER once per player.
+	if( event == EVENT_END_TRIGGER && trigger_condition == TRIGGER_COMES_INTO_PLAY &&
+		reason_for_trigger_controller == 1-current_turn && is_what(trigger_cause_controller, trigger_cause, TYPE_LAND) ){
+		increase_trap_condition(trigger_cause_controller, TRAP_LANDS_PLAYED, 1);
+	}
+
 	// did an artifact / creature / land come into play?
 	if(event == EVENT_END_TRIGGER && trigger_condition == TRIGGER_COMES_INTO_PLAY && reason_for_trigger_controller == affected_card_controller){
 		if( is_what(trigger_cause_controller, trigger_cause, TYPE_ARTIFACT) ){
 			increase_trap_condition(trigger_cause_controller, TRAP_ARTIFACTS_PLAYED, 1);
-		}
-		if( is_what(trigger_cause_controller, trigger_cause, TYPE_LAND) ){
-			increase_trap_condition(trigger_cause_controller, TRAP_LANDS_PLAYED, 1);
 		}
 		if( is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) ){
 			increase_trap_condition(trigger_cause_controller, TRAP_CREATURES_PLAYED, 1);

@@ -244,7 +244,7 @@
         ]
       },
       "presentation": {
-        "human_optional_trigger": false,
+        "human_optional_trigger": true,
         "sequential_single_search": true
       }
     }
@@ -910,80 +910,6 @@
     {
       "card": "Grozoth",
       "csvid": 7872,
-      "controller": 0,
-      "oracle": {
-        "oracle_id": "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5",
-        "name": "Grozoth",
-        "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.\n{4}: This creature loses defender until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
-        "mana_cost": "{6}{U}{U}{U}",
-        "type_line": "Creature — Leviathan",
-        "power": "9",
-        "toughness": "9",
-        "keywords": [
-          "Defender",
-          "Transmute"
-        ],
-        "colors": [
-          "U"
-        ],
-        "color_identity": [
-          "U"
-        ],
-        "cmc": 9.0,
-        "layout": "normal",
-        "scryfall_uri": "https://scryfall.com/card/rav/53/grozoth?utm_source=api"
-      },
-      "intent": "decline_entire_search",
-      "expected": {
-        "source_in_play": 1,
-        "selected_cards": 0,
-        "own_shuffle_count": 0,
-        "hand_delta_after_cast": 0,
-        "other_player_unchanged": true
-      },
-      "status": "unexecuted_noncoverage",
-      "gap": "Mandatory ETB wrapper offers no distinct optional whole-search action; selector cancellation alone cannot distinguish declining whole action from accepted hidden-zone fail0. Empty library has no selector. Retain exact intent/Oracle expectations pending actual UI receipt; no invented policy override."
-    },
-    {
-      "card": "Grozoth",
-      "csvid": 7872,
-      "controller": 0,
-      "oracle": {
-        "oracle_id": "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5",
-        "name": "Grozoth",
-        "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.\n{4}: This creature loses defender until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
-        "mana_cost": "{6}{U}{U}{U}",
-        "type_line": "Creature — Leviathan",
-        "power": "9",
-        "toughness": "9",
-        "keywords": [
-          "Defender",
-          "Transmute"
-        ],
-        "colors": [
-          "U"
-        ],
-        "color_identity": [
-          "U"
-        ],
-        "cmc": 9.0,
-        "layout": "normal",
-        "scryfall_uri": "https://scryfall.com/card/rav/53/grozoth?utm_source=api"
-      },
-      "intent": "accept_search_empty_library",
-      "expected": {
-        "source_in_play": 1,
-        "selected_cards": 0,
-        "own_shuffle_count": 1,
-        "hand_delta_after_cast": 0,
-        "other_player_unchanged": true
-      },
-      "status": "unexecuted_noncoverage",
-      "gap": "Mandatory ETB wrapper offers no distinct optional whole-search action; selector cancellation alone cannot distinguish declining whole action from accepted hidden-zone fail0. Empty library has no selector. Retain exact intent/Oracle expectations pending actual UI receipt; no invented policy override."
-    },
-    {
-      "card": "Grozoth",
-      "csvid": 7872,
       "controller": 1,
       "oracle": {
         "oracle_id": "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5",
@@ -1016,44 +942,7 @@
         "other_player_unchanged": true
       },
       "status": "unexecuted_noncoverage",
-      "gap": "Mandatory ETB wrapper offers no distinct optional whole-search action; selector cancellation alone cannot distinguish declining whole action from accepted hidden-zone fail0. Empty library has no selector. Retain exact intent/Oracle expectations pending actual UI receipt; no invented policy override."
-    },
-    {
-      "card": "Grozoth",
-      "csvid": 7872,
-      "controller": 1,
-      "oracle": {
-        "oracle_id": "8ecbc87e-a63e-4afc-b5eb-2fc3dcd685f5",
-        "name": "Grozoth",
-        "oracle_text": "Defender (This creature can't attack.)\nWhen this creature enters, you may search your library for any number of cards that have mana value 9, reveal them, put them into your hand, then shuffle.\n{4}: This creature loses defender until end of turn.\nTransmute {1}{U}{U} ({1}{U}{U}, Discard this card: Search your library for a card with the same mana value as this card, reveal it, put it into your hand, then shuffle. Transmute only as a sorcery.)",
-        "mana_cost": "{6}{U}{U}{U}",
-        "type_line": "Creature — Leviathan",
-        "power": "9",
-        "toughness": "9",
-        "keywords": [
-          "Defender",
-          "Transmute"
-        ],
-        "colors": [
-          "U"
-        ],
-        "color_identity": [
-          "U"
-        ],
-        "cmc": 9.0,
-        "layout": "normal",
-        "scryfall_uri": "https://scryfall.com/card/rav/53/grozoth?utm_source=api"
-      },
-      "intent": "accept_search_empty_library",
-      "expected": {
-        "source_in_play": 1,
-        "selected_cards": 0,
-        "own_shuffle_count": 1,
-        "hand_delta_after_cast": 0,
-        "other_player_unchanged": true
-      },
-      "status": "unexecuted_noncoverage",
-      "gap": "Mandatory ETB wrapper offers no distinct optional whole-search action; selector cancellation alone cannot distinguish declining whole action from accepted hidden-zone fail0. Empty library has no selector. Retain exact intent/Oracle expectations pending actual UI receipt; no invented policy override."
+      "gap": "The AI accepts the optional search. Declining it requires a human controller."
     }
   ]
 }

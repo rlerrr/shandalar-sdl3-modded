@@ -969,7 +969,7 @@ int card_corpse_hauler(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability_with_target_in_grave(player, card, event, GAA_SACRIFICE_ME, MANACOST_XB(1, 1), 0, NULL, NULL,
+	return generic_activated_ability_with_target_in_grave(player, card, event, GAA_SACRIFICE_ME, MANACOST_XB(2, 1), 0, NULL, NULL,
 															0, &test, GS_GRAVE_RECYCLER);
 }
 
