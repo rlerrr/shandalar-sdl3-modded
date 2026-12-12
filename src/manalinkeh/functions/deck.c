@@ -1786,19 +1786,19 @@ void rfg_top_n_cards_of_deck(int player, int number){
 		int* rfg = rfg_ptr[player];
 		int* deck = deck_ptr[player];
 		int deck_pos, rfg_pos = 0, any_exiled = 0;
-		for (deck_pos = 0; deck_pos < number && deck[deck_pos] != -1; ++deck_pos){
-			while (rfg[rfg_pos] != -1){
+		for (deck_pos = 0; deck_pos < number && deck[0] != -1; ++deck_pos){
+			while (rfg_pos < 500 && rfg[rfg_pos] != -1){
 				++rfg_pos;
 			}
 			if (rfg_pos >= 500){
 				break;
 			}
-			int iid = rfg[rfg_pos] = deck[deck_pos];
+			int iid = rfg[rfg_pos] = deck[0];
 			any_exiled = 1;
 			obliterate_top_card_of_deck(player);
 			dispatch_event(player, iid, EVENT_CARD_TO_EXILE);
 		}
-	//	obliterate_top_n_cards_of_deck(player, number);
+
 		if (any_exiled){
 			play_sound_effect(WAV_DESTROY);    // The exile sound effect, despite its name
 		}

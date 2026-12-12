@@ -1146,13 +1146,21 @@ int card_simic_fluxmage(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
+	if( event == EVENT_ACTIVATE ){
+		instance->targets[1].card = instance->timestamp;
+	}
+
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) ){
-			add_1_1_counter(player, card, instance->targets[0].player, instance->targets[0].card);
+		int p = instance->parent_controller, c = instance->parent_card;
+		target_t target = instance->targets[0];
+		if( valid_target(&td) && c >= 0 && in_play(p, c) &&
+			get_card_instance(p, c)->timestamp == instance->targets[1].card &&
+			(target.player != p || target.card != c) && count_1_1_counters(p, c) > 0 ){
+			move_counters(player, card, target.player, target.card, p, c, COUNTER_P1_P1, 1);
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET|GAA_1_1_COUNTER, MANACOST_XU(1, 1), 0,
+	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST_XU(1, 1), 0,
 									&td, "TARGET_CREATURE");
 }
 

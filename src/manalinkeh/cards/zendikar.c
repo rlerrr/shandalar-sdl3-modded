@@ -3372,9 +3372,11 @@ int card_hellfire_mongrel(int player, int card, event_t event){
 	Creature - Elemental Hound 2/2
 	At the beginning of each opponent's upkeep, if that player has two or fewer cards in hand, ~ deals 2 damage to him or her. */
 
-	upkeep_trigger_ability(player, card, event, ANYBODY);
+	if( hand_count[1-player] <= 2 ){
+		upkeep_trigger_ability(player, card, event, 1-player);
+	}
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( hand_count[current_turn] < 3 ){
+		if( current_turn == 1-player && hand_count[current_turn] < 3 ){
 			damage_player(current_turn, 2, player, card);
 		}
 	}

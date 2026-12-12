@@ -1196,8 +1196,8 @@ int card_bronze_horse(int player, int card, event_t event){
 		if (damage->internal_card_id == damage_card && damage->damage_target_card == card && damage->damage_target_player == player &&
 			damage->info_slot > 0
 		  ){
-			// targets[7].player == 1 if the source of damage targets the target of the damage
-			if( (damage->targets[3].player & TYPE_SPELL) && !(damage->targets[3].player & TYPE_PERMANENT) && count_subtype(player, TYPE_CREATURE, -1) > 1 && damage->targets[7].player == 1 ){
+			// targets[7].player bit 0 is set if the source of damage targets the target of the damage
+			if( (damage->targets[3].player & TYPE_SPELL) && !(damage->targets[3].player & TYPE_PERMANENT) && count_subtype(player, TYPE_CREATURE, -1) > 1 && (damage->targets[7].player & 1) ){
 					damage->info_slot = 0;
 			}
 		}

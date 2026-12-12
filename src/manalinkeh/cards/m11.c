@@ -2226,7 +2226,7 @@ int card_dryads_favor(int player, int card, event_t event){
 	Enchant creature
 	Enchanted creature has |H2forestwalk. (It can't be blocked as long as defending player controls |Ha Forest.) */
 
-	return generic_aura(player, card, event, player, 2, 2, get_hacked_walk(player, card, KEYWORD_FORESTWALK), 0, 0, 0, 0);
+	return generic_aura(player, card, event, player, 0, 0, get_hacked_walk(player, card, KEYWORD_FORESTWALK), 0, 0, 0, 0);
 }
 
 int card_elvish_archdruid(int player, int card, event_t event){

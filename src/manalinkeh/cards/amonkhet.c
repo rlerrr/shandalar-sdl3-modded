@@ -2564,35 +2564,29 @@ int card_by_force(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_X_SPELL, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		set_special_flags2(player, card, SF2_X_SPELL);
-		int generic_mana_available = has_mana(player, COLOR_ANY, 1);
-		int max_targets = MIN( generic_mana_available, target_available(-1, card, &td) );
-		int targ = pick_up_to_n_targets(&td, "TARGET_ARTIFACT", max_targets);
-		if( ! targ ){
-			spell_fizzled = 1;
-			return 0;
-		}
-		if( ! played_for_free(player, card) && ! is_token(player, card) ){
+		if( !is_token(player, card) ){
+			// X is the chosen target count, including zero. A free cast has X = 0.
+			instance->number_of_targets = 0;
 			instance->info_slot = 0;
-			if( player == HUMAN ){
-				int result = charge_mana(player, COLOR_COLORLESS, targ);
-				set_x_for_x_spells(player, card, event, result);
-			}
-			else{
-				int mana_to_charge = target_available(player, card, &td);
-				while( ! has_mana(player, COLOR_ANY, mana_to_charge) ){
-						mana_to_charge -= 1;
+			if( !played_for_free(player, card) ){
+				int limit = MIN(19, target_available(-1, card, &td));
+				while( limit > 0 && !has_mana(player, COLOR_COLORLESS, limit) ){
+					--limit;
 				}
-				if( mana_to_charge == 0 ){
-					ai_modifier-=50;
+				int chosen = pick_up_to_n_targets(&td, "TARGET_ARTIFACT", limit);
+				if( !chosen && cancel ){
+					return 0;
 				}
-				charge_mana(player, COLOR_ANY, mana_to_charge);
-				if( spell_fizzled != 1 ){
-					set_x_for_x_spells(player, card, event, mana_to_charge);
+				if( chosen > 0 ){
+					charge_mana(player, COLOR_COLORLESS, chosen);
+				}
+				if( !spell_fizzled ){
+					instance->info_slot = chosen;
 				}
 			}
 		}

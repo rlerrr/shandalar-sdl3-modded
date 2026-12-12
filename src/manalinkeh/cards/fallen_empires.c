@@ -1833,10 +1833,14 @@ int card_dwarven_catapult(int player, int card, event_t event){
 	~ deals X damage divided evenly, rounded down, among all creatures target opponent controls. */
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
+		return opponent_is_valid_target(player, card) && generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		if( !target_opponent(player, card) ){
+			spell_fizzled = 1;
+			return 0;
+		}
 		if( ! played_for_free(player, card) && ! is_token(player, card) ){
 			card_instance_t *instance = get_card_instance(player, card);
 			if( player == HUMAN ){
@@ -1866,10 +1870,13 @@ int card_dwarven_catapult(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		card_instance_t *instance = get_card_instance(player, card);
-		int amount = instance->info_slot / (count_subtype(1-player, TYPE_CREATURE, -1));
+		int creatures = count_subtype(1-player, TYPE_CREATURE, -1);
+		int amount = creatures ? instance->info_slot / creatures : 0;
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_CREATURE);
-		new_damage_all(player, card, 1-player, amount, NDA_ALL_CREATURES, &this_test);
+		if( amount > 0 && opponent_is_valid_target(player, card) ){
+			new_damage_all(player, card, 1-player, amount, NDA_ALL_CREATURES, &this_test);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return 0;

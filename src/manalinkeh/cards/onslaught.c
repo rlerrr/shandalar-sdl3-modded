@@ -5318,7 +5318,7 @@ int card_snarling_undorak(int player, int card, event_t event){
 	Morph |1|G|G (You may cast this card face down as a 2/2 creature for |3. Turn it face up any time for its morph cost.) */
 
 	if( ! IS_GAA_EVENT(event) ){
-		return 0;
+		return morph(player, card, event, MANACOST_XG(1, 2));
 	}
 
 	target_definition_t td1;
@@ -5339,7 +5339,7 @@ int card_snarling_undorak(int player, int card, event_t event){
 		}
 	}
 
-	return morph(player, card, event, MANACOST_XG(1, 2));
+	return 0;
 }
 
 int card_solar_blast(int player, int card, event_t event){

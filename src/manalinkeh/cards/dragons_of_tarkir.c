@@ -740,6 +740,7 @@ int card_scale_blessing(int player, int card, event_t event)
 	  for (c = 0; c < active_cards_count[player]; ++c)
 		if (has_counter[c] && in_play(player, c))
 		  add_1_1_counter(player, card, player, c);
+	  kill_card(player, card, KILL_DESTROY);
 	}
 
   return basic_spell(player, card, event);

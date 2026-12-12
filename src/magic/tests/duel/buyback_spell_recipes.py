@@ -213,11 +213,6 @@ class BuybackBoard(BlockStatBoard):
     def begin_cast(self, index, buy):
         self.emit('can_cast', ref='source', value=int(self.mode != 'wrong_type'))
         offer_buyback = self.mode not in ('ordinary', 'short_fee', 'short_color', 'wrong_base', 'wrong_type')
-        # Seething Anger's legacy callback reaches the buyback menu without
-        # offering its required target. Retain the target intent as a receipt
-        # checked by assert_unused_choices, independent of the payment.
-        if self.effect == 'power_pump' and offer_buyback:
-            self.emit('choose_dialog', player=0, value=int(not buy))
         if self.mode == 'cancel_target':
             self.emit('choose_cancel_target', player=0)
         elif self.mode not in ('wrong_base', 'wrong_type'):
@@ -225,7 +220,7 @@ class BuybackBoard(BlockStatBoard):
                 self.emit('choose_target', player=0, ref=f'target_{index}')
             elif self.effect == 'discard':
                 self.emit('choose_player', player=0, value=self.discard_player)
-            if offer_buyback and self.effect != 'power_pump':
+            if offer_buyback:
                 self.emit('choose_dialog', player=0, value=int(not buy))
         allowed = self.mode not in ('wrong_base', 'wrong_type', 'cancel_target')
         self.emit('cast', ref='source', value=int(allowed))

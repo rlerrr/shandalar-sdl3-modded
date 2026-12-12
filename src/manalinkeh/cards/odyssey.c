@@ -4536,7 +4536,7 @@ int card_need_for_speed(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( can_sacrifice_type_as_cost(player, 1, TYPE_LAND) ){
-			return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_R(1), 0, &td, NULL);
+			return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
 		}
 	}
 
@@ -4548,7 +4548,7 @@ int card_need_for_speed(int player, int card, event_t event){
 			cancel = 1;
 			return 0;
 		}
-		generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_R(1), 0, &td, "TARGET_CREATURE");
+		generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
 		if( spell_fizzled != 1 ){
 			kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 			if( check_state(instance->targets[0].player, instance->targets[0].card, STATE_SUMMONSICK_BOTH) ){
@@ -5773,7 +5773,7 @@ int card_sarcatog(int player, int card, event_t event){
 			if( choice == 2 ){
 				test_definition_t test;
 				new_default_test_definition(&test, TYPE_ARTIFACT, "Select an artifact to sacrifice.");
-				if( new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
+				if( !new_sacrifice(player, card, player, SAC_AS_COST, &test) ){
 					cancel = 1;
 				}
 			}
