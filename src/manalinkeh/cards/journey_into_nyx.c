@@ -742,6 +742,9 @@ int card_sightless_brawler(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance( player, card );
 		cannot_attack_alone(instance->damage_target_player, instance->damage_target_card, event);
 	}
+	else{
+		cannot_attack_alone(player, card, event);
+	}
 
 	return generic_creature_with_bestow(player, card, event, MANACOST_XW(4, 1), 3, 2, 0, 0);
 }

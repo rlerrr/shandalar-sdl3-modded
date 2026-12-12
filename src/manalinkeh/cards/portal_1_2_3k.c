@@ -619,15 +619,24 @@ int card_kings_assassin(int player, int card, event_t event){
 									MANACOST0, 0, &td, "Select target tapped creature.");
 }
 
-int last_chance_legacy(int player, int card, event_t event ){
-
-	if( current_turn == player && eot_trigger(player, card, event) ){
-		get_card_instance(player, card)->targets[1].player--;
-		if( get_card_instance(player, card)->targets[1].player <= 0 ){
-			lose_the_game(player);
+int last_chance_legacy(int player, int card, event_t event){
+	card_instance_t *inst = get_card_instance(player, card);
+	// Cleanup is dispatched before the end step. Arm only at the start
+	// of the selected turn, and expire if it ended without an end step.
+	if( event == EVENT_CAN_SKIP_TURN ){
+		if( inst->targets[1].player == 2 || current_turn != player ){
+			kill_card(player, card, KILL_EXILE);
+			return 0;
 		}
+		inst->targets[1].player = 2;
 	}
-
+	if( inst->targets[1].player == 2 && current_turn == player && eot_trigger(player, card, event) ){
+		kill_card(player, card, KILL_EXILE);
+		lose_the_game(player);
+	}
+	else if( event == EVENT_CLEANUP && current_phase == PHASE_START ){
+		kill_card(player, card, KILL_EXILE);
+	}
 	return 0;
 }
 
@@ -639,18 +648,13 @@ int card_last_chance(int player, int card, event_t event ){
 	Take an extra turn after this one. At the beginning of that turn's end step, you lose the game. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( ! check_battlefield_for_id(1-player, CARD_ID_STRANGLEHOLD) ){
-			int legacy = create_legacy_effect(player, card, &last_chance_legacy);
-			card_instance_t *instance = get_card_instance(player, legacy);
-			instance->targets[1].player = 2;
-			return card_time_walk(player, card, event);
+		int legacy = time_walk_effect(player, card);
+		if( legacy >= 0 ){
+			get_card_instance(player, legacy)->targets[1].player = 1;
 		}
-		else{
-			kill_card(player, card, KILL_DESTROY);
-		}
+		kill_card(player, card, KILL_DESTROY);
 		return 0;
 	}
-
 	return card_time_walk(player, card, event);
 }
 

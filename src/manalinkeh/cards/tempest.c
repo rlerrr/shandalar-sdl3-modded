@@ -1522,25 +1522,9 @@ int card_dauthi_mindripper(int player, int card, event_t event){
 	Shadow (This creature can block or be blocked by only creatures with shadow.)
 	Whenever ~ attacks and isn't blocked, you may sacrifice it. If you do, defending player discards three cards. */
 
-   shadow(player, card, event);
-
-   if( ! is_humiliated(player, card, AL_TRIG) ){
-		if( event == EVENT_CAN_ACTIVATE && is_attacking(player, card) && is_unblocked(player, card) &&
-			current_phase == PHASE_AFTER_BLOCKING )
-		{
-			return 1;
-		}
-
-		if( event == EVENT_ACTIVATE){
-			kill_card(player, card, KILL_SACRIFICE);
-		}
-
-		if( event == EVENT_RESOLVE_ACTIVATION ){
-			new_multidiscard(1-player, 3, 0, player);
-		}
-	}
-
-	return 0;
+	extern int card_mindstab_thrull(int, int, event_t);
+	shadow(player, card, event);
+	return card_mindstab_thrull(player, card, event);
 }
 
 

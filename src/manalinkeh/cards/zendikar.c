@@ -4472,13 +4472,13 @@ int card_quest_for_the_holy_relic(int player, int card, event_t event){
 	 * Remove five quest counters from ~ and sacrifice it: Search your library for an Equipment card, put it onto the battlefield, and attach it to a creature
 	 * 	you control. Then shuffle your library. */
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){
+	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_CREATURE);
-		etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), 0, &test, player, card);
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), 0, &test, player, card);
 	}
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_SP_ABILITY ){
 		add_counter(player, card, player, card, COUNTER_QUEST);
 	}
 

@@ -245,7 +245,7 @@ int card_bull_elephant(int player, int card, event_t event){
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
-		int killme = 0;
+		int killme = 1;
 
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_LAND);

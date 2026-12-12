@@ -84,10 +84,10 @@ static int check_attack_legality_if_enchanting_affected_card(int player, int car
 		if (in_play(p, c))
 		  {
 			// Begin exe version of check_attack_legality_if_enchanting_affected_card()
-			card_instance_t* instance = get_card_instance(player, card);
+			card_instance_t* instance = get_card_instance(p, c);
 			if (affect_me(instance->damage_target_player, instance->damage_target_card) && affected_card != -1)
 			  {
-				call_card_function_i(instance, player, card, EVENT_ATTACK_LEGALITY);
+				call_card_function_i(instance, p, c, EVENT_ATTACK_LEGALITY);
 				if (cancel == 1)
 				  {
 					++event_result;
@@ -3722,11 +3722,12 @@ int can_attack(int player, int card)
     if (new_event_result)
       return 0;
 
-    if (player != AI || (trace_mode & 2) ||
-        !check_attack_legality_if_enchanting_affected_card(player, card))
-      return ((!(player_bits[1 - player] & PB_OPPONENT_CHECKS_ATTACK_LEGALITY) &&
-               !(event_flags & EA_DECLARE_ATTACK)) ||
-              !dispatch_event(player, card, EVENT_ATTACK_LEGALITY));
+    // A full dispatch already visits attachments. Otherwise check just
+    // the attached cards for restrictions on either player's attacker.
+    if ((player_bits[1 - player] & PB_OPPONENT_CHECKS_ATTACK_LEGALITY) ||
+        (event_flags & EA_DECLARE_ATTACK))
+      return !dispatch_event(player, card, EVENT_ATTACK_LEGALITY);
+    return !check_attack_legality_if_enchanting_affected_card(player, card);
   }
 
   return 0;

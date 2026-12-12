@@ -1685,7 +1685,9 @@ int hoarding_dragon_legacy(int player, int card, event_t event){
 					int owner = (*loc & 0x80000000) ? 1 : 0;
 					int iid = *loc & ~0x80000000;
 					*loc = -1;
-					add_card_to_hand(owner, iid);
+					if( remove_card_from_rfg(owner, cards_data[iid].id) ){
+						add_card_to_hand(owner, iid);
+					}
 			}
 		}
 		kill_card(player, card, KILL_EXILE);
@@ -1707,13 +1709,14 @@ int card_hoarding_dragon(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ARTIFACT, "Select an artifact card.");
-		int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, TUTOR_RFG, 0, AI_MAX_VALUE, &this_test);
+		int selected = new_select_a_card(player, player, TUTOR_FROM_DECK, 0, AI_MAX_VALUE, 0, &this_test);
 		if( selected > -1 ){
 			int leg, idx;
 			exiledby_remember(player, card, player, deck_ptr[player][selected], &leg, &idx);
 			rfg_card_in_deck(player, selected);
 			get_card_instance(player, card)->info_slot++;
 		}
+		shuffle(player);
 	}
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(player, card) ){

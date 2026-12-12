@@ -5665,53 +5665,36 @@ int steal_permanent_from_target_opponent_deck(int player, int card, event_t even
 	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
+extern int duel_newest_extra_turn(int player, int card);
+
 static int timewalk_legacy(int player, int card, event_t event){
+	card_instance_t *inst = get_card_instance(player, card);
+	if( !(inst->token_status & STATUS_TIMEWALK) ){
+		// A linked loss expires even when this turn or its end step was skipped.
+		return last_chance_legacy(player, card, event);
+	}
 
-	card_instance_t *inst = get_card_instance( player, card );
-
-	if (inst->token_status & STATUS_TIMEWALK)
-    {
-		if (event == EVENT_CAN_SKIP_TURN && time_walk_flag == -1)
-			time_walk_flag = player;
-
-		/* This gets checked in the wrong order - EVENT_CLEANUP is set in order by card index, not timestamp,
-			and the timewalk effect with the *newest* timestamp needs to be the one that takes precedence
-		*/
-		if (event == EVENT_CLEANUP && !dword_4EF1B8)
-        {
-			dword_4EF1B8 |= 1 << player;
-			inst->token_status &= ~STATUS_PERMANENT;
-
-        }
-    }
-
-    if( !(inst->token_status & STATUS_PERMANENT) && (event == EVENT_CLEANUP || event == EVENT_SHOULD_AI_PLAY) ){
-		kill_card(player, card, KILL_EXILE);
-    }
-
+	if( event == EVENT_CLEANUP && !dword_4EF1B8 && duel_newest_extra_turn(player, card) ){
+		dword_4EF1B8 = 1 << player;
+		time_walk_flag = player;
+		inst->token_status &= ~STATUS_TIMEWALK;
+		if( inst->targets[1].player != 1 ){
+			kill_card(player, card, KILL_EXILE);
+		}
+	}
 	return 0;
 }
 
 static int create_time_walk_legacy(int player, int card){
-	if (time_walk_flag == -1){
-		int p, c;
-		for (p = 0; p < 2; ++p){
-			for (c = 0; c < active_cards_count[p]; ++c){
-				card_instance_t* instance = get_card_instance(p, c);
-				if (instance->info_slot_fn == timewalk_legacy && (instance->token_status & STATUS_TIMEWALK)){
-					goto found;
-				}
-			}
-		}
-		// not found:
-		time_walk_flag = player;
-	}
- found:;
 	int legacy_card = create_legacy_effect(player, card, &timewalk_legacy);
+	if( legacy_card < 0 ){
+		return -1;
+	}
 	card_instance_t* legacy_inst = get_card_instance(player, legacy_card);
 	legacy_inst->token_status |= STATUS_TIMEWALK | STATUS_PERMANENT;
+	legacy_inst->targets[1].player = 0;
+	time_walk_flag = player;
 	ai_modifier += (player == AI ? 96 : -96);
-
 	return legacy_card;
 }
 /* For reference:

@@ -5455,6 +5455,10 @@ int card_rusted_relic(int player, int card, event_t event){
 	 * Artifact
 	 * Metalcraft - ~ is a 5/5 Golem artifact creature as long as you control three or more artifacts. */
 
+	if( event == EVENT_SUBTYPE && event_result == SUBTYPE_GOLEM && get_card_instance(player, card)->dummy3 > 0 ){
+		event_result = 0;
+	}
+
 	if( event == EVENT_CHANGE_TYPE && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( metalcraft(player, card) ){

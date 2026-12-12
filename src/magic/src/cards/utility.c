@@ -3,6 +3,20 @@
 #include "../global_duel_ui_ids.h"
 #include "../global_strings.h"
 
+/* Both original and custom turn effects compete for the same cleanup slot. */
+int duel_newest_extra_turn(int player, int card)
+{
+  uint32_t timestamp = PLAYER_CARD_INSTANCE(player, card).timestamp;
+  for (int p = 0; p < 2; ++p)
+    for (int c = 0; c < g_active_cards_count[p]; ++c)
+    {
+      card_instance_t *effect = &PLAYER_CARD_INSTANCE(p, c);
+      if ((effect->token_status & STATUS_TIMEWALK) && effect->timestamp > timestamp && is_in_play(p, c))
+        return 0;
+    }
+  return 1;
+}
+
 int create_damage_effect_copy_for_target_player(int player, int card);
 int titanias_leg_kill_invalid_animation(int source_player, int source_card, int test_player, int test_card, int internal_card_id);
 int card_sandals_of_abdallah(int player, int card, event_t event);
@@ -734,7 +748,7 @@ int card_generic(int player, int card, event_t event)
       g_duel_extra_turn_player = player;
     }
 
-    if (event == EVENT_CLEANUP && g_duel_state_0093a848 == 0)
+    if (event == EVENT_CLEANUP && g_duel_state_0093a848 == 0 && duel_newest_extra_turn(player, card))
     {
       g_duel_state_0093a848 |= 1 << (unsigned char)player;
       PLAYER_CARD_INSTANCE(player, card).token_status &= ~STATUS_PERMANENT;

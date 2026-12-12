@@ -3017,10 +3017,13 @@ int card_burning_anger(int player, int card, event_t event){
 		if( IS_GAA_EVENT(event) ){
 			target_definition_t td1;
 			default_target_definition(player, card, &td1, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+			td1.illegal_abilities = get_protections_from(instance->damage_target_player, instance->damage_target_card);
 			td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 			if( event == EVENT_RESOLVE_ACTIVATION && valid_target(&td1) ){
-				damage_target0(player, card, get_power(instance->damage_target_player, instance->damage_target_card));
+				damage_creature(instance->targets[0].player, instance->targets[0].card,
+								get_power(instance->damage_target_player, instance->damage_target_card),
+								instance->damage_target_player, instance->damage_target_card);
 			}
 
 			return granted_generic_activated_ability(player, card, instance->damage_target_player, instance->damage_target_card, event,

@@ -550,7 +550,6 @@ int card_camaraderie(int player, int card, event_t event){
 	|W|U|B|R|G: Return ~ from your graveyard to your hand.
 	*/
 
-int last_chance_legacy(int player, int card, event_t event );
 int card_chance_for_glory(int player, int card, event_t event){
 	/*
 	CARD_ID_CHANCE_FOR_GLORY	19308
@@ -560,15 +559,10 @@ int card_chance_for_glory(int player, int card, event_t event){
 	*/
 	if( event == EVENT_RESOLVE_SPELL ){
 		pump_creatures_until_eot(player, card, player, 1, 0, 0, 0, SP_KEYWORD_INDESTRUCTIBLE | SP_KEYWORD_DOES_NOT_END_AT_EOT, NULL);
-		if( ! check_battlefield_for_id(1-player, CARD_ID_STRANGLEHOLD) ){
-			int legacy = create_legacy_effect(player, card, &last_chance_legacy);
+		int legacy = time_walk_effect(player, card);
+		if( legacy >= 0 ){
+			get_card_instance(player, legacy)->targets[1].player = 1;
 			alternate_legacy_text(2, player, legacy);
-			card_instance_t *instance = get_card_instance(player, legacy);
-			instance->targets[1].player = 2;
-			alternate_legacy_text(2, player, time_walk_effect(player, card));
-		}
-		else{
-			kill_card(player, card, KILL_DESTROY);
 		}
 		kill_card(player, card, KILL_DESTROY);
 		return 0;

@@ -5162,7 +5162,7 @@ int card_symbiosis(int player, int card, event_t event){
 		return vanilla_instant_pump(player, card, event, ANYBODY, player, 2, 2, 0, 0);
 	}
 
-	if( ! IS_GAA_EVENT(event) ){
+	if( ! IS_GS_EVENT(player, card, event) ){
 		return 0;
 	}
 

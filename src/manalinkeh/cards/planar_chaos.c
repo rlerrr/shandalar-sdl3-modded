@@ -2697,7 +2697,7 @@ int card_rebuff_the_wicked(int player, int card, event_t event){
 			int i;
 			for(i=0; i<spell->number_of_targets; i++){
 				if( spell->targets[i].player == player && spell->targets[i].card != -1 ){
-					if( in_play(instance->targets[i].player, instance->targets[i].card) &&
+					if( in_play(spell->targets[i].player, spell->targets[i].card) &&
 						is_what(spell->targets[i].player, spell->targets[i].card, TYPE_PERMANENT) )
 					{
 						valid = 1;

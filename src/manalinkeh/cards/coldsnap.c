@@ -3001,11 +3001,13 @@ int card_shape_of_the_wiitigo(int player, int card, event_t event)
 	When ~ enters the battlefield, put six +1/+1 counters on enchanted creature.
 	At the beginning of your upkeep, put a +1/+1 counter on enchanted creature if it attacked or blocked since your last upkeep. Otherwise, remove a +1/+1 counter from it.*/
 
+  etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+  upkeep_trigger_ability(player, card, event, player);
   card_instance_t* instance = in_play(player, card);
 
   // Approximation: Checks whether any creature it was attached to has attacked or blocked since last upkeep, not the one it's currently attached to.
 
-  if ((event == EVENT_ETB_ABILITY || event == EVENT_UPKEEP_TRIGGER_ABILITY || event == EVENT_DECLARE_ATTACKERS) && instance && instance->damage_target_card >= 0 && !is_humiliated(player, card, AL_TRIG))
+  if ((event == EVENT_ETB_ABILITY || event == EVENT_UPKEEP_TRIGGER_ABILITY || event == EVENT_DECLARE_ATTACKERS || event == EVENT_DECLARE_BLOCKERS) && instance && instance->damage_target_card >= 0 && !is_humiliated(player, card, AL_TRIG))
 	{
 	  // When ~ enters the battlefield, put six +1/+1 counters on enchanted creature.
 	  if (event == EVENT_ETB_ABILITY && in_play(instance->damage_target_player, instance->damage_target_card))
@@ -3013,7 +3015,6 @@ int card_shape_of_the_wiitigo(int player, int card, event_t event)
 
 	  /* At the beginning of your upkeep, put a +1/+1 counter on enchanted creature if it attacked or blocked since your last upkeep. Otherwise, remove a +1/+1
 	   * counter from it. */
-	  upkeep_trigger_ability(player, card, event, player);
 
 	  if (event == EVENT_UPKEEP_TRIGGER_ABILITY && in_play(instance->damage_target_player, instance->damage_target_card))
 		{
@@ -3028,7 +3029,7 @@ int card_shape_of_the_wiitigo(int player, int card, event_t event)
 
 	  card_instance_t* aff;
 	  if ((event == EVENT_DECLARE_ATTACKERS && (aff = in_play(instance->damage_target_player, instance->damage_target_card)) && (aff->state & STATE_ATTACKING))
-		  || (event == EVENT_DECLARE_BLOCKERS && in_play(instance->damage_target_player, instance->damage_target_card) && blocking(player, card, event)))
+		  || (event == EVENT_DECLARE_BLOCKERS && in_play(instance->damage_target_player, instance->damage_target_card) && blocking(instance->damage_target_player, instance->damage_target_card, event)))
 		instance->targets[1].player = 66;
 	}
 

@@ -141,7 +141,7 @@ void tribal_spell_played(int player, int card, event_t event, int t_player, int 
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
 		test.subtype = subtype;
-		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);	
+		sp_ability_trigger(player, event, trig_mode, 0, &test, player, card);
 	}
 }
 

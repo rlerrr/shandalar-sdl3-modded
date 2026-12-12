@@ -2406,10 +2406,11 @@ static int magnetic_mine_effect(int player, int card, event_t event){
 					if( affect_me(p, c) ){
 						instance->damage_target_player = instance->damage_target_card = -1;
 						remove_status(player, card, STATUS_INVISIBLE_FX);
+						// Resolve once to retire the detached effect. Both low bytes count deaths.
 						if( instance->targets[11].player < 0 ){
 							instance->targets[11].player = 0;
 						}
-						SET_BYTE1(instance->targets[11].player) = 1;
+						instance->targets[11].player |= 1 << 16;
 						return 0;
 					}
 				}
@@ -2998,6 +2999,7 @@ int card_phyrexian_rebirth(int player, int card, event_t event){
 
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_HORROR, &token);
+		token.special_infos = CARD_ID_PHYREXIAN_REBIRTH;
 		token.pow = token.tou = amount;
 		token.action = TOKEN_ACTION_CONVERT_INTO_ARTIFACT;
 		generate_token(&token);

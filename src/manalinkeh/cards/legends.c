@@ -7613,16 +7613,19 @@ int card_sword_of_the_ages(int player, int card, event_t event){
 			add_state(player, card, STATE_TAPPED);
 			tapped_for_mana_color = -1;
 			int i;
+			// Record the sacrifice slots and exclude older cards from reused slots.
+			instance->targets[10].player = next_graveyard_source_id;
 			SET_BYTE1(instance->info_slot) = 1;
 			for(i=0; i<sc; i++){
 				state_untargettable(player, sacced[i], 0);
 				SET_BYTE0(instance->info_slot) += get_power(player, sacced[i]);
 				int pos = BYTE1(instance->info_slot);
 				instance->targets[pos].player = get_owner(player, sacced[i]);
-				instance->targets[pos].card = get_original_internal_card_id(player, sacced[i]);
+				instance->targets[pos].card = is_token(player, sacced[i]) ? -1 : sacced[i];
 				SET_BYTE1(instance->info_slot)++;
 				kill_card(player, sacced[i], KILL_SACRIFICE);
 			}
+			instance->targets[10].card = is_token(player, card) ? -1 : get_owner(player, card);
 			kill_card(player, card, KILL_SACRIFICE);
 		}
 	}
@@ -7631,22 +7634,25 @@ int card_sword_of_the_ages(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			int amount = BYTE0(instance->info_slot);
 			damage_target0(player, card, amount);
-			int i;
-			for(i=1; i<BYTE1(instance->info_slot); i++){
-				int owner = instance->targets[i].player;
-				int iid = instance->targets[i].card;
-				int cg = count_graveyard(owner)-1;
-				while( cg > -1 ){
-						if( get_grave(owner)[cg] == iid ){
-							rfg_card_from_grave(owner, iid);
-							break;
-						}
-						cg--;
+			int end = BYTE1(instance->info_slot);
+			for(int i = 0; i < end; ++i){
+				int owner = i ? instance->targets[i].player : instance->targets[10].card;
+				int slot = i ? instance->targets[i].card : instance->parent_card;
+				if( owner < 0 || slot < 0 ){
+					continue;
+				}
+				int source = (instance->parent_controller << 8) | slot;
+				int first = instance->targets[10].player;
+				for(int pos = count_graveyard(owner)-1; pos >= 0; --pos){
+					unsigned key = graveyard_source[owner][pos];
+					if( (key & 0x1ff) == source && (((key >> 9) - first) & 0x7fff) < next_graveyard_source_id - first ){
+						rfg_card_from_grave(owner, pos);
+						break;
+					}
 				}
 			}
 		}
 	}
-
 	return 0;
 }
 

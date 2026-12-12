@@ -6235,7 +6235,6 @@ int card_weird_harvest(int player, int card, event_t event){
 						new_default_test_definition(&this_test, TYPE_CREATURE, "Select a Creature card.");
 						this_test.qty = instance->info_slot;
 						new_global_tutor(p, p, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
-						shuffle(p);
 					}
 				};
 			);
