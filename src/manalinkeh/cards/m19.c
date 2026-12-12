@@ -746,7 +746,10 @@ int card_fell_specter(int player, int card, event_t event){
 		get_card_instance(player, card)->number_of_targets = 0;
 	}
 
-	return card_megrim(player, card, event);
+	if( !is_humiliated(player, card, AL_TRIG) && discard_trigger(player, card, event, 1-player, RESOLVE_TRIGGER_MANDATORY, 0) ){
+		lose_life(1-player, 2);
+	}
+	return 0;
 }
 
 int card_fiery_finish(int player, int card, event_t event){

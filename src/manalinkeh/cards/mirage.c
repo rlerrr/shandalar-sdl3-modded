@@ -2285,6 +2285,9 @@ int card_floodgate(int player, int card, event_t event){
 			test_definition_t test;
 			default_test_definition(&test, TYPE_CREATURE);
 			test.keyword = KEYWORD_FLYING;
+			test.keyword_flag = DOESNT_MATCH;
+			test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLUE);
+			test.color_flag = DOESNT_MATCH;
 			new_damage_all(player, card, ANYBODY, amount, 0, &test);
 		}
 	}

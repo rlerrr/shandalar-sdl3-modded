@@ -1068,7 +1068,7 @@ static int graven_dominator_legacy(int player, int card, event_t event){
 					int c;
 					for(c = 150; c>-1; c--)
 						if( marked[p][c] )
-							real_set_pt(player, card, p, marked[p][c], 1, 1, SET_PT_END_AT_EOT);
+							real_set_pt(player, card, p, c, 1, 1, SET_PT_END_AT_EOT);
 				};
 		);
 	}
@@ -1111,7 +1111,7 @@ int card_graven_dominator(int player, int card, event_t event){
 					int c;
 					for(c = 150; c>-1; c--)
 						if( marked[p][c] )
-							real_set_pt(player, card, p, marked[p][c], 1, 1, SET_PT_END_AT_EOT);
+							real_set_pt(player, card, p, c, 1, 1, SET_PT_END_AT_EOT);
 				};
 		);
 	}

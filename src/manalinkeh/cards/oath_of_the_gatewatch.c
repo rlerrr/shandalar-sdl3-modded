@@ -6093,18 +6093,8 @@ int card_needles_spires(int player, int card, event_t event){
   return mana_producer(player, card, event);
 }
 
-static void activate_ruins_of_oran_rief(int player, int card, int color){
-	int p, c;
-	for(p=0; p<2; p++){
-		for(c=active_cards_count[p]-1; c>-1; c--){
-			card_instance_t *instance= get_card_instance(player, card);
-			if( in_play(p, c) && is_what(p, c, TYPE_CREATURE) && check_special_flags(p, c, SF_JUST_CAME_INTO_PLAY) ){
-				if( !(get_color(instance->targets[0].player, instance->targets[0].card) & COLOR_TEST_ANY_COLORED)){
-					    add_1_1_counter(player, card, instance->targets[0].player, instance->targets[0].card);
-					}
-				}
-			}
-		}
+static const char* ruins_recent_entry(int who_chooses, int player, int card, int source_player, int source_card){
+	return check_special_flags(player, card, SF_JUST_CAME_INTO_PLAY) ? NULL : "Must have entered this turn";
 }
 
 int card_ruins_of_oran_rief(int player, int card, event_t event){
@@ -6125,6 +6115,8 @@ int card_ruins_of_oran_rief(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(ruins_recent_entry);
 	td.illegal_color = COLOR_TEST_ANY_COLORED;
 	td.preferred_controller = player;
 
@@ -6140,10 +6132,9 @@ int card_ruins_of_oran_rief(int player, int card, event_t event){
 			return mana_producer(player, card, event);
 		}
 		else if( choice == 1 ){
-				if( generic_activated_ability(player, card, event, GAA_CAN_TARGET|GAA_UNTAPPED|GAA_LITERAL_PROMPT, MANACOST0, 0,
-				                                                                     &td, "Select target colorless creature.") ){
-
-					add_state(player, card, STATE_TAPPED);
+				generic_activated_ability(player, card, event, GAA_CAN_TARGET|GAA_UNTAPPED|GAA_LITERAL_PROMPT, MANACOST0, 0,
+				                                                                     &td, "Select target colorless creature.");
+				if( !spell_fizzled ){
 					instance->info_slot = 1;
 				}
 		}
@@ -6154,12 +6145,8 @@ int card_ruins_of_oran_rief(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( instance->info_slot == 1 && valid_target(&td) ){
-			activate_ruins_of_oran_rief(player, instance->parent_card, COLOR_TEST_COLORLESS);
+			add_1_1_counter(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
-	}
-
-	if( trigger_condition == TRIGGER_EOT && affect_me(player, card ) && reason_for_trigger_controller == player && event == EVENT_TRIGGER ){	// not a real trigger; avoid the "processing" dialog
-		remove_special_flags(2, -1, SF_JUST_CAME_INTO_PLAY);
 	}
 
 	return 0;

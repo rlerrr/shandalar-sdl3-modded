@@ -1064,6 +1064,12 @@ int resolve_top_card_on_stack(void)
   {
     process_damage_prevention(g_current_player);
     regenerate_or_graveyard_triggers();
+    // A leave-play trigger can create damage after the initial damage window.
+    if ((g_land_can_be_played & (LCBP_DAMAGE_PREVENTION | LCBP_PENDING_DAMAGE_CARDS)) == LCBP_PENDING_DAMAGE_CARDS)
+    {
+      process_damage_prevention(g_current_player);
+      regenerate_or_graveyard_triggers();
+    }
   }
 
   --duel_stack_resolution_depth;
@@ -2608,7 +2614,7 @@ int process_response_actions(int reason_for_trigger_controller, const char *prom
 
   g_response_selection_in_progress = 0;
   g_event_player = saved_unk_00742f60;
-  g_land_can_be_played = saved_land_can_be_played;
+  g_land_can_be_played = saved_land_can_be_played | (g_land_can_be_played & LCBP_PENDING_DAMAGE_CARDS);
   --g_response_window_depth;
 
   return (int)result_flags;

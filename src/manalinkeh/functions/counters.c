@@ -2614,7 +2614,7 @@ void add_energy(int player, int number_of_counters)
 	if (number_of_counters > 0)
 		play_sound_effect(WAV_ENERGY_PLUS);
 
-	if( number_of_counters > 0 && (enable_xtrigger_flags & XTRIGGER_COUNTER_ENERGY))
+	if( number_of_counters > 0 && (enable_xtrigger_flags & ENABLE_XTRIGGER_COUNTER_ENERGY))
 	{
 		int old_counters_added = counters_added;
 		counters_added = number_of_counters;

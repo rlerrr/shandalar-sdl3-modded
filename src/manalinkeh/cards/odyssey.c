@@ -7270,6 +7270,7 @@ int card_wayward_angel(int player, int card, event_t event){
 	Flying, vigilance
 	Threshold - As long as seven or more cards are in your graveyard, ~ gets +3/+3, is |Sblack, has trample, and has "At the beginning of your upkeep, sacrifice a creature." */
 
+	vigilance(player, card, event);
 	threshold_mod_for_pt_and_abilitie(player, card, event, 3, 3, KEYWORD_TRAMPLE, 0);
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) && has_threshold(player) ){

@@ -580,9 +580,6 @@ int card_city_of_shadows(int player, int card, event_t event){
 	td.allowed_controller = player;
 	td.preferred_controller = player;
 	td.illegal_abilities = 0;
-	if( IS_AI(player) ){
-		td.required_state = TARGET_STATE_DESTROYED;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -593,39 +590,29 @@ int card_city_of_shadows(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL) ){
-			if (!IS_AI(player)){
-				return 1;
-			}
-			else if (land_can_be_played & LCBP_REGENERATION){
-				return 99;
-			}
+			return 1;
 		}
-		if( ! IS_AI(player) || count_counters(player, card, COUNTER_STORAGE) ){
-			return mana_producer(player, card, event);
-		}
+		return mana_producer(player, card, event);
 	}
 
 	if( event == EVENT_ACTIVATE ){
 		int choice = CHOICE_MANA;
-		if( IS_AI(player) && ! count_counters(player, card, COUNTER_STORAGE) ){
-			choice = CHOICE_EXILE;
-		}
 		if( ! paying_mana() &&
 			generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL) )
 		{
 			choice = CHOICE_EXILE;
 		}
-		instance->info_slot = choice;
-		if( choice == CHOICE_EXILE && ! IS_AI(player) ){
+		if( choice == CHOICE_EXILE ){
 			choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Get mana", 1, 1,
-							"Exile a creature", 1, 1);
+							"Exile a creature", 1, count_counters(player, card, COUNTER_STORAGE) ? 0 : 2);
 			if( ! choice ){
 				spell_fizzled = 1;
 				return 0;
 			}
 		}
 
+		instance->info_slot = choice;
 		if( choice == CHOICE_MANA ){
 			produce_mana_tapped(player, card, COLOR_COLORLESS, count_counters(player, card, COUNTER_STORAGE));
 		}
@@ -637,8 +624,10 @@ int card_city_of_shadows(int player, int card, event_t event){
 									  &td, "Select target creature you control.");
 			if( spell_fizzled == 1 ){
 				remove_state(player, card, STATE_TAPPED);
+				return 0;
 			}
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_EXILE);
+			instance->number_of_targets = 0;
 		}
 	}
 

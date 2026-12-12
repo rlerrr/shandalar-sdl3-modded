@@ -5546,6 +5546,18 @@ int card_secluded_glen(int player, int card, event_t event){
 	return plain_mana_producer(player, card, event);
 }
 
+static int scattering_stroke_mana(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
+	if( current_turn == player && current_phase == instance->targets[0].player ){
+		instance->targets[0].player = -1;
+		if( do_dialog(player, player, card, -1, -1, " Add colorless mana\n Decline", 0) == 0 ){
+			produce_mana(player, COLOR_COLORLESS, instance->targets[0].card);
+		}
+		kill_card(player, card, KILL_REMOVE);
+	}
+	return 0;
+}
+
 int card_scattering_stroke(int player, int card, event_t event){
 	/* CARD_ID_SCATTERING_STROKE	9249
 	Scattering Stroke	|2|U|U
@@ -5558,10 +5570,10 @@ int card_scattering_stroke(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( counterspell_validate(player, card, NULL, 0) ){
 			if( clash(player, card) ){
-				int legacy_card = create_legacy_effect(player, card, &effect_mana_drain );
+				int legacy_card = create_legacy_effect(player, card, &scattering_stroke_mana);
 				card_instance_t *legacy = get_card_instance(player, legacy_card);
 				legacy->targets[0].card = get_cmc(instance->targets[0].player, instance->targets[0].card);
-				if( current_turn == player && current_phase < PHASE_MAIN2 ){
+				if( current_turn == player && current_phase >= PHASE_MAIN1 && current_phase < PHASE_MAIN2 ){
 					legacy->targets[0].player = PHASE_MAIN2;
 				}
 				else{

@@ -2704,6 +2704,8 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_ARCHENEMY ||
 			cards_data[card].id == CARD_ID_BLOODSOAKED_CHAMPION ||
 			cards_data[card].id == CARD_ID_HOWL_OF_THE_HORDE ||
+			cards_data[card].id == CARD_ID_DECOMMISSION ||
+			cards_data[card].id == CARD_ID_RUINS_OF_ORAN_RIEF ||
 			cards_data[card].id == CARD_ID_ORAN_RIEF_THE_VASTWOOD ||
 			cards_data[card].id == CARD_ID_NOVIJEN_HEART_OF_PROGRESS ||
 			cards_data[card].id == CARD_ID_HIXUS_PRISON_WARDEN ||
@@ -3225,8 +3227,8 @@ static void check_trap_conditions(int player, int card, event_t event){
 	if( player != HUMAN ){ return; }
 
 	// Oran Rief the Vastwood + Novijen, Heart of Progress + Hixus, Prison Warden
-	if( event == EVENT_CAST_SPELL && is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
-		set_special_flags(affected_card_controller, affected_card, SF_JUST_CAME_INTO_PLAY);
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && event == EVENT_TRIGGER && is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) ){
+		set_special_flags(trigger_cause_controller, trigger_cause, SF_JUST_CAME_INTO_PLAY);
 	}
 
 	// how many unblocked creatures

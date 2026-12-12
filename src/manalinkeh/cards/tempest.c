@@ -2903,12 +2903,9 @@ static const char* not_effect_from_monotype_planeswalker(int who_chooses, int pl
 }
 
 static int interdict_legacy(int player, int card, event_t event){
-	card_instance_t *instance = get_card_instance( player, card );
-	if( instance->targets[0].player > -1 ){
-		if( eot_trigger(player, card, event) ){
-			disable_all_activated_abilities(instance->targets[0].player, instance->targets[0].card, 0);
-			kill_card(player, card, KILL_EXILE);
-		}
+	disable_attached(player, card, event, AL_ALL_ACT);
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
 	}
 	return 0;
 }
@@ -2942,11 +2939,15 @@ int card_interdict(int player, int card, event_t event)
 
   if (event == EVENT_RESOLVE_SPELL)
 	{
-	  if (resolve_counter_activated_ability(player, card, &td, 0))
+	  if (validate_counter_activated_ability(player, card, &td, 0))
 		{
 		  card_instance_t* tgt = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-		  disable_all_activated_abilities(tgt->parent_controller, tgt->parent_card, 1);
-		  create_targetted_legacy_effect(player, card, &interdict_legacy, tgt->parent_controller, tgt->parent_card);
+		  int p = tgt->parent_controller;
+		  int c = tgt->parent_card;
+		  raw_counter_activated_ability(instance->targets[0].player, instance->targets[0].card);
+		  if (p >= 0 && c >= 0 && in_play(p, c)){
+			  create_targetted_legacy_effect(player, card, &interdict_legacy, p, c);
+		  }
 		  draw_cards(player, 1);
 		}
 	  kill_card(player, card, KILL_DESTROY);

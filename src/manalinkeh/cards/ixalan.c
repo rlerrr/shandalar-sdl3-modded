@@ -1392,6 +1392,10 @@ int card_makeshift_munitions(int player, int card, event_t event){
 	 * Enchantment
 	 * |1, Sacrifice an artifact or creature: ~ deals 1 damage to any target. */
 
+	if( event == EVENT_CAN_CAST ){
+		return 1;
+	}
+
 	if (!IS_GAA_EVENT(event)){
 		return 0;
 	}

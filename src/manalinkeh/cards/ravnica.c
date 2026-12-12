@@ -1319,7 +1319,9 @@ int card_circu_dimir_lobotomist(int player, int card, event_t event){
 	if( trigger_condition == TRIGGER_SPELL_CAST && affect_me(player, card) ){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_ANY);
-		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK | COLOR_TEST_BLUE);
+		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);
+		test.color = get_sleighted_color_test(player, card, COLOR_TEST_BLUE);
 		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &test, player, card);	
 	}
 
@@ -1327,7 +1329,6 @@ int card_circu_dimir_lobotomist(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.zone = TARGET_ZONE_PLAYERS;
-		td.illegal_abilities = 0;
 		td.allow_cancel = 0;
 
 		card_instance_t *instance = get_card_instance( player, card );
@@ -1335,6 +1336,7 @@ int card_circu_dimir_lobotomist(int player, int card, event_t event){
 		if( new_pick_target(&td, "Select a library owner.", 0, GS_LITERAL_PROMPT) ){
 			int iid = deck_ptr[instance->targets[0].player][0];
 			if( iid > -1 ){
+				rfg_top_card_of_deck(instance->targets[0].player);
 				int i;
 				for(i=1; i<10; i++){
 					if( instance->targets[i].player == -1 ){

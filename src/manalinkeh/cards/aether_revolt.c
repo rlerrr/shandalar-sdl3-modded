@@ -1587,6 +1587,7 @@ int card_decommission(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			regenerate_or_graveyard_triggers();
 			if ( revolt(player) ){
 				gain_life(player, 3);
 			}
@@ -2124,6 +2125,10 @@ int card_gremlin_infestation(int player, int card, event_t event){
 
 }
 
+static const char* kiran_loyalty(int who_chooses, int player, int card, int source_player, int source_card){
+	return count_counters(player, card, COUNTER_LOYALTY) > 0 ? NULL : "Requires a loyalty counter";
+}
+
 int card_heart_of_kiran(int player, int card, event_t event){
 	/*
 	Heart of Kiran	|2
@@ -2145,7 +2150,10 @@ int card_heart_of_kiran(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TARGET_TYPE_PLANESWALKER);
-	td.allowed_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
+	td.illegal_abilities = 0;
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.extra = target_predicate_extra(kiran_loyalty);
 
 	enum{
 		CHOICE_PW = 1,
@@ -2173,7 +2181,15 @@ int card_heart_of_kiran(int player, int card, event_t event){
 			return 0;
 		}
 		if( choice == CHOICE_PW ){
-			return generic_activated_ability(player, card, event, GAA_LITERAL_PROMPT | GAA_CAN_TARGET, MANACOST0, 0, &td, "Choose a planeswalker you control");
+			generic_activated_ability(player, card, event, GAA_LITERAL_PROMPT | GAA_CAN_TARGET, MANACOST0, 0, &td, "Choose a planeswalker you control");
+			if( !spell_fizzled && instance->number_of_targets == 1 ){
+				remove_counters(player, card, player, instance->targets[0].card, COUNTER_LOYALTY, 1);
+				instance->number_of_targets = 0;
+			}
+			else{
+				spell_fizzled = 1;
+			}
+			return 0;
 		}
 		if( choice == CHOICE_CREW ){
 			return vehicle(player, card, event, 3);
@@ -2181,8 +2197,6 @@ int card_heart_of_kiran(int player, int card, event_t event){
 	}
 	if( event == EVENT_RESOLVE_ACTIVATION){
 		if (instance->info_slot == CHOICE_PW ){
-			remove_counters(player, card, player, instance->targets[0].card, COUNTER_LOYALTY, 1);
-			// turn_into_creature(player, card, player, card, 1, 0, 0);
 			turn_into_creature(instance->parent_controller, instance->parent_card, instance->parent_controller, instance->parent_card, 1, 0, 0);
 		}
 		if( instance->info_slot == CHOICE_CREW ){

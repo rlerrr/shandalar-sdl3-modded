@@ -40,7 +40,7 @@ class Board(Ledger):
   for seat,names in ((0,('Island','Plains','Swamp')),(1,('Forest','Mountain','Island'))):
    for i,n in enumerate(names):self.add(f'deck{seat}_{i}',n,seat,'library')
  def cost_choice(self,r):
-  if self.owner==0:self.emit('choose_target',r,player=self.owner)
+  if self.owner==0 or self.csvid==307:self.emit('choose_target',r,player=self.owner)
  def state(self):
   self.receipts(self.wallet)
   for p in (0,1):self.assert_top(p)

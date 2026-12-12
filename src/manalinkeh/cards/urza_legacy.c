@@ -1319,7 +1319,7 @@ int card_opal_champion(int player, int card, event_t event){
 	Enchantment
 	When an opponent casts a creature spell, if ~ is an enchantment, ~ becomes a 3/3 Knight creature with first strike. */
 
-	return hidden_enchantment(player, card, event, TYPE_CREATURE, NULL, SUBTYPE_TREEFOLK);
+	return hidden_enchantment(player, card, event, TYPE_CREATURE, NULL, SUBTYPE_KNIGHT);
 }
 
 // opal champion animated --> vanilla
