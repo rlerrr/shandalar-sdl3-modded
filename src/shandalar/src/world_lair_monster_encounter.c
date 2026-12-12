@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "defs.h"
+#include "magic/src/printed_cost.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
 #include "adventure_card_art.h"
@@ -617,6 +618,28 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
   }
 }
 
+/* The mana clue has room for one color and a fixed generic amount. */
+static bool has_simple_riddle_cost(int iid)
+{
+  const card_data_t *data = &global_cards_data[iid];
+  int mask = data->color;
+  if (!(mask & COLOR_TEST_ANY_COLORED) || (mask & (mask - 1)) ||
+      !data->cc[0] || (signed char)data->cc[1] < 0)
+    return false;
+
+  const card_ptr_t *raw = &global_raw_cards_storage[data->id];
+  const casting_cost_t *cost = &raw->req;
+  if (cost->req_hybrid || cost->req_colorless == 40 || cost->req_colorless != data->cc[1])
+    return false;
+  for (int color = COLOR_BLACK; color <= COLOR_WHITE; ++color)
+    if (printed_color_requirement(cost, color) != (mask == (1 << color) ? data->cc[0] : 0))
+      return false;
+
+  /* Exclude special symbols such as Phyrexian mana and snow even on monocolor cards. */
+  const char *symbols = raw->mana_cost_text;
+  return !symbols || symbols[strspn(symbols, "|0123456789WUBRG")] == 0;
+}
+
 // FUNCTION: SHANDALAR 0x00534530
 bool RunCardRiddleChallenge(void)
 {
@@ -698,11 +721,7 @@ find_riddle_candidate:
     }
     break;
   case 2:
-    if (('\0' < (char)global_cards_data[selected_card].cc[0]) &&
-        ((char)global_cards_data[selected_card].cc[1] >= 0))
-    {
-      candidate_ok = true;
-    }
+    candidate_ok = has_simple_riddle_cost(selected_card);
     break;
   case 3:
     if ((global_cards_data[selected_card].static_ability & KEYWORD_FLYING) != 0)
@@ -819,6 +838,8 @@ find_riddle_candidate:
   for (clue_count = 0; clue_count < choice_count; clue_count++)
   {
   find_decoy_card:
+    if (riddle_type == 2 && ++attempts > 1000)
+      goto pick_riddle_type;
     do
     {
       decoy_card = internal_rand(g_card_count - 0x39);
@@ -841,14 +862,10 @@ find_riddle_candidate:
       }
       break;
     case 2:
-      if (global_cards_data[decoy_card].color == global_cards_data[selected_card].color)
-      {
-        if (((global_cards_data[decoy_card].cc[0] != global_cards_data[selected_card].cc[0] ||
-              (global_cards_data[decoy_card].color != global_cards_data[selected_card].color))))
-        {
-          candidate_ok = true;
-        }
-      }
+      candidate_ok = global_cards_data[decoy_card].color == global_cards_data[selected_card].color &&
+                     has_simple_riddle_cost(decoy_card) &&
+                     (global_cards_data[decoy_card].cc[0] != global_cards_data[selected_card].cc[0] ||
+                      global_cards_data[decoy_card].cc[1] != global_cards_data[selected_card].cc[1]);
       break;
     case 3:
       if ((global_cards_data[decoy_card].static_ability & KEYWORD_FLYING) == 0)

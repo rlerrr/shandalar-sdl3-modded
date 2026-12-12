@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "defs.h"
+#include "printed_cost.h"
 #include "manalink_runtime.h"
 #include "magic/src/cards.h"
 #include "magic/src/duel_engine.h"
@@ -533,11 +534,13 @@ int choose_ai_main_phase_action(int player)
                 continue;
               }
 
-              if (g_basiclandtypes_controlled[player][color] + 1 == (int)global_cards_data[internal_card_id].cc[0])
+              const casting_cost_t *cost = &global_raw_cards_storage[global_cards_data[internal_card_id].id].req;
+              int required = printed_color_requirement(cost, color);
+              if (g_basiclandtypes_controlled[player][color] + 1 == required)
               {
                 possible_land_colors |= 1 << (unsigned char)color;
               }
-              if (g_basiclandtypes_controlled[player][color] + 1 < (int)global_cards_data[internal_card_id].cc[0])
+              if (g_basiclandtypes_controlled[player][color] + 1 < required)
               {
                 missing_land_colors |= 1 << (unsigned char)color;
               }
