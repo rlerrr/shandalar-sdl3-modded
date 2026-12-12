@@ -3689,11 +3689,35 @@ wndproc_CueCardClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 //]]]
 
 //[[[ TitleClass
+// Sent by deck_imgui_interaction.cpp with the original press in source coordinates.
+static constexpr UINT WM_DECKBUILDER_DRAG_SELL_HOVER = 0x8442;
+
+static bool selling_available()
+{
+  return (global_db_flags_1 & DBFlags1::SHANDALAR) &&
+         (global_db_flags_2 & DBFlags2::ALLOW_SALE) && Gold && SellPrice;
+}
+
+static int drag_sell_price(HWND source, POINT point);
+
 LRESULT CALLBACK
 wndproc_TitleClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
+  static int price = -1;
   switch (msg)
     {
+      case WM_DECKBUILDER_DRAG_SELL_HOVER:
+        {
+          POINT point = {GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam)};
+          int next = drag_sell_price(reinterpret_cast<HWND>(wparam), point);
+          if (price != next)
+            {
+              price = next;
+              InvalidateRect(hwnd, NULL, TRUE);
+            }
+          return 0;
+        }
+
       case WM_PAINT:
 	PAINTSTRUCT paint;
 	HDC paintdc;
@@ -3715,6 +3739,24 @@ wndproc_TitleClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 	SetWindowExtEx(paintdc, RECT_WIDTH(rect), RECT_HEIGHT(rect), NULL);
 	SetViewportExtEx(paintdc, RECT_WIDTH(rect), RECT_HEIGHT(rect), NULL);
 
+        if (selling_available())
+          {
+            RECT hint = rect;
+            hint.top += RECT_HEIGHT(rect) * 3 / 5;
+            rect.bottom = hint.top;
+            char text[64] = "Drop card here to sell";
+            if (price >= 0)
+              snprintf(text, sizeof(text), "Sell for %d gold", price);
+            auto previous = SelectObject(paintdc, global_font_28percent);
+            SetTextColor(paintdc, PALETTERGB(20, 46, 77));
+            OffsetRect(&hint, 2, 2);
+            DrawText(paintdc, text, strlen(text), &hint, DT_SINGLELINE|DT_VCENTER|DT_CENTER);
+            OffsetRect(&hint, -2, -2);
+            SetTextColor(paintdc, PALETTERGB(243, 209, 175));
+            DrawText(paintdc, text, strlen(text), &hint, DT_SINGLELINE|DT_VCENTER|DT_CENTER);
+            SelectObject(paintdc, previous);
+          }
+
 	rect.left += 3;
 	rect.top += 3;
 	SetTextColor(paintdc, PALETTERGB(20, 46, 77));
@@ -3730,6 +3772,7 @@ wndproc_TitleClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
       case WM_CREATE:
       case WM_DESTROY:
+        price = -1;
 	return 0;
 
       case WM_ERASEBKGND:
@@ -4381,6 +4424,59 @@ refresh_numofcards_text(void)
   InvalidateRect(global_button_stats_hwnd, NULL, FALSE);
 }
 
+static int card_sell_price(csvid_t csvid)
+{
+  if (!selling_available() || !csvid.ok())
+    return -1;
+  iid_t iid = get_iid_from_global_deck_card(csvid);
+  return iid.ok() ? SellPrice(iid.raw) : -1;
+}
+
+static int drag_sell_price(HWND source, POINT point)
+{
+  if (!source || !selling_available())
+    return -1;
+  if (source == global_horzlist_hwnd)
+    {
+      RECT bounds;
+      GetClientRect(source, &bounds);
+      int width = GetWindowLong(source, HORZLIST_WIDTHPLUSSPACE_INDEX);
+      if (width <= 0 || !PtInRect(&bounds, point))
+        return -1;
+      int index = GetWindowLong(source, HORZLIST_LEFTPIC_INDEX) + point.x / width;
+      if (index < 0 || index >= GetWindowLong(source, HORZLIST_LASTPIC_INDEX))
+        return -1;
+      return card_sell_price(csvid_t(static_cast<int>(SendMessage(source, 0x8004, index, 0))));
+    }
+  if (GetParent(source) == global_decksurface_hwnd)
+    return card_sell_price(csvid_t(static_cast<int>(GetWindowLong(source, CARD_CSVID_INDEX))));
+  return -1;
+}
+
+static void sell_dropped_card(csvid_t csvid, bool from_collection)
+{
+  int price = card_sell_price(csvid);
+  if (price < 0 || !delete_card_from_global_deck(csvid, from_collection))
+    {
+      MessageBeep(0);
+      return;
+    }
+  *Gold += price;
+  global_deck_was_edited = true;
+  load_text("Menus", "PRICE");
+  snprintf(global_deckname, sizeof(global_deckname), text_lines[0], *Gold);
+  InvalidateRect(global_title_hwnd, NULL, TRUE);
+  count_packs();
+  if (from_collection)
+    {
+      TENTATIVE_remove_selected_from_horzlist(global_listbox_hwnd, global_horzlist_hwnd);
+      InvalidateRect(global_horzlist_hwnd, NULL, FALSE);
+    }
+  refresh_numofcards_text();
+  if (global_cfg_effects)
+    play_sound(3, 400, 0, 0);
+}
+
 static bool
 sub_40E570(HWND hwnd, POINT p2, bool singleclick, bool shifted)
 {
@@ -4391,7 +4487,7 @@ sub_40E570(HWND hwnd, POINT p2, bool singleclick, bool shifted)
   csvid_t csvid;
   csvid.raw = SendMessage(hwnd, 0x8004, currsel, 0);
 
-  if (cards_ptr[csvid.raw].card_type == CP_TYPE_TOKEN)
+  if (!csvid.ok() || csvid.raw >= global_available_slots || cards_ptr[csvid.raw].card_type == CP_TYPE_TOKEN)
     return 0;
 
   RECT r;
@@ -4426,8 +4522,15 @@ sub_40E570(HWND hwnd, POINT p2, bool singleclick, bool shifted)
 
       GetCursorPos(&pt);
       v12 = WindowFromPoint(pt);
-      while (v12 && v12 != global_main_hwnd && v12 != global_decksurface_hwnd && v12 != global_horzlist_hwnd)
+      while (v12 && v12 != global_main_hwnd && v12 != global_decksurface_hwnd &&
+             v12 != global_horzlist_hwnd && v12 != global_title_hwnd)
 	v12 = GetParent(v12);
+    }
+
+  if (v12 == global_title_hwnd && selling_available())
+    {
+      sell_dropped_card(csvid, true);
+      return true;
     }
 
   if (v12 == global_decksurface_hwnd)
@@ -5568,7 +5671,8 @@ TENTATIVE_move_from_owned_cards(HWND hwnd, int x, int y, int shift2_unshift1, in
       GetCursorPos(&p);
       HWND nextw = WindowFromPoint(p);
       w = nextw;
-      while (nextw && nextw != global_main_hwnd && nextw != global_decksurface_hwnd && nextw != global_horzlist_hwnd)
+      while (nextw && nextw != global_main_hwnd && nextw != global_decksurface_hwnd &&
+             nextw != global_horzlist_hwnd && nextw != global_title_hwnd)
 	{
 	  nextw = GetParent(nextw);
 	  w = nextw;
@@ -5579,6 +5683,14 @@ TENTATIVE_move_from_owned_cards(HWND hwnd, int x, int y, int shift2_unshift1, in
       w = global_horzlist_hwnd;
       DestroyWindow(hwnd);
       SetFocus(global_horzlist_hwnd);
+    }
+
+  if (w == global_title_hwnd && parent == global_decksurface_hwnd && selling_available())
+    {
+      // The drag removed the window only. Rebuild even if the sale fails.
+      sell_dropped_card(csvid, false);
+      SendMessage(global_decksurface_hwnd, 0x8401, 0, 0);
+      return;
     }
 
   short num = 1;
