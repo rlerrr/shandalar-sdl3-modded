@@ -2636,48 +2636,32 @@ show_dialog_extra_cards(void)
     }
 }
 
-INT_PTR CALLBACK
-dlgproc_EmptyDeck(HWND hdlg, UINT msg, WPARAM wparam, LPARAM lparam)
-{
-  switch (msg)
-    {
-      case WM_INITDIALOG:
-	load_text("Menus", "EMPTYDECK");
-	if (lparam == 0)	// no anteable
-	  {
-	    SetWindowText(hdlg,					text_lines[0]);
-	    set_dlg_text(hdlg, RES_EMPTY_DECK_DESCRIPTION_1,	text_lines[1]);
-	    set_dlg_text(hdlg, RES_EMPTY_DECK_DESCRIPTION_2,	text_lines[2]);
-	  }
-	else			// too few cards
-	  {
-	    SetWindowText(hdlg,					text_lines[3]);
-	    set_dlg_text(hdlg, RES_EMPTY_DECK_DESCRIPTION_1,	text_lines[4]);
-	    char buf[1000];
-	    sprintf(buf, text_lines[5], lparam, lparam == 1 ? text_lines[6] : text_lines[7]);
-	    set_dlg_text(hdlg, RES_EMPTY_DECK_DESCRIPTION_2,	buf);
-	  }
-	set_dlg_text(hdlg, RES_BUTTON_OK,			text_lines[8]);
-	set_dlg_text(hdlg, RES_BUTTON_CANCEL,			text_lines[9]);
-	return 0;
-
-      case WM_COMMAND:
-	if (LOWORD(wparam) == RES_BUTTON_CANCEL)
-	  EndDialog(hdlg, 0);
-	else if (LOWORD(wparam) == RES_BUTTON_OK)
-	  EndDialog(hdlg, 1);
-	return 1;
-
-      default:
-	return dlgproc_ExtraCards(hdlg, msg, wparam, lparam);
-    }
-}
-
 static bool
-check_empty_shandalar(void)
+check_shandalar_deck_on_exit(void)
 {
   if (!(global_db_flags_1 & DBFlags1::SHANDALAR))
     return true;
+
+  if (global_deck_num_cards <= 0)
+    {
+      MessageBox(global_main_hwnd, "Your deck is empty!\n\n"
+                 "Add at least one card from your library before exiting.",
+                 "Deck Builder", MB_OK | MB_ICONWARNING);
+      return false;
+    }
+
+  auto minimum_size = host_minimum_deck_size ? host_minimum_deck_size : global_min_deck_size_fn;
+  int minimum = minimum_size ? minimum_size() : 40;
+  if (global_deck_num_cards < minimum)
+    {
+      char message[256];
+      snprintf(message, sizeof(message),
+               "Your deck has only %d cards! The minimum is %d.\n\n"
+               "Random cards will be added for duels.\n\nContinue anyway?",
+               global_deck_num_cards, minimum);
+      if (MessageBox(global_main_hwnd, message, "Deck Builder", MB_YESNO | MB_ICONWARNING) != IDYES)
+        return false;
+    }
 
   for (int i = 0; i < global_edited_deck_num_entries; ++i)
     {
@@ -2700,50 +2684,8 @@ check_empty_shandalar(void)
 	}
     }
 
-  // Nothing anteable in deck - show warning
-  switch (DialogBoxParam(global_hinstance, MAKEINTRESOURCE(RES_DIALOG_EMPTY_DECK), global_main_hwnd,
-			 dlgproc_EmptyDeck, 0))
-    {
-      case 1:
-	return true;
-
-      case -1:
-	MessageBox(global_main_hwnd, "Couldn't bring up the empty dialog box", "", MB_OK);
-	return false;
-
-      default:
-	return false;
-    }
-}
-
-static bool
-check_too_few_shandalar(void)
-{
-  if (!(global_db_flags_1 & DBFlags1::SHANDALAR))
-    return true;
-
-  if (!global_min_deck_size_fn)
-    return true;
-
-  int mindecksize = global_min_deck_size_fn();
-
-  if (global_deck_num_cards >= mindecksize)
-    return true;
-
-  // Not enough cards in deck - show warning
-  switch (DialogBoxParam(global_hinstance, MAKEINTRESOURCE(RES_DIALOG_EMPTY_DECK), global_main_hwnd,
-			 dlgproc_EmptyDeck, mindecksize - global_deck_num_cards))
-    {
-      case 1:
-	return true;
-
-      case -1:
-	MessageBox(global_main_hwnd, "Couldn't bring up the too-few dialog box", "", MB_OK);
-	return false;
-
-      default:
-	return false;
-    }
+  return MessageBox(global_main_hwnd, "Your deck has no cards eligible for ante.\n\nContinue anyway?",
+                    "Deck Builder", MB_YESNO | MB_ICONWARNING) == IDYES;
 }
 
 INT_PTR CALLBACK
@@ -5102,10 +5044,15 @@ ask_about_saving_deck(void)
   return rval != IDCANCEL;
 }
 
+static bool can_add_debug_card()
+{
+  return (global_db_flags_1 & DBFlags1::SHANDALAR) && debug_card_picker && debug_card_sort_key &&
+         shandalar_cheat_enabled(SHANDALAR_CHEAT_ENABLE_DEBUG_MENU);
+}
+
 static void add_debug_card_to_deck(HWND owner)
 {
-  if (!debug_card_picker || !debug_card_sort_key ||
-      !shandalar_cheat_enabled(SHANDALAR_CHEAT_ENABLE_DEBUG_MENU))
+  if (!can_add_debug_card())
     return;
   if (global_deck_num_entries >= global_cardsowned_size)
     {
@@ -5138,7 +5085,7 @@ static void add_debug_card_to_deck(HWND owner)
   insert_cards_into_deck(csvid, 1, global_edited_deck);
   global_deck_was_edited = true;
   count_packs();
-  SendMessage(global_decksurface_hwnd, WM_USER + 1, 0, 0);
+  SendMessage(global_decksurface_hwnd, 0x8401, 0, 0);
   filter_cards_in_lists(global_listbox_hwnd, global_horzlist_hwnd);
   refresh_numofcards_text();
 }
@@ -5248,6 +5195,8 @@ wndproc_DeckSurfaceClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 	    AppendMenu(global_decksurface_popup, MF_ENABLED, RES_MENU_EXIT, text_lines[6]);
 	  }
 
+        if (can_add_debug_card())
+          AppendMenu(global_decksurface_popup, MF_ENABLED, RES_MAINMENU_DEBUG_ADD_CARD, "Add card...");
 	return 0;
 
       case WM_INITMENU:
@@ -5259,6 +5208,9 @@ wndproc_DeckSurfaceClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
       case WM_COMMAND:
 	switch (LOWORD(wparam))
 	  {
+	    case RES_MAINMENU_DEBUG_ADD_CARD:
+	      return SendMessage(global_main_hwnd, WM_COMMAND, RES_MAINMENU_DEBUG_ADD_CARD, 0);
+
 	    case RES_MENU_CONSOLIDATE:
 	      global_cfg_consolidate = !global_cfg_consolidate;
 	      SendMessage(global_decksurface_hwnd, 0x8401, 0, 0);
@@ -6541,8 +6493,7 @@ wndproc_MainClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 	SetFocus(global_horzlist_hwnd);
 	load_text("Menus", "DECKINFO");
-        if ((global_db_flags_1 & DBFlags1::SHANDALAR) && debug_card_picker &&
-            shandalar_cheat_enabled(SHANDALAR_CHEAT_ENABLE_DEBUG_MENU))
+        if (can_add_debug_card())
           AppendMenu(popup, MF_ENABLED, RES_MAINMENU_DEBUG_ADD_CARD, "Add card...");
 	SetWindowText(button_deckinfo, text_lines[0]);
 	EnumChildWindows(hwnd, enumfunc_change_buttonclass_wndproc, 0);
@@ -6602,8 +6553,7 @@ wndproc_MainClass(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 	    if (!num_failed || show_dialog_extra_cards())
 	      {
-		if (check_empty_shandalar()
-		    && check_too_few_shandalar())
+		if (check_shandalar_deck_on_exit())
 		  DestroyWindow(global_main_hwnd);
 		else if (num_failed)
 		  reset_decklist(global_current_deck, button_deck_num);
