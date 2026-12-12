@@ -10120,12 +10120,13 @@ int card_woolly_spider(int player, int card, event_t event){
 	 * Reach
 	 * Whenever ~ blocks a creature with flying, ~ gets +0/+2 until end of turn. */
 
-	if( current_turn != player && current_phase == PHASE_DECLARE_BLOCKERS && blocking(player, card, event) &&
-		! is_humiliated(player, card, AL_TRIG) )
-	{
-		card_instance_t *instance = get_card_instance( player, card );
-		if( get_abilities(1-player, instance->blocking, EVENT_ABILITIES, -1) & KEYWORD_FLYING ){
-			pump_until_eot(player, card, player, card, 0, 2);
+	if( event == EVENT_DECLARE_BLOCKERS && current_turn != player && blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG) ){
+		char marked[2][151] = {{0}};
+		mark_each_creature_blocked_by_me(player, card, marked);
+		for( int c = 0; c < active_cards_count[1-player]; ++c ){
+			if( marked[1-player][c] && check_for_ability(1-player, c, KEYWORD_FLYING) ){
+				pump_until_eot(player, card, player, card, 0, 2);
+			}
 		}
 	}
 	return 0;

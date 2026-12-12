@@ -1697,7 +1697,7 @@ int card_thrashing_brontodon(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( validate_target(player, card, &td, 0) ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_SACRIFICE);
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		}
 	}
 

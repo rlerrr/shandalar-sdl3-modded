@@ -5392,7 +5392,7 @@ int card_rakdos_ringleader(int player, int card, event_t event){
 	Whenever ~ deals combat damage to a player, that player discards a card at random.
 	|B: Regenerate ~. */
 
-	whenever_i_deal_damage_to_a_player_he_discards_a_card(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE, 0);
+	whenever_i_deal_damage_to_a_player_he_discards_a_card(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE, 1);
 	return regeneration(player, card, event, MANACOST_B(1));
 }
 

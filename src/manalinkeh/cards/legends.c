@@ -1639,11 +1639,8 @@ int card_cyclopean_mummy(int player, int card, event_t event){
 	Creature - Zombie 2/1
 	When ~ dies, exile it. */
 
-	if (event == EVENT_GRAVEYARD_FROM_PLAY && in_play(player, card) && affect_me(player, card) && !check_for_death_trigger_removal(player, card)){
-		card_instance_t* instance = get_card_instance(player, card);
-		if( instance->kill_code >= KILL_DESTROY && instance->kill_code <= KILL_SACRIFICE ){
-			instance->kill_code = KILL_EXILE;
-		}
+	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+		exile_from_owners_graveyard(player, card);
 	}
 	return 0;
 }

@@ -3171,10 +3171,10 @@ int card_benefaction_of_rhonas(int player, int card, event_t event){
 		  test.no_shuffle = 1;
 		  test.create_minideck = sz;
 
-		  if (new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test) != -1)
+		  if (new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test) >= 0)
 			--sz;
 
-		  if (deck_ptr[player][0] != -1)
+		  if (sz > 0)
 			{
 			  new_default_test_definition(&test, TYPE_ENCHANTMENT, "Select an enchantment card.");
 			  test.no_shuffle = 1;

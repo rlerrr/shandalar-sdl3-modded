@@ -1537,12 +1537,17 @@ int card_quest_for_the_gemblades(int player, int card, event_t event){
 	 * Whenever a creature you control deals combat damage to a creature, you may put a quest counter on ~.
 	 * Remove a quest counter from ~ and sacrifice it: Put four +1/+1 counters on target creature. */
 
-	card_instance_t* damage = combat_damage_being_dealt(event);
-	if( damage && (damage->targets[3].player & TYPE_CREATURE) ){
-		check_damage(player, -1, event, DDBM_MUST_BE_COMBAT_DAMAGE, player, card);
+	if( event == EVENT_CAN_CAST ){
+		return 1;
 	}
 
-	int result = resolve_damage_trigger(player, card, event, DDBM_MUST_BE_COMBAT_DAMAGE, player, card);
+	ddbm_flags_t mode = DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_CREATURE | DDBM_TRIGGER_OPTIONAL;
+	card_instance_t* damage = combat_damage_being_dealt(event);
+	if( damage && (damage->targets[3].player & TYPE_CREATURE) ){
+		check_damage(player, -1, event, mode, player, card);
+	}
+
+	int result = resolve_damage_trigger(player, card, event, mode, player, card);
 	if( result )
 		add_counters(player, card, player, card, COUNTER_QUEST, result);
 

@@ -1605,6 +1605,9 @@ int card_defiant_salvager(int player, int card, event_t event){
 	Creature - Aetherborn Artificer 2/2
 	Sacrifice an artifact or creature: Put a +1/+1 counter on ~. Activate this ability only any time you could cast a sorcery.
 	*/
+	if( event == EVENT_CAN_ACTIVATE && !can_sorcery_be_played(player, event) ){
+		return 0;
+	}
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 	card_instance_t *instance = get_card_instance(player, card);
 	add_1_1_counter(player, card, instance->parent_controller, instance->parent_card);

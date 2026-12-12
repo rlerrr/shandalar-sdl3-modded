@@ -3970,15 +3970,15 @@ int card_netcaster_spider(int player, int card, event_t event){
 	  2/3
 	*/
 
-	if( event == EVENT_DECLARE_BLOCKERS && current_turn != player && ! is_humiliated(player, card, AL_TRIG) ){
-		card_instance_t *instance = get_card_instance( player, card );
-		if( instance->blocking < 255 ){
-			if( check_for_ability(1-player, instance->blocking, KEYWORD_FLYING) ){
+	if( event == EVENT_DECLARE_BLOCKERS && current_turn != player && blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG) ){
+		char marked[2][151] = {{0}};
+		mark_each_creature_blocked_by_me(player, card, marked);
+		for( int c = 0; c < active_cards_count[1-player]; ++c ){
+			if( marked[1-player][c] && check_for_ability(1-player, c, KEYWORD_FLYING) ){
 				pump_until_eot(player, card, player, card, 2, 0);
 			}
 		}
 	}
-
 	return 0;
 }
 

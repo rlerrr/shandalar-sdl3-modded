@@ -792,7 +792,7 @@ int card_cavalry_master(int player, int card, event_t event){
 		int p = current_turn;
 		int count = active_cards_count[p]-1;
 		while( count > -1 ){
-				if( in_play(p, count) && is_attacking(p, count) && check_for_special_ability(p, count, SP_KEYWORD_FLANKING) && !is_humiliated(p, count, AL_KEY)){
+				if( count != card && in_play(p, count) && is_attacking(p, count) && check_for_special_ability(p, count, SP_KEYWORD_FLANKING) && !is_humiliated(p, count, AL_KEY)){
 					int c2 = active_cards_count[1-p]-1;
 					while( c2 > -1 ){
 							if( in_play(1-p, c2) && is_what(1-p, c2, TYPE_CREATURE) ){

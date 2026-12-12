@@ -2336,8 +2336,8 @@ int card_jade_idol(int player, int card, event_t event){
 	arcane_spirit_spell_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_SP_ABILITY ){ 
-		int legacy = artifact_animation(player, card, player, card, 1, 4, 4, 0, 0);
-		get_card_instance(player, legacy)->targets[9].card = SUBTYPE_SPIRIT;
+		artifact_animation(player, card, player, card, 1, 4, 4, 0, 0);
+		add_a_subtype_until_eot(player, card, player, card, SUBTYPE_SPIRIT);
 	}
 
 	return 0;

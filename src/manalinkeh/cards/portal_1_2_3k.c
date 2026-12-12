@@ -829,15 +829,15 @@ int card_primeval_force(int player, int card, event_t event){
 		default_test_definition(&test, TYPE_LAND);
 		test.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
 		scnprintf(test.message, 100, "%s", get_hacked_land_text(player, card, "Select a %s to sacrifice.", SUBTYPE_FOREST));
-		test.qty = 2;
+		test.qty = 3;
 
 		int kill_me = 1;
 		if( new_can_sacrifice(player, card, player, &test) ){
 			test.qty = 1;
-			int sacced[2];
+			int sacced[3];
 			int sc = 0;
 			int i;
-			for(i=0; i<2; i++){
+			for(i=0; i<3; i++){
 				sacced[i] = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_RETURN_CHOICE, &test);
 				if( ! sacced[i] ){
 					break;
@@ -846,11 +846,11 @@ int card_primeval_force(int player, int card, event_t event){
 			}
 			for(i=0; i<sc; i++){
 				state_untargettable(BYTE2(sacced[i]), BYTE3(sacced[i]), 0);
-				if( sc == 2 ){
+				if( sc == 3 ){
 					kill_card(BYTE2(sacced[i]), BYTE3(sacced[i]), KILL_SACRIFICE);
 				}
 			}
-			if( sc == 2 ){
+			if( sc == 3 ){
 				kill_me = 0;
 			}
 		}

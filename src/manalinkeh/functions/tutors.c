@@ -377,15 +377,16 @@ int spell_return_one_or_two_cards_from_gy_to_hand(int player, int card, event_t 
 
   if (event == EVENT_RESOLVE_SPELL)
 	{
-	  card_instance_t* instance = get_card_instance(player, card);
-
-	  int i, num_validated = 0;;
-	  for (i = 0; i <= 1; ++i)
-		if (validate_target_from_grave_source(player, card, player, i) >= 0)
-		  {
-			from_grave_to_hand(player, instance->targets[i].player, TUTOR_HAND);
-			++num_validated;
-		  }
+	  int num_validated = 0;
+	  for (int i = 0; i <= 1; ++i)
+		{
+		  int pos = validate_target_from_grave_source(player, card, player, i);
+		  if (pos >= 0)
+			{
+			  from_grave_to_hand(player, pos, TUTOR_HAND);
+			  ++num_validated;
+			}
+		}
 
 	  if (num_validated == 0)
 		spell_fizzled = 1;
