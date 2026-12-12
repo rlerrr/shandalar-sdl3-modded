@@ -287,8 +287,14 @@ static void threshold_mod_for_pt_and_abilitie(int player, int card, event_t even
 }
 
 static int discard_multiple_cards_at_once(int player, int card, int ai_max){
-	int hand_copy[2][hand_count[player]];
+	int hand_copy[2][MAX(1, active_cards_count[player])];
 	int hcc = 0;
+	for(int c = 0; c < active_cards_count[player]; ++c){
+		if( in_hand(player, c) ){
+			hand_copy[0][hcc] = get_card_instance(player, c)->internal_card_id;
+			hand_copy[1][hcc++] = c;
+		}
+	}
 
 	test_definition_t this_test;
 	new_default_test_definition(&this_test, TYPE_ANY, "Select a card to discard.");
@@ -311,7 +317,7 @@ static int discard_multiple_cards_at_once(int player, int card, int ai_max){
 	int i;
 	for(i=0; i<hcc; i++){
 		if( hand_copy[0][i] == iid_draw_a_card ){
-			new_discard_card(player, hand_copy[1][i], 0, player);
+			new_discard_card(player, hand_copy[1][i], player, 0);
 		}
 	}
 	return amount;
@@ -3459,7 +3465,7 @@ int card_haunting_echoes(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			int exiled[count_graveyard(instance->targets[0].player)];
+			int exiled[500];
 			int ec = 0;
 			int count = count_graveyard(instance->targets[0].player)-1;
 			while( count > -1 ){
@@ -3492,7 +3498,7 @@ int card_haunting_echoes(int player, int card, event_t event){
 				choice = do_dialog(player, player, card, -1, -1, " Remove All Matches\n Manually Pick Cards", 0);
 			}
 			if( choice == 0 ){
-				count = count_deck(instance->targets[0].player);
+				count = count_deck(instance->targets[0].player)-1;
 				while( count > -1 ){
 						int i;
 						int found = 0;
@@ -3517,10 +3523,13 @@ int card_haunting_echoes(int player, int card, event_t event){
 					test_definition_t test;
 					default_test_definition(&test, TYPE_ANY);
 					scnprintf(test.message, 100, "Select a card named %s to exile.", cards_ptr[csvid]->name);
+					test.id = csvid;
+					test.no_shuffle = 1;
 					test.qty = count_deck(instance->targets[0].player);
 					new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_RFG, 0, AI_FIRST_FOUND, &test);
 				}
 			}
+			shuffle(instance->targets[0].player);
 		}
 		kill_card( player, card, KILL_DESTROY );
 	}

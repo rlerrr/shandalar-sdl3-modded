@@ -917,33 +917,42 @@ static int remove_until_eot_legacy(int player, int card, event_t event){
 	if (instance->targets[1].card && eot_trigger(player, card, event)){
 		if( check_rfg(instance->targets[0].player, cards_data[instance->targets[0].card].id) ){
 			int new_card = instance->targets[0].card;
-			int card_added = add_card_to_hand(instance->targets[0].player, new_card);
+			int owner = instance->targets[0].player;
+			int controller = (instance->targets[1].player & RETURN_UNDER_CONTROLLER) ? player : owner;
+			int card_added = add_card_to_hand(controller, new_card);
+			if( controller != owner ){
+				if( owner == AI ){
+					add_state(controller, card_added, STATE_OWNED_BY_OPPONENT);
+				} else {
+					remove_state(controller, card_added, STATE_OWNED_BY_OPPONENT);
+				}
+			}
 			int good = 1;
-			if( is_aura(instance->targets[0].player, card_added) ){
-				good = call_card_function(instance->targets[0].player, card_added, EVENT_CAN_CAST);
+			if( is_aura(controller, card_added) ){
+				good = call_card_function(controller, card_added, EVENT_CAN_CAST);
 				if( good ){
-					set_special_flags3(instance->targets[0].player, card_added, SF3_IN_PLAY_DIRECTLY);
+					set_special_flags3(controller, card_added, SF3_IN_PLAY_DIRECTLY);
 				}
 			}
 			if( good ){
-				remove_card_from_rfg(instance->targets[0].player, cards_data[instance->targets[0].card].id);
-				if( (instance->targets[1].player & 1) || ((instance->targets[1].player & 2) && is_what(instance->targets[0].player, card_added, TYPE_CREATURE)) ){
-					add_1_1_counter(player, card, instance->targets[0].player, card_added);
+				remove_card_from_rfg(owner, cards_data[instance->targets[0].card].id);
+				if( (instance->targets[1].player & 1) || ((instance->targets[1].player & 2) && is_what(controller, card_added, TYPE_CREATURE)) ){
+					add_1_1_counter(player, card, controller, card_added);
 				}
 				if( instance->targets[1].player & 2 ){
-					if( is_what(instance->targets[0].player, card_added, TARGET_TYPE_PLANESWALKER) )
-						add_counters(player, card, instance->targets[0].player, card_added, COUNTER_LOYALTY, 1);
+					if( is_what(controller, card_added, TARGET_TYPE_PLANESWALKER) )
+						add_counters(player, card, controller, card_added, COUNTER_LOYALTY, 1);
 				}
-				put_into_play(instance->targets[0].player, card_added);
+				put_into_play(controller, card_added);
 				if( instance->display_pic_csv_id == CARD_ID_VANISH_INTO_MEMORY ){
-					multidiscard(player, get_toughness(instance->targets[0].player, card_added), 0);
+					multidiscard(player, get_toughness(controller, card_added), 0);
 				}
 				if( instance->display_pic_csv_id == CARD_ID_NEZAHAL_PRIMAL_TIDE ){
-					get_card_instance(instance->targets[0].player, card_added)->state |= STATE_TAPPED;
+					get_card_instance(controller, card_added)->state |= STATE_TAPPED;
 				}
 			}
 			else{
-				obliterate_card(instance->targets[0].player, card_added);
+				obliterate_card(controller, card_added);
 			}
 		}
 		kill_card(player, card, KILL_EXILE);

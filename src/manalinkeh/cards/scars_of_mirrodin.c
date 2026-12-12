@@ -2417,7 +2417,10 @@ int card_argent_sphynx(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION){
 		card_instance_t *instance = get_card_instance( player, card );
-		blink_effect_controller(instance->parent_controller, instance->parent_card, 0);
+		int legacy = remove_until_eot(player, card, instance->parent_controller, instance->parent_card);
+		if( legacy >= 0 ){
+			get_card_instance(player, legacy)->targets[1].player |= RETURN_UNDER_CONTROLLER;
+		}
 	}
 
 	return generic_activated_ability(player, card, event, 0, MANACOST_U(1), 0, NULL, NULL);
@@ -4244,9 +4247,9 @@ int card_heavy_arbalest(int player, int card, event_t event){
 			granted_generic_activated_ability(player, card, p, c, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0,
 												&td1, "TARGET_ANY");
 			if( spell_fizzled != 1 ){
-				card_instance_t *equip = get_card_instance(p, c);
-				instance->targets[0] = equip->targets[0];
-				instance->number_of_targets = 1;
+				// The granted ability already stores its target on the equipment.
+				instance->targets[2].player = p;
+				instance->targets[2].card = c;
 				instance->targets[1].player = get_protections_from(p, c);
 			}
 		}
@@ -4262,14 +4265,8 @@ int card_heavy_arbalest(int player, int card, event_t event){
 			td1.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 			td1.illegal_abilities = instance->targets[1].player;
 			if( valid_target(&td1) ){
-				if( is_equipping(instance->parent_controller, instance->parent_card) ){
-					card_instance_t *parent = get_card_instance(instance->parent_controller, instance->parent_card);
-					damage_creature(instance->targets[0].player, instance->targets[0].card, 2,
-									parent->damage_target_player, parent->damage_target_card);
-				}
-				else{
-					damage_target0(player, card, 2);
-				}
+				damage_creature(instance->targets[0].player, instance->targets[0].card, 2,
+								instance->targets[2].player, instance->targets[2].card);
 			}
 		}
 	}

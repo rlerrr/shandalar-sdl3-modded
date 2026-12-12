@@ -1509,6 +1509,7 @@ int card_bitter_revelation(int player, int card, event_t event){
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_ANY, "Select a card.");
 			this_test.qty = to_add;
+			this_test.no_shuffle = 1;
 			this_test.create_minideck = to_reveal;
 			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
 			int to_mill = to_reveal-to_add;

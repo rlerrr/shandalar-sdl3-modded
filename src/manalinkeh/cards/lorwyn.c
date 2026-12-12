@@ -1063,28 +1063,21 @@ int card_battlewand_oak(int player, int card, event_t event){
 	Whenever |Ha Forest enters the battlefield under your control, ~ gets +2/+2 until end of turn.
 	Whenever you cast a Treefolk spell, ~ gets +2/+2 until end of turn. */
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) && reason_for_trigger_controller == player ){
-		if( trigger_cause_controller == player ){
-			int mode = 0;
-			test_definition_t test;
-			default_test_definition(&test, TYPE_PERMANENT);
-			test.subtype = SUBTYPE_FOREST;
-			mode += new_make_test_in_play(trigger_cause_controller, trigger_cause, -1, &test);
-			test.subtype = SUBTYPE_TREEFOLK;
-			mode += new_make_test_in_play(trigger_cause_controller, trigger_cause, -1, &test);
-			if( mode ){
-				get_card_instance(player, card)->info_slot = mode;
-				etb_ability_global(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, 0, player, card);
-			}
-		}
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY ){
+		test_definition_t forest;
+		default_test_definition(&forest, TYPE_LAND);
+		forest.subtype = get_hacked_subtype(player, card, SUBTYPE_FOREST);
+		etb_ability_global(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &forest, player, card);
 	}
-
-	if( event == EVENT_ETB_ABILITY ){
-		int amount = 2*get_card_instance(player, card)->info_slot;
-		get_card_instance(player, card)->info_slot = 0;
-		pump_until_eot_merge_previous(player, card, player, card, amount, amount);
+	if( trigger_condition == TRIGGER_SPELL_CAST ){
+		test_definition_t treefolk;
+		default_test_definition(&treefolk, TYPE_ANY);
+		treefolk.subtype = SUBTYPE_TREEFOLK;
+		sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, 0, &treefolk, player, card);
 	}
-
+	if( event == EVENT_ETB_ABILITY || event == EVENT_SP_ABILITY ){
+		pump_until_eot_merge_previous(player, card, player, card, 2, 2);
+	}
 	return 0;
 }
 

@@ -5522,9 +5522,19 @@ int card_hazorets_monument(int player, int card, event_t event){
 
 	sp_ability_trigger(player, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);
 
-	if( event == EVENT_SP_ABILITY ){
-		draw_cards(player, 1);
-		discard(player, 0, player);
+	if( event == EVENT_SP_ABILITY && hand_count[player] > 0 ){
+		if( IS_AI(player) ){
+			discard(player, 0, player);
+			draw_cards(player, 1);
+			return 0;
+		}
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_ANY, "Select a card to discard.");
+		int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MIN_VALUE, -1, &test);
+		if( selected != -1 ){
+			new_discard_card(player, selected, player, 0);
+			draw_cards(player, 1);
+		}
 	}
 
 	return 0;

@@ -5953,7 +5953,7 @@ int card_rangers_guile(int player, int card, event_t event){
 	/* Ranger's Guile	|G
 	 * Instant
 	 * Target creature you control gets +1/+1 and gains hexproof until end of turn. */
-	return vanilla_instant_pump(player, card, event, ANYBODY, player, 1, 1, 0, SP_KEYWORD_HEXPROOF);
+	return vanilla_instant_pump(player, card, event, player, player, 1, 1, 0, SP_KEYWORD_HEXPROOF);
 }
 
 int card_rebuke(int player, int card, event_t event){

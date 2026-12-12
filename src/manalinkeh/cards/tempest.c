@@ -3126,7 +3126,7 @@ int card_krakilin(int player, int card, event_t event){
 
 
 	if( IS_GAA_EVENT(event) ){
-		regeneration(player, card, event, MANACOST_XG(1, 1));
+		return regeneration(player, card, event, MANACOST_XG(1, 1));
 	}
 
 	return card_ivy_elemental(player, card, event);

@@ -2924,7 +2924,7 @@ int card_kondas_banner(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 		int eq_player = instance->damage_target_player;
 		int eq_card = instance->damage_target_card;
-		if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && ! affect_me(eq_player, eq_card) ){
+		if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && is_what(affected_card_controller, affected_card, TYPE_CREATURE) ){
 			if( shares_creature_subtype(eq_player, eq_card, affected_card_controller, affected_card) ){
 				event_result++;
 			}

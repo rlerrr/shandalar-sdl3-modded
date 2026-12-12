@@ -863,6 +863,7 @@ int vanilla_aura(int player, int card, event_t event, int pref_controller);	// A
 int disabling_aura(int player, int card, int event);	// A frontend to vanilla_aura() with AI settings for Pacifism-like auras.
 int select_one_and_mill_the_rest(int player, int, int, int);
 int select_one_and_put_the_rest_on_bottom(int player, int, int);
+#define RETURN_UNDER_CONTROLLER 4
 int remove_until_eot(int player, int card, int t_player, int t_card);
 int regeneration(int player, int card, event_t event, int, int, int, int, int, int);
 int regeneration_mode(void);

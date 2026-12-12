@@ -6258,6 +6258,7 @@ int card_stoneseeder_hierophant(int player, int card, event_t event){
 		if( spell_fizzled != 1 ){
 			ai_modifier_for_land_untappers(player, card, 0);
 		}
+		return 0;
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){

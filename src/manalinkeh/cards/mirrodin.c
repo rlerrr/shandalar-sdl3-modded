@@ -723,12 +723,8 @@ int card_blinkmoth_well(int player, int card, event_t event){
 		}
 	}
 
-	if( instance->info_slot == CHOICE_TAP_ARTIFACT ){
-		if( instance->info_slot > 0 ){
-			if( valid_target(&td) ){
-				tap_card(instance->targets[0].player, instance->targets[0].card);
-			}
-		}
+	if( event == EVENT_RESOLVE_ACTIVATION && instance->info_slot == CHOICE_TAP_ARTIFACT && valid_target(&td) ){
+		tap_card(instance->targets[0].player, instance->targets[0].card);
 	}
 
 	return 0;

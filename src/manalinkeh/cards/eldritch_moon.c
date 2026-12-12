@@ -4611,6 +4611,8 @@ int card_shreds_of_sanity(int player, int card, event_t event)
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		card_instance_t* instance = get_card_instance(player, card);
+		instance->info_slot = 0;
 		if( ! graveyard_has_shroud(player) ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_INSTANT, "Select target instant card.");
@@ -4618,9 +4620,9 @@ int card_shreds_of_sanity(int player, int card, event_t event)
 			test.id_flag = DOESNT_MATCH;
 			int base_target = 0;
 			int iid = -1;
-			int selected = new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &test, base_target);
-			if( selected != -1 ){
-				base_target++;
+			int selected = -1;
+			if( select_target_from_grave_source(player, card, player, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, &test, base_target) != -1 ){
+				selected = instance->targets[base_target++].player;
 				iid = turn_card_in_grave_face_down(player, selected);
 			}
 
@@ -4628,23 +4630,31 @@ int card_shreds_of_sanity(int player, int card, event_t event)
 			new_default_test_definition(&test2, TYPE_SORCERY, "Select target sorcery card.");
 			test2.id = cards_data[iid_draw_a_card].id;
 			test2.id_flag = DOESNT_MATCH;
-			new_select_target_from_grave(player, card, player, 0, AI_MAX_VALUE, &test2, base_target);
+			if( select_target_from_grave_source(player, card, player, SFG_NO_SPELL_FIZZLED, AI_MAX_VALUE, &test2, base_target) != -1 ){
+				base_target++;
+			}
 
 			if( iid != -1 ){
 				turn_card_in_grave_face_up(player, selected, iid);
 			}
 
-			get_card_instance(player, card)->info_slot = base_target;
+			instance->info_slot = base_target;
 		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		int i;
-		for(i=0; i<2; i++){
-			int selected = validate_target_from_grave(player, card, player, i);
+		int count = get_card_instance(player, card)->info_slot;
+		int returned = 0;
+		for(int i=0; i<count; i++){
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if( selected != -1 ){
+				returned++;
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 			}
+		}
+		if( count && !returned ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
 		}
 		discard(player, 0, player);
 		kill_card(player, card, KILL_EXILE);

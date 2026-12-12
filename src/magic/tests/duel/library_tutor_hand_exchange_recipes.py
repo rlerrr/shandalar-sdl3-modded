@@ -364,6 +364,7 @@ class Scene(_PilotScene):
  def rites(self):
   p=self.actor;discard=list(self.zones[p]['hand']);positive=self.mode not in ('zero','no_hand');chosen=[next(r for r in self.zones[p]['library'] if self.cards[r][0]=='Forest')] if positive and self.zones[p]['library'] else []
   self.emit('discard_policy',value=1 if positive else 0)
+  if not positive and discard:self.choose(discard[0],optional=True)
   if positive:
    for r in chosen:self.choose(r)
   elif self.zones[p]['library']:self.choose(self.zones[p]['library'][0],optional=True)
