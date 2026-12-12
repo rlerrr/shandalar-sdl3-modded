@@ -67,6 +67,8 @@ def main():
     definitions.insert(0, "\n".join(declarations))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text('#include <stdio.h>\n#include "magic/src/game_support.h"\n'
+                      '#include "manalinkeh/inspired_trigger.h"\n'
+                      '#include "manalinkeh/blocked_trigger.h"\n'
                       '#include "magic/src/duel_host.h"\n'
                       '#include "magic/src/global_strings.h"\n'
                       'extern int ai_blocker_count;\nextern int ai_blocker_cards[16];\n'

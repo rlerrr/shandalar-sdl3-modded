@@ -33,6 +33,16 @@ add_custom_target(shandalar_version_header_target
   VERBATIM
 )
 
+add_library(adventure_protobuf STATIC
+  save/adventure.pb.c
+  save/file.c
+  save/nanopb/pb_common.c
+  save/nanopb/pb_decode.c
+  save/nanopb/pb_encode.c
+)
+target_compile_definitions(adventure_protobuf PUBLIC PB_FIELD_32BIT)
+target_include_directories(adventure_protobuf PUBLIC save/nanopb PRIVATE "${SHANDALAR_SRC_ROOT}")
+
 add_library(shandalar_duel_engine STATIC
   src/shandalar.c
   src/adventure_input.c
@@ -42,6 +52,7 @@ add_library(shandalar_duel_engine STATIC
   src/card_pool.c
   src/campaign_card_pool.c
   src/adventure_save.c
+  save/state.c
   src/adventure_sound.c
   src/adventure_ui.c
   src/world_generation.c
@@ -135,6 +146,7 @@ target_include_directories(shandalar_duel_engine BEFORE PUBLIC
   "${SHANDALAR_SRC_ROOT}/magic/compat"
 )
 target_link_libraries(shandalar_duel_engine PUBLIC
+  adventure_protobuf
   manalinkeh_static
   deckdll_modded
   cardart_modded
@@ -312,6 +324,12 @@ if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)
 endif()
 
 if(SHANDALAR_BUILD_TESTS AND WIN32)
+  add_executable(adventure_save_test tests/adventure_save_test.c save/state.c)
+  target_include_directories(adventure_save_test PRIVATE "${SHANDALAR_SRC_ROOT}/magic/compat" "${SHANDALAR_SRC_ROOT}")
+  target_compile_definitions(adventure_save_test PRIVATE SHANDALAR MODERN_FIXES)
+  target_link_libraries(adventure_save_test PRIVATE adventure_protobuf shandalar_platform)
+  add_test(NAME adventure_save_test COMMAND adventure_save_test)
+
   add_executable(card_pool_test tests/card_pool_test.c src/card_pool.c)
   target_include_directories(card_pool_test PRIVATE "${SHANDALAR_SRC_ROOT}")
   target_link_libraries(card_pool_test PRIVATE shandalar_platform)
@@ -365,7 +383,7 @@ if(SHANDALAR_BUILD_TESTS AND WIN32)
   )
   set_source_files_properties("${mok_ai_bridge_source}" PROPERTIES
     COMPILE_DEFINITIONS MANALINKEH_STATIC
-    INCLUDE_DIRECTORIES "${SHANDALAR_SRC_ROOT}/manalinkeh"
+    INCLUDE_DIRECTORIES "${SHANDALAR_SRC_ROOT}/manalinkeh;${SHANDALAR_SRC_ROOT}/manalinkeh/functions"
   )
   add_executable(mok_engine_test ../magic/tests/mok_engine_test.c "${mok_test_engine_source}"
                  "${mok_ai_bridge_source}" ../magic/src/duel_host.c)

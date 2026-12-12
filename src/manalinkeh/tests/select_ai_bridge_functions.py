@@ -9,6 +9,8 @@ for filename, names in [('engine.c', ['ai_assign_blockers']),
                         ('targets.c', ['replay_ai_target_choice', 'choose_ai_target']),
                         ('events.c', ['dispatch_trigger_impl', 'dispatch_trigger']),
                         ('deck.c', ['initialize_card_extensions', 'memcpy_inst_and_ext']),
+                        ('static_host.c', ['manalinkeh_capture_runtime_snapshot',
+                                           'manalinkeh_restore_runtime_snapshot']),
                         ('windows.c', ['copy_to_display_start', 'copy_to_display_end'])]:
     source = (root / filename).read_text(encoding="utf-8")
     for name in names:
@@ -26,7 +28,9 @@ state_names = ['card_flags', 'your_spells_cant_be_countered_by_color', 'mana_col
 state = '\n'.join(re.search(rf'(?m)^(?:int|uint32_t|uint8_t) {name}[^;]*;', engine).group()
                   for name in state_names)
 definitions.insert(0, extensions + '\n' + state)
-definitions.append((root / 'static_host.c').read_text(encoding="utf-8"))
+# Keep the snapshot declarations, excluding unrelated card handlers.
+host = (root / 'static_host.c').read_text(encoding="utf-8")
+definitions.insert(0, host[:host.index(";", host.index("extern void duel_rules_snapshot_restore")) + 1])
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text('#undef SHANDALAR\n#include "manalink.h"\n'
                   '#define initialize_card_extensions manalinkeh_initialize_card_extensions\n'

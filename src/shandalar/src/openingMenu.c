@@ -5,6 +5,8 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "shandalar/save/save.h"
+#include <stdlib.h>
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
 #include "facemaker/src/facemaker_types.h"
@@ -501,18 +503,9 @@ int RunOpeningMenu(void)
   int copied_entry_count;
   EncodedImage *sprite_entry_pointers[100];
   int menu_context;
-#ifdef MODERN_FIXES
-  char map_name[100];
-#else
-  char *map_name;
-#endif
+  char save_name[] = "MAGIC3.SVE";
   int loop_index;
 
-#ifdef MODERN_FIXES
-  strcpy(map_name, "magic3.map");
-#else
-  map_name = "magic3.map";
-#endif
   if (g_opening_menu_strings_loaded == 0)
   {
     g_opening_menu_text_table = LoadIniEscapedStringTable(g_advbuttons_ini_file, "openingMenu", g_ini_string_scratch);
@@ -522,7 +515,7 @@ int RunOpeningMenu(void)
   SetFontStyleSize(6, ScaleUiCoordinate(0x14));
 
 loop:
-  strcpy(map_name, "magic3.map");
+  save_name[5] = '3';
   g_menu_selection_value = -1;
 
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
@@ -542,28 +535,25 @@ loop:
       global_screen_height - GetFontLineHeight(g_page0_window_bounds->font_slot),
       "%s", SHANDALAR_BUILD_VERSION);
 
-  g_opening_menu_entry_enabled[2] = FileExists(map_name);
+  g_opening_menu_entry_enabled[2] = AdventureSaveExists(save_name);
   for (loop_index = 4; loop_index < 0xe; loop_index = loop_index + 1)
   {
     if (loop_index >= 10)
     {
-      map_name[5] = (char)(loop_index + 'W');
+      save_name[5] = (char)(loop_index + 'W');
     }
     else
     {
-      map_name[5] = (char)(loop_index + '0');
+      save_name[5] = (char)(loop_index + '0');
     }
 
-    if (FileExists(map_name) != 0)
+    if (AdventureSaveExists(save_name) != 0)
     {
       break;
     }
   }
 
-  if (loop_index == 0xe)
-  {
-    g_opening_menu_entry_enabled[1] = 0;
-  }
+  g_opening_menu_entry_enabled[1] = loop_index != 0xe;
 
   sprite_entry_index = 0;
   ReadSpriteEntryPointers(sprite_entry_pointers, "begin.spr");
@@ -1699,7 +1689,6 @@ int DrawLoadSaveFrame(FacemakerWindowBounds *window, int x, int y, int width, in
 int RunLoadSaveMenu(int save_mode)
 {
   int menu_control_count;
-  size_t text_index;
   int key_code;
   char saved_slot_name[0xff];
   char edit_buffer[0x101];
@@ -1710,11 +1699,10 @@ int RunLoadSaveMenu(int save_mode)
   int frame_width;
   int menu_context;
   int row;
-  char map_path[16];
+  char save_path[] = "MAGIC4.SVE";
   int slot_index;
-  FILE *save_desc_file;
+  sve_Adventure *preview;
 
-  strcpy(map_path, "magic4.map");
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
   LoadPcxResource(1, 0, 0, "menopt.pic", (g_graphics_bpp == 8) ? &g_palette_data_words : (void *)1);
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
@@ -1760,29 +1748,14 @@ int RunLoadSaveMenu(int save_mode)
     strcpy(g_ui_message_buffer, gs_loadsave_0077d1b0[1]);
   }
 
-  map_path[5] = '4';
-  save_desc_file = fopen("saveDescs", save_mode != 0 ? "r+t" : "rt");
-  if (!save_desc_file && save_mode != 0)
+  preview = calloc(1, sizeof(*preview));
+  for (slot_index = 0; slot_index < 10; ++slot_index)
   {
-    save_desc_file = fopen("saveDescs", "w+t");
-  }
-  for (slot_index = 0; slot_index < 10; slot_index = slot_index + 1)
-  {
-    if (save_desc_file && fgets(g_loadsave_slot_descriptions[slot_index], 0x40, save_desc_file))
-    {
-      text_index = strlen(g_loadsave_slot_descriptions[slot_index]);
-      if (text_index != 0 && (g_loadsave_slot_descriptions[slot_index][text_index - 1] == '\n' ||
-                              g_loadsave_slot_descriptions[slot_index][text_index - 1] == '\r'))
-      {
-        g_loadsave_slot_descriptions[slot_index][text_index - 1] = '\0';
-      }
-    }
-    else
-    {
-      g_loadsave_slot_descriptions[slot_index][0] = '\0';
-    }
-    map_path[5] = (char)int_to_hex_digit(slot_index + 4);
-    g_loadsave_slot_has_data[slot_index] = FileExists(map_path);
+    save_path[5] = (char)int_to_hex_digit(slot_index + 4);
+    g_loadsave_slot_has_data[slot_index] = preview && ReadAdventureSave(save_path, preview);
+    if (g_loadsave_slot_has_data[slot_index])
+      snprintf(g_loadsave_slot_descriptions[slot_index], sizeof(g_loadsave_slot_descriptions[slot_index]),
+               "%s", preview->description[0] ? preview->description : preview->player_name);
     if (g_loadsave_slot_has_data[slot_index] == 0)
     {
       strcpy(g_loadsave_slot_descriptions[slot_index], gs_loadsave_0077d1b0[2]);
@@ -1793,6 +1766,7 @@ int RunLoadSaveMenu(int save_mode)
     }
   }
 
+  free(preview);
   if (g_loadsave_menu_controls[0].base_x == g_loadsave_menu_controls[0].x)
   {
     for (slot_index = 0; slot_index < 11; slot_index = slot_index + 1)
@@ -1885,7 +1859,7 @@ restart_menu_loop:
       switch (key_code)
       {
       case 0x4b00:
-        if (g_loadsave_cursor_index >= 0)
+        if (g_loadsave_cursor_index > 0)
         {
           g_loadsave_cursor_index = g_loadsave_cursor_index - 1;
         }
@@ -1915,13 +1889,15 @@ restart_menu_loop:
         }
 
         g_loadsave_cursor_index--;
-        strcpy(edit_buffer + g_loadsave_cursor_index + 1, edit_buffer + g_loadsave_cursor_index + 2);
+        memmove(edit_buffer + g_loadsave_cursor_index + 1, edit_buffer + g_loadsave_cursor_index + 2,
+                  strlen(edit_buffer + g_loadsave_cursor_index + 2) + 1);
         break;
 
       case 0x5300:
         if (g_loadsave_cursor_index < (int)strlen(edit_buffer + 1))
         {
-          strcpy(edit_buffer + g_loadsave_cursor_index + 1, edit_buffer + g_loadsave_cursor_index + 2);
+          memmove(edit_buffer + g_loadsave_cursor_index + 1, edit_buffer + g_loadsave_cursor_index + 2,
+                  strlen(edit_buffer + g_loadsave_cursor_index + 2) + 1);
         }
         break;
 
@@ -1959,6 +1935,8 @@ restart_menu_loop:
         }
       }
 
+      if (g_loadsave_cursor_index > 63) g_loadsave_cursor_index = 63;
+      edit_buffer[64] = 0;
       strcpy(g_loadsave_slot_descriptions[selected_slot], edit_buffer + 1);
       DrawLoadSaveSlotEntry(selected_slot, 2);
     }
@@ -1971,20 +1949,8 @@ restart_menu_loop:
                sizeof(g_loadsave_slot_descriptions[selected_slot]),
                "Save Slot %d", selected_slot + 1);
     }
-    if (save_desc_file)
-    {
-      fseek(save_desc_file, 0, 0);
-      for (slot_index = 0; slot_index < 10; slot_index = slot_index + 1)
-      {
-        fprintf(save_desc_file, "%s\n", g_loadsave_slot_descriptions[slot_index]);
-      }
-    }
   }
 
-  if (save_desc_file)
-  {
-    fclose(save_desc_file);
-  }
   FreeSpriteBlob(g_loadsave_frame_sprites[0]);
   if (g_loadsave_cancel_button_sprites[0] != 0)
   {

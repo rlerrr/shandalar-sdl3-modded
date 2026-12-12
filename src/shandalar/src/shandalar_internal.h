@@ -358,6 +358,8 @@ void MarkPathConnection(int x, int y, int direction_index);
 int SampleAnimatedNoiseGridBilinear(int x_fixed, int y_fixed);
 void SaveGameToSlot(int save_slot_index);
 int RunLoadGameMenu(void);
+int AdventureSaveExists(const char *path);
+extern char g_loadsave_slot_descriptions[10][0x40];
 int load_selected_duel_save_slot(int save_slot_index);
 color_t single_color_test_bit_to_color_t(color_test_t color_test);
 void AddJournalEntry(int entry_type, int entry_arg);

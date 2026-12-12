@@ -585,7 +585,7 @@ int RebuildStatsJournalCounts(void)
                       g_stats_journal_spells_found =
                           g_stats_journal_artifacts_found = 0;
 
-  for (journal_index = 0; journal_index < 10000; journal_index = journal_index + 1)
+  for (journal_index = 0; journal_index < g_journal_entry_count; journal_index = journal_index + 1)
   {
     entry_type = g_journal_entries[journal_index].type;
     entry_arg = g_journal_entries[journal_index].arg;
@@ -596,6 +596,7 @@ int RebuildStatsJournalCounts(void)
     switch (entry_type)
     {
     case 2:
+      if ((entry_arg & 0x7f) >= 0x38) break;
       if ((entry_arg & 0x80) != 0)
       {
         g_stats_journal_failed_quests = g_stats_journal_failed_quests + 1;
@@ -608,6 +609,7 @@ int RebuildStatsJournalCounts(void)
       }
       break;
     case 4:
+      if ((entry_arg & 0x7f) >= 6) break;
       g_stats_journal_world_magic_counts[entry_arg & 0x7f] = g_stats_journal_world_magic_counts[entry_arg & 0x7f] + 1;
       break;
     case 7:
@@ -1293,7 +1295,7 @@ void RunStatsWorldMapJournalMenu(void)
   BlitGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
   g_stats_journal_previous_marker_x = -1;
   g_stats_journal_previous_marker_y = g_stats_journal_previous_marker_x;
-  for (journal_index = 0; journal_index < 10000; journal_index = journal_index + 1)
+  for (journal_index = 0; journal_index < g_journal_entry_count; journal_index = journal_index + 1)
   {
     if (g_journal_entries[journal_index].type == JOURNAL_ENTRY_NONE)
     {

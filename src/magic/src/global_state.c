@@ -27,6 +27,7 @@ void ShowMouseCursorNested(void);
 int GetSaveDriveIndex(void);
 int RunTextMenuAt(char *menu_text, int left_x, int top_y);
 int LoadGameFromPath(char *save_file_path);
+int AdventureSaveExists(const char *path);
 #endif
 
 // GLOBAL: MAGIC 0x005710f8
@@ -937,30 +938,22 @@ unsigned int load_or_probe_duel_save_slot(char *path, int probe_only)
   strcpy(path + 9, "SVE");
   if (probe_only != 0)
   {
-    g_save_file_fd = _open(path, 0x8000);
-    if (g_save_file_fd != -1)
-    {
-      strcat(g_ui_message_buffer, "OK\n");
-    }
-    else
-    {
 #ifdef SHANDALAR
-      sprintf(g_ui_message_buffer, "%s\n", gs_loadsave_0077d1b0[2]);
+    int exists = AdventureSaveExists(path);
+    strcat(g_ui_message_buffer, exists ? "OK\n" : gs_loadsave_0077d1b0[2]);
 #else
-      sprintf(g_ui_message_buffer, "%s\n", g_load_error_text);
+    int fd = _open(path, 0x8000);
+    int exists = fd != -1;
+    if (exists) _close(fd);
+    strcat(g_ui_message_buffer, exists ? "OK\n" : g_load_error_text);
 #endif
-    }
-    _close(g_save_file_fd);
-    return (g_save_file_fd != -1);
+    return exists;
   }
-
 #ifdef SHANDALAR
   return (unsigned int)LoadGameFromPath(path);
 #else
   return load_duel_save_file_ver1(path);
 #endif
-
-  return 1;
 }
 
 // FUNCTION: MAGIC 0x004ecdc0
@@ -1014,8 +1007,8 @@ int load_selected_duel_save_slot(int player)
 
     if (g_selected_save_slot_index == -1)
     {
-      RunTextMenuAt("Error Loading Save Game File:EXITING\n ", 100, 0x50);
-      exit(1);
+      ShowMouseCursorNested();
+      return -1;
     }
 
     ShowMouseCursorNested();

@@ -97,6 +97,12 @@ int score_current_ai_block_assignment(void)
   return score;
 }
 void human_assign_blockers(int player) { (void)player; }
+int graveyard_death_sources[2][500];
+int graveyard_death_turn;
+unsigned char manalinkeh_wish_collection_used[500];
+int duel_stack_resolution_depth;
+void manalinkeh_dispatch_pending_inspired(void) {}
+void manalinkeh_dispatch_pending_blocked(void) {}
 void manalinkeh_hostabi_request_duel_display_refresh(void) {}
 int dispatch_trigger2(int p, trigger_t t, const char *s, int a, int c, int d)
 { (void)p; (void)s; (void)a; (void)c; (void)d;

@@ -453,6 +453,7 @@ int RunAdventureSession(void)
   int initialized_world;
   unsigned int tile_mask;
   int game_setup_mode;
+  int selected_slot;
   int loop_index;
   int proceed_to_main_loop;
   int pending_ui_action_queued;
@@ -544,12 +545,17 @@ opening_menu:
     break;
   case 1:
     g_skip_new_game_state_initialization = 0;
-    load_selected_duel_save_slot(RunLoadGameMenu());
+    g_loadsave_skip_esc = 1;
+    selected_slot = RunLoadGameMenu();
+    g_loadsave_skip_esc = 0;
+    if (selected_slot < 0 || load_selected_duel_save_slot(selected_slot) < 0)
+      goto opening_menu;
     break;
 
   case 2:
     g_skip_new_game_state_initialization = 0;
-    load_selected_duel_save_slot(3);
+    if (load_selected_duel_save_slot(3) < 0)
+      goto opening_menu;
     break;
 
   case 3:

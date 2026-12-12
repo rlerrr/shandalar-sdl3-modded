@@ -2182,7 +2182,7 @@ loop:
         save_slot_index = RunLoadGameMenu();
         if (save_slot_index != -1)
         {
-          (void)load_selected_duel_save_slot(save_slot_index);
+          save_slot_index = load_selected_duel_save_slot(save_slot_index);
         }
         LoadPcxIntoPageNoPalette("advfac64.pic");
         RefreshAdventureInterfaceLayout();

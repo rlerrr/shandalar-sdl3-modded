@@ -11,6 +11,7 @@
 
 #include "platform/legacy_io.h"
 #include "defs.h"
+#include "shandalar/save/save.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
 #include "magic/src/global_duel_ui_ids.h"
@@ -55,29 +56,7 @@ void SaveGameToSlot(int save_slot_index)
     {
       g_selected_save_slot_index = save_slot_index;
       g_save_file_path[7] = (char)int_to_hex_digit(save_slot_index);
-      if (SaveGameWithMessage(g_save_file_path) != 0)
-      {
-        if (g_save_errno == 0)
-        {
-          strcpy(g_ui_message_buffer, " Game has been saved.\n");
-        }
-        else
-        {
-          strcpy(g_ui_message_buffer, " Game NOT saved.\n");
-          FillGraphicsRect(g_page0_window_bounds, 0x40, 0x7f, 0xc0, 0x22, 0xc);
-        }
-
-        if (g_save_errno == 0xd)
-        {
-          strcat(g_ui_message_buffer, " Write access denied.\n");
-        }
-
-        if (g_save_errno == 0x1c)
-        {
-          strcat(g_ui_message_buffer, " Disk Full.\n");
-        }
-        strcat(g_ui_message_buffer, " Press key to continue.\n");
-      }
+      g_save_errno = SaveGameWithMessage(g_save_file_path) ? 0 : EIO;
     }
   }
   ShowMouseCursorNested();
@@ -103,147 +82,88 @@ int GetSaveDriveIndex(void)
   return tolower(g_save_file_path[0]) - 0x61;
 }
 
-// FUNCTION: SHANDALAR 0x00501e44
-int LoadGameFromPath(char *save_file_path)
+static int page_fits(const DIBSurface *page, int width, int height)
 {
-  int saved_clip_rect[4];
-  FacemakerWindowBounds page4_bounds;
-  FacemakerWindowBounds *page4_bounds_ptr;
-  DIBSurface *page4_dib;
-  int image_height;
-  int image_width;
-  int slot_index;
-  int player_index;
+  return page && page->pBits && page->bitsPerPixel == 8 &&
+         page->width >= width && page->height >= height;
+}
 
-  strcpy(save_file_path + 9, "SVE");
-  g_save_file_fd = _open(save_file_path, 0x8000);
-  if (g_save_file_fd == -1)
+static void copy_pixels(DIBSurface *page, unsigned char *pixels, int width, int height, int loading)
+{
+  unsigned char *row = page->pBits;
+  for (int y = 0; y < height; ++y)
   {
-    strcpy(g_ui_message_buffer, "File Error: ");
-    strcat(g_ui_message_buffer, save_file_path);
-    strcat(g_ui_message_buffer, "\n");
-    RunTextMenuAt(g_ui_message_buffer, 100, 0x50);
-    return 0;
+    if (loading) memcpy(row, pixels, width);
+    else memcpy(pixels, row, width);
+    row += page->width + page->rowPadding;
+    pixels += width;
   }
+}
 
-  global_saveload_loading = 1;
-  save_or_load_ver1();
-  _close(g_save_file_fd);
+static int restore_pages(sve_Adventure *save, const int *ids)
+{
+  DIBSurface *portrait = g_facemaker_page4_dib;
+  if (!page_fits(g_graphics_pages[2], 320, 200)) return 0;
+  if (!portrait) portrait = CreateGraphicsPage(4, 276, 170, 8);
+  if (!page_fits(portrait, 276, 170)) return 0;
 
-  for (player_index = 0; player_index < 2; player_index = player_index + 1)
-  {
-    for (slot_index = 0; slot_index < 0x96; slot_index = slot_index + 1)
-    {
-      if (global_card_instances[player_index][slot_index].internal_card_id != -1)
-      {
-        g_active_cards_count[player_index] = slot_index;
-      }
-    }
-  }
-
-  if (g_duel_active == 0)
-  {
-    HideMouseCursorNested();
-    strcpy(save_file_path + 9, "map");
-    LoadPcxIntoPage(2, save_file_path);
-    ShowMouseCursorNested();
-  }
-
-  page4_bounds.page_number = 4;
-  page4_bounds.clip_left = 0;
-  page4_bounds.clip_top = 0;
-  page4_bounds.max_x = 800;
-  page4_bounds.max_y = 600;
-  page4_bounds.draw_shadow_enabled = 1;
-  page4_bounds.text_color = 0xf;
-  page4_bounds.unk_1c = 4;
-  page4_bounds.font_slot = 0;
-  page4_bounds_ptr = &page4_bounds;
-
-  image_width = 0x8a;
-  image_height = 0xaa;
-  if (g_facemaker_page4_dib == 0)
-  {
-    page4_dib = (DIBSurface *)CreateGraphicsPage(4, image_width * 2, image_height, 8);
-    SetGraphicsPage(4, page4_dib);
-  }
-  else
-  {
-    g_graphics_pages[4] = g_facemaker_page4_dib;
-  }
-
-  PushGraphicsClipRect((AdvMenuRect *)saved_clip_rect, page4_bounds_ptr, 0, 0, image_width * 2, image_height);
-  FillGraphicsRect(page4_bounds_ptr, 0, 0, image_width * 2, image_height, 0);
-  strcpy(save_file_path + 9, "fce");
-  LoadPcxIntoPage(4, save_file_path);
-  BuildFacemakerPortraitSprites(&page4_bounds);
-  LoadPcxIntoPage(4, save_file_path);
-  g_facemaker_page4_bitmap = g_graphics_pages[4]->hBitmap;
-  g_facemaker_page4_dib = g_graphics_pages[4];
-  SelectObject(g_graphics_pages[4]->hTempDC, g_graphics_pages[4]->hPreviousBitmap);
-  g_graphics_pages[4] = (DIBSurface *)0;
+  RestoreAdventure(save, ids);
+  copy_pixels(g_graphics_pages[2], save->map.bytes, 320, 200, 1);
+  g_graphics_pages[4] = portrait;
+  FacemakerWindowBounds bounds = {0};
+  AdvMenuRect clip;
+  bounds.page_number = 4;
+  bounds.max_x = 800;
+  bounds.max_y = 600;
+  bounds.draw_shadow_enabled = 1;
+  bounds.text_color = 15;
+  bounds.unk_1c = 4;
+  PushGraphicsClipRect(&clip, &bounds, 0, 0, 276, 170);
+  copy_pixels(portrait, save->portrait.bytes, 276, 170, 1);
+  BuildFacemakerPortraitSprites(&bounds);
+  copy_pixels(portrait, save->portrait.bytes, 276, 170, 1);
+  g_facemaker_page4_bitmap = portrait->hBitmap;
+  g_facemaker_page4_dib = portrait;
+  SelectObject(portrait->hTempDC, portrait->hPreviousBitmap);
+  g_graphics_pages[4] = NULL;
   return 1;
 }
 
-// FUNCTION: SHANDALAR 0x005020fe
-int SaveGameToPath(char *save_file_path)
+// FUNCTION: SHANDALAR 0x00501e44
+int LoadGameFromPath(char *path)
 {
-  FacemakerWindowBounds page4_bounds;
-  FacemakerWindowBounds *page4_bounds_ptr;
+  sve_Adventure *save = calloc(1, sizeof(*save));
+  int *ids = malloc(SHANDALAR_CARD_DATABASE_CAPACITY * sizeof(*ids));
+  int ok = save && ids && ReadAdventureSave(path, save) &&
+           ValidateAdventure(save, ids) && restore_pages(save, ids);
+  free(ids);
+  free(save);
+  if (!ok) RunTextMenuAt("Unsupported or damaged save file.\n", 100, 0x50);
+  return ok;
+}
 
-  if (g_duel_active == 0)
+// FUNCTION: SHANDALAR 0x005020fe
+int SaveGameToPath(char *path)
+{
+  sve_Adventure *save = malloc(sizeof(*save));
+  int *ids = malloc(SHANDALAR_CARD_DATABASE_CAPACITY * sizeof(*ids));
+  int ok = 0;
+  if (save && ids && page_fits(g_graphics_pages[2], 320, 200) &&
+      page_fits(g_facemaker_page4_dib, 276, 170) && CaptureAdventure(save))
   {
-    strcpy(save_file_path + 9, "map");
-    if (ExportGraphicsPage(2, save_file_path) != 0)
-    {
-      strcpy(g_ui_message_buffer, "Error writing map file.\n");
-      RunTextMenuAt(g_ui_message_buffer, 4, 0x40);
-      g_save_errno = 1;
-      return 0;
-    }
+    if (g_selected_save_slot_index >= 4 && g_selected_save_slot_index < 14)
+      snprintf(save->description, sizeof(save->description), "%s",
+               g_loadsave_slot_descriptions[g_selected_save_slot_index - 4]);
+    save->map.size = sizeof(save->map.bytes);
+    save->portrait.size = sizeof(save->portrait.bytes);
+    copy_pixels(g_graphics_pages[2], save->map.bytes, 320, 200, 0);
+    copy_pixels(g_facemaker_page4_dib, save->portrait.bytes, 276, 170, 0);
+    ok = ValidateAdventure(save, ids) && WriteAdventureSave(path, save);
   }
-
-  strcpy(save_file_path + 9, "SVE");
-  g_save_file_fd = _open(save_file_path, 0x8301, 0x80);
-  if (g_save_file_fd == -1)
-  {
-    strcpy(g_ui_message_buffer, "File Error: ");
-    strcat(g_ui_message_buffer, save_file_path);
-    strcat(g_ui_message_buffer, "\n");
-    RunTextMenuAt(g_ui_message_buffer, 100, 0x50);
-    return 0;
-  }
-
-  global_saveload_loading = 0;
-  save_or_load_ver1();
-  _close(g_save_file_fd);
-
-  page4_bounds.page_number = 4;
-  page4_bounds.clip_left = 0;
-  page4_bounds.clip_top = 0;
-  page4_bounds.max_x = 800;
-  page4_bounds.max_y = 600;
-  page4_bounds.draw_shadow_enabled = 1;
-  page4_bounds.text_color = 0xf;
-  page4_bounds.unk_1c = 4;
-  page4_bounds.font_slot = 0;
-  page4_bounds_ptr = &page4_bounds;
-
-  g_graphics_pages[4] = g_facemaker_page4_dib;
-  SelectObject(g_graphics_pages[4]->hTempDC, g_facemaker_page4_bitmap);
-
-  strcpy(save_file_path + 9, "fce");
-  ExportEncodedImage(4, 0, 0, g_facemaker_page4_dib->width, g_facemaker_page4_dib->height, 0, save_file_path);
-
-  SelectObject(g_graphics_pages[4]->hTempDC, g_graphics_pages[4]->hPreviousBitmap);
-  g_graphics_pages[4] = (DIBSurface *)0;
-
-  if (g_save_errno != 0)
-  {
-    return 0;
-  }
-
-  return 1;
+  free(ids);
+  free(save);
+  if (!ok) RunTextMenuAt("Game NOT saved.\n", 100, 0x50);
+  return ok;
 }
 
 // FUNCTION: SHANDALAR 0x00501aec
@@ -251,8 +171,7 @@ int SaveGameWithMessage(char *save_file_path)
 {
   strcpy(g_ui_message_buffer, " ");
   strcat(g_ui_message_buffer, "\n ... save in progress.\n");
-  SaveGameToPath(save_file_path);
-  return 1;
+  return SaveGameToPath(save_file_path);
 }
 
 // FUNCTION: SHANDALAR 0x005226e0

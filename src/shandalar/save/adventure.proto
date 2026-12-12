@@ -1,0 +1,120 @@
+syntax = "proto3";
+package sve;
+
+// An owned copy. Bit n means this copy belongs to deck n.
+message OwnedCard {
+  optional uint32 csv_id = 1;
+  uint32 deck_membership = 2;
+}
+
+message Town {
+  sint32 location_type = 1;
+  sint32 world_x = 2;
+  sint32 world_y = 3;
+  sint32 trade_color_and_type = 4;
+  sint32 status_and_ruling_wizard = 5;
+  repeated sint32 card_slots = 6; // CSV IDs, -1 for empty
+  repeated sint32 card_restock_timers = 7;
+  sint32 quest_restock_timer = 8;
+  sint32 special_card_restock_timer = 9;
+  sint32 visit_count = 10;
+  sint32 last_visit_timer = 11;
+}
+
+message Monster {
+  sint32 entry_type = 1;
+  sint32 world_x = 2;
+  sint32 world_y = 3;
+  sint32 color = 4;
+  sint32 movement_heading = 5;
+  sint32 movement_anim_frame = 6;
+  sint32 respawn_timestamp = 7;
+}
+
+message Dungeon {
+  repeated sint32 cards = 1; // CSV IDs, -1 for empty
+  sint32 card_in_effect = 2;
+  sint32 world_x = 3;
+  sint32 world_y = 4;
+  sint32 north_of_town_index = 5;
+  uint32 color = 6;
+  uint32 monster_flags = 7;
+  sint32 clues_bitmap = 8;
+  uint32 rules_bitmap = 9;
+  sint32 times_entered = 10;
+}
+
+message WorldMagic {
+  sint32 csv_id = 1;
+  sint32 price = 2;
+  sint32 city = 3;
+  sint32 duration = 4;
+}
+
+message JournalEntry {
+  sint32 type = 1;
+  uint32 arg = 2;
+  sint32 tile_x = 3;
+  sint32 tile_y = 4;
+}
+
+// Adventure checkpoints only. Never serialize live duel pointers or callbacks.
+message Adventure {
+  string player_name = 1;
+  int32 gold = 2;
+  int32 food = 3;
+  repeated OwnedCard collection = 4;
+  uint32 active_deck = 5;
+  repeated int32 amulets = 6;
+  repeated JournalEntry journal = 7;
+  repeated Town towns = 8;
+  repeated Monster monsters = 9;
+  repeated Dungeon dungeons = 10;
+  repeated WorldMagic world_magic = 11;
+  bytes duel_victory_log = 12;
+  // Row-major palette indices, no row padding.
+  bytes map = 13; // 320 x 200
+  bytes portrait = 14; // 276 x 170
+  repeated int32 life = 15;
+  repeated int32 opponent_deck_color_filter_by_color = 16;
+  int32 world_player_x = 17;
+  int32 world_player_y = 18;
+  int32 shandalar_difficulty = 19;
+  int32 selected_wizard_color = 20;
+  int32 starting_color = 21;
+  int32 player_is_male = 22;
+  int32 deck_color_bitmap = 23;
+  int32 world_magic_bitmap = 24;
+  int32 defeated_wizards_bitmap = 25;
+  int32 monster_timer = 26;
+  int32 siege_timer = 27;
+  int32 siege_indicator = 28;
+  int32 lairs_explored = 29;
+  int32 quest_restock_timer = 30;
+  int32 current_quest_type = 31;
+  int32 current_quest_destination = 32;
+  int32 current_quest_color = 33;
+  int32 current_quest_data = 34;
+  int32 current_quest_deadline = 35;
+  int32 next_duel_life_delta = 36;
+  int32 next_duel_card_id = 37;
+  int32 player_starting_life = 38;
+  int32 one_deck_mode = 39;
+  int32 encounter_opening_hand_size_modifier = 40;
+  int32 opponent_initial_library_index = 41;
+  int32 current_encounter_color = 42;
+  int32 current_encounter_strength = 43;
+  int32 opponent_starting_card_id_1 = 44;
+  int32 opponent_starting_card_id_2 = 45;
+  int32 opponent_starting_card_id_3 = 46;
+  int32 adventure_world_state = 47;
+  int32 skip_new_game_state_initialization = 48;
+  int32 last_duel_player_primary_color = 49;
+  int32 last_duel_enemy_primary_color = 50;
+  int32 last_duel_result_state = 51;
+  int32 player_territory_color = 52;
+  int32 player_territory_type = 53;
+  string description = 54;
+  repeated int32 ai_combat_value_weights = 55;
+  repeated int32 duel_special_rules_by_color = 56;
+}
