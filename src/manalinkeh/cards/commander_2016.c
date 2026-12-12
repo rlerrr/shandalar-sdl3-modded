@@ -530,7 +530,7 @@ int card_divergent_transformations(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		int exiled[2] = {-1};
+		int exiled[2] = {-1, -1};
 		int i;
 		for(i=0; i<2; i++){
 			if( validate_target(player, card, &td, i) ){

@@ -737,15 +737,10 @@ class FollowerBoard(PilotBoard):
             if p==0:self.emit('choose_trigger','source',player=0)
             self.emit('choose_player',player=p,value=p if m=='own_target'else q)
         elif self.id==BELZENLOK:
-            # Raw show_deck permits ordinary Cancel but supplies no selection
-            # policy, so choose_optional_zone is unsupported for this prompt.
-            # The current helper returns -1 after the first actual display.
-            # Acknowledge that real pair only; independent Oracle repeat,
-            # hand/exile/library and life receipts still demand every effect.
-            # If a future engine fixes repetition, this driver cannot yet
-            # conditionally acknowledge the additional informational views.
-            self.emit('choose_zone',player=self.active,value=-1)
-            self.emit('choose_zone',player=1-self.active,value=-1)
+            # Each reveal displays the cards to both players.
+            for _ in range(2 if m == 'repeat' else 1):
+                self.emit('choose_zone',player=self.active,value=-1)
+                self.emit('choose_zone',player=1-self.active,value=-1)
 
     def add_angel(self):
         self.objects['angel']=dict(name='Angel',player=self.owner,zone='battlefield',token=True)

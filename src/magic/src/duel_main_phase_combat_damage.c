@@ -573,6 +573,13 @@ void resolve_combat_damage(int player)
             {
               attacker_damage_remaining = 0;
             }
+            // This choice survives removal of the last blocker. Assign to
+            // the defender here so prevention sees the correct recipient.
+            if (attacker_damage_remaining > 0 && manalinkeh_assigns_as_unblocked(player, scan_card))
+            {
+              damage_player(defending_player, attacker_damage_remaining, player, scan_card);
+              attacker_damage_remaining = 0;
+            }
             combat_damage_attacker_damage[combat_damage_attacker_count] = attacker_damage_remaining;
             total_attacker_damage += attacker_damage_remaining;
             if ((combat_damage_attacker_abilities[combat_damage_attacker_count] & 0x80) != 0)
@@ -1111,12 +1118,8 @@ void resolve_combat_damage(int player)
       g_phase_stop_suppressed = 0;
     }
 
-    process_damage_prevention(player);
-    if (g_phase_was_skipped == 0 && (stop_prompt_result = prompt_stop_phase_anyway(g_current_phase)) != 0 && g_duel_ai_mode_state != 1)
-    {
-      g_phase_was_skipped = 1;
-    }
-
+    // Assign trample before prevention. Each point belongs to exactly one
+    // recipient, even when the blocker survives or damage is prevented.
     for (loop_index = 0; loop_index < ai_blocker_count; loop_index = loop_index + 1)
     {
       scan_card = ai_blocker_cards[loop_index];
@@ -1143,23 +1146,26 @@ void resolve_combat_damage(int player)
             PLAYER_CARD_INSTANCE(player, card).damage_target_card == scan_card &&
             ((damage_step == 0 && (PLAYER_CARD_INSTANCE(player, card).token_status & COMBAT_DAMAGE_FLAG_FIRST_STRIKE) != 0) ||
              (damage_step == 1 && (PLAYER_CARD_INSTANCE(player, card).token_status & COMBAT_DAMAGE_FLAG_FIRST_STRIKE) == 0)) &&
-            (PLAYER_CARD_INSTANCE(player, card).token_status & COMBAT_DAMAGE_FLAG_TRAMPLE) != 0 &&
-            blocker_damage_remaining - (PLAYER_CARD_INSTANCE(player, card).unknown0x37 +
-                                        PLAYER_CARD_INSTANCE(player, card).info_slot) <
-                0)
+            (PLAYER_CARD_INSTANCE(player, card).token_status & COMBAT_DAMAGE_FLAG_TRAMPLE) != 0)
         {
-          damage_player(defending_player,
-                        (-(blocker_damage_remaining - (PLAYER_CARD_INSTANCE(player, card).unknown0x37 +
-                                                       PLAYER_CARD_INSTANCE(player, card).info_slot)) <
-                         (PLAYER_CARD_INSTANCE(player, card).unknown0x37 + PLAYER_CARD_INSTANCE(player, card).info_slot))
-                            ? -(blocker_damage_remaining - (PLAYER_CARD_INSTANCE(player, card).unknown0x37 +
-                                                            PLAYER_CARD_INSTANCE(player, card).info_slot))
-                            : (PLAYER_CARD_INSTANCE(player, card).unknown0x37 + PLAYER_CARD_INSTANCE(player, card).info_slot),
-                        (int)(char)PLAYER_CARD_INSTANCE(player, card).damage_source_player, PLAYER_CARD_INSTANCE(player, card).damage_source_card);
-          blocker_damage_remaining -= PLAYER_CARD_INSTANCE(player, card).unknown0x37 +
-                                      PLAYER_CARD_INSTANCE(player, card).info_slot;
+          int assigned = PLAYER_CARD_INSTANCE(player, card).info_slot;
+          int lethal = blocker_damage_remaining > 0 ? blocker_damage_remaining : 0;
+          if (assigned > lethal)
+          {
+            PLAYER_CARD_INSTANCE(player, card).info_slot = lethal;
+            damage_player(defending_player, assigned - lethal,
+                          PLAYER_CARD_INSTANCE(player, card).damage_source_player,
+                          PLAYER_CARD_INSTANCE(player, card).damage_source_card);
+          }
+          blocker_damage_remaining -= assigned;
         }
       }
+    }
+
+    process_damage_prevention(player);
+    if (g_phase_was_skipped == 0 && (stop_prompt_result = prompt_stop_phase_anyway(g_current_phase)) != 0 && g_duel_ai_mode_state != 1)
+    {
+      g_phase_was_skipped = 1;
     }
 
     regenerate_or_graveyard_triggers();

@@ -256,6 +256,42 @@ int dispatch_event_arbitrary_to_one_card(int player, int card, event_t event, in
 	return dispatch_event_arbitrary_to_one_card_with_initial_event_result(player, card, event, new_affected_card_controller, new_affected_card, new_attacking_card_controller, new_attacking_card, 0);
 }
 
+// Split second restricts both players for as long as the spell is pending.
+// Triggered abilities can still be put on the stack above it.
+int split_second_on_stack(void)
+{
+  for (int i = stack_size - 1; i >= 0; --i)
+  {
+    int iid = stack_data[i].internal_card_id;
+    if (stack_data[i].generating_event != EVENT_RESOLVE_SPELL || iid < 0)
+      continue;
+    switch (cards_data[iid].id)
+    {
+      case CARD_ID_MOLTEN_DISASTER:
+        if (kicked(stack_cards[i].player, stack_cards[i].card))
+          return 1;
+        break;
+      case CARD_ID_QUAGNOTH:
+      case CARD_ID_TAKE_POSSESSION:
+      case CARD_ID_SUDDEN_EDICT:
+      case CARD_ID_EXTIRPATE:
+      case CARD_ID_SULFUR_ELEMENTAL:
+      case CARD_ID_ANGELS_GRACE:
+      case CARD_ID_CELESTIAL_CRUSADER:
+      case CARD_ID_KROSAN_GRIP:
+      case CARD_ID_STONEWOOD_INVOCATION:
+      case CARD_ID_SUDDEN_DEATH:
+      case CARD_ID_SUDDEN_SHOCK:
+      case CARD_ID_SUDDEN_SPOILING:
+      case CARD_ID_TRICKBIND:
+      case CARD_ID_WIPE_AWAY:
+      case CARD_ID_WORD_OF_SEIZING:
+        return 1;
+    }
+  }
+  return 0;
+}
+
 /* The semantics of this one are a bit unusual.  Avoid unless you know exactly why you need it. */
 int dispatch_event_to_single_card(int player, int card, event_t event, int new_attacking_card_controller, int new_attacking_card)
 {
@@ -266,6 +302,10 @@ int dispatch_event_to_single_card(int player, int card, event_t event, int new_a
   if (event == EVENT_CAN_ACTIVATE
 	  && ((inst->state & STATE_OUBLIETTED) || inst->upkeep_flags & 8))
 	return 0;
+
+  if ((event == EVENT_CAN_CAST || (event == EVENT_CAN_ACTIVATE &&
+       !(cards_data[inst->internal_card_id].extra_ability & EA_MANA_SOURCE))) && split_second_on_stack())
+    return 0;
 
   push_affected_card_stack();
 

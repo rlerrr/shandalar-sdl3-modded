@@ -131,8 +131,10 @@ class Board(ReceiptBoard):
   for p in (0,1):
    if self.shuffle_known[p]:self.emit('assert_shuffle_count',player=p,value=self.shuffles[p])
   self.finish()
- def answer(self,r):
-  self.fund(self.owner,self.cost('answer'));self.emit('choose_target',ref=r,player=self.owner);self.emit('cast_response',ref='answer',value=1);self.wallet[self.owner]=list(ZERO);self.emit('assert_stack',value=2);self.emit('resolve_response');self.emit('refresh');self.move('answer','graveyard');self.move(r,'hand');self.move('source','graveyard')
+ def answer(self,r,*,reveal=False):
+  self.fund(self.owner,self.cost('answer'));self.emit('choose_target',ref=r,player=self.owner);self.emit('cast_response',ref='answer',value=1);self.wallet[self.owner]=list(ZERO);self.emit('assert_stack',value=2)
+  if reveal:self.pair_ack()
+  self.emit('resolve_response');self.emit('refresh');self.move('answer','graveyard');self.move(r,'hand');self.move('source','graveyard')
  def borrow(self,r):
   self.actual_cast('theft',r);self.move('theft','battlefield',self.owner);self.tapped['theft']=0;self.objects[r]['player']=self.owner
   self.emit('bind_permanent',ref=r,player=self.owner,value=self.rows[self.objects[r]['name']]['csvid'],index=-1);self.done()

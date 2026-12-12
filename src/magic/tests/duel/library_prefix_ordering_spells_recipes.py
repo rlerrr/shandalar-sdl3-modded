@@ -18,7 +18,7 @@ GAPS[PONDER]+=['Human0 exercises nontrivial exact heterogeneous reorder. Native 
 GAPS[RANSACK]+=['Human0 actual bottom and top ordering is exact. Actor1 own-library fixtures select all legal nonlands with at most one remaining land, or use an invariant homogeneous prefix; the opponent-library branch is entirely homogeneous. No prescribed native AI heterogeneous ordering or arbitrary unoffered input. This is not the Scry keyword.']
 GAPS[CRUEL]+=['Only-opponent target is assigned by native generic flag, without an unoffered choose_player. Actor1 selects a real named grave card but its remaining looked prefix is homogeneous; no forced AI permutation.']
 GAPS[FATE]+=['One ordinary numeric X intent belongs to the actual XUB cast. Only opponent is assigned automatically. The existing helper internally reorders the remainder with that opponent as chooser, then the source reorders with the caster; source-backed extra ordering/one-card ACKs are annotated inputs, not Oracle entitlements. Heterogeneous actor1 remainder is held. Exact helper/reveal acknowledgement cardinality awaits capture.']
-GAPS[MEMORIES]+=['Correct original top X and XG fee remain independent of native packed quantity/limit. Zero-X common-helper informational ACKs reuse the actual calibrated helper path but do not imply Oracle revealed a card. Early matching mixed prefixes with an unqualified bottom-picker cardinality are held; late-match, all-creature and no-creature scenes retain full correct printed outcomes. X>255 and terminal loss are unobserved.']
+GAPS[MEMORIES]+=['Correct original top X and XG fee remain independent of native packed quantity/limit. Zero X reveals no cards and needs no informational acknowledgements. Early matching mixed prefixes with an unqualified bottom-picker cardinality are held; late-match, all-creature and no-creature scenes retain full correct printed outcomes. X>255 and terminal loss are unobserved.']
 GAPS[ADVICE]+=['Unique actual UUU, generic6 and generic2+UU wallets exercise monocolor-hybrid payments without an ambiguous menu. Other simultaneously feasible payment choices remain held until a real offer. Creature thresholds use real battlefield objects and a paid Murder, never a counter/history setter.']
 GAPS[TAIGAM]+=['Modern pinned Surveil5 is retained, including a real paid Disinformation Campaign and its actual ETB draw/opponent discard. Keeping all viewed cards must still surveil and return the own Campaign. Opponent Campaign negative is human0 so a real legal Forest discard can be selected without imposing an uncontrolled AI preference; that actor1 negative remains held. Heterogeneous actor1 top reordering is unoffered and held.']
 GAPS[PETALS]+=['The real initial displayed-card click chooses bottom/return; Cancel chooses draw3. Return uses a real physical hand rebind, not a stale stack reference. Actor1 fewer-than-three bypasses the offered branch and is held; terminal overdraw and empty draw drafts retain Oracle but remain unqualified. Actual Arcane wrapper/source-return lifetime must be observed, not normalized.']
@@ -131,7 +131,7 @@ class Board(ReceiptBoard):
  def memories(self):
   if not self.pending():return
   p=self.owner;prefix=self.library[p][:self.x];creatures=[r for r in prefix if 'Creature' in self.oracle[self.objects[r]['name']]['type_line']];rest=[r for r in prefix if r not in creatures]
-  if self.library[p]:self.pair_ack()
+  if prefix:self.pair_ack()
   for r in creatures:self.move(r,'hand')
   self.bottom(p,p,rest,rest[::-1]);self.settle();self.done()
  def advice(self):

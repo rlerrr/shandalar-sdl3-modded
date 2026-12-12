@@ -134,7 +134,7 @@ class FollowerRules(EntryResources):
         b=self.board(m.ZOZU,'prevented');self.assertEqual(b.life,[20,20])
     def test_belzenlok_real_informational_acknowledgements(self):
         for p in(0,1):
-            for mode,entries in(('entry',1),('repeat',1),('replay',2),('countered',0),('unfunded',0)):
+            for mode,entries in(('entry',1),('repeat',2),('replay',2),('countered',0),('unfunded',0)):
                 b=self.board(m.BELZENLOK,mode,p)
                 a=[(s['player'],s['value'])for s in b.steps if s['op']=='choose_zone']
                 self.assertEqual(a,[(who,-1)for _ in range(entries)for who in(p,1-p)])

@@ -2037,22 +2037,31 @@ int card_thieving_magpie(int player, int card, event_t event){
 	return 0;
 }
 
+int manalinkeh_assigns_as_unblocked(int player, int card)
+{
+  card_instance_t* instance = get_card_instance(player, card);
+  if (instance->targets[1].player != 1)
+    return 0;
+  switch (get_id(player, card))
+    {
+      case CARD_ID_THORN_ELEMENTAL:
+      case CARD_ID_LONE_WOLF:
+      case CARD_ID_DEATHCOIL_WURM:
+      case CARD_ID_WOLF_PACK:
+      case CARD_ID_PRIDE_OF_LIONS:
+      case CARD_ID_RHOX:
+      case CARD_ID_TORNADO_ELEMENTAL:
+        return !is_humiliated(player, card, AL_STATIC);
+      default:
+        return 0;
+    }
+}
+
 int card_thorn_elemental(int player, int card, event_t event)
 {
   /* Thorn Elemental	|5|G|G
    * Creature - Elemental 7/7
    * You may have ~ assign its combat damage as though it weren't blocked. */
-  // Used externally
-  card_instance_t* damage = combat_damage_being_prevented(event);
-  if (damage
-	  && damage->damage_source_card == card && damage->damage_source_player == player
-	  && damage->damage_target_card != -1
-	  && get_card_instance(player, card)->targets[1].player == 1)
-	{
-	  damage->damage_target_player = 1-player;
-	  damage->damage_target_card = -1;
-	}
-
   if (event == EVENT_DECLARE_BLOCKERS)
 	{
 	  card_instance_t* instance = get_card_instance(player, card);

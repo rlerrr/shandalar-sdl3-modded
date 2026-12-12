@@ -2312,28 +2312,16 @@ int card_molten_disaster(int player, int card, event_t event){
 		if( ! is_token(player, card) ){
 			do_kicker(player, card, MANACOST_R(1));
 		}
-		if( kicked(player, card) ){
-			state_untargettable(player, card, 1);
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_CREATURE);
-			this_test.keyword = KEYWORD_FLYING;
-			this_test.keyword_flag = 1;
-			new_damage_all(player, card, ANYBODY, get_card_instance(player, card)->info_slot, NDA_PLAYER_TOO, &this_test);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( !kicked(player, card) ){
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_CREATURE);
-			this_test.keyword = KEYWORD_FLYING;
-			this_test.keyword_flag = 1;
-			new_damage_all(player, card, ANYBODY, get_card_instance(player, card)->info_slot, NDA_PLAYER_TOO, &this_test);
-		}
-		state_untargettable(player, card, 0);
+		test_definition_t test;
+		default_test_definition(&test, TYPE_CREATURE);
+		test.keyword = KEYWORD_FLYING;
+		test.keyword_flag = DOESNT_MATCH;
+		new_damage_all(player, card, ANYBODY, get_card_instance(player, card)->info_slot, NDA_PLAYER_TOO, &test);
 		kill_card(player, card, KILL_DESTROY);
 	}
-
 	return 0;
 }
 
@@ -3677,10 +3665,6 @@ int card_take_possession(int player, int card, event_t event){
 	Split second (As long as this spell is on the stack, players can't cast spells or activate abilities that aren't mana abilities.)
 	Enchant permanent
 	You control enchanted permanent. */
-
-	// Approximantion
-
-	cannot_be_countered(player, card, event);
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;

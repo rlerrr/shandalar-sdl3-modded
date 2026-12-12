@@ -1333,6 +1333,9 @@ int card_extirpate(int player, int card, event_t event){
 	test_definition_t test;
 	new_default_test_definition(&test, TYPE_ANY, "Select target card to exile.");
 
+	test.subtype = SUBTYPE_BASIC;
+	test.subtype_flag = DOESNT_MATCH;
+
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
@@ -1343,17 +1346,17 @@ int card_extirpate(int player, int card, event_t event){
 		generic_spell(player, card, event, GS_GRAVE_RECYCLER_BOTH_GRAVES, NULL, NULL, 1, &test);
 		if( spell_fizzled != 1 ){
 			state_untargettable(player, card, 1);
-			int selected = validate_target_from_grave_source(player, card, instance->targets[0].player, 1);
-			if( selected > -1 ){
-				int csvid = cards_data[get_grave(instance->targets[0].player)[selected]].id;
-				lobotomy_effect(player, instance->targets[0].player, csvid, -1, LOBOTOMY_MUST_FIND_ALL_COPIES);
-			}
-
 		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		state_untargettable(player, card, 0);
+		int owner = instance->targets[0].player;
+		int selected = validate_target_from_grave_source(player, card, owner, 1);
+		if( selected >= 0 ){
+			int csvid = cards_data[get_grave(owner)[selected]].id;
+			lobotomy_effect(player, owner, csvid, -1, LOBOTOMY_MUST_FIND_ALL_COPIES);
+		}
 		kill_card( player, card, KILL_DESTROY );
 	}
 

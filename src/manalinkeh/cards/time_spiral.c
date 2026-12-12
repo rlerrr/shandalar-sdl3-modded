@@ -3386,18 +3386,13 @@ int card_krosan_grip(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		add_state(player, card, STATE_CANNOT_TARGET);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "DISENCHANT", 1, NULL);
-		if( spell_fizzled != 1 ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-		}
-		else{
-			remove_state(player, card, STATE_CANNOT_TARGET);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		remove_state(player, card, STATE_CANNOT_TARGET);
+		if( valid_target(&td) ){
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -6021,16 +6016,16 @@ int card_stonewood_invocation(int player, int card, event_t event){
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		state_untargettable(player, card, 1);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
-		if( spell_fizzled != 1 ){
-			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 5, 5, KEYWORD_SHROUD, 0);
-		}
-		else{
+		if( spell_fizzled ){
 			state_untargettable(player, card, 0);
 		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		state_untargettable(player, card, 0);
+		if( valid_target(&td) ){
+			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 5, 5, KEYWORD_SHROUD, 0);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -6193,18 +6188,13 @@ int card_sudden_death(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		state_untargettable(player, card, 1);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
-		if( spell_fizzled != 1 ){
-			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -4, -4);
-		}
-		else{
-			state_untargettable(player, card, 0);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
+		if( valid_target(&td) ){
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -4, -4);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -6229,18 +6219,13 @@ int card_sudden_shock(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		state_untargettable(player, card, 1);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_ANY", 1, NULL);
-		if( spell_fizzled != 1 ){
-			damage_target0(player, card, 2);
-		}
-		else{
-			state_untargettable(player, card, 0);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
+		if( valid_target(&td) ){
+			damage_target0(player, card, 2);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -6271,9 +6256,11 @@ int card_sudden_spoiling(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		state_untargettable(player, card, 1);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
-		if( spell_fizzled != 1 ){
+	}
+
+	if( event == EVENT_RESOLVE_SPELL ){
+		if( valid_target(&td) ){
 			int p = instance->targets[0].player;
 
 			test_definition_t this_test;
@@ -6290,13 +6277,6 @@ int card_sudden_spoiling(int player, int card, event_t event){
 				}
 			}
 		}
-		else{
-			state_untargettable(player, card, 0);
-		}
-	}
-
-	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -7510,13 +7490,14 @@ int card_weatherseed_totem(int player, int card, event_t event){
 
 	if( is_what(player, card, TYPE_CREATURE) && ! is_humiliated(player, card, AL_TRIG) ){
 		nice_creature_to_sacrifice(player, card);
-
+		this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY);
+	}
+	if( event == EVENT_RESOLVE_THIS_DIES_TRIGGER ){
 		int owner, position;
-		if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) && find_in_owners_graveyard(player, card, &owner, &position) )
-		{
-			add_card_to_hand(owner, get_grave(owner)[position]);
-			remove_card_from_grave(owner, position);
+		if( find_in_owners_graveyard(player, card, &owner, &position) ){
+			from_grave_to_hand(owner, position, TUTOR_HAND);
 		}
+		return 0;
 	}
 
 	if( ! IS_GAA_EVENT(event) ){
@@ -7531,7 +7512,7 @@ int card_weatherseed_totem(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XG(2, 4), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XG(2, 3), 0, NULL, NULL) ){
 			return 1;
 		}
 		return mana_producer(player, card, event);
@@ -7566,7 +7547,8 @@ int card_weatherseed_totem(int player, int card, event_t event){
 			fake_tap = 1;
 		}
 		if( choice == CHOICE_ANIMATE ){
-			return generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XG(2, 3), 0, NULL, NULL);
+			generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XG(2, 3), 0, NULL, NULL);
+			instance->info_slot = choice;
 		}
 		if( IS_AI(player) && fake_tap){
 			remove_state(player, card, STATE_TAPPED);
@@ -7574,11 +7556,12 @@ int card_weatherseed_totem(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == 67 ){
+		if( instance->info_slot == CHOICE_ANIMATE ){
 			int legacy = artifact_animation(instance->parent_controller, instance->parent_card,
 											instance->parent_controller, instance->parent_card, 1, 5, 3, KEYWORD_TRAMPLE, 0);
 			card_instance_t *leg = get_card_instance(instance->parent_controller, legacy);
 			leg->targets[6].player = get_sleighted_color_test(player, card, COLOR_TEST_GREEN);
+			leg->targets[9].player = 2;
 			leg->targets[9].card = SUBTYPE_TREEFOLK;
 		}
 	}
@@ -7623,18 +7606,13 @@ int card_wipe_away(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		state_untargettable(player, card, 1);
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PERMANENT", 1, NULL);
-		if( spell_fizzled != 1 ){
-			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
-		}
-		else{
-			state_untargettable(player, card, 0);
-		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
+		if( valid_target(&td) ){
+			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -7668,7 +7646,6 @@ int card_word_of_seizing(int player, int card, event_t event){
 		generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PERMANENT", 1, NULL);
 		if( spell_fizzled != 1 ){
 			ai_modifier_for_act_of_treason(player, card);
-			effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		else{
 			state_untargettable(player, card, 0);
@@ -7677,6 +7654,9 @@ int card_word_of_seizing(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		state_untargettable(player, card, 0);
+		if( valid_target(&td) ){
+			effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 

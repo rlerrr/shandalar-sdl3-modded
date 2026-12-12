@@ -319,6 +319,8 @@ void reset_subtypes(card_instance_t* inst, iid_t iid)
 	for (int i = 0; i < 7; ++i){
 		st = cp->types[i] <= 0 ? SUBTYPE_INVALID : cp->types[i];
 	//	st = cp->types[i];
+		if (cards_data[iid].id == CARD_ID_SAGU_ARCHER && st == SUBTYPE_NAGA)
+			st = SUBTYPE_SNAKE;
 		switch (st)
 		{
 			case SUBTYPE_ARTIFACT:
@@ -370,6 +372,8 @@ void reset_subtypes(card_instance_t* inst, iid_t iid)
 	}
 	for (int i = 7; i < EXT_MAX_SUBTYPES; ++i)
 		inst->ext->subtype[i] = SUBTYPE_INVALID;
+  if (cards_data[iid].id == CARD_ID_INFECTIVE_BLINKMOTH)
+    update_alter_add_subtype(SUBTYPE_PHYREXIAN, inst);
   // The legacy token record only lists Goblin.
   if (cards_data[iid].id == CARD_ID_TUKTUK_THE_RETURNED)
     update_alter_add_subtype(SUBTYPE_GOLEM, inst);

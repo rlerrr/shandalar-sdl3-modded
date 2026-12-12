@@ -123,6 +123,11 @@ int put_card_on_stack(int player, int card, int mode)
     goto respond_to_card_on_stack;
   }
 
+  // Creature spells can skip the EVENT_CAN_CAST callback.
+  extern int split_second_on_stack(void);
+  if (!(card_data->type & TYPE_LAND) && split_second_on_stack())
+    return 0;
+
   if (TRACE_ENABLED)
   {
     trace_counter = g_duel_trace_counter;

@@ -4957,6 +4957,7 @@ int card_bloodbriar(int player, int card, event_t event)
 
   if (event == EVENT_GRAVEYARD_FROM_PLAY
 	  && !affect_me(player, card)
+	  && !check_special_flags(affected_card_controller, affected_card, SF_KILL_STATE_BASED_ACTION)
 	  && get_card_instance(affected_card_controller, affected_card)->kill_code == KILL_SACRIFICE)
 	count_for_gfp_ability(player, card, event, player, TYPE_PERMANENT, NULL);
 

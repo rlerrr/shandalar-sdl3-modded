@@ -9,7 +9,7 @@ MODES={MASS:('two','one','zero','real_tokens','short_library','countered','short
  DIVERGENT:('cross','same','lost_first','foreign_owner','offturn','countered','short','replay')}
 HUMAN_ONLY=set()
 GAPS={c:['Complete pinned Oracle is retained. Both actors use actual paid casts and source-backed offers, not autonomous AI optional outcomes. Two-player scope only; multiplayer, arbitrary entry restrictions and unrestricted priority are unobserved. No speculative platform crash is certified.'] for c in MODES}
-GAPS[MASS]+=['Actual paid Dragon Fodder produces native Goblins, whose exile/cessation counts toward the replacement amount. Native qty0 still calls the common helper; its ignored informational ACKs are supplied only on that source-backed nonempty-library path, while correct zero exile/reveal/entry and unchanged library are asserted. Empty-rest shuffle-call cardinality is not prescribed.']
+GAPS[MASS]+=['Actual paid Dragon Fodder produces native Goblins, whose exile/cessation counts toward the replacement amount. Zero creatures means no reveal or entry.']
 GAPS[SHAPE]+=['Actual paid Confiscate separates target owner from controller library; a real indestructible artifact is sacrificed. Lost-target response is actual paid Boomerang. No synthetic sacrifice chooser or replacement creature cast is used.']
 GAPS[UNWRITTEN]+=['Optional choices and declines are actual scripted zone offers for either seat. Power3/4, a paid real power change, pre-resolution loss of the qualifier and a first-entering power4 creature distinguish the Ferocious timing. Top-eight suffix is independent of one/two accepted entries. No unaccepted offer is modeled as accepted; hidden visual information is not claimed.']
 GAPS[DIVERGENT]+=['One real opponent means printed6R independently discounts to5R. Two distinct actual creature targets and paid ownership/late-target responses are used. Same-controller replacement uses two genuine identical library copies, so intervening shuffle does not prescribe a random second identity; native copy bindings observe identical permanents, not private card identity. Second-target-lost and all-targets-lost branches are held: exiled[2]={-1} initializes the second slot0, making extra ignored reveal-display cardinality unqualified. The lost-first branch retains a real valid second target; no extra speculative ACK is padded.']
@@ -70,7 +70,6 @@ class Board(core._PilotBoard):
   if self.key=='real_tokens':self.goblins()
   if not self.pending():return
   refs=[r for r,o in self.objects.items() if o['zone']=='battlefield' and o['player']==self.owner and self.creature(r)];prefix,hits=self.common_reveal(self.owner,'Creature',count=len(refs))
-  if not refs and self.library[self.owner]:self.pair_ack()
   self.settle()
   for r in refs:self.move(r,'ceased' if r in self.token_meta else 'exile')
   if refs:self.account_common(self.owner,prefix,hits)
@@ -120,9 +119,10 @@ class Board(core._PilotBoard):
    for r in work[p]:
     prefix.append(r)
     if 'Creature' in self.oracle[self.objects[r]['name']]['type_line']:hits=[r];break
-   self.pair_ack(bool(prefix));plans.append((p,prefix,hits));rest=[r for r in prefix if r not in hits];work[p]=[r for r in work[p] if r not in hits]
+   if self.key!='lost_first':self.pair_ack(bool(prefix))
+   plans.append((p,prefix,hits));rest=[r for r in prefix if r not in hits];work[p]=[r for r in work[p] if r not in hits]
    if rest and any(self.objects[t]['player']==p for t in valid[valid.index(target)+1:]):raise ValueError('Unqualified same-controller shuffle identity')
-  if self.key=='lost_first':self.answer('first')
+  if self.key=='lost_first':self.answer('first',reveal=bool(plans[0][1]))
   else:self.settle()
   for r in valid:self.move(r,'exile')
   if self.key=='foreign_owner':self.die('theft')

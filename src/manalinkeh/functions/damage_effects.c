@@ -807,9 +807,9 @@ void after_damage(void)
 		  if (flags)	// Prevent them from retriggering if this gets regenerated
 			remove_special_flags(player, card, SF_LETHAL_DAMAGE_DESTROY | SF_LETHAL_DAMAGE_BURY | SF_LETHAL_DAMAGE_EXILE|SF_EXILE_IF_DAMAGED);
 
-		  if ((flags & SF_EXILE_IF_DAMAGED) // Pit Spawn/Sword of Kaldra
-				|| ((flags & SF_LETHAL_DAMAGE_EXILE) && (int)get_card_instance(player, card)->damage_on_card >= get_toughness(player, card))
-			  ){
+		  // Exile-on-death damage already installed a replacement effect.
+		  // Only unconditional exile bypasses destruction and regeneration.
+		  if (flags & SF_EXILE_IF_DAMAGED){ // Pit Spawn/Sword of Kaldra
 				kill_mode = KILL_EXILE;
 		  }
 		  else if (flags & SF_LETHAL_DAMAGE_BURY){		// Phage the Untouchable

@@ -3829,7 +3829,9 @@ int card_oni_possession(int player, int card, event_t event ){
 		}
 	}
 
-	return generic_aura(player, card, event, player, 3, 3, KEYWORD_TRAMPLE, 0, SUBTYPE_DEMON, 0, 0);
+	attached_is_forced_subtype(player, card, event, SUBTYPE_DEMON);
+	attached_is_additional_subtype(player, card, event, SUBTYPE_SPIRIT);
+	return generic_aura(player, card, event, player, 3, 3, KEYWORD_TRAMPLE, 0, 0, 0, 0);
 }
 
 int card_orochi_eggwatcher(int player, int card, event_t event){

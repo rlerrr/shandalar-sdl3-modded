@@ -2622,23 +2622,32 @@ int card_indomitable_creativity(int player, int card, event_t event){
 		test_definition_t test;
 		default_test_definition(&test, TYPE_CREATURE|TYPE_ARTIFACT);
 
-		int i;
-		int num0 = LOWORD(instance->targets[10].player);	// 18 in Shandalar
-		int num1 = HIWORD(instance->targets[10].player);
-		if (num0 > 0){
-			for (i = 0; i < num0; ++i){
-				reveal_card_until_you_reveal_test(player, player, &test, RCUYRT_PUT_TEST_INTO_PLAY | RCUYRT_TPLAYER_GET_TEST | RCUYRT_PUT_REST_ON_BOTTOM_RANDOM);
+		// The destruction count is packed by absolute controller.
+		int counts[2] = {LOWORD(instance->targets[10].player), HIWORD(instance->targets[10].player)};
+		int exiled[2][500], found[2] = {0, 0};
+		for( int p = 0; p < 2; ++p ){
+			for( int i = 0; i < counts[p]; ++i ){
+				int iid = reveal_card_until_you_reveal_test(p, p, &test, RCUYRT_EXILE_TEST | RCUYRT_RETURN_ADDED_CARD);
+				if( iid < 0 ){
+					break;
+				}
+				exiled[p][found[p]++] = iid;
 			}
-			shuffle(player);
 		}
-		if (num1 > 0)
-		{
-			for (i = 0; i < num1; ++i){
-				reveal_card_until_you_reveal_test(player, 1-player, &test, RCUYRT_PUT_TEST_INTO_PLAY | RCUYRT_TPLAYER_GET_TEST | RCUYRT_PUT_REST_ON_BOTTOM_RANDOM);
+		for( int p = 0; p < 2; ++p ){
+			for( int i = 0; i < found[p]; ++i ){
+				int iid = exiled[p][i];
+				if( remove_card_from_rfg(p, cards_data[iid].id) ){
+					put_into_play(p, add_card_to_hand(p, iid));
+				}
 			}
-			shuffle(1-player);
 		}
-	return 0;
+		for( int p = 0; p < 2; ++p ){
+			if( counts[p] ){
+				shuffle(p);
+			}
+		}
+		return 0;
 	}
 
 	if( ! IS_GS_EVENT(player, card, event) ){

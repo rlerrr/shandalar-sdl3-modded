@@ -3350,7 +3350,7 @@ int card_thought_dissector(int player, int card, event_t event){
 			SET_BYTE1(test.qty) = instance->info_slot; // Reveal up to "info_slot" cards
 			int result = reveal_card_until_you_reveal_test(player, instance->targets[0].player, &test, RCUYRT_REVEAL_UP_TO_X | RCUYRT_OPPONENT_REVEAL |
 															RCUYRT_PUT_TEST_INTO_PLAY | RCUYRT_MILL_REST | RCUYRT_RETURN_ADDED_CARD);
-			if( result ){
+			if( result >= 0 ){
 				kill_card(instance->parent_controller, instance->parent_card, KILL_SACRIFICE);
 			}
 		}

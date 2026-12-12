@@ -1185,6 +1185,9 @@ int card_inkmoth_nexus(int player, int card, event_t event){
 }
 
 int card_infective_blinkmoth(int player, int card, event_t event){
+	if( event == EVENT_SUBTYPE && event_result == SUBTYPE_PHYREXIAN ){
+		event_result = 0;
+	}
 	return manland_animated(player, card, event, MANACOST_X(1));
 }
 

@@ -13123,6 +13123,8 @@ int counterspell(int player, int card, event_t event, target_definition_t* td /*
 
 /* Entry-trigger helpers. */
 
+extern int split_second_on_stack(void);
+
 static int granted_generic_activated_ability_impl(int granting_player, int granting_card, int granted_to_player,
                                       int granted_to_card, event_t event, int mode, int cless,
                                       int black, int blue, int green, int red, int white,
@@ -13407,7 +13409,7 @@ static int granted_generic_activated_ability_impl(int granting_player, int grant
         if (!can_produce_mana(granted_to_player, granted_to_card))
           return 0;
       }
-      else if (is_humiliated(granted_to_player, granted_to_card, restriction_class))
+      else if (split_second_on_stack() || is_humiliated(granted_to_player, granted_to_card, restriction_class))
         return 0;
       if ((((granting_player == granted_to_player) && (granting_card == granted_to_card)) ||
            (result = is_humiliated(granting_player, granting_card, AL_STATIC), result == 0)) &&
@@ -16286,9 +16288,7 @@ void replace_all_instances_of_one_basic_land_type_word_with_another(int player, 
 int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_t *test,
                                            int flags)
 {
-  int *deck = deck_ptr[player];
-  if (flags & 0x4000)
-    deck = deck_ptr[t_player];
+  int *deck = deck_ptr[t_player];
   unsigned int qty = test->qty;
   int wanted, limit;
   if (flags & 0x1000)
@@ -16306,32 +16306,33 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
     limit = count_deck(t_player);
   }
   int target_deck_size = count_deck(t_player);
-  int remaining = 0;
-  uint32_t packed_result = (uint32_t)deck[0];
-  if (deck[0] != -1)
+  int scanned = 0;
+  uint32_t packed_result = UINT32_MAX;
+  if (deck[0] != -1 && wanted > 0 && limit > 0)
   {
     if (target_deck_size < limit)
       limit = target_deck_size;
-    int deck_copy[count_deck(player)];
+    int deck_copy[limit];
     int recipient = (flags & 0x100) ? t_player : player;
     int removed = 0;
     int found = 0;
     int last_added = -1;
-    packed_result = UINT32_MAX;
-    int scanned = 0;
-    while (deck[scanned] != -1)
+    // A moved match closes the gap in the live deck. Keep a separate
+    // count of cards revealed for the display and the reveal limit.
+    while (scanned < limit && deck[scanned - removed] != -1)
     {
-      deck_copy[scanned] = deck[scanned];
-      if (new_make_test(t_player, deck[scanned], -1, test))
+      int pos = scanned - removed;
+      deck_copy[scanned] = deck[pos];
+      if (new_make_test(t_player, deck[pos], -1, test))
       {
-        int iid = deck[scanned];
+        int iid = deck[pos];
         if (flags & 0xe0)
         {
           if ((flags & 0xc0) && is_what(-1, iid, 2) && grafdiggers_cages(player, TYPE_CREATURE, 1))
             goto after_move;
           ++removed;
           last_added = add_card_to_hand(recipient, iid);
-          remove_card_from_deck(t_player, scanned);
+          remove_card_from_deck(t_player, pos);
           if (!(flags & 0x100) && player != t_player)
           {
             if (player == 0 && t_player == 1)
@@ -16348,28 +16349,16 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
           }
         }
       after_move:
-        if (flags & 0x2000)
-        {
-          play_card_in_deck_for_free(player, recipient, scanned);
-          ++removed;
-        }
         if (flags & 0x800)
         {
-          add_card_to_rfg(player, iid);
-          rfg_card_in_deck(player, scanned);
+          rfg_card_in_deck(t_player, pos);
           ++removed;
         }
         if (flags & 0x200)
         {
-          int report = last_added;
-          if (last_added < 0)
-          {
-            report = iid;
-            if (((uint32_t)last_added & packed_result) == UINT32_MAX)
-              packed_result = 0;
-          }
+          int report = last_added < 0 ? iid : last_added;
           if (found == 0)
-            packed_result |= (uint32_t)(int32_t)(int16_t)report;
+            packed_result = (uint16_t)report;
           else if (found == 1)
             packed_result |= (uint32_t)report << 16;
         }
@@ -16386,7 +16375,14 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
       show_deck(current_turn, deck_copy, scanned, "Cards revealed.", 0, gs_done_008b40e0);
       show_deck(current_turn ^ 1, deck_copy, scanned, "Cards revealed.", 0, gs_done_008b40e0);
     }
-    remaining = scanned - removed;
+    // Treasure Keeper offers the cast after the cards have been revealed.
+    if ((flags & RCUYRT_PLAY_SPELL_FOR_FREE) && found && can_legally_play_iid(player, deck[scanned - 1]) &&
+        (IS_AI(player) || do_dialog(player, player, -1, -1, -1, " Cast without paying its mana cost\n Pass", 0) == 0))
+    {
+      if (play_card_in_deck_for_free(player, t_player, scanned - 1) >= 0)
+        ++removed;
+    }
+    int remaining = scanned - removed;
     if (remaining > 0)
     {
       if (flags & 1)
@@ -16398,12 +16394,12 @@ int reveal_card_until_you_reveal_test(int player, int t_player, test_definition_
       if (flags & 8)
         for (int i = 0; i < remaining; ++i)
           rfg_top_card_of_deck(t_player);
-      if (flags & 0x10)
-        shuffle(t_player);
     }
   }
-  if (flags & 0x400)
-    packed_result = (uint32_t)remaining;
+  if (flags & RCUYRT_SHUFFLE_REST)
+    shuffle(t_player);
+  if (flags & RCUYRT_RETURN_REVEALED_CARDS)
+    packed_result = (uint32_t)scanned;
   return (int32_t)packed_result;
 }
 

@@ -67,8 +67,8 @@ class Guards(unittest.TestCase):
   b=board(m.MEMORIES,'mixed_late');b.run();self.assertEqual(b.objects['deck0_2']['zone'],'hand');self.assertFalse(any(o['zone']=='battlefield' for o in b.objects.values()));self.assertEqual([b.objects[r]['name'] for r in b.library[0]],['Island','Fervor','Shock','Forest']);self.assertEqual(sum(x[0]=='choose_zone' for x in b.steps),2)
  def test_memories_all_creatures_keeps_true_original_prefix(self):
   b=board(m.MEMORIES,'all_creatures');b.run();self.assertEqual(b.x,2);self.assertEqual([b.objects[f'deck0_{i}']['zone'] for i in (0,1)],['hand','hand']);self.assertEqual([b.objects[r]['name'] for r in b.library[0]],['Island','Fervor']);self.assertFalse(any(x[0]=='choose_zone_card' for x in b.steps))
- def test_memories_zero_real_helper_ACK_does_not_change_Oracle_zero(self):
-  b=board(m.MEMORIES,'x0');original=list(b.library[0]);b.run();self.assertEqual(b.library[0],original);self.assertEqual([x[5] for x in b.steps if x[0]=='choose_x'],[0]);self.assertEqual(sum(x[0]=='choose_zone' for x in b.steps),2);self.assertFalse(any(x[0]=='choose_zone_card' for x in b.steps))
+ def test_memories_zero_has_no_reveal_prompt(self):
+  b=board(m.MEMORIES,'x0');original=list(b.library[0]);b.run();self.assertEqual(b.library[0],original);self.assertEqual([x[5] for x in b.steps if x[0]=='choose_x'],[0]);self.assertEqual(sum(x[0]=='choose_zone' for x in b.steps),0);self.assertFalse(any(x[0]=='choose_zone_card' for x in b.steps))
  def test_unique_monohybrid_vectors_are_independently_priced(self):
   for mode,fee in [('more',[0,0,3,0,0,0]),('generic',[6,0,0,0,0,0]),('mixed',[2,0,2,0,0,0])]:
    b=board(m.ADVICE,mode);self.assertEqual(b.cost('source'),fee);b.run();self.assertEqual(b.wallet[0],[0]*6);self.assertFalse(any(x[0]=='choose_dialog' for x in b.steps))

@@ -480,7 +480,10 @@ int compute_and_check_casting_cost(int player, int unused, int card)
       }
 
   card_data_t *cd = &cards_data[iid];
-  if (cd->new_field & 1) // "Modifies Casting Cost" column in ct_all.csv
+  // The legacy cost column omits Undaunted on some Commander cards.
+  if ((cd->new_field & 1) || cd->id == CARD_ID_DIVERGENT_TRANSFORMATIONS ||
+      cd->id == CARD_ID_COASTAL_BREACH || cd->id == CARD_ID_CURTAINS_CALL ||
+      cd->id == CARD_ID_SEEDS_OF_RENEWAL || cd->id == CARD_ID_SUBLIME_EXHALATION)
     call_card_fn(cd->code_pointer, instance, player, card, EVENT_MODIFY_COST);
 
   card_ptr_t *cp = cards_ptr[cd->id];

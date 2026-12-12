@@ -441,7 +441,7 @@ int card_bant_battlemage(int player, int card, event_t event){
 		int priority_trample = current_phase == PHASE_AFTER_BLOCKING ? 10 : 1;
 		int choice = DIALOG(player, card, event, DLG_RANDOM,
 							"Give Trample", has_mana_for_activated_ability(player, card, MANACOST_G(1)), priority_trample,
-							"Give Flying", has_mana_for_activated_ability(player, card, MANACOST_G(1)), 5);
+							"Give Flying", has_mana_for_activated_ability(player, card, MANACOST_U(1)), 5);
 		if( ! choice ){
 			spell_fizzled = 1;
 			return 0;

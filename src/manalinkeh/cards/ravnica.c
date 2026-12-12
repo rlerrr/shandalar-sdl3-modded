@@ -3872,7 +3872,7 @@ int card_hunted_horror(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_CENTAUR, &token);
 		token.t_player = 1-player;

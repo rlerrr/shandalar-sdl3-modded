@@ -872,8 +872,8 @@ class Board:
         def revealed():
             self.emit('choose_zone',player=self.owner,value=-1)
             self.emit('choose_zone',player=self.foe,value=-1)
-            if self.mode=='decline':
-                self.emit('choose_dialog',player=self.owner,value=1)
+            if self.owner == 0 and self.mode != 'whiff':
+                self.emit('choose_dialog',player=self.owner,value=int(self.mode == 'decline'))
         self.follower_exit(choices=revealed)
         deck = self.deck[self.owner]
         if self.mode in ('cast','large'):

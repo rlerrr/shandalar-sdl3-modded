@@ -3965,6 +3965,7 @@ int card_embodiment_of_fury(int player, int card, event_t event){
 			int legacy = turn_into_creature(player, card, instance->targets[0].player, instance->targets[0].card, 1, 3, 3);
 			card_instance_t *leg = get_card_instance( player, legacy );
 			leg->targets[8].card = SP_KEYWORD_HASTE;
+			leg->targets[9].player = 2;
 			leg->targets[9].card = SUBTYPE_ELEMENTAL;
 
 		}
@@ -3972,7 +3973,7 @@ int card_embodiment_of_fury(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_ABILITIES && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( in_play(affected_card_controller, affected_card) && is_land_creature(affected_card_controller, affected_card) ){
+		if( affected_card_controller == player && in_play(affected_card_controller, affected_card) && is_land_creature(affected_card_controller, affected_card) ){
 			event_result |= KEYWORD_TRAMPLE;
 		}
 	}
@@ -4702,6 +4703,7 @@ int card_embodiment_of_insight(int player, int card, event_t event){
 	 * Landfall - Whenever a land enters the battlefield under your control, you may have target land you control become a 3/3 Elemental
 	 *   creature with haste until end of turn. It's still a land. */
 
+	vigilance(player, card, event);
 	etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), TYPE_LAND, NULL, player, card);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -4715,13 +4717,14 @@ int card_embodiment_of_insight(int player, int card, event_t event){
 			int legacy = turn_into_creature(player, card, instance->targets[0].player, instance->targets[0].card, 1, 3, 3);
 			card_instance_t *leg = get_card_instance( player, legacy );
 			leg->targets[8].card = SP_KEYWORD_HASTE;
+			leg->targets[9].player = 2;
 			leg->targets[9].card = SUBTYPE_ELEMENTAL;
 		}
 		instance->number_of_targets = 0;
 	}
 
 	if( event == EVENT_ABILITIES && in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( in_play(affected_card_controller, affected_card) && is_land_creature(affected_card_controller, affected_card) ){
+		if( affected_card_controller == player && in_play(affected_card_controller, affected_card) && is_land_creature(affected_card_controller, affected_card) ){
 			vigilance(affected_card_controller, affected_card, event);
 		}
 	}

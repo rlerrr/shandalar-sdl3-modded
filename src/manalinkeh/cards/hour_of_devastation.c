@@ -1308,7 +1308,7 @@ int card_abrade(int player, int card, event_t event){
 		int choice = instance->info_slot;
 
 		if( choice == CHOICE_DAMAGE && valid_target(&td1) )
-			damage_target0(player, card, 5);
+			damage_target0(player, card, 3);
 		if( choice == CHOICE_ARTIFACT && valid_target(&td2) )
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		kill_card(player, card, KILL_DESTROY);

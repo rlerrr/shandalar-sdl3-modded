@@ -5057,9 +5057,9 @@ int card_spoils_of_the_vault(int player, int card, event_t event){
 		test_definition_t test2;
 		default_test_definition(&test2, TYPE_ANY);
 		test2.id = csvid;
-		int amount = reveal_card_until_you_reveal_test(player, player, &test2, RCUYRT_ADD_TEST_TO_HAND | RCUYRT_EXILE_REST |
-											               RCUYRT_RETURN_REVEALED_CARDS);
-		lose_life(player, amount -1);
+		int before = count_rfg(player);
+		reveal_card_until_you_reveal_test(player, player, &test2, RCUYRT_ADD_TEST_TO_HAND | RCUYRT_EXILE_REST);
+		lose_life(player, count_rfg(player) - before);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
