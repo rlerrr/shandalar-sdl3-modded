@@ -1031,6 +1031,20 @@ int card_etherium_abomination(int player, int card, event_t event){
 	return unearth(player, event, MANACOST_XUB(1, 1, 1));
 }
 
+static int shieldmage_prevention(int player, int card, event_t event){
+	card_instance_t *damage = damage_being_prevented(event);
+	if( damage && damage->damage_target_card >= 0 ){
+		int p = damage->damage_target_player, c = damage->damage_target_card;
+		if( is_what(p, c, TYPE_ARTIFACT) && is_what(p, c, TYPE_CREATURE) ){
+			prevent_damage(affected_card_controller, affected_card, -1);
+		}
+	}
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
 int card_ethersworn_shieldmage(int player, int card, event_t event){
 	/* CARD_ID_ETHERSWORN_SHIELDMAGE	10271
 	Ethersworn Shieldmage	|1|W|U
@@ -1040,16 +1054,7 @@ int card_ethersworn_shieldmage(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 	if( event == EVENT_ETB_ABILITY ){
-		int i;
-		for(i=0; i<2; i++){
-			int count = active_cards_count[i]-1;
-			while( count > -1 ){
-					if( in_play(i, count) && is_what(i, count, TYPE_CREATURE) && is_what(i, count, TYPE_ARTIFACT) ){
-						prevent_all_damage_to_target(player, card, i, count, 1);
-					}
-					count--;
-			}
-		}
+		create_legacy_effect(player, card, shieldmage_prevention);
 	}
 
 	return flash(player, card, event);

@@ -3280,14 +3280,22 @@ int card_orims_cure(int player, int card, event_t event){
 		return 0;
 	}
 
+	card_instance_t *instance = get_card_instance(player, card);
+	// Preserve the prevention window's packet picker. Outside that window,
+	// choose the recipient directly and install the entire shield.
+	int packet = event == EVENT_RESOLVE_SPELL || event == EVENT_CAN_CHANGE_TARGET || event == EVENT_CHANGE_TARGET
+				 ? instance->targets[1].player == 1 : (land_can_be_played & LCBP_DAMAGE_PREVENTION) != 0;
 	target_definition_t td;
-	default_target_definition(player, card, &td, 0);
-	td.extra = damage_card;
-
-	card_instance_t *instance = get_card_instance( player, card );
+	default_target_definition(player, card, &td, packet ? 0 : TYPE_CREATURE | TARGET_TYPE_PLANESWALKER);
+	if( packet ){
+		td.extra = damage_card;
+	} else {
+		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+		td.preferred_controller = player;
+	}
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_DAMAGE_PREVENTION, &td, "TARGET_DAMAGE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | (packet ? GS_DAMAGE_PREVENTION : 0), &td, packet ? "TARGET_DAMAGE" : "TARGET_ANY", 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -3323,25 +3331,28 @@ int card_orims_cure(int player, int card, event_t event){
 			}
 		}
 		if( spell_fizzled != 1 ){
-			pick_target(&td, "TARGET_DAMAGE");
+			instance->targets[1].player = packet;
+			pick_target(&td, packet ? "TARGET_DAMAGE" : "TARGET_ANY");
 		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			card_instance_t *target = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-			if( target->info_slot <= 4 ){
-				target->info_slot = 0;
+			target_t recipient = instance->targets[0];
+			int remaining = 4;
+			if( packet ){
+				card_instance_t *damage = get_card_instance(recipient.player, recipient.card);
+				remaining -= prevent_damage(recipient.player, recipient.card, remaining);
+				recipient.player = damage->damage_target_player;
+				recipient.card = damage->damage_target_card;
 			}
-			else{
-				target->info_slot-=4;
-			}
+			prevent_the_next_n_damage(player, card, recipient.player, recipient.card, remaining, 0, -1, -1);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
 	if( event == EVENT_CAN_CHANGE_TARGET || event == EVENT_CHANGE_TARGET ){
-		return generic_spell(player, card, event, GS_CAN_TARGET | GS_DAMAGE_PREVENTION, &td, "TARGET_DAMAGE", 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET | (packet ? GS_DAMAGE_PREVENTION : 0), &td, packet ? "TARGET_DAMAGE" : "TARGET_ANY", 1, NULL);
 	}
 
 	return 0;

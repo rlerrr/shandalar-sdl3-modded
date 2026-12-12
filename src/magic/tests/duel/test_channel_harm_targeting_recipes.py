@@ -48,15 +48,16 @@ class ChannelHarmGuards(unittest.TestCase):
     for n in ('external','own_damage','walker_hit','expired'):self.assertTrue(any(s[0]=='cast' and s[1]==n for s in b.steps))
     self.assertTrue(any(s[0]=='assert_counter' and s[1]=='walker' and s[5]==1 for s in b.steps))
 
- def test_reflection_preserves_announcement_target_and_nonfatal_diagnostic(self):
+ def test_reflection_uses_only_the_announced_target(self):
   for p in (0,1):
    b=m.Board(m.CSVID,'Channel Harm','reflect_live',p,self.rows,self.oracle);b.run()
-   targets=[i for i,s in enumerate(b.steps) if s[0]=='choose_target_if_offered'];self.assertEqual(len(targets),2)
+   targets=[i for i,s in enumerate(b.steps) if s[0]=='choose_target_if_offered'];self.assertEqual(len(targets),1)
    cast=next(i for i,s in enumerate(b.steps) if s[0]=='cast' and s[1]=='source');guard=next(i for i,s in enumerate(b.steps) if s[0]=='assert_spell_target_count')
-   self.assertLess(targets[0],cast);self.assertLess(cast,guard);self.assertLess(guard,targets[1]);self.assertEqual([b.steps[i][1] for i in targets],['target','target'])
+   self.assertLess(targets[0],cast);self.assertLess(cast,guard);self.assertEqual(b.steps[targets[0]][1],'target');self.assertTrue(any(s[0]=='choose_dialog' for s in b.steps[guard+1:]))
  def test_optional_reflection_and_decline_have_real_damage_source_and_no_mutation(self):
   for k,damage in (('reflect_live',2),('decline_reflect',0)):
    for p in (0,1):
     b=m.Board(m.CSVID,'Channel Harm',k,p,self.rows,self.oracle);b.run();self.assertEqual(b.life,[20,20]);self.assertEqual(b.objects['external']['zone'],'graveyard')
+    self.assertEqual([(s[4],s[5]) for s in b.steps if s[0]=='choose_dialog'],[(p,int(k=='decline_reflect'))])
     self.assertTrue(any(s[0]=='assert_card' and s[1]=='target' and s[3]=='damage' and s[5]==damage for s in b.steps))
     self.assertFalse({s[0] for s in b.steps}&{'deal_damage','set_counter','set_life','destroy','spawn_token'})

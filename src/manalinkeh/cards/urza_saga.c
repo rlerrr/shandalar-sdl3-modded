@@ -4965,6 +4965,7 @@ int card_songstitcher(int player, int card, event_t event){
 	target_definition_t td1;
 	default_target_definition(player, card, &td1, TYPE_CREATURE);
 	td1.required_abilities = KEYWORD_FLYING;
+	td1.required_state = TARGET_STATE_ATTACKING;
 
 	card_instance_t *instance = get_card_instance(player, card);
 

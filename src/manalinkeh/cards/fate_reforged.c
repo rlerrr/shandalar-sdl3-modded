@@ -483,31 +483,19 @@ Flying
 */
 
 static int channel_harm_legacy(int player, int card, event_t event){
-
-	if( event == EVENT_PREVENT_DAMAGE ){
-		card_instance_t *dmg = get_card_instance(affected_card_controller, affected_card);
-		if( dmg->internal_card_id == damage_card && dmg->info_slot > 0 ){
-			if( dmg->damage_source_player != player && dmg->damage_target_player == player ){
-				int amount = dmg->info_slot;
-				prevent_damage(affected_card_controller, affected_card, amount);
-
-				target_definition_t td;
-				default_target_definition(player, card, &td, TYPE_CREATURE);
-
-				card_instance_t *instance = get_card_instance(player, card);
-
-				instance->number_of_targets = 0;
-				if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
-					damage_target0(player, card, amount);
-				}
-			}
+	card_instance_t *damage = damage_being_prevented(event);
+	if( damage && damage->damage_source_player != player && damage->damage_target_player == player ){
+		int amount = prevent_damage(affected_card_controller, affected_card, -1);
+		card_instance_t *effect = get_card_instance(player, card);
+		int p = effect->targets[0].player, c = effect->targets[0].card;
+		if( amount > 0 && in_play(p, c) && get_card_instance(p, c)->timestamp == effect->targets[1].card &&
+			do_dialog(player, player, card, p, c, " Deal damage\n Pass", p == player) == 0 ){
+			damage_creature(p, c, amount, player, card);
 		}
 	}
-
 	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
 	}
-
 	return 0;
 }
 
@@ -518,12 +506,21 @@ int card_channel_harm(int player, int card, event_t event){
 	  Prevent all damage that would be dealt to you and permanents you control this turn by sources you don't control.
 	  If damage is prevented this way, you may have ~ deal that much damage to target creature.
 	*/
+	if( !IS_GS_EVENT(player, card, event) ){
+		return 0;
+	}
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
 	if( event == EVENT_RESOLVE_SPELL ){
-		create_legacy_effect(player, card, &channel_harm_legacy);
+		if( valid_target(&td) ){
+			int legacy = create_legacy_effect(player, card, &channel_harm_legacy);
+			card_instance_t *effect = get_card_instance(player, legacy);
+			effect->targets[0] = get_card_instance(player, card)->targets[0];
+			effect->targets[1].card = get_card_instance(effect->targets[0].player, effect->targets[0].card)->timestamp;
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
-
-	return basic_spell(player, card, event);
+	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 }
 
 int card_citadel_siege(int player, int card, event_t event){

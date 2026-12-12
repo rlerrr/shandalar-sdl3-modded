@@ -1,4 +1,5 @@
 #include "manalink.h"
+#include "../damage_prevention.h"
 
 // Functions
 
@@ -124,6 +125,25 @@ int card_selfless_squire(int player, int card, event_t event){
 	When ~ enters the battlefield, prevent all damage that would be dealt to you this turn.
 	Whenever damage that would be dealt to you is prevented, put that many +1/+1 counters on ~.
 	*/
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_PLAYER_DAMAGE_PREVENTED && in_play(player, card) && !is_humiliated(player, card, AL_TRIG) ){
+		card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
+		if( damage->damage_target_player == player ){
+			instance->info_slot += event_result;
+		}
+	}
+	if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) &&
+		reason_for_trigger_controller == player && instance->info_slot > 0 ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		}
+		if( event == EVENT_RESOLVE_TRIGGER ){
+			int prevented = instance->info_slot;
+			instance->info_slot = 0;
+			add_1_1_counters(player, card, player, card, prevented);
+		}
+	}
+
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){

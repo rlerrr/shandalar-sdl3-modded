@@ -597,6 +597,8 @@ class FollowerBoard(Board):
   creature=m=='creature';recipient='victim' if creature else p
   if c==ORIM:
    fee=self.cost('source') if m=='paid' else list(ZERO);self.fund(p,fee);self.fund(q,self.cost('hurt0'));self.emit('choose_target',ref=recipient,player=q) if isinstance(recipient,str) else self.emit('choose_player',player=q,value=recipient);self.emit('cast',ref='hurt0',value=1);self.emit('require_card',ref='hurt0',prop='in_hand',value=0);self.pools[q]=list(ZERO);self.mana('assert_mana',q)
+   # Pass the ordinary spell response to use the damage prevention window.
+   if p==0:self.emit('choose_priority',player=p,value=-2)
    self.emit('choose_priority',ref='source')
    if m!='paid':self.emit('choose_dialog',player=p,value=0);self.emit('choose_target',ref='tap_cost',player=p)
    self.emit('choose_damage_target',ref='victim',player=p) if creature else self.emit('choose_damage_player',player=p,value=p)

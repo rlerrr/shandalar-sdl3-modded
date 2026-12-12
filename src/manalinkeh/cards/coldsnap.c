@@ -2156,55 +2156,38 @@ int card_martyr_of_bones(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		return generic_activated_ability_with_target_in_grave(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL,
-																TYPE_ANY, &this_test, GS_GRAVE_RECYCLER_BOTH_GRAVES);
+		return generic_activated_ability(player, card, event, GAA_SACRIFICE_ME, MANACOST_X(1), 0, NULL, NULL);
 	}
-
-	if( event == EVENT_ACTIVATE ){
+	if( event == EVENT_ACTIVATE && charge_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
+		int amount = reveal_cards_from_your_hand(player, card, &this_test);
+		int owner = 1-player;
+		int own = count_graveyard(player) && !graveyard_has_shroud(player);
+		int other = count_graveyard(1-player) && !graveyard_has_shroud(1-player);
 		instance->info_slot = 0;
-		if(	charge_mana_for_activated_ability(player, card, MANACOST_X(1)) ){
-			int amount = reveal_cards_from_your_hand(player, card, &this_test);
-			if( amount ){
-				test_definition_t this_test2;
-				new_default_test_definition(&this_test2, TYPE_ANY, "Select target card to exile.");
-
-				int targettable_players[2] = {0};
-				int i;
-				for(i=0; i<ANYBODY; i++){
-					if( get_grave(i)[0] != -1 && ! graveyard_has_shroud(i) ){
-						targettable_players[i] = 1;
-					}
-				}
-				instance->targets[0].player = 1-player;
-				if( ! targettable_players[1-player] ){
-					instance->targets[0].player = player;
-				}
-				int max = MIN(amount, count_graveyard(instance->targets[0].player));
-				int ai_mode = instance->targets[0].player == 1-player ? AI_MAX_VALUE : AI_MIN_VALUE;
-				select_multiple_cards_from_graveyard(player, instance->targets[0].player, -1, ai_mode, &this_test2, max,
-													&instance->targets[0]);
-				if( spell_fizzled == 1 ){
-					return 0;
-				}
-				SET_BYTE0(instance->info_slot) = max;
-				SET_BYTE1(instance->info_slot) = instance->targets[0].player;
+		if( amount > 0 && (own || other) ){
+			if( !other || (own && !IS_AI(player) && do_dialog(player, player, card, -1, -1,
+					" Opponent's graveyard\n Your graveyard", 0) == 1) ){
+				owner = player;
 			}
-			kill_card(player, card, KILL_SACRIFICE);
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_ANY, "Select target card to exile.");
+			int limit = MIN(amount, count_graveyard(owner));
+			instance->info_slot = select_up_to_graveyard_targets(player, owner, owner == player ? AI_MIN_VALUE : AI_MAX_VALUE,
+																&test, MIN(limit, 19), instance->targets);
 		}
+		instance->number_of_targets = instance->info_slot;
+		instance->info_slot |= owner << 8;
+		kill_card(player, card, KILL_SACRIFICE);
 	}
-
-	if( event == EVENT_RESOLVE_ACTIVATION){
-		int max_targets = BYTE0(instance->info_slot);
-		int t_player = BYTE1(instance->info_slot);
-		int i;
-		for(i=max_targets-1; i>1; i--){
-			int selected = validate_target_from_grave_source(player, card, t_player, i);
-			if( selected != -1 ){
-				rfg_card_from_grave(instance->targets[0].player, selected);
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		int owner = BYTE1(instance->info_slot);
+		for( int i = BYTE0(instance->info_slot)-1; i >= 0; --i ){
+			int selected = validate_target_from_grave_source(player, card, owner, i);
+			if( selected >= 0 ){
+				rfg_card_from_grave(owner, selected);
 			}
 		}
 	}
-
 	return 0;
 }
 

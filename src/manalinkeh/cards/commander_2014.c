@@ -85,10 +85,10 @@ static int comeuppance_legacy(int player, int card, event_t event){
 	if( event == EVENT_PREVENT_DAMAGE ){
 		card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
 		if( damage->internal_card_id == damage_card && damage->damage_target_player == player &&
-			damage->damage_target_card == -1 && damage->damage_source_player != player && damage->info_slot > 0
+			(damage->damage_target_card == -1 || is_planeswalker(player, damage->damage_target_card)) && damage->damage_source_player != player && damage->info_slot > 0
 		  ){
-			int amount = damage->info_slot;
-			prevent_damage(affected_card_controller, affected_card, amount);
+			int amount = prevent_damage(affected_card_controller, affected_card, -1);
+			if( !amount ){ return 0; }
 			if( damage->targets[3].player & TYPE_CREATURE ){
 				damage_creature(damage->damage_source_player, damage->damage_source_card, amount, player, card);
 			}

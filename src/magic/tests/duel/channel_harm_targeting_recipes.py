@@ -1,4 +1,4 @@
-"""Channel Harm's mandatory announcement target and faithful no-late-picker scopes."""
+"""Channel Harm targeting, prevention and optional damage."""
 from pathlib import Path
 from functools import lru_cache
 import json
@@ -47,8 +47,6 @@ class Board(Ledger):
   p,k=self.owner,self.mode;fee=self.cost('source');self.fund(p,fee)
   self.emit('choose_target_if_offered','target',player=p,prop='Select target creature.',value=self.rows['Hill Giant']['csvid']);self.emit('seal_conditional_choice');self.emit('cast','source',value=1);self.emit('finish_conditional_choice',value=-1)
   self.emit('require_card','source',prop='in_hand',value=0);self.move('source','stack');self.stack=1;self.wallet[p]=list(ZERO)
-  # Admission-only pilots stop here on the genuine missing-target bug. Scope
-  # cases keep it nonfatal so independent physical outcomes remain observable.
   self.emit('require_spell_target_count' if k in ('cast_target','own_target') else 'assert_spell_target_count','source',value=1)
   self.emit('assert_stack',value=1);self.mana('assert_mana',p);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed')
  def run(self):
@@ -69,8 +67,7 @@ class Board(Ledger):
    self.shoot('external',player_target=p);self.done()
    self.shoot('own_damage',player_target=p);self.life[p]-=2;self.done();self.next_turn(q)
    self.shoot('expired',player_target=p);self.life[p]-=2;self.done();return
-  # The only surviving creature has printed shroud. Thus no legal native late
-  # target picker exists; nothing is queued or invented at prevention time.
+  # The original target is gone. The shield still protects the player and permanents.
   self.shoot('external');self.life[q]-=2;self.observe('protected','damage',0);self.emit('assert_counter','walker',prop='loyalty',value=3);self.done()
   self.shoot('own_damage');self.life[p]-=2;self.life[q]-=2;self.observe('protected','damage',2);self.done()
   self.shoot('walker_hit',target='walker');self.emit('assert_counter','walker',prop='loyalty',value=3);self.done()
@@ -87,7 +84,7 @@ def expand(name,c,d,s,selected,rows,oracle):
  validate_witnesses(oracle,rows);names={r['csvid']:n for n,r in rows.items()};zones={v:k for k,v in ZONES.items()};out=[]
  for v in selected:
   k,p=v.rsplit('_',1);b=Board(c,name,k,int(p),rows,oracle);b.run()
-  out.append(dict(name=f'{PREFIX}_{c}_{v}',card=name,fixture='empty_main',seed=SEED,setup=[dict(ref=r,name=names[i],player=p,zone=zones[z],**({'state':['tapped' if f==1 else 'untapped']} if z==1 else {})) for r,p,z,i,f in b.setup],steps=list(operations(b.steps)),_recipe=dict(family=FAMILY,version=2,variant=v,params=d['params'],oracle_text=d['oracle_text'],covered_clauses=['Mandatory creature target at announcement, including own creature; no creature or only a shrouded creature denies casting. Actual paid removal before resolution prevents all shield effects. Removal after resolution leaves player/permanent protection, opponent-vs-own source exclusion and real end-of-turn expiry. Target counts, exact payments, source/helper/target graves, loyalty, damage and life are independently observed.'],untested_components=['Uncalibrated until actual runtime. No late native target chooser is queued or treated as the Oracle cast target. Positive optional reflection to a live target and source-characteristic reflection contrasts remain held until faithfully observable. Fatal admission-target guards stop unexecuted tails; nonfatal target-count assertions in scope cases expose the same binding bug without manufacturing any state.'])))
+  out.append(dict(name=f'{PREFIX}_{c}_{v}',card=name,fixture='empty_main',seed=SEED,setup=[dict(ref=r,name=names[i],player=p,zone=zones[z],**({'state':['tapped' if f==1 else 'untapped']} if z==1 else {})) for r,p,z,i,f in b.setup],steps=list(operations(b.steps)),_recipe=dict(family=FAMILY,version=2,variant=v,params=d['params'],oracle_text=d['oracle_text'],covered_clauses=['Mandatory creature target at announcement, including own creature; no creature or only a shrouded creature denies casting. Actual paid removal before resolution prevents all shield effects. Removal after resolution leaves player/permanent protection, opponent-vs-own source exclusion and real end-of-turn expiry. Target counts, exact payments, source/helper/target graves, loyalty, damage and life are independently observed.'],untested_components=['Protection and source characteristics of the reflected damage.'])))
  return out
 
 
@@ -98,17 +95,12 @@ class ReflectionBoard(_AnnouncementBoard):
   super().build();self.add('external','Shock',self.foe,'hand')
  def run(self):
   p,q=self.owner,self.foe;self.emit('turn',player=p);self.emit('present_ai_dialogs',value=1);self.fund(0,ZERO);self.fund(1,ZERO);self.done()
-  # This always declares and diagnoses the Oracle cast-time target first.
   self.source();self.settle();self.move('source','graveyard');self.done()
   self.cast_paid('external',player_target=p)
-  if self.mode=='reflect_live':
-   # Same fixed declared target, supplied only to the actual native late picker.
-   # It is never counted as the missing Oracle announcement target.
-   self.emit('choose_target_if_offered','target',player=p,prop='Select target creature.',value=self.rows['Hill Giant']['csvid']);self.emit('seal_conditional_choice');self.emit('resolve');self.emit('finish_conditional_choice',value=-1);self.emit('refresh');self.stack=0
-   self.emit('assert_stack',value=0);self.emit('assert_unused_choices',value=0);self.emit('assert_choices_consumed');self.observe('target','damage',2)
-  else:
-   # The inspected native legacy permits cancellation of this actual picker.
-   self.emit('choose_cancel_target',player=p);self.settle();self.observe('target','damage',0)
+  reflect = self.mode == 'reflect_live'
+  self.emit('choose_dialog',player=p,value=0 if reflect else 1)
+  self.settle()
+  self.observe('target','damage',2 if reflect else 0)
   self.move('external','graveyard');self.done()
 def Board(c,name,mode,owner,rows,oracle):
  return (ReflectionBoard if mode in ('reflect_live','decline_reflect') else _AnnouncementBoard)(c,name,mode,owner,rows,oracle)
@@ -117,6 +109,6 @@ def expand(name,c,d,s,selected,rows,oracle):
  out=_reflection_expand(name,c,d,s,selected,rows,oracle)
  for row in out:
   if row['_recipe']['variant'].startswith(('reflect_live_','decline_reflect_')):
-   row['_recipe']['covered_clauses']=['The target creature is declared before ordinary source casting and the expected pending target-count1 assertion stays nonfatal, exposing the actual native binding defect. After source resolution a real opposing paid Shock targets the protected player. Its2 damage must be prevented. For the inspected actual native legacy picker, the same fixed declared creature is selected through a conditional exact target intent, or the actual optional picker is cancelled to decline reflection. Target damage is respectively2 or0, both players remain20, and exact source/helper costs and owner zones are observed. Native late input is diagnostic transport, never treated as correct Oracle announcement targeting.']
-   row['_recipe']['untested_components']=['Uncalibrated positive optional-reflection pilot until actual runtime. Source-characteristic/protection contrasts remain follow-up scope. Original14 BODY/FULL preserved.']
+   row['_recipe']['covered_clauses']=['Channel Harm targets one creature at cast time. An opposing Shock is prevented. The controller accepts or declines dealing that much damage to the same creature.']
+   row['_recipe']['untested_components']=['Protection and source characteristics of the reflected damage.']
  return out

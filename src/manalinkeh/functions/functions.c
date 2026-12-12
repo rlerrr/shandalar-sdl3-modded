@@ -21038,14 +21038,13 @@ int prevent_damage(int damage_player, int damage_card_index, int amount)
   dispatch_event(damage_player, damage_card_index, EVENT_CHECK_DAMAGE_PREVENTABILITY);
   if (damage->state & STATE_CANNOT_TARGET)
     return 0;
-  int original = damage->info_slot;
-  if (amount != -1 && amount < original)
-  {
-    damage->info_slot = original - amount;
-    return amount;
-  }
-  damage->info_slot = 0;
-  return original;
+  int prevented = amount == -1 ? damage->info_slot : MIN(amount, damage->info_slot);
+  if (prevented <= 0)
+    return 0;
+  damage->info_slot -= prevented;
+  if (damage->damage_target_card == -1 && damage->targets[4].card < 0)
+    dispatch_event_with_initial_event_result(damage_player, damage_card_index, EVENT_PLAYER_DAMAGE_PREVENTED, prevented);
+  return prevented;
 }
 
 

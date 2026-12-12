@@ -7248,30 +7248,17 @@ int card_shimian_night_stalker(int player, int card, event_t event){
 }
 
 static int silhouette_effect(int player, int card, event_t event){
-
-	if( event == EVENT_PREVENT_DAMAGE ){
-		card_instance_t *instance = get_card_instance(player, card);
-		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
-		if( damage->internal_card_id == damage_card ){
-			if( damage->damage_target_card == instance->targets[0].card && damage->damage_target_player == instance->targets[0].player &&
-				damage->info_slot > 0 && !(damage->token_status & (STATUS_COMBAT_DAMAGE|STATUS_FIRST_STRIKE_DAMAGE))
-			  ){
-				// targets[5]-targets[9] of the damage_card are a direct copy of the damage source first 5 targets
-				int k;
-				for(k=5; k<10; k++){
-					if( damage->targets[k].player == instance->targets[0].player && damage->targets[k].card == instance->targets[0].card ){
-						damage->info_slot = 0;
-						break;
-					}
-				}
-			}
-		}
+	card_instance_t *damage = noncombat_damage_being_prevented(event);
+	card_instance_t *effect = get_card_instance(player, card);
+	// The damage packet records whether the effect targeted its recipient.
+	if( damage && (damage->targets[7].player & 1) &&
+		damage->damage_target_player == effect->damage_target_player &&
+		damage->damage_target_card == effect->damage_target_card ){
+		prevent_damage(affected_card_controller, affected_card, -1);
 	}
-
 	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
 	}
-
 	return 0;
 }
 
