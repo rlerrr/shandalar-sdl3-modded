@@ -68,6 +68,26 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # The VS 14.52 STL requires Clang 22+ even when the runner ships older LLVM.
+      - name: Set up LLVM 22.1.8
+        shell: pwsh
+        run: |
+          $version = '22.1.8'
+          $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
+          $name = "LLVM-$version-win64.exe"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/$name"
+          $installer = Join-Path $env:RUNNER_TEMP $name
+          $llvm = Join-Path $env:RUNNER_TEMP "llvm-$version"
+          curl.exe -fsSL --retry 3 -o $installer $url
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash -ne $sha256) {
+            throw "Checksum mismatch for $name"
+          }
+          7z x $installer "-o$llvm" -y -bso0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path "$llvm\bin\clang-cl.exe")) { throw 'Missing clang-cl.exe' }
+          "LLVM_BIN=$llvm\bin" >> $env:GITHUB_ENV
+
       - name: Build with LLVM and the VS2026 STL
         shell: cmd
         run: |
@@ -79,7 +99,7 @@ jobs:
           )
           call "%VS_INSTALL%\Common7\Tools\VsDevCmd.bat" -arch=${{ matrix.arch }} -host_arch=x64
           if errorlevel 1 exit /b %errorlevel%
-          set "PATH=%ProgramFiles%\LLVM\bin;%VS_INSTALL%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
+          set "PATH=%LLVM_BIN%;%VS_INSTALL%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
           clang-cl --version
           if errorlevel 1 exit /b %errorlevel%
 
