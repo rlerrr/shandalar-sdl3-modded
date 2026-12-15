@@ -6,13 +6,31 @@
 
 /* Manalink/Shandalar.dll collection layout: IID bits 0..14, temporary
  * selection bit 15, three deck membership bits 16..18, available bit 19.
- * Available means in the collection but outside the currently selected deck. */
+ * Available means in the collection but outside the currently selected deck.
+ * Bits 20..29 select a card-local printing (0 = main), 30 reserves foil.
+ * Keep bit 31 clear for valid entries. */
 #define ADVENTURE_DECK_MAX_CARD_ID 0x7fff
 #define ADVENTURE_DECK_CARD_BITS 0x7fff
 #define ADVENTURE_DECK_FLAG_BITS 0xf8000
 #define ADVENTURE_DECK_AVAILABLE 0x80000
 #define ADVENTURE_DECK_SELECTED 0x8000
 #define ADVENTURE_DECK_MEMBERSHIP 0x70000
+#define ADVENTURE_DECK_PRINTING_SHIFT 20
+#define ADVENTURE_DECK_MAX_PRINTING 1023
+#define ADVENTURE_DECK_PRINTING_BITS (ADVENTURE_DECK_MAX_PRINTING << ADVENTURE_DECK_PRINTING_SHIFT)
+#define ADVENTURE_DECK_FOIL 0x40000000
+#define ADVENTURE_DECK_COPY_BITS (ADVENTURE_DECK_PRINTING_BITS | ADVENTURE_DECK_FOIL)
+
+static inline int adventure_deck_printing(int entry)
+{
+  return entry == -1 ? -1 : (entry & ADVENTURE_DECK_PRINTING_BITS) >> ADVENTURE_DECK_PRINTING_SHIFT;
+}
+
+static inline int adventure_deck_set_printing(int entry, int printing)
+{
+  if (entry < 0 || printing < 0 || printing > ADVENTURE_DECK_MAX_PRINTING) return -1;
+  return (entry & ~ADVENTURE_DECK_PRINTING_BITS) | (printing << ADVENTURE_DECK_PRINTING_SHIFT);
+}
 
 static inline int adventure_deck_card_id(int entry)
 {

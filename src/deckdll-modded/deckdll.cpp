@@ -19,6 +19,7 @@
 #define SWAP(a, b) do { auto swap_tmp = (a); (a) = (b); (b) = swap_tmp; } while (0)
 
 #include "deckdll.h"
+#include "cardartlib-modded/printing_art.h"
 #include "File.h"
 extern "C" {
 #include "platform/cheat_options.h"
@@ -275,6 +276,7 @@ struct GlobalDeckEntry
   iid_t GDE_iid;
   int GDE_Available;
   int GDE_DecksBits;
+  int GDE_CopyBits;
 };
 
 struct DeckEntry
@@ -1708,7 +1710,8 @@ delete_resources(void)
       for (int i = 0; i < global_deck_num_entries; ++i)
 	{
 	  unsigned int v1 = global_deck[i].GDE_Available ? 0x80000 : 0;
-	  global_external_deck[i] = global_deck[i].GDE_iid.raw | v1 | (global_deck[i].GDE_DecksBits << 16);
+	  global_external_deck[i] = global_deck[i].GDE_iid.raw | v1 | global_deck[i].GDE_CopyBits |
+                                    (global_deck[i].GDE_DecksBits << 16);
 	}
 
       for (int i = global_deck_num_entries; i < global_cardsowned_size; ++i)
@@ -5183,7 +5186,7 @@ static void add_debug_card_to_deck(HWND owner)
     ++pos;
   memmove(&global_deck[pos + 1], &global_deck[pos],
           (global_deck_num_entries - pos) * sizeof(global_deck[0]));
-  global_deck[pos] = {csvid, iid_t(iid), 0, 1 << global_current_deck};
+  global_deck[pos] = {csvid, iid_t(iid), 0, 1 << global_current_deck, 0};
   ++global_deck_num_entries;
   insert_cards_into_deck(csvid, 1, global_edited_deck);
   global_deck_was_edited = true;
@@ -6009,7 +6012,7 @@ copy_deck_to_edit(void)
 
   for (int i = 0; i < global_cardsowned_size; ++i)
     {
-      csvid_t csvid(CardIDFromType(global_external_deck[i]));
+      csvid_t csvid(CardIDFromType(adventure_deck_card_id(global_external_deck[i])));
       if (!csvid.ok())
 	{
 	  count_packs();
@@ -6020,6 +6023,7 @@ copy_deck_to_edit(void)
       global_deck[i].GDE_iid = iid_t(adventure_deck_card_id(global_external_deck[global_deck_num_entries]));
       global_deck[i].GDE_Available = 1;
       global_deck[i].GDE_DecksBits = (global_external_deck[global_deck_num_entries] & 0x70000) >> 16;
+      global_deck[i].GDE_CopyBits = global_external_deck[global_deck_num_entries] & ADVENTURE_DECK_COPY_BITS;
       ++global_deck_num_entries;
 
       if (global_deck[i].GDE_DecksBits & (1 << global_current_deck))
@@ -7482,6 +7486,7 @@ check_expansion_list_filter(csvid_t csvid)
 static bool
 is_valid_card(csvid_t csvid)
 {
+  if (CardArtHidden(csvid.raw)) return false;
   if (global_is_valid_card_fn)
     return global_is_valid_card_fn(csvid.raw);
   else

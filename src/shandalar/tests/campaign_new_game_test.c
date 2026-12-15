@@ -21,6 +21,7 @@ char card_coded[30000 / 8];
 void shandalar_initialize_modded_card_database(void);
 void initialize_for_shandalar(card_data_t *data, card_ptr_t *cards) { (void)data; (void)cards; }
 void Cardartlib_initialize_for_shandalar(card_data_t *data, card_ptr_t *cards) { (void)data; (void)cards; }
+void CardArtSetPrintingResolver(int (*resolver)(int, int)) { (void)resolver; }
 void DrawCardModded_SetDisplayedCards(card_instance_t (*cards)[151]) { (void)cards; }
 void DrawCardModded_SetInternalIdLookup(int (*lookup)(int)) { (void)lookup; }
 int g_duel_special_rules_by_color[7];

@@ -105,6 +105,9 @@
       include("${CMAKE_CURRENT_LIST_DIR}/DeckModdedStartupAssets.cmake")
       list(APPEND deck_preload_assets ${deck_modded_startup_assets})
       list(APPEND deck_preload_assets "rarity.dat")
+      if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/printing-art.tsv")
+        list(APPEND deck_preload_assets "printing-art.tsv")
+      endif()
       list(REMOVE_DUPLICATES deck_preload_assets)
       download_assets(assets "${SHANDALAR_MODDED_ASSET_DIR}" ${deck_preload_assets})
 

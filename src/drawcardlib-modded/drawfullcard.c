@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "drawcardlib.h"
+#include "cardartlib-modded/printing_art.h"
 
 Watermark watermarks[256];	// Up to 255 may be defined, plus one as a sentinel
 
@@ -1882,6 +1883,7 @@ DrawFullCardEx(HDC hdc, const RECT* dest_rect, const card_ptr_t* cp, int pic_ver
 
   const Rarities* r = get_rarity(cp->id);
   Rarities selected_printing;
+  expansion = CardArtResolveExpansion(cp->id, &pic_version, expansion);
   if (r && expansion > 0 && printing_rarity(r, expansion) != NONE) {
     selected_printing = *r;
     selected_printing.default_expansion = expansion;
@@ -1978,6 +1980,24 @@ DrawFullCardEx(HDC hdc, const RECT* dest_rect, const card_ptr_t* cp, int pic_ver
 	  draw_counters_for_fullcard(hdc, &rc, counter_type, counters);
 	}
 
+  const char *artist = CardArtArtist(cp->id, pic_version);
+  if (artist && big_art_exists) {
+    int saved = SaveDC(hdc);
+    char credit[512];
+    RECT footer = {56, 1104, 600, 1164};
+    HFONT font = CreateFontA(-24, 0, 0, 0, 400, 0, 0, 0, 0, 0, 0, 0, 0, "Arial");
+    SelectObject(hdc, font);
+    SetBkMode(hdc, TRANSPARENT);
+    SetTextAlign(hdc, TA_LEFT | TA_TOP);
+    snprintf(credit, sizeof(credit), "Illus. %s\n\xc2\xa9 Wizards of the Coast", artist);
+    SetTextColor(hdc, RGB(0, 0, 0));
+    shandalar_draw_utf8(hdc, credit, &footer, 0);
+    OffsetRect(&footer, -2, -2);
+    SetTextColor(hdc, RGB(255, 255, 255));
+    shandalar_draw_utf8(hdc, credit, &footer, 0);
+    RestoreDC(hdc, saved);
+    DeleteObject(font);
+  }
   draw_fullcard_border(hdc, BYTE0(big_art_style), r, cp->id);	// last - it sets clipping
 
   RestoreDC(hdc, savedc);

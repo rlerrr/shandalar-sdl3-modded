@@ -4,6 +4,10 @@ Each adventure slot uses one `MAGICx.SVE` file. Slot 3 is Continue. Manual slots
 
 ## Editing a save
 
+Each owned copy has a card-local `printing_id` (0 for the main printing,
+1–1023 for stable catalog slots) and a reserved `foil` flag. Missing fields
+decode as main and non-foil. Older builds can discard these fields on resave.
+
 From the repository root, with Python and `grpcio-tools` installed, run
 
 ```sh

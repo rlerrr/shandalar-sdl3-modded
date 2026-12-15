@@ -57,9 +57,17 @@ int main(void)
   }
   fclose(file);
 
+  write_text("printing-order.tsv", "1\t42\tAlpha\n1\t3\tLater\n2\t1024\tLater\n2\t7\tBeta\n");
+  load("[Sets]\nAlpha--Beta=disable\nLater=enable\n--=disable\n");
+  check(card_pool_printing(&pool, 1, 0) == 3, "Disabled early sets yield to a legal reprint");
+  check(card_pool_printing(&pool, 1, 42) == 42, "Explicit copies keep their art");
+  check(card_pool_printing(&pool, 2, 0) == 0, "No usable reprint retains the default");
+  load("[Sets]\nAlpha=enable\nLater=nochoose\nAlpha=ignore\n--=disable\n");
+  check(card_pool_printing(&pool, 1, 0) == 3, "Ignore precedes enable and nochoose permits art");
   load("; Default: all eligible cards\n[Sets]\n");
   check(allowed(1, CARD_POOL_ENABLE) && !allowed(5, CARD_POOL_NOCHOOSE), "Default enables playable cards only");
   load("[Sets]\n--Beta=enable\n--=disable\n");
+  check(card_pool_printing(&pool, 1, 0) == 42, "Reload recomputes the first permitted printing");
   check(allowed(1, CARD_POOL_ENABLE) && allowed(2, CARD_POOL_ENABLE), "An early printing wins over later reprints");
   check(!allowed(3, CARD_POOL_NOCHOOSE) && !allowed(4, CARD_POOL_NOCHOOSE), "Later and unprinted cards follow the all-card fallback");
   check(allowed(0, CARD_POOL_ENABLE), "Basic lands always enabled");

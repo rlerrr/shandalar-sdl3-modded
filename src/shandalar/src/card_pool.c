@@ -193,8 +193,56 @@ static int find_card(const CardPoolCard *cards, size_t count, const char *key)
   return -1;
 }
 
+/* Artwork uses the first matching rule for each set independently. Acquisition
+ * below still uses the first rule matching any printing of the entire card. */
+static void load_printing_order(CardPool *pool, const char *directory,
+                                char names[256][256], int sets, const unsigned char *ignored,
+                                const Rule *rules, size_t rule_count)
+{
+  char line[512];
+  unsigned char allowed[256] = {0};
+  int s;
+  SDL_IOStream *file = open_asset(directory, "printing-order.tsv", "r");
+  if (!file) return;
+  for (s = 8; s < sets; ++s) {
+    size_t j;
+    if (ignored[s]) continue;
+    allowed[s] = 1;
+    for (j = 0; j < rule_count; ++j) {
+      if (rules[j].all || (s >= rules[j].first && s <= rules[j].last)) {
+        allowed[s] = rules[j].disposition != CARD_POOL_DISABLE;
+        break;
+      }
+    }
+  }
+  pool->default_printings = calloc(32768, sizeof(*pool->default_printings));
+  if (pool->default_printings) {
+    pool->printing_count = 32768;
+    while (shandalar_io_gets(line, sizeof(line), file)) {
+      char *end, *name;
+      long id = strtol(line, &end, 10), slot;
+      if (end == line || *end != '\t' || id < 0 || id >= 32768 || pool->default_printings[id]) continue;
+      name = end + 1;
+      slot = strtol(name, &end, 10);
+      if (end == name || *end != '\t' || slot < 1 || slot > 1023) continue;
+      name = end + 1;
+      name[strcspn(name, "\r\n")] = 0;
+      s = set_index(names, sets, name);
+      if (s >= 0 && allowed[s]) pool->default_printings[id] = (unsigned short)slot;
+    }
+  }
+  shandalar_io_close(file);
+}
+
+int card_pool_printing(const CardPool *pool, int csvid, int printing)
+{
+  if (printing || csvid < 0 || (size_t)csvid >= pool->printing_count) return printing;
+  return pool->default_printings[csvid];
+}
+
 void card_pool_free(CardPool *pool)
 {
+  free(pool->default_printings);
   free(pool->dispositions);
   memset(pool, 0, sizeof(*pool));
 }
@@ -213,7 +261,7 @@ int card_pool_load(CardPool *pool, const char *directory, const CardPoolCard *ca
   unsigned char ignored[256] = {0}, *printings = NULL;
   Rule *rules = NULL;
   size_t i, j, rule_count = 0, records = 0, stride = 0;
-  int sets = 0, section, saw_treasures = 0, success = 0;
+  int sets = 0, section, saw_treasures = 0, success = 0, has_set_rules = 0;
   if (!names || !read_config(&cfg, directory, "Shandalar.ini", 1)) goto done;
   result.count = count;
   result.dispositions = malloc(count ? count : 1);
@@ -224,6 +272,7 @@ int card_pool_load(CardPool *pool, const char *directory, const CardPoolCard *ca
   for (i = 0; i < cfg.count; ++i) {
     Rule rule;
     if (!equal(cfg.entries[i].section, "sets")) continue;
+    has_set_rules = 1;
     if (!equal(cfg.entries[i].key, "--") && (!sets || !printings)) {
       fprintf(stderr, "Shandalar.ini: set rules require matching Menus.txt and Rarity.dat\n"); goto done;
     }
@@ -281,6 +330,8 @@ int card_pool_load(CardPool *pool, const char *directory, const CardPoolCard *ca
     }
   }
   for (i = 0; i < count; ++i) if (cards[i].eligible && cards[i].basic_land) result.dispositions[i] = CARD_POOL_ENABLE;
+  if (sets && has_set_rules)
+    load_printing_order(&result, directory, names, sets, ignored, rules, rule_count);
   card_pool_free(pool);
   *pool = result;
   memset(&result, 0, sizeof(result));

@@ -39,6 +39,11 @@ jobs:
                        -DSHANDALAR_BUILD_TESTS=OFF \
                        -DSHANDALAR_BUILD_FACEMAKER=OFF -DSHANDALAR_BUILD_SHANDALAR=ON -DSHANDALAR_BUILD_DECK=OFF
 
+      - name: Generate Scryfall indexes and include them in the startup bundle
+        run: |
+          bash tools/build_printing_indexes.sh assets build-shandalar
+          emcmake cmake -S . -B build-shandalar
+
       - name: Build
         run: cmake --build "${{ github.workspace }}/build-shandalar"
 

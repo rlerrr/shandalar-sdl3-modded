@@ -64,6 +64,10 @@ void shandalar_card_pool_initialize(const char *directory)
 }
 
 int shandalar_card_pool_ready(void) { return initialized; }
+int shandalar_card_pool_printing(int csvid, int printing)
+{
+  return initialized ? card_pool_printing(&campaign_pool, csvid, printing) : printing;
+}
 int CampaignCardForSale(int iid)
 {
   if (iid < 0 || iid >= SHANDALAR_CARD_DATA_ACTIVE_COUNT) return 0;

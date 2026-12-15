@@ -51,6 +51,8 @@ int CaptureAdventure(sve_Adventure *s)
     card->has_csv_id = true;
     card->csv_id = csv_id(adventure_deck_card_id(deck[i]));
     card->deck_membership = (deck[i] & ADVENTURE_DECK_MEMBERSHIP) >> 16;
+    card->printing_id = adventure_deck_printing(deck[i]);
+    card->foil = (deck[i] & ADVENTURE_DECK_FOIL) != 0;
   }
 
   while (s->duel_victory_log.size < sizeof(g_duel_victory_log) &&
@@ -213,6 +215,7 @@ int ValidateAdventure(const sve_Adventure *s, int *ids)
     const sve_OwnedCard *card = &s->collection[i];
     if (!card->has_csv_id || card->csv_id >= SHANDALAR_CARD_DATABASE_CAPACITY ||
         ids[card->csv_id] < 0 || ids[card->csv_id] > ADVENTURE_DECK_MAX_CARD_ID ||
+        card->printing_id > ADVENTURE_DECK_MAX_PRINTING ||
         card->deck_membership > (ADVENTURE_DECK_MEMBERSHIP >> 16)) return 0;
   }
   for (size_t i = 0; i < s->towns_count; ++i)
@@ -257,7 +260,8 @@ void RestoreAdventure(const sve_Adventure *s, const int *ids)
   {
     const sve_OwnedCard *card = &s->collection[i];
     int available = !(card->deck_membership & (1u << _currentDeck));
-    deck[i] = ids[card->csv_id] | (card->deck_membership << 16) |
+    deck[i] = adventure_deck_set_printing(ids[card->csv_id], card->printing_id) |
+              (card->foil ? ADVENTURE_DECK_FOIL : 0) | (card->deck_membership << 16) |
               (available ? ADVENTURE_DECK_AVAILABLE : 0);
   }
   memset(g_duel_victory_log, 0, sizeof(g_duel_victory_log));

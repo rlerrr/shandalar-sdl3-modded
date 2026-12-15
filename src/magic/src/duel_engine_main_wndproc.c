@@ -1,4 +1,5 @@
 #include "platform/file_io.h"
+#include "cardartlib-modded/printing_art.h"
 #include <windows.h>
 #include <commdlg.h>
 #include <stdlib.h>
@@ -1935,6 +1936,9 @@ static void populate_pick_card_list(HWND listbox, unsigned int color_filter, uns
   {
     int csvid = global_cards_data[internal_id].id;
     if (csvid < 0 || csvid >= global_available_slots ||
+#ifdef SHANDALAR
+        CardArtHidden(csvid) ||
+#endif
         (global_cards_data[internal_id].type & TYPE_EFFECT) != 0)
     {
       continue;

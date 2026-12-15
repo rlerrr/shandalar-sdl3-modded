@@ -2030,7 +2030,19 @@ static char *draw_text_without_prefixes(const char *text, int length,
   return result;
 }
 
+static int draw_encoded_text(HDC dc, LPCSTR text, int length, RECT *rect, UINT format, int is_utf8);
+
 int DrawTextA(HDC dc, LPCSTR text, int length, RECT *rect, UINT format)
+{
+  return draw_encoded_text(dc, text, length, rect, format, 0);
+}
+
+int shandalar_draw_utf8(HDC dc, const char *text, RECT *rect, UINT format)
+{
+  return draw_encoded_text(dc, text, -1, rect, format | DT_NOPREFIX, 1);
+}
+
+static int draw_encoded_text(HDC dc, LPCSTR text, int length, RECT *rect, UINT format, int is_utf8)
 {
   SDL_Surface *surface;
   SDL_Color white = {255,255,255,255};
@@ -2070,7 +2082,13 @@ int DrawTextA(HDC dc, LPCSTR text, int length, RECT *rect, UINT format)
     free(display_text);
     return 0;
   }
-  utf8 = utf8_from_windows_text(render_text, length, &utf8_length);
+  if (is_utf8) {
+    utf8_length = length;
+    utf8 = malloc((size_t)length + 1);
+    if (utf8) memcpy(utf8, render_text, (size_t)length + 1);
+  } else {
+    utf8 = utf8_from_windows_text(render_text, length, &utf8_length);
+  }
   if (!utf8) {
     free(display_text);
     return 0;

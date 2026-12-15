@@ -414,6 +414,7 @@ BOOL ExtTextOutA(HDC dc, int x, int y, UINT options, const RECT *rect,
                  LPCSTR text, UINT length, const INT *dx);
 int DrawTextA(HDC dc, LPCSTR text, int length, RECT *rect, UINT format);
 #define DrawText DrawTextA
+int shandalar_draw_utf8(HDC dc, const char *text, RECT *rect, UINT format);
 BOOL GetTextExtentPoint32A(HDC dc, LPCSTR text, int length, SIZE *size);
 BOOL GetCharWidthA(HDC dc, UINT first, UINT last, int *widths);
 #define TextOut TextOutA

@@ -24,6 +24,11 @@ int main(int argc, char **argv)
   g_starting_color = 5;
   memset(deck, -1, sizeof(deck));
   deck[0] = 1 | (5 << 16) | ADVENTURE_DECK_SELECTED;
+  deck[0] = adventure_deck_set_printing(deck[0] | ADVENTURE_DECK_FOIL, 1023);
+  CHECK(adventure_deck_printing(-1) == -1);
+  CHECK(adventure_deck_set_printing(-1, 1) == -1);
+  CHECK(adventure_deck_set_printing(0, 1024) == -1);
+  CHECK(adventure_deck_printing(adventure_deck_set_available(deck[0], 1, 2)) == 1023);
   deck[1] = 1 | (2 << 16) | ADVENTURE_DECK_AVAILABLE;
   deck[2] = 2 | ADVENTURE_DECK_AVAILABLE;
   _currentDeck = 2;
@@ -69,7 +74,7 @@ int main(int argc, char **argv)
   CHECK(loaded.map.bytes[63999] == 17 && loaded.portrait.bytes[46919] == 23);
   RestoreAdventure(&loaded, ids);
   CHECK(Gold == 999999 && !strcmp(g_player_name, "Orin"));
-  CHECK(deck[0] == (2 | (5 << 16)));
+  CHECK(deck[0] == (2 | (5 << 16) | ADVENTURE_DECK_FOIL | ADVENTURE_DECK_PRINTING_BITS));
   CHECK(deck[1] == (2 | (2 << 16) | ADVENTURE_DECK_AVAILABLE));
   CHECK(deck[2] == (1 | ADVENTURE_DECK_AVAILABLE) && deck[3] == -1);
   CHECK(g_journal_entry_count == 1 && g_journal_entries[0].arg == 0xfeedbeef);
@@ -80,6 +85,9 @@ int main(int argc, char **argv)
   loaded.collection[0].csv_id = 999999;
   CHECK(!ValidateAdventure(&loaded, ids));
   loaded.collection[0].csv_id = 0;
+  loaded.collection[0].printing_id = 1024;
+  CHECK(!ValidateAdventure(&loaded, ids));
+  loaded.collection[0].printing_id = 0;
   loaded.collection[0].deck_membership = 8;
   CHECK(!ValidateAdventure(&loaded, ids));
   saved.collection_count = 500;
@@ -99,7 +107,7 @@ int main(int argc, char **argv)
   file = fopen(path, "wb");
   CHECK(file && fwrite(deck, 1, sizeof(deck), file) == sizeof(deck) && fclose(file) == 0);
   CHECK(!AdventureSaveExists(path) && !ReadAdventureSave(path, &loaded));
-  CHECK(Gold == 999999 && deck[0] == (2 | (5 << 16)));
+  CHECK(Gold == 999999 && deck[0] == (2 | (5 << 16) | ADVENTURE_DECK_FOIL | ADVENTURE_DECK_PRINTING_BITS));
   remove(path);
   return 0;
 }

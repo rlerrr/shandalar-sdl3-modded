@@ -86,6 +86,8 @@ $excludePatterns = @(
     "*/statwin/*",
     # Stream individual card art and campaign ZIPs separately from the base bundle.
     "*/cardartmanalink/*",
+    "*/printing-art.tsv",
+    "*/printing-order.tsv",
     "*/mods/*"
 )
 

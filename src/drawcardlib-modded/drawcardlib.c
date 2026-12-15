@@ -3,6 +3,7 @@
 // drawcardlib.c: primary interface to Magic.exe; smallcards
 
 #include "drawcardlib.h"
+#include "cardartlib-modded/printing_art.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -1718,6 +1719,7 @@ DrawSmallCardEx(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int versio
 
   const Rarities* r = get_rarity(cp->id);
   Rarities selected_printing;
+  expansion = CardArtResolveExpansion(cp->id, &version, expansion);
   if (r && expansion > 0 && printing_rarity(r, expansion) != NONE) {
     selected_printing = *r;
     selected_printing.default_expansion = expansion;

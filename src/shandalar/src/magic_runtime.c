@@ -7,6 +7,8 @@
 #include "magic/src/shandalar_deck_rules.h"
 #include "magic/src/network.h"
 #include "cardartlib/CardArtLib.h"
+#include "cardartlib-modded/printing_art.h"
+#include "card_pool.h"
 #include "deckdll/src/deckdll.h"
 #include "drawcardlib/Drawcardlib.h"
 #include "drawcardlib/src/pic.h"
@@ -74,6 +76,7 @@ void shandalar_initialize_modded_card_database(void)
   initialize_for_shandalar(global_cards_data, global_raw_cards_storage);
   DrawCardModded_SetDisplayedCards(global_displayed_card_instances);
   DrawCardModded_SetInternalIdLookup(CardTypeFromID);
+  CardArtSetPrintingResolver(shandalar_card_pool_printing);
   Cardartlib_initialize_for_shandalar(global_cards_data, global_raw_cards_storage);
 }
 

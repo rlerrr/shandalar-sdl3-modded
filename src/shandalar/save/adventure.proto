@@ -5,6 +5,8 @@ package sve;
 message OwnedCard {
   optional uint32 csv_id = 1;
   uint32 deck_membership = 2;
+  uint32 printing_id = 3;
+  bool foil = 4;
 }
 
 message Town {

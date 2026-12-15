@@ -645,7 +645,7 @@ void RebuildDeckEntriesByCardGroup(void)
       deck_slot_index = AddCardToDeckSorted(adventure_deck_card_id(saved_deck_entries[card_index]));
       if (deck_slot_index >= 0)
         deck[deck_slot_index] = (deck[deck_slot_index] & ADVENTURE_DECK_CARD_BITS) |
-            ((int)saved_deck_entries[card_index] & ADVENTURE_DECK_FLAG_BITS);
+            ((int)saved_deck_entries[card_index] & (ADVENTURE_DECK_FLAG_BITS | ADVENTURE_DECK_COPY_BITS));
     }
   }
   g_journal_entry_count = saved_journal_entry_count;

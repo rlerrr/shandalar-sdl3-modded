@@ -5,6 +5,7 @@
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+#include <SDL3/SDL_atomic.h>
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -30,9 +31,11 @@ static int g_fetch_enabled = 1;
 void shandalar_assets_set_fetch_enabled(int enabled) { g_fetch_enabled = enabled; }
 static char g_last_error[512];
 static AssetRequest g_requests[ASSET_REQUEST_LIMIT];
-static unsigned int g_asset_revision;
+static SDL_AtomicInt g_asset_revision;
 
-unsigned int shandalar_assets_revision(void) { return g_asset_revision; }
+unsigned int shandalar_assets_revision(void) { return SDL_GetAtomicInt(&g_asset_revision); }
+void shandalar_assets_notify_change(void) { SDL_AddAtomicInt(&g_asset_revision, 1); }
+int shandalar_assets_fetch_enabled(void) { return g_fetch_enabled; }
 
 #ifdef __EMSCRIPTEN__
 static void lowercase_path(char *path);
@@ -312,7 +315,7 @@ static void fetch_succeeded(emscripten_fetch_t *fetch)
       }
     }
   }
-  ++g_asset_revision;
+  shandalar_assets_notify_change();
   emscripten_fetch_close(fetch);
 }
 
@@ -322,7 +325,7 @@ static void fetch_failed(emscripten_fetch_t *fetch)
   if (request)
     request->state = SHANDALAR_ASSET_ERROR;
   snprintf(g_last_error, sizeof(g_last_error), "failed to fetch %s: HTTP %d", fetch->url, fetch->status);
-  ++g_asset_revision;
+  shandalar_assets_notify_change();
   emscripten_fetch_close(fetch);
 }
 #endif

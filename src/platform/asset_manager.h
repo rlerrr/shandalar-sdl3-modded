@@ -24,6 +24,8 @@ void shandalar_assets_update(void);
 /* Changes when a download finishes, after any successful write/validation.
  * Failures also wake consumers waiting for a free request slot. */
 unsigned int shandalar_assets_revision(void);
+void shandalar_assets_notify_change(void);
+int shandalar_assets_fetch_enabled(void);
 const char *shandalar_assets_last_error(void);
 
 ShandalarAssetState shandalar_assets_prefetch_facemaker_art(void);

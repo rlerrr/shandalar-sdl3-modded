@@ -20,6 +20,8 @@ typedef struct {
   size_t count;
   int treasures[30];
   int treasure_count;
+  unsigned short *default_printings;
+  size_t printing_count;
 } CardPool;
 
 /* Reads Shandalar.ini, Menus.txt, and Rarity.dat from the asset directory.
@@ -28,6 +30,8 @@ int card_pool_load(CardPool *pool, const char *directory,
                    const CardPoolCard *cards, size_t count);
 void card_pool_free(CardPool *pool);
 int card_pool_allows(const CardPool *pool, int iid, CardPoolDisposition maximum);
+int card_pool_printing(const CardPool *pool, int csvid, int printing);
+int shandalar_card_pool_printing(int csvid, int printing);
 
 /* Adventure integration. Queries return -1 before initialization so extracted
  * engine tests and the standalone duel retain their original behavior. */

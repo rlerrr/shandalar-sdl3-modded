@@ -122,12 +122,16 @@ static std::string idToNameFun(int id, int version) {
 	return path;
 }
 
+#include "art_scale.h"
+#include "printing_art.inc"
+
 static void count_images(void)
 {
 	// Precondition: images_counted == false
 	// Precondition: within critical section &crit
 
 	images_counted = true;
+	ensure_catalog();
 
 	card_ptr_t* card_ptrs = NULL;
 
@@ -199,6 +203,8 @@ static void count_images(void)
 				continue;
 
 			int csvid = csvidit->second;
+			// Local JPG suffixes are unrelated to permanent printing slots.
+			if (main_slots.count(csvid) && !shandalar_mod_contains(filename.c_str())) continue;
 			++num;	// "Grizzly Bears (3).jpg" is actually the fourth image
 			if (card_ptrs[csvid].num_pics < num)
 				card_ptrs[csvid].num_pics = num;
@@ -221,6 +227,15 @@ int LoadBigArt(int id, int version, LONG width, int height) {
 		count_images();
 	std::string path = idToNameFun(id, version);
 	if (path.empty()) {
+		LeaveCriticalSection(&crit);
+		return 0;
+	}
+	if (const Crop *crop = lookup_crop(id, version, path)) {
+		int result = request_crop(*crop);
+		LeaveCriticalSection(&crit);
+		return result > 0;
+	}
+	if (CardArtHidden(id) || (main_slots.count(id) && !shandalar_mod_contains(path.c_str()))) {
 		LeaveCriticalSection(&crit);
 		return 0;
 	}
@@ -274,9 +289,13 @@ int LoadSmallArt(int id, int version, LONG width, int height) {
 void DestroyBigArt(int id, int version) {
 	EnterCriticalSection(&crit);
 	std::string path = idToNameFun(id, version);
+	if (const Crop *crop = lookup_crop(id, version, path))
+		if (cache->count(crop->url)) path = crop->url;
 	std::unordered_map<std::string, SDL_Surface*>::iterator it = cache->find(path);
 	if (it != cache->end()) {
+		art_scale::forget(it->second);
 		SDL_DestroySurface(it->second);
+		crop_usage.erase(path);
 		cache->erase(it);
 		//MessageBox(0, path.c_str(), 0, MB_ICONSTOP | MB_SYSTEMMODAL);
 	}
@@ -297,9 +316,12 @@ int IsSmallArtRightSize(int id, int version, int width, int height) {
 
 void DestroyAllBigArts(void) {
 	EnterCriticalSection(&crit);
+	art_scale::recent.clear();
+	art_scale::bytes = 0;
 	for (std::unordered_map<std::string, SDL_Surface*>::iterator it = cache->begin(); it != cache->end(); ++it)
 		SDL_DestroySurface(it->second);
 	cache->clear();
+	crop_usage.clear();
 	LeaveCriticalSection(&crit);
 } //Shandalar
 
@@ -323,6 +345,22 @@ int ReloadSmallArtIfWrongSize(int id, int version, int width, int height) {
 	return 0;
 }
 
+// Fill the physical art window without stretching. The deck editor and the
+// full-card preview use different mappings from logical units to pixels.
+static SDL_Rect crop_to_window(int w, int h, int target_w, int target_h)
+{
+	SDL_Rect src = {0, 0, w, h};
+	if (target_w <= 0 || target_h <= 0) return src;
+	if (Sint64(w) * target_h > Sint64(h) * target_w) {
+		src.w = SDL_max(1, int((Sint64(h) * target_w + target_h / 2) / target_h));
+		src.x = (w - src.w) / 2;
+	} else {
+		src.h = SDL_max(1, int((Sint64(w) * target_h + target_w / 2) / target_w));
+		src.y = (h - src.h) / 2;
+	}
+	return src;
+}
+
 int DrawBigArt(HDC hdc, const RECT* rect, int id, int version) {
 	if (!LoadBigArt(id, version, 0, 0)) {
 		EnterCriticalSection(&crit);
@@ -334,11 +372,28 @@ int DrawBigArt(HDC hdc, const RECT* rect, int id, int version) {
 	}
 	EnterCriticalSection(&crit);
 	std::string path = idToNameFun(id, version);
-	SDL_Surface* surface = (*cache)[path];
-	shandalar_dc_blit_bgra32(hdc, rect->left, rect->top,
-						   rect->right - rect->left, rect->bottom - rect->top,
+	const Crop *crop = lookup_crop(id, version, path);
+	bool remote = crop && cache->count(crop->url);
+	auto found = cache->find(remote ? crop->url : path);
+	if (found == cache->end()) {
+		LeaveCriticalSection(&crit);
+		return 0;
+	}
+	SDL_Surface* surface = found->second;
+	int width = rect->right - rect->left, height = rect->bottom - rect->top;
+	SDL_Rect src = {0, 0, surface->w, surface->h};
+	POINT corners[] = {{rect->left, rect->top}, {rect->right, rect->bottom}};
+	if (LPtoDP(hdc, corners, 2)) {
+		int w = corners[1].x - corners[0].x, h = corners[1].y - corners[0].y;
+		if (remote) src = crop_to_window(surface->w, surface->h, w, h);
+		if (SDL_Surface *scaled = art_scale::get(surface, src, w, h)) {
+			surface = scaled;
+			src = {0, 0, w, h};
+		}
+	}
+	shandalar_dc_blit_bgra32(hdc, rect->left, rect->top, width, height,
 						   surface->pixels, surface->pitch, surface->w, surface->h,
-						   0, 0, surface->w, surface->h, 255);
+						   src.x, src.y, src.w, src.h, 255);
 
 	LeaveCriticalSection(&crit);
 	return 1;
@@ -357,6 +412,13 @@ static void init() {
 }
 
 static void deinit() {
+	collect_crops(true);
+	crops.clear();
+	catalog_checked = false;
+	memset(hidden_cards, 0, sizeof(hidden_cards));
+	expansion_slots.clear();
+	main_slots.clear();
+	retry_after.clear();
 	delete cache;
 	if (idToName) {
 		for (unsigned int i = 0; i < numberOfCards; ++i)
