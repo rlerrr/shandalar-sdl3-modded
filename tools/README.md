@@ -109,3 +109,27 @@ the SDL3 implementation and its asset test.
 ## `convert_wavs_to_ima_adpcm.ps1`
 
 Recursively converts WAV assets to IMA ADPCM while preserving their paths.
+
+## Card coverage by set
+
+Run from the repository root with the matching Cards.dat and a local Scryfall
+[Default Cards](https://scryfall.com/docs/api/bulk-data) export. The tool reads
+the same JSON or JSONL (optionally gzipped) as import_printings.py, including
+the printing-data/default-cards.jsonl.gz cache from build_printing_indexes.sh.
+
+```powershell
+python tools/card_coverage.py out/ci-check/assets/cards.dat out/default-cards.jsonl.gz --set LEA --set ICE
+python tools/card_coverage.py out/ci-check/assets/cards.dat out/default-cards.jsonl.gz --csv out/card-coverage.csv
+python -m unittest discover -s tools -p test_card_coverage.py
+```
+
+By default each paper set counts distinct Oracle IDs (falling back to names).
+Use `--printings` to count collector numbers instead. A reprint counts in
+every set where it appears. Digital-only cards, tokens, emblems, art cards,
+oversized cards and supplemental layouts such as schemes and planes are excluded.
+
+Implementation is estimated from the generated carddata.c bindings and
+Cards.dat coded bitmap using the campaign's card checks without the adventure
+save ID limit or campaign configuration. The database hash must match the
+generated table. Matching uses full names, known aliases and front faces.
+A match does not verify rules behavior, and unrecognized names count as missing.
