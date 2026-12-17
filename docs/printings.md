@@ -2,14 +2,14 @@
 
 Run from the repository root with a local Scryfall Default Cards export
 (one object per line, JSON array, JSONL or gzipped JSONL). To refresh the
-metadata and install the generated indexes in the configured asset directory:
+metadata and install the generated index in the configured asset directory:
 
 ```powershell
 $bulk = Invoke-RestMethod https://api.scryfall.com/bulk-data/default-cards -UserAgent ShandalarSDL/1.0 -Headers @{Accept='application/json'}
 Invoke-WebRequest $bulk.jsonl_download_uri -UserAgent ShandalarSDL/1.0 -OutFile out/default-cards.jsonl.gz
 python tools/import_printings.py C:/dev/shandalar/Cards.dat out/default-cards.jsonl.gz tools/printing_ids.json out/printings --require-complete
 if ($LASTEXITCODE -ne 0) { throw "Printing import failed" }
-Copy-Item out/printings/printing-*.tsv C:/dev/shandalar/
+Copy-Item out/printings/printings.bin C:/dev/shandalar/
 python tools/test_import_printings.py
 ```
 
@@ -33,16 +33,18 @@ Use `names` to map CSV IDs to exact English face names and `main` to map
 CSV IDs to preferred Scryfall printing UUIDs. Check `printing-report.json`
 for exclusions, unavailable cards, alternate sources, unmatched names and
 cards using at least 900 slots. The JSON catalog is an intermediate artifact.
-The game reads only the two TSV indexes. Keep them together across updates.
+The runtime needs only `printings.bin`. The PRN1 format stores each printing
+once in preference order, with shared UTF-8 artist and set names, a binary
+UUID, face and URL revision. The reader reconstructs the Scryfall URL.
 
 ## Coverage and packaging
 
 You can omit the entire `CardArtManalink` directory when distributing
-assets with the complete indexes. First use needs network access. A missing
+assets with the complete index. First use needs network access. A missing
 or stale remote image can still fail even with a complete index.
 
 The web workflows run `tools/build_printing_indexes.sh` after downloading
-the database and menus, then reconfigure CMake to preload the indexes.
+the database and menus, then reconfigure CMake to preload the index.
 `--frozen` limits those builds to registered UUIDs, so build jobs cannot
 assign conflicting slot numbers. `--require-complete` stops the import on
 unexpected gaps. Refresh the registry without `--frozen` to adopt new printings.
@@ -55,7 +57,7 @@ mappings in `tools/printing_names.py`. The report's `alternates` entries
 include the original name, match method and chosen target. A related image
 is a visual substitute. The game still uses the original rules and ID.
 
-Rows marked `#hidden` in the art index exclude non-game records, avatars,
+Hidden IDs in the packed index exclude non-game records, avatars,
 schemes and other unsupported formats from card pickers. Four unavailable
 Arena introductions are tracked separately and checked again on each import.
 They are Blinding Radiance, Goblin Bruiser, Ogre Painbringer and Titanic
@@ -63,8 +65,8 @@ Pelagosaur. No save slots or database IDs are removed.
 
 ## Campaign artwork selection
 
-Place `printing-order.tsv` and `printing-art.tsv` beside `Shandalar.ini` in the asset
-directory. Reconfigure and rebuild for the web after adding them. The order index
+Place `printings.bin` beside `Shandalar.ini` in the asset
+directory. Reconfigure and rebuild for the web after adding it. The index
 lists CSV ID, permanent slot and menu set name in preference order. Use
 `"sets": {"7ed": "Seventh Edition"}` in the overrides file to reconcile
 Scryfall set names with local `Menus.txt` entries.
@@ -86,7 +88,7 @@ before `--=disable`.
 
 The art index contains CSV ID, slot, main flag, UTF-8 artist credit,
 Scryfall art crop URL and, when known, the expansion number from the
-`Menus.txt` next to `Cards.dat`. Regenerate both indexes if the menu set
+`Menus.txt` next to `Cards.dat`. Regenerate the index if the menu set
 order changes. Full and small cards use the selected printing for frame and
 symbol when the game has rarity data for that set. Explicit printing slots
 take priority over a set preview, which takes priority over the campaign
@@ -95,7 +97,7 @@ requests and up to 96 decoded crops. Full cards display the artist and
 Wizards copyright. ZIP artwork overrides take priority. After a failed
 download the loader waits a minute before retrying, without issuing a
 second request to the legacy JPEG host.
-Remove the art index and restart to return to the legacy path exclusively.
+Remove the packed index and restart to return to the legacy path exclusively.
 
 Native downloads use WinHTTP on Windows and libcurl on other native builds.
 Install the libcurl development package there. The native cache uses SDL's
@@ -103,7 +105,7 @@ preference directory (`Shandalar/CardArt`). Browser builds use Emscripten
 Fetch persistence. Neither requires a bulk JPEG collection.
 
 For an optional native integration test, run `cardart_name_table_test --live
-<absolute-path-to-Cards.dat>` from a test directory with both indexes,
+<absolute-path-to-Cards.dat>` from a test directory with the packed index,
 `Menus.txt`, `Rarity.dat` and a `Shandalar.ini` enabling Seventh Edition
 followed by `--=disable`. The test checks the entire catalog for resolvable
 visible entries and loads five representative images, then clears the

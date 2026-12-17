@@ -232,11 +232,9 @@ if(EMSCRIPTEN)
     if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/Shandalar.ini")
       list(APPEND shandalar_opening_preload_assets Shandalar.ini)
     endif()
-    foreach(index printing-order.tsv printing-art.tsv)
-      if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/${index}")
-        list(APPEND shandalar_opening_preload_assets "${index}")
-      endif()
-    endforeach()
+    if(EXISTS "${SHANDALAR_MODDED_ASSET_DIR}/printings.bin")
+      list(APPEND shandalar_opening_preload_assets printings.bin)
+    endif()
     list(APPEND shandalar_opening_preload_assets
       ${deck_modded_startup_assets}
       rarity.dat

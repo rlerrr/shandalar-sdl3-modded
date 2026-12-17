@@ -1,5 +1,6 @@
 """Build a local printing catalog from Cards.dat and Scryfall Default Cards."""
 import argparse
+import re
 import gzip
 import json
 from pathlib import Path
@@ -140,7 +141,7 @@ def build(names, cards, registry, config, metadata=None, frozen=False):
     return catalog, report
 
 
-def printing_order(catalog):
+def ordered_printings(catalog):
     """Main first, then regular releases before special variants."""
     for cid, card in catalog.items():
         def priority(item):
@@ -148,10 +149,7 @@ def printing_order(catalog):
             return slot != card["main"], preference(record)
 
         for slot, record in sorted(card["printings"].items(), key=priority):
-            name = record["set_name"]
-            if not name or any(c in name for c in "\t\r\n"):
-                raise ValueError(f"Invalid set name for {cid}")
-            yield f"{cid}\t{slot}\t{name}\n"
+            yield cid, slot, slot == card["main"], record
 
 
 def menu_expansions(path):
@@ -166,17 +164,29 @@ def menu_expansions(path):
             enumerate(lines[start + 8:start + int(lines[start - 1])], 1)}
 
 
-def art_index(catalog, expansions=None):
-    for cid, card in catalog.items():
-        for slot, record in sorted(card["printings"].items(),
-                                   key=lambda item: (item[0] != card["main"], preference(item[1]))):
-            artist = " ".join(record["artist"].split())
-            url = record["art_crop"]
-            if not artist or any(c.isspace() for c in url):
-                raise ValueError(f"Invalid artwork metadata for {cid}")
-            expansion = (expansions or {}).get(record["set_name"].casefold(), 0)
-            suffix = f"\t{expansion}" if expansion else ""
-            yield f"{cid}\t{slot}\t{int(slot == card['main'])}\t{artist}\t{url}{suffix}\n"
+def pack_printings(catalog, expansions, hidden):
+    """Little-endian PRN1 format shared with src/printing_index.h."""
+    strings = {}
+    rows = bytearray()
+    row = struct.Struct("<HHHHB16sI")
+    for cid, slot, main, record in ordered_printings(catalog):
+        name = record["set_name"]
+        artist = " ".join(record["artist"].split())
+        if not name or not artist or "\0" in name + artist or not 1 <= slot <= 1023:
+            raise ValueError(f"Invalid printing metadata for {cid}")
+        match = re.fullmatch(
+            r"https://cards\.scryfall\.io/art_crop/(front|back)/([a-f0-9])/([a-f0-9])/"
+            r"([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\.jpg(?:\?([1-9][0-9]*))?",
+            record["art_crop"])
+        if not match or match[2] + match[3] != match[4][:2]:
+            raise ValueError(f"Unsupported art URL for {cid}: {record['art_crop']}")
+        flags = slot | (main << 10) | ((match[1] == "back") << 11)
+        rows.extend(row.pack(int(cid), flags, strings.setdefault(artist, len(strings)),
+                             strings.setdefault(name, len(strings)), expansions.get(name.casefold(), 0),
+                             bytes.fromhex(match[4].replace("-", "")), int(match[5] or 0)))
+    header = struct.pack("<4sIHH", b"PRN1", len(rows) // row.size, len(hidden), len(strings))
+    return (header + rows + struct.pack(f"<{len(hidden)}H", *map(int, hidden))
+            + b"".join(value.encode() + b"\0" for value in strings))
 
 
 def main():
@@ -199,11 +209,8 @@ def main():
     if args.require_complete and report["unmatched"]:
         raise ValueError(f"Unexpected gaps: {report['unmatched']}")
     args.output.mkdir(parents=True, exist_ok=True)
-    order = "".join(printing_order(catalog))
-    art = "".join(art_index(catalog, menu_expansions(args.cards.with_name("Menus.txt"))))
-    # Explicit exclusions only. A partial or older catalog must not hide unrelated cards.
-    for group in ("excluded", "unavailable"):
-        art += "".join(f"#hidden\t{cid}\n" for cid in report[group])
+    packed = pack_printings(catalog, menu_expansions(args.cards.with_name("Menus.txt")),
+                            [cid for group in ("excluded", "unavailable") for cid in report[group]])
     outputs = [(args.output / "printings.json", catalog), (args.output / "printing-report.json", report)]
     if not args.frozen:
         outputs.append((args.registry, registry))
@@ -211,8 +218,9 @@ def main():
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(path)
-    (args.output / "printing-order.tsv").write_text(order, encoding="utf-8")
-    (args.output / "printing-art.tsv").write_text(art, encoding="utf-8")
+    tmp = args.output / "printings.bin.tmp"
+    tmp.write_bytes(packed)
+    tmp.replace(args.output / "printings.bin")
     print(f"{len(catalog)} covered, {len(report['excluded'])} excluded, "
           f"{len(report['unavailable'])} unavailable, {len(report['unmatched'])} unmatched")
 

@@ -16,4 +16,4 @@ if [[ ! -s "$bulk" ]]; then
 fi
 "$python_bin" tools/import_printings.py "$assets/cards.dat" "$bulk" tools/printing_ids.json \
   "$work/printing-data" --frozen --require-complete
-cp "$work/printing-data/printing-art.tsv" "$work/printing-data/printing-order.tsv" "$assets/"
+cp "$work/printing-data/printings.bin" "$assets/"

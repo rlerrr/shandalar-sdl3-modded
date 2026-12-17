@@ -24,53 +24,43 @@ static Uint64 access_count;
 
 void CardArtSetPrintingResolver(int (*resolver)(int, int)) { resolve_slot = resolver; }
 
-static void read_catalog(const char *path)
-{
-    SDL_IOStream *io = shandalar_open_file_io(path, "rb");
-    if (!io) return;
-    char *data = static_cast<char*>(SDL_LoadFile_IO(io, nullptr, true));
-    if (!data) return;
-    char *lines = nullptr;
-    for (char *line = SDL_strtok_r(data, "\r\n", &lines); line;
-         line = SDL_strtok_r(nullptr, "\r\n", &lines)) {
-        char *fields = nullptr;
-        char *id = SDL_strtok_r(line, "\t", &fields);
-        char *slot = SDL_strtok_r(nullptr, "\t", &fields);
-        if (id && slot && !strcmp(id, "#hidden")) {
-            char *end;
-            long hidden = strtol(slot, &end, 10);
-            if (!*end && hidden >= 0 && hidden < SHANDALAR_CARD_DATABASE_CAPACITY)
-                hidden_cards[hidden] = true;
-            continue;
-        }
-        char *primary = SDL_strtok_r(nullptr, "\t", &fields);
-        char *artist = SDL_strtok_r(nullptr, "\t", &fields);
-        char *url = SDL_strtok_r(nullptr, "\t", &fields);
-        char *set = SDL_strtok_r(nullptr, "\t", &fields);
-        if (!id || !slot || !primary || !artist || !url ||
-            !SDL_strstr(url, ".jpg") || SDL_strstr(url, "https://cards.scryfall.io/art_crop/") != url)
-            continue;
-        char *end;
-        long cid = strtol(id, &end, 10);
-        if (*end || cid < 0 || cid >= SHANDALAR_CARD_DATABASE_CAPACITY) continue;
-        long number = strtol(slot, &end, 10);
-        if (*end || number < 1 || number > ADVENTURE_DECK_MAX_PRINTING) continue;
-        long expansion = set ? strtol(set, &end, 10) : 0;
-        if (*end || expansion < 0 || expansion > 255) expansion = 0;
-        crops[(cid << 10) | number] = {artist, url, int(expansion)};
-        // Importer writes preferred variants first. Never overwrite that choice.
-        if (expansion) expansion_slots.emplace((cid << 8) | expansion, number);
-        if (!strcmp(primary, "1")) main_slots[cid] = number;
-    }
-    SDL_free(data);
-}
+#include "printing_index.h"
 
 static void ensure_catalog()
 {
-    if (!catalog_checked && crops.empty()) {
-        catalog_checked = true;
-        read_catalog("printing-art.tsv");
+    if (catalog_checked || !crops.empty()) return;
+    catalog_checked = true;
+    PrintingIndex index;
+    if (!printing_load(&index, shandalar_open_file_io("printings.bin", "rb"))) return;
+    for (Uint32 i = 0; i < index.hidden_count; ++i) {
+        int id = printing_u16(index.hidden + 2 * i);
+        if (id < SHANDALAR_CARD_DATABASE_CAPACITY) hidden_cards[id] = true;
     }
+    for (Uint32 i = 0; i < index.count; ++i) {
+        const Uint8 *row = printing_row(&index, i);
+        int id = printing_u16(row), flags = printing_u16(row + 2);
+        int slot = flags & 1023, expansion = row[8];
+        if (id >= SHANDALAR_CARD_DATABASE_CAPACITY || slot > ADVENTURE_DECK_MAX_PRINTING) continue;
+        static const char hex[] = "0123456789abcdef";
+        std::string uuid;
+        for (int j = 0; j < 16; ++j) {
+            if (j == 4 || j == 6 || j == 8 || j == 10) uuid += '-';
+            uuid += hex[row[9 + j] >> 4];
+            uuid += hex[row[9 + j] & 15];
+        }
+        std::string url = "https://cards.scryfall.io/art_crop/";
+        url += (flags & 2048) ? "back/" : "front/";
+        url += uuid[0];
+        url += '/';
+        url += uuid[1];
+        url += "/" + uuid + ".jpg";
+        Uint32 revision = printing_u32(row + 25);
+        if (revision) url += "?" + std::to_string(revision);
+        crops[(id << 10) | slot] = {index.strings[printing_u16(row + 4)], url, expansion};
+        if (expansion) expansion_slots.emplace((id << 8) | expansion, slot);
+        if (flags & 1024) main_slots[id] = slot;
+    }
+    printing_close(&index);
 }
 
 int CardArtHidden(int id)

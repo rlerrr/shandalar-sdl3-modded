@@ -57,7 +57,17 @@ int main(void)
   }
   fclose(file);
 
-  write_text("printing-order.tsv", "1\t42\tAlpha\n1\t3\tLater\n2\t1024\tLater\n2\t7\tBeta\n");
+  {
+    const unsigned char metadata[12] = {'P','R','N','1', 3,0,0,0, 0,0, 4,0};
+    const unsigned char rows[3][29] = {{1,0,42,4,0,0,1}, {1,0,3,0,0,0,2}, {2,0,7,4,0,0,3}};
+    const char strings[] = "Artist\0Alpha\0Later\0Beta";
+    file = fopen("printings.bin", "wb");
+    if (!file) return 2;
+    fwrite(metadata, 1, sizeof(metadata), file);
+    fwrite(rows, 1, sizeof(rows), file);
+    fwrite(strings, 1, sizeof(strings), file);
+    fclose(file);
+  }
   load("[Sets]\nAlpha--Beta=disable\nLater=enable\n--=disable\n");
   check(card_pool_printing(&pool, 1, 0) == 3, "Disabled early sets yield to a legal reprint");
   check(card_pool_printing(&pool, 1, 42) == 42, "Explicit copies keep their art");

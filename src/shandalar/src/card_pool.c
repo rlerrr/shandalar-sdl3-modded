@@ -1,5 +1,6 @@
 #include "platform/file_io.h"
 #include "card_pool.h"
+#include "printing_index.h"
 #include "platform/iniparser.h"
 #include "platform/legacy_io.h"
 
@@ -199,11 +200,10 @@ static void load_printing_order(CardPool *pool, const char *directory,
                                 char names[256][256], int sets, const unsigned char *ignored,
                                 const Rule *rules, size_t rule_count)
 {
-  char line[512];
   unsigned char allowed[256] = {0};
   int s;
-  SDL_IOStream *file = open_asset(directory, "printing-order.tsv", "r");
-  if (!file) return;
+  PrintingIndex index;
+  if (!printing_load(&index, open_asset(directory, "printings.bin", "rb"))) return;
   for (s = 8; s < sets; ++s) {
     size_t j;
     if (ignored[s]) continue;
@@ -217,21 +217,17 @@ static void load_printing_order(CardPool *pool, const char *directory,
   }
   pool->default_printings = calloc(32768, sizeof(*pool->default_printings));
   if (pool->default_printings) {
+    Uint32 i;
     pool->printing_count = 32768;
-    while (shandalar_io_gets(line, sizeof(line), file)) {
-      char *end, *name;
-      long id = strtol(line, &end, 10), slot;
-      if (end == line || *end != '\t' || id < 0 || id >= 32768 || pool->default_printings[id]) continue;
-      name = end + 1;
-      slot = strtol(name, &end, 10);
-      if (end == name || *end != '\t' || slot < 1 || slot > 1023) continue;
-      name = end + 1;
-      name[strcspn(name, "\r\n")] = 0;
-      s = set_index(names, sets, name);
-      if (s >= 0 && allowed[s]) pool->default_printings[id] = (unsigned short)slot;
+    for (i = 0; i < index.count; ++i) {
+      const Uint8 *row = printing_row(&index, i);
+      int id = printing_u16(row);
+      if (id >= 32768 || pool->default_printings[id]) continue;
+      s = set_index(names, sets, index.strings[printing_u16(row + 6)]);
+      if (s >= 0 && allowed[s]) pool->default_printings[id] = printing_u16(row + 2) & 1023;
     }
   }
-  shandalar_io_close(file);
+  printing_close(&index);
 }
 
 int card_pool_printing(const CardPool *pool, int csvid, int printing)

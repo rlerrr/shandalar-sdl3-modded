@@ -1,6 +1,7 @@
+import struct
 import unittest
 
-from import_printings import art_index, build, printing_order
+from import_printings import build, pack_printings, ordered_printings
 
 
 def printing(uid, date="2000-01-01", **fields):
@@ -12,6 +13,21 @@ def printing(uid, date="2000-01-01", **fields):
 
 
 class PrintingTests(unittest.TestCase):
+    def test_packed_index(self):
+        uid = "01234567-89ab-cdef-0123-456789abcdef"
+        url = f"https://cards.scryfall.io/art_crop/back/0/1/{uid}.jpg?4000000000"
+        card = printing(uid, artist="Ren\u00e9e", image_uris={"art_crop": url})
+        catalog, _ = build({"910": "Island"}, [card], {"910": ["old", uid]}, {})
+        packed = pack_printings(catalog, {"test": 8}, [42])
+        self.assertEqual(struct.unpack_from("<4sIHH", packed), (b"PRN1", 1, 1, 2))
+        self.assertEqual(struct.unpack_from("<HHHHB16sI", packed, 12),
+                         (910, 2 | 1024 | 2048, 0, 1, 8,
+                          bytes.fromhex(uid.replace("-", "")), 4000000000))
+        self.assertEqual(packed[41:], b"*\0" + "Ren\u00e9e\0Test\0".encode())
+        catalog["910"]["printings"][2]["art_crop"] = url.replace("/0/", "/a/")
+        with self.assertRaises(ValueError):
+            pack_printings(catalog, {}, [])
+
     def test_token_namespace_and_old_slot(self):
         registry = {"910": ["creature"]}
         cards = [printing("creature", name="Assembly-Worker"),
@@ -63,8 +79,8 @@ class PrintingTests(unittest.TestCase):
         catalog, _ = build({"15433": "Island"}, cards, registry, {})
         self.assertEqual(catalog["15433"]["main"], 2)
         self.assertEqual(registry["15433"], ["promo", "regular"])
-        self.assertEqual(next(printing_order(catalog)), "15433\t2\tBattle for Zendikar\n")
-        self.assertTrue(next(art_index(catalog, {"battle for zendikar": 141})).endswith("\t141\n"))
+        cid, slot, main, record = next(ordered_printings(catalog))
+        self.assertEqual((cid, slot, main, record["set_name"]), ("15433", 2, True, "Battle for Zendikar"))
         forced, _ = build({"15433": "Island"}, cards, registry, {"main": {"15433": "promo"}})
         self.assertEqual(forced["15433"]["main"], 1)
 
@@ -79,15 +95,15 @@ class PrintingTests(unittest.TestCase):
         self.assertEqual(set(catalog["7"]["printings"]), {2, 3})
         catalog, _ = build(names, cards, registry, {"main": {"7": "b"}})
         self.assertEqual(catalog["7"]["main"], 2)
-        self.assertEqual(list(printing_order(catalog)), ["7\t2\tTest\n", "7\t3\tTest\n"])
+        self.assertEqual([slot for _, slot, _, _ in ordered_printings(catalog)], [2, 3])
 
     def test_reprint_order(self):
         cards = [printing("later", "2001-04-11", set="7ed", set_name="Seventh Edition"),
                  printing("early", "1993-08-05", set="lea")]
         catalog, _ = build({"1": "Island"}, cards, {"1": ["later"]},
                            {"sets": {"lea": "Limited Edition Alpha"}})
-        self.assertEqual(list(printing_order(catalog)),
-                         ["1\t2\tLimited Edition Alpha\n", "1\t1\tSeventh Edition\n"])
+        self.assertEqual([(slot, r["set_name"]) for _, slot, _, r in ordered_printings(catalog)],
+                         [(2, "Limited Edition Alpha"), (1, "Seventh Edition")])
 
     def test_fallbacks(self):
         cards = [printing("a", layout="vanguard"), printing("b", lang="fr"),
@@ -103,8 +119,8 @@ class PrintingTests(unittest.TestCase):
         card = printing("a", layout="transform", card_faces=[face])
         catalog, _ = build({"1": "Back"}, [card], {}, {})
         self.assertEqual(catalog["1"]["printings"][1]["artist"], "Other")
-        self.assertEqual(list(art_index(catalog)),
-                         ["1\t1\t1\tOther\thttps://cards.scryfall.io/art_crop/back.jpg\n"])
+        self.assertEqual(catalog["1"]["printings"][1]["art_crop"],
+                         "https://cards.scryfall.io/art_crop/back.jpg")
 
     def test_overflow(self):
         with self.assertRaisesRegex(ValueError, "1024"):

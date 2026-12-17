@@ -14,7 +14,7 @@ static int check_live(const char *cards)
   init();
   if (!card_pool_load(&test_pool, ".", nullptr, 0)) return 11;
   CardArtSetPrintingResolver(resolve_test);
-  read_catalog("printing-art.tsv");
+  ensure_catalog();
   if (main_slots.empty()) return 41;
   size_t hidden = 0;
   for (size_t i = 0; i < numberOfCards; ++i) {
