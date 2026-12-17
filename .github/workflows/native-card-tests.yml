@@ -1,0 +1,132 @@
+name: Native card tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+      RESULTS: build/src/shandalar/duel_tests/batch-results
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download duel data from R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          aws s3 sync s3://shandalar-modded-assets/ assets/ \
+            --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --region auto --only-show-errors --exclude '*' \
+            --include cards.dat --include Text.res --include uistrings.txt \
+            --include MP_UIStrings.txt --include prompts.txt --include rarity.dat \
+            --include MENUS.TXT --include watermarks.csv --include 'DuelArt/*.dat'
+          for file in cards.dat Text.res uistrings.txt MP_UIStrings.txt prompts.txt rarity.dat MENUS.TXT watermarks.csv; do
+            test -s "assets/$file" || { echo "Missing $file"; exit 1; }
+          done
+
+      # The VS 14.52 STL requires Clang 22+ even when the runner ships older LLVM.
+      - name: Set up LLVM 22.1.8
+        shell: pwsh
+        run: |
+          $version = '22.1.8'
+          $sha256 = '16e5709785fef73c854646241c4a92c5cd574318d1b33c63330dd7721903e55c'
+          $name = "LLVM-$version-win64.exe"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/$name"
+          $installer = Join-Path $env:RUNNER_TEMP $name
+          $llvm = Join-Path $env:RUNNER_TEMP "llvm-$version"
+          curl.exe -fsSL --retry 3 -o $installer $url
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash $installer -Algorithm SHA256).Hash -ne $sha256) {
+            throw "Checksum mismatch for $name"
+          }
+          7z x $installer "-o$llvm" -y -bso0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path "$llvm\bin\clang-cl.exe")) { throw 'Missing clang-cl.exe' }
+          "LLVM_BIN=$llvm\bin" >> $env:GITHUB_ENV
+
+      - name: Build with LLVM and the VS2026 STL
+        shell: cmd
+        run: |
+          set "VS_INSTALL="
+          for /f "usebackq tokens=*" %%i in (`call "%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -version "[18.0,19.0)" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VS_INSTALL=%%i"
+          if not defined VS_INSTALL (
+            echo Visual Studio 2026 C++ tools are required. >&2
+            exit /b 1
+          )
+          call "%VS_INSTALL%\Common7\Tools\VsDevCmd.bat" -arch=x86 -host_arch=x64
+          if errorlevel 1 exit /b %errorlevel%
+          set "PATH=%LLVM_BIN%;%VS_INSTALL%\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;%PATH%"
+          clang-cl --version
+          if errorlevel 1 exit /b %errorlevel%
+
+          cmake -S . -B "build" -G Ninja ^
+            -DCMAKE_BUILD_TYPE=MinSizeRel ^
+            -DCMAKE_C_COMPILER=clang-cl ^
+            -DCMAKE_CXX_COMPILER=clang-cl ^
+            -DCMAKE_C_COMPILER_TARGET=i686-pc-windows-msvc ^
+            -DCMAKE_CXX_COMPILER_TARGET=i686-pc-windows-msvc ^
+            -DCMAKE_EXE_LINKER_FLAGS=/machine:x86 ^
+            -DCMAKE_SHARED_LINKER_FLAGS=/machine:x86 ^
+            -DCMAKE_MODULE_LINKER_FLAGS=/machine:x86 ^
+            -DCMAKE_STATIC_LINKER_FLAGS=/machine:x86 ^
+            -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreadedDLL ^
+            -DSHANDALAR_ASSET_DIR:PATH="%CD%/assets" ^
+            -DSHANDALAR_MODDED_ASSET_DIR:PATH="%CD%/assets" ^
+            -DSHANDALAR_BUILD_FACEMAKER=OFF ^
+            -DSHANDALAR_BUILD_SHANDALAR=ON ^
+            -DSHANDALAR_BUILD_DECK=OFF ^
+            -DSHANDALAR_BUILD_TESTS=ON ^
+            -DSHANDALAR_BUILD_DUEL_TESTS=ON
+          if errorlevel 1 exit /b %errorlevel%
+          cmake --build build --parallel 4 --target duel_card_tests
+
+      # The batch target reads the entire manifest, including extended smoke cases.
+      - name: Run full native card catalog
+        id: suite
+        timeout-minutes: 300
+        run: cmake --build build --target duel_tests_batched
+
+      - name: Summarize card results
+        if: always() && steps.suite.outcome != 'skipped'
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+
+          path = Path(os.environ["RESULTS"]) / "summary-shard-0.json"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+              print("## Native card tests", file=report)
+              if not path.exists():
+                  print("Run incomplete. Check the test step and any partial logs.", file=report)
+                  raise SystemExit(1)
+
+              data = json.loads(path.read_text())
+              print(f"{len(data['results']):,} cases in {data['elapsed_seconds']:,.1f} seconds.\n", file=report)
+              print("| Result | Cases |\n|---|---:|", file=report)
+              for status, count in data["counts"].items():
+                  print(f"| {status.replace('_', ' ').capitalize()} | {count:,} |", file=report)
+
+              issues = [r for r in data["results"] if r["status"] in ("failed", "unexpected_pass")]
+              if issues:
+                  print(f"\n### Unexpected results (showing {min(50, len(issues))} of {len(issues)})", file=report)
+                  for case in issues[:50]:
+                      print(f"- {case['status'].replace('_', ' ')} — {case['card']} (`{case['filter']}`)", file=report)
+              print("\nDownload **native-card-results** for the full JSON report and logs.", file=report)
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.suite.outcome != 'skipped'
+        with:
+          name: native-card-results
+          path: ${{ env.RESULTS }}/
+          if-no-files-found: warn
