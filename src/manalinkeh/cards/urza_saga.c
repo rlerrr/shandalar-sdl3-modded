@@ -1901,7 +1901,7 @@ static int fecundity_effect(int player, int card, event_t event){
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		int ctd[2] = {BYTE0(result), BYTE1(result)};
-		APNAP(p, { draw_up_to_n_cards(p, ctd[p]); };);
+		APNAP(p, { if (ctd[p]) draw_up_to_n_cards(p, ctd[p]); };);
 		kill_card(player, card, KILL_EXILE);
 	}
 

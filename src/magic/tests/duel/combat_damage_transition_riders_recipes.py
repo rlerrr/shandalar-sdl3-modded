@@ -238,7 +238,7 @@ class Scene(ResourceScene):
    if self.actor!=0 or mode=='blocked':return
    self.emit('choose_dialog',player=0,value=1)
    if mode in ('manual_two_kinds','manual_foreign'):
-    self.emit('choose_target','worker',player=0);self.emit('choose_dialog',player=0,value=0)
+    self.emit('choose_target','worker',player=0)
    elif mode=='manual_zero':self.emit('choose_done_target',player=0)
   self.hit(amount=None if mode=='blocked' else 1,blocker='blocker' if mode in ('blocked','flying_ground') else None,legal=mode!='flying_ground',choices=choices)
   if mode=='blocked':self.move('source','graveyard');self.prop('blocker','damage',1)

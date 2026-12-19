@@ -277,7 +277,6 @@ class SupportMatrix(MatrixLifecycle,_SupportPilotBoard):
  def equip(self,r,target='source',deny=False):
   import re
   printed=int(re.search(r'\nEquip \{(\d+)\}',self.oracle[self.objects[r]['name']]['oracle_text'])[1]);actor=self.objects[r]['player'];reduction=sum(self.objects[x]['player']==actor for x in self.alive_lords()) if self.csvid==6616 else 0;fee=max(0,printed-reduction);self.fund(actor,[0 if deny else fee,0,0,0,0,0])
-  if r=='priced' and self.mode=='equip_zero_floor' and actor==0:self.emit('choose_x',player=actor,value=0)
   if not deny:self.emit('choose_target',target,player=actor)
   self.emit('activate',r,value=int(not deny));self.emit('assert_stack',value=int(not deny));self.emit('assert_choices_consumed')
   if not deny:self.wallet[actor]=list(ZERO);self.settle();self.attachments[r]=target

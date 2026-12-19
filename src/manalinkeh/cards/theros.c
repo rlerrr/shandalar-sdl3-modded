@@ -2466,9 +2466,10 @@ int card_ereboss_emissary(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( has_subtype(instance->parent_controller, instance->parent_card, SUBTYPE_AURA) && instance->damage_target_player > -1 ){
+		card_instance_t* parent = get_card_instance(instance->parent_controller, instance->parent_card);
+		if( parent->damage_target_player >= 0 && parent->damage_target_card >= 0 && is_what(instance->parent_controller, instance->parent_card, TYPE_ENCHANTMENT) ){
 			pump_until_eot_merge_previous(instance->parent_controller, instance->parent_card,
-											instance->damage_target_player, instance->damage_target_card, 2, 2);
+											parent->damage_target_player, parent->damage_target_card, 2, 2);
 		}
 		else{
 			return generic_shade(player, card, event, 0, MANACOST0, 2, 2, 0, 0);

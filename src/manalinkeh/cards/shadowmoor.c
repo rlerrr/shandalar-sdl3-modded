@@ -6602,6 +6602,11 @@ int card_wheel_of_sun_and_moon(int player, int card, event_t event)
 
   hybrid(player, card, event);
 
+  /* A destroyed Wheel can replace its own move, but not a later move
+     while destruction is still queued for graveyard processing. */
+  if (get_card_instance(player, card)->kill_code && trigger_cause != get_card_instance(player, card)->internal_card_id)
+    return 0;
+
   int ench = get_card_instance(player, card)->targets[0].player;
 
   if (if_a_card_would_be_put_into_graveyard_from_library_do_something_instead(player, card, event, ench, RESOLVE_TRIGGER_MANDATORY, NULL))

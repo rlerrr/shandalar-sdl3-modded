@@ -3400,13 +3400,10 @@ int card_splinter_token(int player, int card, event_t event)
 	*/
 	cumulative_upkeep(player, card, event, MANACOST_G(1));
 
-	card_instance_t* instance;
 	leaves_play(player, card, event, 1, 1);
-	if(event == EVENT_LEAVES_PLAY_ABILITY && (instance = get_card_instance(player, card)) &&
-		instance->damage_source_player >= 0 && instance->damage_source_card >= 0 &&
-		in_play(instance->damage_source_player, instance->damage_source_card))
+	if(event == EVENT_LEAVES_PLAY_ABILITY)
 	{
-		new_damage_all(player, card, instance->damage_source_player, 1, NDA_PLAYER_TOO, NULL);
+		new_damage_all(player, card, player, 1, NDA_PLAYER_TOO | NDA_ALL_CREATURES, NULL);
 	}
 	return 0;
 }

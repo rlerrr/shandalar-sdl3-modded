@@ -553,7 +553,7 @@ def _expand_new(name,csvid,d,p,selected,rows,o):
                     actions.append(step('choose_dialog',player=0,value=1))
                     if branch!='proliferate_none':
                         chosen=[] if branch=='proliferate_declined' else ['proliferate_positive'] if branch=='proliferate_partial' else ['proliferate_positive','proliferate_negative']
-                        for ref in chosen:actions += [step('choose_target',player=0,ref=ref),step('choose_dialog',player=0,value=0)]
+                        for ref in chosen:actions += [step('choose_target',player=0,ref=ref)]
                         if len(chosen)<2:actions.append(step('choose_cancel_target',player=0))
                 if e.get('clash'):
                     actions += [step('choose_dialog',player=0,value=0),step('choose_dialog',player=0,value=0)]

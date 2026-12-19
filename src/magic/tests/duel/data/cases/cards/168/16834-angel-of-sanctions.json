@@ -63,7 +63,8 @@
       ],
       "steps": [
         {
-          "op": "choose_priority",
+          "op": "choose_trigger",
+          "player": 0,
           "ref": "source"
         },
         {

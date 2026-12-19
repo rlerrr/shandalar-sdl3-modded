@@ -94,12 +94,13 @@ class Guards(unittest.TestCase):
         self.assertEqual(s.cards['host'][1],1);self.assertEqual(s.life[1],24)
 
 
-    def test_real_duplicate_land_selector(self):
+    def test_single_land_selector(self):
         for actor in (0,1):
             for mode in ('animate_tapped','attack','elemental','pump_three','pump_zero'):
                 s=self.scene(m.LAVACLAW,mode,actor)
                 index,= [i for i,x in enumerate(s.steps) if x[:2]==('activate','land_probe')]
-                self.assertEqual(s.steps[index-2:index],[('choose_target','source','','',actor,0,0,0,0)]*2)
+                self.assertEqual(s.steps[index-1],('choose_target','source','','',actor,0,0,0,0))
+                self.assertNotEqual(s.steps[index-2][0], 'choose_target')
 
     def test_ai_sacrifice_has_unique_actual_cost(self):
         for mode in ('foreign_host','host_cost','other_cost','tapped_cost_foil'):

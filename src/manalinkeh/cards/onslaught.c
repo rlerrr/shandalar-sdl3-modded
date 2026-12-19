@@ -660,6 +660,8 @@ int card_akromas_vengeance(int player, int card, event_t event){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_ARTIFACT | TYPE_CREATURE | TYPE_ENCHANTMENT);
 		new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
+		/* Put the destroyed permanents into graveyards before the resolving spell. */
+		regenerate_or_graveyard_triggers();
 		kill_card(player, card, KILL_DESTROY);
 	}
 

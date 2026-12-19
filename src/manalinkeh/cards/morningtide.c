@@ -1473,7 +1473,7 @@ int card_lys_alana_bowmaster(int player, int card, event_t event){
 	Reach (This creature can block creatures with flying.)
 	Whenever you cast an Elf spell, you may have ~ deal 2 damage to target creature with flying. */
 
-	tribal_spell_played(player, card, event, player, RESOLVE_TRIGGER_AI(player), SUBTYPE_ELF);
+	tribal_spell_played(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, SUBTYPE_ELF);
 	if( event == EVENT_SP_ABILITY ){ 
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
@@ -1819,43 +1819,6 @@ int card_negate(int player, int card, event_t event){
 }
 
 
-static int nevermaker_effect(int player, int card, event_t event){
-
-	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( instance->damage_target_player > -1 ){
-			if( get_id(instance->damage_target_player, instance->damage_target_card) != CARD_ID_NEVERMAKER ){
-				kill_card(player, card, KILL_EXILE);
-			}
-		}
-	}
-
-	if( get_card_instance(player, card)->damage_target_player > -1 && effect_follows_control_of_attachment(player, card, event) ){
-		return 0;
-	}
-
-	if( get_card_instance(player, card)->damage_target_player > -1 ){
-		card_instance_t *instance = get_card_instance(player, card);
-		int p = instance->damage_target_player;
-		int c = instance->damage_target_card;
-		other_leaves_play(player, card, p, c, event, 1, 1);
-		if( event == EVENT_LEAVES_PLAY_ABILITY ){
-			target_definition_t td;
-			default_target_definition(player, card, &td, TYPE_PERMANENT);
-			td.illegal_type = TYPE_LAND;
-			td.illegal_abilities = get_protections_from(instance->targets[0].player, instance->targets[0].card);
-			td.allow_cancel = 0;
-
-			if( can_target(&td) && new_pick_target(&td, "Select target nonland permanent.", 0, GS_LITERAL_PROMPT) ){
-				put_on_top_of_deck(instance->targets[0].player, instance->targets[0].card);
-			}
-			kill_card(player, card, KILL_EXILE);
-		}
-	}
-
-	return 0;
-}
-
 int card_nevermaker(int player, int card, event_t event){
 	/* CARD_ID_NEVERMAKER	9396
 	Nevermaker	|3|U
@@ -1864,33 +1827,16 @@ int card_nevermaker(int player, int card, event_t event){
 	When ~ leaves the battlefield, put target nonland permanent on top of its owner's library.
 	Evoke |3|U (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters the battlefield.) */
 
-	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( instance->kill_code > 0 ){
-			return 0;
-		}
-		int found = 0;
-		int c;
-		for(c=0; c<active_cards_count[player]; c++){
-			if( in_play(player, c) && is_what(player, c, TYPE_EFFECT) ){
-				card_instance_t *inst = get_card_instance(player, c);
-				if( inst->info_slot == (intptr_t)nevermaker_effect ){
-					if( (inst->damage_target_player == player && inst->damage_target_card == card) ||
-						(inst->targets[0].player == player && inst->targets[0].card == card) )
-					{
-						found = 1;
-						break;
-					}
-				}
-			}
-		}
-		if( ! found ){
-			int legacy = create_targetted_legacy_effect(player, card, &nevermaker_effect, player, card);
-			card_instance_t *inst = get_card_instance(player, legacy);
-			inst->targets[0].player = player;
-			inst->targets[0].card = card;
-			inst->number_of_targets = 1;
-			add_status(player, legacy, STATUS_INVISIBLE_FX);
+	leaves_play(player, card, event, 1, 1);
+	if (event == EVENT_LEAVES_PLAY_ABILITY){
+		target_definition_t td;
+		default_target_definition(player, card, &td, TYPE_PERMANENT);
+		td.illegal_type = TYPE_LAND;
+		td.special |= TARGET_SPECIAL_NOT_ME;
+		td.allow_cancel = 0;
+		if (can_target(&td) && new_pick_target(&td, "Select target nonland permanent.", 0, GS_LITERAL_PROMPT)){
+			target_t target = get_card_instance(player, card)->targets[0];
+			put_on_top_of_deck(target.player, target.card);
 		}
 	}
 

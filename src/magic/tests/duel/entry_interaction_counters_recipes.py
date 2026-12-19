@@ -598,9 +598,7 @@ class Board:
                     continue
                 for ref in ('charge_source',*chosen):
                     self.emit('choose_target',ref,player=0)
-                    self.emit('choose_dialog',player=0,value=0)
                 self.emit('choose_player',player=0,value=0)
-                self.emit('choose_dialog',player=0,value=0)
         self.resolve()
         self.observe('source','tapped',1)
         self.emit('can_activate','source',value=0)

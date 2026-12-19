@@ -1010,6 +1010,15 @@ int card_the_ur_dragon(int player, int card, event_t event){
 	return 0;
 }
 
+/* Damage triggers resolve before the engine sweeps lethal blockers. */
+static int survives_combat_damage(int iid, intptr_t value, int player, int card)
+{
+	card_instance_t* creature = get_card_instance(player, card);
+	int toughness = get_toughness(player, card);
+	return toughness > 0 && (creature->damage_on_card < toughness ||
+		check_for_special_ability(player, card, SP_KEYWORD_INDESTRUCTIBLE));
+}
+
 int card_wasitora_nekoru_queen(int player, int card, event_t event){
 	/* Wasitora, Nekoru Queen	|2|B|R|G
 	 * Legendary Creature - Cat Dragon 5/4
@@ -1023,6 +1032,7 @@ int card_wasitora_nekoru_queen(int player, int card, event_t event){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
 
+		test.special_selection_function = survives_combat_damage;
 		int times_damaged[2] = {BYTE0(get_card_instance(player, card)->targets[1].player), BYTE1(get_card_instance(player, card)->targets[1].player)};
 		get_card_instance(player, card)->targets[1].player = 0;
 		APNAP(p,{

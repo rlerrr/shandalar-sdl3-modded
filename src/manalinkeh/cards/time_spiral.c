@@ -6153,7 +6153,7 @@ int card_subterranean_shambler(int player, int card, event_t event){
 	Echo |3|R (At the beginning of your upkeep, if this came under your control since the beginning of your last upkeep, sacrifice it unless you pay its echo cost.)
 	When ~ enters the battlefield or leaves the battlefield, it deals 1 damage to each creature without flying. */
 
-	echo(player, card, event, MANACOST_XR(1, 1));
+	echo(player, card, event, MANACOST_XR(3, 1));
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 

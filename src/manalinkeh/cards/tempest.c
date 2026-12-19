@@ -2906,9 +2906,12 @@ int card_interdict(int player, int card, event_t event)
 	}
 
   target_definition_t td;
-  counter_activated_target_definition(player, card, &td, TYPE_ARTIFACT|TYPE_CREATURE|TYPE_ENCHANTMENT|TYPE_LAND);
-  td.extra = target_predicate_extra(not_effect_from_monotype_planeswalker);
-  td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+  int squelch = get_id(player, card) == CARD_ID_SQUELCH;
+  counter_activated_target_definition(player, card, &td, squelch ? TYPE_ANY : TYPE_ARTIFACT|TYPE_CREATURE|TYPE_ENCHANTMENT|TYPE_LAND);
+  if (!squelch){
+    td.extra = target_predicate_extra(not_effect_from_monotype_planeswalker);
+    td.special |= TARGET_SPECIAL_EXTRA_FUNCTION;
+  }
 
   card_instance_t *instance = get_card_instance( player, card );
 
@@ -2929,7 +2932,7 @@ int card_interdict(int player, int card, event_t event)
 		  int p = tgt->parent_controller;
 		  int c = tgt->parent_card;
 		  raw_counter_activated_ability(instance->targets[0].player, instance->targets[0].card);
-		  if (p >= 0 && c >= 0 && in_play(p, c)){
+		  if (!squelch && p >= 0 && c >= 0 && in_play(p, c)){
 			  create_targetted_legacy_effect(player, card, &interdict_legacy, p, c);
 		  }
 		  draw_cards(player, 1);

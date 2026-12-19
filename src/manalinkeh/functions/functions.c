@@ -1,5 +1,6 @@
 #include "manalink.h"
 #include "../zone_actions.h"
+#include "../base_characteristics.h"
 static int get_updated_casting_cost_with_cost_mod(int player, int card, int iid, event_t event, int cless, int cost_mod);
 static void disable_legend_rule_impl(int t_player);
 static int create_targetted_legacy_effect_replace(int player, int card, int (*func_ptr)(int, int, event_t), int target_player_id, int target_card);
@@ -4937,6 +4938,11 @@ int true_get_updated_casting_cost(int player, int card, int iid, event_t event, 
 			count++;
 		}
 	}
+
+	/* Off-zone permissions query and charge by iid without dispatching
+	   the spell's EVENT_MODIFY_COST. Apply affinity before Trinisphere. */
+	if (card < 0 && csvid == CARD_ID_FURNACE_DRAGON)
+		cless -= count_subtype(player, TYPE_ARTIFACT, -1);
 
 	if( trinisphere_flag == 1 && cless < 3 && dont_account_for_trinisphere <= 0 ){
 		if( orig_cless == -1 ){
@@ -16053,8 +16059,8 @@ static int shapeshift_target_effect(int player, int card, event_t event)
   CardFunction effect_fn = (CardFunction)target_load_pointer(&instance->targets[2]);
   int counter_type = BYTE3(mode);
 
-  if (event == EVENT_CHANGE_TYPE && affect_me(t_player, t_card)
-	  && iid != -1 && !(land_can_be_played & LCBP_DURING_EVENT_CHANGE_TYPE_SECOND_PASS))
+  // Copy the base characteristics before the engine rebuilds subtypes.
+  if (event == EVENT_CHANGE_BASE_CHARACTERISTICS && affect_me(t_player, t_card) && iid != -1)
 	{
 	  event_result = iid;
 	  if (mode & SHAPESHIFT_IMPL_COPYING_TOKEN)

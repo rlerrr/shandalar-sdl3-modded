@@ -3251,9 +3251,14 @@ int card_goblin_rabblemaster(int player, int card, event_t event){
 		token.pow = token.tou = 1;
 		token.s_key_plus = SP_KEYWORD_HASTE;
 		generate_token(&token);
+	}
+	if (event == EVENT_MUST_ATTACK && current_turn == player && !is_humiliated(player, card, AL_STATIC)){
 		int c;
 		for (c = 0; c < active_cards_count[player]; ++c){
 			if ( c!= card && in_play(player, c) && is_what(player, c, TYPE_CREATURE) && has_subtype(player, c, SUBTYPE_GOBLIN) ){
+				/* The new token needs its haste applied before checking attack legality. */
+				get_card_instance(player, c)->regen_status |= KEYWORD_RECALC_ABILITIES;
+				get_abilities(player, c, EVENT_ABILITIES, -1);
 				attack_if_able(player, c, event);
 			}
 		}

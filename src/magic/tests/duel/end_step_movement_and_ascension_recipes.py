@@ -526,7 +526,7 @@ class FollowerBoard(Board):
   elif c==ATRAXA and own:
    if self.owner==0:
     self.emit('choose_dialog',player=0,value=1 if m in ('mixed_counter','decline') else 0)
-    if m=='mixed_counter':self.emit('choose_target',ref='mixed',player=0);self.emit('choose_dialog',player=0,value=0);self.counters['mixed']+=1;self.extra_counters['mixed']['charge']+=1
+    if m=='mixed_counter':self.emit('choose_target',ref='mixed',player=0);self.counters['mixed']+=1;self.extra_counters['mixed']['charge']+=1
     elif m=='decline':self.emit('choose_cancel_target',player=0)
   elif c==SPY and not own:self.token('Goblin',(1,1),16,p=self.foe,subtype='Goblin')
   elif c==INFEST and own:self.lose(self.objects['host']['player'],2)

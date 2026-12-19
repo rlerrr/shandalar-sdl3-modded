@@ -936,7 +936,17 @@ int card_circular_logic(int player, int card, event_t event){
   return madness(player, card, event, MANACOST_U(1));
  }
  if( event == EVENT_RESOLVE_SPELL ){
-  counterspell_resolve_unless_pay_x(player, card, NULL, 0, count_graveyard(player));
+  /* Madness can resolve inside a discard ability. The spell targeted at
+     cast time need not be the current response window's top spell. */
+  target_t target = get_card_instance(player, card)->targets[0];
+  if (target.player >= 0 && target.card >= 0 && on_stack(target.player, target.card)){
+   int saved_player = card_on_stack_controller, saved_card = card_on_stack;
+   card_on_stack_controller = target.player;
+   card_on_stack = target.card;
+   counterspell_resolve_unless_pay_x(player, card, NULL, 0, count_graveyard(player));
+   card_on_stack_controller = saved_player;
+   card_on_stack = saved_card;
+  }
   kill_card(player, card, KILL_DESTROY);
   return 0;
  }

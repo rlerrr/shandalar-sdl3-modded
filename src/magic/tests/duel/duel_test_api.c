@@ -580,7 +580,10 @@ static int choose(void *context, const DuelChoiceRequest *request, DuelChoiceAns
           (int)global_cards_data[i->internal_card_id].id==d->card &&
           (manalinkeh_in_play(request->player,c) ||
            (d->source_trigger==2 && manalinkeh_in_hand(request->player,c))) &&
-          get_card_response_action_type(request->player,c)) {
+          /* Optional untaps are selected by untap_phase_exe, outside the stack. */
+          ((d->source_trigger==2 && g_current_phase==PHASE_UNTAP &&
+            request->player==g_current_turn && (i->untap_status & 3)==1) ||
+           get_card_response_action_type(request->player,c))) {
         if (request->cards) {
           for (int n=0;n<request->count;++n) if (request->cards[n]==c) { legal=1; break; }
         } else legal=1;

@@ -2044,6 +2044,7 @@ int manalinkeh_assigns_as_unblocked(int player, int card)
     return 0;
   switch (get_id(player, card))
     {
+      case CARD_ID_SPINEBITER:
       case CARD_ID_THORN_ELEMENTAL:
       case CARD_ID_LONE_WOLF:
       case CARD_ID_DEATHCOIL_WURM:

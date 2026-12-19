@@ -1631,7 +1631,7 @@ int card_lavaclaw_reaches_animated(int player, int card, event_t event){
 		if( ! is_tapped(player, card) && ! is_animated_and_sick(player, card) && can_produce_mana(player, card) && instance->targets[1].player != 66 ){
 			return 1;
 		}
-		if( ! paying_mana() && has_mana_for_activated_ability(player, card, MANACOST_X(2)) && can_use_activated_abilities(player, card)){
+		if( ! paying_mana() && has_mana_for_activated_ability(player, card, MANACOST_X(0)) && can_use_activated_abilities(player, card)){
 			return 1;
 		}
 	}
@@ -1640,7 +1640,7 @@ int card_lavaclaw_reaches_animated(int player, int card, event_t event){
 		int choice = 0;
 		instance->targets[2].player = 0;
 		if( ! is_tapped(player, card) && can_produce_mana(player, card) && instance->targets[1].player != 66 ){
-			if( ! paying_mana() && has_mana_for_activated_ability(player, card, MANACOST_X(2)) && can_use_activated_abilities(player, card)){
+			if( ! paying_mana() && has_mana_for_activated_ability(player, card, MANACOST_X(0)) && can_use_activated_abilities(player, card)){
 				choice = do_dialog(player, player, card, -1, -1, " Get mana\n +X/+0\n Cancel", 1);
 			}
 		}

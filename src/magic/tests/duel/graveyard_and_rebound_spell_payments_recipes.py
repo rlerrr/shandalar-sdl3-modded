@@ -180,9 +180,10 @@ class Board(ResourceBoard):
    r='replacement_1' if second and m!='short_library' else 'replacement_0' if second else 'first';self.move(r,'exile');q=self.foe
    replacement=next((x for x in self.library[q] if 'Creature' in self.oracle[self.objects[x]['name']]['type_line']),None)
    if replacement:
-    before=self.library[q].index(replacement);self.move(replacement,'battlefield');self.emit('bind_permanent_copy',ref=replacement,player=q,value=self.rows[self.objects[replacement]['name']]['csvid'],index=0)
-   else:before=len(self.library[q])
-   if before:self.shuffles[q]+=1;self.ordered[q]=False
+    self.move(replacement,'battlefield');self.emit('bind_permanent_copy',ref=replacement,player=q,value=self.rows[self.objects[replacement]['name']]['csvid'],index=0)
+   # The shuffle still occurs when the first revealed card is the creature.
+   self.shuffles[q]+=1
+   if len(self.library[q])>1:self.ordered[q]=False
  def advance(self):
   assert not any(sum(x) for x in self.pools)
   self.emit('advance_turn');self.current=1-self.current;self.damage.clear();self.emit('untap_step',player=self.current)

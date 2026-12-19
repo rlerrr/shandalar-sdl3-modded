@@ -55,6 +55,10 @@ class PaymentContracts(unittest.TestCase):
    b=self.board(m.EMERGE,'expiry',p);self.assertTrue(any(s[0]=='choose_color' and s[5]==4 for s in b.steps));self.assertTrue(any(s[0]=='cast' and s[1]=='sweep' for s in b.steps));self.assertTrue(any(s[0]=='can_target_creature' and s[5]==0 for s in b.steps));self.assertTrue(any(s[0]=='can_target_creature' and s[5]==1 for s in b.steps));self.assertEqual(b.damage['first'],3)
  def test_blessed_exact_replacement_and_real_reveal_acks(self):
   b=self.board(m.BLESSED,'rebound');self.assertEqual(b.objects['first']['zone'],'exile');self.assertEqual(b.objects['replacement_1']['zone'],'exile');self.assertEqual(b.shuffles[1],2);self.assertTrue(any(s[0]=='bind_permanent_copy' and s[1]=='replacement_1' for s in b.steps));self.assertTrue(any(s[0]=='choose_zone' and s[4]==0 for s in b.steps));self.assertTrue(any(s[0]=='choose_zone' and s[4]==1 for s in b.steps))
+ def test_blessed_shuffles_even_when_only_the_replacement_is_revealed(self):
+  b=self.board(m.BLESSED,'short_library')
+  self.assertEqual(b.library[1],[])
+  self.assertEqual(b.shuffles[1],1)
  def test_dig_mixed_put_to_hand_and_bottom_order(self):
   b=self.board(m.DIG,'mixed_library');self.assertEqual([b.objects[r]['name'] for r in b.library[0]],['Rumbling Baloth','Grizzly Bears','Spellbook','Mountain','Plains','Forest']);self.assertEqual(b.objects['deck_3']['zone'],'hand');self.assertEqual(b.objects['deck_1']['zone'],'hand');self.assertEqual(b.shuffles,[0,0])
  def test_actual_extra_turn_queue_and_printed_eleven(self):

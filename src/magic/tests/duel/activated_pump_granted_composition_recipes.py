@@ -601,7 +601,7 @@ class Scene(PilotScene):
         self.prop('source','color',18)
         if self.mode=='elemental':
             self.cast_permanent('coat');self.pt('source',3,3);self.pt('elemental',5,6)
-            self.emit('choose_target','source',player=self.actor);self.emit('choose_target','source',player=self.actor);self.emit('activate','land_probe',value=1)
+            self.emit('choose_target','source',player=self.actor);self.emit('activate','land_probe',value=1)
             self.emit('assert_unused_choices',value=0);self.resolve();self.prop('source','tapped',0)
             self.clean();self.prop('source','csvid',LAVACLAW);self.stats('elemental')
             self.emit('can_target_creature','land_probe',other='source',value=0)
@@ -613,7 +613,7 @@ class Scene(PilotScene):
         self.emit('assert_unused_choices',value=0);self.emit('assert_stack',value=1);self.mana(self.actor)
         self.resolve();self.pt('source',2+x,2)
         # A real land-only untap action remains legal while animated.
-        self.emit('choose_target','source',player=self.actor);self.emit('choose_target','source',player=self.actor);self.emit('activate','land_probe',value=1)
+        self.emit('choose_target','source',player=self.actor);self.emit('activate','land_probe',value=1)
         self.emit('assert_unused_choices',value=0);self.resolve();self.prop('source','tapped',0)
         if self.mode=='attack':self.attack('source',self.actor,2+x)
         self.clean();self.prop('source','csvid',LAVACLAW);self.prop('source','color',0)

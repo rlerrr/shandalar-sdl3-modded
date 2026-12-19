@@ -480,7 +480,14 @@ int card_eidolon_of_countless_battles(int player, int card, event_t event)
   if ((event == EVENT_POWER || event == EVENT_TOUGHNESS)
 	  && (affect_me(player, card)
 		  || ((instance = get_card_instance(player, card)) && affect_me(instance->damage_target_player, instance->damage_target_card))))
-	event_result += count_subtype(player, TYPE_CREATURE, -1) + count_subtype(player, TYPE_ENCHANTMENT, SUBTYPE_AURA);
+	{
+      int bonus = count_subtype(player, TYPE_CREATURE, -1);
+      for (int c = 0; c < active_cards_count[player]; ++c)
+        if (in_play(player, c) && is_what(player, c, TYPE_ENCHANTMENT) &&
+            (has_subtype(player, c, SUBTYPE_AURA) || get_id(player, c) == CARD_ID_EIDOLON_OF_COUNTLESS_BATTLES_BESTOWED))
+          ++bonus;
+      event_result += bonus;
+    }
 
   return generic_creature_with_bestow(player, card, event, MANACOST_XW(2,2), 0,0, 0, 0);
 }
