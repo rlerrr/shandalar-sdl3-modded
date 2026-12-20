@@ -301,17 +301,8 @@ class Game:
             self.add('shroud', 'Wall of Denial', foe)
             self.emit('can_target_creature', 'source', other='shroud', value=0)
 
-        targets = {'distinct': ('wall', 'zero_power'), 'reciprocal': ('foe_creature',),
-                   'opponent_tokens': ('soldier_0', 'soldier_1')}.get(self.mode, ())
-
-        def choices():
-            # Legacy Predation asks for a distinct target where Oracle pairs
-            # each token without targeting. These fixed choices merely route
-            # two legal one-to-one pairings in those boards.
-            for target in targets:
-                self.target(target)
-
-        self.cast(destination='graveyard', before_resolve=choices)
+        # Each opposing creature gets a Beast. No player chooses targets.
+        self.cast(destination='graveyard')
         if self.mode == 'distinct':
             self.move('zero_power', 'graveyard')
             self.damage('wall', 4)
@@ -322,7 +313,7 @@ class Game:
                 self.zones[foe]['battlefield'].remove('Soldier')
         elif self.mode == 'shroud':
             self.damage('shroud', 4)
-        count = len(targets) + int(self.mode == 'shroud')
+        count = {'distinct': 2, 'opponent_tokens': 2, 'reciprocal': 1, 'shroud': 1}.get(self.mode, 0)
         if count:
             self.declare_appearance(owner, (('token', 1), ('power', 4), ('toughness', 4), ('color', GREEN),
                                             ('subtype_Beast', 1), ('subtype_Phyrexian', 1),

@@ -2648,6 +2648,7 @@ int card_ydwen_efreet(int player, int card, event_t event){
 
    if( event == EVENT_DECLARE_BLOCKERS && blocking(player, card, event) && !is_humiliated(player, card, AL_TRIG)){
 		if( ! flip_a_coin(player, card) ){
+			unblock_if_sole_blocker(player, card);
 			get_card_instance(player, card)->blocking = 0xff;
 			remove_state(player, card, STATE_BLOCKING);
 			remove_state(player, card, STATE_UNKNOWN8000);

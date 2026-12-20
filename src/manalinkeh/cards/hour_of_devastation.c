@@ -35,27 +35,33 @@ int eternalize(int player, int card, event_t event, card_id_t cid, int x, int b,
 
 // Static Functions
 static int hou_god_legacy(int player, int card, event_t event){
-
 	if( eot_trigger(player, card, event) ){
-		card_instance_t *instance= get_card_instance(player, card);
+		card_instance_t *instance = get_card_instance(player, card);
 		int owner = instance->targets[0].player;
-		int iid = instance->targets[0].card;
-		seek_grave_for_id_to_reanimate(owner, -1, owner, cards_data[iid].id, REANIMATE_RETURN_TO_HAND);
+		int pos = find_in_graveyard_by_source(owner, instance->targets[0].card, instance->targets[1].card);
+		if( pos >= 0 ){
+			from_grave_to_hand(owner, pos, TUTOR_HAND);
+		}
 		kill_card(player, card, KILL_EXILE);
 	}
-
 	return 0;
 }
 
 static int hou_god(int player, int card, event_t event){
-
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
-		int legacy = create_legacy_effect(player, card, &hou_god_legacy);
-		get_card_instance(player, legacy)->targets[0].player = get_owner(player, card);
-		get_card_instance(player, legacy)->targets[0].card = get_original_internal_card_id(player, card);
-		get_card_instance(player, legacy)->targets[11].player = 1;
+		// The death trigger runs on an effect. Track the original card through graveyard shifts.
+		card_instance_t *trigger = get_card_instance(player, card);
+		int owner, pos;
+		if( find_in_owners_graveyard(trigger->parent_controller, trigger->parent_card, &owner, &pos) ){
+			int legacy = create_legacy_effect(player, card, &hou_god_legacy);
+			if( legacy >= 0 ){
+				card_instance_t *effect = get_card_instance(player, legacy);
+				effect->targets[0].player = owner;
+				effect->targets[0].card = graveyard_source[owner][pos];
+				effect->targets[1].card = pos;
+			}
+		}
 	}
-
 	return 0;
 }
 
@@ -1830,7 +1836,7 @@ int card_uncage_the_menagerie(int player, int card, event_t event){
 			int chosen[20];
 			memset( chosen, -1, sizeof(chosen) );
 			int num_chosen;
-			for (num_chosen = 0; num_chosen < instance->info_slot; ++num_chosen){
+			for (num_chosen = 0; num_chosen < instance->info_slot && num_chosen < 20; ++num_chosen){
 				test_definition_t test;
 				char buffer[100];
 				scnprintf(buffer, 100, "Select creature cards with different names that each have CMC %d. Card %d of up to %d", instance->info_slot, (num_chosen+1), instance->info_slot);
@@ -1849,10 +1855,9 @@ int card_uncage_the_menagerie(int player, int card, event_t event){
 				} else {
 					break;
 				}
-				remove_card_from_deck(player, pos);
 			}
-			shuffle(player);
 		}
+		shuffle(player);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2129,6 +2134,18 @@ int card_samut_the_tested(int player, int card, event_t event){
 	return planeswalker(player, card, event, 4);
 }
 
+static int scarab_god_zombie_type(int player, int card, event_t event){
+	attached_is_forced_subtype(player, card, event, SUBTYPE_ZOMBIE);
+	return 0;
+}
+
+static void scarab_god_zombie(token_generation_t *token, int creature, int number){
+	int effect = create_targetted_legacy_effect(token->s_player, token->s_card, &scarab_god_zombie_type, token->t_player, creature);
+	if( effect >= 0 ){
+		add_status(token->s_player, effect, STATUS_INVISIBLE_FX);
+	}
+}
+
 int card_the_scarab_god(int player, int card, event_t event){
 	/* The Scarab God	|3|U|B
 	 * Legendary Creature - God 5/5
@@ -2162,10 +2179,9 @@ int card_the_scarab_god(int player, int card, event_t event){
 		int cid = cards_data[grave[selected]].id;
 		token_generation_t token;
 		default_token_definition(instance->parent_controller, instance->parent_card, cid, &token);
-		token.action = TOKEN_ACTION_ADD_SUBTYPE;
+		token.special_code_on_generation = &scarab_god_zombie;
 		token.pow = 4;
 		token.tou = 4;
-		token.action_argument = SUBTYPE_ZOMBIE;
 		token.color_forced = COLOR_TEST_BLACK;
 		generate_token(&token);
 

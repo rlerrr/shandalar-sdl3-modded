@@ -6436,37 +6436,61 @@ int card_wooded_foothills(int player, int card, event_t event){
 	return fetchland(player, card, event, SUBTYPE_MOUNTAIN, SUBTYPE_FOREST, 1);
 }
 
+// Each resolved activation replaces a single draw, even if the enchantment leaves play.
+static int words_draw_replacement(int player, int card, event_t event){
+	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card)
+		&& reason_for_trigger_controller == player && !suppress_draw ){
+		if( event == EVENT_TRIGGER ){
+			event_result |= RESOLVE_TRIGGER_MANDATORY;
+		} else if( event == EVENT_RESOLVE_TRIGGER ){
+			card_instance_t *effect = get_card_instance(player, card);
+			suppress_draw = 1;
+			if( effect->number_of_targets ){
+				target_t dest = effect->targets[0];
+				if( dest.card == -1 || in_play(dest.player, dest.card) ){
+					damage_creature(dest.player, dest.card, 2, effect->damage_source_player, effect->damage_source_card);
+				}
+			} else {
+				gain_life(player, 5);
+			}
+			kill_card(player, card, KILL_EXILE);
+		}
+	}
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
+static int words_activation(int player, int card, event_t event, int war){
+	if( !IS_GAA_EVENT(event) ){
+		return global_enchantment(player, card, event);
+	}
+	target_definition_t td;
+	if( war ){
+		default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
+		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		if( !war || valid_target(&td) ){
+			int leg = create_legacy_effect(player, card, &words_draw_replacement);
+			if( leg >= 0 && war ){
+				card_instance_t *effect = get_card_instance(player, leg);
+				effect->targets[0] = get_card_instance(player, card)->targets[0];
+				effect->number_of_targets = 1;
+			}
+		}
+		return 0;
+	}
+	return generic_activated_ability(player, card, event, war ? GAA_CAN_TARGET : 0, MANACOST_X(1),
+									 0, war ? &td : NULL, war ? "TARGET_ANY" : NULL);
+}
+
 int card_words_of_war(int player, int card, event_t event){
 	/* Words of War	|2|R	0x200281b
 	 * Enchantment
 	 * |1: The next time you would draw a card this turn, ~ deals 2 damage to any target instead. */
-	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && reason_for_trigger_controller == player &&
-		! suppress_draw && CAN_ACTIVATE(player, card, MANACOST_X(1))// Worded as an activated ability that causes a delayed triggered ability
-	  ){
-		if(event == EVENT_TRIGGER){
-			int trig_mode = RESOLVE_TRIGGER_OPTIONAL;
-			if( IS_AI(player) ){
-				trig_mode = hand_count[player] >= 5 ? RESOLVE_TRIGGER_MANDATORY : 0;
-			}
-			event_result |= trig_mode;
-		}
-		else if( event == EVENT_RESOLVE_TRIGGER &&
-				charge_mana_for_activated_ability_while_resolving(player, card, EVENT_RESOLVE_ACTIVATION, MANACOST_X(1)) )
-		{
-				target_definition_t td;
-				default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
-				td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
-
-				card_instance_t *instance = get_card_instance( player, card );
-
-				if( can_target(&td) && pick_target(&td, "TARGET_ANY") ){
-					damage_target0(player, card, 2);
-					suppress_draw = 1;
-				}
-				instance->number_of_targets = 0;
-		}
-	}
-	return global_enchantment(player, card, event);
+	return words_activation(player, card, event, 1);
 }
 
 int card_words_of_waste(int player, int card, event_t event){
@@ -6564,24 +6588,7 @@ int card_words_of_worship(int player, int card, event_t event){
 	 * Enchantment
 	 * |1: The next time you would draw a card this turn, you gain 5 life instead. */
 
-	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && reason_for_trigger_controller == player &&
-		! suppress_draw && CAN_ACTIVATE(player, card, MANACOST_X(1))// Worded as an activated ability that causes a delayed triggered ability
-	  ){
-		if(event == EVENT_TRIGGER){
-			int trig_mode = RESOLVE_TRIGGER_OPTIONAL;
-			if( IS_AI(player) ){
-				trig_mode = life[player] < 6 ? RESOLVE_TRIGGER_MANDATORY : 0;
-			}
-			event_result |= trig_mode;
-		}
-		else if( event == EVENT_RESOLVE_TRIGGER &&
-				charge_mana_for_activated_ability_while_resolving(player, card, EVENT_RESOLVE_ACTIVATION, MANACOST_X(1)) )
-		{
-				gain_life(player, 5);
-				suppress_draw = 1;
-		}
-	}
-	return global_enchantment(player, card, event);
+	return words_activation(player, card, event, 0);
 }
 
 int card_wretched_anurid(int player, int card, event_t event){

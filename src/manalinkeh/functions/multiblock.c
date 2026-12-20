@@ -340,6 +340,14 @@ int count_creatures_this_is_blocking(int player, int card)
   return count;
 }
 
+// Only for effects that explicitly make attackers unblocked. Call before removing the blocker.
+void unblock_if_sole_blocker(int player, int card)
+{
+  for (int c = 0; c < active_cards_count[1-player]; ++c)
+    if (is_attacking(1-player, c) && is_blocking(card, c) && count_my_blockers(1-player, c) == 1)
+      remove_state(1-player, c, STATE_ISBLOCKED);
+}
+
 // Returns number of creatures {player,card} is blocked by, dealing properly with banding.
 int count_my_blockers(int player, int card)
 {

@@ -2483,6 +2483,7 @@ int card_naru_meha_master_wizard(int player, int card, event_t event){
 	 * When ~ enters the battlefield, copy target instant or sorcery spell you control. You may choose new targets for the copy.
 	 * Other Wizards you control get +1/+1. */
 	check_legend_rule(player, card, event);
+	boost_creature_type(player, card, event, SUBTYPE_WIZARD, 1, 1, 0, BCT_CONTROLLER_ONLY);
 	card_instance_t *instance = get_card_instance( player, card );
 	target_definition_t td;
 	counterspell_target_definition(player, card, &td, TYPE_INSTANT | TYPE_SORCERY);

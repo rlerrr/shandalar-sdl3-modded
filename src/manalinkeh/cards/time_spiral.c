@@ -1588,8 +1588,8 @@ int card_demonic_collusion(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		test_definition_t test;
-		new_default_test_definition(&test, TYPE_CREATURE, "Select a card.");
-		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+		new_default_test_definition(&test, TYPE_ANY, "Select a card.");
+		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
 		if( get_card_instance( player, card )->info_slot == 1 ){
 			bounce_permanent(player, card);
 		}

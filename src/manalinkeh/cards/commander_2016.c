@@ -784,9 +784,7 @@ int card_seeds_of_renewal(int player, int card, event_t event)
 	int rval = spell_return_up_to_n_target_cards_from_your_graveyard_to_your_hand(player, card, event, 2, &test, 1);
 	if (event == EVENT_RESOLVE_SPELL)
 	{
-		if (spell_fizzled != 1)
-			discard(player, 0, player);
-		kill_card(player, card, KILL_DESTROY);
+		kill_card(player, card, spell_fizzled == 1 ? KILL_DESTROY : KILL_EXILE);
 	}
 	return rval;
 }
@@ -1173,16 +1171,14 @@ int card_kynaios_and_tiro_of_meletis(int player, int card, event_t event){
 
 	if( current_turn == player && eot_trigger(player, card, event) ){
 		draw_cards(player, 1);
-		APNAP(p,{
-					if( hand_count[p] ){
-						test_definition_t test;
-						new_default_test_definition(&test, TYPE_LAND, "Select a land card.");
-						int result = new_global_tutor(player, player, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_VALUE, &test);
-						if( result <= -1 && p != player ){
-							draw_a_card(p);
-						}
-					}
-				}
+		APNAP(p, {
+			test_definition_t test;
+			new_default_test_definition(&test, TYPE_LAND, "Select a land card.");
+			int result = hand_count[p] ? new_global_tutor(p, p, TUTOR_FROM_HAND, TUTOR_PLAY, 0, AI_MAX_VALUE, &test) : -1;
+			if( p != player && result < 0 ){
+				draw_a_card(p);
+			}
+		}
 		);
 	}
 

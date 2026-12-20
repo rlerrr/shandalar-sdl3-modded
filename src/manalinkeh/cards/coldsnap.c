@@ -1083,7 +1083,7 @@ int card_feast_of_flesh(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			int amount = count_graveyard_by_id(player, get_id(player, card))+1;
+			int amount = count_graveyard_by_id(ANYBODY, get_id(player, card))+1;
 			damage_creature(instance->targets[0].player, instance->targets[0].card, amount, player, card);
 			gain_life(player, amount);
 		}

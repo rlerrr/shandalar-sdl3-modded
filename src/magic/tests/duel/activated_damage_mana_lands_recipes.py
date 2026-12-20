@@ -26,7 +26,7 @@ GAPS={RATS:['Positive X with red-only funds and unavailable-payment cancellation
  DESERT:['Damage uses the actual production end-of-combat trigger interface, not a fabricated direct activation window. AI declines nonlethal or own-attacker uses as its legal strategy; these omissions are input-policy annotations, not Oracle targeting/timing restrictions. Human exercises both.'],
  RESERVOIR:['Exactly50 life would pay the full printed cost and then lose by state-based action; terminal activation exit is untested. Positive51 and negative49 life boundaries are tested.'],
  KYREN:['The selected untapped own creature is a cost recipient and need not be able to use a tap-symbol ability. An arbitrary ineligible creature target attempt is not forced into the native player/planeswalker selector.'],
- WORDS:['Current handler implements a draw-time replacement shortcut instead of the printed prepaid activation. Correct funded permission1 is required before target or dependent choices; a failure stops safely. No substitute draw-time payment expectation is used.']}
+ WORDS:['Prepaid activations cover owner draws, expiration and multiple draws this turn.']}
 
 def read(p):return json.loads(p.read_bytes())
 def sha(p):return sha256(p.read_bytes()).hexdigest()

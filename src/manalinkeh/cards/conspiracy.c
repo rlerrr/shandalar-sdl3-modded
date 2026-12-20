@@ -1519,10 +1519,6 @@ int card_deathforge_shaman(int player, int card, event_t event){
 	 * When ~ enters the battlefield, it deals damage to target player or planeswalker equal to twice the number of times it was kicked. */
 	multikicker(player, card, event, MANACOST_R(1));
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){
-		etb_ability(player, card, event, get_card_instance(player, card)->info_slot ? RESOLVE_TRIGGER_MANDATORY : 0);
-	}
-
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){

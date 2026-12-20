@@ -10174,7 +10174,8 @@ int card_madness_effect(int player, int card, event_t event){
 
 int madness(int player, int card, event_t event, int colorless, int black, int blue, int green, int red, int white){
 	if( event == EVENT_CAN_PAY_MADNESS_COST ){
-		int cless = MAX(0, get_updated_casting_cost(player, card, -1, EVENT_CAN_CAST, 0) + colorless >=0 ? colorless : 0);
+		// A negative generic cost denotes X, not the card's printed generic price.
+		int cless = get_updated_casting_cost(player, card, -1, EVENT_CAN_CAST, MAX(colorless, 0));
 		if( has_mana_multi(player, cless, black, blue, green, red, white) ){
 			if( is_what(player, card, TYPE_CREATURE | TYPE_ARTIFACT | TYPE_LAND) ){
 				return 1;
@@ -10187,17 +10188,17 @@ int madness(int player, int card, event_t event, int colorless, int black, int b
 	}
 
 	if( event == EVENT_PAY_MADNESS_COST ){
-		int penalty = get_updated_casting_cost(player, card, -1, EVENT_CAN_CAST, colorless) - MAX(colorless, 0);
-		int cless = penalty <= 0 ? colorless : colorless < 0 ? penalty : colorless + penalty;
+		int fixed_cost = get_updated_casting_cost(player, card, -1, EVENT_CAN_CAST, MAX(colorless, 0));
+		int cless = colorless < 0 && !fixed_cost ? colorless : fixed_cost;
 		charge_mana_multi(player, cless, black, blue, green, red, white);
-		if( spell_fizzled != 1 && colorless < 0 && penalty > 0 ){
+		if( spell_fizzled != 1 && colorless < 0 && fixed_cost > 0 ){
 			charge_mana(player, COLOR_ANY, colorless);
 		}
 		if( spell_fizzled != 1 ){
 			if( colorless == -1 ){
 				set_x_for_x_spells(player, card, event, x_value);
 			}
-			set_special_flags(player, card, SF3_MADNESS_COST_PAID);
+			set_special_flags3(player, card, SF3_MADNESS_COST_PAID);
 			return 1;
 		}
 	}

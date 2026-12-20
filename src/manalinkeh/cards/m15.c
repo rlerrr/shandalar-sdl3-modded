@@ -742,7 +742,7 @@ int card_return_to_the_ranks(int player, int card, event_t event){
 
 		for(i=0; i<sc; i++){
 			instance->targets[i].player = selected[i];
-			instance->targets[i].card = get_grave(player)[selected[i]];
+			instance->targets[i].card = graveyard_source[player][selected[i]];
 		}
 		instance->info_slot = sc;
 	}
@@ -750,12 +750,10 @@ int card_return_to_the_ranks(int player, int card, event_t event){
 	if (event == EVENT_RESOLVE_SPELL){
 		card_instance_t* instance = get_card_instance(player, card);
 		int num_chosen = instance->info_slot;
-		if (num_chosen == 0)
-			return 0;
 
 		int i;
 		for (i = 0; i < num_chosen; ++i){
-			int selected = validate_target_from_grave(player, card, player, i);
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if (selected != -1){
 				reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
 			}

@@ -2606,9 +2606,12 @@ int card_inverter_of_truth(int player, int card, event_t event){
 
 	if( event == EVENT_ETB_ABILITY ){
 		int *deck = deck_ptr[player];
+		// Face-down cards must stay out of the public exile zone.
 		while( deck[0] != -1 ){
-				rfg_top_card_of_deck(player);
+			exiledby_remember(player, card, player, deck[0], NULL, NULL);
+			remove_card_from_deck(player, 0);
 		}
+		exiledby_detach(player, card);
 		const int *grave = get_grave(player);
 		int cd = 0;
 		int cg = count_graveyard(player)-1;

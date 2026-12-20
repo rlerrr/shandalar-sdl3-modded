@@ -2749,7 +2749,7 @@ int card_spawn_of_thraxes(int player, int card, event_t event)
 		}
 	}
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){
+	if( event == EVENT_ETB_ABILITY || (trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card)) ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);
 		td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;

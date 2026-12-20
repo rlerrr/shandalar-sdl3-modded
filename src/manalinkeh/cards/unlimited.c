@@ -1399,6 +1399,9 @@ int card_clone(int player, int card, event_t event)
    * You may have ~ enter the battlefield as a copy of any creature on the battlefield. */
   // Used externally
 
+  if (event == EVENT_CAN_CAST && get_id(player, card) == CARD_ID_STUNT_DOUBLE)
+    return 1;
+
   enters_the_battlefield_as_copy_of_any_creature(player, card, event);
 
   return 0;

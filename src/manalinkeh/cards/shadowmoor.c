@@ -6739,7 +6739,7 @@ int card_worldpurge(int player, int card, event_t event){
 	 * Return all permanents to their owners' hands. Each player chooses up to seven cards in his or her hand, then shuffles the rest
 	 * 		into his or her library. Empty all mana pools. */
 
-	if( ! IS_GS_EVENT(player, card, event) ){
+	if( ! IS_GS_EVENT(player, card, event) || event == EVENT_CAST_SPELL ){
 		return hybrid(player, card, event);
 	}
 

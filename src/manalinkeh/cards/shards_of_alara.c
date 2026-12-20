@@ -3772,7 +3772,7 @@ static int realm_razer_legacy(int player, int card, event_t event){
 		spell_fizzled = 1;
 	}
 
-	leaves_play(instance->targets[0].player, instance->targets[0].card, event, 1, 0);
+	other_leaves_play(player, card, instance->targets[0].player, instance->targets[0].card, event, 0, 0);
 
 	if( event == EVENT_LEAVES_PLAY_ABILITY ){
 		int lands[2][500];
@@ -3798,7 +3798,7 @@ static int realm_razer_legacy(int player, int card, event_t event){
 									break;
 								}
 							}
-							kill_card(player, card, KILL_EXILE);
+							kill_card(p, c, KILL_EXILE);
 						}
 					}
 				}
@@ -3808,6 +3808,7 @@ static int realm_razer_legacy(int player, int card, event_t event){
 			int c;
 			for(c=0; c<lc[p]; c++){
 				int card_added = add_card_to_hand(p, lands[p][c]);
+				add_state(p, card_added, STATE_TAPPED);
 				put_into_play(p, card_added);
 			}
 		}
@@ -3861,7 +3862,7 @@ int card_realm_razer(int player, int card, event_t event){
 											instance->targets[k].player = owner;
 											instance->targets[k].card = iid;
 											found = 1;
-											continue;
+											break;
 										}
 									}
 									if( ! found ){
@@ -3878,8 +3879,8 @@ int card_realm_razer(int player, int card, event_t event){
 										iid = get_internal_card_id_from_csv_id(csvids[1]);
 									}
 							}
-							kill_card(i, count, KILL_EXILE);
 						}
+						kill_card(i, count, KILL_EXILE);
 					}
 					count--;
 			}

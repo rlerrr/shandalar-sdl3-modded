@@ -4039,11 +4039,11 @@ int card_sudden_reclamation(int player, int card, event_t event){
 		test_definition_t test;
 		if( count_graveyard_by_type(player, TYPE_CREATURE) ){
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
 		}
 		if( count_graveyard_by_type(player, TYPE_LAND) ){
 			new_default_test_definition(&test, TYPE_LAND, "Select a land card.");
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &test);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

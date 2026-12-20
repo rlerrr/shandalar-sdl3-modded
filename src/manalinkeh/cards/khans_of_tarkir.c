@@ -1650,8 +1650,9 @@ int card_empty_the_pits(int player, int card, event_t event){
 				new_default_test_definition(&this_test, TYPE_ANY, "Select a card to exile for Delve.");
 				while( count_graveyard(player) > 1 ){
 						if( select_multiple_cards_from_graveyard(player, player, 0, AI_MIN_VALUE, &this_test, 2, &instance->targets[0]) ){
-							rfg_card_from_grave(player, validate_target_from_grave(player, card, player, 1));
+							// The selector stores the highest graveyard index first.
 							rfg_card_from_grave(player, validate_target_from_grave(player, card, player, 0));
+							rfg_card_from_grave(player, validate_target_from_grave(player, card, player, 1));
 							instance->info_slot += 2;
 							x_value += 2;
 						}
@@ -1665,8 +1666,21 @@ int card_empty_the_pits(int player, int card, event_t event){
 				instance->info_slot -= cmc_mod;
 				x_value -= cmc_mod;
 			}
-			if( instance->info_slot == 1 ){
-				spell_fizzled = 1;
+			// An odd mana payment needs one more exiled card to complete XX.
+			if( instance->info_slot & 1 ){
+				int pos = count_graveyard(player) - 1;
+				if( pos > 0 ){
+					test_definition_t test;
+					new_default_test_definition(&test, TYPE_ANY, "Select a card to exile for Delve.");
+					pos = new_select_a_card(player, player, TUTOR_FROM_GRAVE, 0, AI_MIN_VALUE, -1, &test);
+				}
+				if( pos < 0 ){
+					spell_fizzled = 1;
+				} else {
+					rfg_card_from_grave(player, pos);
+					++instance->info_slot;
+					++x_value;
+				}
 			}
 		}
 	}

@@ -6441,33 +6441,6 @@ int card_burning_tree_emissary(int player, int card, event_t event){
 	return 0;
 }
 
-static int coerced_confession_legacy(int player, int card, event_t event){
-	enable_xtrigger_flags |= ENABLE_XTRIGGER_MILLED;
-	if( xtrigger_condition() == XTRIGGER_MILLED && affect_me(player, card) && reason_for_trigger_controller == player ){
-		card_instance_t *instance = get_card_instance(player, card);
-		if( trigger_cause_controller == instance->targets[0].player ){
-			if (event == EVENT_TRIGGER)
-				event_result |= RESOLVE_TRIGGER_MANDATORY;
-
-			if (event == EVENT_RESOLVE_TRIGGER){
-				int zombo = 0;
-				int i;
-				for (i = 0; i< num_cards_milled; i++){
-					if( cards_milled[i].source != -1 && is_what(-1,  cards_milled[i].internal_card_id, TYPE_CREATURE) ){
-						zombo++;
-					}
-				}
-				if( zombo ){
-					draw_cards(player, zombo);
-				}
-				kill_card(player, card, KILL_EXILE);
-			}
-		}
-	}
-	return 0;
-}
-
-
 int card_coerced_confession(int player, int card, event_t event){
 	/*
 	Coerced Confession |4|{U/B}
@@ -6503,9 +6476,7 @@ int card_coerced_confession(int player, int card, event_t event){
 
 	if(event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
-			int legacy = create_legacy_effect(player, card, &coerced_confession_legacy);
-			get_card_instance(player, legacy)->targets[0].player = instance->targets[0].player;
-			mill(instance->targets[0].player, 4);
+			special_mill(player, card, CARD_ID_COERCED_CONFESSION, instance->targets[0].player, 4);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

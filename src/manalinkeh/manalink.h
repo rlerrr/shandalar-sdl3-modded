@@ -1209,6 +1209,7 @@ int is_unblocked(int player, int card);	// Returns 1 if {player,card} is attacki
 int count_blockers(int player, int event);	// Returns the number of creatures player controls that are blocking anything.
 int blocking(int player, int card, event_t event);	// Returns nonzero if {player,card} is blocking anything.
 int count_creatures_this_is_blocking(int player, int card);	// Returns count of creatures being blocked by (player, card), dealing properly with both banding and multiblocker creatures.
+void unblock_if_sole_blocker(int player, int card);
 int count_my_blockers(int player, int card);	// Returns number of creatures {player,card} is blocked by, dealing properly with banding.
 int is_blocking(int blocking_card, int attack_card);	// Preconditions: attack_card is controlled by current_turn; blocking_card is controlled by 1-current_turn; in_play(current_turn, attack_card)
 int is_blocking_or_blocked_by(int player1, int card1, int player2, int card2);	// player1/card1 and player2/card2 are interchangeable.

@@ -1186,6 +1186,8 @@ resolve_combat_if_needed:
   // A declared block persists even if a trigger removes the blocker.
   mark_blocked_attackers(player);
   C_dispatch_event_raw(EVENT_DECLARE_BLOCKERS);
+  // Mandatory blockers may have been assigned during the event.
+  mark_blocked_attackers(player);
   if (((((0 < g_attacking_creature_count) ||
          (((player == g_active_player) || ((g_duel_network_flags & 2) != 0)) &&
           (human_has_phase_stop(PHASE_AFTER_BLOCKING) != 0))) &&

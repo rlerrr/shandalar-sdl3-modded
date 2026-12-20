@@ -2987,12 +2987,11 @@ int card_corrosive_gale(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		// The casting engine already charged X. Paying the Phyrexian symbol can overwrite x_value.
+		int paid_x = x_value;
 		phyrexian_casting_costs(player, card, event, MANACOST_G(1), 0);
-		if( ! played_for_free(player, card) && ! is_token(player, card) && spell_fizzled != 1 ){
-			charge_mana(player, COLOR_COLORLESS, -1);
-			if( spell_fizzled != 1 ){
-				set_x_for_x_spells(player, card, event, x_value);
-			}
+		if( !played_for_free(player, card) && !is_token(player, card) && spell_fizzled != 1 ){
+			set_x_for_x_spells(player, card, event, paid_x);
 		}
 	}
 
@@ -3966,20 +3965,29 @@ int card_lifes_finale(int player, int card, event_t event){
 	Destroy all creatures, then search target opponent's library for up to three creature cards and put them into his or her graveyard.
 	Then that player shuffles his or her library. */
 
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.zone = TARGET_ZONE_PLAYERS;
 	if( event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature card.");
 		new_manipulate_all(player, card, 2, &test, ACT_KILL_DESTROY);
 
+		test.no_shuffle = 1;
 		int i;
 		for(i=0; i<3; i++){
 			if( new_global_tutor(player, 1-player, TUTOR_FROM_DECK, TUTOR_GRAVE, 0, AI_MAX_VALUE, &test) <= -1 ){
 				break;
 			}
 		}
+		shuffle(1-player);
 		kill_card(player, card, KILL_DESTROY);
 	}
-	return basic_spell(player, card, event);
+	return generic_spell(player, card, event, GS_CAN_ONLY_TARGET_OPPONENT, &td, NULL, 1, NULL);
 }
 
 int card_marrow_shards(int player, int card, event_t event){

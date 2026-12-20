@@ -980,6 +980,7 @@ int card_hungering_hydra(int player, int card, event_t event){
 		}
 
 		if( block_count > 1 ){
+			remove_state(player, card, STATE_ISBLOCKED);
 			count = 0;
 			while(count < active_cards_count[1-player]){
 				if(in_play(1-player, count) ){

@@ -1181,7 +1181,7 @@ int card_gemini_engine(int player, int card, event_t event){
 		default_token_definition(player, card, CARD_ID_TWIN, &token);
 		token.pow = get_power(player, card);
 		token.tou = get_toughness(player, card);
-		token.action = TOKEN_ACTION_ATTACKING;
+		token.action = TOKEN_ACTION_ATTACKING_UNTAPPED;
 		token.legacy = 1;
 		token.special_code_for_legacy = sacrifice_at_end_of_combat;
 		generate_token(&token);

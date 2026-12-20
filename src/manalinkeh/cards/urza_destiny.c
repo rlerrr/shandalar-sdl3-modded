@@ -2031,7 +2031,7 @@ int card_thieving_magpie(int player, int card, event_t event){
 	Flying (This creature can't be blocked except by creatures with flying or reach.)
 	Whenever ~ deals damage to an opponent, draw a card.
 	*/
-	int result = damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_OPPONENT);
+	int result = damage_dealt_by_me(player, card, event, get_id(player, card) == CARD_ID_SCROLL_THIEF ? DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_PLAYER : DDBM_MUST_DAMAGE_OPPONENT);
 	if( result ){
 		draw_cards(player, result);
 	}

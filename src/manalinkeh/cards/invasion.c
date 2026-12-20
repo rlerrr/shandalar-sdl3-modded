@@ -2274,7 +2274,7 @@ int card_kangee_aerie_keeper(int player, int card, event_t event)
 	if ((event == EVENT_POWER || event == EVENT_TOUGHNESS) && ! is_humiliated(player, card, AL_STATIC) &&
 		(counters = count_counters(player, card, COUNTER_FEATHER)))
 	{
-		boost_subtype(player, card, event, SUBTYPE_BIRD, counters,counters, 0,0, BCT_CONTROLLER_ONLY);
+		boost_subtype(player, card, event, SUBTYPE_BIRD, counters,counters, 0,0, 0);
 	}
 
 	return 0;

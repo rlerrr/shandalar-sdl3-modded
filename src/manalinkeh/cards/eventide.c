@@ -3111,7 +3111,7 @@ int card_phyrric_revival(int player, int card, event_t event){
 	Sorcery
 	Each player returns each creature card from his or her graveyard to the battlefield with an additional -1/-1 counter on it. */
 
-	if( event == EVENT_CAN_CAST || (event == EVENT_CAST_SPELL && affect_me(player, card)) ){
+	if( event == EVENT_CAN_CAST ){
 		return basic_spell(player, card, event);
 	}
 
@@ -3607,21 +3607,21 @@ int card_scourge_of_the_nobilis(int player, int card, event_t event){
 
 		if( event == EVENT_ABILITIES && affect_me(p, c) ){
 			if( clr & get_sleighted_color_test(player, card, COLOR_TEST_WHITE) ){
-				lifelink(player, card, event);
+				lifelink(p, c, event);
 			}
 		}
 		if( IS_GAA_EVENT(event) ){
 			if( event == EVENT_CAN_ACTIVATE && (clr & get_sleighted_color_test(player, card, COLOR_TEST_RED)) ){
-				int c1 = get_cost_mod_for_activated_abilities(player, card, MANACOST_R(1));
-				if( has_mana_hybrid(player, 1, COLOR_RED, COLOR_WHITE, c1) ){
+				int c1 = get_cost_mod_for_activated_abilities(p, c, MANACOST_R(1));
+				if( has_mana_hybrid(p, 1, COLOR_RED, COLOR_WHITE, c1) ){
 					return granted_generic_activated_ability(player, card, p, c, event, GAA_DO_NOT_RECALCULATE_ACTIVATION_COST, MANACOST0,
 															0, NULL, NULL);
 				}
 			}
 
 			if(event == EVENT_ACTIVATE ){
-				int c1 = get_cost_mod_for_activated_abilities(player, card, MANACOST_R(1));
-				if( charge_mana_hybrid(player, card, 1, COLOR_RED, COLOR_WHITE, c1) ){
+				int c1 = get_cost_mod_for_activated_abilities(p, c, MANACOST_R(1));
+				if( charge_mana_hybrid(p, c, 1, COLOR_RED, COLOR_WHITE, c1) ){
 					return granted_generic_activated_ability(player, card, p, c, event, GAA_DO_NOT_RECALCULATE_ACTIVATION_COST, MANACOST0,
 															0, NULL, NULL);
 				}

@@ -406,9 +406,8 @@ ARCANE(card_death_denied)
 	Return X target creature cards from your graveyard to your hand. */
 
 	if (event == EVENT_CAN_CAST){
-		test_definition_t test;
-		default_test_definition(&test, TYPE_CREATURE);
-		return generic_spell(player, card, event, GS_X_SPELL | GS_GRAVE_RECYCLER, NULL, NULL, 1, &test);
+		// X can be zero even without legal graveyard targets.
+		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
   if (event == EVENT_CAST_SPELL && affect_me(player, card))
@@ -458,7 +457,11 @@ ARCANE(card_death_denied)
 		  card_instance_t* legacy = get_card_instance(player, leg);
 		  legacy->token_status |= STATUS_INVISIBLE_FX;
 		  ASSERT(sizeof(legacy->targets) == sizeof(targets));
-		  memcpy(legacy->targets, targets, sizeof(targets));
+		  // A response may remove a different card and shift all later indices.
+		  for (int i = 0; i < num_chosen; ++i){
+			legacy->targets[i].player = targets[i].player;
+			legacy->targets[i].card = graveyard_source[player][targets[i].player];
+		  }
 		}
 	}
 
@@ -477,7 +480,7 @@ ARCANE(card_death_denied)
 	  int i;
 	  for (i = 0; i < num_chosen; ++i)
 		{
-		  int selected = validate_target_from_grave(orig_player, leg, player, i);
+		  int selected = validate_target_from_grave_source(orig_player, leg, player, i);
 		  if (selected != -1)
 			from_grave_to_hand(player, selected, TUTOR_HAND);
 		}

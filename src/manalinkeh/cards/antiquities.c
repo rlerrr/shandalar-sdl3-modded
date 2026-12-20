@@ -2561,7 +2561,7 @@ int card_tetravus(int player, int card, event_t event){
 					while( count < active_cards_count[i] ){
 							if( in_play(i, count) && get_id(i, count) == CARD_ID_TETRAVITE ){
 								if( get_special_infos(player, card) == get_special_infos(i, count) ){
-									kill_card(i, count, KILL_SACRIFICE);
+									kill_card(i, count, KILL_EXILE);
 									add_1_1_counter(player, card, player, card);
 								}
 							}
@@ -2580,7 +2580,7 @@ int card_tetravus(int player, int card, event_t event){
 
 				while( can_target(&td) ){
 						if( pick_target(&td, "TETRAVITE") ){
-							kill_card(instance->targets[0].player,instance->targets[0].card, KILL_SACRIFICE);
+							kill_card(instance->targets[0].player,instance->targets[0].card, KILL_EXILE);
 							add_1_1_counter(player, card, player, card);
 							tetravites--;
 						}

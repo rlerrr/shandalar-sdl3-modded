@@ -5288,7 +5288,7 @@ int card_tombstone_stairwell(int player, int card, event_t event)
 	  int p, c;
 	  for (p = 0; p <= 1; ++p)
 		for (c = 0; c < active_cards_count[p]; ++c)
-		  if ((inst = in_play(p, c)) && cards_data[inst->internal_card_id].id == CARD_ID_ZOMBIE
+		  if ((inst = in_play(p, c)) && cards_data[inst->internal_card_id].id == CARD_ID_TOMBSPAWN
 			  && get_special_infos(p, c) == 67 && inst->damage_source_player == player && inst->damage_source_card == card)
 			kill_card(p, c, KILL_BURY);
 	}
@@ -5307,7 +5307,7 @@ int card_tombstone_stairwell(int player, int card, event_t event)
 		{
 		  int dead = count_graveyard_by_type(p, TYPE_CREATURE);
 		  token_generation_t token;
-		  default_token_definition(player, card, CARD_ID_ZOMBIE, &token);
+		  default_token_definition(player, card, CARD_ID_TOMBSPAWN, &token);
 		  token.t_player = p;
 		  token.qty = dead;
 		  token.action = TOKEN_ACTION_DONT_COPY_TOKEN_SOURCE;

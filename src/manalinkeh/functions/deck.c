@@ -2246,6 +2246,15 @@ void special_mill(int player, int card, int source_csvid, int orig_t_player, int
 
 			play_sound_effect(WAV_DISCARD);	// Same as exe Millstone and other exe milling effects do, though I'd prefer it was different from the discard sound
 
+			if (source_csvid == CARD_ID_COERCED_CONFESSION)
+			{
+				int creatures = 0;
+				for (int j = 0; j < local_num_cards_milled; ++j)
+					if (is_what(-1, local_milled[j].internal_card_id, TYPE_CREATURE))
+						++creatures;
+				draw_cards(player, creatures);
+			}
+
 			if (source_csvid == CARD_ID_JACES_MINDSEEKER)	// Part of resolution, so happens before normal mill triggers
 			{
 				int iids[local_num_cards_milled], indices[local_num_cards_milled], num = 0;

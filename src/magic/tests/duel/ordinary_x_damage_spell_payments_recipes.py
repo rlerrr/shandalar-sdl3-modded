@@ -17,7 +17,7 @@ GAPS={c:[
  'X0/short/color restrictions, caps, ordinary/offturn timing, target movement, partial division, prevention, counter and replay wait positive-control calibration. Fourteen other source-qualified members each still require their own independent positive control.',
  'Threshold artifacts/Lizard atX4/X8, Phyrexian life branch, Ghitu offturn surcharge, damage-cap limits and complete legal any-target types remain explicit matrix obligations. Fireball84 stays held for its unsupported bespoke native chooser.'
  ] for c in CONTROLS}
-GAPS[GALE]=GAPS[GALE]+['Corrosive Gale X2 supplies a separately tracked2-generic buffer, answers actual base-X then green/zero-life then callback-X with the same declaredX2, and retains correct printed2G fee/residual2 expectation. A duplicate native charge is not accepted as Oracle.']
+GAPS[GALE]=GAPS[GALE]+['The X2 fixture supplies two extra generic mana and checks that they remain after paying X and the Phyrexian symbol.']
 @lru_cache(maxsize=1)
 def profiles():return json.loads(PROFILE.read_bytes())
 def parameters(o,c):
@@ -62,7 +62,6 @@ class Board(Ledger):
   self.emit('choose_x',player=0,value=p['logical_x'])
   if c==GALE:
    self.emit('choose_number',player=0,value=0)
-   self.emit('choose_x',player=0,value=p['logical_x'])
   if c==FURY:
    self.emit('choose_target',ref='target',player=0)
    for _ in range(2):self.emit('choose_player',player=0,value=1)
@@ -306,7 +305,7 @@ class RiderBoard(_CalibratedBoard):
   if c==GALE:pool[0]+=2
   self.fund(0,pool);self.emit('choose_x',player=0,value=x)
   if c==GHITU:self.emit('choose_dialog',player=0,value=1)
-  if c==GALE:self.emit('choose_number',player=0,value=1);self.emit('choose_x',player=0,value=x)
+  if c==GALE:self.emit('choose_number',player=0,value=1)
   if c in (DRAIN,DISINTEGRATE,BURN):self.emit('choose_target','target',player=0)
   elif c in (GHITU,ELECTRO):self.emit('choose_player',player=0,value=1)
   elif c==FURY:
@@ -526,7 +525,7 @@ class ZeroMatrixBoard(_CalibratedBoard):
    self.emit('begin_attackers');self.emit('attack','target',value=1);self.tapped['target']=1;self.emit('finish_attackers');self.emit('begin_blockers');self.emit('block','blocker','target',value=1);self.emit('advance_combat');self.emit('require_card','target',prop='attacking',value=1)
   o=self.oracle[self.name];fee=cost_from_oracle(dict(o,mana_cost=o['mana_cost'].replace('{X}','{0}').replace('{G/P}','{G}')))
   self.fund(0,fee);self.emit('choose_x',player=0,value=0)
-  if c==GALE:self.emit('choose_number',player=0,value=0);self.emit('choose_x',player=0,value=0)
+  if c==GALE:self.emit('choose_number',player=0,value=0)
   conditional=c in (BRIGHT,DRAIN,GHITU,LAVALANCHE,ZENITH,RAVAGING,BURN,INFERNO)
   if conditional:
    ref='walker' if c==LAVALANCHE else 'target'
@@ -685,7 +684,7 @@ class PreventionMatrixBoard(_CalibratedBoard):
   if c==GALE:pool[0]+=2
   self.fund(0,pool)
   if c!=THUNDER:self.emit('choose_x',player=0,value=x)
-  if c==GALE:self.emit('choose_number',player=0,value=0);self.emit('choose_x',player=0,value=x)
+  if c==GALE:self.emit('choose_number',player=0,value=0)
   if c in (BRIGHT,CLAWS,DRAIN,DISINTEGRATE,GHITU,ZENITH,RAVAGING):self.emit('choose_target','target',player=0)
   elif c==LAVALANCHE:self.emit('choose_target','foreign_walker',player=0)
   elif c in (THUNDER,METEOR):

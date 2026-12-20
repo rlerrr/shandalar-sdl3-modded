@@ -3777,6 +3777,7 @@ int card_imprison(int player, int card, event_t event){
 
 		if( event == EVENT_DECLARE_BLOCKERS && blocking(p, c, event) ){
 			if( imprison_ability(player, card) ){
+				unblock_if_sole_blocker(p, c);
 				get_card_instance(p, c)->blocking = 0xff;
 				remove_state(p, c, STATE_BLOCKING);
 				remove_state(p, c, STATE_UNKNOWN8000);

@@ -941,10 +941,7 @@ int card_taigam_sidisis_hand(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 
-	int rval = generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_B(1), 0, &td, "TARGET_CREATURE");
-
-	if (event == EVENT_CAN_ACTIVATE && rval && (count_graveyard(player)<1))
-		return 0;
+	int rval = generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_UNTAPPED, MANACOST_B(1), 0, &td, "TARGET_CREATURE");
 
   if (event == EVENT_ACTIVATE && cancel != 1){
 	  test_definition_t test;
@@ -952,14 +949,11 @@ int card_taigam_sidisis_hand(int player, int card, event_t event){
 
 	  int exiled = 0;
 	  while (new_global_tutor(player, player, TUTOR_FROM_GRAVE_NOTARGET, TUTOR_RFG,
-							  (IS_AI(player) && exiled == 0) ? 1 : 0,	// prevent AI from cancelling
+							  0,
 							  AI_MIN_VALUE, &test) > -1)
 		++exiled;
 
-	  if (exiled == 0)
-		  cancel = 1;
-	  else
-		  get_card_instance(player, card)->info_slot = exiled;
+	  get_card_instance(player, card)->info_slot = exiled;
 	}
 
 	if (event == EVENT_RESOLVE_ACTIVATION){

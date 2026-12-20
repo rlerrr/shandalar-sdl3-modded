@@ -5342,6 +5342,17 @@ int card_mulch(int player, int card, event_t event){
 	return 0;
 }
 
+static void murder_of_crows_loot(int player, int card, int amount){
+	while( amount-- > 0 ){
+		int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
+							"Draw & discard", 1, count_deck(player) > 20 ? 10 : 1,
+							"Decline", 1, 1);
+		if( choice == 1 && draw_a_card(player) >= 0 ){
+			discard(player, 0, player);
+		}
+	}
+}
+
 static int murder_of_crows_legacy(int player, int card, event_t event){
 
 	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) ){
@@ -5385,19 +5396,7 @@ static int murder_of_crows_legacy(int player, int card, event_t event){
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
-		int amount = BYTE0(result);
-		while( amount ){
-				int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
-									"Draw & discard", 1, count_deck(player) > 20 ? 10 : 1,
-									"Decline", 1);
-				if( choice == 1 ){
-					draw_cards(player, 1);
-					discard(player, 0, player);
-				}
-				else{
-					break;
-				}
-		}
+		murder_of_crows_loot(player, card, BYTE0(result));
 		kill_card(player, card, KILL_EXILE);
 	}
 
@@ -5451,20 +5450,7 @@ int card_murder_of_crows(int player, int card, event_t event ){
 	if(	get_card_instance(player, card)->kill_code <= 0 ){
 		int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 		if( result ){
-			int amount = BYTE0(result);
-			while( amount ){
-					int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE, DLG_NO_CANCEL,
-										"Draw & discard", 1, count_deck(player) > 20 ? 10 : 1,
-										"Decline", 1);
-					if( choice == 1 ){
-						draw_cards(player, 1);
-						discard(player, 0, player);
-					}
-					else{
-						break;
-					}
-			}
-			kill_card(player, card, KILL_EXILE);
+			murder_of_crows_loot(player, card, BYTE0(result));
 		}
 	}
 

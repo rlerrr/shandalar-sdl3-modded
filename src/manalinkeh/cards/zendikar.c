@@ -1979,7 +1979,7 @@ int card_blood_tribute(int player, int card, event_t event)
 	if (event == EVENT_RESOLVE_SPELL)
 	{
 		if( valid_target(&td) ){
-			int life_lost = lose_life(1-player, life[1-player] / 2);
+			int life_lost = lose_life(1-player, (life[1-player] + 1) / 2);
 			if (kicked(player, card))
 				gain_life(player, life_lost);
 		}

@@ -175,40 +175,16 @@ int new_creature_with_targeted_bestow(int player, int card, event_t event, targe
 	   get_abilities(player, card, EVENT_ABILITIES, -1);
 	}
 
-	if( event == EVENT_CHANGE_TYPE && affect_me(player, card) && instance->info_slot == 66 ){
-		int change_to, iid = instance->internal_card_id;
-
-		type_t cur_typ = cards_data[iid].type;
-		type_t new_typ = cur_typ;
-		new_typ &= ~TYPE_CREATURE;
-
-		if (cur_typ == new_typ )
-			return 0;
-
-		if (iid == instance->targets[13].player && cards_data[instance->dummy3].type == new_typ)
-			change_to = instance->dummy3;
-		else{
-			change_to = create_a_card_type(iid);
-			if (change_to == -1)
-				return 0;
-
-			card_data_t* cd = &cards_data[change_to];
-			card_ptr_t* cp = cards_ptr[cd->id];
-
-			cd->type = new_typ;
-			cp->subtype1 = SUBTYPE_AURA;
-
-			instance->targets[13].player = iid;
-			instance->dummy3 = change_to;
-			instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
-		}
-
-		event_result = change_to;
+	// Bestow changes this object only. Keep its original iid for detachment.
+	if( event == EVENT_CHANGE_TYPE && affect_me(player, card) && instance->damage_target_card >= 0 && instance->targets[13].player >= 0 ){
+		event_result = instance->targets[13].player;
+		add_a_subtype(player, card, SUBTYPE_AURA);
+		return 0;
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		instance->targets[13].player = get_id(player, card);
-		instance->targets[13].card = get_id(player, card);
+		instance->targets[13].player = -1;
+		instance->targets[13].card = instance->internal_card_id;
 		int result = 0;
 		if( instance->info_slot == 1 ){
 			result = pay_bestow(player, card, event, colorless, black, blue, green, red, white);
@@ -223,27 +199,17 @@ int new_creature_with_targeted_bestow(int player, int card, event_t event, targe
 				if( pick_target(td, "TARGET_CREATURE") ){
 					instance->number_of_targets = 1;
 					instance->info_slot = 66;
-					int change_to, iid = instance->internal_card_id;
-					cards_data[instance->internal_card_id].rarity = cards_ptr[get_id(player, card)]->subtype2;
-
-					type_t cur_typ = cards_data[iid].type;
-					type_t new_typ = cur_typ;
-					new_typ &= ~TYPE_CREATURE;
-					change_to = create_a_card_type(iid);
-					if (change_to == -1)
+					int change_to = create_a_card_type(instance->internal_card_id);
+					if (change_to == -1){
+						spell_fizzled = 1;
 						return 0;
-
-					card_data_t* cd = &cards_data[change_to];
-				//	card_ptr_t* cp = cards_ptr[cd->id];
-
-					cd->type = new_typ;
-				//	cp->subtype2 = cp->subtype1;
-				//	cp->subtype1 = SUBTYPE_AURA;
-					instance->dummy3 = instance->targets[13].player = change_to;
+					}
+					cards_data[change_to].type &= ~TYPE_CREATURE;
+					instance->targets[13].player = change_to;
 					instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
 					instance->backup_internal_card_id = instance->internal_card_id = change_to;	// Since it won't get EVENT_CHANGE_TYPE events while on the stack
 
-					add_a_subtype_permanently(player, card, player, card, SUBTYPE_AURA_CREATURE);
+					add_a_subtype(player, card, SUBTYPE_AURA);
 				}
 		}
 	}
@@ -251,6 +217,7 @@ int new_creature_with_targeted_bestow(int player, int card, event_t event, targe
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( instance->number_of_targets > 0 ){
 			if( valid_target(td) ){
+				instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
 				instance->damage_target_player = instance->targets[0].player;
 				instance->damage_target_card = instance->targets[0].card;
 			} else {
@@ -263,16 +230,12 @@ int new_creature_with_targeted_bestow(int player, int card, event_t event, targe
 	if ( (event == EVENT_POWER || event == EVENT_TOUGHNESS || event == EVENT_ABILITIES || trigger_condition == TRIGGER_LEAVE_PLAY) && in_play(player, card) && instance->damage_target_player > -1 ){
 		modify_pt_and_abilities(instance->damage_target_player, instance->damage_target_card, event, pow, tou, key);
 		special_abilities(instance->damage_target_player, instance->damage_target_card, event, s_key, player, card);
-		other_leaves_play(player, card, instance->damage_target_player, instance->damage_target_card, event, 0, 0);
-		if( event == EVENT_LEAVES_PLAY_ABILITY && instance->info_slot == 66 ){
-			instance->info_slot = 2;
+		// Bestow ends immediately when the host leaves, before ordinary Aura cleanup.
+		if( trigger_condition == TRIGGER_LEAVE_PLAY && event == EVENT_TRIGGER && affect_me(player, card)
+			&& trigger_cause_controller == instance->damage_target_player && trigger_cause == instance->damage_target_card ){
 			instance->damage_target_player = instance->damage_target_card = -1;
-		//	if( cards_ptr[get_id(player, card)]->subtype2 )
-		//		cards_ptr[get_id(player, card)]->subtype1 = cards_ptr[get_id(player, card)]->subtype2;
-		//	if( cards_data[instance->internal_card_id].rarity )
-		//		cards_ptr[get_id(player, card)]->subtype1 = cards_data[instance->internal_card_id].rarity;
-			if( instance->targets[13].card != -1 )
-				instance->backup_internal_card_id = instance->internal_card_id = instance->targets[13].card;
+			instance->backup_internal_card_id = instance->internal_card_id = instance->targets[13].card;
+			instance->regen_status |= KEYWORD_RECALC_CHANGE_TYPE;
 		}
 	}
 
@@ -5570,12 +5533,12 @@ int card_tymaret_the_murder_king(int player, int card, event_t event){
 	check_legend_rule(player, card, event);
 
 	if(event == EVENT_GRAVEYARD_ABILITY){
-		if( has_mana_multi( player, MANACOST_WB(1, 1)) && can_sacrifice_type_as_cost(player, 1, TYPE_CREATURE) ){
+		if( has_mana_multi( player, MANACOST_XB(1, 1)) && can_sacrifice_type_as_cost(player, 1, TYPE_CREATURE) ){
 			return GA_RETURN_TO_HAND;
 		}
 	}
 	if( event == EVENT_PAY_FLASHBACK_COSTS ){
-		charge_mana_multi( player, MANACOST_WB(1, 1) );
+		charge_mana_multi( player, MANACOST_XB(1, 1) );
 		if( spell_fizzled != 1 ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");

@@ -954,10 +954,10 @@ int card_dralnus_pet(int player, int card, event_t event){
 			new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card to discard.");
 			this_test.zone = TARGET_ZONE_HAND;
 
-			if( check_battlefield_for_special_card(player, card, player, 0, &this_test) && has_mana_multi(player, MANACOST_XU(2, 1)) ){
+			if( check_battlefield_for_special_card(player, card, player, 0, &this_test) && has_mana_multi(player, MANACOST_XB(2, 1)) ){
 				int choice = do_dialog(player, player, card, -1, -1, " Pay kicker\n Pass", 0);
 				if( choice == 0 ){
-					charge_mana_multi(player, MANACOST_XU(2, 1));
+					charge_mana_multi(player, MANACOST_XB(2, 1));
 					if( spell_fizzled != 1 ){
 						int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 1, AI_MAX_CMC, -1, &this_test);
 						get_card_instance(player, card)->info_slot = get_cmc(player, selected);
@@ -2853,7 +2853,7 @@ int card_stormscape_battlemage(int player, int card, event_t event){
 			td.illegal_color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK);
 			td.allow_cancel = 0;
 			if( can_target(&td) && new_pick_target(&td, get_sleighted_color_text(player, card, "Select target non%s creature", COLOR_BLACK), 0, GS_LITERAL_PROMPT) ){
-				kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+				kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
 			}
 			instance->number_of_targets = 0;
 		}

@@ -206,7 +206,7 @@ FOLLOWERS={713:('upkeep','main_denied','foe_upkeep','replay'),1759:('gain','decl
 MODES.update(FOLLOWERS)
 GAPS.update({
 16965:['Brick thresholds are established through three actual paid activations and independently measured by zero-mana secondary activation and life; no named brick observer exists.'],
-6331:['The current callback implements a draw-replacement payment rather than the printed prearmed activated shield. Correct funded empty-stack availability is asserted without forcing an unavailable activation.'],
+6331:['Checks funded activation availability on both turns and an unarmed draw.'],
 5468:['Opposing-land cast legality is tested with only the real opposing land available. Foreign-host execution has no generic actor/provider bridge and is not fabricated.'],
 16873:['Foreign granted availability follows the established provider query contract; foreign execution/payment remains untested because the activation driver fixes actor to provider owner.'],
 9664:['The production availability callback reports the land mana mode, so it cannot independently expose the one-green life-mode offer. Positive life payment is measured with two green floating and exact one-green residue; one-green and color-count controls preserve ordinary mana production.'],

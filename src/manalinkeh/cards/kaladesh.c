@@ -1371,7 +1371,7 @@ int card_insidious_will(int player, int card, event_t event){
 				}
 			}
 
-			int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_NO_STORAGE,
+			int choice = DIALOG(player, card, event, DLG_RANDOM,
 								"Counter", 1, priority_counter,
 								"Redirect", deflect_multi_targets(player, card, EVENT_CAN_CAST, NULL), priority_redirect,
 								"Copy", is_what(card_on_stack_controller, card_on_stack, TYPE_SPELL), priority_copy);
@@ -5278,7 +5278,7 @@ int card_wildest_dreams(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if(event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_X_SPELL | GS_GRAVE_RECYCLER, NULL, NULL, 1, &this_test);
+		return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -5304,13 +5304,13 @@ int card_wildest_dreams(int player, int card, event_t event){
 			}
 		}
 		int max_targets = instance->info_slot / 2;
-		select_multiple_cards_from_graveyard(player, player, 1, AI_MAX_VALUE, &this_test, max_targets, &instance->targets[0]);
+		select_multiple_cards_from_graveyard_source(player, player, 1, AI_MAX_VALUE, &this_test, max_targets, &instance->targets[0]);
 	}
 
 	if (event == EVENT_RESOLVE_SPELL){
 		int i, num_validated = 0;
 		for (i = 0; i < instance->info_slot / 2; ++i){
-			int selected = validate_target_from_grave(player, card, player, i);
+			int selected = validate_target_from_grave_source(player, card, player, i);
 			if (selected != -1){
 				from_grave_to_hand(player, selected, TUTOR_HAND);
 				++num_validated;

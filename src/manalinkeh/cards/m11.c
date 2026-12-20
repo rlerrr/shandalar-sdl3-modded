@@ -2483,7 +2483,7 @@ int card_natures_spiral(int player, int card, event_t event){
 	}
 
 	test_definition_t this_test;
-	new_default_test_definition(&this_test, TYPE_CREATURE, "Select a card to return to your hand.");
+	new_default_test_definition(&this_test, TYPE_PERMANENT, "Select a card to return to your hand.");
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int selected = validate_target_from_grave_source(player, card, player, 0);

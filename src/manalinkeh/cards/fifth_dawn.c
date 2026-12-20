@@ -2962,12 +2962,14 @@ int card_moriok_rigger(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
-		count_for_gfp_ability(player, card, event, player, TYPE_ARTIFACT, 0);
+		count_for_gfp_ability(player, card, event, ANYBODY, TYPE_ARTIFACT, 0);
 	}
 
 	if( resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player)) ){
-		add_1_1_counters(player, card, player, card, instance->targets[11].card);
+		// Each artifact creates its own optional trigger.
+		instance->targets[11].player = instance->targets[11].card - 1;
 		instance->targets[11].card = 0;
+		add_1_1_counter(player, card, player, card);
 	}
 
 	return 0;

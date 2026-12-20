@@ -745,7 +745,7 @@ int card_estrid_the_masked(int player, int card, event_t event){
 	check_legend_rule(player, card, event);
 
 	if( ! IS_GAA_EVENT(event) ){
-		return planeswalker(player, card, event, 4);
+		return planeswalker(player, card, event, 3);
 	}
 
 	card_instance_t *instance = get_card_instance(player, card);

@@ -1361,74 +1361,46 @@ int card_centaur_vinecrasher(int player, int card, event_t event){
 	return 0;
 }
 
-static const char* check_for_state_targetted(int who_chooses, int player, int card, int unused_source_player, int unused_source_card)
-{
-	if( ! check_state(player, card, STATE_TARGETTED) ){
-		return NULL;
+typedef struct {
+	token_generation_t token;
+	int opponents[151];
+	int beasts[151];
+	int created;
+} predation_t;
+
+static void record_predation_beast(token_generation_t* token, int beast, int number){
+	predation_t *group = (predation_t*)token;
+	// Extra tokens from doubling effects have no additional opponents.
+	if( group->created < token->qty ){
+		group->beasts[group->created++] = beast;
 	}
-	return "already targetted by another Beast";
-}
-
-static int ezuri_predation_effect(int player, int card, event_t event){
-
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me( player, card ) &&
-		reason_for_trigger_controller == affected_card_controller)
-	{
-		card_instance_t* instance = get_card_instance(player, card);
-		if( trigger_cause_controller == instance->targets[1].player && trigger_cause == instance->targets[1].card ){
-			if(event == EVENT_TRIGGER){
-				event_result |= RESOLVE_TRIGGER_MANDATORY;
-			}
-			else if(event == EVENT_RESOLVE_TRIGGER){
-					target_definition_t td;
-					default_target_definition(trigger_cause_controller, trigger_cause, &td, TYPE_CREATURE);
-					td.allowed_controller = 1-trigger_cause_controller;
-					td.allow_cancel = 0;
-					td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-					td.extra = target_predicate_extra(check_for_state_targetted);
-
-					if( can_target(&td) && new_pick_target(&td, "Select target creature controlled by your opponent.", 0, GS_LITERAL_PROMPT))
-					{
-						card_instance_t* beast = get_card_instance(trigger_cause_controller, trigger_cause);
-						add_state(beast->targets[0].player, beast->targets[0].card, STATE_TARGETTED);
-						fight(trigger_cause_controller, trigger_cause, beast->targets[0].player, beast->targets[0].card);
-						beast->number_of_targets = 0;
-
-					}
-					kill_card(player, card, KILL_EXILE);
-			}
-		}
-	}
-	return 0;
-}
-
-static void mark_ezuri_predation_token(token_generation_t* token, int beast, int number)
-{
-	int legacy = create_legacy_effect(token->s_player, token->s_card, &ezuri_predation_effect);
-	get_card_instance(token->s_player, legacy)->targets[1].player = token->t_player;
-	get_card_instance(token->s_player, legacy)->targets[1].card = beast;
 }
 
 int card_ezuris_predation(int player, int card, event_t event){
 	/* Ezuri's Predation	|5|G|G|G	0x200e3aa
 	 * Sorcery
-	 * For each creature your opponents control, put a 4/4 |Sgreen Beast creature token onto the battlefield.
+	 * For each creature your opponents control, put a 4/4 |Sgreen Phyrexian Beast creature token onto the battlefield.
 	 *	Each of those Beasts fights a different one of those creatures. */
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		token_generation_t token;
-		default_token_definition(player, card, CARD_ID_BEAST, &token);
-		token.pow = token.tou = 4;
-		token.color_forced = COLOR_TEST_GREEN;
-		token.qty = count_subtype(1-player, TYPE_CREATURE, -1);
-		token.special_code_on_generation = &mark_ezuri_predation_token;
-		generate_token(&token);
-
-		int c;
-		for(c=active_cards_count[1-player]-1; c>-1; c--){
-			if( in_play(1-player, c) && check_state(1-player, c, STATE_TARGETTED) ){
-				remove_state(1-player, c, STATE_TARGETTED);
+		// Take the opposing creature list before creating the tokens. Fighting doesn't target.
+		predation_t group = {0};
+		token_generation_t *token = &group.token;
+		default_token_definition(player, card, CARD_ID_BEAST, token);
+		token->pow = token->tou = 4;
+		token->color_forced = COLOR_TEST_GREEN;
+		token->action = TOKEN_ACTION_ADD_SUBTYPE;
+		token->action_argument = SUBTYPE_PHYREXIAN;
+		token->special_code_on_generation = &record_predation_beast;
+		token->qty = 0;
+		for( int c = 0; c < active_cards_count[1-player]; ++c ){
+			if( in_play(1-player, c) && is_what(1-player, c, TYPE_CREATURE) ){
+				group.opponents[token->qty++] = c;
 			}
+		}
+		generate_token(token);
+		for( int i = 0; i < group.created; ++i ){
+			fight(player, group.beasts[i], 1-player, group.opponents[i]);
 		}
 
 		kill_card(player, card, KILL_DESTROY);

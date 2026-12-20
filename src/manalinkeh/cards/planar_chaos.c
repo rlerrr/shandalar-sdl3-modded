@@ -1148,9 +1148,17 @@ int card_dichotomancy(int player, int card, event_t event){
 				if( in_play(instance->targets[0].player, count) && is_tapped(instance->targets[0].player, count) &&
 					! is_what(instance->targets[0].player, count, TYPE_LAND)
 				  ){
-					tutor_card_with_the_same_name(instance->targets[0].player, count, player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_PLAY, 0);
+					int id = get_card_name(instance->targets[0].player, count);
+					if( id != -1 ){
+						test_definition_t test;
+						new_default_test_definition(&test, TYPE_ANY, "Select a card with the same name.");
+						test.id = id == CARD_ID_SPLINTER_TOKEN ? CARD_ID_SPLINTER : id;
+						test.no_shuffle = 1;
+						new_global_tutor(player, instance->targets[0].player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_FIRST_FOUND, &test);
+					}
 				}
 			}
+			shuffle(instance->targets[0].player);
 		}
 
 		kill_card(player, card, KILL_DESTROY);

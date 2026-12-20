@@ -2533,7 +2533,9 @@ int card_guild_feud(int player, int card, event_t event){
 					this_test.create_minideck = amount;
 					this_test.no_shuffle = 1;
 					monster[p] = new_global_tutor(p, p, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
-					amount--;
+					if( monster[p] >= 0 ){
+						--amount;
+					}
 					if( amount ){
 						mill(p, amount);
 					}
@@ -4060,6 +4062,7 @@ int card_dramatic_rescue(int player, int card, event_t event){
 			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
 			gain_life(player, 2);
 		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
