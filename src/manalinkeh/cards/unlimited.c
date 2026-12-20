@@ -1578,7 +1578,8 @@ int card_creature_bond(int player, int card, event_t event){
 		int c = instance->damage_target_card;
 		if( event == EVENT_GRAVEYARD_FROM_PLAY && affect_me(p, c) && is_this_dying(p, c) && !check_for_death_trigger_removal(affected_card_controller, affected_card) ){
 			instance->targets[11].player = 66;
-			instance->targets[0].player = instance->damage_target_player;
+			instance->targets[0].player = p;
+			instance->targets[0].card = get_toughness(p, c);
 			instance->damage_target_player = instance->damage_target_card = -1;
 		}
 	}
@@ -1587,7 +1588,9 @@ int card_creature_bond(int player, int card, event_t event){
 		int amount = 1 + card_counts[player][CCOUNTS_TEYSA_KARLOV];
 		while(amount){
 			card_instance_t *instance = get_card_instance(player, card);
-			damage_player(instance->targets[0].player, 2, player, card);
+			if( instance->targets[0].card > 0 ){
+				damage_player(instance->targets[0].player, instance->targets[0].card, player, card);
+			}
 			amount--;
 		}
 		kill_card(player, card, KILL_STATE_BASED_ACTION);

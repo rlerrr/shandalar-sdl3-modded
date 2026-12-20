@@ -1143,7 +1143,10 @@ int card_cruel_ultimatum(int player, int card, event_t event){
 		if( valid_target(&td) ){
 			test_definition_t test;
 			new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
+			// An impossible sacrifice doesn't cancel the remaining instructions.
+			int saved_cancel = cancel;
 			new_sacrifice(player, card, instance->targets[0].player, SAC_CAUSED | SAC_NO_CANCEL, &test);
+			cancel = saved_cancel;
 			new_multidiscard(instance->targets[0].player, 3, 0, player);
 			lose_life(instance->targets[0].player, 5);
 

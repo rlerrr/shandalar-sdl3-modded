@@ -934,14 +934,12 @@ void tragic_arrogance_effect(int player, int card, int who_chooses){
 	base_target_definition(player, card, &td_unmarked_nonland, 0);
 	td_unmarked_nonland.extra = target_predicate_extra(target_is_unmarked_nonland);
 	td_unmarked_nonland.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-	td_unmarked_nonland.allowed_controller = td_unmarked_nonland.preferred_controller = 1-player;
 	td_unmarked_nonland.allow_cancel = 0;
 
 	target_definition_t td_marked_or_land;
 	base_target_definition(player, card, &td_marked_or_land, 0);
 	td_marked_or_land.extra = target_predicate_extra(target_is_marked_or_land);
 	td_marked_or_land.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-	td_marked_or_land.allowed_controller = td_marked_or_land.preferred_controller = player;
 	td_marked_or_land.allow_cancel = 0;
 
 	card_instance_t* inst = get_card_instance(player, card);
@@ -952,13 +950,15 @@ void tragic_arrogance_effect(int player, int card, int who_chooses){
 	{
 		td.allowed_controller = td.preferred_controller = p;
 		td.who_chooses = (who_chooses == ANYBODY ? p : player);
-		target_definition_t* td_pref = p == player ? &td_unmarked_nonland : &td_marked_or_land;
+		target_definition_t* td_pref = p == td.who_chooses ? &td_unmarked_nonland : &td_marked_or_land;
+		td_pref->who_chooses = td.who_chooses;
+		td_pref->allowed_controller = td_pref->preferred_controller = p;
 		for (t = 0; t < 4; ++t)
 		{
 			td.required_type = td_pref->required_type = typs[t];
 			if (can_target(&td))
 			{
-				pick_next_target_noload(IS_AI(player) && can_target(td_pref) ? td_pref : &td, prompts[i][t]);
+				pick_next_target_noload(IS_AI(td.who_chooses) && can_target(td_pref) ? td_pref : &td, prompts[i][t]);
 				add_state(inst->targets[0].player, inst->targets[0].card, STATE_TARGETTED);
 				inst->number_of_targets = 0;
 			}

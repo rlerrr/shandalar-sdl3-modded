@@ -7121,7 +7121,8 @@ int card_witchbane_orb(int player, int card, event_t event ){
 
 static void bury_vampire(intptr_t player, intptr_t card, int t_player, int t_card)
 {
-  kill_card(t_player, t_card, KILL_BURY);
+  if (has_subtype(t_player, t_card, SUBTYPE_VAMPIRE))
+    kill_card(t_player, t_card, KILL_BURY);
 }
 
 int card_wooden_stake(int player, int card, event_t event)

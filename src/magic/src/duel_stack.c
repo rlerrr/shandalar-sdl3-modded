@@ -766,6 +766,11 @@ int activate(int who_activates, int player, int card)
       {
         set_stack_damage_targets();
       }
+
+      // Triggers from paying a sacrifice cost go above the activated ability.
+      // Mana abilities resolve immediately before their triggers are handled.
+      if (pending_killed_card_handler && !(upkeep_uses_mana_source && g_produced_mana_color != -1))
+        regenerate_or_graveyard_triggers();
     }
   }
 

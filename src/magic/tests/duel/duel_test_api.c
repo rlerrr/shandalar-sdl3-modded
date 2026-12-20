@@ -1594,8 +1594,9 @@ void duel_test_advance_combat(void) {
   /* Match resolve_combat_if_needed: a single event sees the complete board,
      including an empty declaration, before opening the response window. */
   manalinkeh_finish_blocker_selection();
-  C_dispatch_event_raw(EVENT_DECLARE_BLOCKERS);
+  // A declared block persists even if a trigger removes the blocker.
   mark_blocked_attackers(g_current_turn);
+  C_dispatch_event_raw(EVENT_DECLARE_BLOCKERS);
   g_current_phase = PHASE_AFTER_BLOCKING;
   manalinkeh_dispatch_pending_blocked();
   /* The game's post-declaration response processing finishes queued kills

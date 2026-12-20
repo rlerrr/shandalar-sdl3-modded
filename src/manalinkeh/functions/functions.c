@@ -913,6 +913,68 @@ void blink_effect_controller(int player, int card, void (*before_etb)(int player
 	}
 }
 
+static void return_exiled_group(int player, int under_controller, target_t *exiled, int count){
+	target_t entered[MAX(1, count)];
+	int returned = 0;
+	for(int i = 0; i < count; ++i){
+		int owner = exiled[i].player, iid = exiled[i].card;
+		int controller = under_controller ? player : owner;
+		if( !check_rfg(owner, cards_data[iid].id) ){ continue; }
+		int added = add_card_to_hand(controller, iid);
+		if( added < 0 ){ continue; }
+		if( controller != owner ){
+			if( owner == AI ){ add_state(controller, added, STATE_OWNED_BY_OPPONENT); }
+			else{ remove_state(controller, added, STATE_OWNED_BY_OPPONENT); }
+		}
+		if( is_aura(controller, added) && !call_card_function(controller, added, EVENT_CAN_CAST) ){
+			obliterate_card(controller, added);
+			continue;
+		}
+		remove_card_from_rfg(owner, cards_data[iid].id);
+		if( put_into_play_deferred(controller, added) >= 0 ){
+			entered[returned++] = (target_t){controller, added};
+		}
+	}
+	for(int i = 0; i < returned; ++i){
+		announce_group_entry(entered[i].player, entered[i].card);
+	}
+}
+
+// Validate both targets before exile changes the battlefield. Each melded
+// permanent can return as two cards, and tokens stay in exile only briefly.
+int blink_two_targets(int player, int card, target_definition_t *td, int under_controller){
+	card_instance_t *inst = get_card_instance(player, card);
+	target_t targets[2], exiled[4];
+	int n = 0, count = 0;
+	for(int i = 0; i < inst->number_of_targets && i < 2; ++i){
+		if( validate_target(player, card, td, i) ){
+			targets[n++] = inst->targets[i];
+		}
+	}
+	if( !n ){
+		return inst->number_of_targets == 0;
+	}
+	for(int i = 0; i < n; ++i){
+		int p = targets[i].player, c = targets[i].card;
+		if( !in_play(p, c) ){ continue; }
+		int owner = get_owner(p, c);
+		int iid = get_original_internal_card_id(p, c);
+		if( !is_token(p, c) && is_what(-1, iid, TYPE_PERMANENT) ){
+			int id = cards_data[iid].id;
+			if( IS_MELDED(id) ){
+				int first, second;
+				unmeld(id, &first, &second);
+				exiled[count++] = (target_t){owner, get_internal_card_id_from_csv_id(first)};
+				iid = get_internal_card_id_from_csv_id(second);
+			}
+			exiled[count++] = (target_t){owner, iid};
+		}
+		kill_card(p, c, KILL_EXILE);
+	}
+	return_exiled_group(player, under_controller, exiled, count);
+	return 1;
+}
+
 static int remove_until_eot_legacy(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 	if (instance->targets[1].card && eot_trigger(player, card, event)){
@@ -966,7 +1028,36 @@ static int remove_until_eot_legacy(int player, int card, event_t event){
 	return 0;
 }
 
+// A mass exile creates one delayed trigger. The first record owns the
+// trigger and links the others by slot, keeping separate spells distinct.
+static int return_group_at_eot(int player, int card, event_t event){
+	card_instance_t *inst = get_card_instance(player, card);
+	if( inst->targets[2].player != card ){ return 0; }
+	if( event == EVENT_CLEANUP ){ inst->targets[1].card = 1; }
+	if( inst->targets[1].card && eot_trigger(player, card, event) ){
+		int limit = active_cards_count[player];
+		target_t exiled[MAX(1, limit)];
+		int count = 0;
+		int slot = card;
+		while( slot >= 0 && slot < limit && count < limit ){
+			card_instance_t *record = get_card_instance(player, slot);
+			if( record->info_slot != inst->info_slot || record->targets[2].player != card ){ break; }
+			exiled[count++] = record->targets[0];
+			int next = record->targets[2].card;
+			if( slot != card ){ kill_card(player, slot, KILL_EXILE); }
+			slot = next;
+		}
+		return_exiled_group(player, 0, exiled, count);
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
+
 int remove_until_eot(int player, int card, int t_player, int t_card){
+	return remove_until_eot_grouped(player, card, t_player, t_card, NULL);
+}
+
+int remove_until_eot_grouped(int player, int card, int t_player, int t_card, int *head){
 	int legacy = -1;
 	if( in_play(t_player, t_card) ){
 		int token = is_token(t_player, t_card);
@@ -980,8 +1071,20 @@ int remove_until_eot(int player, int card, int t_player, int t_card){
 		kill_card(t_player, t_card, KILL_EXILE);
 		if( ! token && is_what(-1, iid, TYPE_PERMANENT) ){
 			again:;
-			legacy = create_legacy_effect(player, card, &remove_until_eot_legacy);
+			legacy = create_legacy_effect(player, card, head ? return_group_at_eot : remove_until_eot_legacy);
+			if( legacy < 0 ){ return -1; }
 			card_instance_t *leg = get_card_instance(player, legacy);
+			if( head ){
+				if( *head < 0 ){
+					*head = legacy;
+					leg->targets[2].card = -1;
+				} else {
+					card_instance_t *first = get_card_instance(player, *head);
+					leg->targets[2].card = first->targets[2].card;
+					first->targets[2].card = legacy;
+				}
+				leg->targets[2].player = *head;
+			}
 			leg->targets[0].player = owner;
 			leg->targets[0].card = iid;
 			leg->targets[1].player = 0;
@@ -17307,6 +17410,9 @@ static int reanimate_permanent_impl(int player, int card, int target_graveyard, 
 		set_special_flags3(ca_player, card_added, SF3_REANIMATED);
 		if (action & REANIMATE_RETURN_TO_PLAY_TRANSFORMED){
 			put_into_play_transformed(ca_player, card_added);
+		}
+		else if (action & REANIMATE_DEFER_ETB){
+			card_added = put_into_play_deferred(ca_player, card_added);
 		}
 		else{
 			put_into_play(ca_player, card_added);

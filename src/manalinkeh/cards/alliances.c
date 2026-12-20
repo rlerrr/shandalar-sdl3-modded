@@ -2274,7 +2274,7 @@ int card_lord_of_tresserhorn(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice");
 		test.qty = 2;

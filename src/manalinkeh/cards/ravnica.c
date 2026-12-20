@@ -3851,7 +3851,7 @@ int card_hunted_dragon(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_KNIGHT, &token);
 		token.pow = token.tou = 2;
@@ -3894,7 +3894,7 @@ int card_hunted_lammasu(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_HORROR, &token);
 		token.t_player = 1-player;
@@ -3916,7 +3916,7 @@ int card_hunted_phantasm(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_GOBLIN, &token);
 		token.t_player = 1-player;
@@ -3935,7 +3935,7 @@ int card_hunted_troll(int player, int card, event_t event){
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( event == EVENT_ETB_ABILITY ){
+	if( event == EVENT_ETB_ABILITY && opponent_is_valid_target(player, card) ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_FAERIE, &token);
 		token.t_player = 1-player;

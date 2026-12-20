@@ -1811,12 +1811,12 @@ static int colfenors_urn_effect(int player, int card, event_t event){
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
-	if( result && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
+	if( BYTE0(result) && ! check_status(player, card, STATUS_INVISIBLE_FX) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		int dead[10];
 		int dc = 0;
 		int i;
-		for(i=0; i<result; i++){
+		for(i=0; i<BYTE0(result) && i<10; i++){
 			dead[dc] = instance->targets[i].card;
 			dc++;
 		}
@@ -1828,7 +1828,7 @@ static int colfenors_urn_effect(int player, int card, event_t event){
 					break;
 				}
 				int iid = dead[selected];
-				for(i=selected; i<dc; i++){
+				for(i=selected; i+1<dc; i++){
 					dead[i] = dead[i+1];
 				}
 				dc--;
@@ -1900,7 +1900,7 @@ int card_colfenors_urn(int player, int card, event_t event){
 		int dead[10];
 		int dc = 0;
 		int i, leg = 0, idx = 0;
-		for(i=0; i<result; i++){
+		for(i=0; i<BYTE0(result) && i<10; i++){
 			dead[dc] = instance->targets[i].card;
 			dc++;
 		}
@@ -1912,7 +1912,7 @@ int card_colfenors_urn(int player, int card, event_t event){
 					break;
 				}
 				int iid = dead[selected];
-				for(i=selected; i<dc; i++){
+				for(i=selected; i+1<dc; i++){
 					dead[i] = dead[i+1];
 				}
 				dc--;
@@ -1928,25 +1928,34 @@ int card_colfenors_urn(int player, int card, event_t event){
 		}
 	}
 
-	if( current_turn == player && trigger_condition == TRIGGER_EOT &&  affect_me(player, card ) &&
+	if( trigger_condition == TRIGGER_EOT &&  affect_me(player, card ) &&
 		reason_for_trigger_controller == player && ! is_humiliated(player, card, AL_TRIG) )
 	{
-		int mode = exiledby_count(player, card, player) >= 3 ? RESOLVE_TRIGGER_MANDATORY : 0;
-		if( eot_trigger_mode(player, card, event, player, mode) ){
-			state_untargettable(player, card, 1); //To avoid unwanted interactions;
-			int leg = 0;
-			int idx = 0;
-			int* loc;
-			while ((loc = exiledby_find_any(player, card, &leg, &idx)) != NULL){
-					int owner = (*loc & 0x80000000) ? 1 : 0;
-					int iid = *loc & ~0x80000000;
-					*loc = -1;
-					int card_added = add_card_to_hand(owner, iid);
-					remove_card_from_rfg(owner, cards_data[iid].id);
-					put_into_play(owner, card_added);
+		int count = exiledby_count(player, card, player);
+		if( count >= 3 && eot_trigger_mode(player, card, event, ANYBODY, RESOLVE_TRIGGER_MANDATORY) &&
+			!check_special_flags2(player, card, SF2_CANNOT_BE_SACRIFICED) ){
+			// Sacrificing the Urn removes its linked records. Keep the card
+			// identities locally before returning them as a group.
+			int cards[count];
+			int leg = 0, idx = 0, n = 0;
+			int *loc;
+			while( n < count && (loc = exiledby_find_any(player, card, &leg, &idx)) != NULL ){
+				cards[n++] = *loc & 0x7fffffff;
+				*loc = -1;
 			}
-			state_untargettable(player, card, 0);
 			kill_card(player, card, KILL_SACRIFICE);
+			int entered = 0;
+			for(int i=0; i<n; ++i){
+				int iid = cards[i];
+				if( check_rfg(player, cards_data[iid].id) ){
+					remove_card_from_rfg(player, cards_data[iid].id);
+					int added = put_into_play_deferred(player, add_card_to_hand(player, iid));
+					if( added >= 0 ){ cards[entered++] = added; }
+				}
+			}
+			for(int i=0; i<entered; ++i){
+				announce_group_entry(player, cards[i]);
+			}
 		}
 	}
 
@@ -4869,7 +4878,7 @@ int card_militias_pride(int player, int card, event_t event)
 			token_generation_t token;
 			default_token_definition(player, card, CARD_ID_KITHKIN_SOLDIER, &token);
 			token.action = TOKEN_ACTION_ATTACKING;
-			token.qty = x_value;
+			token.qty = 1;
 			generate_token(&token);
 		}
 	}

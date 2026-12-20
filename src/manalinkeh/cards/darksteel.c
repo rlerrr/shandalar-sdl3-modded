@@ -834,20 +834,18 @@ int card_death_cloud(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int amount = get_card_instance(player, card)->info_slot;
-		APNAP(p,{
-					lose_life(p, amount);
-					new_multidiscard(p, amount, 0, player);
+		APNAP(p, { lose_life(p, amount); });
+		APNAP(p, { new_multidiscard(p, amount, 0, player); });
 
-					test_definition_t test;
-					new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
-					test.qty = amount;
-					new_sacrifice(player, card, p, SAC_NO_CANCEL | SAC_CAUSED, &test);
-
-					new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
-					test.qty = amount;
-					new_sacrifice(player, card, p, SAC_NO_CANCEL | SAC_CAUSED, &test);
-				};
-		);
+		int saved_cancel = cancel;
+		test_definition_t test;
+		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
+		test.qty = amount;
+		APNAP(p, { new_sacrifice(player, card, p, SAC_NO_CANCEL | SAC_CAUSED, &test); });
+		new_default_test_definition(&test, TYPE_LAND, "Select a land to sacrifice.");
+		test.qty = amount;
+		APNAP(p, { new_sacrifice(player, card, p, SAC_NO_CANCEL | SAC_CAUSED, &test); });
+		cancel = saved_cancel;
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2301,6 +2299,10 @@ int card_pulse_of_the_forge(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if( event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		card_instance_t *instance = get_card_instance(player, card);
 		int target = instance->targets[0].player;
 		damage_target0(player, card, 4);

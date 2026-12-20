@@ -942,7 +942,7 @@ int card_sanguine_bond(int player, int card, event_t event){
 	 * Whenever you gain life, target opponent loses that much life. */
 	int amount;
 	if( (amount = trigger_gain_life(player, card, event, player, RESOLVE_TRIGGER_MANDATORY)) ){
-		if( in_play(player, card) ){
+		if( in_play(player, card) && opponent_is_valid_target(player, card) ){
 			if( check_battlefield_for_id(player, CARD_ID_EXQUISITE_BLOOD) )
 				lose_the_game(1-player);
 			else

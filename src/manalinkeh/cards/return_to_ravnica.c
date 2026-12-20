@@ -2869,6 +2869,7 @@ int card_utvara_hellkite(int player, int card, event_t event)
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_DRAGON, &token);
 		token.pow = token.tou = 6;
+		token.qty = get_card_instance(player, card)->info_slot;
 		generate_token(&token);
 	}
 
@@ -3628,17 +3629,13 @@ int card_abrupt_decay(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		state_untargettable(player, card, 1);
+		cannot_be_countered(player, card, event);
 		generic_spell(player, card, event, GS_CAN_TARGET | GS_LITERAL_PROMPT, &td,
 					"Select target non-land permanent with CMC 3 or less.", 1, NULL);
-		if( spell_fizzled == 1 ){
-			state_untargettable(player, card, 0);
-		}
 		return 0;
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		state_untargettable(player, card, 0);
 		if( valid_target(&td) ){
 			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 		}
@@ -5946,11 +5943,11 @@ int card_teleportal(int player, int card, event_t event){
 			if( instance->info_slot & 2 ){
 				test_definition_t this_test;
 				default_test_definition(&this_test, TYPE_CREATURE);
-				pump_creatures_until_eot(player, card, player, 0, 0, 0, 0, SP_KEYWORD_UNBLOCKABLE, &this_test);
+				pump_creatures_until_eot(player, card, player, 0, 1, 0, 0, SP_KEYWORD_UNBLOCKABLE, &this_test);
 			}
 			else{
 				if( valid_target(&td) ){
-					pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, 0, 0, SP_KEYWORD_UNBLOCKABLE);
+					pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 1, 0, 0, SP_KEYWORD_UNBLOCKABLE);
 				}
 			}
 			kill_card(player, card, KILL_DESTROY);

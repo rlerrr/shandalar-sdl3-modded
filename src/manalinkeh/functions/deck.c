@@ -1238,6 +1238,11 @@ static void kill_card_impl(int player, int card, kill_t kill_mode, int flags)
       && (cards_data[instance->internal_card_id].type & TYPE_PERMANENT)
       && check_for_special_ability(player, card, SP_KEYWORD_INDESTRUCTIBLE))
     return;
+  // Sacrifices and state-based deaths leave immediately, but their triggers
+  // still need the same dispatch pass as permanents destroyed in a batch.
+  int immediate_death = (kill_mode == KILL_SACRIFICE || kill_mode == KILL_STATE_BASED_ACTION) &&
+      (instance->state & (STATE_OUBLIETTED | STATE_INVISIBLE | STATE_IN_PLAY)) == STATE_IN_PLAY &&
+      (cards_data[instance->internal_card_id].type & TYPE_PERMANENT);
   if (kill_mode == KILL_STATE_BASED_ACTION)
     {
       kill_mode = KILL_SACRIFICE;
@@ -1332,6 +1337,8 @@ static void kill_card_impl(int player, int card, kill_t kill_mode, int flags)
     }
   else
     process_killed_card(player, card);
+  if (immediate_death)
+    pending_killed_card_handler = process_killed_card;
   if (exile_event)
     dispatch_event(player, original_iid, EVENT_CARD_TO_EXILE);
 }

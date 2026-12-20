@@ -617,8 +617,7 @@ int card_giant_badger(int player, int card, event_t event){
 	*/
 
 	if( ! is_humiliated(player, card, AL_TRIG) && blocking(player, card, event) ){
-		int amount = 2*count_creatures_this_is_blocking(player, card);
-		pump_until_eot(player, card, player, card, amount, amount);
+		pump_until_eot(player, card, player, card, 2, 2);
 	}
 	return 0;
 }

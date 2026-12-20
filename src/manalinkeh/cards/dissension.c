@@ -3680,7 +3680,7 @@ int card_rakdos_riteknife(int player, int card, event_t event){
 	 * |B|R, Sacrifice ~: Target player sacrifices a permanent for each blood counter on ~.
 	 * Equip |2 */
 
-	if( ! IS_GAA_EVENT(event) ){
+	if( ! IS_GAA_EVENT(event) && event != EVENT_POWER ){
 		return 0;
 	}
 
@@ -3740,7 +3740,7 @@ int card_rakdos_riteknife(int player, int card, event_t event){
 			}
 		}
 		if( choice == CHOICE_SAC_KNIFE ){
-			if( pick_target(&td1, "TARGET_PLAYER") ){
+			if( pick_target(&td1, "TARGET_PLAYER") && charge_mana_for_activated_ability(player, card, MANACOST_BR(1, 1)) ){
 				instance->info_slot = choice+count_counters(player, card, COUNTER_BLOOD);
 				kill_card(player, card, KILL_SACRIFICE);
 			}
@@ -3757,9 +3757,12 @@ int card_rakdos_riteknife(int player, int card, event_t event){
 		if( instance->info_slot == CHOICE_SAC_CREATURE ){
 			add_counter(player, card, instance->parent_controller, instance->parent_card, COUNTER_BLOOD);
 		}
-		if( instance->info_slot == CHOICE_SAC_KNIFE && valid_target(&td1) ){
+		if( instance->info_slot > CHOICE_SAC_KNIFE && valid_target(&td1) ){
 			int amount = instance->info_slot-CHOICE_SAC_KNIFE;
-			impose_sacrifice(player, card, instance->targets[0].player, amount, TYPE_PERMANENT, 0, 0, 0, 0, 0, 0, 0, -1, 0);
+			test_definition_t test;
+			default_test_definition(&test, TYPE_PERMANENT);
+			test.qty = amount;
+			new_sacrifice(player, card, instance->targets[0].player, SAC_CAUSED | SAC_NO_CANCEL, &test);
 		}
 	}
 

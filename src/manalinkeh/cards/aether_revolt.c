@@ -1434,8 +1434,13 @@ int card_cruel_finality(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 
-		scry(player, 1);
+		if( valid_target(&td) ){
+			card_instance_t *instance = get_card_instance(player, card);
+			pump_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, -2, -2);
+			scry(player, 1);
+		}
 		kill_card(player, card, KILL_DESTROY);
+		return 0;
 	}
 
 	return vanilla_instant_pump(player, card, event, ANYBODY, 1-player, -2, -2, 0, 0);
@@ -1451,6 +1456,9 @@ int card_daredevil_dragster(int player, int card, event_t event){
 	if (event == EVENT_DECLARE_ATTACKERS ){
 	  card_instance_t* inst = get_card_instance(player, card);
 	  inst->info_slot = (inst->state & STATE_ATTACKING) ? CARD_ID_DAREDEVIL_DRAGSTER : 0;
+	}
+	if (event == EVENT_DECLARE_BLOCKERS && blocking(player, card, event)){
+		get_card_instance(player, card)->info_slot = CARD_ID_DAREDEVIL_DRAGSTER;
 	}
 	if (event == EVENT_CLEANUP){
 		get_card_instance(player, card)->info_slot = 0;
@@ -2494,14 +2502,8 @@ int card_illusionists_strategem(int player, int card, event_t event){
 
   if (event == EVENT_RESOLVE_SPELL)
 	{
-	  card_instance_t* inst = get_card_instance(player, card);
-
-
-	  int i;
-	  for (i = 0; i < inst->number_of_targets; ++i)
-		if (validate_target(player, card, &td, i))
-          blink_effect(inst->targets[i].player, inst->targets[i].card, 0);
-	  draw_cards(player, 1);
+	  if (blink_two_targets(player, card, &td, 0))
+		draw_cards(player, 1);
 	  kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -3121,6 +3123,10 @@ int card_lifecrafters_gift(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if(event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 1);
 		CYCLE_ALL_CARDS(p, c,	{
 											if ( p == player && is_what(p, c, TYPE_CREATURE) && count_counters(p, c, COUNTER_P1_P1) ){

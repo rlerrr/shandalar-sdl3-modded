@@ -2247,9 +2247,7 @@ int card_goblin_charbelcher(int player, int card, event_t event){
 					damage_target0(player, card, dmg);
 				}
 
-				if( i > 0 ){
-					put_top_x_on_bottom(player, player, i+1);
-				}
+				put_top_x_on_bottom(player, player, i + (deck_ptr[player][i] != -1));
 			}
 		}
 	}
@@ -5417,11 +5415,11 @@ int card_thought_prison(int player, int card, event_t event){
 		int dmg = 0;
 		int i;
 		for(i=1; i<instance->info_slot && ! dmg; i++){
-			int iid = instance->targets[i].card;
-			if( has_my_colors(trigger_cause_controller, trigger_cause, -1, iid) ){
+			int id = instance->targets[i].card;
+			if( has_my_colors(trigger_cause_controller, trigger_cause, -1, get_internal_card_id_from_csv_id(id)) ){
 				dmg = 1;
 			}
-			if( get_cmc(trigger_cause_controller, trigger_cause) == get_cmc_by_id(iid) ){
+			if( get_cmc(trigger_cause_controller, trigger_cause) == get_cmc_by_id(id) ){
 				dmg = 1;
 			}
 		}

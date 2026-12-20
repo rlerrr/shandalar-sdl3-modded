@@ -847,6 +847,10 @@ int is_tribal(int player, int card);
 int verify_legend_rule(int player, int card, int);
 int true_verify_legend_rule(int player, int card, int);
 int put_into_play(int player, int card);
+// For simultaneous returns, announce each entry only after the whole group is in play.
+int put_into_play_deferred(int player, int card);
+void announce_group_entry(int player, int card);
+int blink_two_targets(int player, int card, target_definition_t *td, int under_controller);
 void wither(int, int, event_t);
 int shares_creature_subtype(int p0, int c0, int p1, int c1);	// Returns true if {p0,c0} shares at least one creature subtype with {p1,c1}.
 int deathtouch_until_eot(int player, int card, event_t event);
@@ -865,6 +869,7 @@ int select_one_and_mill_the_rest(int player, int, int, int);
 int select_one_and_put_the_rest_on_bottom(int player, int, int);
 #define RETURN_UNDER_CONTROLLER 4
 int remove_until_eot(int player, int card, int t_player, int t_card);
+int remove_until_eot_grouped(int player, int card, int t_player, int t_card, int *head);
 int regeneration(int player, int card, event_t event, int, int, int, int, int, int);
 int regeneration_mode(void);
 void regeneration_target_definition(int player, int card, target_definition_t* td, int type);

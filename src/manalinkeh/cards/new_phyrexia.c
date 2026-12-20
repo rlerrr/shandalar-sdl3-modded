@@ -4243,13 +4243,11 @@ int card_omen_machine(int player, int card, event_t event){
 		suppress_draw = 1;	// Deliberately do this during EVENT_TRIGGER, not EVENT_RESOLVE_TRIGGER, so nothing else can replace the (nonexistent) draw
 	}
 
-	upkeep_trigger_ability(player, card, event, ANYBODY);
-
-	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
+	if( event == EVENT_DRAW_PHASE && !is_humiliated(player, card, AL_TRIG) ){
 		int iid = deck_ptr[current_turn][0];
 		if( iid > -1 ){
 			rfg_top_card_of_deck(current_turn);
-			if( is_what(-1, iid, TYPE_PERMANENT) ){
+			if( is_what(-1, iid, TYPE_LAND) ){
 				remove_card_from_rfg(current_turn, cards_data[iid].id);
 				int card_added = add_card_to_hand(current_turn, iid);
 				put_into_play(current_turn, card_added);
@@ -4274,7 +4272,11 @@ int card_parasitic_implant(int player, int card, event_t event){
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( current_turn == player && upkeep_trigger(player, card, event) ){
-			generate_token_by_id(player, card, CARD_ID_MYR);
+			token_generation_t token;
+			default_token_definition(player, card, CARD_ID_MYR, &token);
+			token.action = TOKEN_ACTION_ADD_SUBTYPE;
+			token.action_argument = SUBTYPE_PHYREXIAN;
+			generate_token(&token);
 			kill_card(instance->damage_target_player, instance->damage_target_card, KILL_SACRIFICE);
 		}
 	}

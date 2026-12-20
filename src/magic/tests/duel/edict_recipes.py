@@ -825,14 +825,7 @@ def extension_expand(name,csvid,d,p,selected,rows,o):
                 if succeeded and p.get('keep_mode'):
                     for pl in (owner,1-owner):
                         for group in keep_groups.get(pl,[]):
-                            input_group=group
-                            if owner==1 and p.get('ai_keep_inputs')=='opponent_twice_when_both' and len(keep_groups)==2:
-                                # Bind the legacy AI selector's actual offered
-                                # controller. Oracle's mandatory own keep set
-                                # remains independent above: homogeneous own
-                                # groups guarantee exactly one survivor/type.
-                                input_group=next(g for g in keep_groups[1-owner] if g['scope']==group['scope'])
-                            actions.append(step('choose_target',player=group['chooser'],ref=input_group['chosen']))
+                            actions.append(step('choose_target',player=group['chooser'],ref=group['chosen']))
                             if group['chooser']==1:
                                 for ref in group['refs']:entities[ref]['uncertain']=len(group['refs'])>1
                 if succeeded and p['kind']=='edict':

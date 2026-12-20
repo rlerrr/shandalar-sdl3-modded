@@ -568,7 +568,9 @@ class EdictRecipesTest(unittest.TestCase):
         s=self.wave5('Cataclysm','effect_1')['steps']
         for pl in (0,1):self.assertEqual(sum(x['op']=='choose_target' and x.get('player')==pl for x in s),4)
         s=self.wave5('Tragic Arrogance','effect_1')['steps'];choices=[x for x in s if x['op']=='choose_target']
-        self.assertEqual(len(choices),8);self.assertTrue(all(x['player']==1 and x['ref'].startswith('keep_0_') for x in choices))
+        self.assertEqual([(x['player'],x['ref']) for x in choices],
+                         [(1,f'keep_{pl}_{kind}_0') for pl in (1,0)
+                          for kind in ('artifact','creature','enchantment','planeswalker')])
         for n in ('Sol Ring','Grizzly Bears','Seal of Cleansing','Jace Beleren'):self.assertTrue(self.copies(s,n,1,'battlefield',1))
         s=self.wave5('Tragic Arrogance','one_empty_1')['steps'];self.assertTrue(all(x['ref'].startswith('keep_1_') for x in s if x['op']=='choose_target'))
 

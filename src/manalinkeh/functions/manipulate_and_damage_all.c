@@ -222,6 +222,7 @@ int new_manipulate_all(int player, int card, int t_player, test_definition_t* th
 	}
 
 	// Second step: do the appropriate 'action' on marked cards, if legal.
+	int exile_group = -1;
 	for (i = 0; i < 2; i++){
 		int p = i == 0 ? current_turn : 1-current_turn;
 		if (t_player == ANYBODY || p == t_player){
@@ -233,7 +234,12 @@ int new_manipulate_all(int player, int card, int t_player, test_definition_t* th
 					return result;
 				}
 				if( action != (actions_t)-2 ){
-					result += action_on_card_impl(player, card, p, marked[p][c], action, counter_type, counter_num);
+					if( action == ACT_RFG_UNTIL_EOT ){
+						remove_until_eot_grouped(player, card, p, marked[p][c], &exile_group);
+						++result;
+					} else {
+						result += action_on_card_impl(player, card, p, marked[p][c], action, counter_type, counter_num);
+					}
 				}
 			}
 		}

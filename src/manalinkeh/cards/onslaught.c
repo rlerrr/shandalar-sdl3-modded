@@ -4229,8 +4229,13 @@ int card_read_the_runes(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		card_instance_t *instance = get_card_instance(player, card);
 		int i;
+		int drawn = 0;
 		for(i=0; i<instance->info_slot; i++){
-			draw_cards(player, 1);
+			if( draw_a_card(player) >= 0 ){
+				++drawn;
+			}
+		}
+		for(i=0; i<drawn; i++){
 			int choice = 0;
 			if( count_permanents_by_type(player, TYPE_PERMANENT) > 0 ){
 				choice = do_dialog(player, player, card, -1, -1, " Discard\n Sac a permanent", 0);

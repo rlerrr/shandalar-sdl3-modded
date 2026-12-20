@@ -4339,7 +4339,7 @@ int card_weatherlight(int player, int card, event_t event){
 				amount--;
 			}
 			if( amount > 0 ){
-				put_top_x_on_bottom(player, player, amount);
+				put_top_x_on_bottom_in_random_order(player, amount);
 			}
 		}
 	}

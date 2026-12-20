@@ -155,7 +155,7 @@ int card_fell_shepherd(int player, int card, event_t event)
 		}
 
 	  instance->number_of_targets = 0;
-	  if (can_target(&td) && pick_target(&td, "TARGET_CREATURE"))
+	  if (can_target(&td) && pick_target(&td, "TARGET_CREATURE") && charge_mana_for_activated_ability(player, card, MANACOST_B(1)))
 		kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 	  else
 		{
@@ -1031,11 +1031,12 @@ int card_serene_master(int player, int card, event_t event ){
 
 		card_instance_t *instance = get_card_instance( player, card );
 
-		if( can_target(&td1) && new_pick_target(&td1, "Select target creature blocking Serene Master.", 0, GS_LITERAL_PROMPT) ){
+		if( can_target(&td1) && new_pick_target(&td1, "Select target creature blocked by Serene Master.", 0, GS_LITERAL_PROMPT) ){
 			int his_pow = get_power(instance->targets[0].player, instance->targets[0].card);
 			int my_pow = get_power(player, card);
-			set_pt_and_abilities_until_eot(player, card, player, card, his_pow, -1, 0, 0, 1);
-			set_pt_and_abilities_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, my_pow, -1, 0, 0, 1);
+			int duration = SET_PT_END_AT_END_OF_COMBAT | SET_PT_END_AT_EOT;
+			real_set_pt(player, card, player, card, his_pow, -1, duration);
+			real_set_pt(player, card, instance->targets[0].player, instance->targets[0].card, my_pow, -1, duration);
 		}
 		instance->number_of_targets = 0;
 	}

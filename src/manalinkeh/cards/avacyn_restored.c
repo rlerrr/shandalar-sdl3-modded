@@ -235,7 +235,8 @@ static int soulbond(int player, int card, event_t event){
 		}
 	}
 
-	if( instance->targets[3].player != -1 && ! in_play(instance->targets[3].player, instance->targets[3].card) ){
+	if( instance->targets[3].player != -1 &&
+		(instance->targets[3].player != player || !in_play(player, instance->targets[3].card)) ){
 		remove_special_flags2(player, card, SF2_PAIRED);
 		instance->targets[3].player = -1;
 		instance->targets[3].card = -1;
@@ -1681,12 +1682,7 @@ int card_ghostly_flicker(int player, int card, event_t event){
 	}
 
 	if(event == EVENT_RESOLVE_SPELL ){
-		int i;
-		for(i=0; i<2; i++){
-			if( validate_target(player, card, &td, i) ){
-				blink_effect_controller(instance->targets[i].player, instance->targets[i].card, 0);
-			}
-		}
+		blink_two_targets(player, card, &td, 1);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2237,7 +2233,7 @@ int card_stern_mentor(int player, int card, event_t event){
 																		EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST0, 0, &td1, NULL);
 			if( can_activate_me ){
 				if( can_activate_paired ){
-					choice = do_dialog(player, player, card, -1, -1, " Tap Stern Mentor\n Tap paired creatur\n Cancel", 0);
+					choice = do_dialog(player, player, card, -1, -1, " Tap Stern Mentor\n Tap paired creature\n Cancel", 0);
 				}
 			}
 			else{
@@ -2265,9 +2261,8 @@ int card_stern_mentor(int player, int card, event_t event){
 			if( instance->info_slot == 1 && validate_target(player, card, &td, 0) ){
 				mill(instance->targets[0].player, 2);
 			}
-			if( instance->info_slot == 2 && validate_target(instance->targets[3].player, instance->targets[3].card, &td1, 0) ){
-				card_instance_t *bonded = get_card_instance(instance->targets[3].player, instance->targets[3].card);
-				mill(bonded->targets[0].player, 2);
+			if( instance->info_slot == 2 && validate_target(player, card, &td1, 0) ){
+				mill(instance->targets[0].player, 2);
 			}
 		}
 	}
@@ -4787,6 +4782,7 @@ int card_descendants_path(int player, int card, event_t event){
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		int result = 0;
 		int *deck = deck_ptr[player];
+		if( deck[0] == -1 ){ return 0; }
 		show_deck( player, deck, 1, "Here's the first card of the deck", 0, str_Done );
 		if( is_what(-1, deck[0], TYPE_CREATURE) ){
 			int id = cards_data[deck[0]].id;
@@ -4800,9 +4796,8 @@ int card_descendants_path(int player, int card, event_t event){
 						scnprintf(buffer, 600, " Play %s\n Pass", c_me->name);
 						int choice = do_dialog(player, player, card, -1, -1, buffer, 0);
 						if( choice == 0 ){
-							play_card_in_deck_for_free(player, player, 0);
+							result = play_card_in_deck_for_free(player, player, 0) >= 0;
 						}
-						result = 1;
 						break;
 					}
 					count--;
@@ -5024,10 +5019,10 @@ int card_lair_delve(int player, int card, event_t event){
 			show_deck( HUMAN, deck, amount, "Cards revealed with Lair Delve", 0, str_Done );
 			int amount2 = amount;
 			int i;
-			for(i=0; i<amount; i++ ){
-				if( is_what(-1, deck[0], TYPE_CREATURE) || is_what(-1, deck[0], TYPE_LAND)){
-					add_card_to_hand(player, deck[0]);
-					remove_card_from_deck(player, 0);
+			for(i=amount-1; i>=0; --i ){
+				if( is_what(-1, deck[i], TYPE_CREATURE | TYPE_LAND) ){
+					add_card_to_hand(player, deck[i]);
+					remove_card_from_deck(player, i);
 					amount2--;
 				}
 			}

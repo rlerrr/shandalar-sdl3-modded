@@ -1763,16 +1763,7 @@ int card_displace(int player, int card, event_t event)
 
   if (event == EVENT_RESOLVE_SPELL)
 	{
-	  card_instance_t* inst = get_card_instance(player, card);
-
-	  /* Yes, they should all be exiled, then all be returned, instead of interspersing the exiling and returning like
-	   * this.  On the other hand, this makes any etb/ltb triggers they have see the other target like they should.
-	   * Ghostly Flicker has a similar issue. */
-	  int i;
-	  for (i = 0; i < inst->number_of_targets; ++i)
-		if (validate_target(player, card, &td, i))
-		  blink_effect(inst->targets[i].player, inst->targets[i].card, 0);
-
+	  blink_two_targets(player, card, &td, 0);
 	  kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2175,7 +2166,7 @@ int card_lunar_force(int player, int card, event_t event)
 	  card_instance_t* inst = get_card_instance(player, card);
 	  target_t spl = inst->targets[1];	// struct copy
 	  kill_card(player, card, KILL_SACRIFICE);
-	  kill_card(spl.player, spl.card, KILL_SACRIFICE);
+	  real_counter_a_spell(player, card, spl.player, spl.card);
 	}
 
   return global_enchantment(player, card, event);
@@ -4361,18 +4352,18 @@ int card_nahiris_wrath(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		if( hand_count[player] > 1 ){
-			return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
-		}
+		// X may be zero, and all targets are optional.
+		return generic_spell(player, card, event, 0, NULL, NULL, 0, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		instance->number_of_targets = 0;
-		if( ! check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ){
-			instance->info_slot = 0;
+		if( check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ){
+			return 0;
 		}
+		instance->number_of_targets = 0;
+		instance->info_slot = 0;
 		int i = 0;
-		int max_targets = ! check_special_flags2(player, card, SF2_COPIED_FROM_STACK) ? hand_count[player] : instance->info_slot;
+		int max_targets = MIN(hand_count[player], (int)(sizeof(instance->targets) / sizeof(instance->targets[0])));
 		while( can_target(&td) && i < max_targets ){
 				if( new_pick_target(&td, "Select target creature or planeswalker.", i, GS_LITERAL_PROMPT) ){
 					state_untargettable(instance->targets[i].player, instance->targets[i].card, 1);
@@ -4384,16 +4375,28 @@ int card_nahiris_wrath(int player, int card, event_t event){
 		}
 		int k;
 		for(k=0; k<i; k++){
-			state_untargettable(instance->targets[k].player, instance->targets[k].card, 1);
+			state_untargettable(instance->targets[k].player, instance->targets[k].card, 0);
 		}
-		new_multidiscard(player, i, 0, player);
-		instance->info_slot = 1;
+
+		test_definition_t discard_test;
+		new_default_test_definition(&discard_test, TYPE_ANY, "Select a card to discard.");
+		for(k=0; k<i; k++){
+			int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 1, AI_MIN_VALUE, -1, &discard_test);
+			if( selected < 0 ){
+				spell_fizzled = 1;
+				return 0;
+			}
+			instance->info_slot += get_cmc(player, selected);
+			new_discard_card(player, selected, player, 0);
+		}
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
 		int k;
-		for(k=0; k<instance->info_slot; k++){
-			damage_creature(instance->targets[k].player, instance->targets[k].card, instance->info_slot, player, card);
+		for(k=0; k<instance->number_of_targets; k++){
+			if( instance->info_slot > 0 && validate_target(player, card, &td, k) ){
+				damage_creature(instance->targets[k].player, instance->targets[k].card, instance->info_slot, player, card);
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

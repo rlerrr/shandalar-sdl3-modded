@@ -1009,11 +1009,14 @@ int card_riddlekeeper(int player, int card, event_t event)
 	Creature - Homunculus 1/4
 	Whenever a creature attacks you or a planeswalker you control, that creature's controller puts the top two cards of his or her library into his or her graveyard.*/
 
-	store_attackers(player, card, event, DAT_SEPARATE_TRIGGERS, 1-player, -1, NULL);
+	store_attackers(player, card, event, 0, 1-player, -1, NULL);
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 1);
 
 	if ( event == EVENT_DAT_ABILITY ) {
-		mill(1-player, 2);
+		int attackers = get_card_instance(player, card)->info_slot;
+		for(int i=0; i<attackers; ++i){
+			mill(1-player, 2);
+		}
 	}
 
 	return 0;

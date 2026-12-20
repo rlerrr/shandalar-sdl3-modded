@@ -1935,9 +1935,8 @@ int card_kaerveks_spite(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		test_definition_t test;
-		default_test_definition(&test, TYPE_PERMANENT);
-		if( new_can_sacrifice_as_cost(player, card, &test) ){
+		int permanents = count_permanents_by_type(player, TYPE_PERMANENT);
+		if( !permanents || can_sacrifice_type_as_cost(player, permanents, TYPE_PERMANENT) ){
 			return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_PLAYER", 1, NULL);
 		}
 	}

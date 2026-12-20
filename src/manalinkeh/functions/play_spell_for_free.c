@@ -416,7 +416,9 @@ void opponent_plays_card_in_your_hand_for_free(int player, int card){
 	real_play_spell_for_free(1-player, card_added, 0);
 }
 
-int put_into_play(int player, int card){
+static int enter_play(int player, int card, int defer_etb);
+
+static int put_into_play_impl(int player, int card, int defer_etb){
 	// This should be used in any case when a card is directly put into play from zone. "put_into_play_exe" is reserved for any other use.
 	if(player < 0 || card < 0){
 		return -1;
@@ -433,10 +435,18 @@ int put_into_play(int player, int card){
 		}
 	}
 	if( good ){
-		real_put_into_play(player, card);
+		good = enter_play(player, card, defer_etb);
 	}
 	remove_special_flags3(player, card, SF3_IN_PLAY_DIRECTLY);
-	return card;
+	return defer_etb && !good ? -1 : card;
+}
+
+int put_into_play(int player, int card){
+	return put_into_play_impl(player, card, 0);
+}
+
+int put_into_play_deferred(int player, int card){
+	return put_into_play_impl(player, card, 1);
 }
 
 int compute_and_check_casting_cost(int player, int unused, int card)
@@ -825,7 +835,19 @@ int can_activate_to_play_cards_from_graveyard(int player, int card, event_t even
 	return 0;
 }
 
+void announce_group_entry(int player, int card)
+{
+  if (in_play(player, card))
+    dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840, 0, player, card);
+}
+
 int real_put_into_play(int player, int card)
+{
+  enter_play(player, card, 0);
+  return 0;
+}
+
+static int enter_play(int player, int card, int defer_etb)
 {
   // 0x4b5d90
 
@@ -864,12 +886,13 @@ int real_put_into_play(int player, int card)
 
   // The point - the executable's version just set trigger_cause_controller and trigger_cause without saving their values
   inst->regen_status |= KEYWORD_RECALC_ALL;
-  dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840/*PROMPT_SPECIALFEPHASE[0] == "Card into play"*/, 0, player, card);
+  if (!defer_etb)
+    dispatch_trigger2(current_turn, TRIGGER_COMES_INTO_PLAY, gs_card_into_play_0091c840, 0, player, card);
 
   if (typ & TYPE_LAND)	// This seems dubious, but whatever
 	++lands_played;
 
-  return 0;
+  return 1;
 }
 
 void play_card_in_opponent_hand_by_test(int player, int card, test_definition_t *this_test){

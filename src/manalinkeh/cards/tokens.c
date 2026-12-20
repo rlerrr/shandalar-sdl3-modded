@@ -287,10 +287,10 @@ int card_elemental_token(int player, int card, event_t event){
 		upkeep_trigger_ability(player, card, event, player);
 
 		if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-			if( ! graveyard_has_shroud(player) ){
+			if( !graveyard_has_shroud(player) && count_graveyard_by_id(player, CARD_ID_REKINDLING_PHOENIX) ){
+				kill_card(player, card, KILL_SACRIFICE);
 				seek_grave_for_id_to_reanimate(player, card, player, CARD_ID_REKINDLING_PHOENIX, REANIMATE_HASTE_UNTIL_EOT);
 			}
-			kill_card(player, card, KILL_SACRIFICE);
 		}
 	}
 

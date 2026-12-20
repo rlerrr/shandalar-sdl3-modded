@@ -26,6 +26,11 @@ static int check_for_jared_carthalion_legacy(int player){
 }
 
 
+// The exile duration is independent of the Jailer's continued presence.
+static int palace_jailer_exile(int player, int card, event_t event){
+	return 0;
+}
+
 void you_become_the_monarch(int player){
 	if( check_for_jared_carthalion_legacy (player) )
 		return;
@@ -38,18 +43,29 @@ void you_become_the_monarch(int player){
 								}
 							};
 	);
+	if( monarch_player == player ){ return; }
+	int started_as_monarch = -1;
 	if( monarch_player == -1 ){
-		monarch_player = player;
 		monarch_card = generate_reserved_token_by_id(player, CARD_ID_THE_MONARCH);
-	}
-	else{
+	} else {
+		started_as_monarch = get_card_instance(monarch_player, monarch_card)->targets[2].player;
 		monarch_card = gain_control_permanently(player, monarch_player, monarch_card);
+	}
+	if( monarch_card < 0 ){ return; }
+	get_card_instance(player, monarch_card)->targets[2].player = started_as_monarch;
+
+	for(int i=0; i<active_cards_count[1-player]; ++i){
+		card_instance_t *effect = in_play(1-player, i);
+		if( effect && is_what(1-player, i, TYPE_EFFECT) && effect->info_slot_fn == palace_jailer_exile ){
+			true_return_from_oblivion(1-player, i);
+			kill_card(1-player, i, KILL_EXILE);
+		}
 	}
 
 	// Knights of the Black Rose effect;
 	/* Whenever an opponent becomes the monarch, if you were the monarch as the turn began, that player loses 2 life and you gain 2 life.*/
 	int c;
-	if( get_card_instance(monarch_player, monarch_card)->targets[0].player == 1-player ){
+	if( started_as_monarch == 1-player ){
 		for(c=0; c<active_cards_count[1-player]; c++){
 			if( in_play(1-player, c) && ! is_humiliated(1-player, c, AL_TRIG) ){
 				if( get_id(1-player, c) == CARD_ID_KNIGHTS_OF_THE_BLACK_ROSE ){
@@ -62,44 +78,17 @@ void you_become_the_monarch(int player){
 
 	// Custodi Lich effect
 	/* Whenever you become the monarch, target player sacrifices a creature. */
-	int marked[2][100];
-	int found;
-	memset( marked, -1, sizeof(marked) );
 	for(c=0; c<active_cards_count[player]; c++){
-		if( in_play(player, c) && ! is_humiliated(player, c, AL_TRIG) ){
-			if( get_id(player, c) == CARD_ID_CUSTODI_LICH ){
-				found = 1;
-				target_definition_t td;
-				default_target_definition(player, c, &td, 0);
-				td.zone = TARGET_ZONE_PLAYERS;
-				td.allow_cancel = 0;
-				if( can_target(&td) && pick_target(&td, "TARGET_PLAYER") ){
-					card_instance_t *instance = get_card_instance(player, c);
-					test_definition_t test;
-					new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
-					int sac = new_sacrifice(player, c, instance->targets[0].player,
-											SAC_CAUSED | SAC_NO_CANCEL | SAC_JUST_MARK | SAC_RETURN_CHOICE, &test);
-					instance->number_of_targets = 0;
-					if( sac ){
-						int k;
-						for(k=0; k<100; k++){
-							if( marked[BYTE2(sac)][k] == -1 ){
-								marked[BYTE2(sac)][k] = BYTE3(sac);
-							}
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	if( found ){
-		int p;
-		c = 0;
-		for(p=0; p<2; p++){
-			while( marked[p][c] != -1 ){
-					kill_card(p, marked[p][c], KILL_SACRIFICE);
-					c++;
+		if( in_play(player, c) && get_id(player, c) == CARD_ID_CUSTODI_LICH && !is_humiliated(player, c, AL_TRIG) ){
+			target_definition_t td;
+			default_target_definition(player, c, &td, 0);
+			td.zone = TARGET_ZONE_PLAYERS;
+			td.allow_cancel = 0;
+			if( can_target(&td) && pick_target(&td, "TARGET_PLAYER") ){
+				card_instance_t *instance = get_card_instance(player, c);
+				int target = instance->targets[0].player;
+				instance->number_of_targets = 0;
+				player_sacrifices_a_permanent(player, c, target, TYPE_CREATURE, SAC_CAUSED | SAC_NO_CANCEL);
 			}
 		}
 	}
@@ -112,11 +101,14 @@ int card_the_monarch(int player, int card, event_t event){
 	 * At the beginning of your end step, draw a card.
 	 * Whenever a creature deals combat damage to you, its controller becomes ~. */
 
+	if( event == EVENT_CAN_SKIP_TURN ){
+		get_card_instance(player, card)->targets[2].player = player;
+	}
+
 	check_damage(1-player, -1, event, DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_MUST_DAMAGE_TRIGGERING_PLAYER, player, card);
 
 	if( resolve_damage_trigger(player, card, event, 0, player, card) ){
-		if( ! check_for_jared_carthalion_legacy (1-player) )
-			give_control_of_self(player, card);
+		you_become_the_monarch(1-player);
 	}
 
 	if( current_turn == player && eot_trigger(player, card, event) ){
@@ -578,12 +570,6 @@ int card_palace_jailer(int player, int card, event_t event){
 	 * When ~ enters the battlefield, exile target creature an opponent controls until an opponent becomes the monarch.
 	 * (That creature returns under its owner's control.) */
 
-	if( event == EVENT_STATIC_EFFECTS && affect_me(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( get_card_instance(player, card)->info_slot == 66 && who_is_the_monarch() != player ){
-			true_return_from_oblivion(player, card);
-		}
-	}
-
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
@@ -596,9 +582,12 @@ int card_palace_jailer(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( can_target(&td) && new_pick_target(&td, "Select target creature an opponent controls.", 0, GS_LITERAL_PROMPT) ){
-			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
+			int effect = create_legacy_effect(player, card, palace_jailer_exile);
+			if( effect >= 0 ){
+				add_status(player, effect, STATUS_INVISIBLE_FX);
+				obliviation(player, effect, instance->targets[0].player, instance->targets[0].card);
+			}
 			instance->number_of_targets = 0;
-			instance->info_slot = 66;
 		}
 	}
 	return 0;
@@ -843,27 +832,22 @@ int card_illusion_of_choice(int player, int card, event_t event){
  * Creature - Homunculus 0/4
  * When ~ enters the battlefield, you may goad target creature. (Until your next turn, that creature attacks each combat if able and attacks a player other than you if able.) */
 
+static int keeper_of_keys_effect(int player, int card, event_t event){
+	if( event == EVENT_BLOCK_LEGALITY && attacking_card_controller == player ){
+		event_result = 1;
+	}
+	if( event == EVENT_CLEANUP ){ kill_card(player, card, KILL_EXILE); }
+	return 0;
+}
+
 int card_keeper_of_keys(int player, int card, event_t event){
 	/* Keeper of Keys	|3|U|U	0x200f089
 	 * Creature - Human Rogue Mutant 4/4
 	 * When ~ enters the battlefield, you become the monarch.
 	 * At the beginning of your upkeep, if you're the monarch, creatures you control can't be blocked this turn. */
 
-	if( current_turn == player && trigger_condition == TRIGGER_UPKEEP && affect_me(player, card)
-	      && reason_for_trigger_controller == player ){
-		if( who_is_the_monarch() == player && upkeep_trigger(player, card, event) ){
-			get_card_instance(player, card)->info_slot = 66;
-		}
-	}
-
-	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( event == EVENT_BLOCK_LEGALITY && affected_card_controller == 1-player && get_card_instance(player, card)->info_slot == 66 ){
-			event_result = 1;
-		}
-	}
-
-	if( event == EVENT_CLEANUP ){
-		get_card_instance(player, card)->info_slot = 0;
+	if( trigger_condition == TRIGGER_UPKEEP && current_turn == player && who_is_the_monarch() == player && upkeep_trigger(player, card, event) ){
+		create_legacy_effect(player, card, keeper_of_keys_effect);
 	}
 
 	return card_palace_sentinels(player, card, event);
@@ -1119,7 +1103,7 @@ int card_marchesas_decreee(int player, int card, event_t event){
 	}
 
 	store_attackers(player, card, event, DAT_SEPARATE_TRIGGERS, 1-player, -1, NULL);
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);
+	dat_ability(player, card, event, DAT_SEPARATE_TRIGGERS | DAT_RESOLVE_TRIGGER_MANDATORY, 1);
 	if ( event == EVENT_DAT_ABILITY )
 	{
 		lose_life(1-player, 1);
@@ -1175,18 +1159,9 @@ int card_crow_hunter_hireling(int player, int card, event_t event){
 	 * When ~ enters the battlefield, you become the monarch.
 	 * ~ can't attack unless defending player is the monarch. */
 
-	if( current_turn == player && trigger_condition == TRIGGER_UPKEEP && affect_me(player, card) && reason_for_trigger_controller == player ){
-		if( who_is_the_monarch() == player && upkeep_trigger(player, card, event) ){
-			get_card_instance(player, card)->info_slot = 66;
-		}
-	}
-
-	if( in_play(player, card) && ! is_humiliated(player, card, AL_STATIC) ){
-		if( event == EVENT_ATTACK_LEGALITY && affect_me(player, card) ){
-			if( who_is_the_monarch() != 1-player ){
-				cannot_attack(player, card, event);
-			}
-		}
+	if( event == EVENT_ATTACK_LEGALITY && affect_me(player, card) && !is_humiliated(player, card, AL_STATIC) &&
+		who_is_the_monarch() != 1-player ){
+		event_result = 1;
 	}
 
 	return card_palace_sentinels(player, card, event);
@@ -1462,8 +1437,10 @@ int card_regal_behemoth(int player, int card, event_t event){
 	}
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) ){
+		if( affected_card_controller != player ){ return 0; }
 		switch (event){
 			case EVENT_TAP_CARD:
+				if( tapped_for_mana_color < 0 ){ return 0; }
 				if (!is_what(affected_card_controller, affected_card, TYPE_LAND)){
 					return 0;
 				}
@@ -1997,10 +1974,8 @@ int card_queen_marchesa(int player, int card, event_t event){
 	deathtouch(player, card, event);
 	haste(player, card, event);
 
-	if( current_turn == player && trigger_condition == TRIGGER_UPKEEP && affect_me(player, card) ){
-		if( who_is_the_monarch() == player && upkeep_trigger(player, card, event) ){
-			upkeep_trigger_ability(player, card, event, player);
-		}
+	if( trigger_condition == TRIGGER_UPKEEP && who_is_the_monarch() == 1-player ){
+		upkeep_trigger_ability(player, card, event, player);
 	}
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
@@ -2061,7 +2036,7 @@ int card_throne_of_the_high_city(int player, int card, event_t event){
 		if( choice == CHOICE_MONARCH ){
 			instance->state |= STATE_TAPPED;
 			if( charge_mana_for_activated_ability(player, card, MANACOST_X(4)) ){
-				instance->info_slot = 1;
+				instance->info_slot = CHOICE_MONARCH;
 				kill_card(player, card, KILL_SACRIFICE);
 			}
 			else{

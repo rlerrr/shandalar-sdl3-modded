@@ -3519,7 +3519,7 @@ int card_veterans_armaments(int player, int card, event_t event){
 		if ( event == EVENT_DAT_ABILITY || 
 			(blocking(instance->damage_target_player, instance->damage_target_card, event) && ! is_humiliated(instance->damage_target_player, instance->damage_target_card, AL_TRIG)) ) 
 		{
-			int amount = count_attackers(player);
+			int amount = count_attackers(current_turn);
 			pump_until_eot(instance->damage_target_player, instance->damage_target_card, instance->damage_target_player, instance->damage_target_card, amount, amount);
 		}
 	}

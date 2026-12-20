@@ -2114,6 +2114,8 @@ int card_hedron_alignment(int player, int card, event_t event){
 	 *		in your graveyard, and on the battlefield.
 	 * |1|U: Scry 1. */
 
+	hexproof(player, card, event);
+
 	if( trigger_condition == TRIGGER_UPKEEP && affect_me(player, card) ){
 		int ai_mode = has_me_in_all_zones(player, card) ? RESOLVE_TRIGGER_MANDATORY : 0;
 		if( current_turn == player && upkeep_trigger_mode(player, card, event, (player == HUMAN ? RESOLVE_TRIGGER_OPTIONAL : ai_mode)) ){

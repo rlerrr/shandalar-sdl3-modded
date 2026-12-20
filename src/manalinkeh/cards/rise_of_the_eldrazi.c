@@ -211,12 +211,15 @@ int totem_armor(int player, int card, event_t event, int pow, int tou, int key, 
 		if( is_this_dying(t_player, t_card) ){
 			card_instance_t *enchanted = get_card_instance(t_player, t_card);
 			if( enchanted->kill_code == KILL_DESTROY || enchanted->kill_code == KILL_BURY ){
-				int is_tap = is_tapped(t_player, t_card);
-				regenerate_target_exe(t_player, t_card);
-				if( ! is_tap ){
-					untap_card_no_event(t_player, t_card);
-				}
-				kill_card(player, card, KILL_SACRIFICE);
+				// Umbra armor replaces destruction without tapping or removing
+				// the creature from combat, even when regeneration is forbidden.
+				enchanted->kill_code = 0;
+				enchanted->unknown0x14 = 0;
+				enchanted->damage_on_card = 0;
+				enchanted->token_status &= ~STATUS_DYING;
+				kill_card(player, card, KILL_DESTROY);
+				instance->targets[7].player = 0;
+				return 0;
 			}
 		}
 		instance->targets[7].player = 0;
@@ -334,7 +337,12 @@ int card_eldrazi_conscription(int player, int card, event_t event){
 	if( get_card_instance(player, card)->damage_target_player > -1 && ! is_humiliated(player, card, AL_STATIC) )
 	{
 		card_instance_t *instance = get_card_instance(player, card);
-		annihilator(instance->damage_target_player, instance->damage_target_card, event, 2);
+		store_attackers(player, card, event, 0, instance->damage_target_player, instance->damage_target_card, NULL);
+		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);
+		if( event == EVENT_DAT_ABILITY ){
+			impose_sacrifice(instance->damage_target_player, instance->damage_target_card, 1-instance->damage_target_player,
+							 2, TYPE_PERMANENT, 0, 0, 0, 0, 0, 0, 0, -1, 0);
+		}
 	}
 	return generic_aura(player, card, event, player, 10, 10, KEYWORD_TRAMPLE, 0, 0, 0, 0);
 }
@@ -4214,7 +4222,7 @@ int card_bear_umbra(int player, int card, event_t event)
 		store_attackers(player, card, event, 0, inst->damage_target_player, inst->damage_target_card, NULL);
 		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 1);
 		if ( event == EVENT_DAT_ABILITY ){
-			manipulate_all(player, card, player, TYPE_LAND, 0, 0, 0, 0, 0, 0, 0, -1, 0, ACT_UNTAP);
+			manipulate_all(player, card, inst->damage_target_player, TYPE_LAND, 0, 0, 0, 0, 0, 0, 0, -1, 0, ACT_UNTAP);
 		}
 	}
 

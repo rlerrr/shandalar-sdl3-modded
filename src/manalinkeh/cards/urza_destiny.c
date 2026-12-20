@@ -54,8 +54,10 @@ int card_apprentice_necromancer(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		int selected = validate_target_from_grave_source(player, card, player, 0);
 		if( selected != -1 ){
-			reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
-			create_targetted_legacy_effect(player, card, &haste_and_sacrifice_eot, player, selected);
+			int returned = reanimate_permanent(player, card, player, selected, REANIMATE_DEFAULT);
+			if( returned >= 0 ){
+				create_targetted_legacy_effect(player, card, &haste_and_sacrifice_eot, player, returned);
+			}
 		}
 	}
 

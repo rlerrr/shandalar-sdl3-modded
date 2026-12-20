@@ -2717,6 +2717,7 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_ROWAN_SCHOLAR_OF_SPARKS ||
 			cards_data[card].id == CARD_ID_REGAL_BLOODLORD ||
 			cards_data[card].id == CARD_ID_RESPLENDENT_ANGEL ||
+			cards_data[card].id == CARD_ID_BLOODCRAZED_GOBLIN ||
 			cards_data[card].id == CARD_ID_CRESTED_SUNMARE ||
 			cards_data[card].id == CARD_ID_ARCHFIEND_OF_DESPAIR ||
 			cards_data[card].id == CARD_ID_RIX_MAADI_GUILDMAGE ||
@@ -2735,7 +2736,9 @@ int check_card_for_rules_engine(int card){
 			cards_data[card].id == CARD_ID_SIFT_THROUGH_SANDS ||
 			cards_data[card].id == CARD_ID_RASHMI_ETERNITIES_CRAFTER ||
 			cards_data[card].id == CARD_ID_VIAL_SMASHER_THE_FIERCE ||
+			cards_data[card].id == CARD_ID_PATRICIANS_SCORN ||
 			cards_data[card].id == CARD_ID_LAMBHOLT_ELDER ||
+			cards_data[card].id == CARD_ID_SAGE_OF_ANCIENT_LORE ||
 			cards_data[card].id == CARD_ID_VOLCANIC_TORRENT
 			
 		  ){

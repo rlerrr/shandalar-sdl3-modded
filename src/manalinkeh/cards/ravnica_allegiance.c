@@ -2710,7 +2710,7 @@ int card_priest_of_forgotten_gods(int player, int card, event_t event){
 	if( event == EVENT_ACTIVATE ){
 		instance->number_of_targets = 0;
 		if (new_sacrifice(player, card, player, SAC_AS_COST, &test) && new_sacrifice(player, card, player, SAC_AS_COST | SAC_NO_CANCEL, &test)){
-			instance->number_of_targets = 0;
+			tap_card(player, card);
 			while (can_target(&td)){
 				if (!new_pick_target(&td, "TARGET_PLAYER", -1, 0)){
 					if (instance->targets[instance->number_of_targets].card == -1)	// picked cancel, not done

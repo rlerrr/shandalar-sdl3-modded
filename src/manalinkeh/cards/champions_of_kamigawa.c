@@ -4090,7 +4090,7 @@ int card_pain_kami(int player, int card, event_t event){
 		}
 	}
 
-	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME, MANACOST_X(-1), 0, &td, "TARGET_CREATURE");
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_SACRIFICE_ME, MANACOST_XR(-1, 1), 0, &td, "TARGET_CREATURE");
 }
 
 int card_painwracker_oni(int player, int card, event_t event){
@@ -4935,7 +4935,8 @@ int card_soulblast(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if( event == EVENT_CAN_CAST ){
-		if( can_sacrifice_type_as_cost(player, 1, TYPE_CREATURE) ){
+		int creatures = count_permanents_by_type(player, TYPE_CREATURE);
+		if( !creatures || can_sacrifice_type_as_cost(player, creatures, TYPE_CREATURE) ){
 			return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
 		}
 	}

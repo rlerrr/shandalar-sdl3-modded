@@ -923,7 +923,9 @@ int card_blasting_station(int player, int card, event_t event){
 	 * Artifact
 	 * |T, Sacrifice a creature: ~ deals 1 damage to any target.
 	 * Whenever a creature enters the battlefield, you may untap ~. */
-	etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, NULL, player, card);
+	if( is_tapped(player, card) ){
+		etb_ability_global(ANYBODY, event, RESOLVE_TRIGGER_AI(player), TYPE_CREATURE, NULL, player, card);
+	}
 
 	if( event == EVENT_ETB_ABILITY ){
 		untap_card(player, card);

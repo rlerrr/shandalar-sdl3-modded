@@ -726,7 +726,7 @@ int card_day_of_the_dragons(int player, int card, event_t event){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_PERMANENT);
 		this_test.subtype = SUBTYPE_DRAGON;
-		new_manipulate_all(player, card, player, &this_test, ACT_KILL_BURY);
+		new_manipulate_all(player, card, player, &this_test, ACT_KILL_SACRIFICE);
 
 		int leg = 0;
 		int idx = 0;
@@ -736,6 +736,8 @@ int card_day_of_the_dragons(int player, int card, event_t event){
 				int owner = (*loc & 0x80000000) ? 1 : 0;
 				int iid = *loc & ~0x80000000;
 				*loc = -1;
+				if( !check_rfg(owner, cards_data[iid].id) ){ continue; }
+				remove_card_from_rfg(owner, cards_data[iid].id);
 				int card_added = add_card_to_hand(player, iid);
 				if( owner != player ){
 					if( player == AI ){

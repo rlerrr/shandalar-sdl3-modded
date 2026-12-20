@@ -1679,6 +1679,7 @@ typedef enum
 	TRAP_DISCARDED_CARDS = 0x203,
 	TRAP_UNBLOCKED_CREATURES = 0x204,
 	TRAP_MAX_DAMAGE_DEALT = 0x205,
+	TRAP_CREATURE_DAMAGE_SOURCES = 0x206, // Distinct creatures that dealt damage to this player.
 #define TRAP_MAX_BYTES_PER_TURN 0x20F
 #define TRAP_NUMBYTES_BYTES_PER_TURN (TRAP_MAX_BYTES_PER_TURN - TRAP_MIN_BYTES_PER_TURN + 1)
 
@@ -2796,6 +2797,7 @@ typedef enum
 
 	/* Additional October 2022 engine selectors. */
 	REANIMATE_ATTACH_AURA_TO_REANIMATOR = 65536,
+	REANIMATE_DEFER_ETB = 1 << 17,
 	REANIMATEXTRA_EXILE_FROM_GRAVEYARD = -3,
 } reanimate_mode_t;
 
@@ -3315,6 +3317,7 @@ typedef enum
 	SET_PT_END_IF_SOURCE_LEAVES_PLAY 	= 1<<1,
 	SET_PT_END_AT_OWNERS_UPKEEP 		= 1<<2,
 	SET_PT_CULL_OTHERS_FROM_SAME_SOURCE 		= 1<<3,
+	SET_PT_END_AT_END_OF_COMBAT = 1<<4,
 } set_pt_legacy_modes_t;
 typedef enum
 {

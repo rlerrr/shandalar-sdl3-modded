@@ -259,7 +259,7 @@ static void od_shrine(int player, int card, event_t event){
 		int amount = count_graveyard_by_id(ANYBODY, csvid);
 		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
 		if( amount )
-			sp_ability_trigger(player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);	
+			sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 	}
 }
 

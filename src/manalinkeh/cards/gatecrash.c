@@ -495,7 +495,16 @@ int card_guildscorn_ward(int player, int card, event_t event){
 
 	if( in_play(player, card) && get_card_instance(player, card)->damage_target_player > -1 && ! is_humiliated(player, card, AL_KEY) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		protection_from_multicolored(instance->damage_target_player, instance->damage_target_card, event);
+		special_abilities2(instance->damage_target_player, instance->damage_target_card, event, SP_KEYWORD2_GRANTED_PROT_MISC);
+		// IPF_QUERY and IPF_ATTACH_AURA share a value. Check the source
+		// even for attachment queries so the Ward itself stays attached.
+		if( event == EVENT_PROT_MISC && affect_me(instance->damage_target_player, instance->damage_target_card) && attacking_card >= 0 ){
+			int p, c;
+			get_protection_source(1, &p, &c);
+			if( count_colors(p, c) > 1 ){
+				event_result |= 1;
+			}
+		}
 	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
@@ -6830,7 +6839,9 @@ int card_razortip_whip(int player, int card, event_t event){
 	opponent_or_pw_target_definition(player, card, &td);
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		damage_target0(player, card, 1);
+		if( valid_target(&td) ){
+			damage_target0(player, card, 1);
+		}
 		get_card_instance(player, card)->number_of_targets = 0;
 	}
 

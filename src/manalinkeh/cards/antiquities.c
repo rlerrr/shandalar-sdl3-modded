@@ -2903,7 +2903,8 @@ static int urzas_miter_effect(int player, int card, event_t event){
 					}
 					SET_BYTE2(instance->targets[11].player) = 1;
 				}
-				if( kill_code == KILL_DESTROY || kill_code == KILL_BURY ){
+				if( kill_code == KILL_DESTROY || kill_code == KILL_BURY ||
+			(kill_code == KILL_SACRIFICE && check_special_flags(affected_card_controller, affected_card, SF_KILL_STATE_BASED_ACTION)) ){
 					count_for_gfp_ability(player, card, event, player, TYPE_ARTIFACT, NULL);
 				}
 			}
@@ -2912,7 +2913,7 @@ static int urzas_miter_effect(int player, int card, event_t event){
 
 	int result = resolve_gfp_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
 
-	if( ! check_status(player, card, STATUS_INVISIBLE_FX) ){
+	if( result && !check_status(player, card, STATUS_INVISIBLE_FX) ){
 		int amount = BYTE0(result);
 		while( amount && has_mana(player, COLOR_ANY, 3) ){
 				charge_mana_while_resolving(player, card, event, player, COLOR_COLORLESS, 3);
@@ -2968,7 +2969,8 @@ int card_urzas_miter(int player, int card, event_t event){
 
 	if( event == EVENT_GRAVEYARD_FROM_PLAY ){
 		int kill_code = get_card_instance(affected_card_controller, affected_card)->kill_code;
-		if( kill_code == KILL_DESTROY || kill_code == KILL_BURY ){
+		if( kill_code == KILL_DESTROY || kill_code == KILL_BURY ||
+			(kill_code == KILL_SACRIFICE && check_special_flags(affected_card_controller, affected_card, SF_KILL_STATE_BASED_ACTION)) ){
 			count_for_gfp_ability(player, card, event, player, TYPE_ARTIFACT, NULL);
 		}
 	}

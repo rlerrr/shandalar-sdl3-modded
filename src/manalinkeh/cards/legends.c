@@ -21,7 +21,7 @@ static int song(int player, int card, event_t event, int clr){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		int trgs = 0;
-		while( can_target(&td) && trgs < 10 ){
+		while( trgs < (int)(sizeof(instance->targets) / sizeof(instance->targets[0])) && can_target(&td) ){
 				if( new_pick_target(&td, "TARGET_CREATURE", trgs, 0) ){
 					state_untargettable(instance->targets[trgs].player, instance->targets[trgs].card, 1);
 					trgs++;
@@ -40,6 +40,9 @@ static int song(int player, int card, event_t event, int clr){
 	if( event == EVENT_RESOLVE_SPELL ){
 		int i;
 		for(i=0; i<instance->number_of_targets; i++){
+			if( !validate_target(player, card, &td, i) ){
+				continue;
+			}
 			change_color(player, card, instance->targets[i].player, instance->targets[i].card, clr, CHANGE_COLOR_SET|CHANGE_COLOR_END_AT_EOT);
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -3906,8 +3909,14 @@ static int infinite_autority_legacy(int player, int card, event_t event){
 
 	if( end_of_combat_trigger(player, card, event, 2) ){
 		instance->damage_target_player = instance->damage_target_card = -1; //Unattach the legacy or will be removed along the creature
-		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
-		instance->targets[2].card = 66;
+		int p = instance->targets[0].player;
+		int c = instance->targets[0].card;
+		if( in_play(p, c) ){
+			kill_card(p, c, KILL_DESTROY);
+			if( !in_play(p, c) || get_card_instance(p, c)->kill_code == KILL_DESTROY ){
+				instance->targets[2].card = 66;
+			}
+		}
 	}
 
 	if( eot_trigger(player, card, event) ){
@@ -5347,7 +5356,7 @@ int card_nether_void(int player, int card, event_t event){
 	 * World Enchantment
 	 * Whenever a player casts a spell, counter it unless its controller pays |3. */
 
-	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_SPELL, NULL, player, card);	
+	sp_ability_trigger(ANYBODY, event, RESOLVE_TRIGGER_MANDATORY, TYPE_ANY, NULL, player, card);
 
 	if( event == EVENT_SP_ABILITY ){ 
 		int nether_effect = 1;

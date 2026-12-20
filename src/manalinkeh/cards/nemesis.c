@@ -79,7 +79,7 @@ int card_aether_barrier(int player, int card, event_t event){
 			sac = 0;
 		}
 		if( sac == 1 ){
-			player_sacrifices_a_creature(player, card, trigger_cause_controller);
+			player_sacrifices_a_permanent(player, card, trigger_cause_controller, TYPE_PERMANENT, SAC_CAUSED | SAC_NO_CANCEL);
 		}
 	}
 

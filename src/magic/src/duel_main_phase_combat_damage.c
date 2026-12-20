@@ -147,6 +147,7 @@ void assign_attacker_combat_damage(int player, int attacker_index, int has_tramp
   if (combat_damage_attacker_count <= attacker_index)
   {
     score = 0;
+    int all_blockers_lethal = 1;
     life_after_trample = g_life[defending_player];
     for (blocker_index = 0; blocker_index < ai_blocker_count; blocker_index = blocker_index + 1)
     {
@@ -169,9 +170,15 @@ void assign_attacker_combat_damage(int player, int attacker_index, int has_tramp
       }
       else
       {
+        all_blockers_lethal = 0;
         score += shared_value.terminal_total_assigned * 2;
       }
     }
+
+    // Excess is converted into player damage later. Never score a split
+    // that would trample over one blocker while another still needs lethal.
+    if (!all_blockers_lethal && life_after_trample < g_life[defending_player])
+      return;
 
     if (life_after_trample <= 0)
     {
@@ -215,10 +222,22 @@ void assign_attacker_combat_damage(int player, int attacker_index, int has_tramp
     if (mode != 0)
     {
       damage_remaining = shared_value.assignment_base - 1;
-      assignment_code = combat_damage_best_assignment_codes[attacker_index];
+      // The shortcut can produce only an illegal trample split. If no
+      // candidate scored, distribute lethal first instead of replaying a
+      // previous combat's assignment code.
+      int no_assignment = *best_low == 0x7fffffff && *best_high == 0xffff8001;
+      assignment_code = no_assignment ? 0 : combat_damage_best_assignment_codes[attacker_index];
       for (assignment_index = 0; assignment_index < ai_blocker_count; assignment_index = assignment_index + 1)
       {
         damage_to_assign = assignment_code % shared_value.assignment_base;
+        if (no_assignment)
+        {
+          int lethal = combat_damage_blocker_toughness[assignment_index];
+          for (int prior = 0; prior < attacker_index; ++prior)
+            lethal -= combat_damage_assignment_matrix[prior][assignment_index];
+          damage_to_assign = assignment_index == ai_blocker_count - 1
+                               ? damage_remaining : ClampIntToRange(lethal, 0, damage_remaining);
+        }
         if (has_damage_card_targeting(defending_player, ai_blocker_cards[assignment_index]) != 0)
         {
           damage_to_assign = 0;
@@ -251,6 +270,7 @@ void assign_attacker_combat_damage(int player, int attacker_index, int has_tramp
     {
       damage_remaining = shared_value.assignment_base - 1;
       assignment_code = 0;
+      memset(combat_damage_assignment_matrix[attacker_index], 0, sizeof(combat_damage_assignment_matrix[attacker_index]));
       for (blocker_index = ai_blocker_count - 1; 0 < blocker_index; blocker_index = blocker_index - 1)
       {
         if (combat_damage_blocker_toughness[blocker_index] < damage_remaining &&
@@ -263,10 +283,8 @@ void assign_attacker_combat_damage(int player, int attacker_index, int has_tramp
         }
         assignment_code *= shared_value.assignment_base;
       }
-      if (damage_remaining != 0)
-      {
-        assignment_code += damage_remaining;
-      }
+      combat_damage_assignment_matrix[attacker_index][0] = damage_remaining;
+      assignment_code += damage_remaining;
       combat_damage_current_assignment_codes[attacker_index] = assignment_code;
       assign_attacker_combat_damage(player, attacker_index + 1, has_trample, damage_ids, damage_step, mode, best_low, best_high);
     }

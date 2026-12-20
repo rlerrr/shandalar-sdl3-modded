@@ -151,12 +151,19 @@ int card_combat_medic(int player, int card, event_t event){
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_DAMAGE_PREVENTION, MANACOST_XW(1, 1), 0, &td, "TARGET_DAMAGE");
 }
 
-int card_farrelite_priest(int player, int card, event_t event){
-  /* Farrelite Priest |1|W|W
-   * Creature — Human Cleric 1/3
-   * {1}: Add {W} to your mana pool. If this ability has been activated four or more times this turn, sacrifice Farrelite Priest
-   * 		at the beginning of the next end step. */
+// The fourth activation creates a delayed trigger controlled by its activator.
+static int sacrifice_mana_converter(int player, int card, event_t event){
+	if( eot_trigger(player, card, event) ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( instance->damage_target_player == player && in_play(player, instance->damage_target_card) ){
+			kill_card(player, instance->damage_target_card, KILL_SACRIFICE);
+		}
+		kill_card(player, card, KILL_EXILE);
+	}
+	return 0;
+}
 
+static int mana_converter(int player, int card, event_t event, color_t color){
 	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) ){
 		return has_mana_for_activated_ability(player, card, MANACOST_X(1));
 	}
@@ -165,24 +172,30 @@ int card_farrelite_priest(int player, int card, event_t event){
 		charge_mana_multi(player, MANACOST_X(1));
 		if( spell_fizzled != 1 ){
 			card_instance_t *instance = get_card_instance(player, card);
-			produce_mana(player, COLOR_WHITE, 1);
-			if( instance->info_slot < 0 ){ instance->info_slot = 0; }
-			instance->info_slot++;
-		}
-	}
-
-	if( trigger_condition == TRIGGER_EOT && affect_me(player, card) ){
-		if(eot_trigger(player, card, event)){
-			if( get_card_instance(player, card)->info_slot >= 4 && ! check_state(player, card, STATE_OUBLIETTED) &&
-			        ! is_humiliated(player, card, AL_TRIG) )
-			{
-				kill_card(player, card, KILL_SACRIFICE);
+			produce_mana(player, color, 1);
+			if( color == COLOR_BLACK ){
+				tapped_for_mana_color = -2;
 			}
-			get_card_instance(player, card)->info_slot = 0;
+			if( instance->info_slot < 0 ){ instance->info_slot = 0; }
+			if( ++instance->info_slot == 4 ){
+				create_targetted_legacy_effect(player, card, sacrifice_mana_converter, player, card);
+			}
 		}
 	}
 
+	if( event == EVENT_CLEANUP ){
+		get_card_instance(player, card)->info_slot = 0;
+	}
 	return 0;
+}
+
+int card_farrelite_priest(int player, int card, event_t event){
+  /* Farrelite Priest |1|W|W
+   * Creature — Human Cleric 1/3
+   * {1}: Add {W} to your mana pool. If this ability has been activated four or more times this turn, sacrifice Farrelite Priest
+   * 		at the beginning of the next end step. */
+
+	return mana_converter(player, card, event, COLOR_WHITE);
 }
 
 int card_farrels_mantle(int player, int card, event_t event){
@@ -1436,33 +1449,7 @@ Initiates of the Ebon Hand	|B
 Creature - Cleric 1/1
 |1: Add |B to your mana pool. If this ability has been activated four or more times this turn, sacrifice ~ at the beginning of the next end step. */
 
-	if( event == EVENT_CAN_ACTIVATE && can_produce_mana(player, card) ){
-		return has_mana_for_activated_ability(player, card, MANACOST_X(1));
-	}
-
-	if( event == EVENT_ACTIVATE ){
-		charge_mana_multi(player, MANACOST_X(1));
-		if( spell_fizzled != 1 ){
-			card_instance_t *instance = get_card_instance(player, card);
-			produce_mana(player, COLOR_BLACK, 1);
-			tapped_for_mana_color = -2;
-			if( instance->info_slot < 0 ){ instance->info_slot = 0; }
-			instance->info_slot++;
-		}
-	}
-
-	if( trigger_condition == TRIGGER_EOT && affect_me(player, card) ){
-		if(eot_trigger(player, card, event)){
-			if( get_card_instance(player, card)->info_slot >= 4 && ! check_state(player, card, STATE_OUBLIETTED) &&
-			        ! is_humiliated(player, card, AL_TRIG) )
-			{
-				kill_card(player, card, KILL_SACRIFICE);
-			}
-			get_card_instance(player, card)->info_slot = 0;
-		}
-	}
-
-	return 0;
+	return mana_converter(player, card, event, COLOR_BLACK);
 }
 
 int card_mindstab_thrull(int player, int card, event_t event){
@@ -1914,24 +1901,12 @@ int card_dwarven_soldier(int player, int card, event_t event){
 	Creature - Dwarf Soldier 2/1
 	Whenever ~ blocks or becomes blocked by one or more Orcs, ~ gets +0/+2 until end of turn. */
 
-	if( ! is_humiliated(player, card, AL_TRIG) ){
-		if( event == EVENT_DECLARE_BLOCKERS ){
-			card_instance_t *instance = get_card_instance(player, card);
-			if( instance->state & STATE_ATTACKING ){
-				int p = 1-player;
-				int count = 0;
-				while(count < active_cards_count[p]){
-					card_instance_t *inst = get_card_instance(p, count);
-					card_data_t* card_d = get_card_data(p, count);
-					if((card_d->type & TYPE_CREATURE) && in_play(p, count) && inst->blocking == card && has_subtype(p, count, SUBTYPE_ORC) ){
-						pump_until_eot(player, card, player, card, 0, 2);
-						break;
-					}
-					count++;
-				}
-			}
-			else if( instance->blocking != 255 && has_subtype(1-player, instance->blocking, SUBTYPE_ORC) ){
+	if( event == EVENT_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_TRIG) ){
+		for(int c = 0; c < active_cards_count[1-player]; ++c){
+			if( in_play(1-player, c) && is_what(1-player, c, TYPE_CREATURE) &&
+				has_subtype(1-player, c, SUBTYPE_ORC) && is_blocking_or_blocked_by(player, card, 1-player, c) ){
 				pump_until_eot(player, card, player, card, 0, 2);
+				break;
 			}
 		}
 	}

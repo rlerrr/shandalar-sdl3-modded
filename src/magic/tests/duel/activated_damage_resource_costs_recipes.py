@@ -413,8 +413,8 @@ class ExpandedBoard(Board):
   self.activate_damage(n=1,cost='cost',tap=True,first=True)
   if self.objects['entry']['player']!=self.active:self.go(self.objects['entry']['player'])
   self.pending('entry')
-  # Printed optional untap is separately allowed to decline, even if legacy forces it.
-  # Legacy resolves this trigger mandatorily; no unsupported acceptance is queued.
+  # The human player must opt in to the untap trigger.
+  if self.owner==0 and self.mode!='decline_untap':self.emit('choose_trigger_source','source',player=self.owner)
   self.settle();self.move('entry','battlefield');self.observe('source','tapped',int(self.mode=='decline_untap'));self.receipt()
 
  def exile_damage(self):

@@ -1983,7 +1983,7 @@ int nafs_asp_legacy(int player, int card, event_t event){
 				}
 			}
 			if( dmg ){
-				damage_player(get_card_instance(player, card)->targets[0].player, dmg, player, card);
+				lose_life(current_turn, dmg);
 			}
 			get_card_instance(player, card)->targets[1].player = 66;	// prevent being asked multiple times
 			kill_card(player, card, KILL_EXILE);

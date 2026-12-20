@@ -1716,7 +1716,7 @@ int card_slumbering_dragon(int player, int card, event_t event)
 
   // Whenever a creature attacks you or a planeswalker you control, put a +1/+1 counter on ~.
 	store_attackers(player, card, event, DAT_SEPARATE_TRIGGERS, 1-player, -1, NULL);
-	dat_ability(player, card, event, DAT_SEPARATE_TRIGGERS | RESOLVE_TRIGGER_MANDATORY, 0);
+	dat_ability(player, card, event, DAT_SEPARATE_TRIGGERS | DAT_RESOLVE_TRIGGER_MANDATORY, 1);
 	if ( event == EVENT_DAT_ABILITY )
 		add_1_1_counter(player, card, player, card);
 

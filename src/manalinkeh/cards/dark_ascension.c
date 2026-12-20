@@ -3197,14 +3197,11 @@ int card_increasing_savagery(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if(event == EVENT_RESOLVE_SPELL ){
-			if( get_flashback(player, card) ){
-				add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 10);
-				kill_card(player, card, KILL_EXILE);
+			int flashback = get_flashback(player, card);
+			if( valid_target(&td) ){
+				add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, flashback ? 10 : 5);
 			}
-			else{
-				add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 5);
-				kill_card(player, card, KILL_DESTROY);
-			}
+			kill_card(player, card, flashback ? KILL_EXILE : KILL_DESTROY);
 		}
 		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
 	}

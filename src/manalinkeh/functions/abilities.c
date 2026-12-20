@@ -135,6 +135,9 @@ int set_pt_legacy(int player, int card, event_t event){
 	if( instance->targets[1].player > -1){
 		int mode = instance->targets[1].player;
 		int end_effect = 0;
+		if( (mode & SET_PT_END_AT_END_OF_COMBAT) && end_of_combat_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
+			end_effect = 1;
+		}
 		if( (mode & SET_PT_END_AT_EOT) && event == EVENT_CLEANUP ){
 			end_effect = 1;
 		}

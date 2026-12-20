@@ -2230,16 +2230,12 @@ int card_cold_snap(int player, int card, event_t event)
 
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY)
 	{
-	  if (player == current_turn)
-		{
-		  cumulative_upkeep(player, card, event, MANACOST_X(2));	// Also calls upkeep_trigger_ability()
-		  if (!in_play(player, card))
-			return 0;
-		}
-
 	  int count = count_snow_permanents(current_turn, TYPE_LAND, 0);
 	  if (count > 0)
 		damage_player(current_turn, count, player, card);
+
+	  if (player == current_turn)
+		cumulative_upkeep(player, card, event, MANACOST_X(2));
 	}
 
   return global_enchantment(player, card, event);
@@ -3922,7 +3918,7 @@ int card_gangrenous_zombies(int player, int card, event_t event){
 				}
 				count++;
 		}
-		new_damage_all(player, card, ANYBODY, damage, NDA_PLAYER_TOO, NULL);
+		new_damage_all(player, card, ANYBODY, damage, NDA_PLAYER_TOO | NDA_ALL_CREATURES, NULL);
 	}
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_SACRIFICE_ME, MANACOST0, 0, NULL, NULL);
@@ -6382,7 +6378,11 @@ int card_maddening_wind(int player, int card, event_t event)
 	   * At the beginning of the upkeep of enchanted creature's controller, ~ deals 2 damage to that player. */
 
 	cumulative_upkeep(player, card, event, MANACOST_G(1));
-	damage_enchanted_permanent_controller_at_upkeep(player, card, event, 2);
+	// Keep the damage separate from cumulative upkeep's callback.
+	if( get_card_instance(player, card)->damage_target_player == current_turn &&
+		upkeep_trigger(player, card, event) ){
+		damage_player(current_turn, 2, player, card);
+	}
 
 	if( ! IS_AURA_EVENT(player, card, event) ){
 		return 0;
@@ -8776,9 +8776,10 @@ int card_soul_barrier(int player, int card, event_t event){
 	sp_ability_trigger(1-player, event, RESOLVE_TRIGGER_MANDATORY, TYPE_CREATURE, NULL, player, card);	
 
 	if( event == EVENT_SP_ABILITY ){ 
+		int isolation_cell = get_id(player, card) == CARD_ID_ISOLATION_CELL;
 		int choice = 0;
 		if( has_mana(1-player, COLOR_COLORLESS, 2) ){
-			choice = do_dialog(1-player, player, card, -1, -1, " Pay 2\n Take 2 damage", life[player]-2 >= 6 ? 1 : 0);
+			choice = do_dialog(1-player, player, card, -1, -1, isolation_cell ? " Pay 2\n Lose 2 life" : " Pay 2\n Take 2 damage", life[player]-2 >= 6 ? 1 : 0);
 		}
 		if( choice == 0 ){
 			charge_mana(1-player, COLOR_COLORLESS, 2);
@@ -8787,7 +8788,11 @@ int card_soul_barrier(int player, int card, event_t event){
 			}
 		}
 		if( choice == 1 ){
-			damage_player(1-player, 2, player, card);
+			if( isolation_cell ){
+				lose_life(1-player, 2);
+			} else {
+				damage_player(1-player, 2, player, card);
+			}
 		}
 	}
 

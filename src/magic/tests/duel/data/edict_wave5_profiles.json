@@ -1205,7 +1205,6 @@
           "AI artifact-land keep policy uses ordinary-land controls; human caster covers artifact-land retention for both players"
         ],
         "keep_mode": "nonland_types",
-        "ai_keep_inputs": "opponent_twice_when_both",
         "counter_response": true,
         "witness_universe": [
           "Air Elemental",

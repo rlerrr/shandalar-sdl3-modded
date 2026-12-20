@@ -4750,7 +4750,9 @@ int card_shivan_hellkite(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		damage_target0(player, card, 1);
+		if( valid_target(&td) ){
+			damage_target0(player, card, 1);
+		}
 	}
 
 	return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_XR(1, 1), 0, &td, "TARGET_ANY");

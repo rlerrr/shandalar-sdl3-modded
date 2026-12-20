@@ -3193,14 +3193,26 @@ int card_ever_after(int player, int card, event_t event){
 	new_default_test_definition(&this_test, TYPE_CREATURE, msg);
 
 	if( event == EVENT_RESOLVE_SPELL ){
+		int entered[2], count = 0;
+		int resolved = get_card_instance(player, card)->info_slot == 0;
 		int i;
 		for(i=0; i<get_card_instance(player, card)->info_slot; i++){
 			int selected = validate_target_from_grave(player, card, player, i);
 			if( selected != -1 ){
-				reanimate_permanent(player, card, player, selected, REANIMATE_ADD_BLACK_ZOMBIE);
+				resolved = 1;
+				int added = reanimate_permanent(player, card, player, selected, REANIMATE_ADD_BLACK_ZOMBIE | REANIMATE_DEFER_ETB);
+				if( added >= 0 ){ entered[count++] = added; }
 			}
 		}
-		deck_ptr[player][count_deck(player)] = get_original_internal_card_id(player, card);
+		if( !resolved ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
+		for(i=0; i<count; ++i){
+			announce_group_entry(player, entered[i]);
+		}
+		int owner = get_owner(player, card);
+		deck_ptr[owner][count_deck(owner)] = get_original_internal_card_id(player, card);
 		obliterate_card(player, card);
 	}
 
@@ -5128,9 +5140,9 @@ int card_briarbridge_patrol(int player, int card, event_t event){
 		investigate(player, card, player);
 	}
 
-	if( current_turn == player && trigger_condition == TRIGGER_EOT && affect_me(player, card) ){
+	if( trigger_condition == TRIGGER_EOT && affect_me(player, card) ){
 		if( get_trap_condition(player, TRAP_CLUES_SACRIFICED) >= 3 &&
-			eot_trigger_mode(player, card, event, player, RESOLVE_TRIGGER_AI(player)) )
+			eot_trigger_mode(player, card, event, ANYBODY, RESOLVE_TRIGGER_AI(player)) )
 		{
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card to put onto the battlefield.");
@@ -5322,8 +5334,8 @@ int card_duskwatch_recruiter(int player, int card, event_t event){
 				card_instance_t *instance = get_card_instance( player, card);
 				reveal_card(instance->parent_controller, instance->parent_card, player, selected);
 				amount--;
-				put_top_x_on_bottom(player, player, amount);
 			}
+			put_top_x_on_bottom(player, player, amount);
 		}
 	}
 

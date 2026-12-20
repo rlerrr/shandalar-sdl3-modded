@@ -589,6 +589,11 @@ int effect_damage(int player, int card, event_t event)
 		  // Record various types of damage taken
 		  increase_trap_condition(damaged_player, TRAP_DAMAGE_TAKEN, damage_dealt);
 
+		  // Count a creature only on its first hit to this player this turn.
+		  if (damage_dealt > 0 && (instance->targets[3].player & TYPE_CREATURE)
+			  && !check_special_flags2(src_p, src_c, damaged_player == 0 ? SF2_HAS_DAMAGED_PLAYER0 : SF2_HAS_DAMAGED_PLAYER1))
+			increase_trap_condition(damaged_player, TRAP_CREATURE_DAMAGE_SOURCES, 1);
+
 		  if (instance->targets[3].player & TYPE_ARTIFACT)
 			increase_trap_condition(damaged_player, TRAP_ARTIFACT_DAMAGE_TAKEN, damage_dealt);
 

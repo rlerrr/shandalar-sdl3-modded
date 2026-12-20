@@ -954,7 +954,7 @@ int card_baloth_cage_trap(int player, int card, event_t event){
 	Create a 4/4 |Sgreen Beast creature token. */
 
 	if( event == EVENT_MODIFY_COST ){
-		if( get_trap_condition(1-player, TRAP_ARTIFACTS_PLAYED) == 1 ){
+		if( get_trap_condition(1-player, TRAP_ARTIFACTS_PLAYED) >= 1 ){
 			COST_COLORLESS-=2;
 			COST_GREEN--;
 		}
@@ -3408,7 +3408,7 @@ int card_inferno_trap(int player, int card, event_t event){
 	If you've been dealt damage by two or more creatures this turn, you may pay |R rather than pay ~'s mana cost.
 	~ deals 4 damage to target creature. */
 
-	if( event == EVENT_MODIFY_COST && get_trap_condition(1-player, TRAP_UNBLOCKED_CREATURES) >= 2 && current_phase >= PHASE_MAIN2 ){
+	if( event == EVENT_MODIFY_COST && get_trap_condition(player, TRAP_CREATURE_DAMAGE_SOURCES) >= 2 ){
 		COST_COLORLESS -= 3;
 	}
 
@@ -4882,19 +4882,8 @@ int card_lethargy_trap(int player, int card, event_t event){
 	If three or more creatures are attacking, you may pay |U rather than pay ~'s mana cost.
 	Attacking creatures get -3/-0 until end of turn. */
 
-	 if( event == EVENT_MODIFY_COST && current_phase > PHASE_MAIN1 && current_phase < PHASE_MAIN2  && current_turn == 1-player){
-		int i=0;
-		int count = 0;
-		int p = 1-player;
-		for(i=0;i<active_cards_count[p]; i++){
-			card_instance_t *instance2 = get_card_instance(p, i);
-			if( instance2->state & STATE_ATTACKING ){
-				count++;;
-			}
-		}
-		if( count >= 3 ){
-			COST_COLORLESS -=3 ;
-		}
+	if( event == EVENT_MODIFY_COST && count_attackers(current_turn) >= 3 ){
+		COST_COLORLESS -= 3;
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
@@ -5040,6 +5029,17 @@ int card_mindbreak_trap(int player, int card, event_t event){
 	if( event == EVENT_MODIFY_COST && get_specific_storm_count(1-player) >= 3 ){
 		COST_BLUE -= 2;
 		COST_COLORLESS -= 2;
+	}
+	if( event == EVENT_CAN_CAST && !card_dissipate(player, card, event) ){
+		return basic_spell(player, card, event);
+	}
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) && !card_dissipate(player, card, EVENT_CAN_CAST) ){
+		get_card_instance(player, card)->number_of_targets = 0;
+		return 0;
+	}
+	if( event == EVENT_RESOLVE_SPELL && get_card_instance(player, card)->number_of_targets == 0 ){
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
 	}
 	return card_dissipate(player, card, event);
 }

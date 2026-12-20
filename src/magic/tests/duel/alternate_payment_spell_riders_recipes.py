@@ -278,7 +278,7 @@ class FollowerBoard(Board):
   if c in (SNAPBACK,PYRO,MANTRA,UNMASK,BLAZING,SICKENING,SCARS):
    if not m.startswith('paid'):
     color={SNAPBACK:'Reach Through Mists',PYRO:'Lightning Bolt',MANTRA:'Healing Salve',UNMASK:'Dark Ritual',BLAZING:'Hill Giant',SICKENING:'Bog Wraith',SCARS:'Healing Salve'}[c];self.add('pitch',('Dark Ritual' if c==MANTRA else 'Squire') if m=='wrong_pitch' else color,p,'hand')
-    if c in (BLAZING,SICKENING):self.add('pitch_spare','Shivan Dragon' if c==BLAZING else 'Sengir Vampire',p,'hand')
+    if c in (BLAZING,SICKENING):self.add('pitch_spare','Squire' if m=='wrong_pitch' else 'Shivan Dragon' if c==BLAZING else 'Sengir Vampire',p,'hand')
    if c==UNMASK:
     actor=p if m=='own_target' else q
     if m!='lands_only':self.add('discard','Lightning Bolt',actor,'hand')

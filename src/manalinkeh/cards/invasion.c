@@ -950,7 +950,12 @@ int card_barrins_spite(int player, int card, event_t event){
 		int legal_targets = validate_target(player, card, &td, 0) | (2*validate_target(player, card, &td, 1));
 		if( legal_targets ){
 			if( legal_targets & 1 ){
-				if( legal_targets & 2 ){
+				if( !(legal_targets & 2) ){
+					if( can_sacrifice(player, instance->targets[0].player, 1, TYPE_CREATURE, 0) ){
+						kill_card(instance->targets[0].player, instance->targets[0].card, KILL_SACRIFICE);
+					}
+				}
+				else{
 					int p, c;
 					for(p=0; p<2; p++){
 						for(c=0; c<active_cards_count[p]; c++){

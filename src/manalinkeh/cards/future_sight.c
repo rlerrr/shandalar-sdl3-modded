@@ -2571,7 +2571,7 @@ int card_patricians_scorn(int player, int card, event_t event){
 	Destroy all enchantments. */
 
 	if( event == EVENT_MODIFY_COST ){
-		if( get_stormcolor_count(player, COLOR_WHITE) > 1){
+		if( get_stormcolor_count(player, COLOR_WHITE) > 0){
 			null_casting_cost(player, card);
 		}
 	}

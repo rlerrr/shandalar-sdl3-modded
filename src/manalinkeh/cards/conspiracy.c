@@ -1360,8 +1360,9 @@ int card_reign_of_the_pit(int player, int card, event_t event){
 		int i;
 		for(i=0; i<2; i++){
 			int p = i == 0 ? player : 1-player;
-			impose_sacrifice(player, card, p, 1, TYPE_CREATURE, 0, 0, 0, 0, 0, 0, 0, -1, 0);
-			amount+=get_card_instance(player, card)->targets[2].player;
+			if( impose_sacrifice(player, card, p, 1, TYPE_CREATURE, 0, 0, 0, 0, 0, 0, 0, -1, 0) ){
+				amount += get_card_instance(player, card)->targets[2].player;
+			}
 		}
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_DEMON, &token);
@@ -1756,12 +1757,14 @@ int card_scourge_of_the_throne(int player, int card, event_t event){
 	*/
 
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if ( event == EVENT_DAT_ABILITY && life[1-player] >= life[player] )
-	{
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_DONT_REPORT_VALUE, 0);
+	if( event == EVENT_DAT_ABILITY ){
+		card_instance_t *instance = get_card_instance(player, card);
+		int first_attack = instance->info_slot != 1;
+		instance->info_slot = 1;
+		if( life[1-player] < life[player] ){ return 0; }
 		add_1_1_counter(player, card, player, card);
-		get_card_instance(player, card)->info_slot++;
-		if(get_card_instance(player, card)->info_slot == 1 ){
+		if( first_attack ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
 			this_test.state = STATE_ATTACKING;

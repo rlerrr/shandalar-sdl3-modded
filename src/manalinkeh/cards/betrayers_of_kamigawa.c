@@ -67,13 +67,11 @@ static int shoal(int player, int card, event_t event, test_definition_t *test, t
 	};
 
 	if( event == EVENT_MODIFY_COST ){
-		test->zone = TARGET_ZONE_HAND;
 		int nullify_cc = 0;
-		if( player == AI ){
-			test->cmc = get_cmc(player, card);
-			test->cmc_flag = F5_CMC_GREATER_THAN_VALUE;
-			if( check_battlefield_for_special_card(player, card, player, CBFSC_GET_COUNT, test) > 1 ){
+		for(int c = 0; c < active_cards_count[player]; ++c){
+			if( c != card && in_hand(player, c) && (get_color(player, c) & test->color) ){
 				nullify_cc = 1;
+				break;
 			}
 		}
 		if( nullify_cc ){
@@ -102,15 +100,6 @@ static int shoal(int player, int card, event_t event, test_definition_t *test, t
 			}
 
 			if( choice == CHOICE_PITCH ){
-				if( player == AI ){
-					test->cmc = get_cmc(player, card);
-					test->cmc_flag = F5_CMC_GREATER_THAN_VALUE;
-					if( test->color == COLOR_TEST_BLUE ){
-						int spell_cmc = get_cmc(card_on_stack_controller, card_on_stack)+2;
-						test->cmc = spell_cmc-1;
-						test->cmc_flag = F5_CMC_GREATER_THAN_VALUE;
-					}
-				}
 				int selected = new_select_a_card(player, player, TUTOR_FROM_HAND, 0, AI_MAX_CMC, -1, test);
 				if( selected == -1 ){
 					spell_fizzled = 1;
@@ -792,15 +781,6 @@ ARCANE(card_disrupting_shoal){
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		if( player == AI ){
-			int spell_cmc = get_cmc(card_on_stack_controller, card_on_stack)+2;
-			test.cmc = spell_cmc-1;
-			test.cmc_flag = F5_CMC_GREATER_THAN_VALUE;
-			test.zone = TARGET_ZONE_HAND;
-			if( ! check_battlefield_for_special_card(player, card, player, CBFSC_CHECK_ONLY, &test) ){
-				ai_modifier -= 100;
-			}
-		}
 		shoal(player, card, event, &test, &td, "TARGET_SPELL", NULL, NULL);
 		if( spell_fizzled != 1 ){
 			return counterspell(player, card, event, &td, 0);
@@ -2504,31 +2484,41 @@ int card_scourge_of_numai(int player, int card, event_t event){
 
 // Shimmering Glasskite => 0x200c5b4 card_jetting_glasskite
 
-static int redirect_damage_legacy(int player, int card, event_t event){
+static int redirect_shoal_damage(int player, card_instance_t *damage, target_t destination, int remaining){
+	if( remaining <= 0 || damage->info_slot <= 0 || damage->damage_target_player != player
+		|| (damage->damage_target_card >= 0 && !is_what(player, damage->damage_target_card, TYPE_CREATURE)) ){
+		return remaining;
+	}
+	if( damage->info_slot > remaining ){
+		damage->info_slot -= remaining;
+		damage_creature(destination.player, destination.card, remaining, damage->damage_source_player, damage->damage_source_card);
+		return 0;
+	}
+	damage->damage_target_player = destination.player;
+	damage->damage_target_card = destination.card;
+	return remaining - damage->info_slot;
+}
 
+static int redirect_damage_legacy(int player, int card, event_t event){
+	card_instance_t *instance = get_card_instance(player, card);
 	if( event == EVENT_PREVENT_DAMAGE ){
-		card_instance_t *instance = get_card_instance(player, card);
 		card_instance_t *damage = get_card_instance(affected_card_controller, affected_card);
-		if( damage->info_slot > 0 && damage->internal_card_id == damage_card ){
-			if( damage->damage_source_player == instance->targets[0].player && damage->damage_source_card == instance->targets[0].card ){
-				if( ! check_state(affected_card_controller, affected_card, STATE_CANNOT_TARGET) ){
-					damage->damage_target_player = instance->targets[1].player;
-					damage->damage_target_card = instance->targets[1].card;
-					instance->counter_toughness -= damage->info_slot;
-					if( ! instance->counter_toughness ){
-						kill_card(player, card, KILL_EXILE);
-					}
-				}
+		if( damage->internal_card_id == damage_card
+			&& damage->damage_source_player == instance->targets[0].player
+			&& damage->damage_source_card == instance->targets[0].card
+			&& !check_state(affected_card_controller, affected_card, STATE_CANNOT_TARGET) ){
+			instance->targets[2].card = redirect_shoal_damage(player, damage, instance->targets[1], instance->targets[2].card);
+			if( !instance->targets[2].card ){
+				kill_card(player, card, KILL_EXILE);
 			}
 		}
 	}
-
-	if( event == EVENT_CLEANUP && get_card_instance(player, card)->targets[1].player > -1 ){
+	if( event == EVENT_CLEANUP ){
 		kill_card(player, card, KILL_EXILE);
 	}
-
 	return 0;
 }
+
 ARCANE(card_shining_shoal){
 	/* Shining Shoal	|X|W|W	0x20062b3
 	 * Instant - Arcane
@@ -2552,9 +2542,7 @@ ARCANE(card_shining_shoal){
 		if( valid_target(&td) && validate_target(player, card, &td2, 1) ){
 			int max = instance->info_slot;
 			card_instance_t *damage = get_card_instance(instance->targets[0].player, instance->targets[0].card);
-			damage->damage_target_player = instance->targets[1].player;
-			damage->damage_target_card = instance->targets[1].card;
-			max -= instance->info_slot;
+			max = redirect_shoal_damage(player, damage, instance->targets[1], max);
 			if( max ){
 				int legacy = create_legacy_effect(player, card, &redirect_damage_legacy);
 				card_instance_t *leg = get_card_instance(player, legacy);
@@ -2563,7 +2551,7 @@ ARCANE(card_shining_shoal){
 				leg->targets[1] = instance->targets[1];
 				leg->targets[2].player = 1;
 				leg->number_of_targets = 2;
-				leg->counter_toughness = max;
+				leg->targets[2].card = max;
 			}
 		}
 	}

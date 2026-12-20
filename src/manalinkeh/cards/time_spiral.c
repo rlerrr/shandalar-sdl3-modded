@@ -5186,6 +5186,10 @@ int card_riftwing_cloudskate(int player, int card, event_t event){
 }
 
 static int saffi_legacy(int player, int card, event_t event){
+	if( event == EVENT_CLEANUP ){
+		kill_card(player, card, KILL_EXILE);
+		return 0;
+	}
 
 	if( get_card_instance(player, card)->damage_target_player > -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -5233,10 +5237,9 @@ int card_saffi_eriksdotter(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) ){
+		if( valid_target(&td) && get_owner(instance->targets[0].player, instance->targets[0].card) == player ){
 			create_targetted_legacy_effect(player, card, &saffi_legacy, instance->targets[0].player, instance->targets[0].card);
 		}
 	}

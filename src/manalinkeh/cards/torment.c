@@ -1536,6 +1536,19 @@ int card_gurzigost(int player, int card, event_t event){
 	At the beginning of your upkeep, sacrifice ~ unless you put two cards from your graveyard on the bottom of your library.
 	|G|G, Discard a card: You may have ~ assign its combat damage this turn as though it weren't blocked. */
 
+	if( event == EVENT_CAN_ACTIVATE || event == EVENT_ACTIVATE ){
+		return generic_activated_ability(player, card, event, GAA_DISCARD, MANACOST_G(2), 0, NULL, NULL);
+	}
+	if( event == EVENT_RESOLVE_ACTIVATION ){
+		card_instance_t *instance = get_card_instance(player, card);
+		if( in_play(instance->parent_controller, instance->parent_card) ){
+			get_card_instance(instance->parent_controller, instance->parent_card)->info_slot = 1;
+		}
+	}
+	if( event == EVENT_CLEANUP ){
+		get_card_instance(player, card)->info_slot = 0;
+	}
+
 	if( event == EVENT_DEAL_DAMAGE && get_card_instance(player, card)->info_slot == 1){
 		card_instance_t *damage= get_card_instance( affected_card_controller, affected_card);
 		if( damage->internal_card_id == damage_card ){
@@ -1546,7 +1559,7 @@ int card_gurzigost(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_DECLARE_BLOCKERS && is_attacking(player, card) && ! is_unblocked(player, card)){
-		if( has_mana(player, COLOR_GREEN, 2) && hand_count[player] > 0 ){
+		if( get_card_instance(player, card)->info_slot != 1 && can_use_activated_abilities(player, card) && has_mana(player, COLOR_GREEN, 2) && hand_count[player] > 0 ){
 			int choice = do_dialog(player, player, card, -1, -1, " Deal damage normally\n Ignore Blocker", 1);
 			if( choice == 1 ){
 				charge_mana(player, COLOR_GREEN, 2);

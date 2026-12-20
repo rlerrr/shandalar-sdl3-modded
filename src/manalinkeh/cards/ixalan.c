@@ -343,6 +343,10 @@ int card_settle_the_wreckage(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_PLAYERS;
 
 	if( event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		test_definition_t this_test1;
 		default_test_definition(&this_test1, TYPE_CREATURE);
 		this_test1.state = STATE_ATTACKING;
@@ -593,6 +597,10 @@ int card_rivers_rebuke(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card );
 
 	if(event == EVENT_RESOLVE_SPELL ){
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
+		}
 		test_definition_t this_test;
 
 		default_test_definition(&this_test, TYPE_ENCHANTMENT);
@@ -1488,10 +1496,12 @@ int card_star_of_extinction(int player, int card, event_t event){
 	default_target_definition(player, card, &td, TYPE_LAND);
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) ){
-			card_instance_t *instance = get_card_instance(player, card);
-			kill_card( instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+		if( !valid_target(&td) ){
+			kill_card(player, card, KILL_DESTROY);
+			return 0;
 		}
+		card_instance_t *instance = get_card_instance(player, card);
+		kill_card( instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
 
 		int i, c;
 		for (i = 0; i < 2; i++){

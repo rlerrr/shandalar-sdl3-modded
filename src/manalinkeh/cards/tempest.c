@@ -3834,8 +3834,7 @@ int card_precognition(int player, int card, event_t event){
 					 selected = 0;
 				}
 				if( selected != -1 ){
-					deck[ count_deck(player) ] = deck[0];
-					remove_card_from_deck( player, 0 );
+					put_top_card_of_deck_to_bottom(1-player);
 				}
 			}
 		}
