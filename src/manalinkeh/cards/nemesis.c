@@ -1287,7 +1287,7 @@ int card_murderous_betrayal(int player, int card, event_t event){
 		kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
 	}
 
-	return generic_activated_ability(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_B(2),
+	return generic_activated_ability(player, card, event, GAA_CAN_TARGET | GAA_LITERAL_PROMPT, MANACOST_B(2),
 									(life[player]+1)/2, &td,
 									get_sleighted_color_text(player, card, "Select target non%s creature.", COLOR_BLACK));
 }
@@ -2289,7 +2289,7 @@ int card_seal_of_doom(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_DESTROY);
+			kill_card(instance->targets[0].player, instance->targets[0].card, KILL_BURY);
 		}
 	}
 

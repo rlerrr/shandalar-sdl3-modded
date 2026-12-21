@@ -2710,6 +2710,9 @@ int card_soul_stair_expedition(int player, int card, event_t event)
    * Landfall - Whenever a land enters the battlefield under your control, you may put a quest counter on ~.
    * Remove three quest counters from ~ and sacrifice it: Return up to two target creature cards from your graveyard to your hand. */
 
+  if (event == EVENT_CAN_CAST)
+	return global_enchantment(player, card, event);
+
   landfall_mode(player, card, event, RESOLVE_TRIGGER_AI(player));
   if( event == EVENT_ETB_ABILITY )
 	   add_counter(player, card, player, card, COUNTER_QUEST);

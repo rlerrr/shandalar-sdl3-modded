@@ -1043,10 +1043,10 @@ int card_genesis_wave(int player, int card, event_t event){
 				}
 				int amount = max;
 				char msg[100];
-				scnprintf(msg, 100, "Select a permanent card with CMC <= %d.", max);
+				scnprintf(msg, 100, "Select a permanent card with CMC <= %d.", instance->info_slot);
 				test_definition_t test;
 				new_default_test_definition(&test, TYPE_PERMANENT, msg);
-				test.cmc = max + 1;
+				test.cmc = instance->info_slot + 1;
 				test.cmc_flag = F5_CMC_LESSER_THAN_VALUE;
 				while( amount ){
 						int selected = select_card_from_zone(player, player, deck_copy, amount, 0, AI_MAX_VALUE, -1, &test);
@@ -1068,8 +1068,8 @@ int card_genesis_wave(int player, int card, event_t event){
 					mill(player, amount);
 				}
 			}
-			kill_card(player, card, KILL_DESTROY);
 		}
+		kill_card(player, card, KILL_DESTROY);
 	}
 
 	return generic_spell(player, card, event, GS_X_SPELL, NULL, NULL, 0, NULL);
@@ -4166,6 +4166,8 @@ int card_halt_order(int player, int card, event_t event){
 			real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
 			draw_cards(player, 1);
 		}
+		kill_card(player, card, KILL_DESTROY);
+		return 0;
 	}
 
 	return generic_spell(player, card, event, GS_COUNTERSPELL, &td, NULL, 1, NULL);

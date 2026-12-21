@@ -5428,9 +5428,10 @@ int card_unerring_sling(int player, int card, event_t event){
 		if( charge_mana_for_activated_ability(player, card, MANACOST_X(3)) ){
 			int to_tap = -1;
 			if( new_pick_target(&td1, "Select an untapped creature you control.", 0, 1 | GS_LITERAL_PROMPT) ){
-				to_tap = instance->targets[0].player;
+				to_tap = instance->targets[0].card;
 				instance->number_of_targets = 0;
 				if( new_pick_target(&td, "Select target attacking or blocking creature.", 0, 1 | GS_LITERAL_PROMPT) ){
+					tap_card(player, card);
 					tap_card(player, to_tap);
 					instance->info_slot = get_power(player, to_tap);
 				}

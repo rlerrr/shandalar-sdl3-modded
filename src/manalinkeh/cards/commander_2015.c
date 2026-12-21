@@ -138,6 +138,8 @@ int card_oreskos_explorer(int player, int card, event_t event){
 			this_test.subtype = get_hacked_subtype(player, card, SUBTYPE_PLAINS);
 
 			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
+		} else {
+			shuffle(player);
 		}
 	}
 
@@ -1426,11 +1428,11 @@ int card_great_oak_guardian(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( can_target(&td) && pick_target(&td, "TARGET_PLAYER") ){
-			pump_creatures_until_eot(player, card, player, 0, 2, 2, 0, 0, NULL);
+			pump_creatures_until_eot(player, card, instance->targets[0].player, 0, 2, 2, 0, 0, NULL);
 
 			test_definition_t test;
 			default_test_definition(&test, TYPE_CREATURE);
-			new_manipulate_all(player, card, player, &test, ACT_UNTAP);
+			new_manipulate_all(player, card, instance->targets[0].player, &test, ACT_UNTAP);
 		}
 		instance->number_of_targets = 0;
 	}

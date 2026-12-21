@@ -615,8 +615,9 @@ int card_disciple_of_bolas(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY ){
 		test_definition_t test;
 		new_default_test_definition(&test, TYPE_CREATURE, "Select a creature to sacrifice.");
+		test.not_me = 1;
 		int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_CAUSED|SAC_RETURN_CHOICE|SAC_NO_CANCEL, &test);
-		if( sac ){
+		if( sac != -1 && sac != 0 ){
 			int amount = get_power(BYTE2(sac), BYTE3(sac));
 			kill_card(BYTE2(sac), BYTE3(sac), KILL_SACRIFICE);
 			gain_life(player, amount);

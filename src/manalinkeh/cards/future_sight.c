@@ -1195,9 +1195,7 @@ int card_gathan_raiders(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CAN_UNMORPH ){
-		if( hand_count[player] > 0 ){
-			return 1;
-		}
+		return hand_count[player] > 0;
 	}
 
 	if( event == EVENT_UNMORPH ){
@@ -3745,7 +3743,7 @@ int card_unblinking_bleb(int player, int card, event_t event){
 	Whenever ~ or another permanent is turned face up, you may scry 2. (Look at the top two cards of your library,
 	then put any number of them on the bottom of your library and the rest on top in any order.) */
 
-	if( event == EVENT_TURNED_FACE_UP ){
+	if( event == EVENT_TURNED_FACE_UP && do_dialog(player, player, card, -1, -1, " Scry 2\n Pass", 0) == 0 ){
 		scry(player, 2);
 	}
 

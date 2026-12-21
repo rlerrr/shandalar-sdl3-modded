@@ -2477,7 +2477,7 @@ int card_orc_general(int player, int card, event_t event){
 	td.preferred_controller = td.allowed_controller = player;
 	td.illegal_abilities = 0;
 	td.extra = target_predicate_extra(is_orc_or_goblin_and_can_be_sacrificed);
-	td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
+	td.special = TARGET_SPECIAL_EXTRA_FUNCTION | TARGET_SPECIAL_NOT_ME;
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2495,7 +2495,14 @@ int card_orc_general(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		pump_subtype_until_eot(instance->parent_controller, instance->parent_card, player, SUBTYPE_ORC, 1, 1, 0, 0);
+		for( int p = 0; p < 2; ++p ){
+			for( int c = 0; c < active_cards_count[p]; ++c ){
+				if( (p != instance->parent_controller || c != instance->parent_card) && in_play(p, c)
+					&& is_what(p, c, TYPE_CREATURE) && has_subtype(p, c, SUBTYPE_ORC) ){
+					pump_until_eot(player, card, p, c, 1, 1);
+				}
+			}
+		}
 	}
 
 	return 0;

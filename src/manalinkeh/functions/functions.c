@@ -1693,6 +1693,14 @@ static int effect_does_not_untap(int player, int card, event_t event ){
 	int t_player = instance->damage_target_player;
 	int t_card = instance->damage_target_card;
 
+	if( flags >= 0 && (flags & EDNT_REMAIN_TAPPED_UNTIL_SOURCE_LEAVES_PLAY) &&
+		(instance->targets[1].player != player || instance->targets[1].card < 0 ||
+		 !in_play(player, instance->targets[1].card)) ){
+		remove_special_flags2(t_player, t_card, SF2_COULD_NOT_UNTAP);
+		kill_card(player, card, KILL_EXILE);
+		return 0;
+	}
+
 	if( flags && (flags & EDNT_TAP_AT_END_OF_COMBAT) ){
 		if( end_of_combat_trigger(player, card, event, 2) ){
 			tap_card(t_player, t_card);
@@ -2501,6 +2509,17 @@ void tax_attack(int player, int card, event_t event){
 		forbid_attack == 0 && ! (is_humiliated(player, card, AL_STATIC))
 	  ){
 		if( affect_me( trigger_cause_controller, trigger_cause ) && reason_for_trigger_controller == affected_card_controller ){
+			if( check_special_flags(trigger_cause_controller, trigger_cause, SF_ATTACKING_PWALKER) ){
+				switch( get_id(player, card) ){
+					case CARD_ID_PROPAGANDA:
+					case CARD_ID_GHOSTLY_PRISON:
+					case CARD_ID_WINDBORN_MUSE:
+					case CARD_ID_KOSKUN_FALLS:
+					case CARD_ID_ELEPHANT_GRASS:
+					case CARD_ID_COLLECTIVE_RESTRAINT:
+						return;
+				}
+			}
 			int result = get_cost_for_propaganda_like_effect(player, card);
 			int tax = BYTE0(result);
 			int annex_count = BYTE1(result);
@@ -5986,7 +6005,7 @@ void check_damage_test(int source_of_damage_player, int source_of_damage_card, e
 				if( in_play(damage->damage_source_player, damage->damage_source_card) ){
 					dmg_type = get_type(damage->damage_source_player, damage->damage_source_card);
 				}
-				if( ! is_what(-1, dmg_type, type) ){
+				if( !(dmg_type & type) ){
 					return;
 				}
 			}

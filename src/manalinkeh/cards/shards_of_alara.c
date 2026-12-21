@@ -661,7 +661,6 @@ int card_bloodthorn_taunter(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
 	td.power_requirement = 5 | TARGET_PT_GREATER_OR_EQUAL;
-	td.required_state = TARGET_STATE_SUMMONING_SICK;
 
 	card_instance_t *instance = get_card_instance( player, card);
 
@@ -2090,12 +2089,7 @@ int card_grixis_battlemage(int player, int card, event_t event){
 	}
 
 	target_definition_t td;
-	default_target_definition(player, card, &td, 0);
-	td.extra = damage_card;
-	td.special = TARGET_SPECIAL_DAMAGE_PLAYER;
-
-	target_definition_t td2;
-	default_target_definition(player, card, &td2, TYPE_CREATURE);
+	default_target_definition(player, card, &td, TYPE_CREATURE);
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -2113,16 +2107,13 @@ int card_grixis_battlemage(int player, int card, event_t event){
 	}
 
 	if(event == EVENT_ACTIVATE ){
-		int abils[3] = {
-						0,
-						generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_R(1), 0,
-												&td, NULL),
-						generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST_U(1), 0, NULL, NULL)
-		};
+		int can_draw = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED, MANACOST_U(1), 0, NULL, NULL);
+		int can_stop_block = generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, GAA_UNTAPPED | GAA_CAN_TARGET,
+													 MANACOST_R(1), 0, &td, NULL);
 		int priority_cannot_block = current_turn == player && current_phase < PHASE_DECLARE_BLOCKERS ? 10 : 1;
 		int choice = DIALOG(player, card, event, DLG_RANDOM,
-							"Draw & discard", abils[1], 5,
-							"Target creature cannot block", abils[2], priority_cannot_block);
+							"Draw & discard", can_draw, 5,
+							"Target creature cannot block", can_stop_block, priority_cannot_block);
 		if( ! choice ){
 			spell_fizzled = 1;
 			return 0;
@@ -4818,14 +4809,12 @@ int card_tar_fiend(int player, int card, event_t event){
 
 		int devoured = instance->targets[1].card;
 
-		if( devoured ){
-			target_definition_t td;
-			default_target_definition(player, card, &td, 0);
-			td.zone = TARGET_ZONE_PLAYERS;
-			td.allow_cancel = 0;
-			if (can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) ){
-				new_multidiscard(instance->targets[0].player, devoured, 0, player);
-			}
+		target_definition_t td;
+		default_target_definition(player, card, &td, 0);
+		td.zone = TARGET_ZONE_PLAYERS;
+		td.allow_cancel = 0;
+		if (can_target(&td) && new_pick_target(&td, "TARGET_PLAYER", 0, 0) && devoured > 0 ){
+			new_multidiscard(instance->targets[0].player, devoured, 0, player);
 		}
 	}
 

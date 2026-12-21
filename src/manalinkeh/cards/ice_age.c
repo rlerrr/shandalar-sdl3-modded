@@ -7092,7 +7092,7 @@ int card_mystic_remora(int player, int card, event_t event){
 		if( hand_count[1-player] >= 4 ){
 			ai_choice = 0;
 		}
-		if( has_mana(1-player, COLOR_COLORLESS, 4) && trigger_cause_controller == HUMAN ){
+		if( has_mana(1-player, COLOR_COLORLESS, 4) ){
 			choice = do_dialog(1-player, player, card, -1, -1, " Let opponent draw\n Pay 4", ai_choice);
 		}
 		if( choice == 1 ){
@@ -7101,7 +7101,8 @@ int card_mystic_remora(int player, int card, event_t event){
 				return 0;
 			}
 		}
-		draw_a_card(player);
+		if( do_dialog(player, player, card, -1, -1, " Draw a card\n Pass", 0) == 0 )
+			draw_a_card(player);
 	}
 
 	return global_enchantment(player, card, event);

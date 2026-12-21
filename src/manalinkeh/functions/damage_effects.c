@@ -727,7 +727,11 @@ int effect_damage(int player, int card, event_t event)
 				cannot_regenerate_until_eot(instance->damage_source_player, instance->damage_source_card,
 											instance->targets[4].player, instance->targets[4].card);
 
-			  if (instance->ext->sp_keywords & SP_KEYWORD_DEATHTOUCH)
+			  // Cobra and Ooze use the deathtouch handler only for combat damage.
+			  if ((instance->ext->sp_keywords & SP_KEYWORD_DEATHTOUCH)
+				  && ((instance->token_status & (STATUS_COMBAT_DAMAGE|STATUS_FIRST_STRIKE_DAMAGE))
+					  || (instance->display_pic_csv_id != CARD_ID_VORACIOUS_COBRA
+						  && instance->display_pic_csv_id != CARD_ID_MEPHITIC_OOZE)))
 				{
 				  int sf = SF_LETHAL_DAMAGE_DESTROY;
 				  // A bletcherous special case, but better than wasting a sp_keyword_t bit in addition to the special_flags_t bit

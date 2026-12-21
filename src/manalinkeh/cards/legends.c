@@ -5758,7 +5758,10 @@ int card_petra_sphinx(int player, int card, event_t event)
 		{
 		  reveal_card_iid(player, card, on_top);
 		  if (on_top == chosen)
-			add_card_to_hand(p, on_top);
+			{
+			  remove_card_from_deck(p, 0);
+			  add_card_to_hand(p, on_top);
+			}
 		  else
 			mill(p, 1);
 		}
@@ -6907,6 +6910,10 @@ int card_rohgahh_of_kher_keep(int player, int card, event_t event){
 		}
 		if( sc > 0 ){
 			tap_card(player, card);
+		for(int c = 0; c < active_cards_count[1-player]; ++c){
+			if( in_play(1-player, c) && get_id(1-player, c) == CARD_ID_KOBOLDS_OF_KHER_KEEP )
+				tap_card(1-player, c);
+		}
 			int i = active_cards_count[player]-1;
 			while( i > -1 ){
 					if( in_play(player, i) && get_id(player, i) == CARD_ID_KOBOLDS_OF_KHER_KEEP ){

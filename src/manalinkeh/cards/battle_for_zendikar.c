@@ -3102,7 +3102,7 @@ int card_crumble_to_dust(int player, int card, event_t event)
 		  card_instance_t* inst = get_card_instance(player, card);
 		  int csvid = get_id(inst->targets[0].player, inst->targets[0].card);
 		  kill_card(inst->targets[0].player, inst->targets[0].card, KILL_EXILE);
-		  lobotomy_effect(player, 1-player, csvid, -1, 0);
+		  lobotomy_effect(player, inst->targets[0].player, csvid, -1, 0);
 		}
 	  kill_card(player, card, KILL_DESTROY);
 	}
@@ -4415,7 +4415,7 @@ int card_herald_of_kozilek(int player, int card, event_t event)
    * Devoid
    * Colorless spells you cast cost |1 less to cast. */
 
-  if (event == EVENT_MODIFY_COST_GLOBAL
+  if (event == EVENT_MODIFY_COST_GLOBAL && affected_card_controller == player
 	  && !(get_color_real_or_iid(event_result, affected_card_controller, affected_card) & COLOR_TEST_ANY_COLORED)
 	  && !(is_humiliated(player, card, AL_STATIC)))
 	COST_COLORLESS -= 1;

@@ -3260,7 +3260,11 @@ int card_lobotomy(int player, int card, event_t event){
 
 				if( valid_choice && id > -1 ){
 					lobotomy_effect(player, get_card_instance(player, card)->targets[0].player, id, -1, LOBOTOMY_MUST_FIND_ALL_COPIES);
+				} else {
+					shuffle(opponent);
 				}
+			} else {
+				shuffle(opponent);
 			}
 		}
 		kill_card(player, card, KILL_DESTROY);
@@ -4360,6 +4364,7 @@ int card_scalding_tongs(int player, int card, event_t event){
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY && hand_count[player] <= 3 ){
 		target_definition_t td_opw;
 		opponent_or_pw_target_definition(player, card, &td_opw);
+		td_opw.allow_cancel = 0;
 		if (can_target(&td_opw) && pick_target(&td_opw, "TARGET_OPPONENT_OR_PLANESWALKER")){
 			damage_target0(player, card, 1);
 			get_card_instance(player, card)->number_of_targets = 0;
@@ -5159,6 +5164,7 @@ int card_thumbscrew(int player, int card, event_t event){
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY && hand_count[player] >= 5 ){
 		target_definition_t td_opw;
 		opponent_or_pw_target_definition(player, card, &td_opw);
+		td_opw.allow_cancel = 0;
 		if (can_target(&td_opw) && pick_target(&td_opw, "TARGET_OPPONENT_OR_PLANESWALKER")){
 			damage_target0(player, card, 1);
 			get_card_instance(player, card)->number_of_targets = 0;
@@ -5638,12 +5644,12 @@ int card_winds_of_rath(int player, int card, event_t event)
 					enchanted[aura->damage_target_player][aura->damage_target_card] = 1;
 				}
 			}
+		}
 
-			for (p = 0; p <= 1; ++p){
-				for (c = 0; c < active_cards_count[p]; ++c){
-					if (in_play(p, c) && is_what(p, c, TYPE_CREATURE) && !enchanted[p][c]){
-						kill_card(p, c, KILL_BURY);
-					}
+		for (p = 0; p <= 1; ++p){
+			for (c = 0; c < active_cards_count[p]; ++c){
+				if (in_play(p, c) && is_what(p, c, TYPE_CREATURE) && !enchanted[p][c]){
+					kill_card(p, c, KILL_BURY);
 				}
 			}
 		}

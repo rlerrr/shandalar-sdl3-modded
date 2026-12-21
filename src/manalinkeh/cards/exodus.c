@@ -134,24 +134,22 @@ int card_carnophage(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( ! is_tapped(player, card) ){
-			int to_tap = 1;
-			if( can_pay_life(player, 1) ){
-				int ai_choice = 0;
-				if(life[player]-1 < 6){
-					ai_choice = 1;
-				}
-
-				int choice = do_dialog(player, player, card, -1, -1, " Pay 1 life\n Tap this", ai_choice);
-				if( choice == 0){
-					lose_life(player, 1);
-					to_tap = 0;
-				}
+		int to_tap = 1;
+		if( can_pay_life(player, 1) ){
+			int ai_choice = 0;
+			if(life[player]-1 < 6){
+				ai_choice = 1;
 			}
 
-			if( to_tap == 1 ){
-				tap_card(player, card);
+			int choice = do_dialog(player, player, card, -1, -1, " Pay 1 life\n Tap this", ai_choice);
+			if( choice == 0){
+				lose_life(player, 1);
+				to_tap = 0;
 			}
+		}
+
+		if( to_tap == 1 && !is_tapped(player, card) ){
+			tap_card(player, card);
 		}
 	}
 
@@ -279,7 +277,7 @@ int card_convalescence(int player, int card, event_t event){
 	upkeep_trigger_ability(player, card, event, player);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-		if( life[player] < 10 ){
+		if( life[player] <= 10 ){
 			gain_life(player, 1);
 		}
 	}
@@ -737,8 +735,7 @@ int card_hatred(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return can_pay_life_as_cost_for_spells_or_activated_abilities(player, 1) &&
-				generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -755,7 +752,7 @@ int card_hatred(int player, int card, event_t event){
 				to_pay = life[player]-1;
 			}
 
-			if( to_pay < 1 ){
+			if( to_pay < 0 || (to_pay > 0 && !can_pay_life_as_cost_for_spells_or_activated_abilities(player, to_pay)) ){
 				spell_fizzled = 1;
 			}
 			else{
@@ -3249,25 +3246,15 @@ int card_zealots_en_dal(int player, int card, event_t event){
 	At the beginning of your upkeep, if all nonland permanents you control are white, you gain 1 life.
 	*/
 
-	test_definition_t this_test;
-	default_test_definition(&this_test, TYPE_LAND);
-	this_test.type_flag = 1;
-
-	test_definition_t this_test2;
-	default_test_definition(&this_test2, TYPE_PERMANENT);
-	this_test2.color = get_sleighted_color_test(player, card, COLOR_TEST_BLACK | COLOR_TEST_BLUE | COLOR_TEST_RED | COLOR_TEST_GREEN);
-
-    upkeep_trigger_ability(player, card, event, player);
-
-    if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
-				if( check_battlefield_for_special_card(player, card, player, 0, &this_test) &&
-				    check_battlefield_for_special_card(player, card, player, 0, &this_test2)
-				  ){
-					return 0;
-				}
-				else{
-				     gain_life(player, 1);
-				}
+	upkeep_trigger_ability(player, card, event, player);
+	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
+		int white = get_sleighted_color_test(player, card, COLOR_TEST_WHITE);
+		for(int c = 0; c < active_cards_count[player]; ++c){
+			if( in_play(player, c) && is_what(player, c, TYPE_PERMANENT) &&
+				!is_what(player, c, TYPE_LAND) && !(get_color(player, c) & white) )
+				return 0;
+		}
+		gain_life(player, 1);
 	}
 
 	return 0;

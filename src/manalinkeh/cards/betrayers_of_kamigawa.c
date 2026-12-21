@@ -1146,7 +1146,7 @@ int card_heartless_hidetsugu(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
 		APNAP(p,{
-					damage_player(p, ((life[p]+1)/2), instance->parent_controller, instance->parent_card);
+					damage_player(p, life[p] / 2, instance->parent_controller, instance->parent_card);
 				}
 		);
 	}
@@ -1570,7 +1570,7 @@ int card_lifespinner(int player, int card, event_t event){
 		this_test.qty = 1;
 
 		if( charge_mana_for_activated_ability(player, card, MANACOST0) ){
-			int sacrifices[3] = {-1};
+			int sacrifices[3] = {-1, -1, -1};
 			int sc = 0;
 
 			int i;
@@ -1581,6 +1581,8 @@ int card_lifespinner(int player, int card, event_t event){
 				}
 				sc++;
 			}
+			if( sc == 3 )
+				tap_card(player, card);
 			for(i=0; i<3; i++){
 				if( sacrifices[i] != -1 ){
 					state_untargettable(BYTE2(sacrifices[i]), BYTE3(sacrifices[i]), 0);

@@ -1389,7 +1389,7 @@ int card_countless_gears_renegade(int player, int card, event_t event){
 	Revolt - When ~ enters the battlefield, if a permanent you controlled left the battlefield this turn, create a 1/1 colorless Servo artifact creature token.
 	*/
 
-	etb_ability(player, card, event, RESOLVE_TRIGGER_AI(player));
+	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
 		if( revolt(player) ){
@@ -3495,13 +3495,13 @@ int card_mobile_garrison(int player, int card, event_t event){
 	Crew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)
 	*/
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
+	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY | DAT_STORE_IN_TARGETS_3, 0);
 
 	if ( event == EVENT_DAT_ABILITY) 
 	{
 	  target_definition_t td;
 	  default_target_definition(player, card, &td, TYPE_CREATURE|TYPE_ARTIFACT);
-	  td.preferred_controller = player;
+	  td.allowed_controller = td.preferred_controller = player;
 	  td.allow_cancel = 0;
 	  td.special = TARGET_SPECIAL_NOT_ME;
 
@@ -4073,6 +4073,11 @@ int card_planar_bridge(int player, int card, event_t event){
 static int quicksmith_rebel_effect(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_STATIC_EFFECTS && instance->targets[1].card >= 0 &&
+		(instance->targets[1].player != player || !in_play(player, instance->targets[1].card)) ){
+		kill_card(player, card, KILL_EXILE);
+		return 0;
+	}
 
 	if( get_card_instance(player, card)->targets[1].player > -1 ){
 		other_leaves_play(player, card, instance->targets[1].player, instance->targets[1].card, event, 0, 0);
@@ -4112,7 +4117,7 @@ int card_quicksmith_rebel(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_ARTIFACT);
 		td.allow_cancel = 0;
-		td.preferred_controller = player;
+		td.allowed_controller = td.preferred_controller = player;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -4131,6 +4136,11 @@ int card_quicksmith_rebel(int player, int card, event_t event){
 static int quicksmith_spy_effect(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_STATIC_EFFECTS && instance->targets[1].card >= 0 &&
+		(instance->targets[1].player != player || !in_play(player, instance->targets[1].card)) ){
+		kill_card(player, card, KILL_EXILE);
+		return 0;
+	}
 
 	/* if (event == EVENT_SET_LEGACY_EFFECT_NAME && instance->targets[1].player > -1 ){
 			scnprintf(set_legacy_effect_name_addr, 51, "%s", cards_ptr[cards_data[instance->targets[1].player].id]->name);
@@ -4169,7 +4179,7 @@ int card_quicksmith_spy(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_ARTIFACT);
 		td.allow_cancel = 0;
-		td.preferred_controller = player;
+		td.allowed_controller = td.preferred_controller = player;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -5667,11 +5677,12 @@ int card_thopter_arrest(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE | TYPE_ARTIFACT);
 		td.allowed_controller = 1-player;
+		td.allow_cancel = 0;
 
 		card_instance_t *instance = get_card_instance( player, card );
 
 		if( can_target(&td) &&
-			new_pick_target(&td, "Select target target creature or artifact an opponent controls.", 0, GS_LITERAL_PROMPT) )
+			new_pick_target(&td, "Select target creature or artifact an opponent controls.", 0, GS_LITERAL_PROMPT) )
 		{
 			obliviation(player, card, instance->targets[0].player, instance->targets[0].card);
 		}

@@ -629,6 +629,7 @@ class Follower(Board):
 
     def gideon(self):
         self.pending('source')
+        self.emit('choose_dialog', player=self.actor, value=int(self.mode != 'library'))
         found = self.mode in ('library', 'graveyard')
         if found:
             self.emit('choose_zone_card', player=self.actor, value=self.rows[self.cards['walker']['name']]['csvid'])

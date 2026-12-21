@@ -16,6 +16,8 @@ extern char g_duel_winner;
 extern int g_duel_action_pending;
 #ifdef SHANDALAR
 extern int forbid_attack;
+extern void manalinkeh_choose_who_attack(int player, int card);
+extern void manalinkeh_cancel_attack_destination(int player, int card);
 #endif
 #ifdef SHANDALAR
 char g_shell_art_directory[300];
@@ -119,6 +121,8 @@ int duel_pay_to_declare_attacker(int player, int card)
 #ifdef SHANDALAR
     int previous_forbid_attack = forbid_attack;
     forbid_attack = 0;
+    // The defender determines which attack costs apply. Choose it once, before tax triggers.
+    manalinkeh_choose_who_attack(player, card);
 #endif
     push_affected_card_stack();
     strcpy(g_duel_main_phase_text_buffer, g_ui_message_buffer);
@@ -131,6 +135,8 @@ int duel_pay_to_declare_attacker(int player, int card)
     // ManalinkEh payment callbacks veto the selection through their host flag.
     if (forbid_attack)
       g_combat_assignment_cancelled = 1;
+    if (g_combat_assignment_cancelled)
+      manalinkeh_cancel_attack_destination(player, card);
     forbid_attack = previous_forbid_attack;
 #endif
   }

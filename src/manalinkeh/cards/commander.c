@@ -448,18 +448,19 @@ int card_dread_cacodemon(int player, int card, event_t event){
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		card_instance_t *instance = get_card_instance(player, card);
-		instance->info_slot = not_played_from_hand(player, card);
+		instance->info_slot = !not_played_from_hand(player, card);
 	}
 
 	etb_ability(player, card, event, RESOLVE_TRIGGER_MANDATORY);
 
 	if( event == EVENT_ETB_ABILITY ){
 		card_instance_t *instance = get_card_instance(player, card);
-		if( instance->info_slot != 1 ){
+		if( instance->info_slot == 1 ){
 			test_definition_t this_test;
 			default_test_definition(&this_test, TYPE_CREATURE);
 			this_test.not_me = 1;
-			new_manipulate_all(player, card, 2, &this_test, ACT_KILL_DESTROY);
+			new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_DESTROY);
+			new_manipulate_all(player, card, player, &this_test, ACT_TAP);
 		}
 	}
 

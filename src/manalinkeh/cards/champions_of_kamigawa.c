@@ -442,7 +442,7 @@ int card_ben_ben_akki_hermit(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( valid_target(&td) ){
-			damage_target0(player, card, count_subtype(player, TYPE_LAND, SUBTYPE_MOUNTAIN));
+			damage_target0(player, card, count_untapped_subtype(player, TYPE_LAND, get_hacked_subtype(player, card, SUBTYPE_MOUNTAIN)));
 		}
 	}
 
@@ -1830,6 +1830,11 @@ int card_he_who_hungers(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
+		test_definition_t cost;
+		new_default_test_definition(&cost, TYPE_PERMANENT, "Select a Spirit to sacrifice.");
+		cost.subtype = SUBTYPE_SPIRIT;
+		if( event == EVENT_CAN_ACTIVATE && !new_can_sacrifice_as_cost(player, card, &cost) )
+			return 0;
 		if(event == EVENT_RESOLVE_ACTIVATION){
 			if( valid_target(&td) ){
 				test_definition_t this_test;
@@ -1840,8 +1845,11 @@ int card_he_who_hungers(int player, int card, event_t event){
 				new_effect_coercion(&this_definition, &this_test);
 			}
 		}
-		return generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT | GAA_SACRIFICE_CREATURE, MANACOST_X(1), 0,
-										&td, NULL);
+		int result = generic_activated_ability(player, card, event, GAA_CAN_ONLY_TARGET_OPPONENT | GAA_CAN_SORCERY_BE_PLAYED,
+											  MANACOST_X(1), 0, &td, NULL);
+		if( event == EVENT_ACTIVATE && !spell_fizzled && !new_sacrifice(player, card, player, SAC_AS_COST, &cost) )
+			spell_fizzled = 1;
+		return result;
 	}
 
 	return soulshift(player, card, event, 4, 1);
@@ -3462,6 +3470,7 @@ int card_natures_will(int player, int card, event_t event){
 	if( resolve_damage_trigger(player, card, event, 0, player, card) ){
 		test_definition_t this_test;
 		default_test_definition(&this_test, TYPE_LAND);
+		new_manipulate_all(player, card, 1-player, &this_test, ACT_TAP);
 		new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
 	}
 

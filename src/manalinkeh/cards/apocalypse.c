@@ -1052,8 +1052,8 @@ int card_consume_strength(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST && can_target(&td1) ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL);
+	if( event == EVENT_CAN_CAST ){
+		return target_available(player, card, &td) >= 2;
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){

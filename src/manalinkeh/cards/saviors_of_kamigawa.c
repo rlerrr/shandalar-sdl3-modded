@@ -2338,26 +2338,18 @@ int card_molting_skin(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
 	td.preferred_controller = player;
-	td.required_state = TARGET_STATE_DESTROYED;
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_REGENERATION;
+	if( event == EVENT_CAN_ACTIVATE ){
+		int can = generic_activated_ability(player, card, event, GAA_BOUNCE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL);
+		return can && (land_can_be_played & LCBP_REGENERATION) ? 99 : can;
 	}
 
-	if( event == EVENT_CAN_ACTIVATE ){
-		if( land_can_be_played & LCBP_REGENERATION ){
-			if( generic_activated_ability(player, card, event, GAA_BOUNCE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, NULL) ){
-				return 99;
-			}
-		}
-	}
-
-	if( event == EVENT_CAN_ACTIVATE ){
+	if( event == EVENT_ACTIVATE ){
 		return generic_activated_ability(player, card, event, GAA_BOUNCE_ME | GAA_CAN_TARGET, MANACOST0, 0, &td, "TARGET_CREATURE");
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( valid_target(&td) && can_be_regenerated(instance->targets[0].player, instance->targets[0].card) ){
-			regenerate_target( instance->targets[0].player, instance->targets[0].card );
+		if( valid_target(&td) ){
+			regenerate_or_shield(player, card, instance->targets[0].player, instance->targets[0].card );
 		}
 	}
 

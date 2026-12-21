@@ -81,6 +81,39 @@ static void has_colorless_only_mana_in_casting_cost(int player, int card, event_
 	}
 }
 
+// Spells and activated abilities choose Support targets before going on the stack.
+// Keep any separate spell target in the slots preceding first.
+static void choose_support_targets(int player, int card, int first, int limit){
+	card_instance_t* inst = get_card_instance(player, card);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.preferred_controller = player;
+	td.special = TARGET_SPECIAL_NOT_ME;
+	td.allow_cancel = 2;
+	inst->number_of_targets = first;
+	for(int i = first; i < first + limit && can_target(&td); ++i){
+		if( !new_pick_target(&td, "Select a creature to support.", i, GS_LITERAL_PROMPT) )
+			break;
+		state_untargettable(inst->targets[i].player, inst->targets[i].card, 1);
+	}
+	for(int i = first; i < inst->number_of_targets; ++i)
+		state_untargettable(inst->targets[i].player, inst->targets[i].card, 0);
+}
+
+static int resolve_support_targets(int player, int card, int first){
+	card_instance_t* inst = get_card_instance(player, card);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	int resolves = inst->number_of_targets == 0;
+	for(int i = first; i < inst->number_of_targets; ++i){
+		if( validate_target(player, card, &td, i) ){
+			add_1_1_counter(player, card, inst->targets[i].player, inst->targets[i].card);
+			resolves = 1;
+		}
+	}
+	return resolves;
+}
+
 void support(int player, int card, int max_targets){
 	//	Support X. (Put a +1/+1 counter on each of up to X other target creatures.)
 
@@ -1025,6 +1058,7 @@ int card_isolation_zone(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE | TYPE_ENCHANTMENT);
 		td.allowed_controller = 1-player;
+		td.allow_cancel = 0;
 
 		card_instance_t *instance = get_card_instance( player, card );
 
@@ -1260,12 +1294,13 @@ int card_shoulder_to_shoulder(int player, int card, event_t event){
 	 * Draw a card. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		choose_support_targets(player, card, 0, 2);
 		ai_modifier += (count_subtype(player, TYPE_CREATURE, -1)*4);
 	}
 
 	if(event == EVENT_RESOLVE_SPELL){
-		support(player, card, 2);
-		draw_cards(player, 1);
+		if( resolve_support_targets(player, card, 0) )
+			draw_cards(player, 1);
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -1731,21 +1766,29 @@ int card_gravity_negator(int player, int card, event_t event){
 	 * Flying
 	 * Whenever ~ attacks, you may pay |C. If you do, another target creature gains flying until end of turn. */
 
-	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 0);
+	target_definition_t td2;
+	default_target_definition(player, card, &td2, TYPE_CREATURE);
+	td2.preferred_controller = player;
+	td2.special = TARGET_SPECIAL_NOT_ME;
+
+	if( event != EVENT_TRIGGER || can_target(&td2) )
+		dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_AI(player), 0);
 	if ( event == EVENT_DAT_ABILITY )
 	{
-		if( charge_colorless_mana_only(player, 1) ){
-			target_definition_t td2;
-			default_target_definition(player, card, &td2, TYPE_CREATURE);
-			td2.preferred_controller = player;
-			td2.special = TARGET_SPECIAL_NOT_ME;
-
+		charge_mana(player, COLOR_COLORLESS, 1);
+		if( cancel )
+			return 0;
+		if( mana_paid[COLOR_COLORLESS] == 1 ){
 			card_instance_t *instance = get_card_instance(player, card);
-			if( can_target(&td2) && new_pick_target(&td2, "Select another target creature.", 0, GS_LITERAL_PROMPT) ){
+			if( new_pick_target(&td2, "Select another target creature.", 0, GS_LITERAL_PROMPT) ){
 				pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card,
 										0, 0, KEYWORD_FLYING, 0);
 			}
 			instance->number_of_targets = 0;
+		} else {
+			// The generic payment dialog can take colored mana for {C}.
+			for(int color = COLOR_BLACK; color <= COLOR_WHITE; ++color)
+				mana_pool[player][color] += mana_paid[color];
 		}
 	}
 
@@ -2357,14 +2400,16 @@ int card_unity_of_purpose(int player, int card, event_t event){
 	 * Support 2.
 	 * Untap each creature you control with a +1/+1 counter on it. */
 
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) )
+		choose_support_targets(player, card, 0, 2);
+
 	if( event == EVENT_RESOLVE_SPELL ){
-		support(player, card, 2);
-
-		test_definition_t this_test;
-		default_test_definition(&this_test, TYPE_CREATURE);
-		this_test.special_selection_function = &has_1_1_counter;
-		new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
-
+		if( resolve_support_targets(player, card, 0) ){
+			test_definition_t this_test;
+			default_test_definition(&this_test, TYPE_CREATURE);
+			this_test.special_selection_function = &has_1_1_counter;
+			new_manipulate_all(player, card, player, &this_test, ACT_UNTAP);
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -3051,6 +3096,7 @@ int card_dranas_chosen(int player, int card, event_t event){
 		default_token_definition(player, card, CARD_ID_ZOMBIE, &token);
 		token.pow = token.tou = 2;
 		token.color_forced = COLOR_TEST_BLACK;
+		token.action = TOKEN_ACTION_TAPPED;
 		generate_token(&token);
 	}
 
@@ -4196,15 +4242,18 @@ int card_press_into_service(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance( player, card);
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
-		return aot_like_spell(player, card, event, &td, "Select target creature to come under your control.", GS_LITERAL_PROMPT);
+		int result = aot_like_spell(player, card, event, &td, "Select target creature to come under your control.", GS_LITERAL_PROMPT);
+		if( instance->number_of_targets == 1 )
+			choose_support_targets(player, card, 1, 2);
+		return result;
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
+		resolve_support_targets(player, card, 1);
 		if( valid_target(&td) ){
 			effect_act_of_treason(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		instance->number_of_targets = 0;
-		support(player, card, 2);
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return generic_spell(player, card, event, 0, NULL, NULL, 1, NULL);
@@ -4874,11 +4923,12 @@ int card_lead_by_example(int player, int card, event_t event){
 	 * Support 2. */
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		choose_support_targets(player, card, 0, 2);
 		ai_modifier += (count_subtype(player, TYPE_CREATURE, -1)*8);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		support(player, card, 2);
+		resolve_support_targets(player, card, 0);
 		kill_card(player, card, KILL_DESTROY);
 	}
 	return basic_spell(player, card, event);
@@ -5016,13 +5066,20 @@ int card_nissas_judgement(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance( player, card);
 
+	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		generic_spell(player, card, event, GS_OPTIONAL_TARGET | GS_LITERAL_PROMPT, &td, "Select target creature an opponent controls.", 1, NULL);
+		instance->info_slot = instance->number_of_targets;
+		choose_support_targets(player, card, instance->info_slot, 2);
+		return 0;
+	}
+
 	if( event == EVENT_RESOLVE_SPELL ){
 		int t_card = -1;
-		if( instance->number_of_targets == 1 && valid_target(&td) ){
+		if( instance->info_slot == 1 && valid_target(&td) ){
 			t_card = instance->targets[0].card;
 		}
 
-		support(player, card, 2);
+		resolve_support_targets(player, card, instance->info_slot);
 
 		if( t_card > -1 ){
 			int c;
@@ -5502,12 +5559,12 @@ int card_jorage_auxiliary(int player, int card, event_t event){
 	 * Creature - Elf Soldier Ally 2/3
 	 * |4|G|W: Support 2. */
 
-	if (event == EVENT_RESOLVE_ACTIVATION ){
-		card_instance_t *instance = get_card_instance(player, card);
-		support(instance->parent_controller, instance->parent_card, 2);
-	}
-
-	return generic_activated_ability(player, card, event, 0, MANACOST_XGW(4, 1, 1), 0, NULL, NULL);
+	int result = generic_activated_ability(player, card, event, 0, MANACOST_XGW(4, 1, 1), 0, NULL, NULL);
+	if( event == EVENT_ACTIVATE && !spell_fizzled )
+		choose_support_targets(player, card, 0, 2);
+	if( event == EVENT_RESOLVE_ACTIVATION )
+		resolve_support_targets(player, card, 0);
+	return result;
 }
 
 int card_jori_en_ruin_driver(int player, int card, event_t event){

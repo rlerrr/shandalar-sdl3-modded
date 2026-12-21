@@ -428,7 +428,7 @@ int card_azorius_justiciar(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allowed_controller = 1-player;
-		td.allow_cancel = 0;
+		td.allow_cancel = 1;
 
 		card_instance_t *instance = get_card_instance(player, card);
 
@@ -3971,7 +3971,7 @@ int card_detention_sphere(int player, int card, event_t event){
 		default_target_definition(player, card, &td, TYPE_PERMANENT);
 		td.illegal_type = TYPE_LAND;
 		td.special = TARGET_SPECIAL_NOT_ME;
-		td.allow_cancel = 0;
+		td.allow_cancel = 1;
 
 		card_instance_t* instance = get_card_instance(player, card);
 
@@ -6300,6 +6300,8 @@ int card_azors_elocutors(int player, int card, event_t event)
    * Whenever a source deals damage to you, remove a filibuster counter from ~. */
 
   hybrid(player, card, event);
+  if (event == EVENT_RESOLVE_SPELL)
+    get_card_instance(player, card)->info_slot = 0;
 
   upkeep_trigger_ability(player, card, event, player);
   if (event == EVENT_UPKEEP_TRIGGER_ABILITY || event == EVENT_SHOULD_AI_PLAY)

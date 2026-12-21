@@ -1524,7 +1524,7 @@ int card_cenns_tactician(int player, int card, event_t event){
 	|W, |T: Put a +1/+1 counter on target Soldier creature.
 	Each creature you control with a +1/+1 counter on it can block an additional creature each combat. */
 
-	if (affected_card_controller == player && count_1_1_counters(affected_card_controller, affected_card) > 1){
+	if (affected_card_controller == player && count_1_1_counters(affected_card_controller, affected_card) > 0){
 		arbitrary_can_block_additional(event, 1);
 	}
 
@@ -4102,9 +4102,8 @@ int card_lash_out(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_SPELL ){
 		if( valid_target(&td) ){
 			damage_creature(instance->targets[0].player, instance->targets[0].card, 3, player, card);
-		}
-		if( clash(player, card) ){
-			damage_player(instance->targets[0].player, 3, player, card);
+			if( clash(player, card) )
+				damage_player(instance->targets[0].player, 3, player, card);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

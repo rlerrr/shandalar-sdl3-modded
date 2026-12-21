@@ -2760,7 +2760,8 @@ int card_flameblade_adept(int player, int card, event_t event){
 	 * Menace
 	 * Whenever you cycle or discard a card, ~ gets +1/+0 until end of turn. */
 
-   if( discard_trigger(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, 0) ){
+	menace(player, card, event);
+	if( discard_trigger(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, 0) ){
 		pump_until_eot_merge_previous(player, card, player, card, 1, 0);
    }
  return 0;
@@ -6218,7 +6219,10 @@ int card_gideons_resolve(int player, int card, event_t event){
 		new_default_test_definition(&test, TYPE_ANY, "Select a card named Gideon, Martial Paragon.");
 		test.id = CARD_ID_GIDEON_MARTIAL_PARAGON;
 
-		int result = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
+		int result = -1;
+		if( do_dialog(player, player, card, -1, -1, " Search your library\n Skip library search", 0) == 0 ){
+			result = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
+		}
 	    if( result < 0 ){
 			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_FIRST_FOUND, &test);
 		}

@@ -692,15 +692,6 @@ int card_coretapper(int player, int card, event_t event)
 	  target_definition_t td;
 	  default_target_definition(player, card, &td, TYPE_ARTIFACT);
 	  td.preferred_controller = player;
-	  if (IS_AI(player))
-		{
-		  td.extra = target_predicate_extra(target_must_natively_use_charge_counters);
-		  td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-		}
-
-	  target_definition_t td_sac = td;	// struct copy
-	  td_sac.special |= TARGET_SPECIAL_NOT_ME;
-
 	  enum
 	  {
 		CHOICE_TAP = 1,
@@ -3274,7 +3265,8 @@ int card_talon_of_pain(int player, int card, event_t event){
 			if( spell_fizzled != 1 ){
 				if (can_target(&td) && pick_target(&td, "TARGET_ANY")){
 				get_card_instance(player, card)->info_slot = amount;
-				remove_counters(player, card, player, card, COUNTER_CHARGE, amount);
+				tap_card(player, card);
+					remove_counters(player, card, player, card, COUNTER_CHARGE, amount);
 				}
 			}
 		}

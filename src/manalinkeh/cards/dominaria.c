@@ -991,6 +991,7 @@ int card_evra_halcyon_witness(int player, int card, event_t event){
 	 * Lifelink
 	 * |4: Exchange your life total with ~'s power. */
 	check_legend_rule(player, card, event);
+	lifelink(player, card, event);
 
 	if( event == EVENT_POWER && affect_me(player, card) && get_card_instance(player, card)->targets[1].card > -1 ){
 		event_result = get_card_instance(player, card)->targets[1].card;

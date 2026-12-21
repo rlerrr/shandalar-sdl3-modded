@@ -77,7 +77,12 @@ int card_entrapment_maneuver(int player, int card, event_t event){
 }
 
 int orzhov_advokist_legacy(int player, int card, event_t event){
-	if( upkeep_trigger(player, card, event) )
+	event_flags |= EA_DECLARE_ATTACK;
+	// The effect is created during upkeep. Don't expire it in the same upkeep.
+	card_instance_t* instance = get_card_instance(player, card);
+	if( event == EVENT_CLEANUP )
+		instance->targets[2].player = 1;
+	if( instance->targets[2].player == 1 && current_turn == player && upkeep_trigger(player, card, event) )
 		kill_card(player, card, KILL_EXILE);
 	nobody_can_attack(player, card, event, 1-player);
 	return 0;
@@ -105,8 +110,7 @@ int card_orzhov_advokist(int player, int card, event_t event){
 					if( can_target(&td) && new_pick_target(&td, "Select a creature you control.", 0, GS_LITERAL_PROMPT) ){
 						add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 2);
 						if( instance->targets[0].player != player ){
-							int legacy = create_legacy_effect(player, card, &orzhov_advokist_legacy);
-							remove_state(player, legacy, STATE_PROCESSING);
+							create_legacy_effect(player, card, &orzhov_advokist_legacy);
 						}
 					}
 					instance->number_of_targets = 0;
@@ -713,6 +717,12 @@ int card_evolutionary_escalation(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.allow_cancel = 0;
+		for( int p = 0; p < 2; ++p ){
+			td.allowed_controller = td.preferred_controller = p;
+			if( !can_target(&td) ){
+				return 0;
+			}
+		}
 
 		card_instance_t *instance = get_card_instance(player, card);
 		APNAP(p,{
@@ -725,7 +735,7 @@ int card_evolutionary_escalation(int player, int card, event_t event){
 						scnprintf(msg, 100, "Select a creature your opponent controls.");
 					}
 					if( can_target(&td) && new_pick_target(&td, msg, 0, GS_LITERAL_PROMPT) ){
-						add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 2);
+						add_1_1_counters(player, card, instance->targets[0].player, instance->targets[0].card, 3);
 					}
 					instance->number_of_targets = 0;
 				}
@@ -1494,6 +1504,7 @@ int card_saskia_the_unyielding(int player, int card, event_t event){
 		card_instance_t *instance = get_card_instance(player, card);
 
 		if( new_pick_target(&td, "Select a player.", 0, GS_LITERAL_PROMPT) ){
+			instance->info_slot = 0;
 			SET_BYTE1(instance->info_slot) = instance->targets[0].player;
 			instance->number_of_targets = 0;
 		}
@@ -1510,61 +1521,31 @@ int card_saskia_the_unyielding(int player, int card, event_t event){
 			dmg->token_status & (STATUS_COMBAT_DAMAGE|STATUS_FIRST_STRIKE_DAMAGE) )
 		{
 			card_instance_t *instance = get_card_instance(player, card);
-			int pos = BYTE0(instance->info_slot);
-			while( pos < 10 ){
-					int *storage = &instance->targets[pos].player;
-					if( ! storage ){
-						SET_BYTE0(storage) = dmg->damage_source_player;
-						SET_BYTE1(storage) = dmg->damage_source_card;
-						SET_BYTE2(storage) = dmg->info_slot;
-						break;
-					}
-					storage = &instance->targets[pos].card;
-					if( ! storage ){
-						SET_BYTE0(storage) = dmg->damage_source_player;
-						SET_BYTE1(storage) = dmg->damage_source_card;
-						SET_BYTE2(storage) = dmg->info_slot;
-						break;
-					}
-					pos++;
+			int count = BYTE0(instance->info_slot);
+			if( count < 19 ){
+				instance->targets[count].player = dmg->damage_source_card;
+				instance->targets[count].card = dmg->info_slot;
+				SET_BYTE0(instance->info_slot) = count + 1;
 			}
-			SET_BYTE0(instance->info_slot) = pos;
-			SET_BYTE2(instance->info_slot)++;
 		}
 	}
 
 	if( trigger_condition == TRIGGER_DEAL_DAMAGE && affect_me(player, card) &&
-		reason_for_trigger_controller == player && BYTE2(get_card_instance(player, card)->info_slot) )
+		reason_for_trigger_controller == player && BYTE0(get_card_instance(player, card)->info_slot) )
 	{
 		if(event == EVENT_TRIGGER){
 			event_result |= RESOLVE_TRIGGER_MANDATORY;
 		}
 		else if(event == EVENT_RESOLVE_TRIGGER){
 				card_instance_t *instance = get_card_instance(player, card);
-				int pos = BYTE0(instance->info_slot);
+				int count = BYTE0(instance->info_slot);
+				int chosen = BYTE1(instance->info_slot);
 				SET_BYTE0(instance->info_slot) = 0;
-				SET_BYTE2(instance->info_slot) = 0;
-				int i;
-				for(i=0; i<=pos; i++){
-					int value = instance->targets[i].player;
-					if( value == -1 ){
-						break;
-					}
-					int s_player = BYTE0(value);
-					int s_card = BYTE1(value);
-					int dmg = BYTE2(value);
-					instance->targets[i].player = -1;
-					damage_player(BYTE1(instance->info_slot), dmg, s_player, s_card);
-
-					value = instance->targets[i].card;
-					if( value == -1 ){
-						break;
-					}
-					s_player = BYTE0(value);
-					s_card = BYTE1(value);
-					dmg = BYTE2(value);
-					instance->targets[i].card = -1;
-					damage_player(BYTE1(instance->info_slot), dmg, s_player, s_card);
+				for(int i = 0; i < count; ++i){
+					int packet = damage_player(chosen, instance->targets[i].card, player, instance->targets[i].player);
+					// The triggered damage is noncombat even during the combat damage step.
+					if( packet >= 0 )
+						get_card_instance(chosen, packet)->token_status &= ~(STATUS_COMBAT_DAMAGE | STATUS_FIRST_STRIKE_DAMAGE);
 				}
 		}
 	}
@@ -1691,11 +1672,16 @@ int card_thrasios_triton_hero(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( count_deck(player) ){
 			scry(player, 1);
-			int iid = deck_ptr[0][player];
+			int iid = deck_ptr[player][0];
 			if( iid > -1 ){
 				reveal_card_iid(player, card, iid);
-				if( is_what(-1, iid, TYPE_LAND) )
-					put_into_play_a_card_from_deck(player, player, 0);
+				if( is_what(-1, iid, TYPE_LAND) ){
+					int land = add_card_to_hand(player, iid);
+					remove_card_from_deck(player, 0);
+					set_special_flags(player, land, SF_PLAYED_FROM_DECK);
+					add_state(player, land, STATE_TAPPED);
+					put_into_play(player, land);
+				}
 				else
 					draw_a_card(player);
 			}

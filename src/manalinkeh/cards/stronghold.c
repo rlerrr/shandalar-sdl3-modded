@@ -157,7 +157,7 @@ int card_bottomless_pit(int player, int card, event_t event){
 	Enchantment
 	At the beginning of each player's upkeep, that player discards a card at random. */
 
-	upkeep_trigger_ability(player, card, event, player);
+	upkeep_trigger_ability(player, card, event, ANYBODY);
 
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		discard(current_turn, DISC_RANDOM, player);

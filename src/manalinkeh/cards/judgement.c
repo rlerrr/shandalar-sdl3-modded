@@ -2250,8 +2250,8 @@ int card_pulsemage_advocate(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		if( new_special_count_grave(player, &test) && ! graveyard_has_shroud(player) ){
-			return generic_activated_ability_with_target_in_grave(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL,
-																	0, &test, GS_GRAVE_RECYCLER_OPP_GRAVE);
+			return count_graveyard(1-player) >= 3 && !graveyard_has_shroud(1-player) &&
+				   generic_activated_ability(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL);
 		}
 	}
 
@@ -2264,6 +2264,8 @@ int card_pulsemage_advocate(int player, int card, event_t event){
 				if( select_multiple_cards_from_graveyard(player, 1 - player, -1, AI_MIN_VALUE, &test2, 3, &instance->targets[1]) == 3 ){
 					add_state(player, card, STATE_TAPPED);
 					tapped_for_mana_color = -1;
+				} else {
+					spell_fizzled = 1;
 				}
 			}
 			else{

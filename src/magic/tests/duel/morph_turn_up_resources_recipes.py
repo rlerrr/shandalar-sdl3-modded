@@ -189,6 +189,7 @@ class _World(_MorphWorld):
     def scry_plan(self, scenario):
         library = self.zones['library'][self.owner]
         decline = scenario == 'scry_decline'
+        self.emit('choose_dialog', player=self.owner, value=int(decline))
         if self.owner == 1:
             if library:
                 self.emit('record_library', player=self.owner)
@@ -197,7 +198,6 @@ class _World(_MorphWorld):
                 self.emit('choose_zone', player=self.owner, value=-1)
                 self.legal_scry_order = True
         else:
-            # The current self handler enters an unconditional Scry menu.
             # Decline leaves these fallback inputs queued and observes no Scry.
             if scenario == 'scry_reorder':
                 self.emit('choose_zone', player=0, value=-1)

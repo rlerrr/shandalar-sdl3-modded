@@ -210,6 +210,23 @@ void choose_who_attack(int player, int card)
   }
 }
 
+// A failed payment leaves the creature free to attack a different defender.
+void manalinkeh_cancel_attack_destination(int player, int card)
+{
+  if (!check_special_flags(player, card, SF_ATTACKING_PWALKER))
+    return;
+
+  remove_special_flags(player, card, SF_ATTACKING_PWALKER);
+  for (int c = active_cards_count[player] - 1; c >= 0; --c)
+  {
+    card_instance_t* fx = in_play(player, c);
+    if (fx && fx->internal_card_id == LEGACY_EFFECT_CUSTOM &&
+        fx->info_slot == (intptr_t)attacking_planeswalker &&
+        fx->damage_target_player == player && fx->damage_target_card == card)
+      kill_card(player, c, KILL_EXILE);
+  }
+}
+
 /* Returns the card number of the planeswalker that creature {player,card} is currently attacking, -1 if it's
  * attacking a player, or -2 if it was attacking a planeswalker that's no longer on the bf or has changed control.
  * Precondition: {player,card} is an attacking creature. */
@@ -317,41 +334,6 @@ int planeswalker(int player, int card, event_t event, int loyalty){
 			instance->targets[9].card = 1;
 
 	}
-
-    // when creatures attack, prompt for who they attack
-    if( trigger_condition == TRIGGER_PAY_TO_ATTACK && current_phase == PHASE_DECLARE_ATTACKERS && current_turn == 1-player){
-          if( affect_me( trigger_cause_controller, trigger_cause ) && reason_for_trigger_controller == affected_card_controller ){
-             if( ! check_special_flags(trigger_cause_controller, trigger_cause, SF_ATTACKING_PWALKER) ){
-				cant_be_responded_to = 1;
-                if(event == EVENT_TRIGGER ){
-                   event_result |= RESOLVE_TRIGGER_MANDATORY;
-                }
-                else if(event == EVENT_RESOLVE_TRIGGER){
-				   // new code starts here
-                   if ( (instance->targets[8].player == -1) && (instance->targets[8].card == -1) ) {
-                      // Inform other Planeswalkers that we chose the attacker
-                      int count;
-                      card_instance_t* otherPlaneswalker;
-                      for (count = 0; count < active_cards_count[player]; ++count){
-                         if( in_play(player, count) && is_planeswalker(player, count) ){
-                            // Don't affect yourself
-                            if (count != card) {
-                               otherPlaneswalker = get_card_instance(player, count);
-                               otherPlaneswalker->targets[8].player = player;
-                               otherPlaneswalker->targets[8].card = card;
-                            }
-                         }
-                      }
-					 // original function call
-                     choose_who_attack(affected_card_controller, affected_card);
-                   } else {
-                      instance->targets[8].player = instance->targets[8].card = -1;
-                   }
-				// new code ends here
-                }
-             }
-          }
-     }
 
 	/* When damage is dealt to a player, choose to hit the walker instead.
 	 *

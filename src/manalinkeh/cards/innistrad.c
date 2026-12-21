@@ -2979,6 +2979,7 @@ void saint_traft_ability(int player, int card, event_t event, int attacker_playe
 	{
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_ANGEL, &token);
+		token.t_player = attacker_player;
 		token.pow = token.tou = 4;
 		token.key_plus = KEYWORD_FLYING;
 		token.color_forced = COLOR_TEST_WHITE;
@@ -7094,12 +7095,11 @@ int card_witchbane_orb(int player, int card, event_t event ){
 					int i;
 					for(i=150; i > -1; i--){
 						if( marked[p][i] ){
-							kill_card(p, marked[p][i], KILL_DESTROY);
+							kill_card(p, i, KILL_DESTROY);
 						}
 					}
 				};
 		);
-		new_manipulate_all(player, card, 1-player, &this_test, ACT_KILL_DESTROY);
 	}
 
 	return 0;

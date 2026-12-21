@@ -2337,11 +2337,6 @@ int card_retribution_of_the_ancients(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	if( player == AI ){
-		td.special = TARGET_SPECIAL_EXTRA_FUNCTION;
-		td.extra = target_predicate_extra(has_tou_lesser_than_available_p1_p1_counters);
-	}
-
 	target_definition_t tdc;
 	default_target_definition(player, card, &tdc, TYPE_CREATURE);
 	tdc.allowed_controller = player;
@@ -2353,9 +2348,7 @@ int card_retribution_of_the_ancients(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_B(1), 0, &td, NULL) ){
-			return can_target(&tdc);
-		}
+		return generic_activated_ability(player, card, event, GAA_CAN_TARGET, MANACOST_B(1), 0, &td, NULL);
 	}
 
 	if( event == EVENT_ACTIVATE ){
@@ -2382,10 +2375,9 @@ int card_retribution_of_the_ancients(int player, int card, event_t event){
 					td.allow_cancel = 0;
 				}
 				instance->number_of_targets = 0;
-				if( pick_target(&td, "TARGET_CREATURE") ){
-					instance->info_slot = removed;
-				}
+				pick_target(&td, "TARGET_CREATURE");
 			}
+			instance->info_slot = removed;
 		}
 	}
 
@@ -2525,7 +2517,7 @@ int card_swarm_of_bloodflies(int player, int card, event_t event){
 	*/
 	enters_the_battlefield_with_counters(player, card, event, COUNTER_P1_P1, 2);
 
-	when_another_permanent_dies_add_counters_on_this(player, card, event, TYPE_CREATURE, COUNTER_P1_P1, 2);
+	when_another_permanent_dies_add_counters_on_this(player, card, event, TYPE_CREATURE, COUNTER_P1_P1, 1);
 
 	return 0;
 }
@@ -2892,7 +2884,7 @@ static int howl_of_the_horde_legacy(int player, int card, event_t event){
 	if( specific_spell_played(player, card, event, player, RESOLVE_TRIGGER_MANDATORY, TYPE_SPELL, 0, 0, 0, 0, 0, 0, 0, -1, 0) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		int k;
-		for(k=0; k<(ferocious(player, card) ? 2 : 1); k++){
+		for(k=0; k<instance->targets[2].card; k++){
 			copy_spell_from_stack(player, instance->targets[1].player, instance->targets[1].card);
 		}
 		kill_card(player, card, KILL_EXILE);
@@ -2917,7 +2909,10 @@ int card_howl_of_the_horde(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		create_legacy_effect(player, card, &howl_of_the_horde_legacy);
+		int legacy = create_legacy_effect(player, card, &howl_of_the_horde_legacy);
+		if( legacy >= 0 ){
+			get_card_instance(player, legacy)->targets[2].card = get_trap_condition(player, TRAP_RAID) ? 2 : 1;
+		}
 		kill_card(player, card, KILL_DESTROY);
 	}
 
@@ -2937,6 +2932,7 @@ int card_mocking_instigator(int player, int card, event_t event){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
 		td.illegal_abilities |= KEYWORD_PROT_RED;
+		td.special = TARGET_SPECIAL_NOT_ME;
 		td.allow_cancel = 0;
 		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
 			card_instance_t *instance = get_card_instance(player, card);
@@ -3441,7 +3437,7 @@ int card_longshot_squad(int player, int card, event_t event){
 static int meandering_towershell_legacy(int player, int card, event_t event){
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CHANGE_TYPE && !(player_has_legal_attacker(player)) )	//any_can_attack
+	if( event == EVENT_CHANGE_TYPE )
 		event_flags |= EA_FORCE_ATTACK;
 
 	if( event == EVENT_MUST_ATTACK && current_turn == player){
@@ -3456,7 +3452,7 @@ static int meandering_towershell_legacy(int player, int card, event_t event){
 			int card_added = add_card_to_hand(player, iid);
 			remove_card_from_rfg(instance->targets[1].player, csvid);
 			add_state(player, card_added, STATE_TAPPED | STATE_ATTACKING);
-			get_card_instance(player, card_added)->info_slot = 1;
+			get_card_instance(player, card_added)->targets[2].card = 1;
 			put_into_play(player, card_added);
 		}
 		if( meld ){
@@ -3480,18 +3476,16 @@ int card_meandering_towershell(int player, int card, event_t event){
 	  5/9
 	*/
 	dat_ability(player, card, event, DAT_RESOLVE_TRIGGER_MANDATORY, 0);
-	if ( event == EVENT_DAT_ABILITY && get_card_instance(player, card)->info_slot != 1 ){
+	if ( event == EVENT_DAT_ABILITY && get_card_instance(player, card)->targets[2].card != 1 ){
 		int legacy = create_legacy_effect(player, card, &meandering_towershell_legacy);
 		card_instance_t *instance = get_card_instance(player, legacy);
-		instance->targets[1].player = player;
-		if( check_state(player, card, STATE_OWNED_BY_OPPONENT) )
-			instance->targets[1].player = 1-player;
+		instance->targets[1].player = get_owner(player, card);
 		instance->targets[1].card = get_original_internal_card_id(player, card);
 		kill_card(player, card, KILL_EXILE);
 	}
 
 	if( event == EVENT_CLEANUP )
-		get_card_instance(player, card)->info_slot = 0;
+		get_card_instance(player, card)->targets[2].card = 0;
 
 	return 0;
 }
@@ -3646,9 +3640,8 @@ int card_see_the_unwritten(int player, int card, event_t event){
 
 			int result = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_MAX_CMC, &this_test);
 
-			if( result > -1 ){
-				max--;
-			}
+			// Multi-card tutors return a count, single-card tutors return a slot.
+			max -= this_test.qty > 1 ? result : (result >= 0);
 
 			if( max > 0 ){
 				mill(player, max);
@@ -4466,7 +4459,7 @@ int card_efreet_weaponmaster(int player, int card, event_t event){
 	if( event == EVENT_ETB_ABILITY || event == EVENT_TURNED_FACE_UP ){
 		target_definition_t td;
 		default_target_definition(player, card, &td, TYPE_CREATURE);
-		td.preferred_controller = player;
+		td.allowed_controller = td.preferred_controller = player;
 		td.special = TARGET_SPECIAL_NOT_ME;
 		td.allow_cancel = 0;
 
@@ -4524,7 +4517,8 @@ int card_icefeather_aven(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
-		if( can_target(&td) && pick_target(&td, "TARGET_CREATURE") ){
+		td.special = TARGET_SPECIAL_NOT_ME;
+		if( can_target(&td) && new_pick_target(&td, "TARGET_CREATURE", 0, 0) ){
 			bounce_permanent(instance->targets[0].player, instance->targets[0].card);
 			instance->number_of_targets = 0;
 		}
@@ -5622,11 +5616,13 @@ int card_trap_essence(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
 	td.preferred_controller = player;
+	target_definition_t spell;
+	counterspell_target_definition(player, card, &spell, TYPE_CREATURE);
 
 	card_instance_t *instance = get_card_instance(player, card);
 
 	if( event == EVENT_CAN_CAST ){
-		return generic_spell(player, card, event, GS_COUNTERSPELL, NULL, NULL, 1, NULL);
+		return generic_spell(player, card, event, GS_COUNTERSPELL, &spell, NULL, 1, NULL);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
@@ -5639,7 +5635,7 @@ int card_trap_essence(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( counterspell_validate(player, card, NULL, 0) ){
+		if( counterspell_validate(player, card, &spell, 0) ){
 			real_counter_a_spell(player, card, instance->targets[0].player, instance->targets[0].card);
 		}
 		if( instance->number_of_targets > 1 && validate_target(player, card, &td, 1) ){

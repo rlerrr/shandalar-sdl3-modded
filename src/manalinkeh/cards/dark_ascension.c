@@ -1471,6 +1471,7 @@ int card_curse_of_misfortunes(int player, int card, event_t event){
                       put_into_play(player, card_added);
                    }
                 }
+				shuffle(player);
 			}
 		}
 	}

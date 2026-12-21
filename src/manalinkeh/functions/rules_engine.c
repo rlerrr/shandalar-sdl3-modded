@@ -732,6 +732,11 @@ static void resolve_graveyard_upkeep_triggers(int player, int card, event_t even
 	}
 }
 
+static int has_dredge(const card_data_t* data){
+	// Necroplasm's legacy record lacks the dredge classification.
+	return data->cc[2] == 6 || data->id == CARD_ID_NECROPLASM;
+}
+
 static void resolve_dredge_triggers(int player, int card, event_t event ){
 	int i;
 
@@ -745,7 +750,7 @@ static void resolve_dredge_triggers(int player, int card, event_t event ){
 		int pos = scnprintf(buffer, 500, "Dredge:\n Pass\n" );
 		for(i=0;i<grave_count;i++){
 			card_data_t* card_d = &cards_data[ graveyard[i] ];
-			if( card_d->cc[2] == 6 ){
+			if( has_dredge(card_d) ){
 				CardFunction ptFunction = card_d->code_pointer;
 				int result = ptFunction(player, 0, EVENT_DREDGE);
 				if( count_deck(player) >= result ){
@@ -766,7 +771,7 @@ static void resolve_dredge_triggers(int player, int card, event_t event ){
 				   int valid = 0;
 				   for(i=0;i<grave_count;i++){
 						card_data_t* card_d = &cards_data[ graveyard[i] ];
-						if( card_d->cc[2] == 6 ){
+						if( has_dredge(card_d) ){
 							CardFunction ptFunction = card_d->code_pointer;
 							int result = ptFunction(player, 0, EVENT_DREDGE);
 							if( count_deck(player) >= result && ++valid == choice ){
@@ -2745,7 +2750,7 @@ int check_card_for_rules_engine(int card){
 			result |= REF_STORM_COUNT;
 		}
 	// Dredge
-		if( cards_data[card].cc[2] == 6 ){
+		if( has_dredge(&cards_data[card]) ){
 			result |= REF_DREDGE;
 		}
 	// Graveyard upkeep trigger

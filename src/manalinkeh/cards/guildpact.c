@@ -2700,8 +2700,8 @@ int card_schismotivate(int player, int card, event_t event){
 
 	card_instance_t *instance= get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST && generic_spell(player, card, event, GS_CAN_TARGET, &td, NULL, 1, NULL) ){
-		return can_target(&td1);
+	if( event == EVENT_CAN_CAST ){
+		return target_available(player, card, &td) >= 2;
 	}
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		instance->number_of_targets = 0;

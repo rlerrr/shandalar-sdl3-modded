@@ -587,7 +587,9 @@ class ExtendedCase(Case):
         self.emit('assert_stack', value=1)
         if self.mode == 'exact_payment':
             self.emit('choose_dialog', player=self.enemy, value=1)
-        if self.mode == 'decline_draw':
+        if self.mode == 'short_draw':
+            self.emit('choose_dialog', player=self.actor, value=0)
+        elif self.mode == 'decline_draw':
             self.emit('choose_dialog', player=self.actor, value=1)
         self.emit('announce_spell', 'foe_spell')
         self.emit('assert_unused_choices', value=0)

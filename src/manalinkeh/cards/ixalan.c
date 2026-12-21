@@ -33,6 +33,9 @@ int explore(int player, int card, event_t event){
 				mill(player, 1);
 		}
 	}
+	else{
+		add_1_1_counter(player, card, player, card);
+	}
 	dispatch_event(player, card, EVENT_EXPLORE);
 
 	return iid;

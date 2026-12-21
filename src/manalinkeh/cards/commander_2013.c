@@ -301,9 +301,7 @@ int card_diviner_spirit(int player, int card, event_t event ){
 		card_instance_t* instance = get_card_instance(player, card);
 		int amount = instance->targets[16].player;
 		instance->targets[16].player = 0;
-		int times_damaged[2] = { BYTE0(instance->targets[1].player), BYTE1(instance->targets[1].player) };
-		instance->targets[1].player = 0;
-		APNAP(p, { if( times_damaged[p] ){ draw_cards(p, amount); };};);
+		APNAP(p, { draw_cards(p, amount); });
 	}
 
 	return 0;
@@ -1734,6 +1732,8 @@ int card_surveyors_scope(int player, int card, event_t event){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( count_subtype(1-player, TYPE_LAND, -1) - count_subtype(player, TYPE_LAND, -1) > 1 ){
 			new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_FIRST_FOUND, &this_test);
+		} else {
+			shuffle(player);
 		}
 	}
 

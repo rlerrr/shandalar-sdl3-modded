@@ -159,8 +159,9 @@ int card_argothian_pixies(int player, int card, event_t event){
 	~ can't be blocked by artifact creatures.
 	Prevent all damage that would be dealt to ~ by artifact creatures. */
 
+	int prevents_damage = get_id(player, card) != CARD_ID_AUDACIOUS_INFILTRATOR;
 	// AI gets this right only if opponent attacks only with artifact creatures. Still better than nothing.
-	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_phase <= PHASE_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_STATIC)
+	if( prevents_damage && event == EVENT_CHECK_ABILITIES && affect_me(player, card) && current_phase <= PHASE_DECLARE_BLOCKERS && !is_humiliated(player, card, AL_STATIC)
 		&& current_turn == 1-player )
 	{
 		test_definition_t this_test;
@@ -188,7 +189,7 @@ int card_argothian_pixies(int player, int card, event_t event){
 		}
 
 		card_instance_t* damage = damage_being_prevented(event);
-		if(damage && damage->damage_target_card == card && damage->damage_target_player == player &&
+		if(prevents_damage && damage && damage->damage_target_card == card && damage->damage_target_player == player &&
 			is_what(damage->damage_source_player, damage->damage_source_card, TYPE_ARTIFACT) &&
 			is_what(damage->damage_source_player, damage->damage_source_card, TYPE_CREATURE)
 		  ){
@@ -1250,9 +1251,13 @@ int card_hurkyls_recall(int player, int card, event_t event){
 
 	if(event == EVENT_RESOLVE_SPELL){
 		if( valid_target(&td) ){
-			test_definition_t this_test;
-			default_test_definition(&this_test, TYPE_ARTIFACT);
-			new_manipulate_all(player, card, get_card_instance(player, card)->targets[0].player, &this_test, ACT_BOUNCE);
+			int owner = get_card_instance(player, card)->targets[0].player;
+			for(int p = 0; p < 2; ++p){
+				for(int c = active_cards_count[p]-1; c >= 0; --c){
+					if( in_play(p, c) && is_what(p, c, TYPE_ARTIFACT) && get_owner(p, c) == owner )
+						bounce_permanent(p, c);
+				}
+			}
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

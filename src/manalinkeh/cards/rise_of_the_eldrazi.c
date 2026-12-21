@@ -1425,18 +1425,16 @@ int card_souls_attendant(int player, int card, event_t event)
 	Creature - Human Cleric 1/1
 	Whenever another creature enters the battlefield, you may gain 1 life. */
 
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){
-		test_definition_t test;
-		default_test_definition(&test, TYPE_CREATURE);
-		test.not_me = 1;
-
-		etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), 0, &test, player, card);
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
+		reason_for_trigger_controller == player &&
+		(trigger_cause_controller != player || trigger_cause != card) &&
+		is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) &&
+		!check_for_cip_effects_removal(trigger_cause_controller, trigger_cause) ){
+		if( event == EVENT_TRIGGER )
+			event_result |= RESOLVE_TRIGGER_AI(player);
+		else if( event == EVENT_RESOLVE_TRIGGER )
+			gain_life(player, 1);
 	}
-
-	if( event == EVENT_ETB_ABILITY ){
-		gain_life(player, 1);
-	}
-
 	return 0;
 }
 
@@ -3447,7 +3445,7 @@ int card_devastating_summons(int player, int card, event_t event){
 
 	if( event == EVENT_CAN_CAST ){
 		if( basic_spell(player, card, event) ){
-			return new_can_sacrifice_as_cost(player, card, &test);
+			return 1; // X may be zero.
 		}
 	}
 
@@ -3456,8 +3454,10 @@ int card_devastating_summons(int player, int card, event_t event){
 		int sacced[151];
 		int sc = 0;
 		while( new_can_sacrifice_as_cost(player, card, &test) ){
-				int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE, &test);
+				int sac = new_sacrifice(player, card, player, SAC_JUST_MARK|SAC_AS_COST|SAC_RETURN_CHOICE|SAC_OPTIONAL|SAC_DONE|SAC_NO_CANCEL, &test);
 				if( !sac ){
+				// Ending the selection commits the chosen count, including zero.
+				cancel = 0;
 					break;
 				}
 				sacced[sc] = BYTE3(sac);
@@ -4003,9 +4003,7 @@ int card_surreal_memoir(int player, int card, event_t event){
 	At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.) */
 
 	if( event == EVENT_CAN_CAST ){
-		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_INSTANT | TYPE_INTERRUPT, "Select a sorcery or instant card.");
-		return generic_spell(player, card, event, GS_GRAVE_RECYCLER, NULL, NULL, 1, &this_test);
+		return basic_spell(player, card, event);
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){

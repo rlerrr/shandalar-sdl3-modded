@@ -1307,10 +1307,11 @@ int discard_phase(unsigned int player, int phase_mode)
           hand_count_for_discard++;
         }
       }
-      g_event_result = 0;
+      g_event_result = 7;
       C_dispatch_event_raw(EVENT_MAX_HAND_SIZE);
+      int hand_limit = g_event_result < 0 ? 0 : g_event_result;
       did_discard = 0;
-      while ((g_event_result == 0) && (hand_count_for_discard > 7))
+      while (hand_count_for_discard > hand_limit)
       {
         discard(player, 0, 1);
         hand_count_for_discard--;

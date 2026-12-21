@@ -2825,7 +2825,7 @@ int card_pteramander(int player, int card, event_t event){
 
 	int cless = 7 - count_graveyard_by_type(player, TYPE_SPELL);
 
-	return adapt(player, card, event, 4, MANACOST_XU(cless,1));
+	return adapt(player, card, event, 4, MANACOST_XU(MAX(0, cless), 1));
 }
 
 	/*

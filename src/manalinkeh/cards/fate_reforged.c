@@ -171,9 +171,10 @@ static int manifesting_aura(int player, int card, event_t event, int key, int s_
 		add_a_subtype_permanently(player, card, player, card, SUBTYPE_AURA);
 
 		int result = manifest(player, card);
-	//	get_card_instance(player, result)->state &= ~STATE_INVISIBLE;
 		card_instance_t *instance = get_card_instance(player, card);
 		if( result > -1 ){
+			instance->damage_target_player = player;
+			instance->damage_target_card = result;
 			instance->targets[0].player = player;
 			instance->targets[0].card = result;
 			instance->number_of_targets = 1;
@@ -183,9 +184,7 @@ static int manifesting_aura(int player, int card, event_t event, int key, int s_
 		}
 	}
 
-	//card_instance_t *instance = get_card_instance(player, card);
-
-	if( has_subtype(player, card, SUBTYPE_AURA) ){
+	if( get_card_instance(player, card)->damage_target_card >= 0 ){
 		return generic_aura(player, card, event, player, 0, 0, key, s_key, 0, 0, 0);
 	}
 
@@ -4790,8 +4789,11 @@ int card_scroll_of_the_masters(int player, int card, event_t event){
 	}
 
 	if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td)){
+		int amount = in_play(instance->parent_controller, instance->parent_card)
+			? count_counters(instance->parent_controller, instance->parent_card, COUNTER_LORE)
+			: instance->info_slot;
 		pump_until_eot(instance->parent_controller, instance->parent_card, instance->targets[0].player, instance->targets[0].card,
-						instance->info_slot, instance->info_slot);
+						amount, amount);
 	}
 
 	return generic_activated_ability(player, card, event, GAA_UNTAPPED|GAA_CAN_TARGET|GAA_LITERAL_PROMPT, MANACOST_X(3), 0,

@@ -1106,7 +1106,7 @@ int card_lord_windgrace(int player, int card, event_t event){
 		int p2 = gy_lands > 0 ? (gy_lands > 1 ? 10 : 5) : 0;
 
 		int choice = DIALOG(player, card, event, DLG_RANDOM, DLG_PLANESWALKER, DLG_MODE,
-							"Discard and Draw", 		hand_count[player] > 0,		1, 		+2,
+							"Discard and Draw", 		1,		1, 		+2,
 							"Reanimate lands", 			1,							p2, 	-3,
 							"Destroy and make cats",	1,							15, 	-11);
 
@@ -1151,6 +1151,8 @@ int card_lord_windgrace(int player, int card, event_t event){
 				int land_card = is_what(player, selected, TYPE_LAND);
 				discard_card(player, selected);
 				draw_cards(player, land_card ? 2 : 1);
+			} else {
+				draw_a_card(player);
 			}
 		}
 
@@ -1190,6 +1192,8 @@ int card_lord_windgrace(int player, int card, event_t event){
 			token_generation_t token;
 			default_token_definition(player, card, CARD_ID_CAT, &token);
 			token.qty = 6;
+			token.action = TOKEN_ACTION_ADD_SUBTYPE;
+			token.action_argument = SUBTYPE_WARRIOR;
 			token.color_forced = COLOR_TEST_GREEN;
 			token.key_plus = get_hacked_walk(player, card, KEYWORD_FORESTWALK);
 			generate_token(&token);

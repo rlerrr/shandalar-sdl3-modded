@@ -1532,7 +1532,8 @@ int card_silumgar_sorcerer(int player, int card, event_t event)
 	ai_modifier -= 16;
 
   if (exploit_allow_ai(player, card, event, inst->info_slot)
-	  && inst->info_slot == 1)
+	  && inst->info_slot == 1 && card_on_stack >= 0
+	  && is_what(card_on_stack_controller, card_on_stack, TYPE_CREATURE))
 	real_counter_a_spell(player, card, card_on_stack_controller, card_on_stack);
 
   return 0;

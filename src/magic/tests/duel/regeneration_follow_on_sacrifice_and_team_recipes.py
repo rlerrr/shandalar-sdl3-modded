@@ -253,10 +253,7 @@ class Board:
             self.emit('can_activate', 'source', value=1)
             self.intact()
             return
-        # EVENT_ACTIVATE lacks a target-selector branch in Molting Skin.
-        # Check whether the actual response saves the creature and pays the return;
-        # preserve that Oracle expectation without injecting an unoffered target.
-        self.queue_response()
+        self.queue_response('host')
         self.destroy()
         self.emit('assert_unused_choices', value=0)
         self.move('source', 'hand')

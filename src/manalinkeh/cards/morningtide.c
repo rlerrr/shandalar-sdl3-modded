@@ -125,13 +125,16 @@ static int kinship(int player, int card, event_t event){
 }
 
 static void auto_attaching_equipment(int player, int card, event_t event, subtype_t subtype){
-	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) ){
-		test_definition_t test;
-		default_test_definition(&test, TYPE_CREATURE);
-		test.subtype = subtype;
-		if( new_specific_cip(player, card, event, player, RESOLVE_TRIGGER_AI(player), &test) ){
+	// The Equipment's controller chooses even when an opponent's creature enters.
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
+		reason_for_trigger_controller == player &&
+		is_what(trigger_cause_controller, trigger_cause, TYPE_CREATURE) &&
+		has_subtype(trigger_cause_controller, trigger_cause, subtype) &&
+		!check_for_cip_effects_removal(trigger_cause_controller, trigger_cause) ){
+		if( event == EVENT_TRIGGER )
+			event_result |= RESOLVE_TRIGGER_AI(player);
+		else if( event == EVENT_RESOLVE_TRIGGER )
 			equip_target_creature(player, card, trigger_cause_controller, trigger_cause);
-		}
 	}
 }
 
@@ -2264,10 +2267,11 @@ int card_release_the_ants(int player, int card, event_t event){
 	td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( valid_target(&td) ){
+		int legal = valid_target(&td);
+		if( legal ){
 			damage_target0(player, card, 1);
 		}
-		if( clash(player, card) && ! is_token(player, card) ){
+		if( legal && clash(player, card) && ! is_token(player, card) ){
 			bounce_permanent(player, card);
 		}
 		else{
@@ -2350,7 +2354,7 @@ int card_revive_the_fallen(int player, int card, event_t event){
 		if( selected != -1){
 			from_grave_to_hand(instance->targets[0].player, selected, TUTOR_HAND);
 		}
-		if( clash(player, card) && ! is_token(player, card) ){
+		if( selected != -1 && clash(player, card) && ! is_token(player, card) ){
 			bounce_permanent(player, card);
 		}
 		else{
@@ -3377,7 +3381,7 @@ int card_thornbite_staff(int player, int card, event_t event){
 				td.zone = TARGET_ZONE_CREATURE_OR_PLAYER;
 
 				if( validate_target(player, card, &td, 0) ){
-					 damage_target0(player, card, 1);
+					 damage_creature(instance->targets[0].player, instance->targets[0].card, 1, p, c);
 				}
 			}
 		}

@@ -2237,7 +2237,7 @@ int card_idle_thoughts(int player, int card, event_t event){
 	Enchantment
 	|2: Draw a card if you have no cards in hand. */
 
-	if( event == EVENT_CAN_ACTIVATE && hand_count[player] < 1 ){
+	if( event == EVENT_CAN_ACTIVATE ){
 		return generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL);
 	}
 
@@ -2245,7 +2245,7 @@ int card_idle_thoughts(int player, int card, event_t event){
 		return generic_activated_ability(player, card, event, 0, MANACOST_X(2), 0, NULL, NULL);
 	}
 
-	if( event == EVENT_RESOLVE_ACTIVATION ){
+	if( event == EVENT_RESOLVE_ACTIVATION && hand_count[player] == 0 ){
 		draw_cards(player, 1);
 	}
 

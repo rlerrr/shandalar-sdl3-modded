@@ -193,7 +193,8 @@ void check_for_turned_face_up_card_interactions(int player, int card, int new_id
 									break;
 								}
 								case CARD_ID_UNBLINKING_BLEB:
-								      scry(player, 2);
+								      if( do_dialog(i, i, count, -1, -1, " Scry 2\n Pass", 0) == 0 )
+										scry(i, 2);
 								      break;
 								case CARD_ID_TRAIL_OF_MYSTERY:
 								{
@@ -2259,7 +2260,8 @@ int card_doubtless_one(int player, int card, event_t event){
 	~'s power and toughness are each equal to the number of Clerics on the battlefield.
 	Whenever ~ deals damage, you gain that much life. */
 
-	spirit_link_effect(player, card, event, player);
+	if( !is_humiliated(player, card, AL_TRIG) )
+		spirit_link_effect(player, card, event, player);
 
 	if( (event == EVENT_POWER || event == EVENT_TOUGHNESS) && affect_me(player, card) && player > -1 ){
 		set_characteristic_pt(count_subtype(ANYBODY, TYPE_PERMANENT, SUBTYPE_CLERIC));
@@ -3940,7 +3942,7 @@ int card_oversold_cemetery(int player, int card, event_t event){
 		if (count_graveyard_by_type(player, TYPE_CREATURE) >= 4){
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
-			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 1, AI_MAX_VALUE, &this_test);
+			new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
 		}
 	}
 
@@ -5536,10 +5538,11 @@ int card_starlit_sanctum(int player, int card, event_t event){
 			return mana_producer(player, card, event);
 		}
 
+		instance->targets[3].player = choice;
 		if( choice == CHOICE_SAC_GAIN ){
 			add_state(player, card, STATE_TAPPED);
 			generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED, MANACOST_W(1), 0, NULL, NULL, 0,
-															             &test, 0);
+															             &test, SARV_REPORT_TOUGHNESS);
 			if( spell_fizzled == 1 ){
 				remove_state(player, card, STATE_TAPPED);
 			}
@@ -5547,7 +5550,7 @@ int card_starlit_sanctum(int player, int card, event_t event){
 		if( choice == CHOICE_SAC_LOSE ){
 			add_state(player, card, STATE_TAPPED);
 			generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED | GAA_CAN_TARGET, MANACOST_B(1), 0,
-															             &td, "TARGET_PLAYER", 0, &test, 0);
+															             &td, "TARGET_PLAYER", 0, &test, SARV_REPORT_POWER);
 			if( spell_fizzled == 1 ){
 				remove_state(player, card, STATE_TAPPED);
 			}
@@ -5555,10 +5558,10 @@ int card_starlit_sanctum(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		if( instance->info_slot == CHOICE_SAC_GAIN ){
+		if( instance->targets[3].player == CHOICE_SAC_GAIN ){
 		        gain_life(player, instance->info_slot);
 		}
-		if( instance->info_slot == CHOICE_SAC_LOSE ){
+		if( instance->targets[3].player == CHOICE_SAC_LOSE ){
 			if( valid_target(&td) ){
 				lose_life(instance->targets[0].player, instance->info_slot);
 			}
@@ -6325,7 +6328,7 @@ int card_wirewood_herald(int player, int card, event_t event ){
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_AI(player)) ){
 		char msg[100] = "Select an Elf card.";
 		test_definition_t this_test;
-		new_default_test_definition(&this_test, TYPE_PERMANENT, msg);
+		new_default_test_definition(&this_test, TYPE_ANY, msg);
 		this_test.subtype = SUBTYPE_ELF;
 		new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &this_test);
 	}
@@ -6450,6 +6453,8 @@ static int words_draw_replacement(int player, int card, event_t event){
 				if( dest.card == -1 || in_play(dest.player, dest.card) ){
 					damage_creature(dest.player, dest.card, 2, effect->damage_source_player, effect->damage_source_card);
 				}
+			} else if( effect->targets[1].card == CARD_ID_WORDS_OF_WASTE ){
+				discard(1-player, 0, player);
 			} else {
 				gain_life(player, 5);
 			}
@@ -6462,7 +6467,8 @@ static int words_draw_replacement(int player, int card, event_t event){
 	return 0;
 }
 
-static int words_activation(int player, int card, event_t event, int war){
+static int words_activation(int player, int card, event_t event, int source_id){
+	int war = source_id == CARD_ID_WORDS_OF_WAR;
 	if( !IS_GAA_EVENT(event) ){
 		return global_enchantment(player, card, event);
 	}
@@ -6474,6 +6480,9 @@ static int words_activation(int player, int card, event_t event, int war){
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		if( !war || valid_target(&td) ){
 			int leg = create_legacy_effect(player, card, &words_draw_replacement);
+			if( leg >= 0 ){
+				get_card_instance(player, leg)->targets[1].card = source_id;
+			}
 			if( leg >= 0 && war ){
 				card_instance_t *effect = get_card_instance(player, leg);
 				effect->targets[0] = get_card_instance(player, card)->targets[0];
@@ -6490,7 +6499,7 @@ int card_words_of_war(int player, int card, event_t event){
 	/* Words of War	|2|R	0x200281b
 	 * Enchantment
 	 * |1: The next time you would draw a card this turn, ~ deals 2 damage to any target instead. */
-	return words_activation(player, card, event, 1);
+	return words_activation(player, card, event, CARD_ID_WORDS_OF_WAR);
 }
 
 int card_words_of_waste(int player, int card, event_t event){
@@ -6498,24 +6507,7 @@ int card_words_of_waste(int player, int card, event_t event){
 	 * Enchantment
 	 * |1: The next time you would draw a card this turn, each opponent discards a card instead. */
 
-	if( trigger_condition == TRIGGER_REPLACE_CARD_DRAW && affect_me(player, card) && reason_for_trigger_controller == player &&
-		! suppress_draw && CAN_ACTIVATE(player, card, MANACOST_X(1))// Worded as an activated ability that causes a delayed triggered ability
-	  ){
-		if(event == EVENT_TRIGGER){
-			int trig_mode = RESOLVE_TRIGGER_OPTIONAL;
-			if( IS_AI(player) ){
-				trig_mode = hand_count[player] >= 5 ? RESOLVE_TRIGGER_MANDATORY : 0;
-			}
-			event_result |= trig_mode;
-		}
-		else if( event == EVENT_RESOLVE_TRIGGER &&
-				charge_mana_for_activated_ability_while_resolving(player, card, EVENT_RESOLVE_ACTIVATION, MANACOST_X(1)) )
-		{
-				discard(1-player, 0, player);
-				suppress_draw = 1;
-		}
-	}
-	return global_enchantment(player, card, event);
+	return words_activation(player, card, event, CARD_ID_WORDS_OF_WASTE);
 }
 
 int card_words_of_wilding(int player, int card, event_t event){
@@ -6588,7 +6580,7 @@ int card_words_of_worship(int player, int card, event_t event){
 	 * Enchantment
 	 * |1: The next time you would draw a card this turn, you gain 5 life instead. */
 
-	return words_activation(player, card, event, 0);
+	return words_activation(player, card, event, CARD_ID_WORDS_OF_WORSHIP);
 }
 
 int card_wretched_anurid(int player, int card, event_t event){

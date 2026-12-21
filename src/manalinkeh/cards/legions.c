@@ -1165,7 +1165,7 @@ int card_goblin_lookout(int player, int card, event_t event){
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
 		card_instance_t *instance = get_card_instance(player, card);
-		pump_subtype_until_eot(instance->parent_controller, instance->parent_card, player, SUBTYPE_GOBLIN, 2, 0, 0, 0);
+		pump_subtype_until_eot(instance->parent_controller, instance->parent_card, ANYBODY, SUBTYPE_GOBLIN, 2, 0, 0, 0);
 	}
 
 	return generic_activated_ability_with_sacrifice_as_cost(player, card, event, GAA_UNTAPPED, MANACOST0, 0, NULL, NULL, 0, &test, 0);
@@ -1320,7 +1320,7 @@ int card_infernal_caretaker(int player, int card, event_t event){
 
 	if( event == EVENT_TURNED_FACE_UP ){
 		test_definition_t test;
-		new_default_test_definition(&test, TYPE_PERMANENT, "");
+		new_default_test_definition(&test, TYPE_ANY, "");
 		test.subtype = SUBTYPE_ZOMBIE;
 
 		int i;

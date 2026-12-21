@@ -238,7 +238,7 @@ int card_charnelhoard_wurm(int player, int card, event_t event){
 	Trample
 	Whenever ~ deals damage to an opponent, you may return target card from your graveyard to your hand. */
 
-	if( damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_OPPONENT+DDBM_MUST_BE_COMBAT_DAMAGE+DDBM_TRIGGER_OPTIONAL) ){
+	if( damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_OPPONENT | DDBM_TRIGGER_OPTIONAL) ){
 		char buffer[500] = "Select a card to return to your hand.";
 		test_definition_t this_test;
 		new_default_test_definition(&this_test, TYPE_ANY, buffer);

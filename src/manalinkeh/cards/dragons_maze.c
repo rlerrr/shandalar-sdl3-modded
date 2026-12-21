@@ -2787,26 +2787,26 @@ int card_teysa_envoy_of_ghosts(int player, int card, event_t event){
 
 	check_damage_test(ANYBODY, -1, event, flags, player, card, TYPE_CREATURE, NULL);
 
-	if( resolve_damage_trigger(ANYBODY, -1, event, flags, player, card) )
+	int sources = resolve_damage_trigger(ANYBODY, -1, event, flags, player, card);
+	if( sources > 0 )
 	{
 		card_instance_t *instance = get_card_instance(player, card);
 
 		int i;
-		for(i=0; i<instance->info_slot; i++){
+		for(i=0; i<sources; i++){
 			if( instance->targets[i].player != -1 && instance->targets[i].card != -1 &&
 				in_play(instance->targets[i].player, instance->targets[i].card) )
 			{
 				kill_card(instance->targets[i].player, instance->targets[i].card, KILL_DESTROY);
-
-				token_generation_t token;
-				default_token_definition(player, card, CARD_ID_SPIRIT, &token);
-				token.pow = token.tou = 1;
-				token.key_plus = KEYWORD_FLYING;
-				token.color_forced = COLOR_TEST_WHITE | COLOR_TEST_BLACK;
-				generate_token(&token);
 			}
+
+			token_generation_t token;
+			default_token_definition(player, card, CARD_ID_SPIRIT, &token);
+			token.pow = token.tou = 1;
+			token.key_plus = KEYWORD_FLYING;
+			token.color_forced = COLOR_TEST_WHITE | COLOR_TEST_BLACK;
+			generate_token(&token);
 		}
-		instance->info_slot = 0;
 	}
 
 	return 0;

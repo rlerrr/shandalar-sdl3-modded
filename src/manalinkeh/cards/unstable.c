@@ -328,7 +328,7 @@ int card_oddly_uneven(int player, int card, event_t event)
   if (event == EVENT_RESOLVE_SPELL)
 	{
 	  test_definition_t test;
-	  default_test_definition(&test, TYPE_PERMANENT);
+	  default_test_definition(&test, TYPE_CREATURE);
 	  test.special_selection_function = &test_words_in_name_mod_val;
 	  test.value_for_special_selection_function = choice == CHOICE_ODD ? 1 : 0;
 	  new_manipulate_all(player, card, ANYBODY, &test, ACT_KILL_DESTROY);

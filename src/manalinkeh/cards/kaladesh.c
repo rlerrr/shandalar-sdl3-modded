@@ -468,20 +468,19 @@ int card_consuls_shieldguard(int player, int card, event_t event){
 
 	etb_energy(player, card, event, 2);
 
-	attack_trigger_with_energy(player, card, event, 1);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
+	td.special = TARGET_SPECIAL_NOT_ME;
+
+	if( event != EVENT_TRIGGER || can_target(&td) )
+		attack_trigger_with_energy(player, card, event, 1);
 	if ( event == EVENT_DAT_ABILITY )
 	{
-		remove_energy(player, 1);
-
-		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_CREATURE);
-		td.allowed_controller = td.preferred_controller = player;
-		td.required_state = TARGET_STATE_ATTACKING;
-		td.special = TARGET_SPECIAL_NOT_ME;
-
 		card_instance_t *instance = get_card_instance(player, card);
 
-		if( can_target(&td) && new_pick_target(&td, "Select target another target attacking creature.", 0, GS_LITERAL_PROMPT) ){
+		if( can_target(&td) && new_pick_target(&td, "Select another attacking creature.", 0, GS_LITERAL_PROMPT) ){
+			remove_energy(player, 1);
 			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, 0, SP_KEYWORD_INDESTRUCTIBLE);
 		}
 		instance->number_of_targets = 0;
@@ -501,20 +500,19 @@ int card_eddytrail_hawk(int player, int card, event_t event){
 	*/
 	etb_energy(player, card, event, 2);
 
-	attack_trigger_with_energy(player, card, event, 1);
+	target_definition_t td;
+	default_target_definition(player, card, &td, TYPE_CREATURE);
+	td.required_state = TARGET_STATE_ATTACKING;
+	td.special = TARGET_SPECIAL_NOT_ME;
+
+	if( event != EVENT_TRIGGER || can_target(&td) )
+		attack_trigger_with_energy(player, card, event, 1);
 	if ( event == EVENT_DAT_ABILITY )
 	{
-		remove_energy(player, 1);
-
-		target_definition_t td;
-		default_target_definition(player, card, &td, TYPE_CREATURE);
-		td.allowed_controller = td.preferred_controller = player;
-		td.required_state = TARGET_STATE_ATTACKING;
-		td.special = TARGET_SPECIAL_NOT_ME;
-
 		card_instance_t *instance = get_card_instance(player, card);
 
-		if( can_target(&td) && new_pick_target(&td, "Select target another target attacking creature.", 0, GS_LITERAL_PROMPT) ){
+		if( can_target(&td) && new_pick_target(&td, "Select another attacking creature.", 0, GS_LITERAL_PROMPT) ){
+			remove_energy(player, 1);
 			pump_ability_until_eot(player, card, instance->targets[0].player, instance->targets[0].card, 0, 0, KEYWORD_FLYING, 0);
 		}
 		instance->number_of_targets = 0;
@@ -3700,6 +3698,7 @@ int card_lathnu_hellion(int player, int card, event_t event){
 	At the beginning of your end step, sacrifice ~ unless you pay |E|E.
 	4/4
 	*/
+	haste(player, card, event);
 	etb_energy(player, card, event, 2);
 
 	if( current_turn == player && ! is_humiliated(player, card, AL_TRIG) && eot_trigger(player, card, event) ){
@@ -4684,7 +4683,7 @@ int card_ghirapur_guide(int player, int card, event_t event){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE);
-	td.preferred_controller = player;
+	td.allowed_controller = td.preferred_controller = player;
 
 	if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td) ){
 		card_instance_t *instance = get_card_instance(player, card);
@@ -7123,48 +7122,30 @@ int card_perpetual_timepiece(int player, int card, event_t event){
 		}
 		if( choice == CHOICE_SHUFFLE ){
 			if( charge_mana_for_activated_ability(player, card, MANACOST_X(2)) ){
-			test_definition_t test;
-			new_default_test_definition(&test, TYPE_ANY, "Select target card to shuffle into deck.");
-
-			int max_targ = player == HUMAN ? count_graveyard(player) : internal_rand(count_graveyard(player))+1;
-
-			int amount = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &test, max_targ,
-																			&instance->targets[0]);
-			SET_BYTE1(instance->info_slot) += amount;
-			kill_card(player, card, KILL_EXILE);
+				test_definition_t test;
+				new_default_test_definition(&test, TYPE_ANY, "Select target card to shuffle into deck.");
+				int limit = MIN(19, count_graveyard(player));
+				if( player != HUMAN && limit > 0 )
+					limit = internal_rand(limit) + 1;
+				int amount = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &test, limit, &instance->targets[0]);
+				SET_BYTE1(instance->info_slot) = amount;
+				kill_card(player, card, KILL_EXILE);
 			}
 		}
-
-		/* SET_BYTE0(instance->info_slot) += choice;
-		if( charge_mana_for_activated_ability(player, card, MANACOST_X(2)) ){
-					case CHOICE_SHUFFLE:
-					{
-						test_definition_t test;
-						new_default_test_definition(&test, TYPE_ANY, "Select target card to shuffle into deck.");
-
-						int max_targ = player == HUMAN ? count_graveyard(player) : internal_rand(count_graveyard(player))+1;
-
-						int amount = select_multiple_cards_from_graveyard(player, player, 0, AI_MAX_VALUE, &test, max_targ,
-																			&instance->targets[0]);
-						SET_BYTE1(instance->info_slot) += amount;
-
-						kill_card(player, card, KILL_EXILE);
-						break;
-					}
-		}*/
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
-		int choice = instance->info_slot;
+		int choice = BYTE0(instance->info_slot);
 		if( choice == CHOICE_MILL ){
 			mill(player, 2);
 		}
 		if( choice == CHOICE_SHUFFLE ){
 			int i;
-			for(i=BYTE1(instance->info_slot)-1; i > -1; i--){
-				int selected = validate_target_from_grave_source(player, card, player, i);
+			// The selector stores the highest graveyard positions first.
+			for(i=0; i < BYTE1(instance->info_slot); ++i){
+				int selected = validate_target_from_grave(player, card, player, i);
 				if( selected != -1 ){
-					from_graveyard_to_deck(player, selected, 3);
+					from_graveyard_to_deck(player, selected, 2);
 				}
 			}
 			shuffle(player);

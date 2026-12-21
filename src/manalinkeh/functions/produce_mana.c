@@ -1213,7 +1213,7 @@ int enchanted_land_has_T_add_n_mana_of_any_one_color(int player, int card, event
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
+	td.allowed_controller = ANYBODY;
 
 	card_instance_t *instance = get_card_instance( player, card );
 
@@ -1224,7 +1224,7 @@ int enchanted_land_has_T_add_n_mana_of_any_one_color(int player, int card, event
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
 		instance->number_of_targets = 0;
 		ai_modifier+=100;
-		new_pick_target(&td, "Select target land you control.", 0, 1 | GS_LITERAL_PROMPT);
+		new_pick_target(&td, "Select target land.", 0, 1 | GS_LITERAL_PROMPT);
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){

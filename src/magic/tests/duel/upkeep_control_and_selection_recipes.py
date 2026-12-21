@@ -927,7 +927,11 @@ class Scene(UpkeepScene):
         self.upkeep(self.foe)
         self.advokist_attack(not other)
         if self.mode == 'expiry':
-            self.next_main(self.actor)
+            # Run the upkeep that ends the restriction without renewing it.
+            def decline():
+                self.emit('choose_cancel_target',player=self.actor)
+                self.emit('choose_cancel_target',player=self.foe)
+            self.upkeep(self.actor,decline)
             self.next_main(self.foe)
             self.advokist_attack(True)
 

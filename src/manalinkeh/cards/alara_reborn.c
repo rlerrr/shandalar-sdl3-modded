@@ -3076,12 +3076,12 @@ int card_unscythe_killer_of_kings(int player, int card, event_t event){
 		int c = instance->damage_target_card;
 
 		card_instance_t *damage = damage_being_dealt(event);
-		if( damage ){
-			if( damage->damage_source_card == p && damage->damage_source_player == c ){
+		if( damage && damage->damage_target_card >= 0 ){
+			if( damage->damage_source_card == c && damage->damage_source_player == p ){
 				int i;
 				for(i=1; i<10; i++){
 					if( instance->targets[i].player == -1 ){
-						SET_BYTE0(instance->targets[i].player) = damage->damage_target_player;
+						instance->targets[i].player = damage->damage_target_player;
 						instance->targets[i].card = damage->damage_target_card;
 						break;
 					}
@@ -3117,8 +3117,9 @@ int card_unscythe_killer_of_kings(int player, int card, event_t event){
 			int i;
 			for(i=1; i<10; i++){
 				if( instance->targets[i].player > -1 && BYTE1(instance->targets[i].player) == 1 ){
-					to_be_exiled[0][i] = BYTE0(instance->targets[i].player);
-					to_be_exiled[1][i] = instance->targets[i].card;
+					to_be_exiled[0][tbec] = BYTE0(instance->targets[i].player);
+					to_be_exiled[1][tbec] = instance->targets[i].card;
+					instance->targets[i].player = -1;
 					tbec++;
 				}
 			}
@@ -3137,15 +3138,15 @@ int card_unscythe_killer_of_kings(int player, int card, event_t event){
 							if( get_grave(owner)[x] == iid ){
 								rfg_card_from_grave(owner, x);
 								amount++;
-								int y;
-								for(y=selected; y<tbec-1; y++){
-									to_be_exiled[0][y] = to_be_exiled[0][y+1];
-									to_be_exiled[1][y] = to_be_exiled[1][y+1];
-								}
-								tbec--;
 								break;
 							}
 						}
+						int y;
+						for(y=selected; y<tbec-1; y++){
+							to_be_exiled[0][y] = to_be_exiled[0][y+1];
+							to_be_exiled[1][y] = to_be_exiled[1][y+1];
+						}
+						tbec--;
 					}
 					else{
 						break;
@@ -3158,7 +3159,9 @@ int card_unscythe_killer_of_kings(int player, int card, event_t event){
 	}
 
 	if( event == EVENT_CLEANUP ){
-		instance->targets[2].player = 0;
+		for( int i = 1; i < 10; ++i ){
+			instance->targets[i].player = -1;
+		}
 	}
 
 	return vanilla_equipment(player, card, event, 2, 3, 3, KEYWORD_FIRST_STRIKE, 0);

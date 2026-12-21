@@ -6804,7 +6804,6 @@ int card_three_dreams(int player, int card, event_t event){
 			} else {
 				break;
 			}
-			remove_card_from_deck(player, pos);
 		}
 		shuffle(player);
 

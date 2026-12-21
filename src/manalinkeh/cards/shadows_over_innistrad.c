@@ -3704,12 +3704,12 @@ int card_relentless_dead(int player, int card, event_t event){
 
 	menace(player, card, event);
 
-	int owner, position;
+	int owner = player, position = -1;
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_AI(player)) ){
 		int abilities[4] = {0, 0, 0, 1};
 		enum
 		{
-			CHOICE_REANIMATE_ME,
+			CHOICE_REANIMATE_ME = 1,
 			CHOICE_REANIMATE_OTHER,
 			CHOICE_REANIMATE_BOTH,
 			CHOICE_DO_NOTHING
@@ -3756,7 +3756,7 @@ int card_relentless_dead(int player, int card, event_t event){
 		if( abilities[0] && abilities[1] ){
 			abilities[2] = 1;
 		}
-		int choice = DIALOG(player, card, event, DLG_NO_STORAGE, DLG_NO_CANCEL,
+		int choice = DIALOG(player, card, EVENT_ACTIVATE, DLG_NO_STORAGE, DLG_NO_CANCEL,
 							"Return this to hand", abilities[0], 5,
 							"Reanimate zombie", abilities[1], 10,
 							"Do both", abilities[2], 15,
@@ -3765,7 +3765,10 @@ int card_relentless_dead(int player, int card, event_t event){
 		if( choice == CHOICE_REANIMATE_ME || choice == CHOICE_REANIMATE_BOTH){
 			charge_mana(player, COLOR_BLACK, 1);
 			if( spell_fizzled != 1 ){
-				reanimate_permanent(owner, -1, owner, position, REANIMATE_DEFAULT);
+				from_grave_to_hand(owner, position, TUTOR_HAND);
+				if( owner == player && ai_choice > position ){
+					--ai_choice;
+				}
 			}
 			else{
 				spell_fizzled = 0;
@@ -3782,6 +3785,7 @@ int card_relentless_dead(int player, int card, event_t event){
 					test_definition_t test;
 					new_default_test_definition(&test, TYPE_CREATURE, buffer);
 					test.cmc = x_value;
+					test.subtype = SUBTYPE_ZOMBIE;
 					new_global_tutor(player, player, TUTOR_FROM_GRAVE, TUTOR_PLAY, 1, AI_MAX_VALUE, &test);
 				}
 			}
@@ -6341,12 +6345,10 @@ int card_vessel_of_nascency(int player, int card, event_t event){
 			test.create_minideck = qty;
 			test.no_shuffle = 1;
 			int selected = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_HAND, 0, AI_MAX_VALUE, &test);
-			if( selected > -1 ){
+			if( selected > -1 )
 				qty--;
-				if( qty ){
-					mill(player, qty);
-				}
-			}
+			if( qty )
+				mill(player, qty);
 		}
 	}
 
@@ -6730,7 +6732,7 @@ int card_invocation_of_saint_traft(int player, int card, event_t event){
 
 	if( in_play(player, card) && ! is_humiliated(player, card, AL_TRIG) && get_card_instance(player, card)->damage_target_player > -1 ){
 		card_instance_t *instance = get_card_instance(player, card);
-		saint_traft_ability(instance->damage_target_player, instance->damage_target_card, event,
+		saint_traft_ability(player, card, event,
 							instance->damage_target_player, instance->damage_target_card);
 	}
 
@@ -7460,12 +7462,9 @@ int card_skeleton_key(int player, int card, event_t event){
 	if( is_equipping(player, card) ){
 		card_instance_t *instance = get_card_instance(player, card);
 		if( instance->damage_target_player > -1 ){
-			int p = instance->damage_target_player;
-			int c = instance->damage_target_card;
-			if (damage_dealt_by_me_arbitrary(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS |
-											RESOLVE_TRIGGER_AI(player), p, c) )
-			{
-				int times_damaged = BYTE0(instance->targets[1].player) + BYTE1(instance->targets[1].player);
+			int times_damaged = equipped_creature_deals_damage(player, card, event,
+				DDBM_MUST_DAMAGE_PLAYER | DDBM_MUST_BE_COMBAT_DAMAGE | DDBM_TRIGGER_OPTIONAL);
+			if( times_damaged > 0 ){
 				int i;
 				for(i=0; i<times_damaged; i++){
 					draw_cards(player, 1);

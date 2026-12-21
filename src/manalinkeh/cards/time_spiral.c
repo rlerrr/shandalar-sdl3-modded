@@ -929,7 +929,7 @@ int card_chronatog_totem(int player, int card, event_t event){
 	};
 
 	if( event == EVENT_CAN_ACTIVATE ){
-		if( generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XU(1, 2), 0, NULL, NULL) ){
+		if( generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XU(1, 1), 0, NULL, NULL) ){
 			return 1;
 		}
 		if( is_what(player, card, TYPE_CREATURE) ){
@@ -972,15 +972,17 @@ int card_chronatog_totem(int player, int card, event_t event){
 			add_state(player, card, STATE_TAPPED);
 			fake_tap = 1;
 		}
+		int result = 0;
 		if( choice == CHOICE_ANIMATE ){
-			return generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XU(1, 1), 0, NULL, NULL);
+			result = generic_activated_ability(player, card, event, GAA_TYPE_CHANGE, MANACOST_XU(1, 1), 0, NULL, NULL);
 		}
 		if( choice == CHOICE_PUMP_SKIP_TURN ){
-			return generic_activated_ability(player, card, event, GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL);
+			result = generic_activated_ability(player, card, event, GAA_ONCE_PER_TURN, MANACOST0, 0, NULL, NULL);
 		}
 		if( IS_AI(player) && fake_tap){
 			remove_state(player, card, STATE_TAPPED);
 		}
+		return result;
 	}
 
 	if( event == EVENT_RESOLVE_ACTIVATION ){
@@ -1358,7 +1360,7 @@ int card_coral_trickster(int player, int card, event_t event){
 
 		card_instance_t *instance = get_card_instance(player, card);
 
-		if( can_target(&td) && pick_target(&td, "TARGET_PERMANENT") ){
+		if( can_target(&td) && new_pick_target(&td, "TARGET_PERMANENT", 0, 0) ){
 			instance->number_of_targets = 1;
 			if( is_tapped(instance->targets[0].player, instance->targets[0].card) ){
 				untap_card(instance->targets[0].player, instance->targets[0].card);
@@ -7138,6 +7140,7 @@ int card_urzas_factory(int player, int card, event_t event){
 			return mana_producer(player, card, event);
 		}
 		if( choice == CHOICE_TOKEN ){
+			instance->info_slot = CHOICE_TOKEN;
 			add_state(player, card, STATE_TAPPED);
 			generic_activated_ability(player, card, event, 0, MANACOST_X(7), 0, NULL, NULL);
 			if( spell_fizzled == 1 ){

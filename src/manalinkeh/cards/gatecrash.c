@@ -1268,7 +1268,7 @@ int card_skygames(int player, int card, event_t event){
 											0, 0, KEYWORD_FLYING, 0);
 				}
 			}
-			return generic_activated_ability(t_player, t_card, event, GAA_UNTAPPED|GAA_CAN_TARGET, MANACOST0, 0, &td1, "TARGET_CREATURE");
+			return generic_activated_ability(t_player, t_card, event, GAA_UNTAPPED|GAA_CAN_TARGET|GAA_CAN_SORCERY_BE_PLAYED, MANACOST0, 0, &td1, "TARGET_CREATURE");
 		}
 	}
 
@@ -1279,7 +1279,6 @@ int card_skygames(int player, int card, event_t event){
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_LAND);
 	td.preferred_controller = player;
-	td.allowed_controller = player;
 
 	return targeted_aura(player, card, event, &td, "TARGET_LAND");
 }
@@ -1795,7 +1794,8 @@ static void lord_of_the_void_triggered_ability(int player, int t_player){
 	int amount = MIN(7, count_deck(t_player));
 	if( amount ){
 		int *deck = deck_ptr[t_player];
-		show_deck(1-t_player, deck, amount, "Lord of the Void will exile...", 0, str_Done );
+		if( !ai_is_speculating )
+			show_deck(player, deck, amount, "Lord of the Void will exile...", 0, str_Done );
 
 		int must_select = 0;
 		int iid = -1;
@@ -1806,7 +1806,9 @@ static void lord_of_the_void_triggered_ability(int player, int t_player){
 				break;
 			}
 		}
-		if( must_select ){
+		if( must_select && ai_is_speculating ){
+			iid = deck[i];
+		} else if( must_select ){
 			test_definition_t this_test;
 			new_default_test_definition(&this_test, TYPE_CREATURE, "Select a creature card.");
 			this_test.no_shuffle = 1;
@@ -1843,9 +1845,6 @@ int card_lord_of_the_void(int player, int card, event_t event){
 	Whenever ~ deals combat damage to a player, exile the top seven cards of that player's library,
 			then put a creature card from among them onto the battlefield under your control.
 	*/
-	if( damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_OPPONENT+DDBM_MUST_BE_COMBAT_DAMAGE) ){
-	}
-
 	if( damage_dealt_by_me(player, card, event, DDBM_MUST_DAMAGE_PLAYER | DDBM_TRACE_DAMAGED_PLAYERS | DDBM_MUST_BE_COMBAT_DAMAGE) )
 	{
 		card_instance_t* instance = get_card_instance(player, card);
@@ -5873,6 +5872,8 @@ int card_truefire_paladine(int player, int card, event_t event){
 	{R}{W}: ~ gains first strike until end of turn.
 	*/
 
+	vigilance(player, card, event);
+
 	if( event == EVENT_CHECK_ABILITIES && affect_me(player, card) && generic_activated_ability(player, card, EVENT_CAN_ACTIVATE, 0, MANACOST_RW(1, 1), 0, NULL, NULL) )
 		check_abilities_keywords |= KEYWORD_FIRST_STRIKE;
 
@@ -5896,7 +5897,6 @@ int card_truefire_paladine(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	vigilance(player, card, event);
 
 	if( event == EVENT_CAN_ACTIVATE ){
 		return generic_activated_ability(player, card, event, 0, MANACOST_RW(1, 1), 0, NULL, NULL);

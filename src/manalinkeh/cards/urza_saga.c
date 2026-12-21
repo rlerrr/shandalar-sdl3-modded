@@ -2399,11 +2399,16 @@ int card_hermetic_study(int player, int card, event_t event){
 	 * Enchant creature
 	 * Enchanted creature has "|T: This creature deals 1 damage to any target." */
 	// Used externally
-	if( get_card_instance(player, card)->damage_target_player > -1 && ! is_humiliated(player, card, AL_STATIC) ){
-		card_instance_t *instance = get_card_instance(player, card);
-
-		int t_player = instance->damage_target_player;
-		int t_card = instance->damage_target_card;
+	card_instance_t *instance = get_card_instance(player, card);
+	if( event == EVENT_RESOLVE_ACTIVATION ||
+		(instance->damage_target_player > -1 && !is_humiliated(player, card, AL_STATIC)) ){
+		// Keep the source of the granted ability even if the Aura becomes unattached.
+		if( event == EVENT_ACTIVATE ){
+			instance->targets[2].player = instance->damage_target_player;
+			instance->targets[2].card = instance->damage_target_card;
+		}
+		int t_player = event == EVENT_RESOLVE_ACTIVATION ? instance->targets[2].player : instance->damage_target_player;
+		int t_card = event == EVENT_RESOLVE_ACTIVATION ? instance->targets[2].card : instance->damage_target_card;
 
 		target_definition_t td1;
 		default_target_definition(t_player, t_card, &td1, TYPE_CREATURE|TARGET_TYPE_PLANESWALKER);

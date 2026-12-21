@@ -917,9 +917,6 @@ int card_jin_gitaxias_core_augur(int player, int card, event_t event){
 
 	if( current_turn == player && eot_trigger(player, card, event) ){
 		draw_cards(player, 7);
-		if( hand_count[player] > 7 ){
-			multidiscard(player, hand_count[player] - 7, 0);
-		}
 	}
 
 	if( event == EVENT_MAX_HAND_SIZE && in_play(player, card) && current_turn == 1-player && ! is_humiliated(player, card, AL_STATIC) ){
@@ -1698,8 +1695,6 @@ int card_phyrexian_swarmlord(int player, int card, event_t event){
 	if( event == EVENT_UPKEEP_TRIGGER_ABILITY ){
 		token_generation_t token;
 		default_token_definition(player, card, CARD_ID_INSECT, &token);
-		token.legacy = 1;
-		token.special_code_for_legacy = &empty;
 		token.special_infos = 67;
 		token.qty = POISON_COUNTERS(1-player);
 		generate_token(&token);
@@ -3014,12 +3009,8 @@ int card_corrupted_resolve(int player, int card, event_t event){
 	Instant
 	Counter target spell if its controller is poisoned. */
 
-	if( event == EVENT_CAN_CAST ){
-		if( counterspell(player, card, event, NULL, 0) ){
-			if( is_poisoned(card_on_stack_controller) ){
-				return 99;
-			}
-		}
+	if( event == EVENT_RESOLVE_SPELL && !is_poisoned(get_card_instance(player, card)->targets[0].player) ){
+		kill_card(player, card, KILL_DESTROY);
 		return 0;
 	}
 
@@ -3502,6 +3493,9 @@ int card_greenhilt_trainee(int player, int card, event_t event){
 		return 0;
 	}
 
+	if( event == EVENT_CAN_ACTIVATE && get_power(player, card) < 4 )
+		return 0;
+
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_CREATURE );
 	td.preferred_controller = player;
@@ -3930,8 +3924,8 @@ int card_leeching_bite(int player, int card, event_t event){
 
 	card_instance_t *instance = get_card_instance(player, card);
 
-	if( event == EVENT_CAN_CAST && can_target(&td) ){
-		return generic_spell(player, card, event, GS_CAN_TARGET, &td, "TARGET_CREATURE", 1, NULL);
+	if( event == EVENT_CAN_CAST ){
+		return target_available(player, card, &td) >= 2;
 	}
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){

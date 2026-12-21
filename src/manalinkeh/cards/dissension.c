@@ -885,12 +885,6 @@ int card_cytoplast_root_kin(int player, int card, event_t event)
 	td.allowed_controller = player;
 	td.preferred_controller = player;
 	// It's legal to target itself, or a creature without a +1/+1 counter, but the effect does nothing in that case.
-	if (IS_AI(player))
-	{
-		td.special = TARGET_SPECIAL_REQUIRES_COUNTER | TARGET_SPECIAL_NOT_ME;
-		td.extra = COUNTER_P1_P1;
-	}
-
 	if (event == EVENT_RESOLVE_ACTIVATION && valid_target(&td))
 	{
 	  card_instance_t* instance = get_card_instance(player, card);
@@ -3258,13 +3252,24 @@ int card_protean_hulk(int player, int card, event_t event){
 
 	if( this_dies_trigger(player, card, event, RESOLVE_TRIGGER_MANDATORY) ){
 		int max_cmc = 6;
-		while( max_cmc > 0 ){
+		while( count_deck(player) > 0 ){
+				if( max_cmc == 0 ){
+					int i = 0;
+					while( deck_ptr[player][i] != -1 && (!is_what(-1, deck_ptr[player][i], TYPE_CREATURE)
+							|| get_cmc_by_internal_id(deck_ptr[player][i]) != 0) ){
+						++i;
+					}
+					if( deck_ptr[player][i] == -1 ){
+						break;
+					}
+				}
 				char msg[100];
 				scnprintf(msg, 100, "Select a creature card with CMC %d or less.", max_cmc);
 				test_definition_t this_test;
 				new_default_test_definition(&this_test, TYPE_CREATURE, msg);
 				this_test.cmc = max_cmc+1;
 				this_test.cmc_flag = 3;
+				this_test.no_shuffle = 1;
 				int crd = new_global_tutor(player, player, TUTOR_FROM_DECK, TUTOR_PLAY, 0, AI_MAX_VALUE, &this_test);
 				if( crd > -1 ){
 					max_cmc -= get_cmc(player, crd);
@@ -3273,6 +3278,7 @@ int card_protean_hulk(int player, int card, event_t event){
 					break;
 				}
 		}
+		shuffle(player);
 	}
 
 	return 0;
@@ -4175,18 +4181,26 @@ int card_sky_hussar(int player, int card, event_t event){
 	td.preferred_controller = player;
 	td.required_color = COLOR_TEST_WHITE | COLOR_TEST_BLUE;
 	td.illegal_abilities = 0;
+	td.illegal_state = TARGET_STATE_TAPPED;
 
 	if( event == EVENT_CAN_ACTIVATE_FROM_HAND ){
-		if( can_target(&td) && instance->info_slot != 1 && current_phase == PHASE_UPKEEP){
+		if( target_available(player, card, &td) >= 2 && instance->info_slot != 1 && current_phase == PHASE_UPKEEP){
 			return 1;
 		}
 	}
 
 	if( event == EVENT_ACTIVATE_FROM_HAND ){
 		if( pick_target(&td, "TARGET_CREATURE") ){
-			instance->number_of_targets = 1;
-			tap_card(instance->targets[0].player, instance->targets[0].card);
-			return 1;
+			int first = instance->targets[0].card;
+			state_untargettable(player, first, 1);
+			int picked = new_pick_target(&td, "TARGET_CREATURE", 1, 1);
+			state_untargettable(player, first, 0);
+			instance->number_of_targets = 0;
+			if( picked ){
+				tap_card(player, first);
+				tap_card(player, instance->targets[1].card);
+				return 1;
+			}
 		}
 	}
 
@@ -4353,9 +4367,11 @@ int card_squealing_devil(int player, int card, event_t event){
 	When ~ enters the battlefield, you may pay |X. If you do, target creature gets +X/+0 until end of turn.
 	When ~ enters the battlefield, sacrifice it unless |B was spent to cast it. */
 
+	fear(player, card, event);
 	ravnica_manachanger(player, card, event, 1, 0, 0, 0, 0);
 
 	if( event == EVENT_CAST_SPELL && affect_me(player, card) ){
+		get_card_instance(player, card)->targets[1].player = !played_for_free(player, card) && mana_paid[COLOR_BLACK] > 0 ? 2 : 1;
 		if( ! played_for_free(player, card) && ! is_token(player, card) && get_card_instance( player, card )->info_slot == 1){
 			get_card_instance( player, card )->targets[1].player = charge_changed_mana(player, card, 1, 0, 0, 0, 0);
 		}

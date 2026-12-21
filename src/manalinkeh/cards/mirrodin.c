@@ -2806,12 +2806,15 @@ int card_leonin_elder(int player, int card, event_t event){
 	Creature - Cat Cleric 1/1
 	Whenever an artifact enters the battlefield, you may gain 1 life. */
 
-	etb_ability_global(player, event, RESOLVE_TRIGGER_AI(player), TYPE_ARTIFACT, NULL, player, card);
-
-	if( event == EVENT_ETB_ABILITY ){
-		gain_life(player, 1);
+	if( trigger_condition == TRIGGER_COMES_INTO_PLAY && affect_me(player, card) &&
+		reason_for_trigger_controller == player &&
+		is_what(trigger_cause_controller, trigger_cause, TYPE_ARTIFACT) &&
+		!check_for_cip_effects_removal(trigger_cause_controller, trigger_cause) ){
+		if( event == EVENT_TRIGGER )
+			event_result |= RESOLVE_TRIGGER_AI(player);
+		else if( event == EVENT_RESOLVE_TRIGGER )
+			gain_life(player, 1);
 	}
-
 	return 0;
 }
 

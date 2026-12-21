@@ -1808,10 +1808,9 @@ int card_gaeas_blessing(int player, int card, event_t event){
 	}
 
     else if(event == EVENT_RESOLVE_SPELL ){
-		int i, any_shuffled_in = 0, num_targets = 0;
+		int i, any_shuffled_in = 0;
 		for (i = 1; i <= 3; ++i){
 			if( instance->targets[i].player != -1 ){
-				++num_targets;
 				int selected = validate_target_from_grave(player, card, instance->targets[0].player, i);
 				if (selected != -1){
 					from_graveyard_to_deck(instance->targets[0].player, selected, 2);
@@ -1819,12 +1818,9 @@ int card_gaeas_blessing(int player, int card, event_t event){
 				}
 			}
 		}
-		if (any_shuffled_in){
+		if (any_shuffled_in || valid_target(&td)){
 			shuffle(instance->targets[0].player);
-		}
-		if (any_shuffled_in	// a card was targeted and it was still legal
-				|| valid_target(&td)){	// the targeted player was still legal
-				draw_cards(player, 1);
+			draw_cards(player, 1);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

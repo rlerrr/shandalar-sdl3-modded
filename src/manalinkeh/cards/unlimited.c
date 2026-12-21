@@ -166,15 +166,9 @@ int lace(int player, int card, event_t event, int color_test){
 
 	target_definition_t td;
 	default_target_definition(player, card, &td, TYPE_PERMANENT);
-	if( player == AI ){
-		td.illegal_color = color_test;
-	}
 
 	target_definition_t td1;
 	counterspell_target_definition(player, card, &td1, TYPE_ANY);
-	if( player == AI ){
-		td1.illegal_color = color_test;
-	}
 
 	card_instance_t *instance = get_card_instance(player, card);
 
@@ -198,8 +192,13 @@ int lace(int player, int card, event_t event, int color_test){
 	}
 
 	if( event == EVENT_RESOLVE_SPELL ){
-		if( (instance->info_slot = 67 && valid_target(&td)) || (instance->info_slot = 66 && counterspell_validate(player, card, &td1, 0)) ){
-			change_color(player, card, instance->targets[0].player, instance->targets[0].card, get_sleighted_color_test(player, card, color_test), CHANGE_COLOR_SET);
+		if( (instance->info_slot == 67 && valid_target(&td)) || (instance->info_slot == 66 && counterspell_validate(player, card, &td1, 0)) ){
+			if( instance->info_slot == 66 ){
+				card_instance_t* spell = get_card_instance(instance->targets[0].player, instance->targets[0].card);
+				// Stack spells use their cached color before the permanent effect applies.
+				spell->color = get_sleighted_color_test(player, card, color_test);
+			}
+			change_color(player, card, instance->targets[0].player, instance->targets[0].card, color_test, CHANGE_COLOR_SET);
 		}
 		kill_card(player, card, KILL_DESTROY);
 	}

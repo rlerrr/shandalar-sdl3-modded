@@ -1209,7 +1209,7 @@ int card_dwell_on_the_past(int player, int card, event_t event){
 				any_shuffled_in = 1;
 			}
 		}
-		if (any_shuffled_in){
+		if (any_shuffled_in || valid_target(&td)){
 			shuffle(instance->targets[0].player);
 		}
 		kill_card(player, card, KILL_DESTROY);
