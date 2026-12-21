@@ -924,10 +924,13 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   "${CMAKE_SOURCE_DIR}/tools/carddata_handler_overrides.json"
   "${CMAKE_SOURCE_DIR}/tools/import_carddata.py"
   "${CMAKE_SOURCE_DIR}/tools/import_duel_oracle.py")
+option(SHANDALAR_DUEL_REGISTER_CASES "Register individual duel cases with CTest" ON)
 set(duel_generation_args)
 if(SHANDALAR_DUEL_AUTHORING_BUILD)
   list(APPEND duel_generation_args --driver-only)
   message(STATUS "Duel authoring engine: generate worker archives separately and pass --duel-case-data at runtime")
+elseif(NOT SHANDALAR_DUEL_REGISTER_CASES)
+  list(APPEND duel_generation_args --skip-ctest)
 endif()
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/generate_cases.py"
   --output "${duel_generated}" ${duel_generation_args} COMMAND_ERROR_IS_FATAL ANY)
@@ -993,7 +996,9 @@ if(SHANDALAR_DUEL_AUTHORING_BUILD)
     COMMAND "${CMAKE_COMMAND}" -E false
     VERBATIM)
 else()
-include("${duel_generated}/cases.cmake")
+if(SHANDALAR_DUEL_REGISTER_CASES)
+  include("${duel_generated}/cases.cmake")
+endif()
 add_custom_target(duel_tests_batched
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/run_cases.py"
     --binary "$<TARGET_FILE:duel_card_tests>" ${duel_node_args}

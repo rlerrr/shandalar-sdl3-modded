@@ -233,7 +233,7 @@ def template_stats(face):
     return int(face["power"]), int(face["toughness"])
 
 
-def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=None, driver_only=False):
+def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=None, driver_only=False, skip_ctest=False):
     partial = case_files is not None or csvids is not None
     if driver_only and (partial or legacy_fingerprints):
         raise ValueError("driver-only generation cannot select behavior cases or emit behavior fingerprints")
@@ -578,6 +578,12 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
                  "oracle_sha256":hashlib.sha256((data / "oracle.json").read_bytes()).hexdigest()}
     inventory["recipe_cases"] = cases.recipe_count
     write_text_if_changed(output / "inventory.json",json.dumps(inventory,indent=2)+"\n")
+    if not skip_ctest:
+        write_ctest_cases(output, manifest)
+    print(f"Generated {len(cases)} behavior, {len(templates)} template, {len(smoke)} catalog smoke cases")
+
+
+def write_ctest_cases(output, manifest):
     # Configure-time CTest inventory: every case gets its own failure-contained process.
     cmake = []
     for item in manifest:
@@ -591,7 +597,6 @@ def build(data, output, legacy_fingerprints=False, *, case_files=None, csvids=No
         if tier == "smoke":
             cmake.append("endif()\n")
     write_text_if_changed(output / "cases.cmake","".join(cmake))
-    print(f"Generated {len(cases)} behavior, {len(templates)} template, {len(smoke)} catalog smoke cases")
 
 CONDITIONAL_ROOT_OPS = {'choose_dialog_if_offered', 'choose_zone_if_offered', 'choose_target_if_offered', 'choose_x_if_offered'}
 CONDITIONAL_ACTIONS = {'cast', 'cast_response', 'activate', 'activate_response', 'resolve',
@@ -701,5 +706,7 @@ if __name__ == "__main__":
     parser.add_argument("--case-file", action="append", help="only this whole case file, relative to data/cases; repeat to select a union")
     parser.add_argument("--csvid", type=int, action="append", help="only this card's whole case home; repeat to select a union")
     parser.add_argument("--driver-only", action="store_true", help="emit only compiled driver inputs; do not load or expand behavior cases")
+    parser.add_argument("--skip-ctest", action="store_true", help="omit individual CTest registrations for batched runs")
     args = parser.parse_args()
-    build(args.data, args.output, args.legacy_fingerprints, case_files=args.case_file, csvids=args.csvid, driver_only=args.driver_only)
+    build(args.data, args.output, args.legacy_fingerprints, case_files=args.case_file, csvids=args.csvid,
+          driver_only=args.driver_only, skip_ctest=args.skip_ctest)
