@@ -5,6 +5,8 @@
 static SDL_Renderer *renderer;
 /* One texture per state, shared by all four entries until the menu closes. */
 typedef struct AdventureMenuSprites {
+  bool active;
+  bool frame_cached;
   SDL_Texture *textures[4];
   struct {
     SDL_Texture *texture;
@@ -90,6 +92,7 @@ void adventure_menu_load(EncodedImage *const sprites[4],
   adventure_menu_clear();
   if (!renderer || !palette)
     return;
+  menu.active = true;
   for (int i = 0; i < 4; ++i)
     menu.textures[i] = upload_sprite(sprites[i], palette);
 }
@@ -103,6 +106,21 @@ int adventure_menu_place(int entry, int state, int x, int y, int size)
   menu.entries[entry].y = y;
   menu.entries[entry].size = size;
   return menu.textures[state] != NULL;
+}
+
+void adventure_menu_invalidate(void)
+{
+  menu.frame_cached = false;
+}
+
+int adventure_menu_frame_cached(void)
+{
+  return menu.frame_cached;
+}
+
+void adventure_menu_frame_uploaded(void)
+{
+  menu.frame_cached = menu.active;
 }
 
 void adventure_menu_render(void)
