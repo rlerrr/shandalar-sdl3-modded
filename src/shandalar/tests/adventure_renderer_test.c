@@ -99,6 +99,42 @@ int main(int argc, char **argv)
   CHECK(!adventure_menu_select_row(0, 0));
   CHECK(!adventure_menu_place(0, 0, 0, 0, 4));
 
+  // The fifth swatch scales with transparency and changes bounds when pressed.
+  adventure_menu_load(NULL, palette);
+  CHECK(SDL_RenderClear(renderer));
+  SDL_Rect src = {1, 2, 2, 1};
+  CHECK(adventure_menu_region(4, 0, &page, src, (SDL_Rect){0, 0, 4, 2}, 1));
+  CHECK(adventure_menu_region(4, 2, &page, src, (SDL_Rect){2, 2, 2, 1}, 1));
+  CHECK(adventure_menu_select_row(4, 0));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[stride + 1] == palette[2] && pixels[stride + 2] == 0xff0000ff);
+  CHECK(adventure_menu_select_row(4, 2));
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[0] == 0xff0000ff && pixels[2 * stride + 2] == palette[2]);
+
+  // Editing a save refreshes just the selected slot. Button colors use COLORREF.
+  CHECK(adventure_menu_region(9, 2, &page, src, src, 0));
+  adventure_menu_forget(9);
+  CHECK(!adventure_menu_select_row(9, 2) && adventure_menu_select_row(4, 0));
+  COLORREF colors[] = {RGB(17, 34, 51), (COLORREF)-1};
+  CHECK(adventure_menu_button(10, 1, colors, 2, 1, (SDL_Rect){0, 0, 2, 1}));
+  CHECK(!adventure_menu_button(11, 1, colors, 2, 1, src));
+  adventure_menu_caret(3, 6, 4, 2);
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[0] == 0xff112233 && pixels[1] == palette[2]);
+  CHECK(pixels[7 * stride + 6] == palette[2]);
+  adventure_menu_clear();
+  CHECK(!adventure_menu_select_row(10, 1));
+  SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[7 * stride + 6] == 0xff0000ff);
+
   // Optional smoke test with a local installation's begin.spr.
   if (argc == 2)
   {
