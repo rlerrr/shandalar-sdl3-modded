@@ -14,6 +14,7 @@ add_custom_target(shandalar_version_header_target
 
 add_executable(shandalar
   src/sdl_main.c
+  src/adventure_imgui.cpp
   src/shandalar.c
   src/adventure_input.c
   src/adventure_main_menu.c
@@ -179,3 +180,10 @@ if(EMSCRIPTEN)
 endif()
 
 install(TARGETS shandalar RUNTIME DESTINATION .)
+
+if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)
+  add_executable(adventure_imgui_test tests/adventure_imgui_test.cpp src/adventure_imgui.cpp)
+  target_include_directories(adventure_imgui_test PRIVATE src)
+  target_link_libraries(adventure_imgui_test PRIVATE legacy_imgui)
+  add_test(NAME adventure_imgui_test COMMAND adventure_imgui_test)
+endif()

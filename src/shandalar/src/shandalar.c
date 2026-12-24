@@ -11,6 +11,7 @@
 
 #include "platform/legacy_io.h"
 #include "defs.h"
+#include "adventure_imgui.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
 #include "magic/src/global_duel_ui_ids.h"
@@ -766,166 +767,19 @@ int IsCardColorCompatibleWithMask(int card_color, int color_mask, int compatibil
   return 0;
 }
 
-void RunDebugEncounterLairMenu(void)
+static void debug_encounter_lair(int lair_index)
 {
-  int lair_index;
-  int lair_color;
-
-  strcpy(g_ui_message_buffer, "Encounter Lair\n");
-  for (lair_index = 0; lair_index < 0x13; lair_index = lair_index + 1)
-  {
-    strcat(g_ui_message_buffer, " ");
-    strcat(g_ui_message_buffer, gs_lair_names_0077c020[lair_index]);
-    strcat(g_ui_message_buffer, "\n");
-  }
-
-  lair_index = RunTextMenuAtWithCancel(g_ui_message_buffer, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x40));
-  if (lair_index != -1)
-  {
-    if (lair_index < 5)
-    {
-      lair_color = lair_index + 1;
-    }
-    else
-    {
-      lair_color = g_selected_wizard_color;
-      if ((lair_color < 1) || (lair_color > 5))
-      {
-        lair_color = 1;
-      }
-    }
-    g_debug_lair_event_type = lair_index;
-    RunLairExplorationEvent(lair_color);
-    g_debug_lair_event_type = -1;
-  }
+  int color = lair_index < 5 ? lair_index + 1 : g_selected_wizard_color;
+  g_debug_lair_event_type = lair_index;
+  RunLairExplorationEvent(color >= 1 && color <= 5 ? color : 1);
+  g_debug_lair_event_type = -1;
 }
 
-void RunDebugToggleWorldMagicMenu(void)
+static void debug_encounter_creature(int creature_index)
 {
-  int loaded_count;
-  int menu_selection;
-  int world_magic_index;
-  char *world_magic_name;
-
-  loaded_count = LoadTextSectionLines("ADVstrings.txt", "WORLDMAGIC_NAMES");
-  if (loaded_count < 0)
-  {
-    loaded_count = 0;
-  }
-  if (loaded_count > 0xc)
-  {
-    loaded_count = 0xc;
-  }
-
-  do
-  {
-    strcpy(g_ui_message_buffer, "Toggle World Magic\n");
-    for (world_magic_index = 0; world_magic_index < 0xc; world_magic_index = world_magic_index + 1)
-    {
-      if (world_magic_index < loaded_count)
-      {
-        world_magic_name = g_text_lines[world_magic_index];
-      }
-      else
-      {
-        world_magic_name = gs_worldmagic_names_00780660[world_magic_index];
-      }
-      sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), " %s [%s]\n", world_magic_name,
-              ((g_world_magic_bitmap & (1 << (unsigned char)world_magic_index)) != 0) ? "ON" : "OFF");
-    }
-
-    menu_selection = RunTextMenuAtWithCancel(g_ui_message_buffer, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x40));
-    if (menu_selection != -1)
-    {
-      if ((g_world_magic_bitmap & (1 << (unsigned char)menu_selection)) != 0)
-      {
-        g_world_magic_bitmap = g_world_magic_bitmap & ~(1 << (unsigned char)menu_selection);
-      }
-      else
-      {
-        g_world_magic_bitmap = g_world_magic_bitmap | (1 << (unsigned char)menu_selection);
-        Scards[menu_selection].worldmagic_city = 0;
-      }
-    }
-  } while (menu_selection != -1);
-}
-
-void RunDebugEncounterCreatureMenu(void)
-{
-  int menu_selection;
-  int creature_index;
-  int tier;
-  int tier_count;
-  char unique_tiers[0x100];
-  int submenu_indices[0x39];
-  int submenu_count;
   int slot_index;
   int monster_color;
 
-  memset(unique_tiers, 0, sizeof(unique_tiers));
-  for (creature_index = 1; creature_index < (int)gs_creature_name_count_00593934; creature_index++)
-  {
-    tier = (int)g_shandalar_monster_definitions[creature_index].tier;
-    if (tier != 0 && tier < 0x100)
-    {
-      unique_tiers[tier] = 1;
-    }
-  }
-
-  strcpy(g_ui_message_buffer, "DEBUG - Creature Tier\n");
-  for (tier = 1; tier < 0x100; tier++)
-  {
-    if (unique_tiers[tier])
-    {
-      sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), " Tier %d\n", tier);
-    }
-  }
-
-  menu_selection = RunTextMenuAtWithCancel(g_ui_message_buffer, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x40));
-  if (menu_selection == -1)
-  {
-    return;
-  }
-
-  tier_count = 0;
-  for (tier = 1; tier < 0x100; tier++)
-  {
-    if (unique_tiers[tier])
-    {
-      if (tier_count == menu_selection)
-      {
-        break;
-      }
-      tier_count++;
-    }
-  }
-
-  if (tier >= 0x100)
-  {
-    return;
-  }
-
-  submenu_count = 0;
-  strcpy(g_ui_message_buffer, "DEBUG - Creature\n");
-  for (creature_index = 1; creature_index < (int)gs_creature_name_count_00593934; creature_index++)
-  {
-    if ((int)g_shandalar_monster_definitions[creature_index].tier == tier)
-    {
-      submenu_indices[submenu_count] = creature_index;
-      submenu_count++;
-      sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), " %s%s\n",
-              g_shandalar_monster_definitions[creature_index].article,
-              g_shandalar_monster_definitions[creature_index].name);
-    }
-  }
-
-  menu_selection = RunTextMenuAtWithCancel(g_ui_message_buffer, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x40));
-  if (menu_selection == -1 || menu_selection >= submenu_count)
-  {
-    return;
-  }
-
-  creature_index = submenu_indices[menu_selection];
   for (slot_index = 0; slot_index < 8; slot_index++)
   {
     if (g_lair_or_monster_slots[slot_index].entry_type == SHANDALAR_ENTRY_NONE)
@@ -962,27 +816,41 @@ void RunDebugEncounterCreatureMenu(void)
 
 void RunDebugRightClickMenu(void)
 {
-  int menu_selection;
-
-  sprintf(g_ui_message_buffer, "DEBUG\n Encounter Lair\n Encounter Creature\n Toggle World Magic\n Reveal All World Info [%s]\n",
-          (g_reveal_all_world_info != 0) ? "ON" : "OFF");
-  menu_selection = RunTextMenuAtWithCancel(g_ui_message_buffer, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x40));
-  switch (menu_selection)
+  AdventureDebugDialog debug = {0};
+  int loaded = LoadTextSectionLines("ADVstrings.txt", "WORLDMAGIC_NAMES");
+  debug.lair = -1;
+  debug.reveal = g_reveal_all_world_info;
+  debug.magic_bits = g_world_magic_bitmap;
+  for (int i = 0; i < 19; ++i)
+    debug.lairs[i] = gs_lair_names_0077c020[i];
+  for (int i = 0; i < 12; ++i)
+    debug.magic[i] = i < loaded ? g_text_lines[i] : gs_worldmagic_names_00780660[i];
+  for (int i = 0; i < 8; ++i)
+    if (g_lair_or_monster_slots[i].entry_type == SHANDALAR_ENTRY_NONE)
+      debug.has_free_slot = 1;
+  debug.creature_count = (int)gs_creature_name_count_00593934;
+  if (debug.creature_count > (int)(sizeof(debug.creatures) / sizeof(debug.creatures[0])))
+    debug.creature_count = (int)(sizeof(debug.creatures) / sizeof(debug.creatures[0]));
+  for (int i = 1; i < debug.creature_count; ++i)
   {
-  case 0:
-    RunDebugEncounterLairMenu();
-    break;
-  case 1:
-    RunDebugEncounterCreatureMenu();
-    break;
-  case 2:
-    RunDebugToggleWorldMagicMenu();
-    break;
-  case 3:
-    // Shows entire map and enables map screen click to teleport
-    g_reveal_all_world_info = (g_reveal_all_world_info == 0);
-    break;
+    debug.creatures[i].tier = g_shandalar_monster_definitions[i].tier;
+    debug.creatures[i].article = g_shandalar_monster_definitions[i].article;
+    debug.creatures[i].name = g_shandalar_monster_definitions[i].name;
   }
+
+  adventure_run_dialog(adventure_draw_debug, &debug);
+
+  g_reveal_all_world_info = debug.reveal;
+  g_world_magic_bitmap = debug.magic_bits;
+  for (int i = 0; i < 12; ++i)
+    if (debug.enabled_magic & (1 << i))
+      Scards[i].worldmagic_city = 0;
+
+  // Encounters may enter another host with its own ImGui context.
+  if (debug.lair >= 0)
+    debug_encounter_lair(debug.lair);
+  else if (debug.creature)
+    debug_encounter_creature(debug.creature);
 }
 
 void GetAdventureRightClickMenuButtonRect(AdvMenuRect *rect)

@@ -14,6 +14,7 @@
 #include "platform/winuser_sdl_compositor.h"
 #include "statwin/statwin.h"
 #include "shandalar_internal.h"
+#include "adventure_imgui.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -420,6 +421,9 @@ static int ensure_framebuffer(int width, int height)
   return 1;
 }
 
+static AdventureDialogDraw g_dialog_draw;
+static void *g_dialog_state;
+
 static void present_frame(void)
 {
   if (!ensure_framebuffer(global_screen_width, global_screen_height) ||
@@ -432,6 +436,14 @@ static void present_frame(void)
   SDL_SetRenderDrawColor(g_renderer, 0, 0, 0, 255);
   SDL_RenderClear(g_renderer);
   SDL_RenderTexture(g_renderer, g_texture, NULL, NULL);
+  if (g_dialog_draw)
+  {
+    shandalar_win32_imgui_begin_logical_frame(global_screen_width, global_screen_height);
+    int keep_open = g_dialog_draw(g_dialog_state);
+    shandalar_win32_imgui_render(g_renderer);
+    if (!keep_open)
+      g_dialog_draw = NULL;
+  }
   SDL_RenderPresent(g_renderer);
 }
 
@@ -557,9 +569,48 @@ void shandalar_host_pump(void)
   static int s_down_held = 0;
   static int s_left_held = 0;
   static int s_right_held = 0;
+  static int dialog_buttons;
+  static bool dialog_keys[SDL_SCANCODE_COUNT];
+  if (g_dialog_draw)
+    s_up_held = s_down_held = s_left_held = s_right_held = 0;
   while (SDL_PollEvent(&event))
   {
     handle_window_close(&event);
+    // A dialog can close before the matching release or key repeat arrives.
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP)
+    {
+      int mask = shandalar_mouse_button_mask(event.button.button);
+      if (event.type == SDL_EVENT_MOUSE_BUTTON_UP && (dialog_buttons & mask))
+      {
+        dialog_buttons &= ~mask;
+        if (!g_dialog_draw)
+          continue;
+      }
+      else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+      {
+        dialog_buttons &= ~mask;
+        if (g_dialog_draw)
+          dialog_buttons |= mask;
+      }
+    }
+    if (event.type == SDL_EVENT_KEY_DOWN || event.type == SDL_EVENT_KEY_UP)
+    {
+      SDL_Scancode code = event.key.scancode;
+      if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat)
+        dialog_keys[code] = g_dialog_draw != NULL;
+      if (!g_dialog_draw && dialog_keys[code])
+      {
+        if (event.type == SDL_EVENT_KEY_UP)
+          dialog_keys[code] = false;
+        continue;
+      }
+    }
+    if (g_dialog_draw && event.type != SDL_EVENT_QUIT)
+    {
+      shandalar_win32_imgui_process_event(g_renderer, &event);
+      if (event.type != SDL_EVENT_MOUSE_MOTION)
+        continue;
+    }
     switch (event.type)
     {
     case SDL_EVENT_QUIT:
@@ -704,6 +755,30 @@ void shandalar_host_pump(void)
 #else
   SDL_Delay(1);
 #endif
+}
+
+void adventure_run_dialog(AdventureDialogDraw draw, void *state)
+{
+  if (g_dialog_draw || !draw || g_quit_requested)
+    return;
+  ClearInputAndWaitForMouseRelease();
+  if (g_quit_requested)
+    return;
+  if (!shandalar_win32_imgui_init(g_window, g_renderer))
+  {
+    SDL_Log("Adventure dialog initialization failed: %s", SDL_GetError());
+    return;
+  }
+  g_dialog_state = state;
+  g_dialog_draw = draw;
+  while (g_dialog_draw && !g_quit_requested)
+    shandalar_host_pump();
+  g_dialog_draw = NULL;
+  g_dialog_state = NULL;
+  shandalar_win32_imgui_shutdown();
+  SDL_StartTextInput(g_window);
+  g_mouse_button_down_mask = g_mouse_button_released_mask = g_mouse_button_mask_snapshot = 0;
+  ClearQueuedKeyInput();
 }
 
 static BOOL pump_shandalar_win32_ui(BOOL wait)

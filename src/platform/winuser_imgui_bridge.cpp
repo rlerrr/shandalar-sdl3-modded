@@ -1055,9 +1055,12 @@ extern "C" int shandalar_win32_imgui_init(SDL_Window *window, SDL_Renderer *rend
     }
   }
   g_renderer = renderer;
-  return shandalar_win32_sdl_compositor_init(renderer) &&
-         ImGui_ImplSDL3_InitForSDLRenderer(window, renderer) &&
-         ImGui_ImplSDLRenderer3_Init(renderer);
+  if (shandalar_win32_sdl_compositor_init(renderer) &&
+      ImGui_ImplSDL3_InitForSDLRenderer(window, renderer) &&
+      ImGui_ImplSDLRenderer3_Init(renderer))
+    return 1;
+  shandalar_win32_imgui_shutdown();
+  return 0;
 }
 
 extern "C" int shandalar_win32_imgui_process_event(SDL_Renderer *renderer,
@@ -1078,6 +1081,11 @@ extern "C" int shandalar_win32_imgui_process_event(SDL_Renderer *renderer,
 
 extern "C" void shandalar_win32_imgui_begin_frame(void)
 {
+  shandalar_win32_imgui_begin_logical_frame(0, 0);
+}
+
+extern "C" void shandalar_win32_imgui_begin_logical_frame(int width, int height)
+{
   float window_x;
   float window_y;
   float logical_x;
@@ -1085,10 +1093,16 @@ extern "C" void shandalar_win32_imgui_begin_frame(void)
   if (!ImGui::GetCurrentContext()) return;
   ImGui_ImplSDLRenderer3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
-  RECT rect = {};
-  GetClientRect(GetDesktopWindow(), &rect);
-  ImGui::GetIO().DisplaySize = ImVec2(static_cast<float>(rect.right),
-                                      static_cast<float>(rect.bottom));
+  if (width > 0 && height > 0) {
+    ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    ImGui::GetIO().DisplayFramebufferScale = ImVec2(1, 1);
+  } else {
+    RECT rect = {};
+    GetClientRect(GetDesktopWindow(), &rect);
+    width = rect.right;
+    height = rect.bottom;
+  }
+  ImGui::GetIO().DisplaySize = ImVec2(static_cast<float>(width), static_cast<float>(height));
   SDL_GetMouseState(&window_x, &window_y);
   if (SDL_RenderCoordinatesFromWindow(g_renderer, window_x, window_y,
                                       &logical_x, &logical_y))
@@ -1123,8 +1137,10 @@ extern "C" void shandalar_win32_imgui_shutdown(void)
 {
   shandalar_win32_sdl_compositor_shutdown();
   if (ImGui::GetCurrentContext()) {
-    ImGui_ImplSDLRenderer3_Shutdown();
-    ImGui_ImplSDL3_Shutdown();
+    if (ImGui::GetIO().BackendRendererUserData)
+      ImGui_ImplSDLRenderer3_Shutdown();
+    if (ImGui::GetIO().BackendPlatformUserData)
+      ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
   }
   g_renderer = nullptr;
