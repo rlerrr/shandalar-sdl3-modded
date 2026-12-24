@@ -3688,25 +3688,7 @@ int card_aspect_of_wolf(int player, int card, event_t event)
 {
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 2,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (((event == EVENT_CAST_SPELL) && (g_affected_card == card)) && (g_affected_card_controller == player))
@@ -3787,25 +3769,7 @@ int card_lure(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 TYPE_CREATURE,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -3995,25 +3959,7 @@ int card_creature_bond(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 2,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, 1 - player);
   }
 
   if (((event == EVENT_CAST_SPELL) && (card == g_affected_card)) && (player == g_affected_card_controller))
@@ -4190,10 +4136,7 @@ int card_backfire(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0, TARGET_SCAN_DIRECT, player, 2, 2,
-                                 TARGET_ZONE_IN_PLAY, TYPE_CREATURE, TYPE_NONE, 0,
-                                 get_protections_from(player, card), COLOR_TEST_0, COLOR_TEST_0,
-                                 -1, -1, -1, -1, 0, 0, 0);
+    return creature_aura_target_available(player, card, 1 - player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -4311,25 +4254,7 @@ int card_firebreathing(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 2,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -4553,25 +4478,7 @@ int card_fear(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 0xffffffff,
-                                 0xffffffff,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if ((event == EVENT_CAST_SPELL) && (card == g_affected_card) && (player == g_affected_card_controller))
@@ -4642,25 +4549,7 @@ int card_seeker(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -4719,25 +4608,7 @@ int card_web(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 2,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (((event == EVENT_CAST_SPELL) && (g_affected_card == card)) && (g_affected_card_controller == player))
@@ -5519,25 +5390,7 @@ int card_instill_energy(int player, int card, event_t event)
 {
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 0xffffffff,
-                                 0xffffffff,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -6001,25 +5854,7 @@ int generic_creature_ability_aura(int player, int card, int event, unsigned int 
 {
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 0xffffffff,
-                                 0xffffffff,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if ((event == EVENT_CAST_SPELL) && (card == g_affected_card) && (player == g_affected_card_controller))
@@ -6153,72 +5988,7 @@ int generic_creature_stat_aura(int player, int card, event_t event, int power_mo
 
   if (event == EVENT_CAN_CAST)
   {
-    if ((player == g_active_player) || ((g_duel_network_flags & 2) != 0))
-    {
-      return real_target_available((int *)0,
-                                   TARGET_SCAN_DIRECT,
-                                   player,
-                                   2,
-                                   2,
-                                   0x200,
-                                   2,
-                                   0,
-                                   0,
-                                   get_protections_from(player, card),
-                                   0,
-                                   0,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   0,
-                                   0,
-                                   0);
-    }
-    else if (toughness_modifier + power_modifier >= 0)
-    {
-      return real_target_available((int *)0,
-                                   TARGET_SCAN_DIRECT,
-                                   player,
-                                   2,
-                                   2,
-                                   0x200,
-                                   2,
-                                   0,
-                                   0,
-                                   get_protections_from(player, card),
-                                   0,
-                                   0,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   0,
-                                   0,
-                                   0);
-    }
-    else
-    {
-      return real_target_available((int *)0,
-                                   TARGET_SCAN_DIRECT,
-                                   player,
-                                   2,
-                                   2,
-                                   0x200,
-                                   2,
-                                   0,
-                                   0,
-                                   get_protections_from(player, card),
-                                   0,
-                                   0,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   -1,
-                                   0,
-                                   0,
-                                   0);
-    }
+    return creature_aura_target_available(player, card, power_modifier + toughness_modifier >= 0 ? player : 1 - player);
   }
 
   if (((event == EVENT_CAST_SPELL) && (card == g_affected_card)) && (player == g_affected_card_controller))
@@ -6368,25 +6138,7 @@ int helper_ward(int player, int card, event_t event, int color)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 0xffffffff,
-                                 0xffffffff,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
   else
   {
@@ -6508,25 +6260,7 @@ int card_unstable_mutation(int player, int card, event_t event)
 {
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -7365,25 +7099,7 @@ int card_regeneration(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 0xffffffff,
-                                 0xffffffff,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && card == g_affected_card && player == g_affected_card_controller)
@@ -7515,25 +7231,7 @@ int card_eternal_warrior(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -7620,26 +7318,7 @@ int card_the_brute(int player, int card, event_t event)
 
   if (event == EVENT_CAN_CAST)
   {
-    load_recorded_action_target(0);
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 TARGET_ZONE_IN_PLAY,
-                                 TYPE_CREATURE,
-                                 TYPE_NONE,
-                                 0,
-                                 get_protections_from(player, card),
-                                 COLOR_TEST_0,
-                                 COLOR_TEST_0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (event == EVENT_CAST_SPELL && g_affected_card == card && g_affected_card_controller == player)
@@ -8264,26 +7943,7 @@ int card_flight(int player, int card, event_t event)
 {
   if (event == EVENT_CAN_CAST)
   {
-    load_recorded_action_target(0);
-    return real_target_available((int *)0,
-                                 TARGET_SCAN_DIRECT,
-                                 player,
-                                 2,
-                                 2,
-                                 0x200,
-                                 2,
-                                 0,
-                                 0,
-                                 get_protections_from(player, card),
-                                 0,
-                                 0,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 -1,
-                                 0,
-                                 0,
-                                 0);
+    return creature_aura_target_available(player, card, player);
   }
 
   if (((event == EVENT_CAST_SPELL) && (card == g_affected_card)) && (player == g_affected_card_controller))

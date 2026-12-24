@@ -86,7 +86,7 @@ add_library(shandalar_duel_engine STATIC
   ../magic/src/carddata.c
   ../magic/src/duel_host.c
 )
-add_executable(shandalar src/sdl_main.c)
+add_executable(shandalar src/sdl_main.c src/adventure_imgui.cpp)
 target_link_libraries(shandalar PRIVATE shandalar_duel_engine)
 if(WIN32 AND NOT EMSCRIPTEN)
   set_target_properties(shandalar PROPERTIES
@@ -450,4 +450,11 @@ if(SHANDALAR_BUILD_TESTS AND WIN32)
   )
   target_link_libraries(global_strings_test PRIVATE shandalar_platform)
   add_test(NAME global_strings_test COMMAND global_strings_test)
+endif()
+
+if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)
+  add_executable(adventure_imgui_test tests/adventure_imgui_test.cpp src/adventure_imgui.cpp)
+  target_include_directories(adventure_imgui_test PRIVATE src)
+  target_link_libraries(adventure_imgui_test PRIVATE legacy_imgui)
+  add_test(NAME adventure_imgui_test COMMAND adventure_imgui_test)
 endif()

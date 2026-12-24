@@ -831,6 +831,10 @@ int AcceptFaceSelection(FaceControl *control)
   }
   if (g_use_desktop_palette == 0)
   {
+#ifdef SHANDALAR_EMBEDDED_FACEMAKER
+    /* Manual export can change the path. Restore the host's portrait path. */
+    SetInitialFaceOutputPath();
+#endif
     if (ExportEncodedImage(2, 0, 0, 0x114, 0xaa, 0, g_face_output_path) < 0)
     {
       char message[512];

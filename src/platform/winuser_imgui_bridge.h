@@ -15,6 +15,7 @@ extern "C" {
 int shandalar_win32_imgui_init(SDL_Window *window, SDL_Renderer *renderer);
 int shandalar_win32_imgui_process_event(SDL_Renderer *renderer, const SDL_Event *event);
 void shandalar_win32_imgui_begin_frame(void);
+void shandalar_win32_imgui_begin_logical_frame(int width, int height);
 void shandalar_win32_imgui_present(SDL_Renderer *renderer);
 void shandalar_win32_imgui_render(SDL_Renderer *renderer);
 void shandalar_win32_imgui_shutdown(void);
