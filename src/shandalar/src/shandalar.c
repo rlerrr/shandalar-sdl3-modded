@@ -550,14 +550,12 @@ int RunAdventureSession(void)
 
 opening_menu:
   game_setup_mode = RunOpeningMenu();
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
 
   switch (game_setup_mode)
   {
   case 0:
   difficult_menu:
     g_shandalar_difficulty = RunDifficultyMenu();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     if (g_shandalar_difficulty == -1)
     {
       goto opening_menu;
@@ -568,14 +566,12 @@ opening_menu:
     g_starting_color = g_selected_wizard_color;
     g_duel_interface_options.player_territory_color = g_selected_wizard_color;
     g_duel_interface_options.player_territory_type = internal_rand(3);
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     if (g_starting_color == -1)
     {
       goto difficult_menu;
     }
 
     g_player_is_male = RunFacemakerFlow();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     if (g_player_is_male == -1)
     {
       goto color_menu;

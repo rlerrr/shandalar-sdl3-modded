@@ -165,6 +165,20 @@ static int GetNameEntryDoneButtonState(void)
   return 0;
 }
 
+static void BeginOpeningScreen(void)
+{
+  uint32_t palette[256];
+  adventure_menu_load(NULL, shandalar_dc_copy_palette_argb(global_main_hdc, palette) ? palette : NULL);
+}
+
+static void DrawOpeningButton(int entry, int state, SDL_Rect dst, TrueColorSprite *sprite)
+{
+  if (!sprite || adventure_menu_button(entry, state, sprite->pixels, sprite->width, sprite->height, dst))
+    return;
+  DrawTrueColorSpriteResampled(g_page0_window_bounds, dst.x, dst.y, dst.w, dst.h, sprite);
+  adventure_menu_invalidate();
+}
+
 static void DrawNameEntryDoneButton(void)
 {
   int x;
@@ -175,7 +189,7 @@ static void DrawNameEntryDoneButton(void)
 
   GetNameEntryDoneButtonRect(&x, &y, &w, &h);
   state = GetNameEntryDoneButtonState();
-  DrawTrueColorSpriteResampled(g_page0_window_bounds, x, y, w, h, g_name_entry_done_button_sprites[state]);
+  DrawOpeningButton(1, state, (SDL_Rect){x, y, w, h}, g_name_entry_done_button_sprites[state]);
 }
 
 static int IsNameEntryDoneButtonPressed(void)
@@ -602,6 +616,36 @@ int HandleOpeningMenuControlActivate(AdvMenuControl *control)
   return 0;
 }
 
+// Both selectors have a normal and highlighted sheet. The pressed state
+// draws the highlight inset over the unmodified background.
+static int CacheChoiceSheets(char *normal, char *highlight, const AdvMenuRect *rects,
+                             int count, SDL_Rect first, int step, int inset, int transparent)
+{
+  BeginOpeningScreen();
+  for (int sheet = 0; sheet < 2; ++sheet)
+  {
+    LoadPcxIntoPage(1, sheet ? highlight : normal);
+    for (int i = 0; i < count; ++i)
+    {
+      SDL_Rect src = first;
+      src.y += i * step;
+      SDL_Rect dst = {rects[i].x, rects[i].y, rects[i].width, rects[i].height};
+      if (!adventure_menu_region(i, sheet, g_graphics_pages[1], src, dst, transparent))
+        return 0;
+      if (sheet)
+      {
+        dst.x += inset;
+        dst.y += inset;
+        dst.w -= 4;
+        dst.h -= 4;
+        if (!adventure_menu_region(i, 2, g_graphics_pages[1], src, dst, transparent))
+          return 0;
+      }
+    }
+  }
+  return 1;
+}
+
 // FUNCTION: SHANDALAR 0x004a101f
 int DrawDifficultyMenuEntry(int difficulty_index, int visual_state)
 {
@@ -610,6 +654,9 @@ int DrawDifficultyMenuEntry(int difficulty_index, int visual_state)
   int preview_x;
   int preview_height;
   unsigned int preview_width;
+
+  if (adventure_menu_select_row(difficulty_index, visual_state))
+    return 0;
 
   switch (visual_state)
   {
@@ -621,8 +668,9 @@ int DrawDifficultyMenuEntry(int difficulty_index, int visual_state)
     break;
   case 2:
     source_page = g_page2_window_bounds;
-  default:
     break;
+  default:
+    return 0;
   }
   preview_x = g_difficulty_menu_preview_rects[difficulty_index].x;
   preview_y = g_difficulty_menu_preview_rects[difficulty_index].y;
@@ -656,9 +704,7 @@ int RunDifficultyMenu(void)
     g_difficulty_menu_strings_loaded = 1;
   }
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  LoadPcxResource(1, 0, 0, "menu2.pic",
-                  (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
+  LoadPcxIntoPageOpaque(1, "menu2.pic");
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
@@ -680,19 +726,6 @@ int RunDifficultyMenu(void)
     }
   }
 
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0x1b1, 0x43, 0xa4, 0x19d, g_page1_window_bounds, 200, 0, ScaleUiCoordinate(0xa4),
-                          ScaleUiCoordinate(0x19d));
-
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
-
-  LoadPcxIntoPage(1, "menu2-norm.pic");
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0xa4, 0x19d, g_page1_window_bounds, ScaleUiCoordinate(0x1b1),
-                          ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
-
-  LoadPcxIntoPage(2, "menu2-hi.pic");
-  StretchBlitGraphicsRect(g_page2_window_bounds, 0, 0, 0xa4, 0x19d, g_page2_window_bounds, ScaleUiCoordinate(0x1b1),
-                          ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
-
   if (g_difficulty_menu_controls[0].x == g_difficulty_menu_controls[0].base_x)
   {
     for (difficulty_index = 0; difficulty_index < 4; difficulty_index = difficulty_index + 1)
@@ -706,6 +739,26 @@ int RunDifficultyMenu(void)
       g_difficulty_menu_controls[difficulty_index].width = ScaleUiCoordinate(g_difficulty_menu_controls[difficulty_index].width);
       g_difficulty_menu_controls[difficulty_index].height = ScaleUiCoordinate(g_difficulty_menu_controls[difficulty_index].height);
     }
+  }
+
+  // The two sheets begin at (433,67) in the original 640x480 layout.
+  int ready = CacheChoiceSheets("menu2-norm.pic", "menu2-hi.pic",
+                                g_difficulty_menu_preview_rects, 4, (SDL_Rect){22, 8, 122, 92},
+                                100, 4, 0);
+  if (!ready)
+  {
+    adventure_menu_clear();
+    LoadPcxIntoPage(1, "menu2.pic");
+    StretchBlitGraphicsRect(g_page1_window_bounds, 0x1b1, 0x43, 0xa4, 0x19d, g_page1_window_bounds, 200, 0, ScaleUiCoordinate(0xa4),
+                            ScaleUiCoordinate(0x19d));
+
+    LoadPcxIntoPage(1, "menu2-norm.pic");
+    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0xa4, 0x19d, g_page1_window_bounds, ScaleUiCoordinate(0x1b1),
+                            ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
+
+    LoadPcxIntoPage(2, "menu2-hi.pic");
+    StretchBlitGraphicsRect(g_page2_window_bounds, 0, 0, 0xa4, 0x19d, g_page2_window_bounds, ScaleUiCoordinate(0x1b1),
+                            ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
   }
 
   menu_context = BeginMenuContext();
@@ -726,6 +779,7 @@ int RunDifficultyMenu(void)
 
   EndMenuContext();
   ResetMenuContext(menu_context);
+  adventure_menu_clear();
   return g_menu_selection_value - 1;
 }
 
@@ -785,6 +839,8 @@ int DrawColorMenuEntry(int color_index, int visual_state)
   unsigned int swatch_width;
   EncodedImage **swatch_sprite_table;
 
+  if (adventure_menu_select_row(color_index, visual_state))
+    return 0;
   switch (visual_state)
   {
   case 0:
@@ -833,14 +889,7 @@ int RunColorMenu(void)
     g_color_menu_strings_loaded = 1;
   }
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  if (g_graphics_bpp == 8)
-  {
-    ClearGraphicsPageWithPaletteColor(0, 0);
-  }
-
-  LoadPcxResource(1, 0, 0, "menu3.pic", (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
-  ShandalarLoadPcxIntoPageNoPalette("menu3.pic");
+  LoadPcxIntoPageOpaque(1, "menu3.pic");
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height);
   BlitGraphicsRect(g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
 
@@ -863,26 +912,9 @@ int RunColorMenu(void)
                               g_color_menu_flavor_table[color_index]);
   }
 
-  AnimatePaletteToColor(0, 4);
   BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
-  LoadPcxResource(-1, 0, 0, "menu3.pic", &g_palette_data_words);
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
 
   restore_rect = *PushGraphicsClipRect((AdvMenuRect *)temp_rect_buffer, g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height);
-
-  BeginSpriteEncodeSession();
-  LoadPcxIntoPageOpaque(1, "menu3-but1.pic");
-  for (color_index = 0; color_index < 5; color_index = color_index + 1)
-  {
-    g_color_menu_normal_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
-  }
-
-  LoadPcxIntoPageOpaque(1, "menu3but.pic");
-  for (color_index = 0; color_index < 5; color_index = color_index + 1)
-  {
-    g_color_menu_pressed_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
-  }
-  FinalizeSpriteEncodeSession();
 
   if (g_color_menu_controls[0].x == g_color_menu_controls[0].base_x)
   {
@@ -897,6 +929,27 @@ int RunColorMenu(void)
       g_color_menu_controls[color_index].width = ScaleUiCoordinate(g_color_menu_controls[color_index].width);
       g_color_menu_controls[color_index].height = ScaleUiCoordinate(g_color_menu_controls[color_index].height);
     }
+  }
+
+  int ready = CacheChoiceSheets("menu3-but1.pic", "menu3but.pic",
+                                g_color_menu_swatch_rects, 5, (SDL_Rect){0, 0, 70, 75},
+                                75, 2, 1);
+  if (!ready)
+  {
+    adventure_menu_clear();
+    BeginSpriteEncodeSession();
+    LoadPcxIntoPage(1, "menu3-but1.pic");
+    for (color_index = 0; color_index < 5; color_index = color_index + 1)
+    {
+      g_color_menu_normal_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
+    }
+
+    LoadPcxIntoPage(1, "menu3but.pic");
+    for (color_index = 0; color_index < 5; color_index = color_index + 1)
+    {
+      g_color_menu_pressed_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
+    }
+    FinalizeSpriteEncodeSession();
   }
 
   menu_context = BeginMenuContext();
@@ -916,7 +969,9 @@ int RunColorMenu(void)
 
   EndMenuContext();
   ResetMenuContext(menu_context);
-  FreeSpriteBlob(g_color_menu_normal_swatch_sprites[0]);
+  adventure_menu_clear();
+  if (!ready)
+    FreeSpriteBlob(g_color_menu_normal_swatch_sprites[0]);
   PushGraphicsClipRect((AdvMenuRect *)restore_rect_buffer, g_page2_window_bounds, restore_rect.x, restore_rect.y, restore_rect.width, restore_rect.height);
 
   if (g_menu_selection_value == 0)
@@ -985,11 +1040,11 @@ int RunFacemakerFlow(void)
 // FUNCTION: SHANDALAR 0x004a288d
 int RunNameEntryDialog(char *name_buffer)
 {
-  int dialog_top;
-  int key_code;
-  int text_width;
-
-  dialog_top = 0x12c;
+  int result = 0;
+  int changed = 1;
+  int first_frame = 1;
+  int text_width = 0;
+  SDL_Rect panel = {(global_screen_width - 276) / 2, ScaleUiCoordinate(300), 276, 106};
   LoadPcxIntoPageOpaque(1, "namepick.pic");
   g_page1_window_bounds->font_slot = g_page0_window_bounds->font_slot;
   ResetNameEntryDoneButtonSprites();
@@ -997,42 +1052,62 @@ int RunNameEntryDialog(char *name_buffer)
   LoadTextSectionLines("ADVstrings.txt", "STARTUP");
   DrawFormattedTextNoShadowCentered(g_page1_window_bounds, 0xed, 0x8b, 0x19, &g_text_lines[2][0]);
   DrawFormattedTextNoShadowCentered(g_page1_window_bounds, 0xb4, 0x8a, 0x18, &g_text_lines[2][0]);
-  BlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x114, 0x6a, g_page1_window_bounds, 0, 200);
-  DrawFormattedTextNoShadowCentered(g_page1_window_bounds, 0xb4, 0x8a, 0x100, "%s", name_buffer);
-  BlitTransparentRuns(g_page1_window_bounds, 0, 200, 0x114, 0x6a, g_page0_window_bounds, (global_screen_width - 0x114) / 2, ScaleUiCoordinate(dialog_top));
-  DrawNameEntryDoneButton();
-  ClearInputAndWaitForMouseRelease();
-  do
+  BeginOpeningScreen();
+  for (;;)
   {
-    DelayUiTicks(1);
-    DrawNameEntryDoneButton();
-    if (IsNameEntryDoneButtonPressed())
+    if (changed)
     {
-      break;
-    }
-    key_code = PopQueuedKeyInput();
-    if (key_code == 0x1c0d)
-    {
-      break;
-    }
-    text_width = MeasureMultilineTextWidth(g_page1_window_bounds, name_buffer);
-    if (key_code != 0)
-    {
-      if (key_code == 0x11b)
+      adventure_menu_forget(0);
+      BlitGraphicsRect(g_page1_window_bounds, 0, 0, panel.w, panel.h, g_page1_window_bounds, 0, 200);
+      DrawFormattedTextNoShadowCentered(g_page1_window_bounds, 0xb4, 138, 256, "%s", name_buffer);
+      text_width = MeasureMultilineTextWidth(g_page1_window_bounds, name_buffer);
+      SDL_Rect src = {0, 200, panel.w, panel.h};
+      if (!adventure_menu_region(0, 0, g_graphics_pages[1], src, panel, 1))
       {
-        return -1;
+        BlitTransparentRuns(g_page1_window_bounds, 0, 200, panel.w, panel.h,
+                            g_page0_window_bounds, panel.x, panel.y);
+        adventure_menu_invalidate();
       }
-      ApplyNameEntryKey(name_buffer, (unsigned int)key_code, 0x19);
-      BlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x114, 0x6a, g_page1_window_bounds, 0, 200);
-      DrawFormattedTextNoShadowCentered(g_page1_window_bounds, 0xb4, 0x8a, 0x100, "%s", name_buffer);
-      BlitTransparentRuns(g_page1_window_bounds, 0, 200, 0x114, 0x6a, g_page0_window_bounds, (global_screen_width - 0x114) / 2, ScaleUiCoordinate(dialog_top));
-      DrawNameEntryDoneButton();
     }
-    DrawBlinkingNameCaret(g_page0_window_bounds, 0xb4, ScaleUiCoordinate(0x140) - text_width / 2, ScaleUiCoordinate(dialog_top) + 0x30, name_buffer,
-                          g_name_entry_cursor);
-  } while (1);
-
-  return 0;
+    DrawNameEntryDoneButton();
+    if (first_frame)
+    {
+      ClearInputAndWaitForMouseRelease();
+      first_frame = 0;
+    }
+    changed = 0;
+    int caret_x = ScaleUiCoordinate(320) - text_width / 2;
+    if (adventure_menu_select_row(0, 0))
+      adventure_menu_caret(caret_x + 8 * g_name_entry_cursor, panel.y + 53,
+                           (GetUiTickCount() & 7) ? 8 : 0, 0xb4);
+    else
+    {
+      DrawBlinkingNameCaret(g_page0_window_bounds, 0xb4, caret_x, panel.y + 48,
+                            name_buffer, g_name_entry_cursor);
+      adventure_menu_invalidate();
+    }
+    DelayUiTicks(1);
+    if (IsNameEntryDoneButtonPressed())
+      break;
+    int key = PopQueuedKeyInput();
+    if (key == 0x1c0d)
+      break;
+    if (key == 0x11b)
+    {
+      result = -1;
+      break;
+    }
+    if (key)
+    {
+      char previous[sizeof(g_name_entry_buffer)];
+      snprintf(previous, sizeof(previous), "%s", name_buffer);
+      ApplyNameEntryKey(name_buffer, key, 0x19);
+      changed = strcmp(previous, name_buffer) != 0;
+    }
+  }
+  adventure_menu_clear();
+  ResetNameEntryDoneButtonSprites();
+  return result;
 }
 
 // FUNCTION: SHANDALAR 0x004a2c10
@@ -1203,7 +1278,7 @@ int ApplyNameEntryKey(char *name_buffer, int key_code, int max_len)
   {
 
   case 0x4b00:
-    if (g_name_entry_cursor >= 0)
+    if (g_name_entry_cursor > 0)
     {
       g_name_entry_cursor--;
     }
@@ -1226,7 +1301,7 @@ int ApplyNameEntryKey(char *name_buffer, int key_code, int max_len)
 
   case 0xf09:
     g_name_entry_cursor += 8;
-    g_name_entry_cursor = MIN(g_name_entry_cursor, max_len);
+    g_name_entry_cursor = MIN(g_name_entry_cursor, (int)strlen(name_buffer));
     break;
 
   case 0xf0f:
@@ -1241,13 +1316,15 @@ int ApplyNameEntryKey(char *name_buffer, int key_code, int max_len)
     }
 
     g_name_entry_cursor--;
-    strcpy(name_buffer + g_name_entry_cursor, name_buffer + g_name_entry_cursor + 1);
+    memmove(name_buffer + g_name_entry_cursor, name_buffer + g_name_entry_cursor + 1,
+            strlen(name_buffer + g_name_entry_cursor + 1) + 1);
     break;
 
   case 0x5300:
     if (g_name_entry_cursor < (int)strlen(name_buffer))
     {
-      strcpy(name_buffer + g_name_entry_cursor, name_buffer + g_name_entry_cursor + 1);
+      memmove(name_buffer + g_name_entry_cursor, name_buffer + g_name_entry_cursor + 1,
+            strlen(name_buffer + g_name_entry_cursor + 1) + 1);
     }
     break;
 
@@ -1265,7 +1342,7 @@ int ApplyNameEntryKey(char *name_buffer, int key_code, int max_len)
 
   default:
 
-    if ((int)strlen(name_buffer) < max_len)
+    if (g_name_entry_cursor < max_len && (int)strlen(name_buffer) < max_len)
     {
       key_code = key_code & 0xff;
       if (((key_code >= 'A' && key_code <= 'Z') ||
@@ -1275,8 +1352,11 @@ int ApplyNameEntryKey(char *name_buffer, int key_code, int max_len)
       {
         if (g_name_entry_insert_mode != 0)
         {
-          memmove(name_buffer + g_name_entry_cursor + 1, name_buffer + g_name_entry_cursor, (max_len - g_name_entry_cursor) - 1);
+          memmove(name_buffer + g_name_entry_cursor + 1, name_buffer + g_name_entry_cursor,
+                  strlen(name_buffer + g_name_entry_cursor) + 1);
         }
+        else if (!name_buffer[g_name_entry_cursor])
+          name_buffer[g_name_entry_cursor + 1] = 0;
         name_buffer[g_name_entry_cursor++] = (char)key_code;
       }
     }
@@ -1329,8 +1409,8 @@ int RenderLoadSaveCancelButton(AdvMenuControl *control, int mode)
     return 0;
   }
 
-  DrawTrueColorSpriteResampled(g_page0_window_bounds, control->x, control->y, control->width, control->height,
-                               g_loadsave_cancel_button_sprites[mode]);
+  DrawOpeningButton(10, mode, (SDL_Rect){control->x, control->y, control->width, control->height},
+                    g_loadsave_cancel_button_sprites[mode]);
   if ((mode == 2) && (control->on_activate != (AdvMenuActivateCallback)0))
   {
     control->on_activate(control);
@@ -1348,8 +1428,8 @@ static int UpdateLoadSaveEditDoneButton(void)
   mouse_inside = (g_mouse_x >= control->x && g_mouse_x <= control->x + control->width &&
                   g_mouse_y >= control->y && g_mouse_y <= control->y + control->height);
   visual_state = mouse_inside ? ((g_mouse_button_down_mask & 1) != 0 ? 2 : 1) : 0;
-  DrawTrueColorSpriteResampled(g_page0_window_bounds, control->x, control->y, control->width, control->height,
-                               g_loadsave_cancel_button_sprites[visual_state]);
+  DrawOpeningButton(10, visual_state, (SDL_Rect){control->x, control->y, control->width, control->height},
+                    g_loadsave_cancel_button_sprites[visual_state]);
 
   return (g_mouse_button_mask_snapshot & 1) != 0 &&
          (g_mouse_button_down_mask & 1) == 0 &&
@@ -1407,7 +1487,6 @@ int DrawLoadSaveButton(FacemakerWindowBounds *window, EncodedImage **button_spri
   int text_width;
   int text_y;
   int x_cursor;
-  int line_height;
   int text_color;
   EncodedImage *sprite;
 
@@ -1431,7 +1510,6 @@ int DrawLoadSaveButton(FacemakerWindowBounds *window, EncodedImage **button_spri
   DrawEncodedImageResampled(window, x_cursor, 0, ScaleUiCoordinate(sprite->width), ScaleUiCoordinate(sprite->height), sprite);
 
   window->font_slot = font_slot;
-  line_height = GetFontLineHeight(font_slot);
   text_width = MeasureMultilineTextWidth(window, button_text);
   while (text_width > button_width)
   {
@@ -1496,9 +1574,20 @@ int DrawLoadSaveSlotEntry(int slot_index, int visual_state)
   slot_w = g_loadsave_menu_controls[slot_index].width;
   slot_h = g_loadsave_menu_controls[slot_index].height;
 
+  if (g_loadsave_edit_active)
+    adventure_menu_forget(slot_index);
+  else if (adventure_menu_select_row(slot_index, visual_state))
+    return 0;
+
   DrawLoadSaveButton(g_page1_window_bounds, slot_state_sprites, 0x168, 0x1b, g_loadsave_slot_descriptions[slot_index], 4, visual_state);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, ScaleUiCoordinate(0x168), ScaleUiCoordinate(0x1a), g_page0_window_bounds,
-                          slot_x, slot_y, slot_w, slot_h);
+  SDL_Rect src = {0, 0, ScaleUiCoordinate(0x168), ScaleUiCoordinate(0x1a)};
+  SDL_Rect dst = {slot_x, slot_y, slot_w, slot_h};
+  if (!adventure_menu_region(slot_index, visual_state, g_graphics_pages[1], src, dst, 0))
+  {
+    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, src.w, src.h, g_page0_window_bounds,
+                            slot_x, slot_y, slot_w, slot_h);
+    adventure_menu_invalidate();
+  }
   return 0;
 }
 
@@ -1600,10 +1689,8 @@ int RunLoadSaveMenu(int save_mode)
   int slot_index;
   sve_Adventure *preview;
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  LoadPcxResource(1, 0, 0, "menopt.pic", (g_graphics_bpp == 8) ? &g_palette_data_words : (void *)1);
+  LoadPcxIntoPageOpaque(1, "menopt.pic");
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
   LoadPcxIntoPage(1, "optbox.pic");
   BeginSpriteEncodeSession();
   g_loadsave_frame_sprites[0] = EncodeSpriteFromPage(1, 1, 1, 0x40, 0x19);
@@ -1676,6 +1763,7 @@ int RunLoadSaveMenu(int save_mode)
   }
 
 restart_menu_loop:
+  BeginOpeningScreen();
   menu_context = BeginMenuContext();
   ResetMenuContext(menu_context);
   if ((save_mode != 0) || (g_loadsave_skip_esc != 0))
@@ -1714,12 +1802,7 @@ restart_menu_loop:
   }
   EndMenuContext();
   ResetMenuContext(menu_context);
-  if (g_loadsave_menu_selection == 0xe)
-  {
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
-    return -1;
-  }
-  if (save_mode != 0)
+  if (g_loadsave_menu_selection != 0xe && save_mode != 0)
   {
 
     selected_slot = g_loadsave_menu_selection - 4;
@@ -1848,6 +1931,7 @@ restart_menu_loop:
     }
   }
 
+  adventure_menu_clear();
   FreeSpriteBlob(g_loadsave_frame_sprites[0]);
   if (g_loadsave_cancel_button_sprites[0] != 0)
   {
@@ -1857,8 +1941,7 @@ restart_menu_loop:
     g_loadsave_cancel_button_sprites[1] = 0;
     g_loadsave_cancel_button_sprites[2] = 0;
   }
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  return g_loadsave_menu_selection;
+  return g_loadsave_menu_selection == 0xe ? -1 : g_loadsave_menu_selection;
 }
 
 // FUNCTION: SHANDALAR 0x004a97e7
@@ -1911,9 +1994,16 @@ int ActivateLoadSaveSlotControl(AdvMenuControl *control)
 // FUNCTION: SHANDALAR 0x0056c9b0
 int ShowHallBackgroundScreen(void)
 {
+  // Some installations omit this optional screen.
+  if (!FileExists("hallback.pic"))
+    return 0;
   LoadPcxIntoPageOpaque(1, "hallback.pic");
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
-                          global_screen_height);
+  BeginOpeningScreen();
+  if (!adventure_menu_region(0, 0, g_graphics_pages[1], (SDL_Rect){0, 0, 640, 480},
+                             (SDL_Rect){0, 0, global_screen_width, global_screen_height}, 0))
+    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 640, 480, g_page0_window_bounds,
+                            0, 0, global_screen_width, global_screen_height);
   WaitForInputEventUnlessBlocked();
+  adventure_menu_clear();
   return 0;
 }

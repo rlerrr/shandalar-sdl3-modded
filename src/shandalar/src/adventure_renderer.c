@@ -4,33 +4,46 @@
 #include "drawcardlib/src/pic.h"
 
 static SDL_Renderer *renderer;
-/* Icons are shared by state. Each row includes its own label and background. */
-typedef struct AdventureMenuSprites {
+// The largest screen has ten save slots and a cancel button.
+enum { MENU_ENTRIES = 11, MENU_STATES = 4 };
+
+typedef struct MenuRegion {
+  SDL_Texture *texture;
+  SDL_FRect bounds;
+} MenuRegion;
+
+static struct {
   bool active;
   bool frame_cached;
   uint32_t palette[256];
-  SDL_Texture *textures[4];
-  SDL_Texture *rows[4][4]; // entry, visual state
+  SDL_Texture *textures[MENU_STATES];
   struct {
     SDL_Texture *texture;
     int x, y, size;
-    SDL_Texture *row;
-    SDL_FRect row_bounds;
-  } entries[4];
-} AdventureMenuSprites;
+    MenuRegion states[MENU_STATES];
+    MenuRegion *row;
+  } entries[MENU_ENTRIES];
+  SDL_FRect caret;
+  uint32_t caret_color;
+} menu;
 
-static AdventureMenuSprites menu;
+void adventure_menu_forget(int entry)
+{
+  if ((unsigned)entry >= MENU_ENTRIES)
+    return;
+  for (int i = 0; i < MENU_STATES; ++i)
+    if (menu.entries[entry].states[i].texture)
+      SDL_DestroyTexture(menu.entries[entry].states[i].texture);
+  SDL_zero(menu.entries[entry]);
+}
 
 void adventure_menu_clear(void)
 {
-  for (int i = 0; i < 4; ++i)
-  {
+  for (int i = 0; i < MENU_ENTRIES; ++i)
+    adventure_menu_forget(i);
+  for (int i = 0; i < MENU_STATES; ++i)
     if (menu.textures[i])
       SDL_DestroyTexture(menu.textures[i]);
-    for (int state = 0; state < 4; ++state)
-      if (menu.rows[i][state])
-        SDL_DestroyTexture(menu.rows[i][state]);
-  }
   SDL_zero(menu);
 }
 
@@ -104,8 +117,9 @@ void adventure_menu_load(EncodedImage *const sprites[4],
     return;
   menu.active = true;
   SDL_memcpy(menu.palette, palette, sizeof(menu.palette));
-  for (int i = 0; i < 4; ++i)
-    menu.textures[i] = upload_sprite(sprites[i], palette);
+  if (sprites)
+    for (int i = 0; i < MENU_STATES; ++i)
+      menu.textures[i] = upload_sprite(sprites[i], palette);
 }
 
 int adventure_menu_place(int entry, int state, int x, int y, int size)
@@ -119,50 +133,100 @@ int adventure_menu_place(int entry, int state, int x, int y, int size)
   return menu.textures[state] != NULL;
 }
 
+static int valid_slot(int entry, int state)
+{
+  return menu.active && (unsigned)entry < MENU_ENTRIES && (unsigned)state < MENU_STATES;
+}
+
 int adventure_menu_select_row(int entry, int state)
 {
-  if ((unsigned)entry >= 4 || (unsigned)state >= 4)
+  if (!valid_slot(entry, state))
     return 0;
-  // Clear the previous row on a miss so a software fallback remains visible.
-  menu.entries[entry].row = menu.rows[entry][state];
-  return menu.entries[entry].row != NULL;
+  MenuRegion *row = &menu.entries[entry].states[state];
+  menu.entries[entry].row = row->texture ? row : NULL;
+  return row->texture != NULL;
+}
+
+static int store_region(int entry, int state, SDL_Surface *surface, SDL_Rect dst, int transparent)
+{
+  SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
+  SDL_DestroySurface(surface);
+  if (!texture)
+    return 0;
+  if (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
+      !SDL_SetTextureBlendMode(texture, transparent ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE))
+  {
+    SDL_DestroyTexture(texture);
+    return 0;
+  }
+  MenuRegion *row = &menu.entries[entry].states[state];
+  row->texture = texture;
+  SDL_RectToFRect(&dst, &row->bounds);
+  menu.entries[entry].row = row;
+  return 1;
+}
+
+int adventure_menu_region(int entry, int state, const DIBSurface *page,
+                          SDL_Rect src, SDL_Rect dst, int transparent)
+{
+  if (!valid_slot(entry, state))
+    return 0;
+  if (adventure_menu_select_row(entry, state))
+    return 1;
+  if (!page || !page->pBits || page->bitsPerPixel != 8 ||
+      src.x < 0 || src.y < 0 || src.w <= 0 || src.h <= 0 ||
+      src.x > page->width - src.w || src.y > page->height - src.h)
+    return 0;
+  SDL_Surface *surface = SDL_CreateSurface(src.w, src.h, SDL_PIXELFORMAT_ARGB8888);
+  if (!surface)
+    return 0;
+  const int stride = page->width + page->rowPadding;
+  for (int i = 0; i < src.h; ++i)
+  {
+    const uint8_t *line = (const uint8_t *)page->pBits + (src.y + i) * stride + src.x;
+    uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + i * surface->pitch);
+    for (int j = 0; j < src.w; ++j)
+      pixels[j] = transparent && !line[j] ? 0 : menu.palette[line[j]];
+  }
+  return store_region(entry, state, surface, dst, transparent);
 }
 
 int adventure_menu_cache_row(int entry, int state, const DIBSurface *page,
                              int x, int y, int width, int height)
 {
-  if (!menu.active || (unsigned)entry >= 4 || (unsigned)state >= 4 ||
-      !page || !page->pBits || page->bitsPerPixel != 8 ||
-      x < 0 || y < 0 || width <= 0 || height <= 0 ||
-      x > page->width - width || y > page->height - height)
+  SDL_Rect bounds = {x, y, width, height};
+  return adventure_menu_region(entry, state, page, bounds, bounds, 0);
+}
+
+int adventure_menu_button(int entry, int state, const COLORREF *colors,
+                          int width, int height, SDL_Rect dst)
+{
+  if (!valid_slot(entry, state))
     return 0;
   if (adventure_menu_select_row(entry, state))
     return 1;
-
+  if (!colors)
+    return 0;
   SDL_Surface *surface = SDL_CreateSurface(width, height, SDL_PIXELFORMAT_ARGB8888);
   if (!surface)
     return 0;
-  const int stride = page->width + page->rowPadding;
-  for (int i = 0; i < height; ++i)
+  for (int y = 0; y < height; ++y)
   {
-    const uint8_t *src = (const uint8_t *)page->pBits + (y + i) * stride + x;
-    uint32_t *dst = (uint32_t *)((uint8_t *)surface->pixels + i * surface->pitch);
-    for (int j = 0; j < width; ++j)
-      dst[j] = menu.palette[src[j]];
+    uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + y * surface->pitch);
+    for (int x = 0; x < width; ++x)
+    {
+      COLORREF c = colors[y * width + x];
+      pixels[x] = c == (COLORREF)-1 ? 0 : 0xff000000u | ((c & 255) << 16) |
+                                            (c & 0xff00) | ((c >> 16) & 255);
+    }
   }
-  SDL_Texture *row = SDL_CreateTextureFromSurface(renderer, surface);
-  SDL_DestroySurface(surface);
-  if (!row)
-    return 0;
-  if (!SDL_SetTextureScaleMode(row, SDL_SCALEMODE_NEAREST) ||
-      !SDL_SetTextureBlendMode(row, SDL_BLENDMODE_NONE))
-  {
-    SDL_DestroyTexture(row);
-    return 0;
-  }
-  menu.rows[entry][state] = row;
-  menu.entries[entry].row_bounds = (SDL_FRect){(float)x, (float)y, (float)width, (float)height};
-  return adventure_menu_select_row(entry, state);
+  return store_region(entry, state, surface, dst, 1);
+}
+
+void adventure_menu_caret(int x, int y, int width, int color)
+{
+  menu.caret = (SDL_FRect){(float)x, (float)y, (float)width, 2};
+  menu.caret_color = menu.palette[color];
 }
 
 void adventure_menu_invalidate(void)
@@ -182,14 +246,21 @@ void adventure_menu_frame_uploaded(void)
 
 void adventure_menu_render(void)
 {
-  for (int i = 0; i < 4; ++i)
+  for (int i = 0; i < MENU_ENTRIES; ++i)
   {
-    if (menu.entries[i].row)
-      SDL_RenderTexture(renderer, menu.entries[i].row, NULL, &menu.entries[i].row_bounds);
+    const MenuRegion *row = menu.entries[i].row;
+    if (row)
+      SDL_RenderTexture(renderer, row->texture, NULL, &row->bounds);
     if (!menu.entries[i].texture)
       continue;
     float size = (float)menu.entries[i].size;
     SDL_FRect dst = {(float)menu.entries[i].x, (float)menu.entries[i].y, size, size};
     SDL_RenderTexture(renderer, menu.entries[i].texture, NULL, &dst);
+  }
+  if (menu.caret.w > 0)
+  {
+    uint32_t c = menu.caret_color;
+    SDL_SetRenderDrawColor(renderer, (c >> 16) & 255, (c >> 8) & 255, c & 255, 255);
+    SDL_RenderFillRect(renderer, &menu.caret);
   }
 }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <SDL3/SDL_rect.h>
+
 #include "facemaker/src/facemaker_types.h"
 
 typedef struct SDL_Renderer SDL_Renderer;
@@ -9,6 +11,12 @@ void adventure_renderer_set(SDL_Renderer *renderer);
 void adventure_menu_load(EncodedImage *const sprites[4],
                          const uint32_t palette[256]);
 void adventure_menu_clear(void);
+void adventure_menu_forget(int entry);
+int adventure_menu_region(int entry, int state, const struct DIBSurface *page,
+                          SDL_Rect src, SDL_Rect dst, int transparent);
+int adventure_menu_button(int entry, int state, const COLORREF *colors,
+                          int width, int height, SDL_Rect dst);
+void adventure_menu_caret(int x, int y, int width, int color);
 int adventure_menu_place(int entry, int state, int x, int y, int size);
 int adventure_menu_select_row(int entry, int state);
 int adventure_menu_cache_row(int entry, int state, const struct DIBSurface *page,
