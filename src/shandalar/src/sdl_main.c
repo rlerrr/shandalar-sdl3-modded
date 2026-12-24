@@ -376,6 +376,7 @@ static int ensure_framebuffer(int width, int height)
     return 0;
   if (g_texture && g_texture_width == width && g_texture_height == height)
     return 1;
+  adventure_menu_invalidate();
   SDL_DestroyTexture(g_texture);
   SDL_free(g_rgba);
   g_texture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_ARGB8888,
@@ -407,13 +408,17 @@ static void *g_dialog_state;
 
 static void present_frame(void)
 {
-  if (!ensure_framebuffer(global_screen_width, global_screen_height) ||
-      !shandalar_dc_copy_rgba(global_main_hdc, g_rgba,
-                              global_screen_width * (int)sizeof(uint32_t)))
+  if (!ensure_framebuffer(global_screen_width, global_screen_height))
     return;
 
-  SDL_UpdateTexture(g_texture, NULL, g_rgba,
-                    global_screen_width * (int)sizeof(uint32_t));
+  if (!adventure_menu_frame_cached())
+  {
+    int pitch = global_screen_width * (int)sizeof(uint32_t);
+    if (!shandalar_dc_copy_rgba(global_main_hdc, g_rgba, pitch) ||
+        !SDL_UpdateTexture(g_texture, NULL, g_rgba, pitch))
+      return;
+    adventure_menu_frame_uploaded();
+  }
   SDL_SetRenderDrawColor(g_renderer, 0, 0, 0, 255);
   SDL_RenderClear(g_renderer);
   SDL_RenderTexture(g_renderer, g_texture, NULL, NULL);
@@ -558,6 +563,9 @@ void shandalar_host_pump(void)
   while (SDL_PollEvent(&event))
   {
     handle_window_close(&event);
+
+    if (event.type == SDL_EVENT_RENDER_DEVICE_RESET || event.type == SDL_EVENT_RENDER_TARGETS_RESET)
+      adventure_menu_invalidate();
     // A dialog can close before the matching release or key repeat arrives.
     if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP)
     {

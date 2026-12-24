@@ -486,6 +486,7 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
   BlitGraphicsRect(g_page1_window_bounds, g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y,
                    global_screen_width - g_opening_menu_entry_rects[entry_index].x, ScaleUiCoordinate(0x2d), g_page0_window_bounds,
                    g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y);
+  adventure_menu_invalidate();
   (void)unused_button_sprite_group;
   return 0;
 }
@@ -513,17 +514,14 @@ loop:
   save_name[5] = '3';
   g_menu_selection_value = -1;
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  LoadPcxResource(1, 0, 0, "menubak.pic",
-                  (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
+  // Apply the embedded palette once, before the first frame is presented.
+  LoadPcxResource(1, 0, 0, "menubak.pic", (RpBitsPalettePacket *)1);
 
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page2_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
-  g_page0_window_bounds->font_slot = 5;
   g_page0_window_bounds->font_slot = 1;
   DrawFormattedTextNoShadowCentered(
       g_page0_window_bounds, 0xff, global_screen_width / 2,
@@ -616,7 +614,7 @@ loop:
     g_opening_menu_icon_label_spacing = ScaleUiCoordinate(g_opening_menu_icon_label_spacing);
   }
 
-  // The opening palette is stable between the completed fade and menu exit.
+  // The opening palette stays fixed until menu exit.
   uint32_t palette[256];
   if (shandalar_dc_copy_palette_argb(global_main_hdc, palette))
     adventure_menu_load(g_opening_menu_icon_state_sprites, palette);

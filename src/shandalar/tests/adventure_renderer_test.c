@@ -12,6 +12,8 @@ int main(int argc, char **argv)
   SDL_Renderer *renderer = SDL_CreateSoftwareRenderer(surface);
   CHECK(renderer);
   adventure_renderer_set(renderer);
+  adventure_menu_frame_uploaded();
+  CHECK(!adventure_menu_frame_cached());
   uint32_t palette[256] = {0xffffffff, 0xffff0000, 0xff00ff00};
   union { EncodedImage header; unsigned char bytes[64]; } data = {0};
   EncodedImage *sprite = &data.header;
@@ -23,6 +25,13 @@ int main(int argc, char **argv)
   SDL_memcpy(data.bytes + offsetof(EncodedImage, spans), rows, sizeof(rows));
   EncodedImage *states[4] = {sprite};
   adventure_menu_load(states, palette);
+  CHECK(!adventure_menu_frame_cached());
+  adventure_menu_frame_uploaded();
+  CHECK(adventure_menu_frame_cached());
+  adventure_menu_invalidate();
+  CHECK(!adventure_menu_frame_cached());
+  adventure_menu_frame_uploaded();
+  CHECK(adventure_menu_frame_cached());
   CHECK(adventure_menu_place(0, 0, 1, 1, 8));
   CHECK(SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255));
   CHECK(SDL_RenderClear(renderer));
@@ -75,6 +84,7 @@ int main(int argc, char **argv)
     SDL_free(blob);
   }
   adventure_renderer_set(NULL);
+  CHECK(!adventure_menu_frame_cached());
   SDL_DestroyRenderer(renderer);
   SDL_DestroySurface(surface);
   return 0;
