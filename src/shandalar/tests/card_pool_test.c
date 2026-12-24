@@ -61,6 +61,17 @@ int main(void)
     const unsigned char metadata[12] = {'P','R','N','1', 3,0,0,0, 0,0, 4,0};
     const unsigned char rows[3][29] = {{1,0,42,4,0,0,1}, {1,0,3,0,0,0,2}, {2,0,7,4,0,0,3}};
     const char strings[] = "Artist\0Alpha\0Later\0Beta";
+    const unsigned char extended[20] = {'P','R','N','2', 3,0,0,0, 0,0, 4,0, 4,0,0,0, 8};
+    file = fopen("printings.bin", "wb");
+    if (!file) return 2;
+    fwrite(extended, 1, sizeof(extended), file);
+    fwrite(rows, 1, sizeof(rows), file);
+    fwrite(strings, 1, sizeof(strings), file);
+    fwrite("tail", 1, 4, file); /* Opaque rarity payload for this reader. */
+    fclose(file);
+    load("[Sets]\nLater=enable\n--=disable\n");
+    check(card_pool_printing(&pool, 1, 0) == 3, "PRN2 skips extended header and rarity trailer");
+
     file = fopen("printings.bin", "wb");
     if (!file) return 2;
     fwrite(metadata, 1, sizeof(metadata), file);

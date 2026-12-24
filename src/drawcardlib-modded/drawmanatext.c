@@ -7,28 +7,20 @@
 #define MANA_SYMBOLS 65
 signed char mana_tags[MANA_SYMBOLS * 3 + 1] =
 {
+// ManaSymbols.pic uses one tile per guild. Accept either color order
+// before trying single-letter tags.
 #define MANA_TAG_HYBRID_MAX -38
-  -38, 'B', 'U',	// 2 letter tags must be checked before single
-  -39, 'B', 'G',
-  -40, 'B', 'R',
-  -41, 'B', 'W',
-  -42, 'U', 'B',
-  -43, 'U', 'G',
-  -44, 'U', 'R',
-  -45, 'U', 'W',
-  -46, 'G', 'B',
-  -47, 'G', 'U',
-  -48, 'G', 'R',
-  -49, 'G', 'W',
-  -50, 'R', 'B',
-  -51, 'R', 'U',
-  -52, 'R', 'G',
-  -53, 'R', 'W',
-  -54, 'W', 'B',
-  -55, 'W', 'U',
-  -56, 'W', 'G',
-  -57, 'W', 'R',
-#define MANA_TAG_HYBRID_MIN -57
+  -38, 'W', 'U',  -38, 'U', 'W',
+  -39, 'W', 'B',  -39, 'B', 'W',
+  -40, 'U', 'B',  -40, 'B', 'U',
+  -41, 'U', 'R',  -41, 'R', 'U',
+  -42, 'B', 'R',  -42, 'R', 'B',
+  -43, 'B', 'G',  -43, 'G', 'B',
+  -44, 'R', 'G',  -44, 'G', 'R',
+  -45, 'R', 'W',  -45, 'W', 'R',
+  -46, 'G', 'W',  -46, 'W', 'G',
+  -47, 'G', 'U',  -47, 'U', 'G',
+#define MANA_TAG_HYBRID_MIN -47
 
 #define MANA_TAG_TWO_NUMBER_MAX -12
   -12, '1', '0',

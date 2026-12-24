@@ -2097,10 +2097,9 @@ void draw_special_effect_small_card(HDC dc, RECT *rect, card_id_t card_id, unsig
   card_data.power = 0;
   card_data.toughness = 0;
 
-  DrawSmallCard(dc, rect, &card_data, display_version, 1);
-  draw_manastripes(dc, rect, player, card);
-  DrawSmallCardTitleForCard(dc, rect, &card_data, card_data.full_name, get_displayed_card_title_flags(player, card),
+  DrawSmallCardWithTitle(dc, rect, &card_data, display_version, card_data.full_name, get_displayed_card_title_flags(player, card),
                      is_displayed_card_owned_by_opponent(player, card) == player);
+  draw_manastripes(dc, rect, player, card);
   if (card_id == g_damage_display_internal_card_id)
   {
     display_flags = get_displayed_card_display_flags(player, card);
@@ -2184,10 +2183,9 @@ void draw_activation_small_card(HDC dc, RECT *rect, card_id_t card_id, int playe
     card_data.sleight_color = 0;
     *(uint32_t *)&card_data.hack_colors = 0;
 
-    DrawSmallCard(dc, rect, &card_data, display_version, 1);
-    draw_manastripes(dc, rect, attached_player, attached_card);
-    DrawSmallCardTitleForCard(dc, rect, &card_data, card_data.name, get_displayed_card_title_flags(player, card),
+    DrawSmallCardWithTitle(dc, rect, &card_data, display_version, card_data.name, get_displayed_card_title_flags(player, card),
                        is_displayed_card_owned_by_opponent(player, card) == player);
+    draw_manastripes(dc, rect, attached_player, attached_card);
   }
 }
 
@@ -2278,7 +2276,8 @@ void draw_cardclass_small_card(HDC dc, RECT *rect, unsigned int player, int card
   }
 
   card_version = get_card_display_pic_num(card_id, player, card);
-  DrawSmallCard(dc, rect, &card_data, card_version, 1);
+  DrawSmallCardWithTitle(dc, rect, &card_data, card_version, card_data.name, get_displayed_card_title_flags(player, card),
+                     is_displayed_card_owned_by_opponent(player, card) == player);
   draw_manastripes(dc, rect, player, card);
   if (g_duel_interface_options.show_power_toughness_on_cards != 0 &&
       (get_displayed_card_type(player, card) & 2) != 0)
@@ -2327,8 +2326,6 @@ void draw_cardclass_small_card(HDC dc, RECT *rect, unsigned int player, int card
                                        &counter_loyalty, &counter_charge);
   draw_standard_counters(dc, &counter_rect, counter_power, counter_m1m1,
                          counter_p1p1, counter_loyalty, counter_charge);
-  DrawSmallCardTitleForCard(dc, rect, &card_data, card_data.name, get_displayed_card_title_flags(player, card),
-                     is_displayed_card_owned_by_opponent(player, card) == player);
   if (player == 0 && (get_displayed_card_state(player, card) & 0x40000) != 0)
   {
     SelectObject(dc, global_pen_palette_5d);

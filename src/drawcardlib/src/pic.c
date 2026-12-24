@@ -394,12 +394,15 @@ HBITMAP load_pic(char *filename)
 
 #ifdef SHANDALAR_MODDED_PIC_LOADER
 HANDLE LoadImage(const char *path, HPALETTE palette, int width, int height);
+extern HPALETTE global_cart_art_hpalette;
 
 HBITMAP load_pic(char *filename)
 {
   /* Modded .pic files may contain BMP or PNG data.  LoadImage sniffs their
      contents before falling back to the proprietary decoder. */
-  return (HBITMAP)LoadImage(filename, NULL, 0, 0);
+  /* Legacy sprites use duel palette indices, including white for the mask.
+     LoadImage expands them to true color before the drawing DC is selected. */
+  return (HBITMAP)LoadImage(filename, global_cart_art_hpalette, 0, 0);
 }
 #endif
 

@@ -3,9 +3,11 @@
 #include <SDL3/SDL.h>
 
 // PRN1: header, preference-ordered 29-byte rows, hidden IDs, NUL-ended UTF-8 strings.
+// PRN2 extends the header with compressed and raw sizes and appends Rarity.dat.
 // Decode bytewise because the records are unaligned.
 typedef struct {
     Uint8 *data;
+    const Uint8 *rows;
     const Uint8 *hidden;
     const char **strings;
     Uint32 count;
@@ -24,7 +26,7 @@ static inline Uint32 printing_u32(const Uint8 *p)
 
 static inline const Uint8 *printing_row(const PrintingIndex *index, Uint32 i)
 {
-    return index->data + 12 + (size_t)i * 29;
+    return index->rows + (size_t)i * 29;
 }
 
 static inline void printing_close(PrintingIndex *index)
@@ -36,17 +38,25 @@ static inline void printing_close(PrintingIndex *index)
 // Takes ownership of io. Validate all offsets before either consumer uses the index.
 static inline int printing_load(PrintingIndex *index, SDL_IOStream *io)
 {
-    size_t size;
+    size_t size, header = 12;
     Uint32 i, strings;
     const Uint8 *p, *end;
     if (!io) return 0;
     index->strings = NULL;
     index->data = (Uint8 *)SDL_LoadFile_IO(io, &size, true);
-    if (!index->data || size < 12 || SDL_memcmp(index->data, "PRN1", 4)) goto invalid;
+    if (!index->data || size < header) goto invalid;
+    if (!SDL_memcmp(index->data, "PRN2", 4)) {
+        // This engine reads rarity separately. Exclude the compressed trailer
+        // from the string table so both versions share the same validation.
+        header = 20;
+        if (size < header || printing_u32(index->data + 12) > size - header) goto invalid;
+        size -= printing_u32(index->data + 12);
+    } else if (SDL_memcmp(index->data, "PRN1", 4)) goto invalid;
+    index->rows = index->data + header;
     index->count = printing_u32(index->data + 4);
     index->hidden_count = printing_u16(index->data + 8);
     strings = printing_u16(index->data + 10);
-    if (index->count > (size - 12) / 29) goto invalid;
+    if (index->count > (size - header) / 29) goto invalid;
     end = index->data + size;
     index->hidden = printing_row(index, index->count);
     if (end - index->hidden < 2 * index->hidden_count) goto invalid;

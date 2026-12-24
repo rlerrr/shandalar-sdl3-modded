@@ -1697,8 +1697,9 @@ is_hack_instance_a_creature(void)
   return cards_data_exe[iid].type & TYPE_CREATURE;
 }
 
-int
-DrawSmallCardEx(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int version, int mode, int player, int card, int expansion)
+static int
+draw_smallcard_impl(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int version, int mode, int player, int card, int expansion,
+                    const char* title, int title_color, int owned)
 {
   if (!hdc || !card_rect || !cp)
 	return 0;
@@ -1763,7 +1764,7 @@ DrawSmallCardEx(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int versio
   if (cfg->smallcard_expansion_visible && r)
 	blt_expansion_symbol(hdc, &cfg->smallcard_expansion, r->default_expansion, r->default_rarity, 1);
 
-  draw_smallcard_title_impl(hdc, card_rect, cp->name, 0, 1, orig_framenum, alpha_xform);
+  draw_smallcard_title_impl(hdc, card_rect, title ? title : cp->name, title_color, owned, orig_framenum, alpha_xform);
 
   /************************************************************************
    * frame		art1st->artfirst	!artfirst							  *
@@ -1997,6 +1998,19 @@ get_card_data_from_csvid(uint32_t csvid)
   else
 	return &cards_data_exe[csvid_to_iid[csvid]];
 #endif
+}
+
+int
+DrawSmallCardEx(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int version, int mode, int player, int card, int expansion)
+{
+  return draw_smallcard_impl(hdc, card_rect, cp, version, mode, player, card, expansion, NULL, 0, 1);
+}
+
+// Draw the duel title once, while the selected printing's frame is active.
+void DrawSmallCardWithTitle(HDC dc, RECT* rect, const card_ptr_t* cp, int version,
+                            const char* title, int color, int owned)
+{
+  draw_smallcard_impl(dc, rect, cp, version, 1, -1, -1, 0, title, color, owned);
 }
 
 int DrawSmallCard(HDC hdc, const RECT* card_rect, const card_ptr_t* cp, int version, int mode, int player, int card)

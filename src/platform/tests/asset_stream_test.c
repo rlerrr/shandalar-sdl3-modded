@@ -23,6 +23,7 @@ void manalinkeh_initialize_ability_tooltip_names(void) {}
 void backtrace_and_abort(const char *message) { fprintf(stderr, "%s\n", message); abort(); }
 HBITMAP load_legacy_pic(char *filename);
 HANDLE LoadImage(const char *path, HPALETTE palette, int width, int height);
+HPALETTE global_cart_art_hpalette;
 
 static int entries;
 static void collect(void *context, const char *section, const char *key, const char *value)
@@ -200,6 +201,13 @@ int main(int argc, char **argv)
     palette = CreatePalette((LOGPALETTE *)&colors);
     CHECK(palette);
     bitmap = LoadImage("test.pic", palette, 0, 0);
+    CHECK(bitmap && GetObject(bitmap, sizeof(info), &info) && info.bmBitsPixel == 32);
+    pixel = info.bmBits;
+    CHECK(pixel[0] == 211 && pixel[1] == 109 && pixel[2] == 47);
+    DeleteObject(bitmap);
+    global_cart_art_hpalette = palette;
+    bitmap = load_pic("test.pic");
+    global_cart_art_hpalette = NULL;
     CHECK(bitmap && GetObject(bitmap, sizeof(info), &info) && info.bmBitsPixel == 32);
     pixel = info.bmBits;
     CHECK(pixel[0] == 211 && pixel[1] == 109 && pixel[2] == 47);
