@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
-#include "facemaker/src/facemaker_types.h"
+#include "facemaker/src/face_assets.h"
 #include "drawcardlib/src/pic.h"
 #include "shandalar_build_version.h"
 
@@ -208,24 +208,12 @@ void PumpOpeningMenuWait(void)
 }
 #endif
 
-// GLOBAL: SHANDALAR 0x005aa0c8
-EncodedImage *g_opening_menu_unused_sprite_group_d[2];
-// GLOBAL: SHANDALAR 0x005aa3f8
-EncodedImage *g_opening_menu_unused_sprite_group_a[3];
-// GLOBAL: SHANDALAR 0x005aa408
-EncodedImage *g_opening_menu_unused_sprite_group_b[2];
-// GLOBAL: SHANDALAR 0x005aa410
-EncodedImage *g_opening_menu_sprite_blob_handle[2];
 // GLOBAL: SHANDALAR 0x005aa424
 int g_opening_menu_strings_loaded;
 // GLOBAL: SHANDALAR 0x005aa430
 EncodedImage *g_opening_menu_icon_state_sprites[4];
-// GLOBAL: SHANDALAR 0x005aa440
-EncodedImage *g_opening_menu_unused_sprite_group_c[3];
 // GLOBAL: SHANDALAR 0x005a9d8c
 char **g_opening_menu_text_table;
-// GLOBAL: SHANDALAR 0x005a9d90
-EncodedImage *g_opening_menu_unused_sprite_group_e[2];
 // GLOBAL: SHANDALAR 0x00587378
 AdvMenuRect g_opening_menu_entry_rects[4] = {{0xb8, 0x121, 0x109, 0x29}, {0xb8, 0x14a, 0x109, 0x29}, {0xb8, 0x173, 0x109, 0x29}, {0xb8, 0x19c, 0x109, 0x29}};
 // GLOBAL: SHANDALAR 0x005873c8
@@ -398,106 +386,56 @@ int HandleEscControlEvent(AdvMenuControl *control, int event_type)
 // FUNCTION: SHANDALAR 0x004a04e9
 int DrawOpeningMenuEntry(int entry_index, int visual_state)
 {
-  int pressed_offset;
-  int unused_label_offset_index;
-  int icon_sprite_index;
-  int icon_y;
-  int icon_x;
-  int label_x_0;
-  int label_x_1;
-  int label_x_2;
-  int label_x_3;
-  EncodedImage **unused_button_sprite_group;
-  int text_table_index;
+  static const int label_colors[] = {0x9c, 0xbb, 0xbb, 0x40};
+  if ((unsigned)entry_index >= 4 || (unsigned)visual_state >= 4)
+    return 0;
 
-  label_x_0 = 0x9c;
-  label_x_1 = 0xbb;
-  label_x_2 = 0xbb;
-  label_x_3 = 0x40;
+  const AdvMenuRect *rect = &g_opening_menu_entry_rects[entry_index];
+  const int width = global_screen_width - rect->x;
+  // Adjacent entries share a background. Never cover the next entry's label.
+  const int height = entry_index < 3 ? rect[1].y - rect->y : rect->height;
+  const int inset = (g_opening_menu_entry_height - g_opening_menu_icon_size) / 2;
+  const int icon_x = rect->x + inset;
+  const int icon_y = rect->y + inset;
+  const int offset = visual_state == 2 ? ScaleUiCoordinate(2) / 2 : 0;
+  const int has_icon = adventure_menu_place(entry_index, visual_state, icon_x + offset,
+                                             icon_y + offset, g_opening_menu_icon_size);
+  if (adventure_menu_select_row(entry_index, visual_state))
+    return 0;
 
+  // Rasterize each label once using the existing font and shadow metrics.
   g_page0_window_bounds->page_number = 1;
-  BlitGraphicsRect(g_page2_window_bounds, g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y,
-                   global_screen_width - g_opening_menu_entry_rects[entry_index].x, ScaleUiCoordinate(0x2d), g_page1_window_bounds,
-                   g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y);
-
-  switch (entry_index)
-  {
-  case 0:
-    unused_button_sprite_group = g_opening_menu_sprite_blob_handle;
-    break;
-  case 1:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_a;
-    break;
-  case 2:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_c;
-    break;
-  case 3:
-    unused_button_sprite_group = g_opening_menu_unused_sprite_group_d;
-    break;
-  }
-
-  if (3 <= entry_index)
-  {
-    text_table_index = entry_index + 1;
-  }
-  else
-  {
-    text_table_index = entry_index;
-  }
-
-  switch (visual_state)
-  {
-  case 0:
-    unused_label_offset_index = 0;
-    icon_sprite_index = 0;
-    break;
-  case 1:
-    unused_label_offset_index = 1;
-    icon_sprite_index = 1;
-    break;
-  case 2:
-    unused_label_offset_index = 1;
-    icon_sprite_index = 2;
-    break;
-  case 3:
-    unused_label_offset_index = 2;
-    icon_sprite_index = 3;
-    break;
-  }
-
-  icon_x = g_opening_menu_entry_rects[entry_index].x + (g_opening_menu_entry_height - g_opening_menu_icon_size) / 2;
-  icon_y = g_opening_menu_entry_rects[entry_index].y + (g_opening_menu_entry_height - g_opening_menu_icon_size) / 2;
-  pressed_offset = visual_state == 2 ? ScaleUiCoordinate(2) / 2 : 0;
-  if (!adventure_menu_place(entry_index, icon_sprite_index, icon_x + pressed_offset,
-                            icon_y + pressed_offset, g_opening_menu_icon_size))
-  {
-    DrawEncodedImageResampled(g_page0_window_bounds, icon_x + pressed_offset, icon_y + pressed_offset,
+  BlitGraphicsRect(g_page2_window_bounds, rect->x, rect->y, width, height,
+                   g_page1_window_bounds, rect->x, rect->y);
+  if (!has_icon)
+    DrawEncodedImageResampled(g_page0_window_bounds, icon_x + offset, icon_y + offset,
                               g_opening_menu_icon_size, g_opening_menu_icon_size,
-                              g_opening_menu_icon_state_sprites[icon_sprite_index]);
-  }
+                              g_opening_menu_icon_state_sprites[visual_state]);
 
   g_page0_window_bounds->font_slot = 6;
-  DrawFormattedTextShadowed(g_page0_window_bounds, (&label_x_0)[icon_sprite_index], icon_x + ScaleUiCoordinate(0x24),
-                            (icon_y + g_opening_menu_icon_size / 2) - (GetFontStyleSize(6) / 2),
-                            "%s",
-                            g_opening_menu_text_table[text_table_index]);
-
+  DrawFormattedTextShadowed(g_page0_window_bounds, label_colors[visual_state],
+                            icon_x + ScaleUiCoordinate(0x24),
+                            icon_y + g_opening_menu_icon_size / 2 - GetFontStyleSize(6) / 2,
+                            "%s", g_opening_menu_text_table[entry_index == 3 ? 4 : entry_index]);
   g_page0_window_bounds->page_number = 0;
-  BlitGraphicsRect(g_page1_window_bounds, g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y,
-                   global_screen_width - g_opening_menu_entry_rects[entry_index].x, ScaleUiCoordinate(0x2d), g_page0_window_bounds,
-                   g_opening_menu_entry_rects[entry_index].x, g_opening_menu_entry_rects[entry_index].y);
-  adventure_menu_invalidate();
-  (void)unused_button_sprite_group;
+
+  if (!adventure_menu_cache_row(entry_index, visual_state, g_graphics_pages[1],
+                                rect->x, rect->y, width, height))
+  {
+    BlitGraphicsRect(g_page1_window_bounds, rect->x, rect->y, width, height,
+                     g_page0_window_bounds, rect->x, rect->y);
+    adventure_menu_invalidate();
+  }
   return 0;
 }
 
 // FUNCTION: SHANDALAR 0x004a0834
 int RunOpeningMenu(void)
 {
-  int sprite_entry_index;
-  int sprite_group_index;
-  int copied_entry_count;
-  EncodedImage *sprite_entry_pointers[100];
+  enum { FIRST_ICON = 14, ICON_COUNT = 4 };
+  EncodedImage *sprites[FIRST_ICON + ICON_COUNT];
+  unsigned char *sprite_blob;
+  size_t blob_size;
   int menu_context;
   char save_name[] = "MAGIC3.SVE";
   int loop_index;
@@ -548,52 +486,11 @@ loop:
 
   g_opening_menu_entry_enabled[1] = loop_index != 0xe;
 
-  sprite_entry_index = 0;
-  ReadSpriteEntryPointers(sprite_entry_pointers, "begin.spr");
-
-  copied_entry_count = 0;
-  for (sprite_group_index = 0; sprite_group_index < 2;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_sprite_blob_handle[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 3;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_unused_sprite_group_a[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 3;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_unused_sprite_group_c[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 2;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_unused_sprite_group_b[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 2;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_unused_sprite_group_d[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 2;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_unused_sprite_group_e[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
-  for (sprite_group_index = 0; sprite_group_index < 4;
-       copied_entry_count = copied_entry_count + 1, sprite_group_index = sprite_group_index + 1)
-  {
-    g_opening_menu_icon_state_sprites[sprite_group_index] = sprite_entry_pointers[sprite_entry_index];
-    sprite_entry_index = sprite_entry_index + 1;
-  }
+  // begin.spr starts with fourteen legacy button frames, then the four icons.
+  int count = facemaker_sprite_blob_load_entries("begin.spr", &sprite_blob, &blob_size,
+                                                  sprites, FIRST_ICON + ICON_COUNT);
+  for (int i = 0; i < ICON_COUNT; ++i)
+    g_opening_menu_icon_state_sprites[i] = FIRST_ICON + i < count ? sprites[FIRST_ICON + i] : NULL;
 
   if (g_opening_menu_controls[0].x == g_opening_menu_controls[0].base_x)
   {
@@ -641,7 +538,8 @@ loop:
   EndMenuContext();
   ResetMenuContext(menu_context);
   adventure_menu_clear();
-  FreeSpriteBlob((void *)g_opening_menu_sprite_blob_handle[0]);
+  memset(g_opening_menu_icon_state_sprites, 0, sizeof(g_opening_menu_icon_state_sprites));
+  FreeSpriteBlob(sprite_blob);
   g_page0_window_bounds->font_slot = 1;
 
   if (g_menu_selection_value == 4)

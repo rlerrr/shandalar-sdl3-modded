@@ -3,13 +3,16 @@
 #include "facemaker/src/facemaker_types.h"
 
 typedef struct SDL_Renderer SDL_Renderer;
-typedef struct SDL_Texture SDL_Texture;
+struct DIBSurface;
 
 void adventure_renderer_set(SDL_Renderer *renderer);
 void adventure_menu_load(EncodedImage *const sprites[4],
                          const uint32_t palette[256]);
 void adventure_menu_clear(void);
 int adventure_menu_place(int entry, int state, int x, int y, int size);
+int adventure_menu_select_row(int entry, int state);
+int adventure_menu_cache_row(int entry, int state, const struct DIBSurface *page,
+                             int x, int y, int width, int height);
 // Only the opening menu retains the software layer across presentations.
 void adventure_menu_invalidate(void);
 int adventure_menu_frame_cached(void);

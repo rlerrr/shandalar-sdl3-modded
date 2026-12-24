@@ -1,5 +1,6 @@
 #include <SDL3/SDL.h>
 #include "adventure_renderer.h"
+#include "drawcardlib/src/pic.h"
 #include <stddef.h>
 #include <stdio.h>
 
@@ -59,8 +60,43 @@ int main(int argc, char **argv)
   adventure_menu_render();
   CHECK(SDL_FlushRenderer(renderer));
   CHECK(((uint32_t *)surface->pixels)[2 * surface->pitch / 4 + 1] == palette[1]);
+  // Use a padded page and a nonzero origin. The icon draws over the row.
+  uint8_t indices[5][8] = {0};
+  DIBSurface page = {0};
+  page.width = 6;
+  page.height = 5;
+  page.rowPadding = 2;
+  page.bitsPerPixel = 8;
+  page.pBits = indices;
+  indices[2][1] = 2;
+  indices[3][3] = 1;
+  adventure_menu_frame_uploaded();
+  CHECK(!adventure_menu_cache_row(0, 0, &page, 1, 2, 6, 2));
+  CHECK(adventure_menu_cache_row(0, 0, &page, 1, 2, 5, 2));
+  indices[3][3] = 2;
+  CHECK(adventure_menu_cache_row(0, 1, &page, 1, 2, 5, 2));
+  CHECK(adventure_menu_frame_cached());
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  int stride = surface->pitch / 4;
+  uint32_t *pixels = (uint32_t *)surface->pixels;
+  CHECK(pixels[2 * stride + 1] == palette[1]);
+  CHECK(pixels[3 * stride + 3] == palette[2]);
+  CHECK(pixels[3 * stride + 4] == palette[0]);
+  CHECK(adventure_menu_select_row(0, 0));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[3 * stride + 3] == palette[1]);
+  CHECK(!adventure_menu_select_row(0, 3));
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(pixels[3 * stride + 3] == 0xff0000ff);
+  CHECK(adventure_menu_frame_cached());
+
   sprite->total_size--;
   adventure_menu_load(states, palette);
+  CHECK(!adventure_menu_select_row(0, 0));
   CHECK(!adventure_menu_place(0, 0, 0, 0, 4));
 
   // Optional smoke test with a local installation's begin.spr.
