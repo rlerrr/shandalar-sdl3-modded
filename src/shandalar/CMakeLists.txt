@@ -60,6 +60,7 @@ add_library(shandalar_duel_engine STATIC
   src/opt57_shandalar_only.c
   src/opt57_shandalar_ui_fx.c
   src/openingMenu.c
+  src/adventure_renderer.c
   src/adventureWorldUi.c
   src/world_lair_monster_slots.c
   src/world_lair_monster_encounter.c
@@ -453,6 +454,11 @@ if(SHANDALAR_BUILD_TESTS AND WIN32)
 endif()
 
 if(SHANDALAR_BUILD_TESTS AND NOT EMSCRIPTEN)
+  add_executable(adventure_renderer_test tests/adventure_renderer_test.c src/adventure_renderer.c)
+  target_include_directories(adventure_renderer_test PRIVATE src "${SHANDALAR_SRC_ROOT}")
+  target_link_libraries(adventure_renderer_test PRIVATE SDL3::SDL3)
+  add_test(NAME adventure_renderer_test COMMAND adventure_renderer_test)
+
   add_executable(adventure_imgui_test tests/adventure_imgui_test.cpp src/adventure_imgui.cpp)
   target_include_directories(adventure_imgui_test PRIVATE src)
   target_link_libraries(adventure_imgui_test PRIVATE legacy_imgui)

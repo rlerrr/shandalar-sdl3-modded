@@ -2707,10 +2707,22 @@ const char *shandalar_default_font_root(void)
   return g_font_root;
 }
 
+BOOL shandalar_dc_copy_palette_argb(HDC dc, uint32_t colors[256])
+{
+  const PALETTEENTRY *entries = effective_bitmap_colors(dc);
+  if (!entries)
+    return FALSE;
+  for (int i = 0; i < 256; ++i) {
+    const PALETTEENTRY *entry = &entries[i];
+    colors[i] = 0xff000000u | ((uint32_t)entry->peRed << 16) |
+                ((uint32_t)entry->peGreen << 8) | entry->peBlue;
+  }
+  return TRUE;
+}
+
 BOOL shandalar_dc_copy_rgba(HDC dc, uint32_t *pixels, int pitch_bytes)
 {
   HBITMAP bitmap;
-  const PALETTEENTRY *entries;
   uint32_t rgba_palette[256];
   int x, y, height, width;
   if (!dc || !dc->bitmap || !pixels || pitch_bytes < dc->bitmap->width * 4)
@@ -2730,14 +2742,9 @@ BOOL shandalar_dc_copy_rgba(HDC dc, uint32_t *pixels, int pitch_bytes)
         dst[x] = 0xff000000u | ((uint32_t)p[2] << 16) | ((uint32_t)p[1] << 8) | p[0];
       }
     }
-  } else if ((entries = effective_bitmap_colors(dc)) != NULL) {
+  } else if (shandalar_dc_copy_palette_argb(dc, rgba_palette)) {
     unsigned char *base = bitmap->pixels;
     int src_pitch = bitmap->pitch, top_down = bitmap->top_down;
-    for (x = 0; x < 256; ++x) {
-      const PALETTEENTRY *entry = &entries[x];
-      rgba_palette[x] = 0xff000000u | ((uint32_t)entry->peRed << 16) |
-                        ((uint32_t)entry->peGreen << 8) | entry->peBlue;
-    }
     for (y = 0; y < height; ++y) {
       int row = top_down ? y : height - 1 - y;
       unsigned char *src = base + row * src_pitch;

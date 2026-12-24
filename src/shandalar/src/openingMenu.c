@@ -4,6 +4,7 @@
 
 #include "defs.h"
 #include "shandalar.h"
+#include "adventure_renderer.h"
 #include "shandalar_internal.h"
 #include "shandalar/save/save.h"
 #include <stdlib.h>
@@ -397,8 +398,7 @@ int HandleEscControlEvent(AdvMenuControl *control, int event_type)
 // FUNCTION: SHANDALAR 0x004a04e9
 int DrawOpeningMenuEntry(int entry_index, int visual_state)
 {
-  int pressed_offset_y;
-  int pressed_offset_x;
+  int pressed_offset;
   int unused_label_offset_index;
   int icon_sprite_index;
   int icon_y;
@@ -467,17 +467,12 @@ int DrawOpeningMenuEntry(int entry_index, int visual_state)
 
   icon_x = g_opening_menu_entry_rects[entry_index].x + (g_opening_menu_entry_height - g_opening_menu_icon_size) / 2;
   icon_y = g_opening_menu_entry_rects[entry_index].y + (g_opening_menu_entry_height - g_opening_menu_icon_size) / 2;
-  pressed_offset_x = ScaleUiCoordinate(2) / 2;
-  pressed_offset_y = ScaleUiCoordinate(2) / 2;
-  if (visual_state == 2)
+  pressed_offset = visual_state == 2 ? ScaleUiCoordinate(2) / 2 : 0;
+  if (!adventure_menu_place(entry_index, icon_sprite_index, icon_x + pressed_offset,
+                            icon_y + pressed_offset, g_opening_menu_icon_size))
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, (int)(*(volatile int *)&pressed_offset_x) + icon_x,
-                              icon_y + pressed_offset_y, g_opening_menu_icon_size, g_opening_menu_icon_size,
-                              g_opening_menu_icon_state_sprites[icon_sprite_index]);
-  }
-  else
-  {
-    DrawEncodedImageResampled(g_page0_window_bounds, icon_x, icon_y, g_opening_menu_icon_size, g_opening_menu_icon_size,
+    DrawEncodedImageResampled(g_page0_window_bounds, icon_x + pressed_offset, icon_y + pressed_offset,
+                              g_opening_menu_icon_size, g_opening_menu_icon_size,
                               g_opening_menu_icon_state_sprites[icon_sprite_index]);
   }
 
@@ -621,6 +616,11 @@ loop:
     g_opening_menu_icon_label_spacing = ScaleUiCoordinate(g_opening_menu_icon_label_spacing);
   }
 
+  // The opening palette is stable between the completed fade and menu exit.
+  uint32_t palette[256];
+  if (shandalar_dc_copy_palette_argb(global_main_hdc, palette))
+    adventure_menu_load(g_opening_menu_icon_state_sprites, palette);
+
   menu_context = BeginMenuContext();
   ResetMenuContext(menu_context);
   AddMenuControlsToContext(g_opening_menu_controls, 4, menu_context);
@@ -642,6 +642,7 @@ loop:
 
   EndMenuContext();
   ResetMenuContext(menu_context);
+  adventure_menu_clear();
   FreeSpriteBlob((void *)g_opening_menu_sprite_blob_handle[0]);
   g_page0_window_bounds->font_slot = 1;
 

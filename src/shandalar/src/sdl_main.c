@@ -17,6 +17,7 @@
 #include "statwin/statwin.h"
 #include "shandalar_internal.h"
 #include "adventure_imgui.h"
+#include "adventure_renderer.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -416,6 +417,7 @@ static void present_frame(void)
   SDL_SetRenderDrawColor(g_renderer, 0, 0, 0, 255);
   SDL_RenderClear(g_renderer);
   SDL_RenderTexture(g_renderer, g_texture, NULL, NULL);
+  adventure_menu_render();
   if (g_dialog_draw)
   {
     shandalar_win32_imgui_begin_logical_frame(global_screen_width, global_screen_height);
@@ -802,6 +804,7 @@ int main(int argc, char **argv)
                                    SDL_LOGICAL_PRESENTATION_LETTERBOX);
   if (!ensure_framebuffer(global_screen_width, global_screen_height))
     return 1;
+  adventure_renderer_set(g_renderer);
   statwin_set_renderer(g_renderer);
   SDL_StartTextInput(g_window);
   shandalar_win32_set_pump_proc(pump_shandalar_win32_ui);
@@ -814,6 +817,7 @@ int main(int argc, char **argv)
   SDL_free(g_rgba);
   SDL_DestroyTexture(g_texture);
   statwin_set_renderer(NULL);
+  adventure_renderer_set(NULL);
   SDL_DestroyRenderer(g_renderer);
   SDL_DestroyWindow(g_window);
   shandalar_runtime_shutdown();
