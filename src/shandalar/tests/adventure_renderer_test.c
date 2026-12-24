@@ -1,0 +1,81 @@
+#include <SDL3/SDL.h>
+#include "adventure_renderer.h"
+#include <stddef.h>
+#include <stdio.h>
+
+#define CHECK(expr) do { if (!(expr)) { fprintf(stderr, "%d: %s (%s)\n", __LINE__, #expr, SDL_GetError()); return 1; } } while (0)
+
+int main(int argc, char **argv)
+{
+  SDL_Surface *surface = SDL_CreateSurface(10, 10, SDL_PIXELFORMAT_ARGB8888);
+  CHECK(surface);
+  SDL_Renderer *renderer = SDL_CreateSoftwareRenderer(surface);
+  CHECK(renderer);
+  adventure_renderer_set(renderer);
+  uint32_t palette[256] = {0xffffffff, 0xffff0000, 0xff00ff00};
+  union { EncodedImage header; unsigned char bytes[64]; } data = {0};
+  EncodedImage *sprite = &data.header;
+  unsigned char rows[] = {0xff, 1, 2, 1, 0, 0, 0xfe, 2, 0, 2};
+  sprite->total_size = offsetof(EncodedImage, spans) + sizeof(rows);
+  sprite->width = sprite->height = 4;
+  sprite->first_row = 1;
+  sprite->row_count = 3;
+  SDL_memcpy(data.bytes + offsetof(EncodedImage, spans), rows, sizeof(rows));
+  EncodedImage *states[4] = {sprite};
+  adventure_menu_load(states, palette);
+  CHECK(adventure_menu_place(0, 0, 1, 1, 8));
+  CHECK(SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255));
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  for (int y = 0; y < 10; ++y)
+  {
+    uint32_t *line = (uint32_t *)((unsigned char *)surface->pixels + y * surface->pitch);
+    for (int x = 0; x < 10; ++x)
+    {
+      uint32_t expected = 0xff0000ff;
+      if (x >= 3 && x < 5 && y >= 5 && y < 9)
+        expected = y < 7 ? palette[1] : palette[2];
+      CHECK(line[x] == expected);
+    }
+  }
+  CHECK(!adventure_menu_place(0, 1, 1, 1, 8));
+  CHECK(SDL_RenderClear(renderer));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(((uint32_t *)surface->pixels)[5 * surface->pitch / 4 + 3] == 0xff0000ff);
+  palette[1] = 0xff112233;
+  adventure_menu_load(states, palette);
+  CHECK(adventure_menu_place(0, 0, 0, 0, 4));
+  adventure_menu_render();
+  CHECK(SDL_FlushRenderer(renderer));
+  CHECK(((uint32_t *)surface->pixels)[2 * surface->pitch / 4 + 1] == palette[1]);
+  sprite->total_size--;
+  adventure_menu_load(states, palette);
+  CHECK(!adventure_menu_place(0, 0, 0, 0, 4));
+
+  // Optional smoke test with a local installation's begin.spr.
+  if (argc == 2)
+  {
+    size_t size, offset = 0;
+    unsigned char *blob = SDL_LoadFile(argv[1], &size);
+    CHECK(blob);
+    for (int i = 0; i < 18; ++i)
+    {
+      CHECK(size - offset >= sizeof(EncodedImage));
+      sprite = (EncodedImage *)(blob + offset);
+      CHECK(sprite->total_size > 0 && (size_t)sprite->total_size <= size - offset);
+      if (i >= 14)
+        states[i - 14] = sprite;
+      offset += sprite->total_size;
+    }
+    adventure_menu_load(states, palette);
+    for (int i = 0; i < 4; ++i)
+      CHECK(adventure_menu_place(i, i, 0, 0, 8));
+    SDL_free(blob);
+  }
+  adventure_renderer_set(NULL);
+  SDL_DestroyRenderer(renderer);
+  SDL_DestroySurface(surface);
+  return 0;
+}
