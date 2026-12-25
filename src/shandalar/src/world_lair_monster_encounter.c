@@ -59,7 +59,6 @@ ShandalarEntryType PickRandomCreatureTypeForWizardTier(int wizard_color, int cre
 int PickWisemanCastleDungeonSlotForHint(void);
 void RemoveCardFromDeckById(unsigned int card_id);
 int RunCardBrowser(char *title, int color_mask, unsigned int type_mask, int reset_filters, int show_done_button);
-unsigned int BlitRectByRandomTileOrderInPlace(HDC dst_dc, int dst_x, int dst_y, int width, int height, int tile_w, int tile_h, HDC src_dc);
 void DestroyCachedCardArt(void);
 void DrawCreaturePortrait(int creature_type, int x, int y, int tinted, int mode);
 void DrawFormattedTextNoShadowCentered(FacemakerWindowBounds *dst, int text_color, int x, int y, char *format, ...);
@@ -128,8 +127,6 @@ void *__cdecl LoadDialogBoxFrameSprites(char *sprite_path, int normal_text_color
 // FUNCTION: SHANDALAR 0x004ed7c8
 int ShowLairBackdropTransition(char *pcx_path)
 {
-  DIBSurface *screen_page;
-  DIBSurface *work_page;
   int src_y;
   int src_x;
   int copy_h;
@@ -139,14 +136,11 @@ int ShowLairBackdropTransition(char *pcx_path)
   src_y = ScaleUiCoordinate(0x30);
   copy_w = ScaleUiCoordinate(0x200);
   copy_h = ScaleUiCoordinate(0x118);
-  work_page = g_graphics_pages[g_page1_window_bounds->page_number];
-  screen_page = g_graphics_pages[g_page0_window_bounds->page_number];
   LoadPcxResource(1, 0, global_screen_height + -0x118, pcx_path, (void *)0x0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x118, 0x200, 0x118, g_page1_window_bounds, src_x,
                           src_y, copy_w, copy_h);
   DrawVisitScreenOverlays(g_page1_window_bounds);
-  BlitRectByRandomTileOrderInPlace(screen_page->hTempDC, src_x, src_y, copy_w, copy_h, 5, 5,
-                                   work_page->hTempDC);
+  RevealAdventureRect(src_x, src_y, copy_w, copy_h, src_x, src_y, 5, 5);
   DelayUiTicks(0x2d);
   return 0;
 }

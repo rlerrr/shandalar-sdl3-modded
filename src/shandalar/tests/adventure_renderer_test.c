@@ -223,6 +223,50 @@ int main(int argc, char **argv)
   SDL_DestroySurface(saved);
   CHECK(adventure_canvas_end());
   CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x654321);
+
+  // Reveal a padded, offset source one tile at a time. The right and bottom
+  // tiles are partial, and the screen clip cuts off the leftmost column.
+  AdventureReveal reveal;
+  SDL_Rect region = {1, 1, 5, 4};
+  SDL_memset(terrain, 1, sizeof(terrain));
+  terrain[4][5] = 2;
+  SDL_memset(frame, 0, sizeof(frame));
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(!adventure_reveal_begin(&reveal, &world, region, 0, 1, 0, 3, 42));
+  CHECK(!adventure_reveal_begin(&reveal, &world, (SDL_Rect){1, 1, 6, 4}, 0, 1, 2, 3, 42));
+  CHECK(adventure_reveal_begin(&reveal, &world, region, 0, 1, 2, 3, 42));
+  CHECK(adventure_canvas_end());
+  CHECK(reveal.count == 6);
+  SDL_memset(terrain, 0, sizeof(terrain));
+  int previous = 0;
+  for (unsigned step = 1; step <= reveal.count; ++step)
+  {
+    CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+    CHECK(adventure_reveal_draw_to(&reveal, step));
+    CHECK(adventure_canvas_end());
+    int visible = 0;
+    for (int y = 0; y < 6; ++y)
+      for (int x = 0; x < 10; ++x)
+        if (frame[y][x])
+        {
+          CHECK(x >= 1 && x <= 4 && y >= 1 && y <= 4);
+          CHECK((frame[y][x] & 0xffffff) == (x == 4 && y == 4 ? 0x00ff00 : 0x112233));
+          ++visible;
+        }
+    CHECK(visible > previous);
+    previous = visible;
+  }
+  CHECK(previous == 16);
+  SDL_DestroySurface(reveal.image);
+
+  // A one-pixel reveal still honors both origins and stops at the last tile.
+  terrain[1][2] = 2;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_reveal_begin(&reveal, &world, (SDL_Rect){2, 1, 1, 1}, 6, 5, 1, 1, 0));
+  CHECK(adventure_reveal_draw_to(&reveal, 10));
+  CHECK(adventure_canvas_end());
+  CHECK(reveal.drawn == 1 && (frame[5][6] & 0xffffff) == 0x00ff00 && frame[0][0] == 0);
+  SDL_DestroySurface(reveal.image);
   adventure_world_reset();
 
   sprite->total_size--;

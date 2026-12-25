@@ -132,8 +132,6 @@ void CopyUiScaledGraphicsRect(FacemakerWindowBounds *src_page, int src_x_320, in
                               int height_240, FacemakerWindowBounds *dst_page, int dst_x_320, int dst_y_240);
 void FillUiScaledGraphicsRect(FacemakerWindowBounds *window_bounds, int x_320, int y_240, int width_320,
                               int height_240, int color_index);
-unsigned int BlitRectByRandomTileOrderInPlace(HDC dst, int dst_x, int dst_y, int width, int height, int tile_w,
-                                              int tile_h, HDC src);
 
 // GLOBAL: SHANDALAR 0x00583a28
 int g_dungeon_move_direction = 4;
@@ -1528,17 +1526,7 @@ void SetDungeonPassageHighlight(int direction, int enable)
 // FUNCTION: SHANDALAR 0x004ed8d3
 undefined4 TransitionPcxToScreenRandomTiles8(char *path)
 {
-  DIBSurface *work_page;
-  DIBSurface *screen_page;
-
-  work_page = g_graphics_pages[g_page1_window_bounds->page_number];
-  screen_page = g_graphics_pages[g_page0_window_bounds->page_number];
-  LoadPcxResource(1, 0, global_screen_height + -0x1e0, path, (void *)0);
-  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
-                          0, global_screen_width, global_screen_height);
-  BlitRectByRandomTileOrderInPlace(screen_page->hTempDC, 0, 0, global_screen_width, global_screen_height, 8, 8,
-                                   work_page->hTempDC);
-  return 0;
+  return TransitionPcxToScreenRandomTiles(path, 8, 8);
 }
 
 // FUNCTION: SHANDALAR 0x00446922
@@ -1801,16 +1789,10 @@ void InitDungeonScratchPage(void)
 // FUNCTION: SHANDALAR 0x004ed98c
 undefined4 TransitionPcxToScreenRandomTiles(char *path, int x_scale, int y_scale)
 {
-  DIBSurface *work_page;
-  DIBSurface *screen_page;
-
-  work_page = g_graphics_pages[g_page1_window_bounds->page_number];
-  screen_page = g_graphics_pages[g_page0_window_bounds->page_number];
   LoadPcxResource(1, 0, global_screen_height + -0x1e0, path, (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
                           0, global_screen_width, global_screen_height);
-  BlitRectByRandomTileOrderInPlace(screen_page->hTempDC, 0, 0, global_screen_width, global_screen_height, x_scale,
-                                   y_scale, work_page->hTempDC);
+  RevealAdventureRect(0, 0, global_screen_width, global_screen_height, 0, 0, x_scale, y_scale);
   return 0;
 }
 
