@@ -1144,7 +1144,7 @@ void EnterCastleDungeon(int dungeon_index)
 // FUNCTION: SHANDALAR 0x00446a57
 void FreeDungeonScratchPage(void)
 {
-  BlitGraphicsRect(g_dungeon_scratch_page9, 0, 0, global_screen_width, 0x80, g_page2_window_bounds, 0, 0);
+  BlitAdventureRect(g_dungeon_scratch_page9, 0, 0, global_screen_width, 0x80, g_page2_window_bounds, 0, 0);
   FreeGraphicsPage(9);
 }
 
@@ -1152,7 +1152,7 @@ void FreeDungeonScratchPage(void)
 void CopyUiScaledGraphicsRect(FacemakerWindowBounds *src_page, int src_x_320, int src_y_240, int width_320,
                               int height_240, FacemakerWindowBounds *dst_page, int dst_x_320, int dst_y_240)
 {
-  CopyGraphicsRect(src_page, (global_screen_width * src_x_320) / 0x140,
+  BlitAdventureRect(src_page, (global_screen_width * src_x_320) / 0x140,
                    (global_screen_height * src_y_240) / 0xf0,
                    (width_320 * global_screen_width) / 0x140,
                    (height_240 * global_screen_height) / 0xf0,
@@ -1164,7 +1164,7 @@ void CopyUiScaledGraphicsRect(FacemakerWindowBounds *src_page, int src_x_320, in
 void FillUiScaledGraphicsRect(FacemakerWindowBounds *window_bounds, int x_320, int y_240, int width_320,
                               int height_240, int color_index)
 {
-  FillGraphicsRect(window_bounds, (x_320 * global_screen_width) / 0x140,
+  FillAdventureRect(window_bounds, (x_320 * global_screen_width) / 0x140,
                    (y_240 * global_screen_height) / 0xf0,
                    (width_320 * global_screen_width) / 0x140,
                    (height_240 * global_screen_height) / 0xf0, color_index);
@@ -1243,7 +1243,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
             work = 0;
             for (direction = 1; direction <= 8; direction += 2)
             {
-              if ((DUNGEON_GRID_CELL(cell_x + g_neighbor_dx[direction],
+              if ((GetDungeonGridCellOrZero(cell_x + g_neighbor_dx[direction],
                                      cell_y + g_neighbor_dy[direction]) &
                    0x100) != 0)
               {
@@ -1252,7 +1252,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
             }
             if (work > 1)
             {
-              DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+              DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                        g_dungeon_sprite_entries[0x14], 0x40, 0x40);
             }
           }
@@ -1262,11 +1262,11 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
       if (DUNGEON_GRID_CELL(cell_x, cell_y) != 0)
       {
         work = 0;
-        if (DUNGEON_GRID_CELL(cell_x + 1, cell_y) == 0)
+        if (GetDungeonGridCellOrZero(cell_x + 1, cell_y) == 0)
         {
           work |= 1;
         }
-        if (DUNGEON_GRID_CELL(cell_x, cell_y - 1) == 0)
+        if (GetDungeonGridCellOrZero(cell_x, cell_y - 1) == 0)
         {
           work |= 2;
         }
@@ -1284,15 +1284,15 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
           work += 0x1c;
           break;
         }
-        DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+        DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                  g_dungeon_sprite_entries[work], 0x40, 0x40);
 
         work = 0;
-        if (DUNGEON_GRID_CELL(cell_x, cell_y + 1) == 0)
+        if (GetDungeonGridCellOrZero(cell_x, cell_y + 1) == 0)
         {
           work |= 1;
         }
-        if (DUNGEON_GRID_CELL(cell_x - 1, cell_y) == 0)
+        if (GetDungeonGridCellOrZero(cell_x - 1, cell_y) == 0)
         {
           work |= 2;
         }
@@ -1304,7 +1304,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
         {
           work += 4;
         }
-        DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+        DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                  g_dungeon_sprite_entries[work + 0xc], 0x40, 0x40);
       }
 
@@ -1315,11 +1315,11 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
         switch (work)
         {
         case 1:
-          DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+          DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                    g_dungeon_sprite_entries[10], 0x40, 0x40);
           break;
         case 2:
-          DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+          DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                    g_dungeon_sprite_entries[9], 0x40, 0x40);
           break;
         case 3:
@@ -1339,11 +1339,11 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
           FillUiScaledGraphicsRect(g_page0_window_bounds, screen_x + 2, screen_y + 2, 0xc, 0xc, 0xbe);
           break;
         case 7:
-          DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+          DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                    g_dungeon_sprite_entries[8], 0x40, 0x40);
           break;
         case 0xf:
-          DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
+          DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 0x20, screen_y - 0x30,
                                    g_dungeon_sprite_entries[0x31], 0x40, 0x40);
           break;
         }
@@ -1355,7 +1355,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
           draw_direction = 5;
           for (monster_direction = 1; monster_direction <= 8; monster_direction += 2)
           {
-            direction = DUNGEON_CELL_DISTANCE(cell_x + g_neighbor_dx[monster_direction],
+            direction = GetDungeonCellDistanceOrZero(cell_x + g_neighbor_dx[monster_direction],
                                               cell_y + g_neighbor_dy[monster_direction]);
             if ((direction != 0) && (direction < DUNGEON_CELL_DISTANCE(cell_x, cell_y)))
             {
@@ -1406,7 +1406,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   g_page0_window_bounds->page_number = 0;
   if (initial_draw == 0)
   {
-    CopyGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
   }
   else
   {
@@ -1795,7 +1795,7 @@ void InitDungeonScratchPage(void)
 {
   SetGraphicsPage(9, CreateGraphicsPage(9, global_screen_width, 0x81, 8));
   g_dungeon_scratch_page9->font_slot = 1;
-  BlitGraphicsRect(g_page2_window_bounds, 0, 0, global_screen_width, 0x80, g_dungeon_scratch_page9, 0, 0);
+  BlitAdventureRect(g_page2_window_bounds, 0, 0, global_screen_width, 0x80, g_dungeon_scratch_page9, 0, 0);
 }
 
 // FUNCTION: SHANDALAR 0x004ed98c
