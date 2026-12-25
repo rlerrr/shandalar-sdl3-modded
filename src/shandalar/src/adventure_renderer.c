@@ -203,6 +203,83 @@ int adventure_world_copy(const DIBSurface *src, SDL_Rect area, const DIBSurface 
   return SDL_BlitSurface(from, &area, to, &at);
 }
 
+// Cache scaled dungeon tiles as well as native-size world and dialog sprites.
+// Scaled indexed sprites always skip zero, including in raw runs.
+static SDL_Surface *indexed_sprite(const EncodedImage *sprite, int opaque, int width, int height)
+{
+  if (!sprite || sprite->total_size < (int)offsetof(EncodedImage, spans))
+    return NULL;
+  uintptr_t address = (uintptr_t)sprite;
+  int set = ((address >> 3) ^ (address >> 11) ^ opaque) % WORLD_CACHE_SETS;
+  // Banks can reload at the same address. Check the contents and allow
+  // several sprites per set so common terrain tiles don't evict each other.
+  WorldSprite *entry = NULL;
+  for (int i = 0; i < WORLD_CACHE_WAYS; ++i)
+  {
+    WorldSprite *candidate = &world_cache[set].entries[i];
+    const EncodedImage *copy = candidate->copy;
+    if (copy && candidate->surface->w == width && candidate->surface->h == height &&
+        candidate->opaque_raw == opaque && copy->total_size == sprite->total_size &&
+        !SDL_memcmp(copy, sprite, sprite->total_size))
+    {
+      entry = candidate;
+      break;
+    }
+  }
+  if (!entry)
+  {
+    SDL_Surface *surface = decode_sprite(sprite, NULL, opaque);
+    if (!surface)
+      return NULL;
+    if (width != surface->w || height != surface->h)
+    {
+      SDL_Surface *scaled = SDL_CreateSurface(width, height, SDL_PIXELFORMAT_INDEX8);
+      int ok = scaled && SDL_StretchSurface(surface, NULL, scaled, NULL, SDL_SCALEMODE_NEAREST) &&
+               SDL_SetSurfaceColorKey(scaled, true, 0);
+      SDL_DestroySurface(surface);
+      if (!ok)
+      {
+        SDL_DestroySurface(scaled);
+        return NULL;
+      }
+      surface = scaled;
+    }
+    EncodedImage *next = SDL_malloc(sprite->total_size);
+    if (!next)
+    {
+      SDL_DestroySurface(surface);
+      return NULL;
+    }
+    SDL_memcpy(next, sprite, sprite->total_size);
+    entry = &world_cache[set].entries[world_cache[set].next++ % WORLD_CACHE_WAYS];
+    SDL_free(entry->copy);
+    SDL_DestroySurface(entry->surface);
+    entry->copy = next;
+    entry->surface = surface;
+    entry->opaque_raw = opaque;
+  }
+  return entry->surface;
+}
+
+int adventure_page_fill(const DIBSurface *page, SDL_Rect area, unsigned color)
+{
+  SDL_Surface *dst = world_page(page, 1);
+  if (!dst || color > 255)
+    return 0;
+  SDL_SetSurfaceClipRect(dst, NULL);
+  return SDL_FillSurfaceRect(dst, &area, color);
+}
+
+int adventure_page_tile(const DIBSurface *page, SDL_Rect area, const EncodedImage *sprite)
+{
+  SDL_Surface *dst = world_page(page, 1);
+  if (!dst || !sprite)
+    return 0;
+  SDL_Surface *tile = indexed_sprite(sprite, 1, sprite->width, sprite->height);
+  SDL_SetSurfaceClipRect(dst, NULL);
+  return tile && SDL_BlitSurfaceTiled(tile, NULL, dst, &area);
+}
+
 int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, const EncodedImage *sprite)
 {
   if (!sprite || sprite->total_size < (int)offsetof(EncodedImage, spans))
@@ -216,42 +293,8 @@ int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, 
     return 0;
   // The old clipped path skips zero even in raw runs.
   int opaque = SDL_RectsEqual(&visible, &at);
-  uintptr_t address = (uintptr_t)sprite;
-  int set = ((address >> 3) ^ (address >> 11) ^ opaque) % WORLD_CACHE_SETS;
-  // Banks can reload at the same address. Check the contents and allow
-  // several sprites per set so common terrain tiles don't evict each other.
-  WorldSprite *entry = NULL;
-  for (int i = 0; i < WORLD_CACHE_WAYS; ++i)
-  {
-    WorldSprite *candidate = &world_cache[set].entries[i];
-    const EncodedImage *copy = candidate->copy;
-    if (copy && candidate->opaque_raw == opaque && copy->total_size == sprite->total_size &&
-        !SDL_memcmp(copy, sprite, sprite->total_size))
-    {
-      entry = candidate;
-      break;
-    }
-  }
-  if (!entry)
-  {
-    SDL_Surface *surface = decode_sprite(sprite, NULL, opaque);
-    if (!surface)
-      return 0;
-    EncodedImage *next = SDL_malloc(sprite->total_size);
-    if (!next)
-    {
-      SDL_DestroySurface(surface);
-      return 0;
-    }
-    SDL_memcpy(next, sprite, sprite->total_size);
-    entry = &world_cache[set].entries[world_cache[set].next++ % WORLD_CACHE_WAYS];
-    SDL_free(entry->copy);
-    SDL_DestroySurface(entry->surface);
-    entry->copy = next;
-    entry->surface = surface;
-    entry->opaque_raw = opaque;
-  }
-  return !SDL_SetSurfaceClipRect(dst, &clip) || SDL_BlitSurface(entry->surface, NULL, dst, &at);
+  SDL_Surface *image = indexed_sprite(sprite, opaque, at.w, at.h);
+  return image && (!SDL_SetSurfaceClipRect(dst, &clip) || SDL_BlitSurface(image, NULL, dst, &at));
 }
 
 int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
@@ -262,16 +305,8 @@ int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
     return 0;
   if (!SDL_SetSurfaceClipRect(dst, &clip))
     return 1;
-  // The indexed resampler treats zero as transparent even in raw spans.
-  SDL_Surface *image = decode_sprite(sprite, NULL, 0);
-  if (!image)
-    return 0;
-  SDL_Surface *scaled = SDL_CreateSurface(target.w, target.h, SDL_PIXELFORMAT_INDEX8);
-  int ok = scaled && SDL_StretchSurface(image, NULL, scaled, NULL, SDL_SCALEMODE_NEAREST) &&
-           SDL_SetSurfaceColorKey(scaled, true, 0) && SDL_BlitSurface(scaled, NULL, dst, &target);
-  SDL_DestroySurface(scaled);
-  SDL_DestroySurface(image);
-  return ok;
+  SDL_Surface *image = indexed_sprite(sprite, 0, target.w, target.h);
+  return image && SDL_BlitSurface(image, NULL, dst, &target);
 }
 
 void adventure_menu_load(EncodedImage *const sprites[4],

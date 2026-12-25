@@ -170,6 +170,18 @@ int main(int argc, char **argv)
   CHECK(adventure_page_sprite_scaled(&world, (SDL_Rect){0, 0, 3, 5}, (SDL_Rect){0, -3, 8, 8}, sprite));
   CHECK(terrain[1][2] == 1 && terrain[1][3] == 9);
   CHECK(terrain[3][0] == 9 && terrain[3][2] == 2);
+  // The same dungeon art can be used at different scales, then as an
+  // unscaled dialog tile. A previous sprite clip must not limit the fill.
+  CHECK(adventure_page_fill(&world, bounds, 7));
+  CHECK(!adventure_page_fill(&world, bounds, 256));
+  CHECK(adventure_page_sprite_scaled(&world, bounds, target, sprite));
+  CHECK(terrain[2][1] == 1 && terrain[3][0] == 7);
+  CHECK(adventure_page_sprite_scaled(&world, bounds, (SDL_Rect){0, -3, 8, 8}, sprite));
+  CHECK(terrain[1][3] == 1 && terrain[3][0] == 7);
+  CHECK(adventure_page_fill(&world, bounds, 7));
+  CHECK(adventure_page_tile(&world, bounds, sprite));
+  CHECK(terrain[2][1] == 1 && terrain[2][5] == 1 && terrain[2][2] == 7);
+  CHECK(terrain[3][0] == 0 && terrain[3][4] == 0 && terrain[3][6] == 9);
   adventure_world_reset();
 
   sprite->total_size--;

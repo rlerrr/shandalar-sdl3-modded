@@ -443,6 +443,7 @@ void DrawTextLineClamped(char *text, int x, int y, int color_index);
 void DrawTextLineNoShadow(char *text, int x, int y, int color_index);
 void DrawCenteredTextLineClamped(char *text, int center_x, int y, int color_index);
 int MeasureTextLineWidth(char *text);
+void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color);
 int BeginAdventureCanvas(FacemakerWindowBounds *dst);
 void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,
                         FacemakerWindowBounds *dst, int x, int y, int width, int height);

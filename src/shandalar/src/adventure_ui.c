@@ -170,7 +170,7 @@ static int run_text_menu_core(char *menu_text, int clear_input_before_show, void
       if (timer_seconds_left != last_timer_seconds)
       {
         strcpy(timer_text, _itoa(timer_seconds_left, g_text_menu_timer_itoa_buffer, 10));
-        FillGraphicsRect(g_page0_window_bounds, g_text_menu_right - 0xe, g_text_menu_top + 4, 0xc, 7, 0xbc);
+        FillAdventureRect(g_page0_window_bounds, g_text_menu_right - 0xe, g_text_menu_top + 4, 0xc, 7, 0xbc);
         DrawCenteredTextLineClamped(timer_text, g_text_menu_right - 8, g_text_menu_top + 5, 0xff);
         last_timer_seconds = timer_seconds_left;
       }
@@ -301,7 +301,27 @@ static int run_text_menu_core(char *menu_text, int clear_input_before_show, void
 // FUNCTION: SHANDALAR 0x00430e00
 void DrawUiLine(int x1, int y1, int x2, int y2, int color_index)
 {
+  if (color_index >= 0 && color_index < 255 && BeginAdventureCanvas(g_page0_window_bounds))
+  {
+    int ok = adventure_canvas_line(x1, y1, x2, y2, color_index);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
   DrawGraphicsLine(g_page0_window_bounds, x1, y1, x2, y2, color_index);
+}
+
+// The original frame uses a fixed 16-pixel grid, even for custom sprite banks.
+static void TileDialogPiece(FacemakerWindowBounds *dst, int x, int y, int columns, int rows, EncodedImage *piece)
+{
+  if (!piece || columns <= 0 || rows <= 0)
+    return;
+  SDL_Rect area = {x, y, columns * 16, rows * 16};
+  if (piece->width == 16 && piece->height == 16 &&
+      adventure_page_tile(g_graphics_pages[dst->page_number], area, piece))
+    return;
+  for (int row = 0; row < rows; ++row)
+    for (int col = 0; col < columns; ++col)
+      DrawAdventureSpriteUnscaled(dst, x + col * 16, y + row * 16, piece);
 }
 
 // FUNCTION: SHANDALAR 0x004138bd
@@ -309,8 +329,6 @@ int DrawTiledDialogBoxFrame(int x, int y, int width, int height, int frame_style
 {
   int tile_columns;
   int tile_rows;
-  int row;
-  int col;
 
   x -= 4;
   y -= 4;
@@ -322,37 +340,25 @@ int DrawTiledDialogBoxFrame(int x, int y, int width, int height, int frame_style
   x -= ((tile_columns << 4) - width) / 2;
   y -= ((tile_rows << 4) - height) / 2;
 
-  g_page0_window_bounds->page_number = 1;
-  FillGraphicsRect(g_page0_window_bounds, x, y, tile_columns << 4, tile_rows << 4, 0xe3);
-
-  for (row = 0; tile_rows > row; row = row + 1)
-  {
-    for (col = 0; tile_columns > col; col = col + 1)
-    {
-      DrawEncodedImageUnscaled(g_page0_window_bounds, col * 0x10 + x, row * 0x10 + y, g_dialog_box_sprite_bank.frame[frame_style][0]);
-    }
-  }
-
-  for (col = 0; tile_columns > col; col = col + 1)
-  {
-    DrawEncodedImageUnscaled(g_page0_window_bounds, col * 0x10 + x, y - 10, g_dialog_box_sprite_bank.frame[frame_style][5]);
-    DrawEncodedImageUnscaled(g_page0_window_bounds, col * 0x10 + x, tile_rows * 0x10 + y - 6, g_dialog_box_sprite_bank.frame[frame_style][7]);
-  }
-
-  for (row = 0; tile_rows > row; row = row + 1)
-  {
-    DrawEncodedImageUnscaled(g_page0_window_bounds, x - 10, row * 0x10 + y, g_dialog_box_sprite_bank.frame[frame_style][8]);
-    DrawEncodedImageUnscaled(g_page0_window_bounds, tile_columns * 0x10 + x - 6, row * 0x10 + y, g_dialog_box_sprite_bank.frame[frame_style][6]);
-  }
-
-  DrawEncodedImageUnscaled(g_page0_window_bounds, x - 10, y - 10, g_dialog_box_sprite_bank.frame[frame_style][1]);
-  DrawEncodedImageUnscaled(g_page0_window_bounds, tile_columns * 0x10 + x - 6, y - 10, g_dialog_box_sprite_bank.frame[frame_style][2]);
-  DrawEncodedImageUnscaled(g_page0_window_bounds, x - 10, tile_rows * 0x10 + y - 6, g_dialog_box_sprite_bank.frame[frame_style][3]);
-  DrawEncodedImageUnscaled(g_page0_window_bounds, tile_columns * 0x10 + x - 6, tile_rows * 0x10 + y - 6, g_dialog_box_sprite_bank.frame[frame_style][4]);
+  FacemakerWindowBounds scratch = *g_page1_window_bounds;
+  scratch.page_number = 1;
+  EncodedImage **pieces = g_dialog_box_sprite_bank.frame[frame_style];
+  int right = x + tile_columns * 16 - 6;
+  int bottom = y + tile_rows * 16 - 6;
+  FillAdventureRect(&scratch, x, y, tile_columns * 16, tile_rows * 16, 0xe3);
+  TileDialogPiece(&scratch, x, y, tile_columns, tile_rows, pieces[0]);
+  TileDialogPiece(&scratch, x, y - 10, tile_columns, 1, pieces[5]);
+  TileDialogPiece(&scratch, x, bottom, tile_columns, 1, pieces[7]);
+  TileDialogPiece(&scratch, x - 10, y, 1, tile_rows, pieces[8]);
+  TileDialogPiece(&scratch, right, y, 1, tile_rows, pieces[6]);
+  DrawAdventureSpriteUnscaled(&scratch, x - 10, y - 10, pieces[1]);
+  DrawAdventureSpriteUnscaled(&scratch, right, y - 10, pieces[2]);
+  DrawAdventureSpriteUnscaled(&scratch, x - 10, bottom, pieces[3]);
+  DrawAdventureSpriteUnscaled(&scratch, right, bottom, pieces[4]);
 
   g_page0_window_bounds->page_number = 0;
-  BlitGraphicsRect(g_page1_window_bounds, x - 10, y - 10, tile_columns * 0x10 + 0x14, tile_rows * 0x10 + 0x14,
-                   g_page0_window_bounds, x - 10, y - 10);
+  BlitAdventureRect(&scratch, x - 10, y - 10, tile_columns * 16 + 20, tile_rows * 16 + 20,
+                    g_page0_window_bounds, x - 10, y - 10);
   return 0;
 }
 
@@ -739,6 +745,27 @@ int BeginAdventureCanvas(FacemakerWindowBounds *dst)
   SDL_Rect clip = adventure_clip(dst);
   return pixels && shandalar_dc_copy_palette_argb(global_main_hdc, palette) &&
          adventure_canvas_begin(pixels, global_screen_width, global_screen_height, pitch, palette, clip);
+}
+
+void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color)
+{
+  // Negative colors are packed RGB and 255 is literal white in FillGraphicsRect.
+  if (color >= 0 && color < 255)
+  {
+    SDL_Rect area = {x, y, width, height};
+    if (dst->page_number != 0)
+    {
+      if (adventure_page_fill(g_graphics_pages[dst->page_number], area, color))
+        return;
+    }
+    else if (BeginAdventureCanvas(dst))
+    {
+      int ok = adventure_canvas_fill(area, color);
+      if (adventure_canvas_end() && ok)
+        return;
+    }
+  }
+  FillGraphicsRect(dst, x, y, width, height, color);
 }
 
 void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,

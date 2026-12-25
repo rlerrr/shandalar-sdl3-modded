@@ -145,9 +145,9 @@ EncodedImage *__cdecl EncodeMergedDungeonIconSprite(FacemakerWindowBounds *unuse
     return (EncodedImage *)0;
   }
 
-  FillGraphicsRect(g_page2_window_bounds, 0, 0x80, (int)sprite_a->width + 1, (int)sprite_a->height + 1, 0);
-  DrawEncodedImageUnscaled(g_page2_window_bounds, 0, 0x80, sprite_pair[0]);
-  DrawEncodedImageUnscaled(g_page2_window_bounds, 0, 0x80, sprite_pair[1]);
+  FillAdventureRect(g_page2_window_bounds, 0, 0x80, (int)sprite_a->width + 1, (int)sprite_a->height + 1, 0);
+  DrawAdventureSpriteUnscaled(g_page2_window_bounds, 0, 0x80, sprite_pair[0]);
+  DrawAdventureSpriteUnscaled(g_page2_window_bounds, 0, 0x80, sprite_pair[1]);
 
   GetEncodedImageSpanXExtents(sprite_pair[0], (unsigned int *)&min_x_a, &max_x_a);
   GetEncodedImageSpanXExtents(sprite_pair[1], (unsigned int *)&min_x_b, &max_x_b);
@@ -226,7 +226,7 @@ int RenderDungeonCluesListButton(AdvMenuControl *control, int mode)
     return 0;
   }
 
-  DrawEncodedImageResampled(g_page0_window_bounds, control->x, control->y, control->width, control->height,
+  DrawAdventureSprite(g_page0_window_bounds, control->x, control->y, control->width, control->height,
                             g_dungeon_clues_list_button_sprites[control->data_value][mode]);
 
   if ((mode == 2) && (control->on_activate != (AdvMenuActivateCallback)0))
@@ -278,12 +278,12 @@ int RenderDungeonClueDetailDoneButton(AdvMenuControl *control, int mode)
 
   if (mode == 2)
   {
-    DrawEncodedImageResampled(g_page1_window_bounds, 1, 1, control->width - 2, control->height - 2, g_dungeon_clue_detail_done_button_sprites[mode]);
-    BlitGraphicsRect(g_page1_window_bounds, 0, 0, control->width + 1, control->height + 1, g_page0_window_bounds, control->x, control->y);
+    DrawAdventureSprite(g_page1_window_bounds, 1, 1, control->width - 2, control->height - 2, g_dungeon_clue_detail_done_button_sprites[mode]);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, control->width + 1, control->height + 1, g_page0_window_bounds, control->x, control->y);
   }
   else
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, control->x, control->y, control->width, control->height, g_dungeon_clue_detail_done_button_sprites[mode]);
+    DrawAdventureSprite(g_page0_window_bounds, control->x, control->y, control->width, control->height, g_dungeon_clue_detail_done_button_sprites[mode]);
   }
 
   if (mode == 2 && control->on_activate != (AdvMenuActivateCallback)0)
@@ -342,7 +342,7 @@ void DrawAdventureCard(int card_index, int x, int y, int full_card, char *banner
   {
     g_page0_window_bounds->font_slot = 1;
     text_w = MeasureTextLineWidth(banner_label);
-    DrawEncodedImageResampled(g_page0_window_bounds, (x + card_width / 2) - text_w / 2 - 10, y - 0x18, text_w + 0x14, 0x14,
+    DrawAdventureSprite(g_page0_window_bounds, (x + card_width / 2) - text_w / 2 - 10, y - 0x18, text_w + 0x14, 0x14,
                               g_endtop_banner_sprite);
     DrawCenteredTextLineClamped(banner_label, x + card_width / 2, y - 0x14, 0xff);
   }
@@ -386,7 +386,7 @@ void DrawAdventureCardSized(int card_index, int x, int y, int width, int height,
   {
     g_page0_window_bounds->font_slot = 1;
     text_w = MeasureTextLineWidth(banner_label);
-    DrawEncodedImageResampled(g_page0_window_bounds, (x + width / 2) - text_w / 2 - 10, y - 0x18, text_w + 0x14, 0x14,
+    DrawAdventureSprite(g_page0_window_bounds, (x + width / 2) - text_w / 2 - 10, y - 0x18, text_w + 0x14, 0x14,
                               g_endtop_banner_sprite);
     DrawCenteredTextLineClamped(banner_label, x + width / 2, y - 0x14, 0xff);
   }
@@ -509,7 +509,7 @@ char *WrapTextToWidthForDropCap(char *src, char *dst, int max_width);
 void BlitGraphicsRectScaledFrom320x240(FacemakerWindowBounds *dst, int dst_x, int dst_y, int width, int height,
                                        FacemakerWindowBounds *src, int src_x, int src_y)
 {
-  BlitGraphicsRect(dst, (dst_x * global_screen_width) / 0x140, (dst_y * global_screen_height) / 0xf0,
+  BlitAdventureRect(dst, (dst_x * global_screen_width) / 0x140, (dst_y * global_screen_height) / 0xf0,
                    (width * global_screen_width) / 0x140, (height * global_screen_height) / 0xf0, src,
                    (src_x * global_screen_width) / 0x140, (src_y * global_screen_height) / 0xf0);
 }
@@ -646,7 +646,7 @@ void ShowDungeonCluesScreen(int unused)
   }
 
   LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
   old_font_size = GetFontStyleSize(6);
@@ -657,7 +657,7 @@ void ShowDungeonCluesScreen(int unused)
                                     g_dungeon_clues_list_strings[0]);
   SetFontStyleSize(6, old_font_size);
 
-  BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
 
   BeginSpriteEncodeSession();
   for (dungeon_index = 0; (int)dungeon_index < 0xf; dungeon_index++)
@@ -705,7 +705,7 @@ redraw_background:
   if (redraw_background == 0)
   {
     LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
-    StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0,
+    ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0,
                             global_screen_width, global_screen_height);
 
     temp_14f4 = GetFontStyleSize(6);
@@ -716,7 +716,7 @@ redraw_background:
                                       g_dungeon_clues_list_strings[0]);
     SetFontStyleSize(6, temp_14f4);
 
-    BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
   }
 
   redraw_background = 0;
@@ -751,7 +751,7 @@ redraw_list:
   RenderCurrentMenuContextControls();
 
   LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
   g_page0_window_bounds->page_number = 1;
@@ -826,7 +826,7 @@ redraw_list:
   }
 
   g_page0_window_bounds->page_number = 0;
-  BlitGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x46), ScaleUiCoordinate(0x208), ScaleUiCoordinate(0x17a), g_page0_window_bounds,
+  BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x46), ScaleUiCoordinate(0x208), ScaleUiCoordinate(0x17a), g_page0_window_bounds,
                    ScaleUiCoordinate(0x50), ScaleUiCoordinate(0x46));
 
   g_adv_menu_selected_value = -5;
@@ -1007,12 +1007,12 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
   FinalizeSpriteEncodeSession();
 
   LoadPcxResource(1, 0, global_screen_height - 0x1e0, "clueback.pic", (void *)0);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
-  CopyGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
 
   /* Render top caption box from page 0 (matches original layout) */
-  BlitGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0x16), ScaleUiCoordinate(0x1a2), ScaleUiCoordinate(0x5a), ScaleUiCoordinate(0x24),
+  BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0x16), ScaleUiCoordinate(0x1a2), ScaleUiCoordinate(0x5a), ScaleUiCoordinate(0x24),
                    g_page1_window_bounds, 0, 0);
   RenderCurrentMenuContextControls();
 

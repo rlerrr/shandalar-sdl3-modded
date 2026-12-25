@@ -222,12 +222,12 @@ int __cdecl DrawEncodedImageResampledFitBoxCentered(FacemakerWindowBounds *dst, 
   if (((box_h << 8) / src_h) < ((box_w << 8) / src_w))
   {
     draw_w = (src_w * box_h) / src_h;
-    DrawEncodedImageResampled(dst, x + (box_w - draw_w) / 2, y, draw_w, box_h, image);
+    DrawAdventureSprite(dst, x + (box_w - draw_w) / 2, y, draw_w, box_h, image);
     return 0;
   }
 
   draw_h = (src_h * box_w) / src_w;
-  DrawEncodedImageResampled(dst, x, y + (box_h - draw_h) / 2, box_w, draw_h, image);
+  DrawAdventureSprite(dst, x, y + (box_h - draw_h) / 2, box_w, draw_h, image);
   return 0;
 }
 
