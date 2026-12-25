@@ -443,6 +443,7 @@ void DrawTextLineClamped(char *text, int x, int y, int color_index);
 void DrawTextLineNoShadow(char *text, int x, int y, int color_index);
 void DrawCenteredTextLineClamped(char *text, int center_x, int y, int color_index);
 int MeasureTextLineWidth(char *text);
+void DrawAdventureLine(FacemakerWindowBounds *dst, int x1, int y1, int x2, int y2, int color);
 void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color);
 int BeginAdventureCanvas(FacemakerWindowBounds *dst);
 void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,
@@ -471,6 +472,7 @@ int LoadGameFromPath(char *save_file_path);
 int SaveGameToPath(char *save_file_path);
 int GetFontCharWidth(int font_slot, unsigned char ch);
 int GetFontLineHeight(int font_slot);
+COLORREF AdventurePenColor(int color_index);
 void DrawGraphicsLine(FacemakerWindowBounds *window_bounds, int x1, int y1, int x2, int y2, int color_index);
 int DrawTextLine(FacemakerWindowBounds *window_bounds, int x, int y, char *text);
 void DrawEncodedImageUnscaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *encoded_image);

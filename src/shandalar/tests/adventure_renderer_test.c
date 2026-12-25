@@ -182,6 +182,29 @@ int main(int argc, char **argv)
   CHECK(adventure_page_tile(&world, bounds, sprite));
   CHECK(terrain[2][1] == 1 && terrain[2][5] == 1 && terrain[2][2] == 7);
   CHECK(terrain[3][0] == 0 && terrain[3][4] == 0 && terrain[3][6] == 9);
+  // Roads are drawn between terrain blits, including clipped diagonals.
+  CHECK(adventure_page_fill(&world, bounds, 7));
+  uint32_t pen_palette[256] = {0};
+  pen_palette[0xd2] = 0xff112233;
+  CHECK(adventure_page_line(&world, -1, -1, 4, 4, pen_palette, RGB(17, 34, 51)));
+  CHECK(terrain[0][0] == 0xd2 && terrain[4][4] == 0xd2 && terrain[3][4] == 7);
+  CHECK(adventure_world_sprite(&world, bounds, 1, 0, sprite));
+  CHECK(terrain[2][2] == 1 && terrain[1][1] == 0xd2);
+  pen_palette[0xd2] = 0;
+  pen_palette[0xbe] = 0xff112233;
+  CHECK(adventure_page_line(&world, 7, 2, 0, 2, pen_palette, RGB(17, 34, 51)));
+  CHECK(terrain[2][2] == 0xbe && terrain[2][5] == 0xbe && terrain[2][6] == 9);
+  pen_palette[255] = 0xffffffff;
+  CHECK(adventure_page_line(&page, 0, 0, 0, 4, pen_palette, RGB(255, 255, 255)));
+  CHECK(indices[4][0] == 255 && terrain[4][0] == 7);
+  CHECK(!adventure_page_line(&world, 0, 0, 2, 2, NULL, 0));
+
+  // The flashing player marker uses literal white, independent of index 255.
+  palette[255] = 0xff334455;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 4, 4}, 255));
+  CHECK(adventure_canvas_end());
+  CHECK(frame[0][0] == 0 && (frame[1][1] & 0xffffff) == 0xffffff);
   adventure_world_reset();
 
   sprite->total_size--;

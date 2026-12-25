@@ -150,7 +150,10 @@ SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *
 // The terrain and composition pages are borrowed. Keep their SDL wrappers
 // independent of the screen palette so a palette change needs no re-decoding.
 enum { WORLD_CACHE_SETS = 64, WORLD_CACHE_WAYS = 4 };
-static SDL_Surface *world_pages[2];
+enum { LINE_PAGE = 2, PAGE_COUNT = 3 };
+static SDL_Surface *world_pages[PAGE_COUNT];
+static SDL_Renderer *line_renderer;
+static uint32_t line_palette[256];
 typedef struct WorldSprite {
   EncodedImage *copy;
   SDL_Surface *surface;
@@ -171,7 +174,10 @@ void adventure_world_reset(void)
       SDL_DestroySurface(world_cache[i].entries[j].surface);
     }
   SDL_zero(world_cache);
-  for (int i = 0; i < 2; ++i)
+  if (line_renderer)
+    SDL_DestroyRenderer(line_renderer);
+  line_renderer = NULL;
+  for (int i = 0; i < PAGE_COUNT; ++i)
     SDL_DestroySurface(world_pages[i]);
   SDL_zero(world_pages);
 }
@@ -185,6 +191,11 @@ static SDL_Surface *world_page(const DIBSurface *page, int slot)
   if (!surface || surface->pixels != page->pBits || surface->w != page->width ||
       surface->h != page->height || surface->pitch != pitch)
   {
+    if (slot == LINE_PAGE && line_renderer)
+    {
+      SDL_DestroyRenderer(line_renderer);
+      line_renderer = NULL;
+    }
     SDL_DestroySurface(surface);
     world_pages[slot] = SDL_CreateSurfaceFrom(page->width, page->height, SDL_PIXELFORMAT_INDEX8,
                                               page->pBits, pitch);
@@ -259,6 +270,38 @@ static SDL_Surface *indexed_sprite(const EncodedImage *sprite, int opaque, int w
     entry->opaque_raw = opaque;
   }
   return entry->surface;
+}
+
+int adventure_page_line(const DIBSurface *page, int x1, int y1, int x2, int y2,
+                        const uint32_t palette[256], COLORREF color)
+{
+  SDL_Surface *dst = world_page(page, LINE_PAGE);
+  if (!dst || !palette)
+    return 0;
+  // Only the line renderer needs RGB-to-index matching. Keep the palette
+  // off the surfaces used for direct index copies and color-keyed sprites.
+  if (!line_renderer || SDL_memcmp(line_palette, palette, sizeof(line_palette)))
+  {
+    SDL_Color colors[256];
+    for (int i = 0; i < 256; ++i)
+    {
+      uint32_t c = palette[i];
+      colors[i] = (SDL_Color){(c >> 16) & 255, (c >> 8) & 255, c & 255, 255};
+    }
+    SDL_Palette *target = SDL_GetSurfacePalette(dst);
+    if (!target)
+      target = SDL_CreateSurfacePalette(dst);
+    if (!target || !SDL_SetPaletteColors(target, colors, 0, 256))
+      return 0;
+    SDL_memcpy(line_palette, palette, sizeof(line_palette));
+  }
+  if (!line_renderer)
+    line_renderer = SDL_CreateSoftwareRenderer(dst);
+  // Terrain and roads are interleaved with direct indexed blits.
+  return line_renderer &&
+         SDL_SetRenderDrawColor(line_renderer, color & 255, (color >> 8) & 255, (color >> 16) & 255, 255) &&
+         SDL_RenderLine(line_renderer, (float)x1, (float)y1, (float)x2, (float)y2) &&
+         SDL_FlushRenderer(line_renderer);
 }
 
 int adventure_page_fill(const DIBSurface *page, SDL_Rect area, unsigned color)

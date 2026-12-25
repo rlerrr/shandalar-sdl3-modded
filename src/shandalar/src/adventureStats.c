@@ -163,6 +163,7 @@ static AdvMenuControl g_stats_journal_menu_controls[3] = {
 static int g_stats_journal_marker_x;
 // GLOBAL: SHANDALAR 0x005a82d4
 static int g_stats_journal_marker_y;
+static int journal_marker_source_x;
 // GLOBAL: SHANDALAR 0x005a82d8
 static int g_stats_journal_menu_selection;
 // GLOBAL: SHANDALAR 0x005a82dc
@@ -234,7 +235,7 @@ int RenderBasicImageMenuControl(AdvMenuControl *control, int mode)
   {
     return 0;
   }
-  DrawEncodedImageResampled(g_menu_control_draw_target_page, control->x, control->y, control->width, control->height,
+  DrawAdventureSprite(g_menu_control_draw_target_page, control->x, control->y, control->width, control->height,
                             control->mode_data[mode]);
   if ((mode == 2) && (control->on_activate != 0))
   {
@@ -251,10 +252,10 @@ void DrawStatsRectFrame(FacemakerWindowBounds *window, int x, int y, int width, 
 
   x2 = width + x;
   y2 = height + y;
-  DrawGraphicsLine(window, x, y, x2, y, color_index);
-  DrawGraphicsLine(window, x2, y, x2, y2, color_index);
-  DrawGraphicsLine(window, x2, y2, x, y2, color_index);
-  DrawGraphicsLine(window, x, y2, x, y, color_index);
+  DrawAdventureLine(window, x, y, x2, y, color_index);
+  DrawAdventureLine(window, x2, y, x2, y2, color_index);
+  DrawAdventureLine(window, x2, y2, x, y2, color_index);
+  DrawAdventureLine(window, x, y2, x, y, color_index);
 }
 
 // FUNCTION: SHANDALAR 0x005487c0
@@ -299,9 +300,9 @@ int RenderStatsTabButtonControl(AdvMenuControl *control, int mode)
   height = control->height;
   if (mode == 2)
   {
-    DrawEncodedImageResampled(g_page2_window_bounds, 0, y + 0x80, width, height, highlight_image);
-    DrawEncodedImageResampled(g_page2_window_bounds, 2, y + 0x82, width - 4, height - 4, encoded_image);
-    BlitGraphicsRect(g_page2_window_bounds, 0, y + 0x80, width, height, g_page0_window_bounds, x, y);
+    DrawAdventureSprite(g_page2_window_bounds, 0, y + 0x80, width, height, highlight_image);
+    DrawAdventureSprite(g_page2_window_bounds, 2, y + 0x82, width - 4, height - 4, encoded_image);
+    BlitAdventureRect(g_page2_window_bounds, 0, y + 0x80, width, height, g_page0_window_bounds, x, y);
 
     if (mode == 2)
     {
@@ -313,7 +314,7 @@ int RenderStatsTabButtonControl(AdvMenuControl *control, int mode)
   }
   else
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, x, y, width, height, encoded_image);
+    DrawAdventureSprite(g_page0_window_bounds, x, y, width, height, encoded_image);
   }
   return 1;
 }
@@ -378,7 +379,7 @@ int RenderStatsWorldMagicControl(AdvMenuControl *control, int mode)
 
   if (mode == 2)
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, control->x + 2, control->y + 2, control->width - 4, control->height - 4,
+    DrawAdventureSprite(g_page0_window_bounds, control->x + 2, control->y + 2, control->width - 4, control->height - 4,
                               highlight_sprite);
 
     if (mode == 2)
@@ -391,7 +392,7 @@ int RenderStatsWorldMagicControl(AdvMenuControl *control, int mode)
   }
   else
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, x, y, width, height, sprite);
+    DrawAdventureSprite(g_page0_window_bounds, x, y, width, height, sprite);
   }
   return 1;
 }
@@ -536,8 +537,8 @@ int RenderStatsCreatureScrollbar(AdvMenuControl *control)
   thumb_control = control + 1;
   encoded_image = g_stats_menu_scroll_thumb_sprite;
   y = control->y + thumb_control->height / 2;
-  FillGraphicsRect(g_page0_window_bounds, control->x, control->y, control->width, control->height, 0);
-  DrawEncodedImageResampled(g_page0_window_bounds, control->x, y - thumb_control->height / 2, control->width,
+  FillAdventureRect(g_page0_window_bounds, control->x, control->y, control->width, control->height, 0);
+  DrawAdventureSprite(g_page0_window_bounds, control->x, y - thumb_control->height / 2, control->width,
                             ((int)encoded_image->height * control->width) / control->base_width, encoded_image);
   return 0;
 }
@@ -559,8 +560,8 @@ static int DragStatsCreatureScrollbar(AdvMenuControl *control)
   y = MAX(control->y + thumb_control->height / 2, y);
   y = MIN(control->y + control->height - thumb_control->height / 2, y);
   page_index = ((y - control->y - thumb_control->height / 2) * page_count) / (control->height - thumb_control->height);
-  FillGraphicsRect(g_page0_window_bounds, control->x, control->y, control->width, control->height, 0);
-  DrawEncodedImageResampled(g_page0_window_bounds, control->x, y - thumb_control->height / 2, control->width,
+  FillAdventureRect(g_page0_window_bounds, control->x, control->y, control->width, control->height, 0);
+  DrawAdventureSprite(g_page0_window_bounds, control->x, y - thumb_control->height / 2, control->width,
                             ((int)encoded_image->height * control->width) / control->base_width, encoded_image);
   RenderStatsCreatureGridPage(page_index);
   g_stats_menu_selection = control->selection_value;
@@ -662,7 +663,7 @@ int RenderStatsCreatureGridPage(int page_index)
   text_colors[3] = 0xf4;
   text_colors[4] = 0xf6;
   creature_type = page_index * 3;
-  BlitGraphicsRect(g_page2_window_bounds, 0, 0x154, ScaleUiCoordinate(0x173), ScaleUiCoordinate(0x7f), g_page2_window_bounds, 0, 0x80);
+  BlitAdventureRect(g_page2_window_bounds, 0, 0x154, ScaleUiCoordinate(0x173), ScaleUiCoordinate(0x7f), g_page2_window_bounds, 0, 0x80);
   for (row = 0; row < row_count; row++)
   {
     column = 0;
@@ -703,7 +704,7 @@ int RenderStatsCreatureGridPage(int page_index)
         {
           color_index = 3;
         }
-        BlitGraphicsRect(g_page1_window_bounds,
+        BlitAdventureRect(g_page1_window_bounds,
                          g_stats_creature_sheet_cell_dims[g_stats_creature_sheet_resolution][0] * ((int)creature_type % 8) + 1,
                          g_stats_creature_sheet_cell_dims[g_stats_creature_sheet_resolution][1] * ((int)creature_type / 8) +
                              ScaleUiCoordinate(3) + 1,
@@ -722,7 +723,7 @@ int RenderStatsCreatureGridPage(int page_index)
       }
     }
   }
-  BlitGraphicsRect(g_page2_window_bounds, 0, 0x80, ScaleUiCoordinate(0x7c) * 3 - 2, ScaleUiCoordinate(0x40) * 2 - 2, g_page0_window_bounds,
+  BlitAdventureRect(g_page2_window_bounds, 0, 0x80, ScaleUiCoordinate(0x7c) * 3 - 2, ScaleUiCoordinate(0x40) * 2 - 2, g_page0_window_bounds,
                    ScaleUiCoordinate(0xf6), ScaleUiCoordinate(0x43));
   g_stats_creature_page_index = page_index;
   return page_index;
@@ -745,14 +746,14 @@ int ShowWorldMagicStatsDetail(int world_magic_slot_index)
   icon_top = 0x4c;
   icon_bottom = 0x9a;
   LoadPcxIntoPage(1, "worlbak1.pic");
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
+  ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
   detail_result = FindWorldMagicCardIndex(world_magic_slot_index);
   y = 0x28;
   y += 0x10;
   encoded_image = g_world_magic_choice_button_sprite_bank.named.normal[world_magic_slot_index];
   y = ((icon_bottom - icon_top) - encoded_image->height) / 2 + icon_top;
   x = ((icon_right - icon_left) - encoded_image->width) / 2 + icon_left;
-  DrawEncodedImageResampled(g_page0_window_bounds, ScaleUiCoordinate(x), ScaleUiCoordinate(y),
+  DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinate(x), ScaleUiCoordinate(y),
                             ScaleUiCoordinate((int)encoded_image->width), ScaleUiCoordinate((int)encoded_image->height),
                             g_world_magic_choice_button_sprite_bank.named.normal[world_magic_slot_index]);
   y += (int)encoded_image->height + 0x10;
@@ -794,11 +795,11 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
                      g_stats_portrait_frame_colors[g_starting_color - 1][0]);
   DrawStatsRectFrame(g_page1_window_bounds, 0x27, global_screen_height - 0x1d0, 0x8a, 0xaa,
                      g_stats_portrait_frame_colors[g_starting_color - 1][1]);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0,
                           global_screen_width, global_screen_height);
-  StretchBlitGraphicsRect(portrait_work_page, 0, 0, 0x89, 0xa9, g_page1_window_bounds, ScaleUiCoordinate(0x28),
+  ScaleAdventureRect(portrait_work_page, 0, 0, 0x89, 0xa9, g_page1_window_bounds, ScaleUiCoordinate(0x28),
                           ScaleUiCoordinate(0x11), ScaleUiCoordinate(0x89), ScaleUiCoordinate(0xa9));
-  BlitGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xf7), ScaleUiCoordinate(0x43), ScaleUiCoordinate(0x173),
+  BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xf7), ScaleUiCoordinate(0x43), ScaleUiCoordinate(0x173),
                    ScaleUiCoordinate(0x7f), g_page2_window_bounds, 0, 0x154);
   ApplyPortraitPaletteMap(g_page1_window_bounds, ScaleUiCoordinate(0x28), ScaleUiCoordinate(0x11), ScaleUiCoordinate(0x89),
                           ScaleUiCoordinate(0xa9), "prdblk.pic", "advfac64.pic");
@@ -824,7 +825,7 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   {
     if (g_world_magic_town_flags[world_magic_slot_index] != 0)
     {
-      DrawEncodedImageResampled(g_page1_window_bounds, ScaleUiCoordinate(world_magic_slot_index * 0x39 + 0x14d), ScaleUiCoordinate(0x154),
+      DrawAdventureSprite(g_page1_window_bounds, ScaleUiCoordinate(world_magic_slot_index * 0x39 + 0x14d), ScaleUiCoordinate(0x154),
                                 ScaleUiCoordinate(0x30), ScaleUiCoordinate(0x30), g_stats_menu_color_sprites[world_magic_slot_index]);
     }
   }
@@ -866,7 +867,7 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   {
     LoadPcxIntoPageNoPalette("advfac64.pic");
   }
-  BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
   FadeInPaletteFromGray(0, g_default_palette_fade_steps);
 }
 
@@ -924,7 +925,7 @@ static int RenderJournalExitButtonControl(AdvMenuControl *control, int mode)
   draw_y = g_stats_journal_menu_controls[0].y;
   draw_w = g_stats_journal_menu_controls[0].width;
   draw_h = g_stats_journal_menu_controls[0].height;
-  DrawEncodedImageResampled(g_page0_window_bounds, draw_x, draw_y, draw_w, draw_h,
+  DrawAdventureSprite(g_page0_window_bounds, draw_x, draw_y, draw_w, draw_h,
                             g_map_button_sprites[selection_value][draw_state]);
   if ((mode == 2) && (control->on_activate != 0))
   {
@@ -1001,10 +1002,10 @@ static int ActivateJournalStepButtonControl(AdvMenuControl *control)
   y = MAX(control->y + thumb_control->height / 2, y);
   y = MIN(control->y + control->height - thumb_control->height / 2, y);
   journal_index = ((y - control->y - thumb_control->height / 2) * entry_count) / (control->height - thumb_control->height);
-  DrawEncodedImageResampled(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_adv_scrollbar_track_sprite);
-  DrawEncodedImageResampled(g_page1_window_bounds, control->x, y - thumb_control->height / 2, control->width,
+  DrawAdventureSprite(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_adv_scrollbar_track_sprite);
+  DrawAdventureSprite(g_page1_window_bounds, control->x, y - thumb_control->height / 2, control->width,
                             ((int)encoded_image->height * control->width) / control->base_width, encoded_image);
-  BlitGraphicsRect(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_page0_window_bounds, control->x,
+  BlitAdventureRect(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_page0_window_bounds, control->x,
                    control->y);
   SelectStatsJournalEntry(journal_index);
   g_stats_journal_menu_selection = control->selection_value;
@@ -1023,10 +1024,10 @@ static int RenderJournalScrollbar(AdvMenuControl *control)
   thumb_control = control + 1;
   encoded_image = g_adv_scrollbar_thumb_sprite;
   y = control->y + thumb_control->height / 2;
-  DrawEncodedImageResampled(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_adv_scrollbar_track_sprite);
-  DrawEncodedImageResampled(g_page1_window_bounds, control->x, y - thumb_control->height / 2,
+  DrawAdventureSprite(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_adv_scrollbar_track_sprite);
+  DrawAdventureSprite(g_page1_window_bounds, control->x, y - thumb_control->height / 2,
                             control->width, ((int)encoded_image->height * control->width) / control->base_width, encoded_image);
-  BlitGraphicsRect(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_page0_window_bounds, control->x,
+  BlitAdventureRect(g_page1_window_bounds, control->x, control->y, control->width, control->height, g_page0_window_bounds, control->x,
                    control->y);
   return 0;
 }
@@ -1034,56 +1035,26 @@ static int RenderJournalScrollbar(AdvMenuControl *control)
 // FUNCTION: SHANDALAR 0x00429473
 static int SelectStatsJournalEntry(int journal_index)
 {
-  int requested_journal_index;
-  unsigned int tile_y;
-  unsigned int tile_x;
-  int entry_type;
-  int message_found;
-  unsigned int entry_arg;
-
-  requested_journal_index = journal_index;
-  message_found = 0;
-  if (journal_index < 0)
-  {
-    journal_index = 0;
-  }
-  if (g_stats_journal_entry_count < journal_index)
-  {
-    journal_index = g_stats_journal_entry_count;
-  }
-  if (g_stats_journal_current_entry == journal_index)
-  {
+  if (g_stats_journal_entry_count <= 0)
     return 0;
-  }
-  strcpy(g_ui_message_buffer, "");
-  while (g_ui_message_buffer[0] == 0)
+  journal_index = ClampIntToRange(journal_index, 0, g_stats_journal_entry_count - 1);
+  for (; journal_index < g_stats_journal_entry_count; ++journal_index)
   {
-    entry_type = g_journal_entries[journal_index].type;
-    entry_arg = g_journal_entries[journal_index].arg;
-    tile_x = g_journal_entries[journal_index].tile_x;
-    tile_y = g_journal_entries[journal_index].tile_y;
-    if (g_journal_entries[journal_index].type == JOURNAL_ENTRY_NONE)
-    {
+    if (g_stats_journal_current_entry == journal_index)
       return 0;
-    }
-    BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
-    strcpy(g_ui_message_buffer, "");
-    BuildStatsJournalEntryMessage(entry_type, entry_arg, tile_x, tile_y);
-    if (g_ui_message_buffer[0] != '\0')
-    {
-      message_found = 1;
-    }
-    journal_index = journal_index + 1;
-  }
-  g_stats_journal_previous_marker_x = -1;
-  g_stats_journal_previous_marker_y = g_stats_journal_previous_marker_x;
-  if (journal_index - 1 == g_stats_journal_current_entry)
-  {
-    return 0;
-  }
+    const JournalEntry *entry = &g_journal_entries[journal_index];
+    BuildStatsJournalEntryMessage(entry->type, entry->arg, entry->tile_x, entry->tile_y);
+    if (!g_ui_message_buffer[0])
+      continue;
 
-  AnimateStatsJournalMarkerToTile(tile_x, tile_y);
-  g_stats_journal_current_entry = journal_index - 1;
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+    g_stats_journal_previous_marker_x = -1;
+    g_stats_journal_previous_marker_y = -1;
+    AnimateStatsJournalMarkerToTile(entry->tile_x, entry->tile_y);
+    g_stats_journal_current_entry = journal_index;
+    return 1;
+  }
+  return 0;
 }
 
 // FUNCTION: SHANDALAR 0x004295f7
@@ -1230,15 +1201,15 @@ static void AnimateStatsJournalMarkerToTile(unsigned int tile_x, unsigned int ti
     {
       while (tile_x != target_x)
       {
-        FillGraphicsRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0xff);
+        FillAdventureRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0xff);
         DelayUiTicks(5);
         if ((tile_x & 1) != 0)
         {
-          FillGraphicsRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0);
+          FillAdventureRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0);
         }
         else
         {
-          BlitGraphicsRect(g_page1_window_bounds, tile_x, tile_y, 2, 2, g_page0_window_bounds, tile_x, tile_y);
+          BlitAdventureRect(g_page1_window_bounds, tile_x, tile_y, 2, 2, g_page0_window_bounds, tile_x, tile_y);
         }
         tile_x += SignNonZero(delta_x);
         tile_y = previous_y + (abs(tile_x - previous_x) * delta_y) / abs(delta_x);
@@ -1248,15 +1219,15 @@ static void AnimateStatsJournalMarkerToTile(unsigned int tile_x, unsigned int ti
     {
       while (tile_y != target_y)
       {
-        FillGraphicsRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0xff);
+        FillAdventureRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0xff);
         DelayUiTicks(5);
         if ((tile_y & 1) != 0)
         {
-          FillGraphicsRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0);
+          FillAdventureRect(g_page0_window_bounds, tile_x, tile_y, 2, 2, 0);
         }
         else
         {
-          BlitGraphicsRect(g_page1_window_bounds, tile_x, tile_y, 2, 2, g_page0_window_bounds, tile_x, tile_y);
+          BlitAdventureRect(g_page1_window_bounds, tile_x, tile_y, 2, 2, g_page0_window_bounds, tile_x, tile_y);
         }
         tile_y += SignNonZero(delta_y);
         tile_x = previous_x + (abs(tile_y - previous_y) * delta_x) / abs(delta_y);
@@ -1276,11 +1247,12 @@ static void AnimateStatsJournalMarkerToTile(unsigned int tile_x, unsigned int ti
   text_width = MeasureMultilineTextWidth(g_page0_window_bounds, g_ui_message_buffer);
   line_height = GetFontLineHeight(g_page0_window_bounds->font_slot);
   g_page2_window_bounds->font_slot = g_page0_window_bounds->font_slot;
-  BlitGraphicsRect(g_page1_window_bounds, (target_x - 2) - text_width / 2, target_y - 2, text_width + 2, line_height + 2,
+  BlitAdventureRect(g_page1_window_bounds, (target_x - 2) - text_width / 2, target_y - 2, text_width + 2, line_height + 2,
                    g_page2_window_bounds, 0, 0xa0);
   ApplyPortraitTintMap(g_page2_window_bounds, 0, 0xa0, text_width + 2, line_height + 2, 0x3f3f3f, 1);
   DrawFormattedTextShadowedCentered(g_page2_window_bounds, 0xff, text_width / 2 + 1, line_height / 2 + 0xa1, g_ui_message_buffer);
-  BlitGraphicsRect(g_page2_window_bounds, 0, 0xa0, text_width + 2, line_height + 2, g_page0_window_bounds,
+  journal_marker_source_x = text_width / 2;
+  BlitAdventureRect(g_page2_window_bounds, 0, 0xa0, text_width + 2, line_height + 2, g_page0_window_bounds,
                    (target_x - 2) - text_width / 2, target_y - 2);
 }
 
@@ -1290,9 +1262,11 @@ void RunStatsWorldMapJournalMenu(void)
   int key_code;
   int menu_context;
   int journal_index;
+  int marker_visible;
+  int marker_entry;
 
+  // Mode 4 leaves the complete indexed map on page one for redraws.
   ShowWorldMapScreen(4);
-  BlitGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
   g_stats_journal_previous_marker_x = -1;
   g_stats_journal_previous_marker_y = g_stats_journal_previous_marker_x;
   for (journal_index = 0; journal_index < g_journal_entry_count; journal_index = journal_index + 1)
@@ -1316,21 +1290,29 @@ void RunStatsWorldMapJournalMenu(void)
   RenderJournalScrollbar(&g_stats_journal_menu_controls[1]);
   g_menu_render_guard = 0;
   g_page0_window_bounds->page_number = 0;
-  SelectStatsJournalEntry(0);
+  if (!SelectStatsJournalEntry(0))
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
 
 retry:
   ConsumeUiTickCount();
+  marker_visible = -1;
+  marker_entry = -1;
   g_stats_journal_menu_selection = -1;
   while (g_stats_journal_menu_selection == -1)
   {
-    if ((((GetUiTickCount() % 0x14) == 0) & ((GetUiTickCount() % 10) == 0)) != 0)
+    int visible = GetUiTickCount() % 20 < 10;
+    if (g_stats_journal_current_entry >= 0 &&
+        (visible != marker_visible || marker_entry != g_stats_journal_current_entry))
     {
-      FillGraphicsRect(g_page0_window_bounds, g_stats_journal_marker_x - 2, g_stats_journal_marker_y - 2, 5, 5, 0xff);
-    }
-    if ((((GetUiTickCount() % 10) == 0) & (GetUiTickCount() % 0x14)) != 0)
-    {
-      BlitGraphicsRect(g_page1_window_bounds, g_stats_journal_marker_x - 2, g_stats_journal_marker_y - 2, 5, 5, g_page0_window_bounds,
-                       g_stats_journal_marker_x, g_stats_journal_marker_y);
+      int x = g_stats_journal_marker_x - 2;
+      int y = g_stats_journal_marker_y - 2;
+      if (visible)
+        FillAdventureRect(g_page0_window_bounds, x, y, 5, 5, 0xff);
+      else
+        // The marker overlaps the label, which page two still holds.
+        BlitAdventureRect(g_page2_window_bounds, journal_marker_source_x, 0xa0, 5, 5, g_page0_window_bounds, x, y);
+      marker_visible = visible;
+      marker_entry = g_stats_journal_current_entry;
     }
     UpdateMouseSnapshot();
     UpdateMenuControlSelection(g_mouse_x_snapshot, g_mouse_y_snapshot, g_mouse_button_down_mask);
@@ -1418,7 +1400,7 @@ int RunAdventureStatsMenu(void)
   }
 
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  FillGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
+  FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
   LoadPcxIntoPageNoPalette("advfac64.pic");
   LoadPcxIntoPage(1, "statbut1.pic");
   BeginSpriteEncodeSession();
@@ -1768,8 +1750,8 @@ void AnalyzeDeckAndMaybeShowReport(int show_ui)
     DrawScaledCenteredTextNoShadow(gs_analyze_0074b870[4], 0xf0, y, 0xff);
     DrawScaledCenteredTextNoShadow(gs_analyze_0074b870[5], 0x110, y, 0xff);
     DrawScaledCenteredTextNoShadow(gs_analyze_0074b870[6], 0x130, y, 0xff);
-    DrawGraphicsLine(g_page0_window_bounds, 0, y * 2 + 0x18, global_screen_width - 1, y * 2 + 0x18, 0xf4);
-    DrawGraphicsLine(g_page0_window_bounds, 0x130, 0, 0x130, global_screen_height - 1, 0xf4);
+    DrawAdventureLine(g_page0_window_bounds, 0, y * 2 + 0x18, global_screen_width - 1, y * 2 + 0x18, 0xf4);
+    DrawAdventureLine(g_page0_window_bounds, 0x130, 0, 0x130, global_screen_height - 1, 0xf4);
     y = 0x20;
     DrawScaledTextNoShadow(gs_analyze_0074b870[7], x, y, 0xff);
     DrawDeckAnalysisPercentCentered(card_type_count_by_color[0][0], 0x80, y, 0xff);
