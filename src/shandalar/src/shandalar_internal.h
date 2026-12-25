@@ -455,6 +455,7 @@ void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int 
 void DrawAdventureSpriteUnscaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite);
 void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite);
 void DrawAdventureSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height);
+void RevealAdventureRect(int sx, int sy, int width, int height, int x, int y, int tile_w, int tile_h);
 void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
                  FacemakerWindowBounds *dst, int x, int y);
 int FindWorldMagicCardIndex(shandalar_worldmagic_index_t world_magic_slot_index);

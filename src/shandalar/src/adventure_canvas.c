@@ -145,7 +145,7 @@ int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst)
   return texture && SDL_RenderTexture(canvas.renderer, texture, NULL, &bounds);
 }
 
-static int blit_screen(SDL_Surface *strip, SDL_Rect dst)
+static int set_strip_palette(SDL_Surface *strip)
 {
   SDL_Palette *palette = SDL_CreateSurfacePalette(strip);
   SDL_Color colors[256];
@@ -154,7 +154,7 @@ static int blit_screen(SDL_Surface *strip, SDL_Rect dst)
     uint32_t c = canvas.palette[i];
     colors[i] = (SDL_Color){(c >> 16) & 255, (c >> 8) & 255, c & 255, 255};
   }
-  return palette && SDL_SetPaletteColors(palette, colors, 0, 256) && adventure_canvas_blit(strip, dst);
+  return palette && SDL_SetPaletteColors(palette, colors, 0, 256);
 }
 
 SDL_Surface *adventure_canvas_capture(SDL_Rect area)
@@ -185,20 +185,80 @@ int adventure_canvas_blit(SDL_Surface *source, SDL_Rect dst)
   return ok;
 }
 
-int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y)
+static SDL_Surface *page_strip(const DIBSurface *page, SDL_Rect src)
 {
   if (!page || !page->pBits || page->bitsPerPixel != 8 || src.w <= 0 || src.h <= 0 ||
       src.x < 0 || src.y < 0 || src.x > page->width - src.w || src.y > page->height - src.h)
-    return 0;
+    return NULL;
 
   // Only convert the requested strip, never the whole scratch page.
   int pitch = page->width + page->rowPadding;
   uint8_t *bits = (uint8_t *)page->pBits + src.y * pitch + src.x;
   SDL_Surface *strip = SDL_CreateSurfaceFrom(src.w, src.h, SDL_PIXELFORMAT_INDEX8, bits, pitch);
+  if (strip && !set_strip_palette(strip))
+  {
+    SDL_DestroySurface(strip);
+    return NULL;
+  }
+  return strip;
+}
+
+int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y)
+{
+  SDL_Surface *strip = page_strip(page, src);
+  int ok = strip && adventure_canvas_blit(strip, (SDL_Rect){x, y, src.w, src.h});
+  SDL_DestroySurface(strip);
+  return ok;
+}
+
+int adventure_reveal_begin(AdventureReveal *reveal, const DIBSurface *page, SDL_Rect src,
+                           int x, int y, int tile_w, int tile_h, unsigned seed)
+{
+  if (tile_w <= 0 || tile_h <= 0 || src.w <= 0 || src.h <= 0)
+    return 0;
+  unsigned columns = 1 + (src.w - 1) / tile_w;
+  unsigned rows = 1 + (src.h - 1) / tile_h;
+  // Preserve the original padded power-of-two permutation, but only draw
+  // the real tiles. The generator visits every index once per period.
+  Uint64 padded = (Uint64)(columns + 1) * (rows + 1);
+  if (padded > 0x80000000u)
+    return 0;
+  unsigned period = 1;
+  while (period < padded)
+    period <<= 1;
+
+  SDL_Surface *strip = page_strip(page, src);
   if (!strip)
     return 0;
-  int ok = blit_screen(strip, (SDL_Rect){x, y, src.w, src.h});
+  SDL_Surface *image = SDL_ConvertSurface(strip, canvas.screen->format);
   SDL_DestroySurface(strip);
+  if (!image)
+    return 0;
+  *reveal = (AdventureReveal){image, x, y, tile_w, tile_h, columns, columns * rows, 0, seed, period - 1};
+  return 1;
+}
+
+int adventure_reveal_draw_to(AdventureReveal *reveal, unsigned target)
+{
+  SDL_Rect clip;
+  if (!SDL_FlushRenderer(canvas.renderer) || !SDL_GetRenderClipRect(canvas.renderer, &clip))
+    return 0;
+  SDL_SetSurfaceClipRect(canvas.screen, &clip);
+  int ok = 1;
+  while (ok && reveal->drawn < target && reveal->drawn < reveal->count)
+  {
+    reveal->cursor = (reveal->cursor * 33u + 1) & reveal->mask;
+    if (reveal->cursor >= reveal->count)
+      continue;
+    int left = (reveal->cursor % reveal->columns) * reveal->tile_w;
+    int top = (reveal->cursor / reveal->columns) * reveal->tile_h;
+    SDL_Rect src = {left, top, SDL_min(reveal->tile_w, reveal->image->w - left),
+                    SDL_min(reveal->tile_h, reveal->image->h - top)};
+    SDL_Rect dst = {reveal->x + left, reveal->y + top, src.w, src.h};
+    ok = SDL_BlitSurface(reveal->image, &src, canvas.screen, &dst);
+    ++reveal->drawn;
+  }
+  SDL_SetSurfaceClipRect(canvas.screen, NULL);
   return ok;
 }
 
@@ -224,7 +284,7 @@ int adventure_page_scale(const DIBSurface *src, SDL_Rect area, const DIBSurface 
     SDL_DestroySurface(to);
   }
   else if (ok)
-    ok = blit_screen(scaled, target);
+    ok = set_strip_palette(scaled) && adventure_canvas_blit(scaled, target);
   SDL_DestroySurface(scaled);
   SDL_DestroySurface(from);
   return ok;

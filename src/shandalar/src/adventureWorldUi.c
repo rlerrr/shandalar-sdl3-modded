@@ -277,8 +277,6 @@ extern int g_food;
 int ScaleUiCoordinateFrom320(int value);
 void DrawEncodedImageUnscaledClipped(FacemakerWindowBounds *dst, int x, int y, EncodedImage *encoded_image);
 void DrawWorldUiFormattedText(FacemakerWindowBounds *window, int color_index, int x, int y, char *format, ...);
-unsigned int BlitRectByRandomTileOrder(HDC dst_hdc, int dst_x, int dst_y, int width, int height, int block_w, int block_h,
-                                       HDC src_hdc, int src_x, int src_y);
 void QueueWorldSpriteForDraw(FacemakerWindowBounds *window, int draw_x, int draw_y, int depth_y, EncodedImage *sprite);
 void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int tile_x_end, int tile_y_start, int tile_y_end,
                         int edge_mode, int draw_mode);
@@ -2084,8 +2082,6 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
   AdvMenuRect minimap_clip_rect_scratch;
   AdvMenuRect ui_clip_rect_scratch;
   AdvMenuRect world_clip_rect_scratch;
-  DIBSurface * scaled_0x20;
-  DIBSurface * scaled_0x8c;
   int monster_tile_screen_x;
   int monster_subcell_screen_y;
   int monster_subcell_screen_x;
@@ -2237,43 +2233,22 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
   // The page-one sprite clip is in scratch coordinates, not screen coordinates.
   PushGraphicsClipRect((AdvMenuRect *)scratch_padding, g_page0_window_bounds, saved_clip_rect_ui.x, saved_clip_rect_ui.y, saved_clip_rect_ui.width,
                        saved_clip_rect_ui.height);
-  if (g_world_scene_reveal_effect_pending == 0)
+  // The 1024-wide layout shifts the viewport to the next aligned column.
+  // A reveal must land on exactly the same pixels as the next normal frame.
+  int wide = global_screen_width == 1024;
+  int src_y = g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 16;
+  int dst_x = (ScaleUiCoordinateFrom320(32) + (wide ? 4 : 0)) & ~3;
+  int dst_y = ScaleUiCoordinateFrom320(24);
+  int width = ScaleUiCoordinateFrom320(256) - (wide ? 2 : 0);
+  int height = ScaleUiCoordinateFrom320(140);
+  if (g_world_scene_reveal_effect_pending)
   {
-    if (global_screen_width != 0x400)
-    {
-      BlitAdventureRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
-                       ScaleUiCoordinateFrom320(0x100), ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
-                       ScaleUiCoordinateFrom320(0x20) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
-    }
-    else
-    {
-      BlitAdventureRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
-                       ScaleUiCoordinateFrom320(0x100) - 2, ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
-                       (ScaleUiCoordinateFrom320(0x20) + 4U) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
-    }
-  }
-  else
-  {
-    scaled_0x8c = g_graphics_pages[g_page1_window_bounds->page_number];
-    scaled_0x20 = g_graphics_pages[g_page0_window_bounds->page_number];
-    if (global_screen_width != 0x400)
-    {
-      BlitRectByRandomTileOrder(scaled_0x20->hTempDC,
-                                ScaleUiCoordinateFrom320(0x20) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18),
-                                ScaleUiCoordinateFrom320(0x100), ScaleUiCoordinateFrom320(0x8c), 6, 6,
-                                scaled_0x8c->hTempDC,
-                                0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
-    }
-    else
-    {
-      BlitRectByRandomTileOrder(scaled_0x20->hTempDC,
-                                (ScaleUiCoordinateFrom320(0x20) + 4U) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18),
-                                ScaleUiCoordinateFrom320(0x100) - 2, ScaleUiCoordinateFrom320(0x8c), 8, 8,
-                                scaled_0x8c->hTempDC,
-                                0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
-    }
+    int tile = wide ? 8 : 6;
+    RevealAdventureRect(64, src_y, width, height, dst_x, dst_y, tile, tile);
     g_world_scene_reveal_effect_pending = 0;
   }
+  else
+    BlitAdventureRect(g_page1_window_bounds, 64, src_y, width, height, g_page0_window_bounds, dst_x, dst_y);
 
   PushGraphicsClipRect(&restore_clip_rect_scratch, g_page1_window_bounds, saved_clip_rect_world.x, saved_clip_rect_world.y,
                        saved_clip_rect_world.width, saved_clip_rect_world.height);

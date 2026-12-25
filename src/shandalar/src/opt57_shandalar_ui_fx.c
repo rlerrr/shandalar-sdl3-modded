@@ -15,10 +15,6 @@ int DrawTextFormattedVa(FacemakerWindowBounds *dst, int text_color, int draw_sha
                         int x, int y, char *format, va_list args);
 
 
-// From visitLocation.c (used by BlitRectByStaggeredRandomTileOrder)
-extern int g_ui_fx_lcg_multipliers[0x14];
-
-
 TrueColorSprite *CaptureTrueColorSprite(FacemakerWindowBounds *src, int x, int y, int width, int height,
                                         const unsigned char *palette_rgb)
 {
@@ -108,9 +104,6 @@ void FreeTrueColorSprite(TrueColorSprite *sprite)
   }
 }
 
-
-// Time it takes for random blit rect effect to finish
-#define TILE_REVEAL_MS 1000
 
 // FUNCTION: SHANDALAR 0x0057ae30
 #pragma optimize("gy", on)
@@ -240,411 +233,40 @@ int __cdecl DrawEncodedImageResampledFitBoxCentered(FacemakerWindowBounds *dst, 
   return 0;
 }
 
-// FUNCTION: SHANDALAR 0x0057d180
-unsigned int BlitRectByRandomTileOrderInPlace(HDC dst, int dst_x, int dst_y, int width, int height, int tile_w, int tile_h,
-                                              HDC src)
+// Random tile transitions always reveal page one on the Adventure screen.
+void RevealAdventureRect(int sx, int sy, int width, int height, int x, int y, int tile_w, int tile_h)
 {
-  int blocks_x;
-  int blocks_y;
-  int bit_count;
-  int block_y;
-  COLORREF color;
-  unsigned int bit_cursor;
-  int dst_x_00;
-  int src_block_x;
-  int dst_y_00;
-  int copy_h;
-  unsigned int masked_block_count;
-  unsigned int result;
-  unsigned int modulus;
-  unsigned int lcg_mask;
-  int tiles_batched;
-  int tiles_done;
-  int batch_count;
-  int batch_size;
-  Uint32 start_ticks;
-
-  blocks_x = (unsigned int)(width % tile_w != 0) + width / tile_w;
-  blocks_y = (unsigned int)(height % tile_h != 0) + height / tile_h;
-  bit_cursor = 0x40000000;
-  modulus = 0;
-  masked_block_count = (blocks_y + 1) * (blocks_x + 1);
-  tiles_batched = 0;
-  tiles_done = 0;
-  batch_count = 0;
-  batch_size = 120;
-  start_ticks = SDL_GetTicks();
-  bit_count = 0;
-  do
+  enum { REVEAL_MS = 1000 };
+  AdventureReveal reveal = {0};
+  unsigned seed = rand();
+  int ok = BeginAdventureCanvas(g_page0_window_bounds);
+  if (ok)
   {
-    if ((bit_cursor & masked_block_count) != 0)
+    ok = adventure_reveal_begin(&reveal, g_graphics_pages[g_page1_window_bounds->page_number],
+                                (SDL_Rect){sx, sy, width, height}, x, y, tile_w, tile_h, seed);
+    ok = adventure_canvas_end() && ok;
+  }
+
+  // Use elapsed time so slow frames catch up and fast frames never repeat
+  // tiles. Release the canvas before the host presents and processes events.
+  Uint64 start = SDL_GetTicks();
+  while (ok && reveal.drawn < reveal.count)
+  {
+    Uint64 elapsed = SDL_GetTicks() - start;
+    unsigned target = elapsed >= REVEAL_MS ? reveal.count : 1 + elapsed * reveal.count / REVEAL_MS;
+    if (target > reveal.drawn)
     {
-      if (modulus == 0)
-      {
-        modulus = bit_cursor;
-      }
-      bit_count = bit_count + 1;
+      ok = BeginAdventureCanvas(g_page0_window_bounds);
+      if (!ok)
+        break;
+      ok = adventure_reveal_draw_to(&reveal, target);
+      ok = adventure_canvas_end() && ok;
     }
-    bit_cursor = (int)bit_cursor >> 1;
-  } while (bit_cursor != 0);
-  if (bit_count != 1)
-  {
-    modulus = modulus * 2;
+    if (ok)
+      shandalar_host_pump();
   }
-
-  lcg_mask = 0;
-  bit_cursor = 1;
-  if (1 < (int)modulus)
-  {
-    do
-    {
-      lcg_mask = lcg_mask | bit_cursor;
-      bit_cursor = bit_cursor * 2;
-    } while ((int)bit_cursor < (int)modulus);
-  }
-
-  bit_count = rand();
-  bit_cursor = bit_count % (int)modulus;
-  result = bit_count / (int)modulus;
-
-  while (masked_block_count != 0)
-  {
-    bit_cursor = (bit_cursor * 0x21 + 1) & lcg_mask;
-    result = bit_cursor;
-    if ((int)bit_cursor <= blocks_y * blocks_x)
-    {
-      block_y = (int)bit_cursor / blocks_x;
-      src_block_x = (int)bit_cursor % blocks_x;
-      dst_x_00 = src_block_x * tile_w + dst_x;
-      dst_y_00 = block_y * tile_h + dst_y;
-      bit_count = tile_w;
-      if (width + dst_x <= tile_w + dst_x_00)
-      {
-        bit_count = (dst_x - dst_x_00) + width;
-      }
-      copy_h = tile_h;
-      if (height + dst_y <= tile_h + dst_y_00)
-      {
-        copy_h = (dst_y - dst_y_00) + height;
-      }
-      if ((tile_w == 1) && (tile_h == 1))
-      {
-        color = GetPixel(src, src_block_x, block_y);
-        result = SetPixelV(dst, src_block_x, block_y, color);
-      }
-      else
-      {
-        result = BitBlt(dst, dst_x_00, dst_y_00, bit_count, copy_h, src, dst_x_00, dst_y_00, 0xcc0020);
-      }
-      masked_block_count = masked_block_count - 1;
-      tiles_batched++;
-      tiles_done++;
-      if (tiles_batched >= batch_size)
-      {
-        shandalar_host_pump();
-        tiles_batched = 0;
-        batch_count++;
-        Uint32 elapsed = SDL_GetTicks() - start_ticks;
-        int remaining = blocks_x * blocks_y - tiles_done;
-        if (remaining > 0 && batch_count > 0)
-        {
-          Uint32 avg_per_batch = elapsed / batch_count;
-          int remaining_batches = (remaining + batch_size - 1) / batch_size;
-          Uint32 estimated_total = elapsed + remaining_batches * avg_per_batch;
-          batch_size = (int)((Uint64)batch_size * estimated_total / TILE_REVEAL_MS);
-          if (batch_size < 1) batch_size = 1;
-          if (batch_size > remaining) batch_size = remaining;
-        }
-      }
-    }
-  }
-
-  return result;
-}
-
-// FUNCTION: SHANDALAR 0x0057d330
-unsigned int BlitRectByRandomTileOrder(HDC dst_hdc, int dst_x, int dst_y, int width, int height, int block_w, int block_h,
-                                       HDC src_hdc, int src_x, int src_y)
-{
-  int tiles_x;
-  int tiles_y;
-  unsigned int bit;
-  int bit_count;
-  int tile_x;
-  int tile_y;
-  COLORREF pixel;
-  int draw_x;
-  int draw_y;
-  int copy_w;
-  int copy_h;
-  unsigned int tile_count;
-  unsigned int lfsr_mask;
-  unsigned int lfsr;
-  unsigned int lfsr_limit;
-  unsigned int result;
-  int tiles_batched;
-  int tiles_done;
-  int batch_count;
-  int batch_size;
-  int total_tiles;
-  Uint32 start_ticks;
-
-  tiles_x = width / block_w + (width % block_w != 0);
-  tiles_y = height / block_h + (height % block_h != 0);
-  bit_count = 0;
-  lfsr_limit = 0;
-  tile_count = (unsigned int)((tiles_y + 1) * (tiles_x + 1));
-  tiles_batched = 0;
-  tiles_done = 0;
-  batch_count = 0;
-  total_tiles = tiles_x * tiles_y;
-  batch_size = 120;
-  start_ticks = SDL_GetTicks();
-  bit = 0x40000000;
-  do
-  {
-    if ((tile_count & bit) != 0)
-    {
-      if (lfsr_limit == 0)
-      {
-        lfsr_limit = bit;
-      }
-      bit_count = bit_count + 1;
-    }
-    bit = (unsigned int)((int)bit >> 1);
-  } while (bit != 0);
-  if (bit_count != 1)
-  {
-    lfsr_limit = lfsr_limit * 2;
-  }
-
-  lfsr_mask = 0;
-  bit = 1;
-  while (bit < lfsr_limit)
-  {
-    lfsr_mask = lfsr_mask | bit;
-    bit = bit * 2;
-  }
-
-  bit_count = rand();
-  lfsr = bit_count % lfsr_limit;
-  result = bit_count / lfsr_limit;
-  while (tile_count != 0)
-  {
-    lfsr = (lfsr * 0x21 + 1) & lfsr_mask;
-    result = lfsr;
-    if ((int)lfsr <= tiles_y * tiles_x)
-    {
-      tile_y = (int)lfsr / tiles_x;
-      tile_x = (int)lfsr % tiles_x;
-      draw_x = dst_x + tile_x * block_w;
-      draw_y = dst_y + tile_y * block_h;
-
-      copy_w = block_w;
-      if (dst_x + width <= draw_x + block_w)
-      {
-        copy_w = dst_x + width - draw_x;
-      }
-
-      copy_h = block_h;
-      if (dst_y + height <= draw_y + block_h)
-      {
-        copy_h = dst_y + height - draw_y;
-      }
-
-      if ((block_w == 1) && (block_h == 1))
-      {
-        pixel = GetPixel(src_hdc, tile_x, tile_y);
-        result = SetPixelV(dst_hdc, tile_x, tile_y, pixel);
-      }
-      else
-      {
-        result = BitBlt(dst_hdc, draw_x, draw_y, copy_w, copy_h, src_hdc,
-                        src_x + tile_x * block_w, src_y + tile_y * block_h, SRCCOPY);
-      }
-      tile_count = tile_count - 1;
-      tiles_batched++;
-      tiles_done++;
-      if (tiles_batched >= batch_size)
-      {
-        shandalar_host_pump();
-        tiles_batched = 0;
-        batch_count++;
-        Uint32 elapsed = SDL_GetTicks() - start_ticks;
-        int remaining = total_tiles - tiles_done;
-        if (remaining > 0 && batch_count > 0)
-        {
-          Uint32 avg_per_batch = elapsed / batch_count;
-          int remaining_batches = (remaining + batch_size - 1) / batch_size;
-          Uint32 estimated_total = elapsed + remaining_batches * avg_per_batch;
-          batch_size = (int)((Uint64)batch_size * estimated_total / TILE_REVEAL_MS);
-          if (batch_size < 1) batch_size = 1;
-          if (batch_size > remaining) batch_size = remaining;
-        }
-      }
-    }
-  }
-
-  return result;
-}
-// FUNCTION: SHANDALAR 0x0057d500
-void BlitRectByStaggeredRandomTileOrder(HDC dst_hdc, int x, int y, int w, int h, int strip_width, int active_strip_count,
-                                        int tile_width, int tile_height, HDC src_hdc)
-{
-  int dst_block_y;
-  int iVar1;
-  int block_count_x;
-  int total_block_count;
-  int *state_storage;
-  DWORD tick;
-  int iVar3;
-  int dst_block_x;
-  COLORREF color;
-  unsigned int bit_cursor;
-  int src_block_x;
-  int rand_value;
-  int copy_w;
-  int copy_h;
-  unsigned int masked_block_count;
-  unsigned int modulus;
-  int *state;
-  int state_index;
-  int rng_list_index;
-  int rng_step;
-  int x_offset;
-  int y_loop_counter;
-  int dst_x;
-  int iStack_1c;
-  int y_00;
-  int current_strip_index;
-  int iStack_30;
-  int *piStack_2c;
-  int iStack_20;
-  int iStack_c;
-
-  current_strip_index = -active_strip_count + 1;
-  block_count_x = (unsigned int)(strip_width % tile_width != 0) + strip_width / tile_width;
-  bit_cursor = 0x40000000;
-  total_block_count = ((unsigned int)(h % tile_height != 0) + h / tile_height) * block_count_x;
-  iVar3 = (unsigned int)(w % strip_width != 0) + w / strip_width;
-  modulus = 0;
-  iVar1 = 0;
-  do
-  {
-    if ((bit_cursor & (unsigned int)total_block_count) != 0)
-    {
-      if (modulus == 0)
-      {
-        modulus = bit_cursor;
-      }
-      iVar1 = iVar1 + 1;
-    }
-    bit_cursor = (int)bit_cursor >> 1;
-  } while (bit_cursor != 0);
-  if (iVar1 != 1)
-  {
-    modulus = modulus * 2;
-  }
-
-  state_storage = malloc((size_t)(active_strip_count + iVar3 + 5) * 5 * sizeof(*state_storage));
-  tick = GetTickCount();
-  rng_list_index = -active_strip_count + 2;
-  piStack_2c = state_storage + (current_strip_index + active_strip_count) * 5;
-  piStack_2c[0] = (int)tick % (int)modulus;
-  piStack_2c[1] = 5;
-  piStack_2c[2] = 1;
-  piStack_2c[3] = modulus;
-  piStack_2c[4] = modulus;
-
-  if (rng_list_index < iVar3)
-  {
-    state = state_storage + (rng_list_index + active_strip_count) * 5;
-    do
-    {
-      *state = (state[-5] * 5 + 1) % (int)modulus;
-      rng_step = ((rng_list_index % 0x14) + 0x14) % 0x14;
-      rng_list_index = rng_list_index + 1;
-      state[1] = g_ui_fx_lcg_multipliers[rng_step] * 4 + 1;
-      state[2] = 1;
-      state[3] = modulus;
-      state[4] = modulus;
-      state = state + 5;
-    } while (rng_list_index < iVar3);
-  }
-
-  if (current_strip_index < iVar3)
-  {
-    x_offset = strip_width * current_strip_index;
-    do
-    {
-      iStack_1c = active_strip_count;
-      if (current_strip_index < active_strip_count + current_strip_index)
-      {
-        iStack_c = active_strip_count;
-        do
-        {
-          iStack_30 = current_strip_index;
-          iVar1 = current_strip_index + iStack_1c;
-          if (iVar3 <= current_strip_index + iStack_1c)
-          {
-            iVar1 = iVar3;
-          }
-          if (current_strip_index < iVar1)
-          {
-            iStack_20 = x_offset;
-            state = piStack_2c;
-            do
-            {
-              rand_value = (state[1] * state[0] + state[2]) % state[3];
-              state[0] = rand_value;
-              state[4] = state[4] + -1;
-              if (rand_value < total_block_count)
-              {
-                dst_block_y = rand_value / block_count_x;
-                src_block_x = rand_value % block_count_x;
-                dst_x = src_block_x * tile_width + x + iStack_20;
-                dst_block_x = dst_block_y * tile_height + y;
-                copy_w = tile_width;
-                if (w + x <= tile_width + dst_x)
-                {
-                  copy_w = (w - dst_x) + x;
-                }
-                copy_h = tile_height;
-                if (h + y <= tile_height + dst_block_x)
-                {
-                  copy_h = y + (h - dst_block_x);
-                }
-                if (-1 < iStack_30)
-                {
-                  if ((tile_width == 1) && (tile_height == 1))
-                  {
-                    color = GetPixel(src_hdc, src_block_x, dst_block_y);
-                    SetPixel(dst_hdc, src_block_x, dst_block_y, color);
-                  }
-                  else
-                  {
-                    BitBlt(dst_hdc, dst_x, dst_block_x, copy_w, copy_h, src_hdc, dst_x, dst_block_x, 0xcc0020);
-                  }
-                }
-              }
-              iStack_20 = iStack_20 + strip_width;
-              state = state + 5;
-              iStack_30 = iStack_30 + 1;
-            } while (iStack_30 < iVar1);
-          }
-          iStack_1c = iStack_1c + -1;
-          iStack_c = iStack_c + -1;
-        } while (iStack_c != 0);
-      }
-      if (piStack_2c[4] < 1)
-      {
-        piStack_2c = piStack_2c + 5;
-        x_offset = x_offset + strip_width;
-        current_strip_index = current_strip_index + 1;
-      }
-    } while (current_strip_index < iVar3);
-  }
-
-  free(state_storage);
+  SDL_DestroySurface(reveal.image);
+  if (!ok)
+    BlitAdventureRect(g_page1_window_bounds, sx, sy, width, height, g_page0_window_bounds, x, y);
 }
 #pragma optimize("", on)

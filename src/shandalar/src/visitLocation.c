@@ -63,10 +63,6 @@ int ParseDeckFileIntoInitialLibrary(char *deck_path, csvid_and_numcards *library
 int ApplyPortraitPaletteMap(FacemakerWindowBounds *page, int src_x, int src_y, unsigned int width, int height, char *palette_source_path, char *portrait_path);
 
 void DrawFormattedTextNoShadowCentered(FacemakerWindowBounds *dst, int text_color, int x, int y, char *world_magic_button_sprite, ...);
-unsigned int BlitRectByRandomTileOrderInPlace(HDC dst, int dst_x, int dst_y, int width, int height, int tile_w, int tile_h, HDC src);
-void BlitRectByStaggeredRandomTileOrder(HDC dst_hdc, int x, int y, int w, int h, int strip_width, int active_strip_count,
-                                        int tile_width, int tile_height, HDC src_hdc);
-
 void DestroyAllCardBackgrounds(void);
 void DestroyAllBigArts(void);
 void DestroyAllSmallArts(void);
@@ -301,9 +297,6 @@ AdvMenuControl g_town_icon_menu_controls[5] = {
     {0xea, 0x8d, 0xaa, 0x5d, 0xea, 0x8d, 0xaa, 0x5d, 1, (AdvMenuRenderCallback)RenderTownIconMenuControl, (AdvMenuActivateCallback)VisitTownWiseman, 3, 4, 0, 0, 0, 0, {0, 0, 0, 0}},
 };
 
-// GLOBAL: SHANDALAR 0x005a1870
-int g_ui_fx_lcg_multipliers[0x14] = {5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79};
-
 #define GET_TOWN_PIC(_i) ((g_town_slots[_i].location_type == 1) ? "village.pic" : "city.pic")
 
 int IsCardAvailable(csvid_t csvid, int expansion);
@@ -481,26 +474,17 @@ void AnimateVisitBackdropZoomIn(char *pcx_path)
 // FUNCTION: SHANDALAR 0x004ed6b9
 int ShowWizardVisitBackdrop(char *pcx_path)
 {
-  DIBSurface *src;
-  DIBSurface *dst;
-  int x;
-  int y;
-  int w;
-  int h;
-
-  x = ScaleUiCoordinate(0x40);
-  y = ScaleUiCoordinate(0x30);
-  w = ScaleUiCoordinate(0x200);
-  h = ScaleUiCoordinate(0x118);
-
-  src = g_graphics_pages[g_page1_window_bounds->page_number];
-  dst = g_graphics_pages[g_page0_window_bounds->page_number];
+  int x = ScaleUiCoordinate(0x40);
+  int y = ScaleUiCoordinate(0x30);
+  int w = ScaleUiCoordinate(0x200);
+  int h = ScaleUiCoordinate(0x118);
 
   LoadPcxResource(1, 0, global_screen_height - 0x118, pcx_path, (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x118, 0x200, 0x118, g_page1_window_bounds,
                           x, y, w, h);
   DrawVisitScreenOverlays(g_page1_window_bounds);
-  BlitRectByStaggeredRandomTileOrder(dst->hTempDC, x, y, w, h, 0x20, 3, 8, 8, src->hTempDC);
+  // Wizard visits present only the finished backdrop.
+  BlitAdventureRect(g_page1_window_bounds, x, y, w, h, g_page0_window_bounds, x, y);
   return 0;
 }
 
@@ -2652,8 +2636,6 @@ int ParseDeckFileIntoInitialLibrary(char *deck_path, csvid_and_numcards *library
 // FUNCTION: SHANDALAR 0x004f6886
 void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, int mode)
 {
-  DIBSurface *dst_page;                /* ebp-0x30 */
-  DIBSurface *src_page;                /* ebp-0x2c */
   int dst_right;                       /* ebp-0x28 */
   int dst_bottom;                      /* ebp-0x24 */
   EncodedImage *face_sprite;           /* ebp-0x20 */
@@ -2713,28 +2695,19 @@ void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, i
                             "advfac64.pic");
   }
 
+  int x = x_320 - ScaleUiCoordinate(0x5a);
+  int y = y_200 + ScaleUiCoordinate(0x2d);
+  int size = ScaleUiCoordinate(0xb4);
   if (mode == 0)
-  {
-    BlitAdventureRect(g_page1_window_bounds, dst_right, dst_bottom, ScaleUiCoordinate(0xb4), ScaleUiCoordinate(0xb4), g_page0_window_bounds,
-                     x_320 - ScaleUiCoordinate(0x5a), y_200 + ScaleUiCoordinate(0x2d));
-  }
+    BlitAdventureRect(g_page1_window_bounds, dst_right, dst_bottom, size, size, g_page0_window_bounds, x, y);
   else
+    RevealAdventureRect(dst_right, dst_bottom, size, size, x, y, 3, 3);
+
+  if (mode == 1)
   {
-    src_page = g_graphics_pages[g_page1_window_bounds->page_number];
-    dst_page = g_graphics_pages[g_page0_window_bounds->page_number];
-
-    BlitAdventureRect(g_page1_window_bounds, dst_right, dst_bottom, ScaleUiCoordinate(0xb4), ScaleUiCoordinate(0xb4), g_page1_window_bounds,
-                     x_320 - ScaleUiCoordinate(0x5a), y_200 + ScaleUiCoordinate(0x2d));
-    BlitRectByRandomTileOrderInPlace(dst_page->hTempDC, x_320 - ScaleUiCoordinate(0x5a), y_200 + ScaleUiCoordinate(0x2d), ScaleUiCoordinate(0xb4),
-                                     ScaleUiCoordinate(0xb4), 3, 3, src_page->hTempDC);
-
-    if (mode == 1)
-    {
-      BlitRectByRandomTileOrderInPlace(dst_page->hTempDC,
-                                       x_320 - ScaleUiCoordinate((int)portrait_frame_sprite->width / 2 + -0xb), y_200,
-                                       ScaleUiCoordinate(portrait_frame_sprite->width + -0x16),
-                                       ScaleUiCoordinate((int)portrait_frame_sprite->height), 2, 2, src_page->hTempDC);
-    }
+    int left = x_320 - ScaleUiCoordinate(portrait_frame_sprite->width / 2 - 11);
+    RevealAdventureRect(left, y_200, ScaleUiCoordinate(portrait_frame_sprite->width - 22),
+                        ScaleUiCoordinate(portrait_frame_sprite->height), left, y_200, 2, 2);
   }
 
   FreeSpriteBlob(face_sprite);

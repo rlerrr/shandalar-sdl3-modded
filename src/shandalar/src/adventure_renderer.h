@@ -39,6 +39,16 @@ SDL_Surface *adventure_button_surface(const COLORREF *colors, int width, int hei
 int adventure_canvas_fill(SDL_Rect rect, unsigned color);
 int adventure_canvas_line(int x, int y, int x2, int y2, unsigned color);
 int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst);
+// The snapshot belongs to the caller and survives host pumps between batches.
+typedef struct AdventureReveal {
+  SDL_Surface *image;
+  int x, y, tile_w, tile_h;
+  unsigned columns, count, drawn, cursor, mask;
+} AdventureReveal;
+
+int adventure_reveal_begin(AdventureReveal *reveal, const struct DIBSurface *page, SDL_Rect src,
+                           int x, int y, int tile_w, int tile_h, unsigned seed);
+int adventure_reveal_draw_to(AdventureReveal *reveal, unsigned target);
 int adventure_canvas_copy(const struct DIBSurface *page, SDL_Rect src, int x, int y);
 typedef struct SDL_Texture SDL_Texture;
 SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
