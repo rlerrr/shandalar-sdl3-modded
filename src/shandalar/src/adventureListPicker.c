@@ -9,6 +9,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "platform/asset_manager.h"
 #include "magic/src/global_other.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
@@ -34,7 +35,6 @@ void DrawCenteredTextLineWithShadow(char *text, int center_x, int y, int color_i
 void DrawScaledTextNoShadow(char *text, int x, int y, int color_index);
 void DrawFormattedTextNoShadowCentered(FacemakerWindowBounds *dst, int text_color, int x, int y, char *format, ...);
 
-void WriteGraphicsScanline(unsigned int *scanline_data, int page_number, int dst_x, int dst_y, unsigned int byte_count);
 
 typedef ptrdiff_t INT_PTR;
 
@@ -82,16 +82,10 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
   int accept_key;
   int key_code;
   char *accept_keys;
-  int sprite_copy_index;
   EncodedImage *sprite_load_buffer[13];
   TrueColorSprite *confirm_button_sprites[3];
-  EncodedImage *unused_sprite_row_3[3];
-  EncodedImage *unused_sprite_row_2[3];
-  EncodedImage *unused_sprite_2;
-  EncodedImage *unused_sprite_row_1[3];
   EncodedImage *buy_button_sprite;
   int hover_index;
-  EncodedImage *unused_sprite_1;
   int has_input;
   int y_step;
   int selected_index;
@@ -158,12 +152,12 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
   if (g_duel_active == 0)
   {
     ReadPalette("todpal.tr", (char *)0);
-    ClearGraphicsPageWithPaletteColor(0, 0);
+    FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
     SelectPalette(global_main_hdc, g_realized_palette_handle, FALSE);
 
     LoadPcxIntoPageNoPalette("advfac64.pic");
     LoadPcxResource(1, 0, 0, "seedeck.pic", &g_palette_data_words);
-    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
+    ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
 
     x = 0;
     row_count = 0;
@@ -205,35 +199,32 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       }
     }
 
+    if (!visible_count && require_selection)
+      return -1;
+
     DrawCenteredTextLineWithShadow(title, 0xa0, 2, 0xff);
     hover_index = -1;
     has_input = 0;
 
     ReadSpriteEntryPointers(&sprite_load_buffer[0], "BuyButtons.spr");
     buy_button_sprite = sprite_load_buffer[0];
-    unused_sprite_1 = sprite_load_buffer[1];
-    unused_sprite_2 = sprite_load_buffer[2];
-    for (sprite_copy_index = 0; sprite_copy_index < 3; sprite_copy_index = sprite_copy_index + 1)
-    {
-      unused_sprite_row_1[sprite_copy_index] = sprite_load_buffer[sprite_copy_index + 3];
-    }
-    for (sprite_copy_index = 0; sprite_copy_index < 3; sprite_copy_index = sprite_copy_index + 1)
-    {
-      unused_sprite_row_2[sprite_copy_index] = sprite_load_buffer[sprite_copy_index + 6];
-    }
-    for (sprite_copy_index = 0; sprite_copy_index < 3; sprite_copy_index = sprite_copy_index + 1)
-    {
-      unused_sprite_row_3[sprite_copy_index] = sprite_load_buffer[sprite_copy_index + 9];
-    }
+    unsigned int art_revision;
+  redraw_cards:
+    art_revision = shandalar_assets_revision();
     for (i = 0; visible_count > i; i = i + 1)
     {
       DrawAdventureCard(cards[card_indices[i]], card_draw_x[i], card_draw_y[i], 0, "");
     }
 
+    if (hover_index != -1)
+      DrawAdventureCard(cards[hover_index], 8, 0x40, 1, "");
+
   get_input:
     do
     {
       UpdateMouseSnapshot();
+      if (art_revision != shandalar_assets_revision())
+        goto redraw_cards;
       selected_index = -1;
       g_mouse_x_snapshot = (g_mouse_x_snapshot * 0x140) / global_screen_width;
       g_mouse_y_snapshot = (g_mouse_y_snapshot * 0xf0) / global_screen_height;
@@ -254,7 +245,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       }
 
       if ((selected_index != -1) &&
-          (cards[selected_index] != cards[hover_index]))
+          (hover_index == -1 || cards[selected_index] != cards[hover_index]))
       {
         DrawAdventureCard(cards[selected_index], 8, 0x40, 1, "");
         hover_index = selected_index;
@@ -287,6 +278,14 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
     if (require_selection != 0)
     {
       BuildAdventureListConfirmButtonSprites(confirm_button_sprites);
+      if (!confirm_button_sprites[0] || !confirm_button_sprites[1] || !confirm_button_sprites[2])
+      {
+        for (i = 0; i < 3; ++i)
+          FreeTrueColorSprite(confirm_button_sprites[i]);
+        FreeSpriteBlob(buy_button_sprite);
+        DestroyCachedCardArt();
+        return -1;
+      }
       modal_x = ScaleUiCoordinateFrom320(0xdc) / 2;
       modal_y = ScaleUiCoordinateFrom320(0x34) / 2;
       modal_w = ScaleUiCoordinateFrom320(0xc5) / 2;
@@ -298,31 +297,26 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       button_y = modal_y + modal_h + ScaleUiCoordinateFrom320(8) / 2;
       restore_h = button_y + button_h - modal_y;
 
-      BlitGraphicsRect(g_page0_window_bounds,
-                       modal_x,
-                       modal_y,
-                       modal_w,
-                       restore_h,
-                       g_page1_window_bounds,
-                       modal_x,
-                       modal_y);
+      AdventureBackground saved = SaveAdventureBackground(modal_x, modal_y, modal_w, restore_h);
 
       strcpy(g_ui_message_buffer, gs_showcard_text_0077e110.title);
-      DrawEncodedImageResampled(g_page0_window_bounds,
-                                modal_x,
-                                modal_y,
-                                modal_w,
-                                modal_h,
-                                buy_button_sprite);
+      DrawAdventureSprite(g_page0_window_bounds, modal_x, modal_y, modal_w, modal_h, buy_button_sprite);
+      unsigned int preview_revision = shandalar_assets_revision();
       DrawAdventureCardSized(cards[selected_index], 0x7a, 0x29, 0x4b, 0x70, 1, "");
 
       g_page0_window_bounds->font_slot = 1;
       DrawScaledTextNoShadow(g_ui_message_buffer, 0x76, 0x20, 0x1b);
 
+      int last_accept = -1, last_cancel = -1;
       ClearInputAndWaitForMouseRelease();
       do
       {
         UpdateMouseSnapshot();
+        if (preview_revision != shandalar_assets_revision())
+        {
+          preview_revision = shandalar_assets_revision();
+          DrawAdventureCardSized(cards[selected_index], 0x7a, 0x29, 0x4b, 0x70, 1, "");
+        }
         accept_state = ((accept_x <= g_mouse_x_snapshot) && (g_mouse_x_snapshot <= accept_x + button_w) &&
                         (button_y <= g_mouse_y_snapshot) && (g_mouse_y_snapshot <= button_y + button_h))
                            ? ((g_mouse_button_mask_snapshot & 1U) ? 2 : 1)
@@ -332,15 +326,20 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
                            ? ((g_mouse_button_mask_snapshot & 1U) ? 2 : 1)
                            : 0;
 
-        DrawTrueColorSpriteResampled(g_page0_window_bounds, accept_x, button_y, button_w, button_h,
-                                     confirm_button_sprites[accept_state]);
-        DrawTrueColorSpriteResampled(g_page0_window_bounds, cancel_x, button_y, button_w, button_h,
-                                     confirm_button_sprites[cancel_state]);
+        if (accept_state != last_accept || cancel_state != last_cancel)
+        {
+          last_accept = accept_state;
+          last_cancel = cancel_state;
+          DrawTrueColorSpriteResampled(g_page0_window_bounds, accept_x, button_y, button_w, button_h,
+                                       confirm_button_sprites[accept_state]);
+          DrawTrueColorSpriteResampled(g_page0_window_bounds, cancel_x, button_y, button_w, button_h,
+                                       confirm_button_sprites[cancel_state]);
 
-        DrawAdventureListConfirmButtonText("Yes", accept_x + button_w / 2, button_y + button_h / 2,
-                                           (accept_state == 0) ? 0x1b : 0x1a, accept_state);
-        DrawAdventureListConfirmButtonText("No", cancel_x + button_w / 2, button_y + button_h / 2,
-                                           (cancel_state == 0) ? 0x1b : 0x1a, cancel_state);
+          DrawAdventureListConfirmButtonText("Yes", accept_x + button_w / 2, button_y + button_h / 2,
+                                             (accept_state == 0) ? 0x1b : 0x1a, accept_state);
+          DrawAdventureListConfirmButtonText("No", cancel_x + button_w / 2, button_y + button_h / 2,
+                                             (cancel_state == 0) ? 0x1b : 0x1a, cancel_state);
+        }
 
         if ((g_mouse_button_mask_snapshot & 1U) != 0)
         {
@@ -378,9 +377,9 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       for (i = 0; i < 3; i++)
         FreeTrueColorSprite(confirm_button_sprites[i]);
 
+      FinishAdventureBackground(saved, accept_key == 0);
       if (accept_key == 0)
       {
-        BlitGraphicsRect(g_page1_window_bounds, modal_x, modal_y, modal_w, restore_h, g_page0_window_bounds, modal_x, modal_y);
         ClearInputAndWaitForMouseRelease();
         goto get_input;
       }

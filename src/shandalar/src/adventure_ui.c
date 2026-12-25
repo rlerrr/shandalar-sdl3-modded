@@ -763,6 +763,34 @@ int BeginAdventureCanvas(FacemakerWindowBounds *dst)
          adventure_canvas_begin(pixels, global_screen_width, global_screen_height, pitch, palette, clip);
 }
 
+// Card art can contain colors outside the active palette. Keep those pixels
+// intact while a confirmation panel covers the screen.
+AdventureBackground SaveAdventureBackground(int x, int y, int width, int height)
+{
+  AdventureBackground saved = {NULL, x, y, width, height};
+  if (BeginAdventureCanvas(g_page0_window_bounds))
+  {
+    saved.pixels = adventure_canvas_capture((SDL_Rect){x, y, width, height});
+    adventure_canvas_end();
+  }
+  if (!saved.pixels)
+    BlitGraphicsRect(g_page0_window_bounds, x, y, width, height, g_page1_window_bounds, x, y);
+  return saved;
+}
+
+void FinishAdventureBackground(AdventureBackground saved, int restore)
+{
+  if (restore && !saved.pixels)
+    BlitAdventureRect(g_page1_window_bounds, saved.x, saved.y, saved.width, saved.height,
+                      g_page0_window_bounds, saved.x, saved.y);
+  else if (restore && BeginAdventureCanvas(g_page0_window_bounds))
+  {
+    adventure_canvas_blit(saved.pixels, (SDL_Rect){saved.x, saved.y, saved.width, saved.height});
+    adventure_canvas_end();
+  }
+  SDL_DestroySurface(saved.pixels);
+}
+
 void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color)
 {
   // Negative colors are packed RGB and 255 is literal white in FillGraphicsRect.

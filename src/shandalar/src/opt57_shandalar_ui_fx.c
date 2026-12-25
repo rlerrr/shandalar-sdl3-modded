@@ -8,6 +8,7 @@
 
 #include "facemaker/src/facemaker_types.h"
 #include "shandalar_internal.h"
+#include "adventure_renderer.h"
 
 int DrawTextFormattedVa(FacemakerWindowBounds *dst, int text_color, int draw_shadow,
                         int scale_to_screen, int center_x, int center_y,
@@ -70,6 +71,14 @@ void DrawTrueColorSpriteResampled(FacemakerWindowBounds *dst, int x, int y, int 
 
   if (!dst || !sprite || width <= 0 || height <= 0)
     return;
+  if (BeginAdventureCanvas(dst))
+  {
+    SDL_Surface *button = adventure_button_surface(sprite->pixels, sprite->width, sprite->height);
+    int ok = adventure_canvas_blit(button, (SDL_Rect){x, y, width, height});
+    SDL_DestroySurface(button);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
   page = g_graphics_pages[dst->page_number];
   if (!page)
     return;

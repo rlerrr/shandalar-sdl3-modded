@@ -258,7 +258,7 @@ void ShowTownHintTextPopup(int hint_index)
     button_sprites[i] = loaded_button_sprites[9 + i];
   }
 
-  DrawEncodedImageResampled(g_page0_window_bounds,
+  DrawAdventureSprite(g_page0_window_bounds,
                             ScaleUiCoordinate(0xdc),
                             ScaleUiCoordinate(0x34),
                             ScaleUiCoordinate(0xc5),

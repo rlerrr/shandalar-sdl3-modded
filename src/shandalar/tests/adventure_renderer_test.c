@@ -205,6 +205,24 @@ int main(int argc, char **argv)
   CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 4, 4}, 255));
   CHECK(adventure_canvas_end());
   CHECK(frame[0][0] == 0 && (frame[1][1] & 0xffffff) == 0xffffff);
+  // Confirmation overlays must preserve off-palette artwork and the pitch.
+  frame[2][1] = 0x123456;
+  frame[2][2] = 0x654321;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(!adventure_canvas_capture((SDL_Rect){7, 2, 2, 1}));
+  SDL_Surface *saved = adventure_canvas_capture((SDL_Rect){1, 2, 2, 1});
+  CHECK(saved);
+  COLORREF button_colors[] = {(COLORREF)-1, 0x332211};
+  SDL_Surface *button = adventure_button_surface(button_colors, 2, 1);
+  CHECK(button && adventure_canvas_blit(button, (SDL_Rect){1, 2, 2, 1}));
+  SDL_DestroySurface(button);
+  CHECK(adventure_canvas_end());
+  CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x112233);
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_blit(saved, (SDL_Rect){1, 2, 2, 1}));
+  SDL_DestroySurface(saved);
+  CHECK(adventure_canvas_end());
+  CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x654321);
   adventure_world_reset();
 
   sprite->total_size--;

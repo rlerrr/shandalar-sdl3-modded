@@ -154,11 +154,33 @@ static int blit_screen(SDL_Surface *strip, SDL_Rect dst)
     uint32_t c = canvas.palette[i];
     colors[i] = (SDL_Color){(c >> 16) & 255, (c >> 8) & 255, c & 255, 255};
   }
+  return palette && SDL_SetPaletteColors(palette, colors, 0, 256) && adventure_canvas_blit(strip, dst);
+}
+
+SDL_Surface *adventure_canvas_capture(SDL_Rect area)
+{
+  SDL_Rect bounds = {0, 0, canvas.screen->w, canvas.screen->h};
+  SDL_Rect clipped;
+  if (!SDL_GetRectIntersection(&area, &bounds, &clipped) || !SDL_RectsEqual(&area, &clipped) ||
+      !SDL_FlushRenderer(canvas.renderer))
+    return NULL;
+  SDL_Surface *copy = SDL_CreateSurface(area.w, area.h, canvas.screen->format);
+  if (copy && !SDL_BlitSurface(canvas.screen, &area, copy, NULL))
+  {
+    SDL_DestroySurface(copy);
+    return NULL;
+  }
+  return copy;
+}
+
+int adventure_canvas_blit(SDL_Surface *source, SDL_Rect dst)
+{
   SDL_Rect clip;
-  int ok = palette && SDL_SetPaletteColors(palette, colors, 0, 256) &&
-           SDL_FlushRenderer(canvas.renderer) && SDL_GetRenderClipRect(canvas.renderer, &clip);
-  if (ok && SDL_SetSurfaceClipRect(canvas.screen, &clip))
-    ok = SDL_BlitSurface(strip, NULL, canvas.screen, &dst);
+  if (!source || !SDL_FlushRenderer(canvas.renderer) || !SDL_GetRenderClipRect(canvas.renderer, &clip))
+    return 0;
+  int ok = 1;
+  if (SDL_SetSurfaceClipRect(canvas.screen, &clip))
+    ok = SDL_BlitSurfaceScaled(source, NULL, canvas.screen, &dst, SDL_SCALEMODE_NEAREST);
   SDL_SetSurfaceClipRect(canvas.screen, NULL);
   return ok;
 }

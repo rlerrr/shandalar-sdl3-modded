@@ -445,6 +445,13 @@ void DrawCenteredTextLineClamped(char *text, int center_x, int y, int color_inde
 int MeasureTextLineWidth(char *text);
 void DrawAdventureLine(FacemakerWindowBounds *dst, int x1, int y1, int x2, int y2, int color);
 void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color);
+typedef struct AdventureBackground {
+  struct SDL_Surface *pixels;
+  int x, y, width, height;
+} AdventureBackground;
+
+AdventureBackground SaveAdventureBackground(int x, int y, int width, int height);
+void FinishAdventureBackground(AdventureBackground background, int restore);
 int BeginAdventureCanvas(FacemakerWindowBounds *dst);
 void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,
                         FacemakerWindowBounds *dst, int x, int y, int width, int height);

@@ -1363,8 +1363,7 @@ int RunBuyCardsConfirmPrompt(int card_id, int price)
   button_y = modal_y + modal_h + ScaleUiCoordinate(8);
   restore_h = button_y + button_h - modal_y;
 
-  BlitGraphicsRect(g_page0_window_bounds, modal_x, modal_y, modal_w, restore_h,
-                   g_page1_window_bounds, modal_x, modal_y);
+  AdventureBackground saved = SaveAdventureBackground(modal_x, modal_y, modal_w, restore_h);
   DrawAdventureSprite(g_page0_window_bounds, modal_x, modal_y, modal_w, modal_h, g_buy_cards_preview_panel_sprite);
   DrawAdventureCardSized(card_id, 0x7a, 0x29, 0x4b, 0x70, 1, (char *)&s_empty_buy_card_banner_0058aebc);
   DrawUiScaledCenteredTextNoShadow(g_page0_window_bounds, 0x1b, 0x140, 0x47, g_ui_message_buffer);
@@ -1401,25 +1400,21 @@ int RunBuyCardsConfirmPrompt(int card_id, int price)
                                   (cancel_state == 0) ? 0x1b : 0x1a, cancel_state);
     if ((g_mouse_button_mask_snapshot & 1U) != 0)
     {
-      if (accept_state != 0)
+      if (accept_state || cancel_state)
       {
-        BlitAdventureRect(g_page1_window_bounds, modal_x, modal_y, modal_w, restore_h,
-                         g_page0_window_bounds, modal_x, modal_y);
-        return -2;
-      }
-      if (cancel_state != 0)
-      {
-        BlitAdventureRect(g_page1_window_bounds, modal_x, modal_y, modal_w, restore_h,
-                         g_page0_window_bounds, modal_x, modal_y);
-        return 0;
+        key = accept_state ? -2 : 0;
+        break;
       }
     }
     DelayUiTicks(1);
-  } while (HasQueuedKeyInput() == 0);
+    if (HasQueuedKeyInput())
+    {
+      key = PopNormalizedQueuedKeyInput();
+      break;
+    }
+  } while (1);
 
-  key = PopNormalizedQueuedKeyInput();
-  BlitAdventureRect(g_page1_window_bounds, modal_x, modal_y, modal_w, restore_h,
-                   g_page0_window_bounds, modal_x, modal_y);
+  FinishAdventureBackground(saved, 1);
   return key;
 }
 
