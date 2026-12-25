@@ -1,6 +1,6 @@
 #pragma once
 
-#include <SDL3/SDL_rect.h>
+#include <SDL3/SDL_surface.h>
 
 #include "facemaker/src/facemaker_types.h"
 
@@ -33,6 +33,9 @@ void adventure_canvas_reset(void);
 int adventure_canvas_begin(void *pixels, int width, int height, int pitch,
                            const uint32_t palette[256], SDL_Rect clip);
 int adventure_canvas_end(void);
+SDL_Surface *adventure_canvas_capture(SDL_Rect area);
+int adventure_canvas_blit(SDL_Surface *source, SDL_Rect dst);
+SDL_Surface *adventure_button_surface(const COLORREF *colors, int width, int height);
 int adventure_canvas_fill(SDL_Rect rect, unsigned color);
 int adventure_canvas_line(int x, int y, int x2, int y2, unsigned color);
 int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst);

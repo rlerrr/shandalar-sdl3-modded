@@ -441,18 +441,13 @@ int adventure_menu_cache_row(int entry, int state, const DIBSurface *page,
   return adventure_menu_region(entry, state, page, bounds, bounds, 0);
 }
 
-int adventure_menu_button(int entry, int state, const COLORREF *colors,
-                          int width, int height, SDL_Rect dst)
+SDL_Surface *adventure_button_surface(const COLORREF *colors, int width, int height)
 {
-  if (!valid_slot(entry, state))
-    return 0;
-  if (adventure_menu_select_row(entry, state))
-    return 1;
   if (!colors)
-    return 0;
+    return NULL;
   SDL_Surface *surface = SDL_CreateSurface(width, height, SDL_PIXELFORMAT_ARGB8888);
   if (!surface)
-    return 0;
+    return NULL;
   for (int y = 0; y < height; ++y)
   {
     uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + y * surface->pitch);
@@ -463,6 +458,19 @@ int adventure_menu_button(int entry, int state, const COLORREF *colors,
                                             (c & 0xff00) | ((c >> 16) & 255);
     }
   }
+  return surface;
+}
+
+int adventure_menu_button(int entry, int state, const COLORREF *colors,
+                          int width, int height, SDL_Rect dst)
+{
+  if (!valid_slot(entry, state))
+    return 0;
+  if (adventure_menu_select_row(entry, state))
+    return 1;
+  SDL_Surface *surface = adventure_button_surface(colors, width, height);
+  if (!surface)
+    return 0;
   return store_region(entry, state, surface, dst, 1);
 }
 
