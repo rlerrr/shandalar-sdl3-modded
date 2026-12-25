@@ -254,6 +254,26 @@ int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, 
   return !SDL_SetSurfaceClipRect(dst, &clip) || SDL_BlitSurface(entry->surface, NULL, dst, &at);
 }
 
+int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
+                                 SDL_Rect target, const EncodedImage *sprite)
+{
+  SDL_Surface *dst = world_page(page, 1);
+  if (!dst || target.w <= 0 || target.h <= 0)
+    return 0;
+  if (!SDL_SetSurfaceClipRect(dst, &clip))
+    return 1;
+  // The indexed resampler treats zero as transparent even in raw spans.
+  SDL_Surface *image = decode_sprite(sprite, NULL, 0);
+  if (!image)
+    return 0;
+  SDL_Surface *scaled = SDL_CreateSurface(target.w, target.h, SDL_PIXELFORMAT_INDEX8);
+  int ok = scaled && SDL_StretchSurface(image, NULL, scaled, NULL, SDL_SCALEMODE_NEAREST) &&
+           SDL_SetSurfaceColorKey(scaled, true, 0) && SDL_BlitSurface(scaled, NULL, dst, &target);
+  SDL_DestroySurface(scaled);
+  SDL_DestroySurface(image);
+  return ok;
+}
+
 void adventure_menu_load(EncodedImage *const sprites[4],
                          const uint32_t palette[256])
 {

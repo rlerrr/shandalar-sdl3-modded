@@ -149,6 +149,27 @@ int main(int argc, char **argv)
   data.bytes[offsetof(EncodedImage, spans) + 3] = 1;
   CHECK(adventure_world_sprite(&world, bounds, -1, -2, sprite));
   CHECK(terrain[0][0] == 1 && terrain[1][0] == 2);
+  // A backdrop can grow over its own source. The same index data must
+  // reach both the scratch page and the clipped true-color canvas.
+  SDL_memset(terrain, 9, sizeof(terrain));
+  terrain[1][1] = terrain[2][2] = 1;
+  terrain[1][2] = terrain[2][1] = 2;
+  SDL_Rect source = {1, 1, 2, 2};
+  SDL_Rect target = {0, 0, 4, 4};
+  CHECK(adventure_page_scale(&world, source, &world, target));
+  CHECK(terrain[0][0] == 1 && terrain[0][3] == 2 && terrain[3][0] == 2 && terrain[3][3] == 1);
+  CHECK(terrain[3][4] == 9 && terrain[3][6] == 9);
+  SDL_memset(frame, 0, sizeof(frame));
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_page_scale(&world, target, NULL, (SDL_Rect){0, 0, 8, 6}));
+  CHECK(adventure_canvas_end());
+  CHECK(frame[0][0] == 0 && (frame[0][1] & 0xffffff) == 0x112233);
+  CHECK((frame[0][6] & 0xffffff) == 0x00ff00 && frame[5][7] == 0);
+  CHECK(!adventure_page_scale(&world, (SDL_Rect){5, 1, 2, 2}, &world, target));
+  SDL_memset(terrain, 9, sizeof(terrain));
+  CHECK(adventure_page_sprite_scaled(&world, (SDL_Rect){0, 0, 3, 5}, (SDL_Rect){0, -3, 8, 8}, sprite));
+  CHECK(terrain[1][2] == 1 && terrain[1][3] == 9);
+  CHECK(terrain[3][0] == 9 && terrain[3][2] == 2);
   adventure_world_reset();
 
   sprite->total_size--;

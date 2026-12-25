@@ -724,21 +724,74 @@ void DelayUiTicks(int delay)
   } while ((GetUiTickCount() - start) < (delay / 2));
 }
 
-int BeginAdventureHud(FacemakerWindowBounds *dst)
+static SDL_Rect adventure_clip(const FacemakerWindowBounds *dst)
+{
+  return (SDL_Rect){dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left + 1, dst->max_y - dst->clip_top + 1};
+}
+
+int BeginAdventureCanvas(FacemakerWindowBounds *dst)
 {
   uint32_t palette[256];
   int pitch;
   if (dst->page_number != 0 || !g_graphics_pages[0] || g_graphics_pages[0]->hTempDC != global_main_hdc)
     return 0;
   void *pixels = shandalar_dc_screen_pixels(global_main_hdc, global_screen_width, global_screen_height, &pitch);
-  SDL_Rect clip = {dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left + 1, dst->max_y - dst->clip_top + 1};
+  SDL_Rect clip = adventure_clip(dst);
   return pixels && shandalar_dc_copy_palette_argb(global_main_hdc, palette) &&
          adventure_canvas_begin(pixels, global_screen_width, global_screen_height, pitch, palette, clip);
 }
 
-void DrawHudSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite)
+void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,
+                        FacemakerWindowBounds *dst, int x, int y, int width, int height)
 {
-  if (BeginAdventureHud(dst))
+  DIBSurface *from = g_graphics_pages[src->page_number];
+  SDL_Rect area = {sx, sy, sw, sh};
+  SDL_Rect target = {x, y, width, height};
+  if (dst->page_number != 0)
+  {
+    DIBSurface *to = g_graphics_pages[dst->page_number];
+    if (to && adventure_page_scale(from, area, to, target))
+      return;
+  }
+  else if (BeginAdventureCanvas(dst))
+  {
+    int ok = adventure_page_scale(from, area, NULL, target);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
+  StretchBlitGraphicsRect(src, sx, sy, sw, sh, dst, x, y, width, height);
+}
+
+void DrawAdventureSpriteUnscaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite)
+{
+  if (!sprite)
+    return;
+  // Unscaled frame pieces extend beyond the visit's temporary clip.
+  DIBSurface *page = g_graphics_pages[dst->page_number];
+  if (dst->page_number == 0)
+  {
+    FacemakerWindowBounds screen = *dst;
+    screen.clip_left = screen.clip_top = 0;
+    screen.max_x = global_screen_width - 1;
+    screen.max_y = global_screen_height - 1;
+    DrawAdventureSprite(&screen, x, y, sprite->width, sprite->height, sprite);
+    return;
+  }
+  if (page && !adventure_world_sprite(page, (SDL_Rect){0, 0, page->width, page->height}, x, y, sprite))
+    DrawEncodedImageUnscaled(dst, x, y, sprite);
+}
+
+void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite)
+{
+  if (!sprite || width <= 0 || height <= 0)
+    return;
+  if (dst->page_number != 0)
+  {
+    if (adventure_page_sprite_scaled(g_graphics_pages[dst->page_number], adventure_clip(dst),
+                                     (SDL_Rect){x, y, width, height}, sprite))
+      return;
+  }
+  else if (BeginAdventureCanvas(dst))
   {
     int ok = adventure_canvas_sprite(sprite, (SDL_Rect){x, y, width, height});
     if (adventure_canvas_end() && ok)
@@ -747,16 +800,22 @@ void DrawHudSprite(FacemakerWindowBounds *dst, int x, int y, int width, int heig
   DrawEncodedImageResampled(dst, x, y, width, height, sprite);
 }
 
-void DrawHudSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height)
+void DrawAdventureSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height)
 {
-  DrawHudSprite(dst, x * global_screen_width / 640, y * global_screen_height / 480,
+  DrawAdventureSprite(dst, x * global_screen_width / 640, y * global_screen_height / 480,
                 width * global_screen_width / 640, height * global_screen_height / 480, sprite);
 }
 
-void BlitHudRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
+void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
                  FacemakerWindowBounds *dst, int x, int y)
 {
-  if (BeginAdventureHud(dst))
+  if (dst->page_number != 0)
+  {
+    if (adventure_world_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height},
+                             g_graphics_pages[dst->page_number], x, y))
+      return;
+  }
+  else if (BeginAdventureCanvas(dst))
   {
     int ok = adventure_canvas_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height}, x, y);
     if (adventure_canvas_end() && ok)
