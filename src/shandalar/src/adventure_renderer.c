@@ -49,14 +49,14 @@ void adventure_menu_clear(void)
 
 void adventure_renderer_set(SDL_Renderer *next)
 {
+  adventure_world_reset();
   adventure_canvas_reset();
   adventure_menu_clear();
   renderer = next;
 }
 
 // Raw runs on the primary page copy index zero. Offscreen icons skip it.
-SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
-                                      const uint32_t *palette, int opaque_raw)
+static SDL_Surface *decode_sprite(const EncodedImage *sprite, const uint32_t *palette, int opaque_raw)
 {
   if (!sprite || sprite->total_size < (int)offsetof(EncodedImage, spans) ||
       sprite->width <= 0 || sprite->height <= 0 ||
@@ -64,13 +64,17 @@ SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *
       sprite->first_row + sprite->row_count > sprite->height)
     return NULL;
 
-  SDL_Surface *surface = SDL_CreateSurface(sprite->width, sprite->height, SDL_PIXELFORMAT_ARGB8888);
+  SDL_Surface *surface = SDL_CreateSurface(sprite->width, sprite->height,
+                                           palette ? SDL_PIXELFORMAT_ARGB8888 : SDL_PIXELFORMAT_INDEX8);
   if (!surface)
     return NULL;
-  SDL_Texture *texture = NULL;
-  const unsigned char *p = sprite->spans;
+  unsigned char used[256] = {0};
+  int key = 0;
+  const unsigned char *p;
   const unsigned char *end = (const unsigned char *)sprite + sprite->total_size;
-  SDL_memset(surface->pixels, 0, surface->pitch * (size_t)surface->h);
+retry:
+  p = sprite->spans;
+  SDL_memset(surface->pixels, key, surface->pitch * (size_t)surface->h);
   for (int row = 0; row < sprite->row_count; ++row)
   {
     if (p == end)
@@ -90,25 +94,164 @@ SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *
     }
     if (x + length > surface->w || length > end - p)
       goto done;
-    uint32_t *dst = (uint32_t *)((unsigned char *)surface->pixels +
-                                 (sprite->first_row + row) * surface->pitch);
+    uint8_t *dst = (uint8_t *)surface->pixels + (sprite->first_row + row) * surface->pitch;
     for (int i = 0; i < length; ++i)
     {
       unsigned index = *p++;
-      if (index || (raw && opaque_raw))
-        dst[x + i] = palette[index];
+      if (!index && !(raw && opaque_raw))
+        continue;
+      if (palette)
+        ((uint32_t *)dst)[x + i] = palette[index];
+      else
+      {
+        used[index] = 1;
+        dst[x + i] = (uint8_t)index;
+      }
     }
   }
-  texture = SDL_CreateTextureFromSurface(target, surface);
+  if (!palette)
+  {
+    // Fully visible raw runs may contain opaque zero. Reserve a different
+    // unused index for holes, or defer to the span renderer if none exists.
+    if (used[key])
+    {
+      while (key < 256 && used[key])
+        ++key;
+      if (key == 256)
+        goto done;
+      goto retry;
+    }
+    if (!SDL_SetSurfaceColorKey(surface, true, key))
+      goto done;
+  }
+  return surface;
+done:
+  SDL_DestroySurface(surface);
+  return NULL;
+}
+
+SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
+                                      const uint32_t *palette, int opaque_raw)
+{
+  SDL_Surface *surface = decode_sprite(sprite, palette, opaque_raw);
+  if (!surface)
+    return NULL;
+  SDL_Texture *texture = SDL_CreateTextureFromSurface(target, surface);
   if (texture && (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
                   !SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND)))
   {
     SDL_DestroyTexture(texture);
     texture = NULL;
   }
-done:
   SDL_DestroySurface(surface);
   return texture;
+}
+
+// The terrain and composition pages are borrowed. Keep their SDL wrappers
+// independent of the screen palette so a palette change needs no re-decoding.
+enum { WORLD_CACHE_SETS = 64, WORLD_CACHE_WAYS = 4 };
+static SDL_Surface *world_pages[2];
+typedef struct WorldSprite {
+  EncodedImage *copy;
+  SDL_Surface *surface;
+  int opaque_raw;
+} WorldSprite;
+
+static struct {
+  WorldSprite entries[WORLD_CACHE_WAYS];
+  unsigned next;
+} world_cache[WORLD_CACHE_SETS];
+
+void adventure_world_reset(void)
+{
+  for (int i = 0; i < WORLD_CACHE_SETS; ++i)
+    for (int j = 0; j < WORLD_CACHE_WAYS; ++j)
+    {
+      SDL_free(world_cache[i].entries[j].copy);
+      SDL_DestroySurface(world_cache[i].entries[j].surface);
+    }
+  SDL_zero(world_cache);
+  for (int i = 0; i < 2; ++i)
+    SDL_DestroySurface(world_pages[i]);
+  SDL_zero(world_pages);
+}
+
+static SDL_Surface *world_page(const DIBSurface *page, int slot)
+{
+  if (!page || !page->pBits || page->bitsPerPixel != 8)
+    return NULL;
+  int pitch = page->width + page->rowPadding;
+  SDL_Surface *surface = world_pages[slot];
+  if (!surface || surface->pixels != page->pBits || surface->w != page->width ||
+      surface->h != page->height || surface->pitch != pitch)
+  {
+    SDL_DestroySurface(surface);
+    world_pages[slot] = SDL_CreateSurfaceFrom(page->width, page->height, SDL_PIXELFORMAT_INDEX8,
+                                              page->pBits, pitch);
+  }
+  return world_pages[slot];
+}
+
+int adventure_world_copy(const DIBSurface *src, SDL_Rect area, const DIBSurface *dst, int x, int y)
+{
+  SDL_Surface *from = world_page(src, 0);
+  SDL_Surface *to = src == dst ? from : world_page(dst, 1);
+  SDL_Rect at = {x, y, area.w, area.h};
+  if (!from || !to)
+    return 0;
+  SDL_SetSurfaceClipRect(to, NULL);
+  return SDL_BlitSurface(from, &area, to, &at);
+}
+
+int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, const EncodedImage *sprite)
+{
+  if (!sprite || sprite->total_size < (int)offsetof(EncodedImage, spans))
+    return 0;
+  SDL_Rect at = {x, y, sprite->width, sprite->height};
+  SDL_Rect visible;
+  if (!SDL_GetRectIntersection(&at, &clip, &visible))
+    return 1;
+  SDL_Surface *dst = world_page(page, 1);
+  if (!dst)
+    return 0;
+  // The old clipped path skips zero even in raw runs.
+  int opaque = SDL_RectsEqual(&visible, &at);
+  uintptr_t address = (uintptr_t)sprite;
+  int set = ((address >> 3) ^ (address >> 11) ^ opaque) % WORLD_CACHE_SETS;
+  // Banks can reload at the same address. Check the contents and allow
+  // several sprites per set so common terrain tiles don't evict each other.
+  WorldSprite *entry = NULL;
+  for (int i = 0; i < WORLD_CACHE_WAYS; ++i)
+  {
+    WorldSprite *candidate = &world_cache[set].entries[i];
+    const EncodedImage *copy = candidate->copy;
+    if (copy && candidate->opaque_raw == opaque && copy->total_size == sprite->total_size &&
+        !SDL_memcmp(copy, sprite, sprite->total_size))
+    {
+      entry = candidate;
+      break;
+    }
+  }
+  if (!entry)
+  {
+    SDL_Surface *surface = decode_sprite(sprite, NULL, opaque);
+    if (!surface)
+      return 0;
+    EncodedImage *next = SDL_malloc(sprite->total_size);
+    if (!next)
+    {
+      SDL_DestroySurface(surface);
+      return 0;
+    }
+    SDL_memcpy(next, sprite, sprite->total_size);
+    entry = &world_cache[set].entries[world_cache[set].next++ % WORLD_CACHE_WAYS];
+    SDL_free(entry->copy);
+    SDL_DestroySurface(entry->surface);
+    entry->copy = next;
+    entry->surface = surface;
+    entry->opaque_raw = opaque;
+  }
+  return !SDL_SetSurfaceClipRect(dst, &clip) || SDL_BlitSurface(entry->surface, NULL, dst, &at);
 }
 
 void adventure_menu_load(EncodedImage *const sprites[4],

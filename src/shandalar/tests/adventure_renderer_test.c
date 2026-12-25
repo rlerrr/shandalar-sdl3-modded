@@ -124,7 +124,35 @@ int main(int argc, char **argv)
   palette[1] = 0xff112233;
   data.bytes[offsetof(EncodedImage, spans) + 3] = 1;
 
+  // Terrain scrolling overlaps in both directions. Preserve indices, including
+  // zero in fully visible raw spans, and leave row padding untouched.
+  uint8_t terrain[5][8];
+  SDL_memset(terrain, 9, sizeof(terrain));
+  DIBSurface world = page;
+  world.pBits = terrain;
+  SDL_Rect bounds = {0, 0, 6, 5};
+  CHECK(adventure_world_sprite(&world, bounds, 1, 0, sprite));
+  CHECK(terrain[2][2] == 1 && terrain[2][3] == 9);
+  CHECK(terrain[3][1] == 0 && terrain[3][2] == 2);
+  CHECK(adventure_world_sprite(&world, (SDL_Rect){0, 0, 3, 5}, 0, 1, sprite));
+  CHECK(terrain[4][0] == 9 && terrain[4][1] == 2);
+  CHECK(adventure_world_copy(&world, (SDL_Rect){0, 0, 5, 4}, &world, 1, 1));
+  CHECK(terrain[3][3] == 1 && terrain[4][3] == 2 && terrain[4][6] == 9);
+  CHECK(adventure_world_copy(&world, (SDL_Rect){1, 1, 5, 4}, &world, 0, 0));
+  CHECK(terrain[2][2] == 1 && terrain[3][2] == 2);
+  CHECK(adventure_world_copy(&world, (SDL_Rect){2, 2, 2, 2}, &page, 4, 0));
+  CHECK(indices[0][4] == 1 && indices[1][4] == 2 && indices[1][6] == 0);
+  // A sprite bank can be replaced without changing its address.
+  data.bytes[offsetof(EncodedImage, spans) + 3] = 2;
+  CHECK(adventure_world_sprite(&world, bounds, 1, 0, sprite));
+  CHECK(terrain[2][2] == 2);
+  data.bytes[offsetof(EncodedImage, spans) + 3] = 1;
+  CHECK(adventure_world_sprite(&world, bounds, -1, -2, sprite));
+  CHECK(terrain[0][0] == 1 && terrain[1][0] == 2);
+  adventure_world_reset();
+
   sprite->total_size--;
+  CHECK(!adventure_world_sprite(&world, bounds, 0, 0, sprite));
   adventure_menu_load(states, palette);
   CHECK(!adventure_menu_select_row(0, 0));
   CHECK(!adventure_menu_place(0, 0, 0, 0, 4));

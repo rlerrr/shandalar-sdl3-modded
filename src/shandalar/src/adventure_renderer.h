@@ -40,3 +40,9 @@ int adventure_canvas_copy(const struct DIBSurface *page, SDL_Rect src, int x, in
 typedef struct SDL_Texture SDL_Texture;
 SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
                                       const uint32_t *palette, int opaque_raw);
+
+// World pages store palette indices until the viewport reaches the screen.
+int adventure_world_sprite(const struct DIBSurface *page, SDL_Rect clip, int x, int y,
+                           const EncodedImage *sprite);
+int adventure_world_copy(const struct DIBSurface *src, SDL_Rect area, const struct DIBSurface *dst, int x, int y);
+void adventure_world_reset(void);
