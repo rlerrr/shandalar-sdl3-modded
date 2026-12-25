@@ -1263,7 +1263,7 @@ void ResolveWizardTownSiege(void)
     strcat(g_ui_message_buffer, gs_questfailed_0077c580[5]);
 
     DrawFormattedTextShadowedCentered(g_page1_window_bounds, 0xea, 0x140, 0x1e0 - GetFontLineHeight(g_page1_window_bounds->font_slot) * 7, g_ui_message_buffer);
-    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
+    ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
     ClearInputAndWaitForMouseRelease();
     WaitForInputEventUnlessBlocked();
     AnimatePaletteToColor(0, g_default_palette_fade_steps);

@@ -682,11 +682,11 @@ int DrawDifficultyMenuEntry(int difficulty_index, int visual_state)
     BlitGraphicsRect(g_page1_window_bounds, 200, preview_y - ScaleUiCoordinate(0x43), preview_width, preview_height, g_page1_window_bounds, 0, 0);
     StretchBlitGraphicsRect(source_page, preview_x, preview_y, preview_width, preview_height, g_page1_window_bounds, 4, 4, preview_width - 4,
                             preview_height - 4);
-    CopyGraphicsRect(g_page1_window_bounds, 0, 0, preview_width, preview_height, g_page0_window_bounds, preview_x, preview_y);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, preview_width, preview_height, g_page0_window_bounds, preview_x, preview_y);
   }
   else
   {
-    CopyGraphicsRect(source_page, preview_x, preview_y, preview_width, preview_height, g_page0_window_bounds, preview_x, preview_y);
+    BlitAdventureRect(source_page, preview_x, preview_y, preview_width, preview_height, g_page0_window_bounds, preview_x, preview_y);
   }
   return 0;
 }

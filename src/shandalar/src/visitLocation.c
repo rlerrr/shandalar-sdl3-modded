@@ -3602,7 +3602,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
     LoadPcxResource(1, 0, global_screen_height - 0x1e0, "tradscrn.pic", (void *)0);
     ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
-    CopyGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
   }
 
   if (show_done_button != 0)
@@ -3668,21 +3668,21 @@ loop:
   art_revision = shandalar_assets_revision();
   if (needs_redraw != 0)
   {
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c), ScaleUiCoordinate(0xb3), ScaleUiCoordinate(0x132),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c), ScaleUiCoordinate(0xb3), ScaleUiCoordinate(0x132),
                      g_page0_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c));
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c), ScaleUiCoordinate(0xb3), ScaleUiCoordinate(0x132),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x8c), ScaleUiCoordinate(0xb3), ScaleUiCoordinate(0x132),
                      g_page0_window_bounds, ScaleUiCoordinate(0x1c0), ScaleUiCoordinate(0x8c));
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xb4), ScaleUiCoordinate(0x1bf), ScaleUiCoordinate(0x118), ScaleUiCoordinate(0x1d),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xb4), ScaleUiCoordinate(0x1bf), ScaleUiCoordinate(0x118), ScaleUiCoordinate(0x1d),
                      g_page0_window_bounds, ScaleUiCoordinate(0xb4), ScaleUiCoordinate(0x1bf));
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xe9), ScaleUiCoordinate(0x158), ScaleUiCoordinate(0xd4), ScaleUiCoordinate(0x68),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xe9), ScaleUiCoordinate(0x158), ScaleUiCoordinate(0xd4), ScaleUiCoordinate(0x68),
                      g_page0_window_bounds, ScaleUiCoordinate(0xe9), ScaleUiCoordinate(0x158));
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0x1db), ScaleUiCoordinate(0x10), ScaleUiCoordinate(0x7c), ScaleUiCoordinate(0x5e),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0x1db), ScaleUiCoordinate(0x10), ScaleUiCoordinate(0x7c), ScaleUiCoordinate(0x5e),
                      g_page0_window_bounds, ScaleUiCoordinate(0x1db), ScaleUiCoordinate(0x10));
-    CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xe4), ScaleUiCoordinate(0x27), ScaleUiCoordinate(0xb8), ScaleUiCoordinate(0x19),
+    BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xe4), ScaleUiCoordinate(0x27), ScaleUiCoordinate(0xb8), ScaleUiCoordinate(0x19),
                      g_page0_window_bounds, ScaleUiCoordinate(0xe4), ScaleUiCoordinate(0x27));
   }
   needs_redraw = 0;
-  CopyGraphicsRect(g_page1_window_bounds, ScaleUiCoordinate(0xe8), ScaleUiCoordinate(0x157), ScaleUiCoordinate(0xd2), ScaleUiCoordinate(0x66),
+  BlitAdventureRect(g_page1_window_bounds, ScaleUiCoordinate(0xe8), ScaleUiCoordinate(0x157), ScaleUiCoordinate(0xd2), ScaleUiCoordinate(0x66),
                    g_page0_window_bounds, ScaleUiCoordinate(0xe8), ScaleUiCoordinate(0x157));
   g_page0_window_bounds->font_slot = 4;
   DrawTextAt(g_page0_window_bounds, 0x16, 0x140, 0x34, title);

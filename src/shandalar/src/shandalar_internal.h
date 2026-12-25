@@ -264,7 +264,6 @@ extern int g_color_menu_selection_to_deck_color[5];
 extern card_data_t global_cards_data[];
 extern DIBSurface *g_facemaker_page4_dib;
 extern HBITMAP g_facemaker_page4_bitmap;
-extern int g_frontbuffer_direct_blit_enabled;
 
 int InitLicenseSecretsFromRegistry(void);
 int LoadAdvStringsFile(const char *filename);
@@ -284,8 +283,6 @@ int MeasureMultilineTextWidth(FacemakerWindowBounds *window_bounds, char *text);
 int SetFontStyleSize(int font_id, unsigned int style);
 void LoadPcxIntoPageNoPalette(char *path);
 int ClearGraphicsPageWithPaletteColor(int page_number, int color_index);
-void CopyGraphicsRect(FacemakerWindowBounds *src, int src_x, int src_y, unsigned int width, int height,
-                      FacemakerWindowBounds *dst, int dst_x, int dst_y);
 AdvMenuRect *PushGraphicsClipRect(AdvMenuRect *saved_clip_rect, FacemakerWindowBounds *page, int x, int y, int width, int height);
 void BeginSpriteEncodeSession(void);
 EncodedImage *EncodeSpriteFromPage(int page_number, int x, int y, int width, int height);
@@ -460,7 +457,6 @@ void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, in
 void DrawAdventureSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height);
 void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
                  FacemakerWindowBounds *dst, int x, int y);
-void DrawEncodedImageUiScaled(FacemakerWindowBounds *dst, int x_320, int y_200, EncodedImage *sprite, int width_320, int height_200);
 int FindWorldMagicCardIndex(shandalar_worldmagic_index_t world_magic_slot_index);
 void PushQueuedKeyInput(int key_code);
 int MapWorldClickToMovementKey(int x, int y);
@@ -528,7 +524,6 @@ extern int g_color_menu_selection_to_deck_color[5];
 extern card_data_t global_cards_data[];
 extern DIBSurface *g_facemaker_page4_dib;
 extern HBITMAP g_facemaker_page4_bitmap;
-extern int g_frontbuffer_direct_blit_enabled;
 
 void ClearAndLoadInitialLibraryFromDeckFile(char *deck_path, int library_index, unsigned int color_filter, int speed_filter);
 void LoadPcxResource(int page_number, int x, int y, char *path, void *opaque);

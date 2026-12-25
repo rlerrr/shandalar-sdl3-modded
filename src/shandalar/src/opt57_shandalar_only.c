@@ -47,15 +47,7 @@ typedef struct HSVLike
 extern void RpBits_ApplyPalette(RpBitsPalettePacket *palette_data);
 extern void ConvertRgbToHsv(HSVLike *hsv, RGBLike *rgb);
 extern RGBLike *ConvertHsvToRgb(HSVLike *hsv, RGBLike *rgb);
-extern void CopyBytesAsmCompat(void *dst, void *src, unsigned int size);
-
-extern RGBQUAD g_palette_rgb[256];
 extern unsigned char *g_palette_rgb_bytes;
-
-extern BITMAPINFO *g_copy_bitmap_info;
-extern int g_copy_bitmap_info_initialized;
-extern char *g_copy_flip_scratch_buffer_ptr;
-extern char *g_copy_restore_scratch_buffer_ptr;
 
 extern RpBitsPalettePacket g_palette_transition_source_words;
 extern int g_palette_transition_work_words[0x400];
@@ -68,74 +60,6 @@ unsigned char *g_palette_transition_source_bytes = g_palette_transition_source_w
 #pragma optimize("gy", on)
 #pragma intrinsic(memset)
 #pragma intrinsic(memcpy)
-
-// FUNCTION: SHANDALAR 0x00579bf0
-void CopyGraphicsRect(FacemakerWindowBounds *src, int src_x, int src_y, unsigned int width, int height,
-                      FacemakerWindowBounds *dst, int dst_x, int dst_y)
-{
-  DIBSurface *src_page;
-  DIBSurface *dst_page;
-  unsigned char *top_row;
-  unsigned char *bottom_row;
-  int half_height;
-  int i;
-
-  src_page = g_graphics_pages[src->page_number];
-  dst_page = g_graphics_pages[dst->page_number];
-
-  if (g_copy_bitmap_info_initialized == 0)
-  {
-    g_copy_bitmap_info = CreateBitmapInfo(1, 1, 8);
-    g_copy_bitmap_info_initialized = 1;
-  }
-
-  g_copy_bitmap_info->bmiHeader.biWidth = src_page->width;
-  if (src_y == 0)
-  {
-    g_copy_bitmap_info->bmiHeader.biHeight = src_page->height;
-  }
-  else
-  {
-    g_copy_bitmap_info->bmiHeader.biHeight = src_page->height;
-  }
-
-  if ((dst->page_number == 0) && ((src_x & 7) == 0) && (g_frontbuffer_direct_blit_enabled != 0))
-  {
-    if (g_graphics_bpp != 8)
-    {
-      memcpy(g_copy_bitmap_info->bmiColors, g_palette_rgb, 0x400);
-    }
-
-    top_row = (unsigned char *)src_page->pBits + src_x + src_page->width * src_y;
-    bottom_row = (unsigned char *)src_page->pBits + src_x + (src_y + height - 1) * src_page->width;
-    half_height = height / 2;
-    for (i = half_height; i > 0; i--)
-    {
-      CopyBytesAsmCompat(g_copy_flip_scratch_buffer_ptr, top_row, width);
-      CopyBytesAsmCompat(top_row, bottom_row, width);
-      CopyBytesAsmCompat(bottom_row, g_copy_flip_scratch_buffer_ptr, width);
-      top_row += src_page->width;
-      bottom_row -= src_page->width;
-    }
-
-    SetDIBitsToDevice(dst_page->hTempDC, dst_x, dst_y, width, height, src_x, src_y, 0, src_page->height,
-                      src_page->pBits, g_copy_bitmap_info, (unsigned int)(g_graphics_bpp == 8));
-
-    top_row = (unsigned char *)src_page->pBits + src_x + src_page->width * src_y;
-    bottom_row = (unsigned char *)src_page->pBits + src_x + (src_y + height - 1) * src_page->width;
-    for (i = half_height; i > 0; i--)
-    {
-      CopyBytesAsmCompat(g_copy_restore_scratch_buffer_ptr, top_row, width);
-      CopyBytesAsmCompat(top_row, bottom_row, width);
-      CopyBytesAsmCompat(bottom_row, g_copy_restore_scratch_buffer_ptr, width);
-      top_row += src_page->width;
-      bottom_row -= src_page->width;
-    }
-    return;
-  }
-
-  BitBlt(dst_page->hTempDC, dst_x, dst_y, width, height, src_page->hTempDC, src_x, src_y, SRCCOPY);
-}
 
 // FUNCTION: SHANDALAR 0x0057b7a0
 int ReadSpriteEntryPointersWithLimit(EncodedImage **out_entry_ptrs, char *sprite_path, int max_entries)
