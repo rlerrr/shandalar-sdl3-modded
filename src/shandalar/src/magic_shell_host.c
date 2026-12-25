@@ -90,7 +90,6 @@ static void init_duel_host(HINSTANCE instance)
   int width;
   int height;
 
-  g_frontbuffer_direct_blit_enabled = 0;
   g_app_instance = instance;
 
   choose_screen_size(&width, &height);

@@ -274,227 +274,99 @@ int RenderAdvMenuControlDisabled(AdvMenuControl *control)
   return previous_state;
 }
 
+static int ShouldRenderToolbarControl(const AdvMenuControl *control)
+{
+  return control->state != 3 &&
+         (g_menu_render_guard || (g_mouse_x >= control->x && g_mouse_x <= control->x + control->width &&
+                                  g_mouse_y >= control->y && g_mouse_y <= control->y + control->height));
+}
+
+static void DrawToolbarSprite(int event_type, EncodedImage *sprite,
+                              int x, int y, int width, int height)
+{
+  if (event_type != 2)
+  {
+    DrawAdventureSprite(g_menu_control_draw_target_page, x, y, width, height, sprite);
+    return;
+  }
+
+  // Restore the clean sidebar behind the inset pressed image.
+  int inset = ScaleUiCoordinate(4);
+  int shrink = ScaleUiCoordinate(8);
+  BlitAdventureRect(g_page5_window_bounds, x, y, width, height, g_page1_window_bounds, x, y);
+  DrawAdventureSprite(g_page1_window_bounds, x + inset, y + inset, width - shrink, height - shrink, sprite);
+  BlitAdventureRect(g_page1_window_bounds, x, y, width, height, g_page0_window_bounds, x, y);
+}
+
 // FUNCTION: SHANDALAR 0x004ff456
 int HandleMainMenuButtonControlEvent(AdvMenuControl *control, int event_type)
 {
-  int preview_panel_y_offset;
-  int avatar_sprite_index;
-  int mouse_inside_control;
-
-  if (g_menu_render_guard == 0)
-  {
-    if ((g_mouse_x < control->x) || (control->x + control->width < g_mouse_x))
-    {
-      mouse_inside_control = 0;
-    }
-    else if ((g_mouse_y < control->y) || (control->y + control->height < g_mouse_y))
-    {
-      mouse_inside_control = 0;
-    }
-    else
-    {
-      mouse_inside_control = 1;
-    }
-    if (mouse_inside_control == 0)
-    {
-      return 0;
-    }
-  }
-  if (control->state == 3)
-  {
+  if (!ShouldRenderToolbarControl(control))
     return 0;
-  }
-  if (event_type != 2)
-  {
-    DrawAdventureSprite(g_menu_control_draw_target_page, control->x, control->y, control->width, control->height, control->mode_data[event_type]);
-  }
-  else
-  {
-    preview_panel_y_offset = ScaleUiCoordinate(4);
-    avatar_sprite_index = ScaleUiCoordinate(8);
-    BlitGraphicsRect(g_page5_window_bounds, (unsigned int)control->x, control->y, (unsigned int)control->width, (DWORD)control->height, g_page1_window_bounds,
-                     control->x, control->y);
-    DrawEncodedImageResampled(g_page1_window_bounds, control->x + preview_panel_y_offset, control->y + preview_panel_y_offset, control->width - avatar_sprite_index, control->height - avatar_sprite_index,
-                              control->mode_data[event_type]);
-    BlitAdventureRect(g_page1_window_bounds, (unsigned int)control->x, control->y, (unsigned int)control->width, (DWORD)control->height, g_page0_window_bounds,
-                     control->x, control->y);
-  }
-  if (event_type == 2 && control->on_activate != (AdvMenuActivateCallback)0)
-  {
+  DrawToolbarSprite(event_type, control->mode_data[event_type],
+                    control->x, control->y, control->width, control->height);
+  if (event_type == 2 && control->on_activate)
     control->on_activate(control);
-  }
   return 1;
 }
 
 // FUNCTION: SHANDALAR 0x004ff652
 int HandlePortraitMainMenuControlEvent(AdvMenuControl *control, int event_type)
 {
-  int mouse_inside_control;
-  int clamped_required_wins;
-  int avatar_sprite_index;
-  int draw_y;
-  DWORD draw_height;
-  int draw_x;
-  unsigned int draw_width;
-  EncodedImage *sprite;
-
-  if (event_type == 0)
-  {
-    sprite = g_face_preview_sprite_selected;
-  }
-  else
-  {
-    sprite = g_face_preview_sprite_group[0];
-  }
-  if (g_menu_render_guard == 0)
-  {
-    if ((g_mouse_x < control->x) || (control->x + control->width < g_mouse_x))
-    {
-      mouse_inside_control = 0;
-    }
-    else if ((g_mouse_y < control->y) || (control->y + control->height < g_mouse_y))
-    {
-      mouse_inside_control = 0;
-    }
-    else
-    {
-      mouse_inside_control = 1;
-    }
-    if (mouse_inside_control == 0)
-    {
-      return 0;
-    }
-  }
-  if (control->state == 3)
-  {
+  if (!ShouldRenderToolbarControl(control))
     return 0;
-  }
-  if (sprite == (EncodedImage *)0 || sprite->width <= 0 || sprite->height <= 0)
+  EncodedImage *sprite = event_type == 0 ? g_face_preview_sprite_selected : g_face_preview_sprite_group[0];
+  if (sprite && sprite->width > 0 && sprite->height > 0)
   {
-    if (event_type == 2 && control->on_activate != (AdvMenuActivateCallback)0)
-    {
-      control->on_activate(control);
-    }
-    return 1;
+    int height = ScaleUiCoordinate(48);
+    int width = ScaleUiCoordinate(sprite->width * 48 / sprite->height);
+    DrawToolbarSprite(event_type, sprite, ScaleUiCoordinate(32) - width / 2,
+                      ScaleUiCoordinate(262) - height / 2, width, height);
   }
-  draw_height = (DWORD)ScaleUiCoordinate(0x30);
-  draw_width = (unsigned int)ScaleUiCoordinate((sprite->width * 0x30) / (int)sprite->height);
-  draw_x = ScaleUiCoordinate(0x20) - (int)draw_width / 2;
-  draw_y = ScaleUiCoordinate(0x106) - (int)draw_height / 2;
-  if (event_type != 2)
-  {
-    DrawAdventureSprite(g_menu_control_draw_target_page, draw_x, draw_y, draw_width, (int)draw_height, sprite);
-  }
-  else
-  {
-    avatar_sprite_index = ScaleUiCoordinate(4);
-    clamped_required_wins = ScaleUiCoordinate(8);
-    BlitGraphicsRect(g_page5_window_bounds, draw_x, draw_y, draw_width, draw_height, g_page1_window_bounds, draw_x, draw_y);
-    DrawEncodedImageResampled(g_page1_window_bounds, avatar_sprite_index + draw_x, avatar_sprite_index + draw_y, draw_width - clamped_required_wins, (int)draw_height - clamped_required_wins, sprite);
-    BlitAdventureRect(g_page1_window_bounds, draw_x, draw_y, draw_width, draw_height, g_page0_window_bounds, draw_x, draw_y);
-  }
-  if (event_type == 2 && control->on_activate != (AdvMenuActivateCallback)0)
-  {
+  if (event_type == 2 && control->on_activate)
     control->on_activate(control);
-  }
   return 1;
 }
 
 // FUNCTION: SHANDALAR 0x004ff888
-int HandleWorldMagicChoiceControlEvent(AdvMenuControl *control_ptr, int event_type)
+int HandleWorldMagicChoiceControlEvent(AdvMenuControl *control, int event_type)
 {
-  int mouse_inside_control;
-  int avatar_sprite_draw_order[6];
-  int avatar_draw_y;
-  int avatar_x_positions[5];
-  EncodedImage *avatar_sprite;
-  int icon_y_scaled;
-  unsigned int icon_x_scaled;
-  DWORD icon_height_scaled;
-  unsigned int icon_width_scaled;
-  EncodedImage *selected_state_sprite;
-  int icon_border_padding;
-  int world_magic_unlock_score;
-  int world_magic_slot_index;
-
-  world_magic_slot_index = (control_ptr->selection_value - 0x31) * 2 + 2;
-  if (g_menu_render_guard == 0)
-  {
-    if ((g_mouse_x < control_ptr->x) || (control_ptr->width + control_ptr->x < g_mouse_x))
-    {
-      mouse_inside_control = 0;
-    }
-    else if ((g_mouse_y < control_ptr->y) || (control_ptr->y + control_ptr->height < g_mouse_y))
-    {
-      mouse_inside_control = 0;
-    }
-    else
-    {
-      mouse_inside_control = 1;
-    }
-    if (mouse_inside_control == 0)
-    {
-      return 0;
-    }
-  }
-  if (control_ptr->state == 3)
-  {
+  static const int avatar_x[] = {108, 191, 270, 350, 433};
+  static const int avatar_order[] = {2, 1, 4, 3, 0};
+  int choice = control->selection_value - '1';
+  if ((unsigned)choice >= 5 || !ShouldRenderToolbarControl(control))
     return 0;
-  }
-  if ((g_world_magic_bitmap & (1 << (unsigned char)world_magic_slot_index)) != 0)
-  {
-    world_magic_unlock_score = FindWorldMagicCardIndex(world_magic_slot_index);
-    if (g_amulet_inventory[world_magic_slot_index / 2 - 1] != 0)
-    {
-      if (event_type != 2)
-      {
-        DrawAdventureSpriteScaled(g_page0_window_bounds, g_world_magic_icon_rects[world_magic_slot_index].x, g_world_magic_icon_rects[world_magic_slot_index].y,
-                                 g_world_magic_choice_controls[control_ptr->selection_value - 0x31].mode_data[event_type],
-                                 g_world_magic_icon_rects[world_magic_slot_index].width, g_world_magic_icon_rects[world_magic_slot_index].height);
-      }
-      else
-      {
-        selected_state_sprite = g_world_magic_choice_controls[control_ptr->selection_value - 0x31].mode_data[event_type];
-        icon_x_scaled = (unsigned int)ScaleUiCoordinate(g_world_magic_icon_rects[world_magic_slot_index].x);
-        icon_y_scaled = ScaleUiCoordinate(g_world_magic_icon_rects[world_magic_slot_index].y);
-        icon_width_scaled = (unsigned int)ScaleUiCoordinate(g_world_magic_icon_rects[world_magic_slot_index].width);
-        icon_height_scaled = (DWORD)ScaleUiCoordinate(g_world_magic_icon_rects[world_magic_slot_index].height);
-        icon_border_padding = ScaleUiCoordinate(4);
-        BlitGraphicsRect(g_page3_window_bounds, icon_x_scaled, icon_y_scaled - ScaleUiCoordinate(0x148), icon_width_scaled, icon_height_scaled, g_page1_window_bounds, icon_x_scaled, icon_y_scaled);
-        DrawEncodedImageUiScaled(g_page1_window_bounds, g_world_magic_icon_rects[world_magic_slot_index].x, g_world_magic_icon_rects[world_magic_slot_index].y, (EncodedImage *)g_world_magic_choice_button_sprite_bank.named.icon[world_magic_slot_index],
-                                 g_world_magic_icon_rects[world_magic_slot_index].width, g_world_magic_icon_rects[world_magic_slot_index].height);
-        DrawEncodedImageResampled(g_page1_window_bounds,
-                                  icon_border_padding + (int)icon_x_scaled,
-                                  icon_border_padding + icon_y_scaled,
-                                  icon_width_scaled - icon_border_padding * 2,
-                                  (int)icon_height_scaled - icon_border_padding * 2,
-                                  selected_state_sprite);
 
-        avatar_draw_y = 400;
-        avatar_sprite = g_world_magic_avatar_sprites[0];
-        avatar_x_positions[0] = 0x6c;
-        avatar_x_positions[1] = 0xbf;
-        avatar_x_positions[2] = 0x10e;
-        avatar_x_positions[3] = 0x15e;
-        avatar_x_positions[4] = 0x1b1;
-        avatar_sprite_draw_order[0] = 2;
-        avatar_sprite_draw_order[1] = 1;
-        avatar_sprite_draw_order[2] = 4;
-        avatar_sprite_draw_order[3] = 3;
-        avatar_sprite_draw_order[4] = 0;
-        avatar_sprite_draw_order[5] = world_magic_slot_index / 2 - 1;
-        g_page0_window_bounds->font_slot = 4;
-        avatar_draw_y -= (int)avatar_sprite->height / 2;
-        DrawEncodedImageUiScaled(g_page1_window_bounds, avatar_x_positions[avatar_sprite_draw_order[5]] - 0x1e, avatar_draw_y, g_world_magic_avatar_sprites[avatar_sprite_draw_order[avatar_sprite_draw_order[5]]], (int)avatar_sprite->width,
-                                 (int)avatar_sprite->height);
-        BlitAdventureRect(g_page1_window_bounds, icon_x_scaled, icon_y_scaled, icon_width_scaled, icon_height_scaled, g_page0_window_bounds, icon_x_scaled, icon_y_scaled);
-      }
-      if ((event_type == 2) && (control_ptr->on_activate != (AdvMenuActivateCallback)0))
-      {
-        control_ptr->on_activate(control_ptr);
-      }
-    }
+  int slot = 2 * (choice + 1);
+  if (!(g_world_magic_bitmap & (1 << slot)) || !g_amulet_inventory[choice])
+    return 1;
+
+  const AdvMenuRect *icon = &g_world_magic_icon_rects[slot];
+  EncodedImage *sprite = g_world_magic_choice_controls[choice].mode_data[event_type];
+  if (event_type != 2)
+  {
+    DrawAdventureSpriteScaled(g_page0_window_bounds, icon->x, icon->y, sprite, icon->width, icon->height);
+    return 1;
   }
+
+  int x = ScaleUiCoordinate(icon->x);
+  int y = ScaleUiCoordinate(icon->y);
+  int width = ScaleUiCoordinate(icon->width);
+  int height = ScaleUiCoordinate(icon->height);
+  int inset = ScaleUiCoordinate(4);
+  BlitAdventureRect(g_page3_window_bounds, x, y - ScaleUiCoordinate(328), width, height, g_page1_window_bounds, x, y);
+  DrawAdventureSpriteScaled(g_page1_window_bounds, icon->x, icon->y,
+                            (EncodedImage *)g_world_magic_choice_button_sprite_bank.named.icon[slot],
+                            icon->width, icon->height);
+  DrawAdventureSprite(g_page1_window_bounds, x + inset, y + inset, width - inset * 2, height - inset * 2, sprite);
+
+  EncodedImage *avatar = g_world_magic_avatar_sprites[0];
+  g_page0_window_bounds->font_slot = 4;
+  DrawAdventureSpriteScaled(g_page1_window_bounds, avatar_x[choice] - 30, 400 - avatar->height / 2,
+                            g_world_magic_avatar_sprites[avatar_order[choice]], avatar->width, avatar->height);
+  BlitAdventureRect(g_page1_window_bounds, x, y, width, height, g_page0_window_bounds, x, y);
+  if (control->on_activate)
+    control->on_activate(control);
   return 1;
 }
 
@@ -642,8 +514,8 @@ void RefreshAdventureInterfaceLayout(void)
   g_world_scroll_cache_ready = 0;
   if (g_adventure_ui_edge_pages_initialized == 0)
   {
-    BlitGraphicsRect(g_page1_window_bounds, 0, ScaleUiCoordinate(0x148), ScaleUiCoordinate(0x280), ScaleUiCoordinate(0x1e0) - ScaleUiCoordinate(0x148), g_page3_window_bounds, 0, 0);
-    BlitGraphicsRect(g_page1_window_bounds, 0, 0, ScaleUiCoordinate(0x40), ScaleUiCoordinate(0x148), g_page5_window_bounds, 0, 0);
+    BlitAdventureRect(g_page1_window_bounds, 0, ScaleUiCoordinate(0x148), ScaleUiCoordinate(0x280), ScaleUiCoordinate(0x1e0) - ScaleUiCoordinate(0x148), g_page3_window_bounds, 0, 0);
+    BlitAdventureRect(g_page1_window_bounds, 0, 0, ScaleUiCoordinate(0x40), ScaleUiCoordinate(0x148), g_page5_window_bounds, 0, 0);
     g_adventure_ui_edge_pages_initialized = 1;
   }
 }

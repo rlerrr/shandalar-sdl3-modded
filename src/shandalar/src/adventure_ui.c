@@ -895,16 +895,6 @@ void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, in
   BlitGraphicsRect(src, sx, sy, width, height, dst, x, y);
 }
 
-// FUNCTION: SHANDALAR 0x00431351
-void DrawEncodedImageUiScaled(FacemakerWindowBounds *dst, int x_320, int y_200, EncodedImage *sprite, int width_320, int height_200)
-{
-  x_320 = (x_320 * global_screen_width) / 0x280;
-  y_200 = (y_200 * global_screen_height) / 0x1e0;
-  width_320 = (width_320 * global_screen_width) / 0x280;
-  height_200 = (height_200 * global_screen_height) / 0x1e0;
-  DrawEncodedImageResampled(dst, x_320, y_200, width_320, height_200, sprite);
-}
-
 // FUNCTION: SHANDALAR 0x004cea4c
 LONG ChangeDisplayResolution(DWORD width, DWORD height)
 {

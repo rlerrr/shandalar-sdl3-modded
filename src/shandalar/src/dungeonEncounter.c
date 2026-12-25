@@ -1410,7 +1410,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   }
   else
   {
-    CopyGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
+    BlitGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
   }
   DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                            ScaleUiCoordinate(player_screen_x) - g_sego_sprite_width / 2,

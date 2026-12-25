@@ -273,9 +273,9 @@ void DrawLairMenuButtonText(char *text, int x, int y)
   x <<= 1;
   y <<= 1;
   button_width = MeasureTextLineWidth(text) + 0x10;
-  FillGraphicsRect(g_page0_window_bounds, (x - button_width / 2) - 1, y - 5, button_width + 1, 0x13, 0xff);
-  FillGraphicsRect(g_page0_window_bounds, x - button_width / 2, y - 4, button_width + 1, 0x12, 0xf4);
-  FillGraphicsRect(g_page0_window_bounds, x - button_width / 2, y - 4, button_width, 0x11, 0xf6);
+  FillAdventureRect(g_page0_window_bounds, (x - button_width / 2) - 1, y - 5, button_width + 1, 0x13, 0xff);
+  FillAdventureRect(g_page0_window_bounds, x - button_width / 2, y - 4, button_width + 1, 0x12, 0xf4);
+  FillAdventureRect(g_page0_window_bounds, x - button_width / 2, y - 4, button_width, 0x11, 0xf6);
   DrawCenteredTextLineClamped(text, x, y, 0xe3);
 }
 

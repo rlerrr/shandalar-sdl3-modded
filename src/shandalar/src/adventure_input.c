@@ -532,8 +532,6 @@ void UpdateAdventureWorldInputAndLogic(void)
       LoadPcxIntoPageNoPalette("advfac64.pic");
       RefreshAdventureInterfaceLayout();
       break;
-    case 0x55:
-      g_frontbuffer_direct_blit_enabled = g_frontbuffer_direct_blit_enabled ^ 1;
     case 0x31:
     case 0x32:
     case 0x33:

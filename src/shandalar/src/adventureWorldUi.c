@@ -1475,6 +1475,37 @@ void DrawAdventureRightClickMenuButton(void)
   }
 }
 
+// Both the full panel and the animated clock composite over the saved
+// bottom edge. The clock-only update publishes just its own rectangle.
+static void DrawQuestPanelBackdrop(int left, int top, int width, int height)
+{
+  EncodedImage *panel = g_questnew_sprite_entries[1];
+  int offset = ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135);
+  BlitAdventureRect(g_page3_window_bounds, left, top - offset, width, height, g_page1_window_bounds, left, top);
+  FacemakerWindowBounds target = *g_page1_window_bounds;
+  target.clip_left = MAX(target.clip_left, left);
+  target.clip_top = MAX(target.clip_top, top);
+  target.max_x = MIN(target.max_x, left + width - 1);
+  target.max_y = MIN(target.max_y, top + height - 1);
+  DrawAdventureSprite(&target, ScaleUiCoordinate(0x181), 0,
+                      ScaleUiCoordinate(panel->width), ScaleUiCoordinate(panel->height), panel);
+
+  if (g_current_quest_destination == -1)
+    return;
+
+  EncodedImage *clock = g_clocknew_sprite_entries[0];
+  int remaining = MAX(0, g_current_quest_deadline - g_quest_restock_timer);
+  // DAYSNEW contains digits zero through five and a blank terminator.
+  EncodedImage *layers[] = {
+      g_clocknew_sprite_entries[g_monster_timer & 7],
+      g_sunmoon_sprite_entries[remaining % 14],
+      g_daysnew_sprite_entries[MIN(remaining / 16 + 1, 5)],
+  };
+  for (int i = 0; i < 3; ++i)
+    DrawAdventureSprite(&target, ScaleUiCoordinate(0x23a), ScaleUiCoordinate(0x15),
+                        ScaleUiCoordinate(clock->width), ScaleUiCoordinate(clock->height), layers[i]);
+}
+
 // FUNCTION: SHANDALAR 0x0054baaa
 int DrawAdventureQuestStatusPanel(int force_redraw)
 {
@@ -1484,17 +1515,13 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
   int scaled_strip_x;
   int scaled_strip_height;
   int text_x;
-  int day_sprite_index;
   int text_tail_length;
   int saved_page_number;
-  EncodedImage *clocknew_sprite_entry;
   EncodedImage *questnew_sprite_entry;
 
   questnew_sprite_entry = g_questnew_sprite_entries[1];
-  clocknew_sprite_entry = g_clocknew_sprite_entries[0];
   saved_page_number = g_page1_window_bounds->page_number;
   g_page1_window_bounds->page_number = 1;
-  day_sprite_index = (g_current_quest_deadline - g_quest_restock_timer) / 0x10 + 1;
 
   if (force_redraw != 0 &&
       ((g_current_quest_destination != -1) || (g_lair_or_monster_slots[7].entry_type != SHANDALAR_ENTRY_NONE) ||
@@ -1505,54 +1532,17 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
     g_world_ui_cached_siege_entry_type = g_lair_or_monster_slots[7].entry_type;
     scaled_strip_height = ScaleUiCoordinate((int)questnew_sprite_entry->height) - ScaleUiCoordinate(0x13);
 
-    if (g_skip_world_sfx_preload == 0)
-    {
-      scaled_strip_x = ScaleUiCoordinate(0x17c);
-      BlitGraphicsRect(g_page3_window_bounds, (unsigned int)scaled_strip_x, 0,
-                       (unsigned int)(ScaleUiCoordinate(0x280) - scaled_strip_x),
-                       (DWORD)g_page3_window_bounds->max_y,
-                       g_page1_window_bounds, scaled_strip_x, ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135));
-
-      scaled_strip_x = ScaleUiCoordinate(0x181);
-      DrawEncodedImageResampled(g_page1_window_bounds,
-                                scaled_strip_x,
-                                0,
-                                ScaleUiCoordinate((int)questnew_sprite_entry->width),
-                                ScaleUiCoordinate((int)questnew_sprite_entry->height),
-                                g_questnew_sprite_entries[1]);
-
-      if (g_current_quest_destination != -1)
-      {
-        DrawEncodedImageResampled(g_page1_window_bounds,
-                                  ScaleUiCoordinate(0x23a),
-                                  ScaleUiCoordinate(0x15),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->width),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->height),
-                                  g_clocknew_sprite_entries[g_monster_timer & 7]);
-
-        DrawEncodedImageResampled(g_page1_window_bounds,
-                                  ScaleUiCoordinate(0x23a),
-                                  ScaleUiCoordinate(0x15),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->width),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->height),
-                                  g_sunmoon_sprite_entries[(g_current_quest_deadline - g_quest_restock_timer) % 0xe]);
-
-        DrawEncodedImageResampled(g_page1_window_bounds,
-                                  ScaleUiCoordinate(0x23a),
-                                  ScaleUiCoordinate(0x15),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->width),
-                                  ScaleUiCoordinate((int)clocknew_sprite_entry->height),
-                                  g_daysnew_sprite_entries[day_sprite_index]);
-      }
-    }
+    scaled_strip_x = ScaleUiCoordinate(0x17c);
+    if (!g_skip_world_sfx_preload)
+      DrawQuestPanelBackdrop(scaled_strip_x, ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
+                             ScaleUiCoordinate(0x280) - scaled_strip_x, scaled_strip_height);
 
     avatar_draw_y = 0x5b;
     avatar_sprite_entry = g_world_magic_avatar_sprites[0];
     g_page1_window_bounds->font_slot = 4;
 
     avatar_draw_y -= (int)avatar_sprite_entry->height / 2;
-    avatar_sprite_entry = g_world_magic_avatar_sprites[0];
-    DrawEncodedImageUiScaled(g_page1_window_bounds,
+    DrawAdventureSpriteScaled(g_page1_window_bounds,
                              0x193,
                              avatar_draw_y,
                              g_world_magic_avatar_sprites[0],
@@ -1561,7 +1551,6 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
     DrawTextAt(g_page1_window_bounds, g_world_ui_stats_color_index, 0x1a9, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
                g_amulet_inventory[4]);
 
-    scaled_strip_x = ScaleUiCoordinate(0x17c);
     text_x = 0x200;
     text_tail_length = 0x33;
     g_page1_window_bounds->font_slot = 2;
@@ -1662,9 +1651,9 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
             (FindDeckSlotForQuestColorAndType(g_current_quest_color, 1 << (g_current_quest_destination & 3)) != 0))) ||
           (g_current_quest_type < -100))
       {
-        day_sprite_index = GetRelativeWorldQuadrant(g_town_slots[g_current_quest_destination].world_x,
+        int quadrant = GetRelativeWorldQuadrant(g_town_slots[g_current_quest_destination].world_x,
                                                     g_town_slots[g_current_quest_destination].world_y);
-        if (g_current_quest_data != day_sprite_index)
+        if (g_current_quest_data != quadrant)
         {
           g_current_quest_data = -1;
         }
@@ -1699,23 +1688,14 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
           break;
         }
 
-        DrawTextAt(g_page1_window_bounds, 0xff, text_x, 0x41, "%s", g_ui_message_buffer);
-
-        BlitAdventureRect(g_page1_window_bounds, (unsigned int)scaled_strip_x,
-                         ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
-                         (unsigned int)(ScaleUiCoordinate(0x280) - scaled_strip_x),
-                         (DWORD)scaled_strip_height,
-                         g_page0_window_bounds, scaled_strip_x, ScaleUiCoordinate(0x148));
-
-        goto check_quest_deadline;
       }
-      if (g_current_quest_type == 1)
+      else if (g_current_quest_type == 1)
       {
         FormatMessageFromStringStripCarriageReturns(g_ui_message_buffer, 0x1000, gs_queststatus_0077e0a0[0x12],
                                                     gs_queststatus_0077e0a0[g_current_quest_color + 0x12],
                                                     GetQuestCardClassName(1 << (g_current_quest_destination & 3)));
       }
-      if (g_current_quest_type < 0)
+      else if (g_current_quest_type < 0)
       {
         sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), gs_queststatus_0077e0a0[0x18], BuildCreatureNameWithArticle(-g_current_quest_type));
       }
@@ -1729,7 +1709,6 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
                      (DWORD)scaled_strip_height,
                      g_page0_window_bounds, scaled_strip_x, ScaleUiCoordinate(0x148));
 
-  check_quest_deadline:
     if ((g_current_quest_destination != -1) && (g_current_quest_deadline <= g_quest_restock_timer))
     {
       AddJournalEntry(JOURNAL_ENTRY_QUEST_FAILED, g_current_quest_type);
@@ -1753,60 +1732,17 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
 // FUNCTION: SHANDALAR 0x0054b80d
 int DrawQuestDeadlineClock(void)
 {
-  int scaled_strip_height;             // ebp - 0x10
-  EncodedImage *clocknew_sprite_entry; // ebp - 0xc
-  EncodedImage *questnew_sprite_entry; // ebp - 0x8
-  int day_sprite_index;                // ebp - 0x4
+  if (g_current_quest_destination == -1 || g_skip_world_sfx_preload)
+    return 0;
 
-  if (g_current_quest_destination != -1)
-  {
-    questnew_sprite_entry = g_questnew_sprite_entries[1];
-    clocknew_sprite_entry = g_clocknew_sprite_entries[0];
-    day_sprite_index = ((g_current_quest_deadline - g_quest_restock_timer) / 16) + 1;
-
-    if (g_skip_world_sfx_preload == 0)
-    {
-      scaled_strip_height = ScaleUiCoordinate(0x23a);
-      BlitGraphicsRect(g_page3_window_bounds, (unsigned int)scaled_strip_height, 0,
-                       (unsigned int)(ScaleUiCoordinate(0x280) - scaled_strip_height),
-                       (DWORD)g_page3_window_bounds->max_y,
-                       g_page1_window_bounds, scaled_strip_height, ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135));
-
-      DrawEncodedImageResampled(g_page1_window_bounds,
-                                ScaleUiCoordinate(0x181),
-                                ScaleUiCoordinate(0),
-                                ScaleUiCoordinate(questnew_sprite_entry->width),
-                                ScaleUiCoordinate(questnew_sprite_entry->height),
-                                g_questnew_sprite_entries[1]);
-
-      DrawEncodedImageResampled(g_page1_window_bounds,
-                                ScaleUiCoordinate(0x23a),
-                                ScaleUiCoordinate(0x15),
-                                ScaleUiCoordinate(clocknew_sprite_entry->width),
-                                ScaleUiCoordinate(clocknew_sprite_entry->height),
-                                g_clocknew_sprite_entries[g_monster_timer & 7]);
-
-      DrawEncodedImageResampled(g_page1_window_bounds,
-                                ScaleUiCoordinate(0x23a),
-                                ScaleUiCoordinate(0x15),
-                                ScaleUiCoordinate(clocknew_sprite_entry->width),
-                                ScaleUiCoordinate(clocknew_sprite_entry->height),
-                                g_sunmoon_sprite_entries[(g_current_quest_deadline - g_quest_restock_timer) % 0xe]);
-
-      DrawEncodedImageResampled(g_page1_window_bounds,
-                                ScaleUiCoordinate(0x23a),
-                                ScaleUiCoordinate(0x15),
-                                ScaleUiCoordinate(clocknew_sprite_entry->width),
-                                ScaleUiCoordinate(clocknew_sprite_entry->height),
-                                g_daysnew_sprite_entries[day_sprite_index]);
-
-      BlitAdventureRect(g_page1_window_bounds, (unsigned int)ScaleUiCoordinate(0x23a),
-                       ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
-                       (unsigned int)ScaleUiCoordinate(clocknew_sprite_entry->width),
-                       ScaleUiCoordinate(clocknew_sprite_entry->height),
-                       g_page0_window_bounds, ScaleUiCoordinate(0x23a), ScaleUiCoordinate(0x148));
-    }
-  }
+  EncodedImage *clock = g_clocknew_sprite_entries[0];
+  int x = ScaleUiCoordinate(0x23a);
+  int y = ScaleUiCoordinate(0x15);
+  int width = ScaleUiCoordinate(clock->width);
+  int height = ScaleUiCoordinate(clock->height);
+  DrawQuestPanelBackdrop(x, y, width, height);
+  BlitAdventureRect(g_page1_window_bounds, x, y, width, height, g_page0_window_bounds,
+                    x, ScaleUiCoordinate(0x135) + y);
   return 0;
 }
 
@@ -1823,7 +1759,7 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
   g_page0_window_bounds->font_slot = 4;
   g_page1_window_bounds->font_slot = 4;
 
-  BlitGraphicsRect(g_page3_window_bounds, ScaleUiCoordinate(0x58), ScaleUiCoordinate(0x15b) - ScaleUiCoordinate(0x148),
+  BlitAdventureRect(g_page3_window_bounds, ScaleUiCoordinate(0x58), ScaleUiCoordinate(0x15b) - ScaleUiCoordinate(0x148),
                    (unsigned int)ScaleUiCoordinate(0x126), ScaleUiCoordinate(0x15b) - ScaleUiCoordinate(0x148),
                    g_page1_window_bounds, 0, 0);
 
@@ -2122,74 +2058,22 @@ static __inline void ConfigureAdventureWorldViewport(void)
   }
 }
 
-static __inline void DrawWorldStatusTipSprites(void)
+static void DrawWorldStatusTipSprites(void)
 {
-  int status_layout_x[6];
-  int status_layout_y[3];
-  int status_frame_y[3];
-  int resolution_index;
-  int panel_top_y;
-  int left_icon_x;
-  int right_icon_x;
-  int frame_y;
-  EncodedImage *status_sprite;
-
-  if (g_questnew_sprite_entries[0] == (EncodedImage *)0)
-  {
-    return;
-  }
-
-  status_layout_x[0] = 0xcb;
-  status_layout_x[1] = 0xfd;
-  status_layout_x[2] = 0x143;
-  status_layout_x[3] = 0x1af;
-  status_layout_x[4] = 0x21a;
-  status_layout_x[5] = 0x2b0;
-
-  status_layout_y[0] = 0x40;
-  status_layout_y[1] = 0x50;
-  status_layout_y[2] = 0x66;
-
-  status_frame_y[0] = 0x48;
-  status_frame_y[1] = 0x5a;
-  status_frame_y[2] = 0x72;
-
-  if (global_screen_width == 0x280)
-  {
-    resolution_index = 0;
-  }
-  else if (global_screen_width == 800)
-  {
-    resolution_index = 1;
-  }
-  else
-  {
-    resolution_index = 2;
-  }
-
-  status_sprite = g_questnew_sprite_entries[0];
-  panel_top_y = ScaleUiCoordinate(0x105) + g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10;
-  DrawEncodedImageResampled(g_page1_window_bounds,
-                            ScaleUiCoordinate(0x141) + 0x40,
-                            panel_top_y,
-                            ScaleUiCoordinate((int)status_sprite->width),
-                            ScaleUiCoordinate((int)status_sprite->height),
-                            status_sprite);
-
-  if (g_tips_frame_sprite != (EncodedImage *)0)
-  {
-    frame_y = status_frame_y[resolution_index] + g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10;
-    DrawEncodedImageUnscaled(g_page1_window_bounds, 0x40, frame_y - ScaleUiCoordinate(0x30), g_tips_frame_sprite);
-  }
-
-  if (g_tips_icon_sprite != (EncodedImage *)0)
-  {
-    panel_top_y = status_layout_y[resolution_index] + g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10;
-    left_icon_x = status_layout_x[resolution_index];
-    right_icon_x = status_layout_x[resolution_index + 3];
-    DrawEncodedImageUnscaled(g_page1_window_bounds, (left_icon_x + 0x40) - ScaleUiCoordinate(0x40), panel_top_y, g_tips_icon_sprite);
-    DrawEncodedImageUnscaled(g_page1_window_bounds, (right_icon_x + 0x40) - ScaleUiCoordinate(0x40), panel_top_y, g_tips_icon_sprite);
-  }
+  // Tip art is encoded at the current resolution. Only the quest panel
+  // uses scaled coordinates relative to the world scratch buffer.
+  static const int tip_x[][2] = {{203, 431}, {253, 538}, {323, 688}};
+  static const int frame_y[] = {72, 90, 114};
+  int layout = global_screen_width == 640 ? 0 : global_screen_width == 800 ? 1 : 2;
+  int top = g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 16;
+  int left = 64 - ScaleUiCoordinate(64);
+  EncodedImage *panel = g_questnew_sprite_entries[0];
+  if (panel)
+    DrawAdventureSprite(g_page1_window_bounds, ScaleUiCoordinate(321) + 64, ScaleUiCoordinate(261) + top,
+                        ScaleUiCoordinate(panel->width), ScaleUiCoordinate(panel->height), panel);
+  DrawAdventureSpriteUnscaled(g_page1_window_bounds, 64, top + frame_y[layout] - ScaleUiCoordinate(48), g_tips_frame_sprite);
+  for (int i = 0; i < 2; ++i)
+    DrawAdventureSpriteUnscaled(g_page1_window_bounds, left + tip_x[layout][i], top, g_tips_icon_sprite);
 }
 
 // FUNCTION: SHANDALAR 0x0054ac08
@@ -2202,12 +2086,6 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
   AdvMenuRect world_clip_rect_scratch;
   DIBSurface * scaled_0x20;
   DIBSurface * scaled_0x8c;
-  int status_layout_x[6];
-  int status_layout_y[3];
-  int resolution_index;
-  int status_layout_panel_y[3];
-  int status_frame_y[3];
-  EncodedImage *quest_status_sprite;
   int monster_tile_screen_x;
   int monster_subcell_screen_y;
   int monster_subcell_screen_x;
@@ -2355,54 +2233,7 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
 
   DrawQueuedWorldSprites();
   g_page0_window_bounds->page_number = 0;
-  quest_status_sprite = g_questnew_sprite_entries[0];
-  status_layout_y[0] = 0x40;
-  status_layout_y[1] = 0x50;
-  status_layout_y[2] = 0x66;
-  status_frame_y[0] = 0x48;
-  status_frame_y[1] = 0x5a;
-  status_frame_y[2] = 0x72;
-  status_layout_x[0] = 0xcb;
-  status_layout_x[1] = 0xfd;
-  status_layout_x[2] = 0x143;
-  status_layout_x[3] = 0x1af;
-  status_layout_x[4] = 0x21a;
-  status_layout_x[5] = 0x2b0;
-  status_layout_panel_y[0] = 0x2f;
-  status_layout_panel_y[1] = 0x3c;
-  status_layout_panel_y[2] = 0x4d;
-  DrawEncodedImageResampled(g_page1_window_bounds,
-                            ScaleUiCoordinate(0x141) + 0x40,
-                            ScaleUiCoordinate(0x105) + g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
-                            ScaleUiCoordinate((int)quest_status_sprite->width),
-                            ScaleUiCoordinate((int)quest_status_sprite->height),
-                            quest_status_sprite);
-  switch (global_screen_width)
-  {
-  case 0x280:
-    resolution_index = 0;
-    break;
-
-  case 0x320:
-    resolution_index = 1;
-    break;
-
-  case 0x400:
-    resolution_index = 2;
-    break;
-  }
-  DrawEncodedImageUnscaled(g_page1_window_bounds, 0x40,
-                           (status_frame_y[resolution_index] + g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10) -
-                               ScaleUiCoordinate(0x30),
-                           g_tips_frame_sprite);
-  DrawEncodedImageUnscaled(g_page1_window_bounds,
-                           (status_layout_x[resolution_index] + 0x40) - ScaleUiCoordinate(0x40),
-                           g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
-                           g_tips_icon_sprite);
-  DrawEncodedImageUnscaled(g_page1_window_bounds,
-                           (status_layout_x[resolution_index + 3] + 0x40) - ScaleUiCoordinate(0x40),
-                           g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
-                           g_tips_icon_sprite);
+  DrawWorldStatusTipSprites();
   // The page-one sprite clip is in scratch coordinates, not screen coordinates.
   PushGraphicsClipRect((AdvMenuRect *)scratch_padding, g_page0_window_bounds, saved_clip_rect_ui.x, saved_clip_rect_ui.y, saved_clip_rect_ui.width,
                        saved_clip_rect_ui.height);
