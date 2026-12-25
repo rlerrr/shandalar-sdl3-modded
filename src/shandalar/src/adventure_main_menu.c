@@ -306,7 +306,7 @@ int HandleMainMenuButtonControlEvent(AdvMenuControl *control, int event_type)
   }
   if (event_type != 2)
   {
-    DrawEncodedImageResampled(g_menu_control_draw_target_page, control->x, control->y, control->width, control->height, control->mode_data[event_type]);
+    DrawHudSprite(g_menu_control_draw_target_page, control->x, control->y, control->width, control->height, control->mode_data[event_type]);
   }
   else
   {
@@ -316,7 +316,7 @@ int HandleMainMenuButtonControlEvent(AdvMenuControl *control, int event_type)
                      control->x, control->y);
     DrawEncodedImageResampled(g_page1_window_bounds, control->x + preview_panel_y_offset, control->y + preview_panel_y_offset, control->width - avatar_sprite_index, control->height - avatar_sprite_index,
                               control->mode_data[event_type]);
-    BlitGraphicsRect(g_page1_window_bounds, (unsigned int)control->x, control->y, (unsigned int)control->width, (DWORD)control->height, g_page0_window_bounds,
+    BlitHudRect(g_page1_window_bounds, (unsigned int)control->x, control->y, (unsigned int)control->width, (DWORD)control->height, g_page0_window_bounds,
                      control->x, control->y);
   }
   if (event_type == 2 && control->on_activate != (AdvMenuActivateCallback)0)
@@ -383,7 +383,7 @@ int HandlePortraitMainMenuControlEvent(AdvMenuControl *control, int event_type)
   draw_y = ScaleUiCoordinate(0x106) - (int)draw_height / 2;
   if (event_type != 2)
   {
-    DrawEncodedImageResampled(g_menu_control_draw_target_page, draw_x, draw_y, draw_width, (int)draw_height, sprite);
+    DrawHudSprite(g_menu_control_draw_target_page, draw_x, draw_y, draw_width, (int)draw_height, sprite);
   }
   else
   {
@@ -391,7 +391,7 @@ int HandlePortraitMainMenuControlEvent(AdvMenuControl *control, int event_type)
     clamped_required_wins = ScaleUiCoordinate(8);
     BlitGraphicsRect(g_page5_window_bounds, draw_x, draw_y, draw_width, draw_height, g_page1_window_bounds, draw_x, draw_y);
     DrawEncodedImageResampled(g_page1_window_bounds, avatar_sprite_index + draw_x, avatar_sprite_index + draw_y, draw_width - clamped_required_wins, (int)draw_height - clamped_required_wins, sprite);
-    BlitGraphicsRect(g_page1_window_bounds, draw_x, draw_y, draw_width, draw_height, g_page0_window_bounds, draw_x, draw_y);
+    BlitHudRect(g_page1_window_bounds, draw_x, draw_y, draw_width, draw_height, g_page0_window_bounds, draw_x, draw_y);
   }
   if (event_type == 2 && control->on_activate != (AdvMenuActivateCallback)0)
   {
@@ -448,7 +448,7 @@ int HandleWorldMagicChoiceControlEvent(AdvMenuControl *control_ptr, int event_ty
     {
       if (event_type != 2)
       {
-        DrawEncodedImageUiScaled(g_page0_window_bounds, g_world_magic_icon_rects[world_magic_slot_index].x, g_world_magic_icon_rects[world_magic_slot_index].y,
+        DrawHudSpriteScaled(g_page0_window_bounds, g_world_magic_icon_rects[world_magic_slot_index].x, g_world_magic_icon_rects[world_magic_slot_index].y,
                                  g_world_magic_choice_controls[control_ptr->selection_value - 0x31].mode_data[event_type],
                                  g_world_magic_icon_rects[world_magic_slot_index].width, g_world_magic_icon_rects[world_magic_slot_index].height);
       }
@@ -487,7 +487,7 @@ int HandleWorldMagicChoiceControlEvent(AdvMenuControl *control_ptr, int event_ty
         avatar_draw_y -= (int)avatar_sprite->height / 2;
         DrawEncodedImageUiScaled(g_page1_window_bounds, avatar_x_positions[avatar_sprite_draw_order[5]] - 0x1e, avatar_draw_y, g_world_magic_avatar_sprites[avatar_sprite_draw_order[avatar_sprite_draw_order[5]]], (int)avatar_sprite->width,
                                  (int)avatar_sprite->height);
-        BlitGraphicsRect(g_page1_window_bounds, icon_x_scaled, icon_y_scaled, icon_width_scaled, icon_height_scaled, g_page0_window_bounds, icon_x_scaled, icon_y_scaled);
+        BlitHudRect(g_page1_window_bounds, icon_x_scaled, icon_y_scaled, icon_width_scaled, icon_height_scaled, g_page0_window_bounds, icon_x_scaled, icon_y_scaled);
       }
       if ((event_type == 2) && (control_ptr->on_activate != (AdvMenuActivateCallback)0))
       {
@@ -635,7 +635,7 @@ void RefreshAdventureInterfaceLayout(void)
   if (g_duel_ai_mode_state == 0)
   {
     LoadPcxIntoPage(1, PTR_s_advinter800_pic_00589de8);
-    BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+    BlitHudRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
     RenderMenuControlRange(0, 4);
   }
 

@@ -49,13 +49,14 @@ void adventure_menu_clear(void)
 
 void adventure_renderer_set(SDL_Renderer *next)
 {
+  adventure_canvas_reset();
   adventure_menu_clear();
   renderer = next;
 }
 
-/* Match page 1 transparency: even a raw span skips palette index zero.
- * Empty rows and pixels outside a span remain transparent. */
-static SDL_Texture *upload_sprite(const EncodedImage *sprite, const uint32_t *palette)
+// Raw runs on the primary page copy index zero. Offscreen icons skip it.
+SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
+                                      const uint32_t *palette, int opaque_raw)
 {
   if (!sprite || sprite->total_size < (int)offsetof(EncodedImage, spans) ||
       sprite->width <= 0 || sprite->height <= 0 ||
@@ -80,7 +81,8 @@ static SDL_Texture *upload_sprite(const EncodedImage *sprite, const uint32_t *pa
     if (p == end)
       goto done;
     int length = *p++;
-    if (length == 0xfe)
+    int raw = length == 0xfe;
+    if (raw)
     {
       if (p == end)
         goto done;
@@ -93,11 +95,11 @@ static SDL_Texture *upload_sprite(const EncodedImage *sprite, const uint32_t *pa
     for (int i = 0; i < length; ++i)
     {
       unsigned index = *p++;
-      if (index)
+      if (index || (raw && opaque_raw))
         dst[x + i] = palette[index];
     }
   }
-  texture = SDL_CreateTextureFromSurface(renderer, surface);
+  texture = SDL_CreateTextureFromSurface(target, surface);
   if (texture && (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
                   !SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND)))
   {
@@ -119,7 +121,7 @@ void adventure_menu_load(EncodedImage *const sprites[4],
   SDL_memcpy(menu.palette, palette, sizeof(menu.palette));
   if (sprites)
     for (int i = 0; i < MENU_STATES; ++i)
-      menu.textures[i] = upload_sprite(sprites[i], palette);
+      menu.textures[i] = adventure_sprite_texture(renderer, sprites[i], palette, 0);
 }
 
 int adventure_menu_place(int entry, int state, int x, int y, int size)

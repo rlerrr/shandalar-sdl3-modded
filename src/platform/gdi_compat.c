@@ -2544,6 +2544,18 @@ void shandalar_destroy_screen_dc(HDC dc)
 }
 
 void shandalar_set_screen_dc(HDC dc) { (void)dc; }
+void *shandalar_dc_screen_pixels(HDC dc, int width, int height, int *pitch)
+{
+  if (!dc || !dc->is_screen_dc || !dc->bitmap || !dc->bitmap->top_down ||
+      dc->bitmap->bits_per_pixel != 32 || dc->bitmap->width != width ||
+      dc->bitmap->height != height || dc->has_clip || dc->has_excluded_clip ||
+      dc->device_org_x || dc->device_org_y || dc->window_org_x || dc->window_org_y ||
+      dc->viewport_org_x || dc->viewport_org_y)
+    return NULL;
+  *pitch = dc->bitmap->pitch;
+  return dc->bitmap->pixels;
+}
+
 const void *shandalar_dc_pixels(HDC dc, int *pitch)
 {
   if (!dc || !dc->bitmap) return NULL;

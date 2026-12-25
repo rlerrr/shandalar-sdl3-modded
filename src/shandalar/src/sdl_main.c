@@ -379,7 +379,7 @@ static int ensure_framebuffer(int width, int height)
   adventure_menu_invalidate();
   SDL_DestroyTexture(g_texture);
   SDL_free(g_rgba);
-  g_texture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_ARGB8888,
+  g_texture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_XRGB8888,
                                 SDL_TEXTUREACCESS_STREAMING, width, height);
   if (!g_texture)
   {
@@ -389,15 +389,7 @@ static int ensure_framebuffer(int width, int height)
     return 0;
   }
   SDL_SetTextureScaleMode(g_texture, SDL_SCALEMODE_NEAREST);
-  g_rgba = (uint32_t *)SDL_malloc((size_t)width * (size_t)height * sizeof(uint32_t));
-  if (!g_rgba)
-  {
-    SDL_DestroyTexture(g_texture);
-    g_texture = NULL;
-    g_texture_width = 0;
-    g_texture_height = 0;
-    return 0;
-  }
+  g_rgba = NULL;
   g_texture_width = width;
   g_texture_height = height;
   return 1;
@@ -413,9 +405,19 @@ static void present_frame(void)
 
   if (!adventure_menu_frame_cached())
   {
-    int pitch = global_screen_width * (int)sizeof(uint32_t);
-    if (!shandalar_dc_copy_rgba(global_main_hdc, g_rgba, pitch) ||
-        !SDL_UpdateTexture(g_texture, NULL, g_rgba, pitch))
+    int pitch;
+    const void *pixels = shandalar_dc_screen_pixels(global_main_hdc, global_screen_width,
+                                                    global_screen_height, &pitch);
+    if (!pixels)
+    {
+      pitch = global_screen_width * (int)sizeof(uint32_t);
+      if (!g_rgba)
+        g_rgba = SDL_malloc((size_t)pitch * global_screen_height);
+      if (!g_rgba || !shandalar_dc_copy_rgba(global_main_hdc, g_rgba, pitch))
+        return;
+      pixels = g_rgba;
+    }
+    if (!SDL_UpdateTexture(g_texture, NULL, pixels, pitch))
       return;
     adventure_menu_frame_uploaded();
   }

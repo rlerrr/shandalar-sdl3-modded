@@ -26,3 +26,17 @@ void adventure_menu_invalidate(void);
 int adventure_menu_frame_cached(void);
 void adventure_menu_frame_uploaded(void);
 void adventure_menu_render(void);
+
+// Immediate SDL drawing on a borrowed top-down XRGB8888 target.
+// A successful begin must be paired with end before accessing the pixels.
+void adventure_canvas_reset(void);
+int adventure_canvas_begin(void *pixels, int width, int height, int pitch,
+                           const uint32_t palette[256], SDL_Rect clip);
+int adventure_canvas_end(void);
+int adventure_canvas_fill(SDL_Rect rect, unsigned color);
+int adventure_canvas_line(int x, int y, int x2, int y2, unsigned color);
+int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst);
+int adventure_canvas_copy(const struct DIBSurface *page, SDL_Rect src, int x, int y);
+typedef struct SDL_Texture SDL_Texture;
+SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
+                                      const uint32_t *palette, int opaque_raw);

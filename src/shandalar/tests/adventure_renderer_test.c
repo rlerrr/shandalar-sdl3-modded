@@ -94,6 +94,36 @@ int main(int argc, char **argv)
   CHECK(pixels[3 * stride + 3] == 0xff0000ff);
   CHECK(adventure_menu_frame_cached());
 
+  // Borrow a padded screen. Legacy draws can read each completed HUD batch.
+  uint32_t frame[6][10] = {0};
+  SDL_Rect clip = {1, 0, 6, 6};
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 8, 6}, 2));
+  CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 8, 1}, 1));
+  CHECK(adventure_canvas_copy(&page, (SDL_Rect){1, 2, 3, 2}, 0, 1));
+  CHECK(adventure_canvas_sprite(sprite, (SDL_Rect){2, 2, 4, 4}));
+  CHECK(adventure_canvas_end());
+  CHECK(!frame[0][0] && !frame[0][7] && !frame[1][0] && !frame[5][8]);
+  CHECK((frame[0][6] & 0xffffff) == 0x112233);
+  CHECK((frame[1][1] & 0xffffff) == 0xffffff);
+  CHECK((frame[2][2] & 0xffffff) == 0x00ff00);
+  CHECK((frame[4][3] & 0xffffff) == 0x112233);
+  CHECK((frame[4][4] & 0xffffff) == 0x00ff00);
+  CHECK((frame[5][2] & 0xffffff) == 0xffffff);
+  palette[1] = 0xffabcdef;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_sprite(sprite, (SDL_Rect){2, 2, 4, 4}));
+  CHECK(adventure_canvas_end());
+  CHECK((frame[4][3] & 0xffffff) == 0xabcdef);
+  data.bytes[offsetof(EncodedImage, spans) + 3] = 2;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_sprite(sprite, (SDL_Rect){2, 2, 4, 4}));
+  CHECK(adventure_canvas_end());
+  CHECK((frame[4][3] & 0xffffff) == 0x00ff00);
+  adventure_canvas_reset();
+  palette[1] = 0xff112233;
+  data.bytes[offsetof(EncodedImage, spans) + 3] = 1;
+
   sprite->total_size--;
   adventure_menu_load(states, palette);
   CHECK(!adventure_menu_select_row(0, 0));

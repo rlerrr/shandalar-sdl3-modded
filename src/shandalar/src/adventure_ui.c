@@ -14,6 +14,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_renderer.h"
 #include "magic/src/global_duel_ui_ids.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
@@ -721,6 +722,47 @@ void DelayUiTicks(int delay)
   {
     PumpOpeningMenuWait();
   } while ((GetUiTickCount() - start) < (delay / 2));
+}
+
+int BeginAdventureHud(FacemakerWindowBounds *dst)
+{
+  uint32_t palette[256];
+  int pitch;
+  if (dst->page_number != 0 || !g_graphics_pages[0] || g_graphics_pages[0]->hTempDC != global_main_hdc)
+    return 0;
+  void *pixels = shandalar_dc_screen_pixels(global_main_hdc, global_screen_width, global_screen_height, &pitch);
+  SDL_Rect clip = {dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left + 1, dst->max_y - dst->clip_top + 1};
+  return pixels && shandalar_dc_copy_palette_argb(global_main_hdc, palette) &&
+         adventure_canvas_begin(pixels, global_screen_width, global_screen_height, pitch, palette, clip);
+}
+
+void DrawHudSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite)
+{
+  if (BeginAdventureHud(dst))
+  {
+    int ok = adventure_canvas_sprite(sprite, (SDL_Rect){x, y, width, height});
+    if (adventure_canvas_end() && ok)
+      return;
+  }
+  DrawEncodedImageResampled(dst, x, y, width, height, sprite);
+}
+
+void DrawHudSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height)
+{
+  DrawHudSprite(dst, x * global_screen_width / 640, y * global_screen_height / 480,
+                width * global_screen_width / 640, height * global_screen_height / 480, sprite);
+}
+
+void BlitHudRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
+                 FacemakerWindowBounds *dst, int x, int y)
+{
+  if (BeginAdventureHud(dst))
+  {
+    int ok = adventure_canvas_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height}, x, y);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
+  BlitGraphicsRect(src, sx, sy, width, height, dst, x, y);
 }
 
 // FUNCTION: SHANDALAR 0x00431351

@@ -443,6 +443,11 @@ void DrawTextLineClamped(char *text, int x, int y, int color_index);
 void DrawTextLineNoShadow(char *text, int x, int y, int color_index);
 void DrawCenteredTextLineClamped(char *text, int center_x, int y, int color_index);
 int MeasureTextLineWidth(char *text);
+int BeginAdventureHud(FacemakerWindowBounds *dst);
+void DrawHudSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite);
+void DrawHudSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height);
+void BlitHudRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
+                 FacemakerWindowBounds *dst, int x, int y);
 void DrawEncodedImageUiScaled(FacemakerWindowBounds *dst, int x_320, int y_200, EncodedImage *sprite, int width_320, int height_200);
 int FindWorldMagicCardIndex(shandalar_worldmagic_index_t world_magic_slot_index);
 void PushQueuedKeyInput(int key_code);
