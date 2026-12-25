@@ -567,6 +567,21 @@ char *BuildQuestLocationName(int town_index, int quest_destination, int mana_cas
   return g_world_ui_text_scratch_buffer;
 }
 
+static void CopyWorldRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
+                          FacemakerWindowBounds *dst, int x, int y)
+{
+  if (!adventure_world_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height},
+                            g_graphics_pages[dst->page_number], x, y))
+    BlitGraphicsRect(src, sx, sy, width, height, dst, x, y);
+}
+
+static void DrawWorldSprite(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite)
+{
+  SDL_Rect clip = {dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left, dst->max_y - dst->clip_top};
+  if (sprite && !adventure_world_sprite(g_graphics_pages[dst->page_number], clip, x, y, sprite))
+    DrawEncodedImageUnscaledClipped(dst, x, y, sprite);
+}
+
 // FUNCTION: SHANDALAR 0x0054cee2
 void UpdateWorldViewportBuffer(double world_x, double world_y)
 {
@@ -650,7 +665,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
       any_edge_needed = need_bottom_edge | need_top_edge | need_right_edge | need_left_edge;
       if (any_edge_needed == 0)
       {
-        BlitGraphicsRect(g_page0_window_bounds, g_world_camera_viewport_left + (int)scroll_delta_x, g_world_camera_viewport_top + (int)scroll_delta_y,
+        CopyWorldRect(g_page0_window_bounds, g_world_camera_viewport_left + (int)scroll_delta_x, g_world_camera_viewport_top + (int)scroll_delta_y,
                          g_world_camera_viewport_width_scaled, g_world_camera_viewport_height_scaled,
                          g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
 
@@ -713,7 +728,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
           clip_mode_y = -1;
         }
 
-        BlitGraphicsRect(g_page0_window_bounds, clip_dst_x, clip_dst_y, clip_width, (DWORD)clip_height,
+        CopyWorldRect(g_page0_window_bounds, clip_dst_x, clip_dst_y, clip_width, (DWORD)clip_height,
                          g_page0_window_bounds, clip_src_x, clip_src_y);
 
         if (clip_mode_x == 1)
@@ -793,7 +808,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
 
   g_world_player_world_x_cached = world_x;
   g_world_player_world_y_cached = world_y;
-  BlitGraphicsRect(g_page0_window_bounds, g_world_camera_viewport_left, g_world_camera_viewport_top,
+  CopyWorldRect(g_page0_window_bounds, g_world_camera_viewport_left, g_world_camera_viewport_top,
                    g_world_camera_viewport_width_scaled, g_world_camera_viewport_height_scaled,
                    g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
   g_page0_window_bounds->page_number = saved_page_number;
@@ -903,13 +918,13 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
       {
         if (((tile_type == 0) || (tile_type == 8)) && (edge_mode != 0))
         {
-          DrawEncodedImageUnscaledClipped(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_land_tile_sprite_entries[1]);
+          DrawWorldSprite(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_land_tile_sprite_entries[1]);
         }
         else if (edge_mode != 0)
         {
           if (tile_type == 1)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_land_tile_sprite_entries[2]);
+            DrawWorldSprite(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_land_tile_sprite_entries[2]);
           }
           else
           {
@@ -921,7 +936,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
             {
               marker_sprite = g_land_tile_sprite_entries[0];
             }
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), marker_sprite);
+            DrawWorldSprite(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), marker_sprite);
           }
 
           coastline_bits = road_connection_bits = 0;
@@ -972,14 +987,14 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
               {
                 if (i < 2)
                 {
-                  DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+                  DrawWorldSprite(g_page0_window_bounds,
                                                   (int)floor(tile_screen_x + g_world_camera_minimap_panel_y + 0.5),
                                                   (int)floor((i & 1) * g_world_camera_minimap_panel_y + tile_screen_y + 0.5),
                                                   g_cstline1_sprite_entries[i + 4][road_bits]);
                 }
                 else
                 {
-                  DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+                  DrawWorldSprite(g_page0_window_bounds,
                                                   (int)floor((i & 1) * g_world_camera_minimap_panel_y * 2 + tile_screen_x + 0.5),
                                                   (int)floor(tile_screen_y + g_world_camera_minimap_panel_y / 2 + 0.5),
                                                   g_cstline1_sprite_entries[i + 4][road_bits]);
@@ -1016,14 +1031,14 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
               {
                 if (i < 2)
                 {
-                  DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+                  DrawWorldSprite(g_page0_window_bounds,
                                                   (int)floor(tile_screen_x + g_world_camera_minimap_panel_y + 0.5),
                                                   (int)floor((i & 1) * g_world_camera_minimap_panel_y + tile_screen_y + 0.5),
                                                   g_cstline1_sprite_entries[i][road_bits]);
                 }
                 else
                 {
-                  DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+                  DrawWorldSprite(g_page0_window_bounds,
                                                   (int)floor((i & 1) * g_world_camera_minimap_panel_y * 2 + tile_screen_x + 0.5),
                                                   (int)floor(tile_screen_y + g_world_camera_minimap_panel_y / 2 + 0.5),
                                                   g_cstline1_sprite_entries[i][road_bits]);
@@ -1048,7 +1063,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           {
             if (((road_mask & (1 << (unsigned char)i)) != 0) && (edge_mode != 0))
             {
-              DrawEncodedImageUnscaledClipped(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_road_sprite_entries[(i - 2 & 7) + 1]);
+              DrawWorldSprite(g_page0_window_bounds, (int)floor(tile_screen_x + 0.5), (int)floor(tile_screen_y + 0.5), g_road_sprite_entries[(i - 2 & 7) + 1]);
             }
           }
         }
@@ -1185,7 +1200,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
             {
               terrain_edge_x_adjust = terrain_offset_x;
             }
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + terrain_edge_x_adjust + 0.5),
                                             (int)floor((tile_base_screen_y - terrain_height) + terrain_edge_y_adjust + 0.5),
                                             g_sland_sprite_entries[terrain_row][terrain_column]);
@@ -1214,7 +1229,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x - terrain_offset_x + 0.5),
                                             (int)floor((tile_base_screen_y - terrain_height) + terrain_offset_y + 0.5),
                                             g_sland_sprite_entries[terrain_row][terrain_column]);
@@ -1243,7 +1258,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + 0.5),
                                             (int)floor((tile_base_screen_y - (int)dungeon_marker_sprite->height) + g_world_camera_minimap_panel_y + 0.5),
                                             g_location_marker_sprite_entries[g_dungeon_marker_sprite_lookup[scratch_index + 1]]);
@@ -1267,7 +1282,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + 0.5),
                                             (int)floor(tile_base_screen_y - ScaleUiCoordinate(0xa0) + 0.5),
                                             g_castles_sprite_entries[(char)g_castle_sprite_lookup_by_tile_class[tile_class * 4 + 1]]);
@@ -1286,7 +1301,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + 0.5),
                                             (int)floor(tile_base_screen_y - ScaleUiCoordinate(0xa0) + 0.5),
                                             g_castles_sprite_entries[(char)g_castle_sprite_lookup_by_tile_class[tile_class * 4 + 0x1b]]);
@@ -1305,7 +1320,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + 0.5),
                                             (int)floor(tile_base_screen_y - ScaleUiCoordinate(0xa6) + 0.5),
                                             g_current_location_marker_sprite);
@@ -1334,7 +1349,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
           }
           if (edge_mode != 0)
           {
-            DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+            DrawWorldSprite(g_page0_window_bounds,
                                             (int)floor(tile_screen_x + 0.5),
                                             (int)floor(ScaleUiCoordinate(0x18) + (tile_base_screen_y - town_marker_height) + 0.5),
                                             g_location_marker_sprite_entries[(char)g_location_marker_sprite_lookup_by_town[scratch_index + 1]]);
@@ -1979,7 +1994,7 @@ void DrawQueuedWorldSprites(void)
   {
     int sx = (int)floor(g_world_draw_screen_x[draw_index] - g_world_scroll_x + 0.5);
     int sy = (int)floor(g_world_draw_screen_y[draw_index] - g_world_scroll_y + 0.5);
-    DrawEncodedImageUnscaledClipped(g_page0_window_bounds, sx, sy, g_world_draw_sprites[draw_index]);
+    DrawWorldSprite(g_page0_window_bounds, sx, sy, g_world_draw_sprites[draw_index]);
     draw_index = g_world_draw_next_index[draw_index];
   }
 }
@@ -2253,7 +2268,7 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
                           (&g_opening_menu_sprite_work_buffer[0x10].sprites[((g_world_player_animation_direction + 2) & 7) * 5])
                               [g_world_player_animation_frame]);
 
-  DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+  DrawWorldSprite(g_page0_window_bounds,
                                   player_screen_x - g_sego_sprite_width / 2,
                                   player_screen_y - g_sego_sprite_draw_height,
                                   (&g_opening_menu_sprite_work_buffer[0x11].sprites[((g_world_player_animation_direction + 2) & 7) * 5])
@@ -2308,7 +2323,7 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
                                 player_screen_y,
                                 g_location07_sprite_entries[g_lair_sprite_index_by_color[g_lair_or_monster_slots[slot_index].color]]);
 
-        DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+        DrawWorldSprite(g_page0_window_bounds,
                                         (int)floor((player_screen_x - ScaleUiCoordinateFrom320(0x20)) - g_world_scroll_x + 0.5),
                                         (int)floor((player_screen_y - ScaleUiCoordinateFrom320(0x30)) - g_world_scroll_y + 0.5),
                                         g_location07_sprite_entries[g_lair_sprite_index_by_color[g_lair_or_monster_slots[slot_index].color] + 6]);
@@ -2330,7 +2345,7 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
                                     [g_lair_or_monster_slots[slot_index].movement_anim_frame]);
 
         heading_sprite_index = slot_index + 8;
-        DrawEncodedImageUnscaledClipped(g_page0_window_bounds,
+        DrawWorldSprite(g_page0_window_bounds,
                                         (int)floor((player_screen_x - g_world_lair_monster_sprite_widths[heading_sprite_index] / 2) - g_world_scroll_x + 0.5),
                                         (int)floor((player_screen_y - g_world_lair_monster_sprite_top_clips[heading_sprite_index]) - g_world_scroll_y + 0.5),
                                         (&g_opening_menu_sprite_work_buffer[heading_sprite_index]
@@ -2396,17 +2411,20 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
                            (status_layout_x[resolution_index + 3] + 0x40) - ScaleUiCoordinate(0x40),
                            g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
                            g_tips_icon_sprite);
+  // The page-one sprite clip is in scratch coordinates, not screen coordinates.
+  PushGraphicsClipRect((AdvMenuRect *)scratch_padding, g_page0_window_bounds, saved_clip_rect_ui.x, saved_clip_rect_ui.y, saved_clip_rect_ui.width,
+                       saved_clip_rect_ui.height);
   if (g_world_scene_reveal_effect_pending == 0)
   {
     if (global_screen_width != 0x400)
     {
-      BlitGraphicsRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
+      BlitHudRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
                        ScaleUiCoordinateFrom320(0x100), ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
                        ScaleUiCoordinateFrom320(0x20) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
     }
     else
     {
-      BlitGraphicsRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
+      BlitHudRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
                        ScaleUiCoordinateFrom320(0x100) - 2, ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
                        (ScaleUiCoordinateFrom320(0x20) + 4U) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
     }
@@ -2436,8 +2454,6 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
 
   PushGraphicsClipRect(&restore_clip_rect_scratch, g_page1_window_bounds, saved_clip_rect_world.x, saved_clip_rect_world.y,
                        saved_clip_rect_world.width, saved_clip_rect_world.height);
-  PushGraphicsClipRect((AdvMenuRect *)scratch_padding, g_page0_window_bounds, saved_clip_rect_ui.x, saved_clip_rect_ui.y, saved_clip_rect_ui.width,
-                       saved_clip_rect_ui.height);
   g_page1_window_bounds->page_number = previous_page_number;
 
   if ((world_state == 0) && (g_adventure_ui_layout_dirty == 0))
