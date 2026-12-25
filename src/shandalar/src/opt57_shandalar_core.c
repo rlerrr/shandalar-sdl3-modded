@@ -126,25 +126,27 @@ unsigned int GetGraphicsPixelColorRef(FacemakerWindowBounds *window, int x, int 
   }
 }
 
+COLORREF AdventurePenColor(int color_index)
+{
+  if (color_index < 0)
+    return 0u - (unsigned)color_index;
+  // Legacy pens use four-byte offsets into the picture packet. Some pens
+  // (notably map roads) fell beyond its end and appeared black.
+  if ((unsigned)color_index >= sizeof(g_palette_data_words.entry_data) / 4)
+    return RGB(0, 0, 0);
+  const unsigned char *rgb = &g_palette_data_words.entry_data[color_index * 4];
+  return RGB(rgb[0], rgb[1], rgb[2]);
+}
+
 // FUNCTION: SHANDALAR 0x005796c0
 void DrawGraphicsLine(FacemakerWindowBounds *window_bounds, int x1, int y1, int x2, int y2, int color_index)
 {
   DIBSurface *page;
   HPEN pen;
   HGDIOBJ old_pen;
-  COLORREF color;
-  unsigned char *palette_entry;
+  COLORREF color = AdventurePenColor(color_index);
 
   page = g_graphics_pages[window_bounds->page_number];
-  if (color_index < 0)
-  {
-    color = (COLORREF)(-color_index);
-  }
-  else
-  {
-    palette_entry = &g_palette_data_words.entry_data[color_index * 4];
-    color = ((unsigned int)palette_entry[2] << 0x10) | ((unsigned int)palette_entry[1] << 8) | (unsigned int)palette_entry[0];
-  }
   pen = CreatePen(0, 1, color);
   old_pen = SelectObject(page->hTempDC, pen);
   MoveToEx(page->hTempDC, x1, y1, (LPPOINT)0);

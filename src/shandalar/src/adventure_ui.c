@@ -301,13 +301,29 @@ static int run_text_menu_core(char *menu_text, int clear_input_before_show, void
 // FUNCTION: SHANDALAR 0x00430e00
 void DrawUiLine(int x1, int y1, int x2, int y2, int color_index)
 {
-  if (color_index >= 0 && color_index < 255 && BeginAdventureCanvas(g_page0_window_bounds))
+  DrawAdventureLine(g_page0_window_bounds, x1, y1, x2, y2, color_index);
+}
+
+void DrawAdventureLine(FacemakerWindowBounds *dst, int x1, int y1, int x2, int y2, int color)
+{
+  if (color >= 0 && color <= 255)
   {
-    int ok = adventure_canvas_line(x1, y1, x2, y2, color_index);
-    if (adventure_canvas_end() && ok)
-      return;
+    if (dst->page_number != 0)
+    {
+      DIBSurface *page = g_graphics_pages[dst->page_number];
+      uint32_t palette[256];
+      if (page && shandalar_dc_copy_palette_argb(page->hTempDC, palette) &&
+          adventure_page_line(page, x1, y1, x2, y2, palette, AdventurePenColor(color)))
+        return;
+    }
+    else if (BeginAdventureCanvas(dst))
+    {
+      int ok = adventure_canvas_line(x1, y1, x2, y2, color);
+      if (adventure_canvas_end() && ok)
+        return;
+    }
   }
-  DrawGraphicsLine(g_page0_window_bounds, x1, y1, x2, y2, color_index);
+  DrawGraphicsLine(dst, x1, y1, x2, y2, color);
 }
 
 // The original frame uses a fixed 16-pixel grid, even for custom sprite banks.
@@ -750,7 +766,7 @@ int BeginAdventureCanvas(FacemakerWindowBounds *dst)
 void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color)
 {
   // Negative colors are packed RGB and 255 is literal white in FillGraphicsRect.
-  if (color >= 0 && color < 255)
+  if (color >= 0 && (color < 255 || (color == 255 && dst->page_number == 0)))
   {
     SDL_Rect area = {x, y, width, height};
     if (dst->page_number != 0)

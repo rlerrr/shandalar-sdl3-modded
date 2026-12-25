@@ -86,6 +86,14 @@ int adventure_canvas_fill(SDL_Rect rect, unsigned color)
 {
   if (rect.w <= 0 || rect.h <= 0)
     return 1;
+  // FillGraphicsRect uses 255 as literal white even on a tinted map.
+  if (color == 255)
+  {
+    SDL_FRect bounds;
+    SDL_RectToFRect(&rect, &bounds);
+    return SDL_SetRenderDrawColor(canvas.renderer, 255, 255, 255, 255) &&
+           SDL_RenderFillRect(canvas.renderer, &bounds);
+  }
   if (rect.h == 1)
     return adventure_canvas_line(rect.x, rect.y, rect.x + rect.w - 1, rect.y, color);
   if (rect.w == 1)

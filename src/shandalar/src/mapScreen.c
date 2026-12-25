@@ -235,7 +235,7 @@ int RenderMapMenuControl(AdvMenuControl *control, int mode)
   button_y = g_map_menu_controls_00590888[mapped_button_row].y;
   button_width = g_map_menu_controls_00590888[mapped_button_row].width;
   button_height = g_map_menu_controls_00590888[mapped_button_row].height;
-  DrawEncodedImageResampled(g_page0_window_bounds, button_x, button_y, button_width, button_height,
+  DrawAdventureSprite(g_page0_window_bounds, button_x, button_y, button_width, button_height,
                             g_map_button_sprites[mapped_button_row][sprite_state_col]);
 
   g_page0_window_bounds->page_number = saved_page_number;
@@ -391,7 +391,6 @@ void ShowWorldMapScreen(int mode)
   int menu_context;            // ebp - 0x84
 
   int map_overlay_colors[8]; // ebp - 0x80
-  int wizard_counts[7];      // ebp - 0x60
 
   unsigned int mana_mask;      // ebp - 0x44
   int original_mode;           // ebp - 0x40
@@ -482,12 +481,12 @@ retry:
   g_page0_window_bounds->font_slot = 1;
   g_page0_window_bounds->page_number = 1;
 
-  ClearGraphicsPageWithPaletteColor(g_page0_window_bounds->page_number, 0);
+  FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
   LoadPcxResource(1, 0, global_screen_height - 0x1e0, "mapback.pic", &g_palette_data_words);
 
   if (global_screen_width != 0x1e0)
   {
-    StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
+    ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
   }
 
   menu_context = BeginMenuContext();
@@ -560,7 +559,7 @@ retry:
       screen_y += 0x40;
       if ((6 < screen_x) && (6 < screen_y))
       {
-        DrawEncodedImageUiScaled(g_page0_window_bounds, screen_x - 6, screen_y - 6,
+        DrawAdventureSpriteScaled(g_page0_window_bounds, screen_x - 6, screen_y - 6,
                                  g_ttsprite_grid_sprite_entries[((g_map_tile_variant_primes[(tile_y + tile_x) % 6] * g_map_tile_variant_primes[(tile_y * tile_x) % 6]) % 3) * 0x10 + (int)tile_class], 0xe, 0xe);
       }
       screen_y -= 0x40;
@@ -573,19 +572,14 @@ retry:
       {
         if (WorldRoadTileHasDirection(tile_x, tile_y, (char)((dir & 7) + 1)) != 0)
         {
-          DrawGraphicsLine(g_page0_window_bounds, screen_x, screen_y, screen_x + ScaleUiCoordinate(g_neighbor_dx[dir] * 7),
+          DrawAdventureLine(g_page0_window_bounds, screen_x, screen_y, screen_x + ScaleUiCoordinate(g_neighbor_dx[dir] * 7),
                            screen_y + ScaleUiCoordinate(g_neighbor_dy[dir] * 7), 0xd2);
-          DrawGraphicsLine(g_page0_window_bounds, screen_x - 1, screen_y,
+          DrawAdventureLine(g_page0_window_bounds, screen_x - 1, screen_y,
                            (screen_x - 1) + ScaleUiCoordinate(g_neighbor_dx[dir] * 7),
                            screen_y + ScaleUiCoordinate(g_neighbor_dy[dir] * 7), 0xd2);
         }
       }
     }
-  }
-
-  for (dir = 0; dir < 7; dir++)
-  {
-    wizard_counts[dir] = 0;
   }
 
   nearest_town_for_lair = -1;
@@ -621,12 +615,8 @@ retry:
       if ((map_overlay_colors[7] & 0x10) != 0)
       {
         town_index = FindTownAtWorldCoordinates(tile_x, tile_y);
-
-        if (g_town_slots[town_index].status_and_ruling_wizard & 0xff00)
-        {
-          mana_mask = g_town_slots[town_index].status_and_ruling_wizard >> 8;
-          wizard_counts[mana_mask] = wizard_counts[mana_mask] + 1;
-        }
+        if (town_index < 0)
+          continue;
 
         if ((mode == 0) && ((g_town_slots[town_index].status_and_ruling_wizard & 1) != 0) && (1 < g_town_slots[town_index].location_type))
         {
@@ -651,10 +641,10 @@ retry:
           saved_page_number = 1;
         }
 
-        DrawEncodedImageResampled(g_page0_window_bounds, screen_x - ScaleUiCoordinate(7), screen_y - ScaleUiCoordinate(0x12), ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x14),
+        DrawAdventureSprite(g_page0_window_bounds, screen_x - ScaleUiCoordinate(7), screen_y - ScaleUiCoordinate(0x12), ScaleUiCoordinate(0xd), ScaleUiCoordinate(0x14),
                                   g_ttsprite_aux_sprite_entries[saved_page_number]);
 
-        if (town_index != -1 && 1 < g_town_slots[town_index].location_type)
+        if (1 < g_town_slots[town_index].location_type)
         {
           text_color = (g_town_slots[town_index].status_and_ruling_wizard & 1) ? 0xff : 0xe3;
           if (nearest_town_for_lair == town_index)
@@ -664,7 +654,8 @@ retry:
           if (g_town_slots[town_index].status_and_ruling_wizard & 0xff00)
           {
             mana_mask = g_town_slots[town_index].status_and_ruling_wizard >> 8;
-            text_color = map_overlay_colors[mana_mask];
+            if (mana_mask <= 5)
+              text_color = map_overlay_colors[mana_mask];
           }
 
           if (mode == 1)
@@ -694,7 +685,7 @@ retry:
 
               if ((mana_mask & (1U << (dir & 0xff))) != 0)
               {
-                DrawEncodedImageUnscaled(g_page0_window_bounds, button_text_colors[3], screen_y + 0xc, g_world_magic_avatar_sprites[avatar_indices[dir - 1]]);
+                DrawAdventureSpriteUnscaled(g_page0_window_bounds, button_text_colors[3], screen_y + 0xc, g_world_magic_avatar_sprites[avatar_indices[dir - 1]]);
                 button_text_colors[3] -= world_magic_avatar_width;
               }
             }
@@ -768,17 +759,17 @@ retry:
 
       if ((g_reveal_all_world_info != 0) && ((map_overlay_colors[7] & 0x40) != 0))
       {
-        FillGraphicsRect(g_page0_window_bounds, screen_x + 1, screen_y + 1, 2, 2, 0xf6);
+        FillAdventureRect(g_page0_window_bounds, screen_x + 1, screen_y + 1, 2, 2, 0xf6);
       }
     }
   }
 
-  DrawEncodedImageResampled(g_page0_window_bounds, ScaleUiCoordinate(0xdc), ScaleUiCoordinate(0x36),
+  DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinate(0xdc), ScaleUiCoordinate(0x36),
                             ScaleUiCoordinate((int)g_map_summary_panel_sprite->width), ScaleUiCoordinate((int)g_map_summary_panel_sprite->height), g_map_summary_panel_sprite);
 
   if (original_mode != 4)
   {
-    DrawEncodedImageResampled(g_page0_window_bounds, ScaleUiCoordinate(0), ScaleUiCoordinate(0x85),
+    DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinate(0), ScaleUiCoordinate(0x85),
                               ScaleUiCoordinate((int)g_map_amulet_panel_sprite->width), ScaleUiCoordinate((int)g_map_amulet_panel_sprite->height), g_map_amulet_panel_sprite);
     for (dir = 0; dir < 5; dir++)
     {
@@ -787,7 +778,7 @@ retry:
   }
 
   g_page0_window_bounds->page_number = 0;
-  BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
 
   if (original_mode == 4)
   {
@@ -810,12 +801,12 @@ retry:
   {
     if ((GetUiTickCount() % 0x14 < 10) && (blink_on != 0))
     {
-      FillGraphicsRect(g_page0_window_bounds, screen_x - 1, screen_y - 1, 4, 4, 0xff);
+      FillAdventureRect(g_page0_window_bounds, screen_x - 1, screen_y - 1, 4, 4, 0xff);
       blink_on = 0;
     }
     else if ((10 <= (GetUiTickCount() % 0x14)) && (blink_on == 0))
     {
-      FillGraphicsRect(g_page0_window_bounds, screen_x - 1, screen_y - 1, 4, 4, 0);
+      FillAdventureRect(g_page0_window_bounds, screen_x - 1, screen_y - 1, 4, 4, 0);
       blink_on = 1;
     }
 
@@ -835,7 +826,7 @@ retry:
         if ((tile_x >= 0) && (tile_x < 0x40) && (tile_y >= 0) && (tile_y < 0x40) &&
             (GetWorldTileMagicMask(GetWorldTileType(tile_x, tile_y)) != 0))
         {
-          BlitGraphicsRect(g_page1_window_bounds, screen_x - 1, screen_y - 1, 4, 4, g_page0_window_bounds, screen_x - 1, screen_y - 1);
+          BlitAdventureRect(g_page1_window_bounds, screen_x - 1, screen_y - 1, 4, 4, g_page0_window_bounds, screen_x - 1, screen_y - 1);
           g_world_player_tile_x = tile_x;
           g_world_player_tile_y = tile_y;
           g_world_player_x = g_world_player_tile_x * 0x20 + 0x10;

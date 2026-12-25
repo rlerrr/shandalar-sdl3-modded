@@ -53,5 +53,7 @@ int adventure_page_scale(const struct DIBSurface *src, SDL_Rect area,
 int adventure_page_sprite_scaled(const struct DIBSurface *page, SDL_Rect clip,
                                  SDL_Rect target, const EncodedImage *sprite);
 
+int adventure_page_line(const struct DIBSurface *page, int x1, int y1, int x2, int y2,
+                        const uint32_t palette[256], COLORREF color);
 int adventure_page_fill(const struct DIBSurface *page, SDL_Rect area, unsigned color);
 int adventure_page_tile(const struct DIBSurface *page, SDL_Rect area, const EncodedImage *sprite);
