@@ -137,6 +137,24 @@ int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst)
   return texture && SDL_RenderTexture(canvas.renderer, texture, NULL, &bounds);
 }
 
+static int blit_screen(SDL_Surface *strip, SDL_Rect dst)
+{
+  SDL_Palette *palette = SDL_CreateSurfacePalette(strip);
+  SDL_Color colors[256];
+  for (int i = 0; i < 256; ++i)
+  {
+    uint32_t c = canvas.palette[i];
+    colors[i] = (SDL_Color){(c >> 16) & 255, (c >> 8) & 255, c & 255, 255};
+  }
+  SDL_Rect clip;
+  int ok = palette && SDL_SetPaletteColors(palette, colors, 0, 256) &&
+           SDL_FlushRenderer(canvas.renderer) && SDL_GetRenderClipRect(canvas.renderer, &clip);
+  if (ok && SDL_SetSurfaceClipRect(canvas.screen, &clip))
+    ok = SDL_BlitSurface(strip, NULL, canvas.screen, &dst);
+  SDL_SetSurfaceClipRect(canvas.screen, NULL);
+  return ok;
+}
+
 int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y)
 {
   if (!page || !page->pBits || page->bitsPerPixel != 8 || src.w <= 0 || src.h <= 0 ||
@@ -149,20 +167,35 @@ int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y)
   SDL_Surface *strip = SDL_CreateSurfaceFrom(src.w, src.h, SDL_PIXELFORMAT_INDEX8, bits, pitch);
   if (!strip)
     return 0;
-  SDL_Palette *palette = SDL_CreateSurfacePalette(strip);
-  SDL_Color colors[256];
-  for (int i = 0; i < 256; ++i)
-  {
-    uint32_t c = canvas.palette[i];
-    colors[i] = (SDL_Color){(c >> 16) & 255, (c >> 8) & 255, c & 255, 255};
-  }
-  SDL_Rect dst = {x, y, src.w, src.h};
-  SDL_Rect clip;
-  int ok = palette && SDL_SetPaletteColors(palette, colors, 0, 256) &&
-           SDL_FlushRenderer(canvas.renderer) && SDL_GetRenderClipRect(canvas.renderer, &clip);
-  if (ok && SDL_SetSurfaceClipRect(canvas.screen, &clip))
-    ok = SDL_BlitSurface(strip, NULL, canvas.screen, &dst);
-  SDL_SetSurfaceClipRect(canvas.screen, NULL);
+  int ok = blit_screen(strip, (SDL_Rect){x, y, src.w, src.h});
   SDL_DestroySurface(strip);
+  return ok;
+}
+
+int adventure_page_scale(const DIBSurface *src, SDL_Rect area, const DIBSurface *dst, SDL_Rect target)
+{
+  if (!src || !src->pBits || src->bitsPerPixel != 8 || target.w <= 0 || target.h <= 0 ||
+      area.x < 0 || area.y < 0 || area.w <= 0 || area.h <= 0 ||
+      area.x > src->width - area.w || area.y > src->height - area.h ||
+      (dst && (!dst->pBits || dst->bitsPerPixel != 8)))
+    return 0;
+
+  // A visit often expands a picture over its own source rows. Finish the
+  // scale before touching the destination, keeping the palette indices intact.
+  SDL_Surface *from = SDL_CreateSurfaceFrom(src->width, src->height, SDL_PIXELFORMAT_INDEX8,
+                                             src->pBits, src->width + src->rowPadding);
+  SDL_Surface *scaled = SDL_CreateSurface(target.w, target.h, SDL_PIXELFORMAT_INDEX8);
+  int ok = from && scaled && SDL_StretchSurface(from, &area, scaled, NULL, SDL_SCALEMODE_NEAREST);
+  if (ok && dst)
+  {
+    SDL_Surface *to = SDL_CreateSurfaceFrom(dst->width, dst->height, SDL_PIXELFORMAT_INDEX8,
+                                            dst->pBits, dst->width + dst->rowPadding);
+    ok = to && SDL_BlitSurface(scaled, NULL, to, &target);
+    SDL_DestroySurface(to);
+  }
+  else if (ok)
+    ok = blit_screen(scaled, target);
+  SDL_DestroySurface(scaled);
+  SDL_DestroySurface(from);
   return ok;
 }

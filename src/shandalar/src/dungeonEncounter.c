@@ -903,7 +903,7 @@ int RunDungeonMonsterDuel(int dungeon_index, int monster_slot, int final_battle)
       }
       strcpy(g_ui_message_buffer, gs_dungeon_0077f000[0x13]);
       LoadPcxIntoPage(1, "losedul2.pic");
-      StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
+      ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
       adventure_card_art_begin(&art_scene);
       DrawAdventureCard(global_ante_cards[0][0],
@@ -956,7 +956,7 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
   ShowStatsWindow(1, (int)(char)g_castle_dungeon_slots[castle_index].color);
   LoadPcxIntoPageNoPalette("advfac64.pic");
   LoadPcxIntoPage(1, "tradscrn.pic");
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
+  ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   PlayCastleMusic(castle_index + 1);
   if (IsWizardColorFeminine(wizard_color) != 0)
@@ -1052,7 +1052,7 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
     statwin_prefetch_arzakon_defeat_media();
     DelayUiTicks(0x3c);
     LoadPcxIntoPageOpaque(1, "5thwiz.pic");
-    StretchBlitGraphicsRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
+    ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
     strcpy(g_ui_message_buffer, gs_castlewin_0074b8c0[6]);
     g_page0_window_bounds->font_slot = 5;
@@ -1195,7 +1195,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   {
     g_page0_window_bounds->page_number = 1;
   }
-  StretchBlitGraphicsRect(g_page2_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0,
+  ScaleAdventureRect(g_page2_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0,
                           ScaleUiCoordinateFrom320(0x140), ScaleUiCoordinateFrom320(0xf0));
   g_page0_window_bounds->font_slot = 4;
   strcpy(g_ui_message_buffer, GetDungeonName(dungeon_index));
@@ -1211,14 +1211,14 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
     title_tmp += title_middle_width;
   }
   title_left = ScaleUiCoordinate(0x140) - (title_middle_width * title_piece_count) / 2 - title_piece_width;
-  DrawEncodedImageUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux0);
+  DrawAdventureSpriteUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux0);
   title_left += title_piece_width;
   while (title_piece_count-- != 0)
   {
-    DrawEncodedImageUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux1);
+    DrawAdventureSpriteUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux1);
     title_left += title_middle_width;
   }
-  DrawEncodedImageUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux2);
+  DrawAdventureSpriteUnscaled(g_page0_window_bounds, title_left, 1, g_dungeon_runtime_state.button_sprite_aux2);
   DrawCenteredTextLineWithShadow(g_ui_message_buffer, ScaleUiCoordinate(0x140), 0x12, 0xff);
 
   g_page0_window_bounds->font_slot = 1;
@@ -1362,11 +1362,11 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
               draw_direction = monster_direction;
             }
           }
-          DrawEncodedImageUnscaled(g_page0_window_bounds,
+          DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                                    ScaleUiCoordinate(screen_x + 4) - g_world_lair_monster_sprite_widths[work] / 2,
                                    ScaleUiCoordinate(screen_y + 4) - g_world_lair_monster_sprite_top_clips[work],
                                    g_opening_menu_sprite_work_buffer[work + 8].sprites[((draw_direction + 2) & 7) * 5]);
-          DrawEncodedImageUnscaled(g_page0_window_bounds,
+          DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                                    ScaleUiCoordinate(screen_x + 4) - g_world_lair_monster_sprite_widths[work] / 2,
                                    ScaleUiCoordinate(screen_y + 4) - g_world_lair_monster_sprite_top_clips[work],
                                    g_opening_menu_sprite_work_buffer[work].sprites[((draw_direction + 2) & 7) * 5]);
@@ -1396,7 +1396,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   {
     work = FindCardIndexByCsvid(g_castle_dungeon_slots[dungeon_index].card_in_effect);
     sprintf(g_ui_message_buffer, gs_dungeon_0077f000[0xe], global_cards_data[work].name);
-    DrawEncodedImageResampled(g_page0_window_bounds, ScaleUiCoordinateFrom320(0xdc) / 2, ScaleUiCoordinateFrom320(0x34) / 2,
+    DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinateFrom320(0xdc) / 2, ScaleUiCoordinateFrom320(0x34) / 2,
                               ScaleUiCoordinateFrom320(0xc5) / 2, ScaleUiCoordinateFrom320(0x10f) / 2,
                               g_dungeon_runtime_state.button_sprite_blob);
     DrawAdventureCardSized(work, 0x7a, 0x29, 0x4b, 0x70, 1, "");
@@ -1412,11 +1412,11 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   {
     CopyGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
   }
-  DrawEncodedImageUnscaled(g_page0_window_bounds,
+  DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                            ScaleUiCoordinate(player_screen_x) - g_sego_sprite_width / 2,
                            ScaleUiCoordinate(player_screen_y) - g_sego_sprite_draw_height,
                            g_opening_menu_sprite_work_buffer[0x11].sprites[g_dungeon_move_direction * 5]);
-  DrawEncodedImageUnscaled(g_page0_window_bounds,
+  DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                            ScaleUiCoordinate(player_screen_x) - g_ego_sprite_width / 2,
                            ScaleUiCoordinate(player_screen_y) - g_ego_sprite_draw_height,
                            g_opening_menu_sprite_work_buffer[0x10].sprites[g_dungeon_move_direction * 5]);
@@ -1506,7 +1506,7 @@ void SetDungeonPassageHighlight(int direction, int enable)
     {
       sego_sprite_frame = (frame & 3) + 1;
     }
-    DrawEncodedImageUnscaled(g_page0_window_bounds, draw_x, draw_y,
+    DrawAdventureSpriteUnscaled(g_page0_window_bounds, draw_x, draw_y,
                              g_opening_menu_sprite_work_buffer[0x11].sprites[g_dungeon_move_direction * 5 + sego_sprite_frame]);
     if (frame == 8)
     {
@@ -1516,7 +1516,7 @@ void SetDungeonPassageHighlight(int direction, int enable)
     {
       ego_sprite_frame = (frame & 3) + 1;
     }
-    DrawEncodedImageUnscaled(g_page0_window_bounds, draw_x, draw_y,
+    DrawAdventureSpriteUnscaled(g_page0_window_bounds, draw_x, draw_y,
                              g_opening_menu_sprite_work_buffer[0x10].sprites[g_dungeon_move_direction * 5 + ego_sprite_frame]);
     screen_x += (g_neighbor_dx[((direction - 2) & 7) + 1] << 4) / 4;
     screen_y += (g_neighbor_dy[((direction - 2) & 7) + 1] << 4) / 8;
@@ -1534,7 +1534,7 @@ undefined4 TransitionPcxToScreenRandomTiles8(char *path)
   work_page = g_graphics_pages[g_page1_window_bounds->page_number];
   screen_page = g_graphics_pages[g_page0_window_bounds->page_number];
   LoadPcxResource(1, 0, global_screen_height + -0x1e0, path, (void *)0);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
                           0, global_screen_width, global_screen_height);
   BlitRectByRandomTileOrderInPlace(screen_page->hTempDC, 0, 0, global_screen_width, global_screen_height, 8, 8,
                                    work_page->hTempDC);
@@ -1807,7 +1807,7 @@ undefined4 TransitionPcxToScreenRandomTiles(char *path, int x_scale, int y_scale
   work_page = g_graphics_pages[g_page1_window_bounds->page_number];
   screen_page = g_graphics_pages[g_page0_window_bounds->page_number];
   LoadPcxResource(1, 0, global_screen_height + -0x1e0, path, (void *)0);
-  StretchBlitGraphicsRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
+  ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
                           0, global_screen_width, global_screen_height);
   BlitRectByRandomTileOrderInPlace(screen_page->hTempDC, 0, 0, global_screen_width, global_screen_height, x_scale,
                                    y_scale, work_page->hTempDC);

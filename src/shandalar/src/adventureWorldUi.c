@@ -567,14 +567,6 @@ char *BuildQuestLocationName(int town_index, int quest_destination, int mana_cas
   return g_world_ui_text_scratch_buffer;
 }
 
-static void CopyWorldRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
-                          FacemakerWindowBounds *dst, int x, int y)
-{
-  if (!adventure_world_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height},
-                            g_graphics_pages[dst->page_number], x, y))
-    BlitGraphicsRect(src, sx, sy, width, height, dst, x, y);
-}
-
 static void DrawWorldSprite(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite)
 {
   SDL_Rect clip = {dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left, dst->max_y - dst->clip_top};
@@ -665,7 +657,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
       any_edge_needed = need_bottom_edge | need_top_edge | need_right_edge | need_left_edge;
       if (any_edge_needed == 0)
       {
-        CopyWorldRect(g_page0_window_bounds, g_world_camera_viewport_left + (int)scroll_delta_x, g_world_camera_viewport_top + (int)scroll_delta_y,
+        BlitAdventureRect(g_page0_window_bounds, g_world_camera_viewport_left + (int)scroll_delta_x, g_world_camera_viewport_top + (int)scroll_delta_y,
                          g_world_camera_viewport_width_scaled, g_world_camera_viewport_height_scaled,
                          g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
 
@@ -728,7 +720,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
           clip_mode_y = -1;
         }
 
-        CopyWorldRect(g_page0_window_bounds, clip_dst_x, clip_dst_y, clip_width, (DWORD)clip_height,
+        BlitAdventureRect(g_page0_window_bounds, clip_dst_x, clip_dst_y, clip_width, (DWORD)clip_height,
                          g_page0_window_bounds, clip_src_x, clip_src_y);
 
         if (clip_mode_x == 1)
@@ -808,7 +800,7 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
 
   g_world_player_world_x_cached = world_x;
   g_world_player_world_y_cached = world_y;
-  CopyWorldRect(g_page0_window_bounds, g_world_camera_viewport_left, g_world_camera_viewport_top,
+  BlitAdventureRect(g_page0_window_bounds, g_world_camera_viewport_left, g_world_camera_viewport_top,
                    g_world_camera_viewport_width_scaled, g_world_camera_viewport_height_scaled,
                    g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10);
   g_page0_window_bounds->page_number = saved_page_number;
@@ -1461,7 +1453,7 @@ void DrawAdventureRightClickMenuButton(void)
     {{x + line * 2, y + plaque_height - corner + line, corner - line, line}, border_dark},
   };
   const int count = sizeof(parts) / sizeof(parts[0]);
-  if (BeginAdventureHud(g_page0_window_bounds))
+  if (BeginAdventureCanvas(g_page0_window_bounds))
   {
     int ok = 1;
     for (int i = 0; ok && i < count; ++i)
@@ -1604,7 +1596,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
         {
           sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), gs_queststatus_0077e0a0[3], abs(g_next_duel_life_delta));
         }
-        DrawHudSprite(g_page0_window_bounds,
+        DrawAdventureSprite(g_page0_window_bounds,
                                   ScaleUiCoordinate(0x254),
                                   ScaleUiCoordinate(200),
                                   ScaleUiCoordinate(0x1c),
@@ -1615,7 +1607,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
       if (g_next_duel_card_id == 0)
       {
         strcat(g_ui_message_buffer, gs_queststatus_0077e0a0[4]);
-        DrawHudSprite(g_page0_window_bounds,
+        DrawAdventureSprite(g_page0_window_bounds,
                                   ScaleUiCoordinate(0x254),
                                   ScaleUiCoordinate(200),
                                   ScaleUiCoordinate(0x1c),
@@ -1625,7 +1617,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
       else if (g_next_duel_card_id > 0 && g_next_duel_card_id <= 5)
       {
         sprintf(g_ui_message_buffer + strlen(g_ui_message_buffer), gs_queststatus_0077e0a0[2], g_next_duel_card_id);
-        DrawHudSprite(g_page0_window_bounds,
+        DrawAdventureSprite(g_page0_window_bounds,
                                   ScaleUiCoordinate(0x254),
                                   ScaleUiCoordinate(200),
                                   ScaleUiCoordinate(0x1c),
@@ -1636,7 +1628,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
       {
         strcat(g_ui_message_buffer, global_cards_data[g_next_duel_card_id].name);
         strcat(g_ui_message_buffer, " ");
-        DrawHudSprite(g_page0_window_bounds,
+        DrawAdventureSprite(g_page0_window_bounds,
                                   ScaleUiCoordinate(0x254),
                                   ScaleUiCoordinate(0x90),
                                   ScaleUiCoordinate(0x1c),
@@ -1709,7 +1701,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
 
         DrawTextAt(g_page1_window_bounds, 0xff, text_x, 0x41, "%s", g_ui_message_buffer);
 
-        BlitHudRect(g_page1_window_bounds, (unsigned int)scaled_strip_x,
+        BlitAdventureRect(g_page1_window_bounds, (unsigned int)scaled_strip_x,
                          ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
                          (unsigned int)(ScaleUiCoordinate(0x280) - scaled_strip_x),
                          (DWORD)scaled_strip_height,
@@ -1731,7 +1723,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
 
     DrawTextAt(g_page1_window_bounds, 0xff, text_x, 0x41, "%s", g_ui_message_buffer);
 
-    BlitHudRect(g_page1_window_bounds, (unsigned int)scaled_strip_x,
+    BlitAdventureRect(g_page1_window_bounds, (unsigned int)scaled_strip_x,
                      ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
                      (unsigned int)(ScaleUiCoordinate(0x280) - scaled_strip_x),
                      (DWORD)scaled_strip_height,
@@ -1752,7 +1744,7 @@ int DrawAdventureQuestStatusPanel(int force_redraw)
   }
   else if (force_redraw != 0)
   {
-    DrawHudSpriteScaled(g_page0_window_bounds, 0x181, 0x135, g_questnew_sprite_entries[0], 0xed, 0x74);
+    DrawAdventureSpriteScaled(g_page0_window_bounds, 0x181, 0x135, g_questnew_sprite_entries[0], 0xed, 0x74);
   }
   g_page1_window_bounds->page_number = saved_page_number;
   return 0;
@@ -1808,7 +1800,7 @@ int DrawQuestDeadlineClock(void)
                                 ScaleUiCoordinate(clocknew_sprite_entry->height),
                                 g_daysnew_sprite_entries[day_sprite_index]);
 
-      BlitHudRect(g_page1_window_bounds, (unsigned int)ScaleUiCoordinate(0x23a),
+      BlitAdventureRect(g_page1_window_bounds, (unsigned int)ScaleUiCoordinate(0x23a),
                        ScaleUiCoordinate(0x148) - ScaleUiCoordinate(0x135),
                        (unsigned int)ScaleUiCoordinate(clocknew_sprite_entry->width),
                        ScaleUiCoordinate(clocknew_sprite_entry->height),
@@ -1840,7 +1832,7 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
   DrawFormattedTextShadowedCentered(g_page1_window_bounds, g_world_ui_stats_color_index, ScaleUiCoordinate(0xab), ScaleUiCoordinate(10), "%d", CountDuelPoolEligibleTowns());
   DrawFormattedTextShadowedCentered(g_page1_window_bounds, g_world_ui_stats_color_index, ScaleUiCoordinate(0x10c), ScaleUiCoordinate(10), "%d/%d", g_deck_active_card_count, g_deck_total_card_count);
 
-  BlitHudRect(g_page1_window_bounds, 0, 0, (unsigned int)ScaleUiCoordinate(0x126), ScaleUiCoordinate(0x15b) - ScaleUiCoordinate(0x148),
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, (unsigned int)ScaleUiCoordinate(0x126), ScaleUiCoordinate(0x15b) - ScaleUiCoordinate(0x148),
                    g_page0_window_bounds, ScaleUiCoordinate(0x58), ScaleUiCoordinate(0x15b));
 
   g_page0_window_bounds->font_slot = 2;
@@ -1859,31 +1851,31 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
   g_page0_window_bounds->font_slot = 4;
   avatar_draw_y -= (int)avatar_sprite_entry->height / 2;
 
-  DrawHudSpriteScaled(g_page0_window_bounds, 0x4e, avatar_draw_y, g_world_magic_avatar_sprites[2],
+  DrawAdventureSpriteScaled(g_page0_window_bounds, 0x4e, avatar_draw_y, g_world_magic_avatar_sprites[2],
                            (int)avatar_sprite_entry->width,
                            (int)avatar_sprite_entry->height);
   DrawTextAt(g_page0_window_bounds, g_world_ui_stats_color_index, 100, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
              g_amulet_inventory[0]);
 
-  DrawHudSpriteScaled(g_page0_window_bounds, 0xa1, avatar_draw_y, g_world_magic_avatar_sprites[1],
+  DrawAdventureSpriteScaled(g_page0_window_bounds, 0xa1, avatar_draw_y, g_world_magic_avatar_sprites[1],
                            (int)avatar_sprite_entry->width,
                            (int)avatar_sprite_entry->height);
   DrawTextAt(g_page0_window_bounds, g_world_ui_stats_color_index, 0xb7, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
              g_amulet_inventory[1]);
 
-  DrawHudSpriteScaled(g_page0_window_bounds, 0xf0, avatar_draw_y, g_world_magic_avatar_sprites[4],
+  DrawAdventureSpriteScaled(g_page0_window_bounds, 0xf0, avatar_draw_y, g_world_magic_avatar_sprites[4],
                            (int)avatar_sprite_entry->width,
                            (int)avatar_sprite_entry->height);
   DrawTextAt(g_page0_window_bounds, g_world_ui_stats_color_index, 0x106, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
              g_amulet_inventory[2]);
 
-  DrawHudSpriteScaled(g_page0_window_bounds, 0x140, avatar_draw_y, g_world_magic_avatar_sprites[3],
+  DrawAdventureSpriteScaled(g_page0_window_bounds, 0x140, avatar_draw_y, g_world_magic_avatar_sprites[3],
                            (int)avatar_sprite_entry->width,
                            (int)avatar_sprite_entry->height);
   DrawTextAt(g_page0_window_bounds, g_world_ui_stats_color_index, 0x156, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
              g_amulet_inventory[3]);
 
-  DrawHudSpriteScaled(g_page0_window_bounds, 0x193, avatar_draw_y, g_world_magic_avatar_sprites[0],
+  DrawAdventureSpriteScaled(g_page0_window_bounds, 0x193, avatar_draw_y, g_world_magic_avatar_sprites[0],
                            (int)avatar_sprite_entry->width,
                            (int)avatar_sprite_entry->height);
   DrawTextAt(g_page0_window_bounds, g_world_ui_stats_color_index, 0x1a9, avatar_draw_y + (int)avatar_sprite_entry->height / 2, "%d",
@@ -1900,13 +1892,13 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
       {
         if (g_amulet_inventory[world_magic_slot_index / 2 - 1] != 0)
         {
-          DrawHudSpriteScaled(g_page0_window_bounds,
+          DrawAdventureSpriteScaled(g_page0_window_bounds,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].x,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].y,
                                    g_world_magic_choice_button_sprite_bank.named.normal[world_magic_slot_index],
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].width,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].height);
-          DrawHudSpriteScaled(g_page0_window_bounds,
+          DrawAdventureSpriteScaled(g_page0_window_bounds,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].x,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].y,
                                    g_world_magic_choice_button_sprite_bank.named.icon[world_magic_slot_index],
@@ -1915,7 +1907,7 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
         }
         else
         {
-          DrawHudSpriteScaled(g_page0_window_bounds,
+          DrawAdventureSpriteScaled(g_page0_window_bounds,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].x,
                                    g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].y,
                                    g_world_magic_choice_button_sprite_bank.named.pressed[world_magic_slot_index],
@@ -1925,7 +1917,7 @@ void *DrawAdventureInterfaceLayout(int force_redraw)
       }
       else
       {
-        DrawHudSpriteScaled(g_page0_window_bounds,
+        DrawAdventureSpriteScaled(g_page0_window_bounds,
                                  g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].x,
                                  g_adventure_interface_world_magic_icon_rects[world_magic_slot_index].y,
                                  g_world_magic_choice_button_sprite_bank.named.normal[world_magic_slot_index],
@@ -2418,13 +2410,13 @@ void RenderAdventureWorldScene(double world_x, double world_y, int world_state)
   {
     if (global_screen_width != 0x400)
     {
-      BlitHudRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
+      BlitAdventureRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
                        ScaleUiCoordinateFrom320(0x100), ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
                        ScaleUiCoordinateFrom320(0x20) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
     }
     else
     {
-      BlitHudRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
+      BlitAdventureRect(g_page1_window_bounds, 0x40, g_world_camera_minimap_panel_y * 2 + g_world_ui_top_offset + 0x10,
                        ScaleUiCoordinateFrom320(0x100) - 2, ScaleUiCoordinateFrom320(0x8c), g_page0_window_bounds,
                        (ScaleUiCoordinateFrom320(0x20) + 4U) & 0xfffffffc, ScaleUiCoordinateFrom320(0x18));
     }

@@ -46,3 +46,9 @@ int adventure_world_sprite(const struct DIBSurface *page, SDL_Rect clip, int x, 
                            const EncodedImage *sprite);
 int adventure_world_copy(const struct DIBSurface *src, SDL_Rect area, const struct DIBSurface *dst, int x, int y);
 void adventure_world_reset(void);
+
+// A null destination selects the active screen canvas.
+int adventure_page_scale(const struct DIBSurface *src, SDL_Rect area,
+                         const struct DIBSurface *dst, SDL_Rect target);
+int adventure_page_sprite_scaled(const struct DIBSurface *page, SDL_Rect clip,
+                                 SDL_Rect target, const EncodedImage *sprite);
