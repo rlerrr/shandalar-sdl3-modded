@@ -142,6 +142,30 @@ int adventure_layer_put(const DIBSurface *page, int x, int y, SDL_Surface *image
   return 1;
 }
 
+// Some color selection sheets were exported with an opaque black matte
+// in place of index zero. A sheet with any explicit alpha takes precedence.
+void adventure_layer_key_swatches(const DIBSurface *page, int width, int height)
+{
+  SDL_Surface *image = adventure_layer(page);
+  if (!image || width > image->w || height > image->h || *(uint32_t *)image->pixels != 0xff000000u)
+    return;
+  for (int y = 0; y < height; ++y)
+  {
+    const uint32_t *row = (uint32_t *)((uint8_t *)image->pixels + y * image->pitch);
+    for (int x = 0; x < width; ++x)
+      if ((row[x] >> 24) != 255)
+        return;
+  }
+  for (int y = 0; y < height; ++y)
+  {
+    uint32_t *row = (uint32_t *)((uint8_t *)image->pixels + y * image->pitch);
+    uint8_t *indices = (uint8_t *)page->pBits + y * (page->width + page->rowPadding);
+    for (int x = 0; x < width; ++x)
+      if (row[x] == 0xff000000u)
+        row[x] = indices[x] = 0;
+  }
+}
+
 void adventure_layer_copy(const DIBSurface *src, SDL_Rect area, const DIBSurface *dst, SDL_Rect target)
 {
   SDL_Surface *from = adventure_layer(src);

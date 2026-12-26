@@ -675,6 +675,8 @@ static int CacheChoiceSheets(char *normal, char *highlight, const AdvMenuRect *r
   for (int sheet = 0; sheet < 2; ++sheet)
   {
     LoadAdventurePage(1, sheet ? highlight : normal);
+    if (transparent)
+      adventure_layer_key_swatches(g_graphics_pages[1], first.w, count * step);
     for (int i = 0; i < count; ++i)
     {
       SDL_Rect src = first;
@@ -941,28 +943,33 @@ int RunColorMenu(void)
 
   LoadPcxIntoPageOpaque(1, "menu3.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height);
-  BlitAdventureRect(g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
+  // Blend glyph edges against the displayed RGB artwork. On the scratch
+  // page the font renderer would sample the palette marker as background.
+  FacemakerWindowBounds *text_page = adventure_layer_has_art(g_graphics_pages[2],
+      (SDL_Rect){0, 0, global_screen_width, global_screen_height}) ? g_page0_window_bounds : g_page1_window_bounds;
+  BlitAdventureRect(g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height, text_page, 0, 0);
 
-  g_page1_window_bounds->font_slot = 7;
+  text_page->font_slot = 7;
   SetFontStyleSize(7, ScaleUiCoordinate(0x1b));
-  DrawFormattedTextShadowedCentered(g_page1_window_bounds, 0x9b, ScaleUiCoordinate(0x140), ScaleUiCoordinate(0x22), "%s",
+  DrawFormattedTextShadowedCentered(text_page, 0x9b, ScaleUiCoordinate(0x140), ScaleUiCoordinate(0x22), "%s",
                                     g_color_caption_table[0]);
 
   SetFontStyleSize(7, ScaleUiCoordinate(0x12));
   for (color_index = 0; color_index < 5; color_index = color_index + 1)
   {
-    DrawFormattedTextShadowed(g_page1_window_bounds, 0xa3, ScaleUiCoordinate(0x7d), ScaleUiCoordinate(color_index * 0x4c + 0x4c), "%s",
+    DrawFormattedTextShadowed(text_page, 0xa3, ScaleUiCoordinate(0x7d), ScaleUiCoordinate(color_index * 0x4c + 0x4c), "%s",
                               g_color_menu_color_name_table[color_index]);
   }
 
   SetFontStyleSize(7, ScaleUiCoordinate(10));
   for (color_index = 0; color_index < 5; color_index = color_index + 1)
   {
-    DrawFormattedTextShadowed(g_page1_window_bounds, 0x71, ScaleUiCoordinate(0x85), ScaleUiCoordinate(color_index * 0x4c + 100), "%s",
+    DrawFormattedTextShadowed(text_page, 0x71, ScaleUiCoordinate(0x85), ScaleUiCoordinate(color_index * 0x4c + 100), "%s",
                               g_color_menu_flavor_table[color_index]);
   }
 
-  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
+  if (text_page != g_page0_window_bounds)
+    BlitAdventureRect(text_page, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
 
   restore_rect = *PushGraphicsClipRect((AdvMenuRect *)temp_rect_buffer, g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height);
 
@@ -989,12 +996,14 @@ int RunColorMenu(void)
     adventure_menu_clear();
     BeginSpriteEncodeSession();
     LoadAdventurePage(1, "menu3-but1.pic");
+    adventure_layer_key_swatches(g_graphics_pages[1], 70, 375);
     for (color_index = 0; color_index < 5; color_index = color_index + 1)
     {
       g_color_menu_normal_swatch_sprites[color_index] = EncodeAdventureSprite(1, 0, color_index * 0x4b, 0x46, 0x4b);
     }
 
     LoadAdventurePage(1, "menu3but.pic");
+    adventure_layer_key_swatches(g_graphics_pages[1], 70, 375);
     for (color_index = 0; color_index < 5; color_index = color_index + 1)
     {
       g_color_menu_pressed_swatch_sprites[color_index] = EncodeAdventureSprite(1, 0, color_index * 0x4b, 0x46, 0x4b);

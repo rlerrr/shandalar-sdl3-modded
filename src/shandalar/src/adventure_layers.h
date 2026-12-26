@@ -6,6 +6,7 @@
 void adventure_layers_reset(void);
 void adventure_layer_forget(const DIBSurface *page);
 SDL_Surface *adventure_layer(const DIBSurface *page);
+void adventure_layer_key_swatches(const DIBSurface *page, int width, int height);
 int adventure_layer_put(const DIBSurface *page, int x, int y, SDL_Surface *image);
 int adventure_layer_has_art(const DIBSurface *page, SDL_Rect area);
 int adventure_layer_draw(const DIBSurface *page, SDL_Rect clip, SDL_Rect target,

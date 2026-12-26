@@ -100,6 +100,16 @@ static int test_replacement_art(void)
   SDL_memcpy(marker.bytes + offsetof(EncodedImage, spans), run, sizeof(run));
   CHECK(adventure_world_sprite(&page, bounds, 0, 3, &marker.header));
   CHECK(!adventure_layer_has_art(&page, (SDL_Rect){1, 3, 1, 1}));
+  uint32_t *colors = art->pixels;
+  colors[0] = 0xff000000;
+  colors[1] = 0xff010101;
+  CHECK(adventure_layer_put(&page, 0, 0, art));
+  adventure_layer_key_swatches(&page, 3, 1);
+  CHECK(indices[0][0] == ART_INDEX); // Preserve black when alpha is supplied.
+  colors[2] = 0xff000000;
+  CHECK(adventure_layer_put(&page, 0, 0, art));
+  adventure_layer_key_swatches(&page, 3, 1);
+  CHECK(!indices[0][0] && indices[0][1] == ART_INDEX && !indices[0][2]);
   SDL_DestroySurface(art);
   adventure_canvas_reset();
   adventure_world_reset();
