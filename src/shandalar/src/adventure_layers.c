@@ -73,6 +73,17 @@ void adventure_layers_reset(void)
   adventure_sprite_release(NULL);
 }
 
+SDL_Surface *adventure_text_layer(const void *bits, uint8_t *marker)
+{
+  for (int i = 0; i < SDL_arraysize(layers); ++i)
+    if (layers[i].bits == bits)
+    {
+      *marker = ART_INDEX;
+      return layers[i].image;
+    }
+  return NULL;
+}
+
 SDL_Surface *adventure_layer(const DIBSurface *page)
 {
   if (!page)

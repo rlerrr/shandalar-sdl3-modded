@@ -2150,7 +2150,15 @@ BOOL GetCharABCWidthsA(HDC dc, UINT first, UINT last, ABC *widths)
   return TRUE;
 }
 
-static void blend_text_pixel(HDC dc, int x, int y, unsigned char alpha)
+static ShandalarTextLayerLookup text_layer_lookup;
+
+void shandalar_set_text_layer_lookup(ShandalarTextLayerLookup lookup)
+{
+  text_layer_lookup = lookup;
+}
+
+static void blend_text_pixel(HDC dc, int x, int y, unsigned char alpha,
+                             SDL_Surface *layer, uint8_t marker)
 {
   COLORREF foreground;
   COLORREF background;
@@ -2159,6 +2167,26 @@ static void blend_text_pixel(HDC dc, int x, int y, unsigned char alpha)
   if (!alpha)
     return;
   foreground = resolve_color(dc, dc->text_color);
+  if (layer) {
+    unsigned char *index = pixel_at(dc->bitmap, x, y);
+    if (!index || point_is_clipped_out(dc, x, y))
+      return;
+    int row = dc->bitmap->top_down ? y : layer->h - 1 - y;
+    uint32_t *pixel = (uint32_t *)((uint8_t *)layer->pixels + row * layer->pitch) + x;
+    if (*index == marker && (*pixel >> 24)) {
+      // Source over straight-alpha artwork, including partially transparent sprites.
+      int fg_weight = alpha * 255;
+      int bg_weight = (255 - alpha) * (*pixel >> 24);
+      int total = fg_weight + bg_weight;
+      int r = ((foreground & 255) * fg_weight + ((*pixel >> 16) & 255) * bg_weight) / total;
+      int g = (((foreground >> 8) & 255) * fg_weight + ((*pixel >> 8) & 255) * bg_weight) / total;
+      int b = (((foreground >> 16) & 255) * fg_weight + (*pixel & 255) * bg_weight) / total;
+      *pixel = ((uint32_t)((total + 127) / 255) << 24) | (r << 16) | (g << 8) | b;
+      return;
+    }
+    // A subsequent indexed write can itself select the marker.
+    *pixel = 0;
+  }
   background = read_pixel_color(dc, x, y);
   if (background == UINT32_MAX)
     return;
@@ -2182,6 +2210,14 @@ static void draw_text_surface(HDC dc, SDL_Surface *surface, int draw_x, int draw
   int y;
   if (!surface)
     return;
+  uint8_t marker = 0;
+  SDL_Surface *layer = NULL;
+  if (text_layer_lookup && dc->bitmap->bits_per_pixel == 8) {
+    layer = text_layer_lookup(dc->bitmap->pixels, &marker);
+    if (layer && (layer->format != SDL_PIXELFORMAT_ARGB8888 ||
+                  layer->w != dc->bitmap->width || layer->h != dc->bitmap->height))
+      layer = NULL;
+  }
   for (y = 0; y < surface->h && draw_y + y < clip_bottom; ++y) {
     for (x = 0; x < surface->w && draw_x + x < clip_right; ++x) {
       Uint8 r;
@@ -2189,7 +2225,7 @@ static void draw_text_surface(HDC dc, SDL_Surface *surface, int draw_x, int draw
       Uint8 b;
       Uint8 a;
       if (SDL_ReadSurfacePixel(surface, x, y, &r, &g, &b, &a))
-        blend_text_pixel(dc, draw_x + x, draw_y + y, a);
+        blend_text_pixel(dc, draw_x + x, draw_y + y, a, layer, marker);
     }
   }
 }

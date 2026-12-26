@@ -530,6 +530,10 @@ BOOL shandalar_dc_blit_bgra32(HDC dc, int dst_x, int dst_y,
                               int src_x, int src_y,
                               int src_width, int src_height,
                               BYTE alpha);
+/* Optional backing colors for indexed text targets. The returned ARGB8888
+ * surface is borrowed for one draw and follows the bitmap's storage order. */
+typedef SDL_Surface *(*ShandalarTextLayerLookup)(const void *bits, uint8_t *marker);
+void shandalar_set_text_layer_lookup(ShandalarTextLayerLookup lookup);
 void shandalar_set_default_font_root(const char *root);
 const char *shandalar_default_font_root(void);
 /* The game TTF (in the font root) that stands in for a Windows face name. */

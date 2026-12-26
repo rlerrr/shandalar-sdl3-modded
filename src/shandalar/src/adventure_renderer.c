@@ -49,6 +49,7 @@ void adventure_menu_clear(void)
 
 void adventure_renderer_set(SDL_Renderer *next)
 {
+  shandalar_set_text_layer_lookup(next ? adventure_text_layer : NULL);
   adventure_layers_reset();
   adventure_world_reset();
   adventure_canvas_reset();

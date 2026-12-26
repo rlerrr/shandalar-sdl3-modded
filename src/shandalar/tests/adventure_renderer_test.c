@@ -117,6 +117,80 @@ static int test_replacement_art(void)
   return 0;
 }
 
+// With a local font, compare the scratch page against direct screen drawing.
+// A padded page, clipped glyphs and a second pass exercise both text APIs.
+static int test_art_text(const char *font_root)
+{
+  enum { W = 93, H = 40 };
+  shandalar_set_default_font_root(font_root);
+  LOGFONTA desc = {0};
+  desc.lfHeight = 22;
+  HFONT font = CreateFontIndirectA(&desc);
+  HDC screen = shandalar_create_screen_dc(W, H);
+  HDC scratch = CreateCompatibleDC(NULL);
+  CHECK(font && screen && scratch);
+
+  BITMAPINFO info = {0};
+  info.bmiHeader.biWidth = W;
+  info.bmiHeader.biHeight = -H;
+  info.bmiHeader.biPlanes = 1;
+  info.bmiHeader.biBitCount = 8;
+  DIBSurface page = {0};
+  page.width = W;
+  page.height = H;
+  page.bitsPerPixel = 8;
+  page.rowPadding = 3;
+  HBITMAP bitmap = CreateDIBSection(scratch, &info, DIB_RGB_COLORS, &page.pBits, NULL, 0);
+  CHECK(bitmap);
+  SelectObject(scratch, bitmap);
+  SDL_Surface *art = SDL_CreateSurface(W, H, SDL_PIXELFORMAT_ARGB8888);
+  CHECK(art && SDL_FillSurfaceRect(art, NULL, 0xff17395b));
+  CHECK(adventure_layer_put(&page, 0, 0, art));
+  SDL_DestroySurface(art);
+  for (int y = 0; y < H; ++y)
+    for (int x = 0; x < W; ++x)
+      SetPixel(screen, x, y, RGB(23, 57, 91));
+
+  HDC targets[] = {screen, scratch};
+  for (int i = 0; i < 2; ++i)
+  {
+    HDC dc = targets[i];
+    SelectObject(dc, font);
+    SetBkMode(dc, TRANSPARENT);
+    IntersectClipRect(dc, 6, 0, W - 5, H);
+    SetTextColor(dc, RGB(0, 0, 0));
+    CHECK(TextOutA(dc, 2, 3, "Adventure", 9));
+    SetTextColor(dc, RGB(255, 212, 50));
+    RECT rect = {1, 2, W, H};
+    CHECK(DrawTextA(dc, "Adventure", 9, &rect, DT_SINGLELINE));
+  }
+  uint32_t palette[256] = {0};
+  SDL_Surface *result = adventure_page_region(&page, (SDL_Rect){0, 0, W, H}, palette, 0);
+  CHECK(result);
+  int edges = 0;
+  for (int y = 0; y < H; ++y)
+  {
+    const uint32_t *row = (uint32_t *)((uint8_t *)result->pixels + y * result->pitch);
+    for (int x = 0; x < W; ++x)
+    {
+      uint32_t c = row[x];
+      CHECK(GetPixel(screen, x, y) == RGB(c >> 16, c >> 8, c));
+      if (x < 6 || x >= W - 5)
+        CHECK(c == 0xff17395b);
+      if (c != 0xff17395b && c != 0xff000000 && c != 0xffffd432)
+        ++edges;
+    }
+  }
+  CHECK(edges > 0);
+  SDL_DestroySurface(result);
+  adventure_layer_forget(&page);
+  shandalar_destroy_screen_dc(screen);
+  DeleteDC(scratch);
+  DeleteObject(bitmap);
+  DeleteObject(font);
+  return 0;
+}
+
 int main(int argc, char **argv)
 {
   CHECK(!test_replacement_art());
@@ -451,7 +525,7 @@ int main(int argc, char **argv)
   CHECK(pixels[7 * stride + 6] == 0xff0000ff);
 
   // Optional smoke test with a local installation's begin.spr.
-  if (argc == 2)
+  if (argc >= 2)
   {
     size_t size, offset = 0;
     unsigned char *blob = SDL_LoadFile(argv[1], &size);
@@ -470,6 +544,8 @@ int main(int argc, char **argv)
       CHECK(adventure_menu_place(i, i, 0, 0, 8));
     SDL_free(blob);
   }
+  if (argc >= 3)
+    CHECK(!test_art_text(argv[2]));
   adventure_renderer_set(NULL);
   CHECK(!adventure_menu_frame_cached());
   SDL_DestroyRenderer(renderer);

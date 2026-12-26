@@ -5,6 +5,7 @@
 
 void adventure_layers_reset(void);
 void adventure_layer_forget(const DIBSurface *page);
+SDL_Surface *adventure_text_layer(const void *bits, uint8_t *marker);
 SDL_Surface *adventure_layer(const DIBSurface *page);
 void adventure_layer_key_swatches(const DIBSurface *page, int width, int height);
 int adventure_layer_put(const DIBSurface *page, int x, int y, SDL_Surface *image);
