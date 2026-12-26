@@ -888,7 +888,7 @@ void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, in
   }
   else if (BeginAdventureCanvas(dst))
   {
-    int ok = adventure_canvas_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height}, x, y);
+    int ok = adventure_canvas_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height}, x, y, 0);
     if (adventure_canvas_end() && ok)
       return;
   }

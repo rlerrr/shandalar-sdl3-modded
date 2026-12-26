@@ -130,6 +130,17 @@ done:
   return NULL;
 }
 
+void adventure_rgb_palette(const uint8_t *rgb, uint32_t palette[256])
+{
+  for (int i = 0; i < 256; ++i, rgb += 3)
+    palette[i] = 0xff000000u | (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
+}
+
+SDL_Surface *adventure_button_sprite(const EncodedImage *sprite, const uint32_t palette[256])
+{
+  return decode_sprite(sprite, palette, 0);
+}
+
 SDL_Texture *adventure_sprite_texture(SDL_Renderer *target, const EncodedImage *sprite,
                                       const uint32_t *palette, int opaque_raw)
 {
@@ -304,6 +315,26 @@ int adventure_page_line(const DIBSurface *page, int x1, int y1, int x2, int y2,
          SDL_FlushRenderer(line_renderer);
 }
 
+// Remap indices in place. Converting through RGB would merge duplicate
+// palette entries and could turn a visible pixel into transparent index zero.
+int adventure_page_remap(const DIBSurface *page, SDL_Rect area, const uint8_t table[256])
+{
+  SDL_Surface *surface = world_page(page, 1);
+  if (!surface || !table)
+    return 0;
+  SDL_Rect bounds = {0, 0, surface->w, surface->h};
+  SDL_Rect clipped;
+  if (!SDL_GetRectIntersection(&bounds, &area, &clipped))
+    return 1;
+  for (int y = clipped.y; y < clipped.y + clipped.h; ++y)
+  {
+    uint8_t *row = (uint8_t *)surface->pixels + y * surface->pitch + clipped.x;
+    for (int x = 0; x < clipped.w; ++x)
+      row[x] = table[row[x]];
+  }
+  return 1;
+}
+
 int adventure_page_fill(const DIBSurface *page, SDL_Rect area, unsigned color)
 {
   SDL_Surface *dst = world_page(page, 1);
@@ -393,7 +424,6 @@ int adventure_menu_select_row(int entry, int state)
 static int store_region(int entry, int state, SDL_Surface *surface, SDL_Rect dst, int transparent)
 {
   SDL_Texture *texture = SDL_CreateTextureFromSurface(renderer, surface);
-  SDL_DestroySurface(surface);
   if (!texture)
     return 0;
   if (!SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST) ||
@@ -409,6 +439,27 @@ static int store_region(int entry, int state, SDL_Surface *surface, SDL_Rect dst
   return 1;
 }
 
+SDL_Surface *adventure_page_region(const DIBSurface *page, SDL_Rect src,
+                                   const uint32_t palette[256], int transparent)
+{
+  if (!page || !page->pBits || page->bitsPerPixel != 8 ||
+      src.x < 0 || src.y < 0 || src.w <= 0 || src.h <= 0 ||
+      src.x > page->width - src.w || src.y > page->height - src.h)
+    return NULL;
+  SDL_Surface *surface = SDL_CreateSurface(src.w, src.h, SDL_PIXELFORMAT_ARGB8888);
+  if (!surface)
+    return NULL;
+  const int stride = page->width + page->rowPadding;
+  for (int i = 0; i < src.h; ++i)
+  {
+    const uint8_t *line = (const uint8_t *)page->pBits + (src.y + i) * stride + src.x;
+    uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + i * surface->pitch);
+    for (int j = 0; j < src.w; ++j)
+      pixels[j] = transparent && !line[j] ? 0 : palette[line[j]];
+  }
+  return surface;
+}
+
 int adventure_menu_region(int entry, int state, const DIBSurface *page,
                           SDL_Rect src, SDL_Rect dst, int transparent)
 {
@@ -416,22 +467,12 @@ int adventure_menu_region(int entry, int state, const DIBSurface *page,
     return 0;
   if (adventure_menu_select_row(entry, state))
     return 1;
-  if (!page || !page->pBits || page->bitsPerPixel != 8 ||
-      src.x < 0 || src.y < 0 || src.w <= 0 || src.h <= 0 ||
-      src.x > page->width - src.w || src.y > page->height - src.h)
-    return 0;
-  SDL_Surface *surface = SDL_CreateSurface(src.w, src.h, SDL_PIXELFORMAT_ARGB8888);
+  SDL_Surface *surface = adventure_page_region(page, src, menu.palette, transparent);
   if (!surface)
     return 0;
-  const int stride = page->width + page->rowPadding;
-  for (int i = 0; i < src.h; ++i)
-  {
-    const uint8_t *line = (const uint8_t *)page->pBits + (src.y + i) * stride + src.x;
-    uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + i * surface->pitch);
-    for (int j = 0; j < src.w; ++j)
-      pixels[j] = transparent && !line[j] ? 0 : menu.palette[line[j]];
-  }
-  return store_region(entry, state, surface, dst, transparent);
+  int ok = store_region(entry, state, surface, dst, transparent);
+  SDL_DestroySurface(surface);
+  return ok;
 }
 
 int adventure_menu_cache_row(int entry, int state, const DIBSurface *page,
@@ -441,37 +482,11 @@ int adventure_menu_cache_row(int entry, int state, const DIBSurface *page,
   return adventure_menu_region(entry, state, page, bounds, bounds, 0);
 }
 
-SDL_Surface *adventure_button_surface(const COLORREF *colors, int width, int height)
+int adventure_menu_button(int entry, int state, SDL_Surface *surface, SDL_Rect dst)
 {
-  if (!colors)
-    return NULL;
-  SDL_Surface *surface = SDL_CreateSurface(width, height, SDL_PIXELFORMAT_ARGB8888);
-  if (!surface)
-    return NULL;
-  for (int y = 0; y < height; ++y)
-  {
-    uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + y * surface->pitch);
-    for (int x = 0; x < width; ++x)
-    {
-      COLORREF c = colors[y * width + x];
-      pixels[x] = c == (COLORREF)-1 ? 0 : 0xff000000u | ((c & 255) << 16) |
-                                            (c & 0xff00) | ((c >> 16) & 255);
-    }
-  }
-  return surface;
-}
-
-int adventure_menu_button(int entry, int state, const COLORREF *colors,
-                          int width, int height, SDL_Rect dst)
-{
-  if (!valid_slot(entry, state))
+  if (!valid_slot(entry, state) || !surface)
     return 0;
-  if (adventure_menu_select_row(entry, state))
-    return 1;
-  SDL_Surface *surface = adventure_button_surface(colors, width, height);
-  if (!surface)
-    return 0;
-  return store_region(entry, state, surface, dst, 1);
+  return adventure_menu_select_row(entry, state) || store_region(entry, state, surface, dst, 1);
 }
 
 void adventure_menu_caret(int x, int y, int width, int color)

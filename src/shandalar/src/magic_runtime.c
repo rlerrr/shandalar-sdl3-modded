@@ -274,18 +274,18 @@ static void prepare_name_entry_background(void)
   ShandalarLoadPcxIntoPageNoPalette("pedstls.pic");
   LoadPcxResource(1, global_screen_width - 0x280, global_screen_height - 0x1e0,
                   pedestal_path, (g_graphics_bpp == 8) ? &g_palette_data_words : (void *)1);
-  StretchBlitGraphicsRect(g_page1_window_bounds, global_screen_width - 0x280,
+  ScaleAdventureRect(g_page1_window_bounds, global_screen_width - 0x280,
                           global_screen_height - 0x1e0, 0x280, 0x1e0,
                           g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   if (g_name_entry_portrait_sprite)
-    DrawEncodedImageResampled(g_page1_window_bounds,
+    DrawAdventureSprite(g_page1_window_bounds,
                               global_screen_width / 2 - ScaleUiCoordinate(0x89),
                               ScaleUiCoordinate(0x14),
                               ScaleUiCoordinate(0x112),
                               ScaleUiCoordinate(0x152),
                               g_name_entry_portrait_sprite);
-  BlitGraphicsRect(g_page1_window_bounds, 0, 0, global_screen_width,
+  BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width,
                    global_screen_height, g_page0_window_bounds, 0, 0);
 }
 

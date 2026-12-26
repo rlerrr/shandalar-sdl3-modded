@@ -9,6 +9,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
+#include "adventure_renderer.h"
 #include "platform/asset_manager.h"
 #include "magic/src/global_other.h"
 #include "magic/src/global_state.h"
@@ -38,7 +39,7 @@ void DrawFormattedTextNoShadowCentered(FacemakerWindowBounds *dst, int text_colo
 
 typedef ptrdiff_t INT_PTR;
 
-static void BuildAdventureListConfirmButtonSprites(TrueColorSprite **button_sprites)
+static void BuildAdventureListConfirmButtonSprites(SDL_Surface **button_sprites)
 {
   int i;
   RpBitsPalettePacket source_palette;
@@ -47,11 +48,11 @@ static void BuildAdventureListConfirmButtonSprites(TrueColorSprite **button_spri
   saved_palette = g_palette_data_words;
   LoadPcxResource(1, 0, 0, "smBuybttn.pic", (void *)0);
   LoadPcxResource(-1, 0, 0, "buycards.pic", &source_palette);
-  for (i = 0; i < 3; i = i + 1)
-  {
-    button_sprites[i] = CaptureTrueColorSprite(g_page1_window_bounds, i * 0x5a + 1, 1, 0x59, 0x23,
-                                               source_palette.entry_data);
-  }
+  uint32_t palette[256];
+  adventure_rgb_palette(source_palette.entry_data, palette);
+  for (i = 0; i < 3; ++i)
+    button_sprites[i] = adventure_page_region(g_graphics_pages[g_page1_window_bounds->page_number],
+                                              (SDL_Rect){i * 90 + 1, 1, 89, 35}, palette, 1);
   RpBits_ApplyPalette(&saved_palette);
 }
 
@@ -83,7 +84,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
   int key_code;
   char *accept_keys;
   EncodedImage *sprite_load_buffer[13];
-  TrueColorSprite *confirm_button_sprites[3];
+  SDL_Surface *confirm_button_sprites[3];
   EncodedImage *buy_button_sprite;
   int hover_index;
   int has_input;
@@ -281,7 +282,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       if (!confirm_button_sprites[0] || !confirm_button_sprites[1] || !confirm_button_sprites[2])
       {
         for (i = 0; i < 3; ++i)
-          FreeTrueColorSprite(confirm_button_sprites[i]);
+          SDL_DestroySurface(confirm_button_sprites[i]);
         FreeSpriteBlob(buy_button_sprite);
         DestroyCachedCardArt();
         return -1;
@@ -290,8 +291,8 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       modal_y = ScaleUiCoordinateFrom320(0x34) / 2;
       modal_w = ScaleUiCoordinateFrom320(0xc5) / 2;
       modal_h = ScaleUiCoordinateFrom320(0x10f) / 2;
-      button_w = ScaleUiCoordinateFrom320((int)confirm_button_sprites[0]->width) / 2;
-      button_h = ScaleUiCoordinateFrom320((int)confirm_button_sprites[0]->height) / 2;
+      button_w = ScaleUiCoordinateFrom320((int)confirm_button_sprites[0]->w) / 2;
+      button_h = ScaleUiCoordinateFrom320((int)confirm_button_sprites[0]->h) / 2;
       accept_x = global_screen_width / 2 - button_w - ScaleUiCoordinateFrom320(4) / 2;
       cancel_x = global_screen_width / 2 + ScaleUiCoordinateFrom320(4) / 2;
       button_y = modal_y + modal_h + ScaleUiCoordinateFrom320(8) / 2;
@@ -330,10 +331,12 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
         {
           last_accept = accept_state;
           last_cancel = cancel_state;
-          DrawTrueColorSpriteResampled(g_page0_window_bounds, accept_x, button_y, button_w, button_h,
-                                       confirm_button_sprites[accept_state]);
-          DrawTrueColorSpriteResampled(g_page0_window_bounds, cancel_x, button_y, button_w, button_h,
-                                       confirm_button_sprites[cancel_state]);
+          if (BeginAdventureCanvas(g_page0_window_bounds))
+          {
+            adventure_canvas_blit(confirm_button_sprites[accept_state], (SDL_Rect){accept_x, button_y, button_w, button_h});
+            adventure_canvas_blit(confirm_button_sprites[cancel_state], (SDL_Rect){cancel_x, button_y, button_w, button_h});
+            adventure_canvas_end();
+          }
 
           DrawAdventureListConfirmButtonText("Yes", accept_x + button_w / 2, button_y + button_h / 2,
                                              (accept_state == 0) ? 0x1b : 0x1a, accept_state);
@@ -375,7 +378,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       } while (1);
 
       for (i = 0; i < 3; i++)
-        FreeTrueColorSprite(confirm_button_sprites[i]);
+        SDL_DestroySurface(confirm_button_sprites[i]);
 
       FinishAdventureBackground(saved, accept_key == 0);
       if (accept_key == 0)

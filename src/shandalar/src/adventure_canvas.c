@@ -203,10 +203,11 @@ static SDL_Surface *page_strip(const DIBSurface *page, SDL_Rect src)
   return strip;
 }
 
-int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y)
+int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y, int transparent)
 {
   SDL_Surface *strip = page_strip(page, src);
-  int ok = strip && adventure_canvas_blit(strip, (SDL_Rect){x, y, src.w, src.h});
+  int ok = strip && (!transparent || SDL_SetSurfaceColorKey(strip, true, 0)) &&
+           adventure_canvas_blit(strip, (SDL_Rect){x, y, src.w, src.h});
   SDL_DestroySurface(strip);
   return ok;
 }
