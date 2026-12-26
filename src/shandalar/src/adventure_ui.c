@@ -299,31 +299,24 @@ static int run_text_menu_core(char *menu_text, int clear_input_before_show, void
 }
 
 // FUNCTION: SHANDALAR 0x00430e00
-void DrawUiLine(int x1, int y1, int x2, int y2, int color_index)
-{
-  DrawAdventureLine(g_page0_window_bounds, x1, y1, x2, y2, color_index);
-}
-
 void DrawAdventureLine(FacemakerWindowBounds *dst, int x1, int y1, int x2, int y2, int color)
 {
-  if (color >= 0 && color <= 255)
+  if (dst->page_number != 0)
   {
-    if (dst->page_number != 0)
-    {
-      DIBSurface *page = g_graphics_pages[dst->page_number];
-      uint32_t palette[256];
-      if (page && shandalar_dc_copy_palette_argb(page->hTempDC, palette) &&
-          adventure_page_line(page, x1, y1, x2, y2, palette, AdventurePenColor(color)))
-        return;
-    }
-    else if (BeginAdventureCanvas(dst))
-    {
-      int ok = adventure_canvas_line(x1, y1, x2, y2, color);
-      if (adventure_canvas_end() && ok)
-        return;
-    }
+    DIBSurface *page = g_graphics_pages[dst->page_number];
+    uint32_t palette[256];
+    if (page && shandalar_dc_copy_palette_argb(page->hTempDC, palette) &&
+        adventure_page_line(page, x1, y1, x2, y2, palette, AdventurePenColor(color)))
+      return;
   }
-  DrawGraphicsLine(dst, x1, y1, x2, y2, color);
+  else if (BeginAdventureCanvas(dst))
+  {
+    int ok = color < 0 ? adventure_canvas_pen(x1, y1, x2, y2, AdventurePenColor(color))
+                       : adventure_canvas_line(x1, y1, x2, y2, color);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
+  SDL_Log("Adventure line failed: %s", SDL_GetError());
 }
 
 // The original frame uses a fixed 16-pixel grid, even for custom sprite banks.
@@ -419,12 +412,12 @@ void DrawTextLineClamped(char *text, int x, int y, int color_index)
 }
 
 // FUNCTION: SHANDALAR 0x00413796
-void DrawRectangleBorder(int x, int y, int width, int height, int color_index)
+static void DrawRectangleBorder(int x, int y, int width, int height, int color_index)
 {
-  DrawUiLine(x, y, width + x, y, color_index);
-  DrawUiLine(x, height + y, width + x, height + y, color_index);
-  DrawUiLine(width + x, y, width + x, height + y, color_index);
-  DrawUiLine(x, y, x, height + y, color_index);
+  DrawAdventureLine(g_page0_window_bounds, x, y, width + x, y, color_index);
+  DrawAdventureLine(g_page0_window_bounds, x, height + y, width + x, height + y, color_index);
+  DrawAdventureLine(g_page0_window_bounds, width + x, y, width + x, height + y, color_index);
+  DrawAdventureLine(g_page0_window_bounds, x, y, x, height + y, color_index);
 }
 
 // FUNCTION: SHANDALAR 0x00430ef4
@@ -767,23 +760,20 @@ int BeginAdventureCanvas(FacemakerWindowBounds *dst)
 // intact while a confirmation panel covers the screen.
 AdventureBackground SaveAdventureBackground(int x, int y, int width, int height)
 {
-  AdventureBackground saved = {NULL, x, y, width, height};
-  if (BeginAdventureCanvas(g_page0_window_bounds))
+  SDL_Rect bounds = {0, 0, global_screen_width, global_screen_height};
+  SDL_Rect area = {x, y, width, height}, visible;
+  AdventureBackground saved = {0};
+  if (SDL_GetRectIntersection(&bounds, &area, &visible) && BeginAdventureCanvas(g_page0_window_bounds))
   {
-    saved.pixels = adventure_canvas_capture((SDL_Rect){x, y, width, height});
+    saved = (AdventureBackground){adventure_canvas_capture(visible), visible.x, visible.y, visible.w, visible.h};
     adventure_canvas_end();
   }
-  if (!saved.pixels)
-    BlitGraphicsRect(g_page0_window_bounds, x, y, width, height, g_page1_window_bounds, x, y);
   return saved;
 }
 
 void FinishAdventureBackground(AdventureBackground saved, int restore)
 {
-  if (restore && !saved.pixels)
-    BlitAdventureRect(g_page1_window_bounds, saved.x, saved.y, saved.width, saved.height,
-                      g_page0_window_bounds, saved.x, saved.y);
-  else if (restore && BeginAdventureCanvas(g_page0_window_bounds))
+  if (restore && saved.pixels && BeginAdventureCanvas(g_page0_window_bounds))
   {
     adventure_canvas_blit(saved.pixels, (SDL_Rect){saved.x, saved.y, saved.width, saved.height});
     adventure_canvas_end();
@@ -791,25 +781,28 @@ void FinishAdventureBackground(AdventureBackground saved, int restore)
   SDL_DestroySurface(saved.pixels);
 }
 
+void ClearAdventureScreen(int color)
+{
+  // The viewport may be temporarily redirected to a scratch page.
+  FacemakerWindowBounds screen = {0, 0, 0, global_screen_width - 1, global_screen_height - 1};
+  FillAdventureRect(&screen, 0, 0, global_screen_width, global_screen_height, color);
+}
+
 void FillAdventureRect(FacemakerWindowBounds *dst, int x, int y, int width, int height, int color)
 {
-  // Negative colors are packed RGB and 255 is literal white in FillGraphicsRect.
-  if (color >= 0 && (color < 255 || (color == 255 && dst->page_number == 0)))
+  SDL_Rect area = {x, y, width, height};
+  if (dst->page_number != 0)
   {
-    SDL_Rect area = {x, y, width, height};
-    if (dst->page_number != 0)
-    {
-      if (adventure_page_fill(g_graphics_pages[dst->page_number], area, color))
-        return;
-    }
-    else if (BeginAdventureCanvas(dst))
-    {
-      int ok = adventure_canvas_fill(area, color);
-      if (adventure_canvas_end() && ok)
-        return;
-    }
+    if (adventure_page_fill(g_graphics_pages[dst->page_number], area, color))
+      return;
   }
-  FillGraphicsRect(dst, x, y, width, height, color);
+  else if (BeginAdventureCanvas(dst))
+  {
+    int ok = adventure_canvas_fill(area, color);
+    if (adventure_canvas_end() && ok)
+      return;
+  }
+  SDL_Log("Adventure fill failed: %s", SDL_GetError());
 }
 
 void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int sh,
@@ -830,7 +823,7 @@ void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int 
     if (adventure_canvas_end() && ok)
       return;
   }
-  StretchBlitGraphicsRect(src, sx, sy, sw, sh, dst, x, y, width, height);
+  SDL_Log("Adventure scale failed: %s", SDL_GetError());
 }
 
 static int DrawPageArtwork(DIBSurface *page, SDL_Rect clip, SDL_Rect target, EncodedImage *sprite)
@@ -861,7 +854,7 @@ void DrawAdventureSpriteUnscaled(FacemakerWindowBounds *dst, int x, int y, Encod
   SDL_Rect bounds = {0, 0, page->width, page->height};
   if (!DrawPageArtwork(page, bounds, (SDL_Rect){x, y, sprite->width, sprite->height}, sprite) &&
       !adventure_world_sprite(page, bounds, x, y, sprite))
-    DrawEncodedImageUnscaled(dst, x, y, sprite);
+    SDL_Log("Adventure sprite failed: %s", SDL_GetError());
 }
 
 void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, int height, EncodedImage *sprite)
@@ -882,7 +875,7 @@ void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, in
     if (adventure_canvas_end() && ok)
       return;
   }
-  DrawEncodedImageResampled(dst, x, y, width, height, sprite);
+  SDL_Log("Adventure scaled sprite failed: %s", SDL_GetError());
 }
 
 void DrawAdventureSpriteScaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite, int width, int height)
@@ -891,22 +884,42 @@ void DrawAdventureSpriteScaled(FacemakerWindowBounds *dst, int x, int y, Encoded
                 width * global_screen_width / 640, height * global_screen_height / 480, sprite);
 }
 
+void BlitAdventureRect320(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
+                          FacemakerWindowBounds *dst, int x, int y)
+{
+  BlitAdventureRect(src, sx * global_screen_width / 320, sy * global_screen_height / 240,
+                    width * global_screen_width / 320, height * global_screen_height / 240,
+                    dst, x * global_screen_width / 320, y * global_screen_height / 240);
+}
+
 void BlitAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int width, int height,
                  FacemakerWindowBounds *dst, int x, int y)
 {
-  if (dst->page_number != 0)
+  SDL_Rect area = {sx, sy, width, height};
+  DIBSurface *from = g_graphics_pages[src->page_number];
+  DIBSurface *to = g_graphics_pages[dst->page_number];
+  if (src->page_number && dst->page_number)
   {
-    if (adventure_world_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height},
-                             g_graphics_pages[dst->page_number], x, y))
+    if (adventure_world_copy(from, area, to, x, y))
       return;
   }
-  else if (BeginAdventureCanvas(dst))
+  else if (BeginAdventureCanvas(dst->page_number ? src : dst))
   {
-    int ok = adventure_canvas_copy(g_graphics_pages[src->page_number], (SDL_Rect){sx, sy, width, height}, x, y, 0);
+    int ok;
+    if (src->page_number)
+      ok = adventure_canvas_copy(from, area, x, y, 0);
+    else if (dst->page_number)
+      ok = adventure_canvas_store(to, area, x, y);
+    else
+    {
+      SDL_Surface *copy = adventure_canvas_capture(area);
+      ok = copy && adventure_canvas_blit(copy, (SDL_Rect){x, y, width, height});
+      SDL_DestroySurface(copy);
+    }
     if (adventure_canvas_end() && ok)
       return;
   }
-  BlitGraphicsRect(src, sx, sy, width, height, dst, x, y);
+  SDL_Log("Adventure copy failed: %s", SDL_GetError());
 }
 
 // FUNCTION: SHANDALAR 0x004cea4c

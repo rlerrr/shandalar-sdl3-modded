@@ -191,9 +191,56 @@ static int test_art_text(const char *font_root)
   return 0;
 }
 
+// An opaque raw span can contain every index, including zero. The border
+// and empty row are still holes and must retain the underlying artwork.
+static int test_full_palette_sprite(void)
+{
+  union { EncodedImage header; uint8_t bytes[320]; } data = {0};
+  EncodedImage *sprite = &data.header;
+  sprite->width = 130;
+  sprite->height = sprite->row_count = 3;
+  uint8_t *cursor = data.bytes + offsetof(EncodedImage, spans);
+  *cursor++ = 0xff;
+  for (int row = 0; row < 2; ++row)
+  {
+    *cursor++ = 1;
+    *cursor++ = 0xfe;
+    *cursor++ = 128;
+    for (int x = 0; x < 128; ++x)
+      *cursor++ = row * 128 + x;
+  }
+  sprite->total_size = (int)(cursor - data.bytes);
+  uint8_t indices[3][132];
+  DIBSurface page = {0};
+  page.pBits = indices;
+  page.width = 130;
+  page.height = 3;
+  page.bitsPerPixel = 8;
+  page.rowPadding = 2;
+  SDL_Rect bounds = {0, 0, 130, 3};
+  SDL_Surface *art = SDL_CreateSurface(130, 3, SDL_PIXELFORMAT_ARGB8888);
+  CHECK(art && SDL_FillSurfaceRect(art, NULL, 0xff356789));
+  for (int tiled = 0; tiled < 2; ++tiled)
+  {
+    SDL_memset(indices, 42, sizeof(indices));
+    CHECK(adventure_layer_put(&page, 0, 0, art));
+    CHECK(tiled ? adventure_page_tile(&page, bounds, sprite) : adventure_world_sprite(&page, bounds, 0, 0, sprite));
+    for (int i = 0; i < 256; ++i)
+      CHECK(indices[1 + i / 128][1 + i % 128] == i);
+    CHECK(!adventure_layer_has_art(&page, (SDL_Rect){1, 1, 128, 2}));
+    CHECK(indices[0][1] == ART_INDEX && indices[1][0] == ART_INDEX && indices[2][129] == ART_INDEX);
+    CHECK(indices[2][130] == 42 && indices[2][131] == 42);
+  }
+  SDL_DestroySurface(art);
+  adventure_layer_forget(&page);
+  adventure_world_reset();
+  return 0;
+}
+
 int main(int argc, char **argv)
 {
   CHECK(!test_replacement_art());
+  CHECK(!test_full_palette_sprite());
   SDL_Surface *surface = SDL_CreateSurface(10, 10, SDL_PIXELFORMAT_ARGB8888);
   CHECK(surface);
   SDL_Renderer *renderer = SDL_CreateSoftwareRenderer(surface);
@@ -394,6 +441,15 @@ int main(int argc, char **argv)
   // Confirmation overlays must preserve off-palette artwork and the pitch.
   frame[2][1] = 0x123456;
   frame[2][2] = 0x654321;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  // Cache an off-palette board on a padded scratch page, then restore the
+  // strip underneath a moving player. The screen's X byte is not alpha.
+  CHECK(adventure_canvas_store(&world, (SDL_Rect){1, 2, 2, 1}, 2, 3));
+  CHECK(adventure_canvas_fill((SDL_Rect){1, 2, 2, 1}, 255));
+  CHECK(adventure_canvas_copy(&world, (SDL_Rect){2, 3, 2, 1}, 1, 2, 0));
+  CHECK(adventure_canvas_end());
+  CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x654321);
+  adventure_layer_forget(&world);
   CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
   CHECK(!adventure_canvas_capture((SDL_Rect){7, 2, 2, 1}));
   SDL_Surface *saved = adventure_canvas_capture((SDL_Rect){1, 2, 2, 1});

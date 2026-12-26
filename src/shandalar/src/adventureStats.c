@@ -184,7 +184,6 @@ void DrawUiScaledCenteredText(char *text, int center_x, int y, int color_index);
 int ApplyPortraitPaletteMap(FacemakerWindowBounds *page, int src_x, int src_y, unsigned int width, int height, char *palette_source_path,
                             char *portrait_path);
 int CountDuelPoolEligibleTowns(void);
-void RpBits_ApplyPalette(RpBitsPalettePacket *palette_data);
 void ConvertWorldTileToMapScreenCoords(int tile_x, int tile_y, int *out_x, int *out_y);
 int ApplyPortraitTintMap(FacemakerWindowBounds *dst, int x, int y, int w, int h, unsigned int tint, int maybe_shadow);
 
@@ -783,14 +782,7 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   g_page2_window_bounds->font_slot = 4;
   g_graphics_pages[4] = g_facemaker_page4_dib;
   SelectObject(g_graphics_pages[4]->hTempDC, g_facemaker_page4_bitmap);
-  if (g_graphics_bpp == 8)
-  {
-    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
-  }
-  else
-  {
-    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
-  }
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
   DrawStatsRectFrame(g_page1_window_bounds, 0x26, global_screen_height - 0x1d1, 0x8c, 0xac,
                      g_stats_portrait_frame_colors[g_starting_color - 1][0]);
   DrawStatsRectFrame(g_page1_window_bounds, 0x27, global_screen_height - 0x1d0, 0x8a, 0xaa,
@@ -854,21 +846,8 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   DrawTextAt(g_page1_window_bounds, colors[3], 0x1a1, 0x1c0, "%d", g_stats_journal_dungeons_explored);
   DrawTextAt(g_page1_window_bounds, colors[4], 0x1b0, 0x36, gs_stats_0077cfa0[8]);
 
-  if (g_graphics_bpp == 8)
-  {
-    memset(g_palette_data_words.entry_data, 0, 0x300);
-    RpBits_ApplyPalette(&g_palette_data_words);
-  }
-  if (g_graphics_bpp == 8)
-  {
-    LoadAdventurePicture(-1, 0, 0, "advfac64.pic", &g_palette_data_words);
-  }
-  else
-  {
-    LoadPcxIntoPageNoPalette("advfac64.pic");
-  }
+  LoadPcxIntoPageNoPalette("advfac64.pic");
   BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
 }
 
 // FUNCTION: SHANDALAR 0x00428b90
@@ -1399,7 +1378,6 @@ int RunAdventureStatsMenu(void)
     g_stats_text_loaded = 1;
   }
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
   LoadPcxIntoPageNoPalette("advfac64.pic");
   LoadAdventurePage(1, "statbut1.pic");
@@ -1441,15 +1419,15 @@ int RunAdventureStatsMenu(void)
     switch (global_screen_width)
     {
     case 0x280:
-      LoadPcxIntoPageOpaque(1, "creatures640.pic");
+      LoadAdventurePage(1, "creatures640.pic");
       g_stats_creature_sheet_resolution = 0;
       break;
     case 800:
-      LoadPcxIntoPageOpaque(1, "creatures800.pic");
+      LoadAdventurePage(1, "creatures800.pic");
       g_stats_creature_sheet_resolution = 1;
       break;
     case 0x400:
-      LoadPcxIntoPageOpaque(1, "creatures1024.pic");
+      LoadAdventurePage(1, "creatures1024.pic");
       g_stats_creature_sheet_resolution = 2;
       break;
     }
@@ -1490,7 +1468,6 @@ int RunAdventureStatsMenu(void)
       break;
     case 3:
       FreeAdventureSprites(g_stats_menu_color_sprites[0]);
-      AnimatePaletteToColor(0, g_default_palette_fade_steps);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       return 0;
     case 4:
@@ -1503,7 +1480,6 @@ int RunAdventureStatsMenu(void)
     case 14:
       if (g_world_magic_town_flags[g_stats_menu_selection - 10] != 0)
       {
-        AnimatePaletteToColor(0, g_default_palette_fade_steps);
         ShowStatsWindow(0x101, g_stats_menu_selection - 9);
       }
       ClearInputAndWaitForMouseRelease();
@@ -1545,8 +1521,7 @@ int ShowStatsWindow(int mode, int highlight)
   int ruled_town_count;          // ebp - 0x8
   int old_main_thread_priority;  // ebp - 0x4
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  ClearGraphicsPageWithPaletteColor(0, 0);
+  ClearAdventureScreen(0);
   LoadPcxIntoPageNoPalette("advfac64.pic");
   old_timer_thread_priority = 0;
   old_main_thread_priority = 0;
@@ -1738,7 +1713,7 @@ void AnalyzeDeckAndMaybeShowReport(int show_ui)
   }
   if (show_ui != 0)
   {
-    ClearGraphicsPageWithPaletteColor(0, 0);
+    ClearAdventureScreen(0);
     g_page0_window_bounds->font_slot = 4;
     x = 0x10;
     y = x;

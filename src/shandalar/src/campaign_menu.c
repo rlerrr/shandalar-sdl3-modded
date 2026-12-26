@@ -49,7 +49,7 @@ static int DrawLines(const char *text, int x, int y, int width, int lines, int c
 
 static void DrawButton(int x, int y, int w, int h, char *label, int color, int fill)
 {
-  FillGraphicsRect(g_page0_window_bounds, x, y, w, h, fill);
+  FillAdventureRect(g_page0_window_bounds, x, y, w, h, fill);
   DrawCenteredTextLineClamped(label, x + w / 2, y + (h - GetFontLineHeight(7)) / 2, color);
 }
 
@@ -57,18 +57,18 @@ static void DrawPicker(const Picker *p, Campaign *items, int count, int selected
 {
   int left = p->x + p->pad, right = p->x + p->width - p->pad;
   int detail = p->split + p->pad, bottom = p->buttons - p->pad;
-  FillGraphicsRect(g_page0_window_bounds, p->x, p->y, p->width, p->height, p->background);
+  FillAdventureRect(g_page0_window_bounds, p->x, p->y, p->width, p->height, p->background);
   g_page0_window_bounds->font_slot = 5;
   DrawCenteredTextLineClamped("Choose a campaign", p->x + p->width / 2, p->y + p->pad, p->accent);
-  FillGraphicsRect(g_page0_window_bounds, left, p->top - p->pad / 2, right - left, 1, p->rule);
-  FillGraphicsRect(g_page0_window_bounds, p->split, p->top, 1, bottom - p->top, p->rule);
+  FillAdventureRect(g_page0_window_bounds, left, p->top - p->pad / 2, right - left, 1, p->rule);
+  FillAdventureRect(g_page0_window_bounds, p->split, p->top, 1, bottom - p->top, p->rule);
   g_page0_window_bounds->font_slot = 7;
   int line = GetFontLineHeight(7);
   for (int i = first; i < count && i < first + Rows; ++i) {
     int y = p->top + (i - first) * p->row;
     if (i == selected) {
-      FillGraphicsRect(g_page0_window_bounds, left, y, p->split - left - p->pad, p->row, p->highlight);
-      FillGraphicsRect(g_page0_window_bounds, left, y, ScaleUiCoordinate(2), p->row, p->accent);
+      FillAdventureRect(g_page0_window_bounds, left, y, p->split - left - p->pad, p->row, p->highlight);
+      FillAdventureRect(g_page0_window_bounds, left, y, ScaleUiCoordinate(2), p->row, p->accent);
     }
     DrawLines(items[i].title, left + p->pad / 2, y + (p->row - line) / 2,
               p->split - left - 2 * p->pad, 1, i == selected ? p->accent : 0xff);

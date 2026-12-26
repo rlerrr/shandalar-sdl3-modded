@@ -38,8 +38,10 @@ int adventure_canvas_begin(void *pixels, int width, int height, int pitch,
                            const uint32_t palette[256], SDL_Rect clip);
 int adventure_canvas_end(void);
 SDL_Surface *adventure_canvas_capture(SDL_Rect area);
+int adventure_canvas_store(const struct DIBSurface *page, SDL_Rect src, int x, int y);
 int adventure_canvas_blit(SDL_Surface *source, SDL_Rect dst);
 int adventure_canvas_fill(SDL_Rect rect, unsigned color);
+int adventure_canvas_pen(int x, int y, int x2, int y2, COLORREF color);
 int adventure_canvas_line(int x, int y, int x2, int y2, unsigned color);
 int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst);
 // The snapshot belongs to the caller and survives host pumps between batches.

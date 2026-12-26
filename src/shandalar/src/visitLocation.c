@@ -1014,7 +1014,6 @@ int OpenTownDeckBuilder(AdvMenuControl *control)
   town_index = g_active_town_services_town_index;
   ClearInputAndWaitForMouseRelease();
   PlaySoundEffectOnChannel("x:sound\\button2.wav", 0xf, 100, 100, 0);
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   DeckBuilderMain(g_main_window_hwnd, 1, 3);
   RestoreAdventureUiPaletteAndFocus();
   RefreshAdventureInterfaceLayout();
@@ -2128,7 +2127,6 @@ loop:
       {
       case 4:
         ClearInputAndWaitForMouseRelease();
-        AnimatePaletteToColor(0, g_default_palette_fade_steps);
         DeckBuilderMain(g_main_window_hwnd, 1, 3);
         (void)RestoreAdventureUiPaletteAndFocus();
         RefreshAdventureInterfaceLayout();
@@ -2355,8 +2353,7 @@ int ExitIfNoUsableDeckCards(void)
 
   if (usable_card_count == 0)
   {
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
-    LoadPcxIntoPageOpaque(1, "uth-arz.pic");
+    LoadAdventurePage(1, "uth-arz.pic");
     strcpy(g_ui_message_buffer, "");
     g_page1_window_bounds->font_slot = 5;
     if ((global_screen_width == 0x280) || (global_screen_width == 0x320))
@@ -2379,7 +2376,6 @@ int ExitIfNoUsableDeckCards(void)
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
     ClearInputAndWaitForMouseRelease();
     WaitForInputEventUnlessBlocked();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     g_adventure_world_exit_requested = 1;
     UnloadStatWinDllExports();
     ShutdownSharedStartup();
@@ -4464,7 +4460,7 @@ int VisitTownSlot(int town_index)
         PlayDuelMusic(1);
         g_town_slots[town_index].status_and_ruling_wizard &= ~0xff00;
 
-        LoadPcxIntoPageOpaque(1, "celeb.pic");
+        LoadAdventurePage(1, "celeb.pic");
         ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
 
         sprintf(g_ui_message_buffer, gs_visit_0077c4f0[8], BuildTownDisplayName(town_index));
@@ -4483,7 +4479,7 @@ int VisitTownSlot(int town_index)
             continue;
           }
 
-          LoadPcxIntoPageOpaque(1, "losedul2.pic");
+          LoadAdventurePage(1, "losedul2.pic");
           ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
           s_ante_art_revision = shandalar_assets_revision();
           s_lost_ante_card = ante_card_id;

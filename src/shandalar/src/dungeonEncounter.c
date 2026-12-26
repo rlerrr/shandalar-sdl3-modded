@@ -11,6 +11,7 @@
 #include "shandalar.h"
 #include "shandalar_internal.h"
 #include "adventure_card_art.h"
+#include "adventure_layers.h"
 #include "magic/src/global_other.h"
 #include "magic/src/global_state.h"
 #include "magic/src/game_support.h"
@@ -128,8 +129,6 @@ void StopWorldLocationMusic(void);
 void PlayCastleMusic(int castle_music_index);
 int FreeGraphicsPage(int page_number);
 void DrawUiScaledCenteredTextWithShadow(FacemakerWindowBounds *window, int color, int x, int y, char *format, ...);
-void CopyUiScaledGraphicsRect(FacemakerWindowBounds *src_page, int src_x_320, int src_y_240, int width_320,
-                              int height_240, FacemakerWindowBounds *dst_page, int dst_x_320, int dst_y_240);
 void FillUiScaledGraphicsRect(FacemakerWindowBounds *window_bounds, int x_320, int y_240, int width_320,
                               int height_240, int color_index);
 
@@ -886,10 +885,8 @@ int RunDungeonMonsterDuel(int dungeon_index, int monster_slot, int final_battle)
   {
     sound_stop(100);
   }
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   duel_result = RunDuelEngine(0xffffffff, creature_type);
   LoadPcxIntoPageNoPalette("advfac64.pic");
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
   if ((duel_result != 1) && (duel_result == 0))
   {
     for (deck_index = 0; deck_index < 0x10; deck_index = deck_index + 1)
@@ -1044,12 +1041,11 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
   {
     sound_stop(0x10);
   }
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   if (g_defeated_wizards_bitmap == 0x3e)
   {
     statwin_prefetch_arzakon_defeat_media();
     DelayUiTicks(0x3c);
-    LoadPcxIntoPageOpaque(1, "5thwiz.pic");
+    LoadAdventurePage(1, "5thwiz.pic");
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
     strcpy(g_ui_message_buffer, gs_castlewin_0074b8c0[6]);
@@ -1063,7 +1059,6 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
     DrawUiScaledCenteredTextWithShadow(g_page0_window_bounds, 99, 0x140, 0x15e, g_ui_message_buffer);
     ClearInputAndWaitForMouseRelease();
     WaitForInputEventUnlessBlocked();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     DeckBuilderMain(g_main_window_hwnd, 1, 1);
     RestoreAdventureUiPaletteAndFocus();
     final_creature = PickRandomCreatureTypeForWizardTier(0, 100);
@@ -1080,8 +1075,7 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
     g_opponent_starting_card_id_2 = FindCardIndexByCsvid(0x1d);
     RunDuelEngine(0, final_creature);
     AddJournalEntry(JOURNAL_ENTRY_CREATURE_DUEL, 0xb7);
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
-    ClearGraphicsPageWithPaletteColor(0, 0);
+    ClearAdventureScreen(0);
     LoadPcxIntoPageNoPalette("advfac64.pic");
     PlayStatWinMovie("mtgend.avi", (global_screen_width + -0x230) / 2,
                      (global_screen_height + -0x1a4) / 2, 0);
@@ -1113,7 +1107,6 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
     DrawTextAt(g_page0_window_bounds, 0xd8, 0x140, 0x81, g_ui_message_buffer);
     ClearInputAndWaitForMouseRelease();
     WaitForInputEventUnlessBlocked();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     LoadPcxIntoPageNoPalette("advfac64.pic");
     FreeDungeonScratchPage();
     RunAdventureStatsMenu();
@@ -1143,19 +1136,8 @@ void EnterCastleDungeon(int dungeon_index)
 void FreeDungeonScratchPage(void)
 {
   BlitAdventureRect(g_dungeon_scratch_page9, 0, 0, global_screen_width, 0x80, g_page2_window_bounds, 0, 0);
+  adventure_layer_forget(g_graphics_pages[9]);
   FreeGraphicsPage(9);
-}
-
-// FUNCTION: SHANDALAR 0x0043125f
-void CopyUiScaledGraphicsRect(FacemakerWindowBounds *src_page, int src_x_320, int src_y_240, int width_320,
-                              int height_240, FacemakerWindowBounds *dst_page, int dst_x_320, int dst_y_240)
-{
-  BlitAdventureRect(src_page, (global_screen_width * src_x_320) / 0x140,
-                   (global_screen_height * src_y_240) / 0xf0,
-                   (width_320 * global_screen_width) / 0x140,
-                   (height_240 * global_screen_height) / 0xf0,
-                   dst_page, (dst_x_320 * global_screen_width) / 0x140,
-                   (dst_y_240 * global_screen_height) / 0xf0);
 }
 
 // FUNCTION: SHANDALAR 0x004312ea
@@ -1191,6 +1173,9 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
 
   if (initial_draw == 0)
   {
+    // The first movement redraw replaces the initial screen capture.
+    if (!adventure_layer(g_graphics_pages[2]))
+      adventure_layer_forget(g_graphics_pages[1]);
     g_page0_window_bounds->page_number = 1;
   }
   ScaleAdventureRect(g_page2_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0,
@@ -1408,7 +1393,7 @@ void DrawCastleDungeonBoard(int animation_step, int initial_draw, int dungeon_in
   }
   else
   {
-    BlitGraphicsRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
+    BlitAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
   }
   DrawAdventureSpriteUnscaled(g_page0_window_bounds,
                            ScaleUiCoordinate(player_screen_x) - g_sego_sprite_width / 2,
@@ -1492,7 +1477,7 @@ void SetDungeonPassageHighlight(int direction, int enable)
   {
     draw_x = screen_x - g_ego_sprite_width / 2;
     draw_y = screen_y - g_ego_sprite_draw_height;
-    CopyUiScaledGraphicsRect(g_page1_window_bounds, draw_x / 2, draw_y / 2, g_ego_sprite_width / 2,
+    BlitAdventureRect320(g_page1_window_bounds, draw_x / 2, draw_y / 2, g_ego_sprite_width / 2,
                              g_ego_sprite_height / 2, g_page0_window_bounds, draw_x / 2, draw_y / 2);
     draw_x = ScaleUiCoordinate(screen_x) - g_ego_sprite_width / 2;
     draw_y = ScaleUiCoordinate(screen_y) - g_ego_sprite_draw_height;

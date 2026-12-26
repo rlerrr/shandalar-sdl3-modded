@@ -50,7 +50,7 @@ void GenerateAdventureWorldMap(void)
 start:
 
   InitializeAnimatedNoiseGrid();
-  FillGraphicsRect(g_page2_window_bounds, 0, 0, 0x140, 200, 0);
+  FillAdventureRect(g_page2_window_bounds, 0, 0, 0x140, 200, 0);
   icon_y_scaled = 0;
   for (location_block_start_index = 0; location_block_start_index < 0x40; location_block_start_index++)
   {
@@ -509,7 +509,7 @@ int CreateTownConnectionPath(int start_x, int start_y, int target_x, int target_
   cur_y = start_y;
   step_count = 0;
 
-  BlitGraphicsRect(g_page2_window_bounds, 0, 0, 0x40, 0x80, g_page2_window_bounds, 0x40, 0);
+  BlitAdventureRect(g_page2_window_bounds, 0, 0, 0x40, 0x80, g_page2_window_bounds, 0x40, 0);
   SetWorldMapPixelFlags(0x20, cur_x, cur_y);
 
   do
@@ -561,7 +561,7 @@ int CreateTownConnectionPath(int start_x, int start_y, int target_x, int target_
 
     if (best_direction == -1)
     {
-      BlitGraphicsRect(g_page2_window_bounds, 0x40, 0, 0x40, 0x80, g_page2_window_bounds, 0, 0);
+      BlitAdventureRect(g_page2_window_bounds, 0x40, 0, 0x40, 0x80, g_page2_window_bounds, 0, 0);
       return 0;
     }
 
@@ -603,7 +603,7 @@ void PropagatePathConnectivity(void)
       {
         if (ReadGraphicsPixel(g_page2_window_bounds->page_number, x + 0x80, y + 0x40) != 0)
         {
-          FillGraphicsRect(g_page2_window_bounds, 0x40, 0, 0x40, 0x40, 0);
+          FillAdventureRect(g_page2_window_bounds, 0x40, 0, 0x40, 0x40, 0);
           FloodFillPathConnectivity(x, y, 8);
           PutGraphicsPixel(g_page2_window_bounds, x + 0x80, y + 0x40, 0);
 
@@ -969,7 +969,7 @@ unsigned int GetWorldTileType(int x, int y)
   {
     y = 0;
   }
-  return GetGraphicsPixelColorRef(g_page2_window_bounds, x, y) & 0xf;
+  return ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y) & 0xf;
 }
 
 // FUNCTION: SHANDALAR 0x005611c8
@@ -1041,7 +1041,7 @@ unsigned int GetWorldMapPixelFlags(int x, int y)
   if (y >= 0x40 || y < 0)
     return 0;
 
-  return GetGraphicsPixelColorRef(g_page2_window_bounds, x, y);
+  return ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y);
 }
 
 // FUNCTION: SHANDALAR 0x00431526
@@ -1053,7 +1053,7 @@ void SetWorldMapPixelFlags(unsigned int mask, int x, int y)
   if (y >= 0x40 || y < 0)
     return;
 
-  PutGraphicsPixel(g_page2_window_bounds, x, y, GetGraphicsPixelColorRef(g_page2_window_bounds, x, y) | mask);
+  PutGraphicsPixel(g_page2_window_bounds, x, y, ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y) | mask);
 }
 
 // FUNCTION: SHANDALAR 0x00431593
@@ -1065,7 +1065,7 @@ void ClearWorldMapPixelFlags(unsigned int mask, int x, int y)
   if (y >= 0x40 || y < 0)
     return;
 
-  PutGraphicsPixel(g_page2_window_bounds, x, y, GetGraphicsPixelColorRef(g_page2_window_bounds, x, y) & ~mask);
+  PutGraphicsPixel(g_page2_window_bounds, x, y, ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y) & ~mask);
 }
 
 // FUNCTION: SHANDALAR 0x0043174d
@@ -1078,7 +1078,7 @@ void MarkPathConnection(int x, int y, int direction_index)
     return;
 
   PutGraphicsPixel(g_page2_window_bounds, x, y + 0x40,
-                   GetGraphicsPixelColorRef(g_page2_window_bounds, x, y + 0x40) | (1 << (direction_index - 1)));
+                   ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y + 0x40) | (1 << (direction_index - 1)));
   SetWorldMapPixelFlags(0x20, x, y);
 
   x += g_neighbor_dx[direction_index];
@@ -1086,7 +1086,7 @@ void MarkPathConnection(int x, int y, int direction_index)
   direction_index = ((direction_index + 3) & 7) + 1;
 
   PutGraphicsPixel(g_page2_window_bounds, x, y + 0x40,
-                   GetGraphicsPixelColorRef(g_page2_window_bounds, x, y + 0x40) | (1 << (direction_index - 1)));
+                   ReadGraphicsPixel(g_page2_window_bounds->page_number, x, y + 0x40) | (1 << (direction_index - 1)));
   SetWorldMapPixelFlags(0x20, x, y);
 }
 
@@ -1103,5 +1103,5 @@ unsigned int WorldRoadTileHasDirection(int tile_x, int tile_y, int direction_ind
     return 0;
   }
 
-  return GetGraphicsPixelColorRef(g_page2_window_bounds, tile_x, tile_y + 0x40) & (1U << ((unsigned char)(direction_index - 1U)));
+  return ReadGraphicsPixel(g_page2_window_bounds->page_number, tile_x, tile_y + 0x40) & (1U << ((unsigned char)(direction_index - 1U)));
 }

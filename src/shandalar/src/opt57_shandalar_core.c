@@ -3,7 +3,6 @@
 // optimized TU.
 
 #include "platform/gdi_compat.h"
-#include "platform/legacy_io.h"
 
 #include "defs.h"
 #include "shandalar.h"
@@ -12,16 +11,9 @@
 #include "facemaker/src/facemaker_types.h"
 #include <stdarg.h>
 
-extern PALETTEENTRY g_palette_entries[256];
-
-
 int DrawTextFormattedVa(FacemakerWindowBounds *dst, int text_color, int draw_shadow,
                         int scale_to_screen, int center_x, int center_y,
                         int x, int y, char *format, va_list args);
-
-typedef void(__cdecl *EncodeRpBitsImage_Callback)(unsigned int *scanline, int page_number, int x, int y, unsigned int width);
-int EncodeRpBitsImage(int fd, EncodeRpBitsImage_Callback scanline_cb, int page_number, int x, int y, int width, int height);
-extern int g_export_write_palette;
 
 #pragma optimize("gy", on)
 
@@ -74,58 +66,6 @@ int IgnoreFontConfigLoadResult(int ignored_result)
   return 0;
 }
 
-// FUNCTION: SHANDALAR 0x005795f0
-unsigned int GetGraphicsPixelColorRef(FacemakerWindowBounds *window, int x, int y)
-{
-  int page_number;
-  DIBSurface *page;
-
-  page_number = window->page_number;
-  page = g_graphics_pages[page_number];
-  if (page_number != 0)
-  {
-    int stride = page->rowPadding + page->width;
-    unsigned char *bits = (unsigned char *)page->pBits;
-    return (unsigned int)bits[stride * y + x];
-  }
-  else
-  {
-    COLORREF color;
-    int r;
-    int g;
-    int b;
-    unsigned int i;
-    unsigned int mask_value;
-    unsigned int mask;
-    unsigned char *pal;
-
-    color = GetPixel(global_main_hdc, x, y);
-    r = (int)(color & 0xff);
-    g = (int)((color >> 8) & 0xff);
-    b = (int)((color >> 0x10) & 0xff);
-
-    mask_value = (-(unsigned int)(g_graphics_bpp == 0x10) & 0xfffffff9) + 0xff;
-    mask = (unsigned int)(unsigned char)mask_value;
-
-    pal = (unsigned char *)&g_palette_entries[0].peRed;
-    for (i = 0; i < 0x100; i = i + 1)
-    {
-      if ((((unsigned int)pal[0]) & mask) == (unsigned int)r)
-      {
-        if ((((unsigned int)pal[1]) & mask) == (unsigned int)g)
-        {
-          if ((((unsigned int)pal[2]) & mask) == (unsigned int)b)
-          {
-            return i;
-          }
-        }
-      }
-      pal = pal + 4;
-    }
-    return 0xffffffff;
-  }
-}
-
 COLORREF AdventurePenColor(int color_index)
 {
   if (color_index < 0)
@@ -136,64 +76,6 @@ COLORREF AdventurePenColor(int color_index)
     return RGB(0, 0, 0);
   const unsigned char *rgb = &g_palette_data_words.entry_data[color_index * 4];
   return RGB(rgb[0], rgb[1], rgb[2]);
-}
-
-// FUNCTION: SHANDALAR 0x005796c0
-void DrawGraphicsLine(FacemakerWindowBounds *window_bounds, int x1, int y1, int x2, int y2, int color_index)
-{
-  DIBSurface *page;
-  HPEN pen;
-  HGDIOBJ old_pen;
-  COLORREF color = AdventurePenColor(color_index);
-
-  page = g_graphics_pages[window_bounds->page_number];
-  pen = CreatePen(0, 1, color);
-  old_pen = SelectObject(page->hTempDC, pen);
-  MoveToEx(page->hTempDC, x1, y1, (LPPOINT)0);
-  LineTo(page->hTempDC, x2, y2);
-  SelectObject(page->hTempDC, old_pen);
-  DeleteObject(pen);
-}
-
-// FUNCTION: SHANDALAR 0x005797e0
-void FillGraphicsRect(FacemakerWindowBounds *window_bounds, int x, int y, int width, int height, int color_index)
-{
-  COLORREF color;
-  HBRUSH brush;
-  RECT fill_rect;
-  DIBSurface *page;
-
-  fill_rect.left = x;
-  fill_rect.right = x + width;
-  fill_rect.top = y;
-  fill_rect.bottom = y + height;
-
-  page = g_graphics_pages[window_bounds->page_number];
-
-  if (color_index >= 0)
-  {
-    if (color_index == 0xff)
-    {
-      color = RGB(0xff, 0xff, 0xff);
-    }
-    else
-    {
-      color = PALETTEINDEX((WORD)color_index);
-    }
-  }
-  else
-  {
-    color_index = -color_index;
-    color = RGB(0xff, 0xff, 0xff);
-    if (color_index != 0x00ffffff)
-    {
-      color = PALETTERGB((BYTE)(color_index >> 8), (BYTE)color_index, (BYTE)(color_index >> 16));
-    }
-  }
-
-  brush = CreateSolidBrush(color);
-  FillRect(page->hTempDC, &fill_rect, brush);
-  DeleteObject(brush);
 }
 
 // FUNCTION: SHANDALAR 0x00579ea0
@@ -381,32 +263,6 @@ void DrawUiScaledTextWithShadowCenterY(FacemakerWindowBounds *window, int color_
   va_start(args, format);
   DrawTextFormattedVa(window, color_index, 1, 1, 0, 1, x, y, format, args);
   va_end(args);
-}
-
-// FUNCTION: SHANDALAR 0x0057c7e0
-void LoadPcxIntoPageOpaque(int page_number, char *path)
-{
-  LoadAdventurePicture(page_number, 0, 0, path, (RpBitsPalettePacket *)1);
-}
-
-// FUNCTION: SHANDALAR 0x0057dd30
-int ExportGraphicsPage(int page_number, char *path)
-{
-  int fd;
-  int result;
-
-  fd = _open(path, 0x8302, 0x80);
-  if (fd == -1)
-  {
-    return fd;
-  }
-
-  g_export_write_palette = 0;
-  result = EncodeRpBitsImage(fd, ReadGraphicsScanline, page_number, 0, 0, 0x140, 0xc8);
-#ifndef _DEBUG
-  _close(fd);
-#endif
-  return result;
 }
 
 // FUNCTION: SHANDALAR 0x0057e826

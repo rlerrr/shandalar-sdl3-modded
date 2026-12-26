@@ -275,7 +275,6 @@ extern int g_next_duel_card_id;
 extern int g_food;
 
 int ScaleUiCoordinateFrom320(int value);
-void DrawEncodedImageUnscaledClipped(FacemakerWindowBounds *dst, int x, int y, EncodedImage *encoded_image);
 void DrawWorldUiFormattedText(FacemakerWindowBounds *window, int color_index, int x, int y, char *format, ...);
 void QueueWorldSpriteForDraw(FacemakerWindowBounds *window, int draw_x, int draw_y, int depth_y, EncodedImage *sprite);
 void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int tile_x_end, int tile_y_start, int tile_y_end,
@@ -569,7 +568,7 @@ static void DrawWorldSprite(FacemakerWindowBounds *dst, int x, int y, EncodedIma
 {
   SDL_Rect clip = {dst->clip_left, dst->clip_top, dst->max_x - dst->clip_left, dst->max_y - dst->clip_top};
   if (sprite && !adventure_world_sprite(g_graphics_pages[dst->page_number], clip, x, y, sprite))
-    DrawEncodedImageUnscaledClipped(dst, x, y, sprite);
+    SDL_Log("Adventure world sprite failed: %s", SDL_GetError());
 }
 
 // FUNCTION: SHANDALAR 0x0054cee2
@@ -1043,7 +1042,7 @@ void DrawWorldTileRange(double world_x, double world_y, int tile_x_start, int ti
 
         if (IsWorldMapCoordinateInBounds(world_tile_x, world_tile_y) != 0)
         {
-          road_mask = GetGraphicsPixelColorRef(g_page2_window_bounds, world_tile_x, world_tile_y + 0x40);
+          road_mask = ReadGraphicsPixel(g_page2_window_bounds->page_number, world_tile_x, world_tile_y + 0x40);
         }
         else
         {
@@ -1464,16 +1463,7 @@ void DrawAdventureRightClickMenuButton(void)
     if (adventure_canvas_end() && ok)
       return;
   }
-
-  for (int i = 0; i < count; ++i)
-  {
-    SDL_Rect r = parts[i].rect;
-    FillGraphicsRect(g_page0_window_bounds, r.x, r.y, r.w, r.h, parts[i].color);
-  }
-  if (sprite != 0)
-  {
-    DrawEncodedImageResampled(g_page0_window_bounds, icon_left, icon_top, icon_size, icon_size, sprite);
-  }
+  SDL_Log("Adventure menu button failed: %s", SDL_GetError());
 }
 
 // Both the full panel and the animated clock composite over the saved

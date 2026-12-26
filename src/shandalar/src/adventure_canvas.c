@@ -77,6 +77,12 @@ static bool set_color(unsigned index)
   return SDL_SetRenderDrawColor(canvas.renderer, (rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, 255);
 }
 
+int adventure_canvas_pen(int x, int y, int x2, int y2, COLORREF color)
+{
+  return SDL_SetRenderDrawColor(canvas.renderer, color & 255, (color >> 8) & 255, (color >> 16) & 255, 255) &&
+         SDL_RenderLine(canvas.renderer, (float)x, (float)y, (float)x2, (float)y2);
+}
+
 int adventure_canvas_line(int x, int y, int x2, int y2, unsigned color)
 {
   return set_color(color) && SDL_RenderLine(canvas.renderer, (float)x, (float)y, (float)x2, (float)y2);
@@ -86,7 +92,7 @@ int adventure_canvas_fill(SDL_Rect rect, unsigned color)
 {
   if (rect.w <= 0 || rect.h <= 0)
     return 1;
-  // FillGraphicsRect uses 255 as literal white even on a tinted map.
+  // Index 255 denotes literal white even on a tinted map.
   if (color == 255)
   {
     SDL_FRect bounds;
@@ -176,6 +182,22 @@ SDL_Surface *adventure_canvas_capture(SDL_Rect area)
   return copy;
 }
 
+// Dungeon movement restores strips of the completed board, including
+// card art and text that cannot be represented by the terrain palette.
+int adventure_canvas_store(const DIBSurface *page, SDL_Rect src, int x, int y)
+{
+  if (!SDL_FlushRenderer(canvas.renderer))
+    return 0;
+  SDL_Rect bounds = {0, 0, canvas.screen->w, canvas.screen->h}, clipped;
+  if (!SDL_GetRectIntersection(&src, &bounds, &clipped))
+    return 1;
+  uint8_t *start = (uint8_t *)canvas.screen->pixels + clipped.y * canvas.screen->pitch + clipped.x * 4;
+  SDL_Surface *view = SDL_CreateSurfaceFrom(clipped.w, clipped.h, canvas.screen->format, start, canvas.screen->pitch);
+  int ok = view && adventure_layer_put(page, x + clipped.x - src.x, y + clipped.y - src.y, view);
+  SDL_DestroySurface(view);
+  return ok;
+}
+
 int adventure_canvas_blit(SDL_Surface *source, SDL_Rect dst)
 {
   SDL_Rect clip;
@@ -208,6 +230,14 @@ static SDL_Surface *page_strip(const DIBSurface *page, SDL_Rect src)
 
 int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y, int transparent)
 {
+  if (!page)
+    return 0;
+  SDL_Rect bounds = {0, 0, page->width, page->height}, clipped;
+  if (!SDL_GetRectIntersection(&src, &bounds, &clipped))
+    return 1;
+  x += clipped.x - src.x;
+  y += clipped.y - src.y;
+  src = clipped;
   if (adventure_layer(page))
   {
     SDL_Surface *image = adventure_page_region(page, src, canvas.palette, transparent);

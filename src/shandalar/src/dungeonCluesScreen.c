@@ -85,8 +85,6 @@ void DestroyCachedCardArt(void);
 extern card_ptr_t global_raw_cards_storage[];
 
 /* Other helpers referenced by clue detail screen */
-void BlitGraphicsRectScaledFrom320x240(FacemakerWindowBounds *dst, int dst_x, int dst_y, int width, int height,
-                                       FacemakerWindowBounds *src, int src_x, int src_y);
 void ResetWorldDrawQueue(void);
 void DrawQueuedWorldSprites(void);
 void UpdateWorldViewportBuffer(double world_x, double world_y);
@@ -504,15 +502,6 @@ char g_dungeon_clue_detail_done_keys[] = " \rDd\x1b";
 char g_dungeon_clue_detail_done_alt_keys[] = " \rDd\x1b";
 
 char *WrapTextToWidthForDropCap(char *src, char *dst, int max_width);
-
-// FUNCTION: SHANDALAR 0x004311d2
-void BlitGraphicsRectScaledFrom320x240(FacemakerWindowBounds *dst, int dst_x, int dst_y, int width, int height,
-                                       FacemakerWindowBounds *src, int src_x, int src_y)
-{
-  BlitAdventureRect(dst, (dst_x * global_screen_width) / 0x140, (dst_y * global_screen_height) / 0xf0,
-                   (width * global_screen_width) / 0x140, (height * global_screen_height) / 0xf0, src,
-                   (src_x * global_screen_width) / 0x140, (src_y * global_screen_height) / 0xf0);
-}
 
 // FUNCTION: SHANDALAR 0x0050c973
 int DrawDungeonClueTextLine(int y, int color_index)
@@ -979,7 +968,6 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
     g_dungeon_clue_detail_strings_loaded = 1;
   }
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   LoadPcxIntoPageNoPalette("advfac64.pic");
   LoadAdventurePage(1, "cluebutn.pic");
 
@@ -1150,7 +1138,7 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
 
   if (((g_castle_dungeon_slots[dungeon_index].clues_bitmap & 1) != 0) || (g_reveal_all_world_info != 0))
   {
-    BlitGraphicsRectScaledFrom320x240(g_page2_window_bounds, 0, 0, 0x50, 0x32, g_page2_window_bounds, 0x50, 0);
+    BlitAdventureRect320(g_page2_window_bounds, 0, 0, 0x50, 0x32, g_page2_window_bounds, 0x50, 0);
     g_town_dialog_callback(ScaleUiCoordinate(0xf4) + 10, ScaleUiCoordinate(0xc) + 10, ScaleUiCoordinate(0x17e) - 0x18,
                            ScaleUiCoordinate(0xe1) - 0x18, 0);
     g_page0_window_bounds->page_number = g_page1_window_bounds->page_number;
@@ -1173,8 +1161,8 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
                          saved_clip_page4.height);
     g_page1_window_bounds->page_number = saved_page0;
     g_page0_window_bounds->page_number = 0;
-    BlitGraphicsRectScaledFrom320x240(g_page1_window_bounds, 0x40, g_world_ui_top_offset, 0xb3, 100, g_page0_window_bounds, 0x7f, 0xb);
-    BlitGraphicsRectScaledFrom320x240(g_page2_window_bounds, 0x50, 0, 0x50, 0x32, g_page2_window_bounds, 0, 0);
+    BlitAdventureRect320(g_page1_window_bounds, 0x40, g_world_ui_top_offset, 0xb3, 100, g_page0_window_bounds, 0x7f, 0xb);
+    BlitAdventureRect320(g_page2_window_bounds, 0x50, 0, 0x50, 0x32, g_page2_window_bounds, 0, 0);
   }
 
   g_adv_menu_selected_value = -1;

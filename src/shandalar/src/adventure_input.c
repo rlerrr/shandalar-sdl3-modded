@@ -477,7 +477,6 @@ void UpdateAdventureWorldInputAndLogic(void)
       }
 
       ClearInputAndWaitForMouseRelease();
-      AnimatePaletteToColor(0, g_default_palette_fade_steps);
       DeckBuilderMain(g_main_window_hwnd, 1, 0);
       RestoreAdventureUiPaletteAndFocus();
       RefreshAdventureInterfaceLayout();
@@ -551,10 +550,9 @@ void UpdateAdventureWorldInputAndLogic(void)
         switch (key_magic_index)
         {
         case 1:
-          AnimatePaletteToColor(0, g_default_palette_fade_steps);
           DeckBuilderMain(g_main_window_hwnd, 1, 1);
           RestoreAdventureUiPaletteAndFocus();
-          ClearGraphicsPageWithPaletteColor(0, 7);
+          ClearAdventureScreen(7);
           RefreshAdventureInterfaceLayout();
           break;
         case 2:

@@ -1238,8 +1238,7 @@ void ResolveWizardTownSiege(void)
 
   if (ruled_count >= required_count)
   {
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
-    LoadPcxIntoPageOpaque(1, "uth-arz.pic");
+    LoadAdventurePage(1, "uth-arz.pic");
     if ((global_screen_width == 0x280) || (global_screen_width == 800))
     {
       font_size = 0x10;
@@ -1266,7 +1265,6 @@ void ResolveWizardTownSiege(void)
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
     ClearInputAndWaitForMouseRelease();
     WaitForInputEventUnlessBlocked();
-    AnimatePaletteToColor(0, g_default_palette_fade_steps);
     g_adventure_world_exit_requested = 1;
     UnloadStatWinDllExports();
     ShutdownSharedStartup();

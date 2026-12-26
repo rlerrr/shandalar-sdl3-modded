@@ -156,8 +156,6 @@ int g_cursor_visibility_depth;
 // GLOBAL: SHANDALAR 0x00589de4
 UINT g_timer_period_ms = 0x21;
 
-// GLOBAL: SHANDALAR 0x00589dec
-int g_default_palette_fade_steps = 0x30;
 // GLOBAL: SHANDALAR 0x00748400
 int g_sound_loader_busy;
 // GLOBAL: SHANDALAR 0x00748404
@@ -767,7 +765,6 @@ opening_menu:
     }
   }
 
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   UnloadStatWinDllExports();
   ShutdownSharedStartup();
 }

@@ -585,7 +585,7 @@ void RunRandomCreatureAnteDuel(int creature_tier, int ante_card_count)
     }
     if (RunDuelEngine(selected_card_id, creature_type) != 0)
     {
-      LoadPcxIntoPageOpaque(1, "winbak01.pic");
+      LoadAdventurePage(1, "winbak01.pic");
       PlayDuelMusic(1);
       ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
@@ -1633,12 +1633,10 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
   preduel_background_paths[2] = "prdgrn.pic";
   preduel_background_paths[3] = "prdrd.pic";
   preduel_background_paths[4] = "prdwt.pic";
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   LoadAdventurePicture(1, 0, 0, preduel_background_paths[monster_color - 1],
-                  (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
+                  (RpBitsPalettePacket *)1);
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
-  FadeInPaletteFromGray(0, g_default_palette_fade_steps);
   ApplyCardArtPaletteToDc(global_main_hdc);
   LoadAdventurePage(1, "prdfrma.pic");
   BeginSpriteEncodeSession();
@@ -1950,7 +1948,6 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
           }
         }
         SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
-        AnimatePaletteToColor(0, g_default_palette_fade_steps);
         LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
         adventure_card_art_end(&art_scene);
         selected_card_id = show_deck(g_active_player, global_library[1], 500,
@@ -1998,11 +1995,9 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
                                                         BuildTownDisplayName(loop_index));
             RunTextMenuAt(g_ui_message_buffer, 0x5a, 0x6e);
             SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
-            AnimatePaletteToColor(0, g_default_palette_fade_steps);
             adventure_card_art_end(&art_scene);
             ShowWorldMapScreen(0);
-            AnimatePaletteToColor(0, g_default_palette_fade_steps);
-            ClearGraphicsPageWithPaletteColor(0, 0);
+            ClearAdventureScreen(0);
           }
         }
       }
@@ -2019,7 +2014,6 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
           if ((g_castle_dungeon_slots[monster_color + -1].clues_bitmap & 7) != 7)
           {
             SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
-            AnimatePaletteToColor(0, g_default_palette_fade_steps);
             adventure_card_art_end(&art_scene);
             RevealRandomCastleDungeonClue(monster_color + -1);
           }
@@ -2093,8 +2087,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
       }
       LoadPcxIntoPageNoPalette("Prdblk.pic");
       SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
-      AnimatePaletteToColor(0, g_default_palette_fade_steps);
-      ClearGraphicsPageWithPaletteColor(0, 0);
+      ClearAdventureScreen(0);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
       adventure_card_art_end(&art_scene);
@@ -2104,7 +2097,6 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
     {
       Gold = Gold - bribe_gold_cost;
       SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
-      AnimatePaletteToColor(0, g_default_palette_fade_steps);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
       adventure_card_art_end(&art_scene);
@@ -2279,7 +2271,6 @@ LAB_4F4BB2:
   }
   LoadCreatureDuelDeck(creature_type, selected_card_id, deck_or_card_index, duel_special_rules);
   DestroyCachedCardArt();
-  AnimatePaletteToColor(0, g_default_palette_fade_steps);
   SelectPalette(global_main_hdc, g_realized_palette_handle, 0);
   LoadDialogBoxFrameSprites("dbox.spr", 0x71, 0xe3);
   sound_stop(0);
@@ -2329,7 +2320,7 @@ LAB_4F4BB2:
         loop_index = loop_index - (((global_cards_data[selected_card_id].extra_ability & 0x400) >> 10) + GetCardRarity(selected_card_id));
       } while (0 < loop_index);
       PlayDuelMusic(1);
-      LoadPcxIntoPageOpaque(1, "winbak01.pic");
+      LoadAdventurePage(1, "winbak01.pic");
       ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
       reward_card_spacing = 300 / (int)(menu_option_count + 1);

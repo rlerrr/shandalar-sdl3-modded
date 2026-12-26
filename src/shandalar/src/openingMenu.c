@@ -756,7 +756,7 @@ int RunDifficultyMenu(void)
     g_difficulty_menu_strings_loaded = 1;
   }
 
-  LoadPcxIntoPageOpaque(1, "menu2.pic");
+  LoadAdventurePage(1, "menu2.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
@@ -941,7 +941,7 @@ int RunColorMenu(void)
     g_color_menu_strings_loaded = 1;
   }
 
-  LoadPcxIntoPageOpaque(1, "menu3.pic");
+  LoadAdventurePage(1, "menu3.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height);
   BlitAdventureRect(g_page2_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page1_window_bounds, 0, 0);
 
@@ -1099,7 +1099,7 @@ int RunNameEntryDialog(char *name_buffer)
   int first_frame = 1;
   int text_width = 0;
   SDL_Rect panel = {(global_screen_width - 276) / 2, ScaleUiCoordinate(300), 276, 106};
-  LoadPcxIntoPageOpaque(1, "namepick.pic");
+  LoadAdventurePage(1, "namepick.pic");
   g_page1_window_bounds->font_slot = g_page0_window_bounds->font_slot;
   BuildOpeningButtons(g_name_entry_done_button_sprites, "namepick.pic");
   LoadTextSectionLines("ADVstrings.txt", "STARTUP");
@@ -1434,8 +1434,18 @@ int DrawBlinkingNameCaret(FacemakerWindowBounds *window, int color_index, int ca
     caret_x = window->clip_left;
   if (caret_x + caret_width > window->max_x)
     caret_width = window->max_x - caret_x;
-  DrawGraphicsLine(window, caret_x, caret_y, caret_x + caret_width, caret_y, color_index);
-  DrawGraphicsLine(window, caret_x, caret_y + 1, caret_x + caret_width, caret_y + 1, color_index);
+  if (window->page_number == 0 && BeginAdventureCanvas(window))
+  {
+    COLORREF pen = AdventurePenColor(color_index);
+    adventure_canvas_pen(caret_x, caret_y, caret_x + caret_width, caret_y, pen);
+    adventure_canvas_pen(caret_x, caret_y + 1, caret_x + caret_width, caret_y + 1, pen);
+    adventure_canvas_end();
+  }
+  else if (window->page_number != 0)
+  {
+    DrawAdventureLine(window, caret_x, caret_y, caret_x + caret_width, caret_y, color_index);
+    DrawAdventureLine(window, caret_x, caret_y + 1, caret_x + caret_width, caret_y + 1, color_index);
+  }
   return 0;
 }
 
@@ -1551,12 +1561,12 @@ int DrawLoadSaveSlotEntry(int slot_index, int visual_state)
   return 0;
 }
 
-static void DrawFramePiece(int batch, int part, int x, int y, const SDL_Point *size)
+static void DrawFramePiece(int part, int x, int y, const SDL_Point *size)
 {
   EncodedImage *sprite = g_loadsave_frame_sprites[part];
   SDL_Rect dst = {x, y, size[part].x, size[part].y};
-  if (!batch || !adventure_canvas_sprite(sprite, dst))
-    DrawAdventureSprite(g_page0_window_bounds, x, y, dst.w, dst.h, sprite);
+  if (!adventure_canvas_sprite(sprite, dst))
+    SDL_Log("Adventure frame sprite failed: %s", SDL_GetError());
 }
 
 // FUNCTION: SHANDALAR 0x004a898c
@@ -1579,29 +1589,29 @@ static void DrawLoadSaveFrame(int x, int y, int width, int height)
   int right_edge = center + size[CREST].x / 2;
 
   // Submit the entire border before flushing the software renderer.
-  int batch = BeginAdventureCanvas(g_page0_window_bounds);
-  DrawFramePiece(batch, CREST, left_edge, y - size[CREST].y + size[TOP].y, size);
+  if (!BeginAdventureCanvas(g_page0_window_bounds))
+    return;
+  DrawFramePiece(CREST, left_edge, y - size[CREST].y + size[TOP].y, size);
   for (int offset = 0; left_edge - offset - size[TOP].x > x; offset += size[TOP].x)
   {
-    DrawFramePiece(batch, TOP, left_edge - offset - size[TOP].x, y, size);
-    DrawFramePiece(batch, TOP, right_edge + offset, y, size);
+    DrawFramePiece(TOP, left_edge - offset - size[TOP].x, y, size);
+    DrawFramePiece(TOP, right_edge + offset, y, size);
   }
-  DrawFramePiece(batch, TOP_LEFT, x, y, size);
-  DrawFramePiece(batch, TOP_RIGHT, right - size[TOP_RIGHT].x, y, size);
+  DrawFramePiece(TOP_LEFT, x, y, size);
+  DrawFramePiece(TOP_RIGHT, right - size[TOP_RIGHT].x, y, size);
   for (int row = y + size[TOP_LEFT].y; row < bottom - size[BOTTOM_LEFT].y; row += size[LEFT].y)
   {
-    DrawFramePiece(batch, LEFT, x, row, size);
-    DrawFramePiece(batch, RIGHT, right - size[RIGHT].x, row, size);
+    DrawFramePiece(LEFT, x, row, size);
+    DrawFramePiece(RIGHT, right - size[RIGHT].x, row, size);
   }
-  DrawFramePiece(batch, BOTTOM_LEFT, x, bottom - size[BOTTOM_LEFT].y, size);
-  DrawFramePiece(batch, BOTTOM_RIGHT, right - size[BOTTOM_RIGHT].x, bottom - size[BOTTOM_RIGHT].y, size);
+  DrawFramePiece(BOTTOM_LEFT, x, bottom - size[BOTTOM_LEFT].y, size);
+  DrawFramePiece(BOTTOM_RIGHT, right - size[BOTTOM_RIGHT].x, bottom - size[BOTTOM_RIGHT].y, size);
   for (int offset = 0; x + size[BOTTOM_LEFT].x + offset < center; offset += size[BOTTOM].x)
   {
-    DrawFramePiece(batch, BOTTOM, x + size[BOTTOM_LEFT].x + offset, bottom - size[BOTTOM].y, size);
-    DrawFramePiece(batch, BOTTOM, right - size[BOTTOM_RIGHT].x - size[BOTTOM].x - offset, bottom - size[BOTTOM].y, size);
+    DrawFramePiece(BOTTOM, x + size[BOTTOM_LEFT].x + offset, bottom - size[BOTTOM].y, size);
+    DrawFramePiece(BOTTOM, right - size[BOTTOM_RIGHT].x - size[BOTTOM].x - offset, bottom - size[BOTTOM].y, size);
   }
-  if (batch)
-    adventure_canvas_end();
+  adventure_canvas_end();
 }
 
 // FUNCTION: SHANDALAR 0x004a8da8
@@ -1622,7 +1632,7 @@ int RunLoadSaveMenu(int save_mode)
   int slot_index;
   sve_Adventure *preview;
 
-  LoadPcxIntoPageOpaque(1, "menopt.pic");
+  LoadAdventurePage(1, "menopt.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
   LoadAdventurePage(1, "optbox.pic");
   BeginSpriteEncodeSession();
@@ -1923,7 +1933,7 @@ int ShowHallBackgroundScreen(void)
   // Some installations omit this optional screen.
   if (!FileExists("hallback.pic"))
     return 0;
-  LoadPcxIntoPageOpaque(1, "hallback.pic");
+  LoadAdventurePage(1, "hallback.pic");
   BeginOpeningScreen();
   if (!adventure_menu_region(0, 0, g_graphics_pages[1], (SDL_Rect){0, 0, 640, 480},
                              (SDL_Rect){0, 0, global_screen_width, global_screen_height}, 0))

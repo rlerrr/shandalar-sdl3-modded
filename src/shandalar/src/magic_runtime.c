@@ -274,7 +274,7 @@ static int load_facemaker_portrait_output(void)
   if (!CreateGraphicsPage(4, 276, 170, 8))
     return 0;
 
-  FillGraphicsRect(&page4_bounds, 0, 0, 276, 170, 0);
+  FillAdventureRect(&page4_bounds, 0, 0, 276, 170, 0);
   LoadAdventurePage(4, "face.pic");
   BuildFacemakerPortraitSprites(&page4_bounds);
   LoadAdventurePage(4, "face.pic");
@@ -309,7 +309,7 @@ static void prepare_name_entry_background(void)
   pedestal_path = pedestal_images[selected_color];
   ShandalarLoadPcxIntoPageNoPalette("pedstls.pic");
   LoadAdventurePicture(1, global_screen_width - 0x280, global_screen_height - 0x1e0,
-                  pedestal_path, (g_graphics_bpp == 8) ? &g_palette_data_words : (void *)1);
+                  pedestal_path, (void *)1);
   ScaleAdventureRect(g_page1_window_bounds, global_screen_width - 0x280,
                           global_screen_height - 0x1e0, 0x280, 0x1e0,
                           g_page1_window_bounds, 0, 0, global_screen_width,
