@@ -100,7 +100,7 @@ int main(int argc, char **argv)
   CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
   CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 8, 6}, 2));
   CHECK(adventure_canvas_fill((SDL_Rect){0, 0, 8, 1}, 1));
-  CHECK(adventure_canvas_copy(&page, (SDL_Rect){1, 2, 3, 2}, 0, 1));
+  CHECK(adventure_canvas_copy(&page, (SDL_Rect){1, 2, 3, 2}, 0, 1, 0));
   CHECK(adventure_canvas_sprite(sprite, (SDL_Rect){2, 2, 4, 4}));
   CHECK(adventure_canvas_end());
   CHECK(!frame[0][0] && !frame[0][7] && !frame[1][0] && !frame[5][8]);
@@ -212,8 +212,15 @@ int main(int argc, char **argv)
   CHECK(!adventure_canvas_capture((SDL_Rect){7, 2, 2, 1}));
   SDL_Surface *saved = adventure_canvas_capture((SDL_Rect){1, 2, 2, 1});
   CHECK(saved);
-  COLORREF button_colors[] = {(COLORREF)-1, 0x332211};
-  SDL_Surface *button = adventure_button_surface(button_colors, 2, 1);
+  uint8_t rgb[256 * 3] = {0};
+  rgb[3] = 17;
+  rgb[4] = 34;
+  rgb[5] = 51;
+  uint32_t button_palette[256];
+  adventure_rgb_palette(rgb, button_palette);
+  indices[1][2] = 0;
+  indices[1][3] = 1;
+  SDL_Surface *button = adventure_page_region(&page, (SDL_Rect){2, 1, 2, 1}, button_palette, 1);
   CHECK(button && adventure_canvas_blit(button, (SDL_Rect){1, 2, 2, 1}));
   SDL_DestroySurface(button);
   CHECK(adventure_canvas_end());
@@ -223,6 +230,23 @@ int main(int argc, char **argv)
   SDL_DestroySurface(saved);
   CHECK(adventure_canvas_end());
   CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x654321);
+
+  // The uncached name panel uses index zero as a color key.
+  frame[2][2] = 0x654321;
+  CHECK(adventure_canvas_begin(frame, 8, 6, sizeof(frame[0]), palette, clip));
+  CHECK(adventure_canvas_copy(&page, (SDL_Rect){2, 1, 2, 1}, 1, 2, 1));
+  CHECK(adventure_canvas_end());
+  CHECK((frame[2][1] & 0xffffff) == 0x123456 && (frame[2][2] & 0xffffff) == 0x112233);
+
+  // Remapping clips to the indexed page and preserves padding and index zero.
+  uint8_t remap[256] = {0};
+  remap[1] = 22;
+  remap[22] = 42;
+  SDL_memset(terrain, 1, sizeof(terrain));
+  terrain[3][4] = 0;
+  CHECK(adventure_page_remap(&world, (SDL_Rect){-2, 3, 10, 4}, remap));
+  CHECK(terrain[2][1] == 1 && terrain[3][0] == 22 && terrain[3][4] == 0);
+  CHECK(terrain[4][5] == 22 && terrain[4][6] == 1 && terrain[4][7] == 1);
 
   // Reveal a padded, offset source one tile at a time. The right and bottom
   // tiles are partial, and the screen clip cuts off the leftmost column.
@@ -274,6 +298,7 @@ int main(int argc, char **argv)
   adventure_menu_load(states, palette);
   CHECK(!adventure_menu_select_row(0, 0));
   CHECK(!adventure_menu_place(0, 0, 0, 0, 4));
+  sprite->total_size++;
 
   // The fifth swatch scales with transparency and changes bounds when pressed.
   adventure_menu_load(NULL, palette);
@@ -291,13 +316,15 @@ int main(int argc, char **argv)
   CHECK(SDL_FlushRenderer(renderer));
   CHECK(pixels[0] == 0xff0000ff && pixels[2 * stride + 2] == palette[2]);
 
-  // Editing a save refreshes just the selected slot. Button colors use COLORREF.
+  // Editing a save refreshes just the selected slot. Button colors come from their own palette.
   CHECK(adventure_menu_region(9, 2, &page, src, src, 0));
   adventure_menu_forget(9);
   CHECK(!adventure_menu_select_row(9, 2) && adventure_menu_select_row(4, 0));
-  COLORREF colors[] = {RGB(17, 34, 51), (COLORREF)-1};
-  CHECK(adventure_menu_button(10, 1, colors, 2, 1, (SDL_Rect){0, 0, 2, 1}));
-  CHECK(!adventure_menu_button(11, 1, colors, 2, 1, src));
+  button = adventure_button_sprite(sprite, button_palette);
+  CHECK(button && button->w == 4 && button->h == 4);
+  CHECK(adventure_menu_button(10, 1, button, (SDL_Rect){-1, -2, 4, 4}));
+  CHECK(!adventure_menu_button(11, 1, button, src));
+  SDL_DestroySurface(button);
   adventure_menu_caret(3, 6, 4, 2);
   adventure_menu_render();
   CHECK(SDL_FlushRenderer(renderer));
