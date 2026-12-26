@@ -1,5 +1,5 @@
 #include <SDL3/SDL.h>
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
 #include "drawcardlib/src/pic.h"
 
 // Adventure dialogs and effects read page zero between HUD draws. Wrap its
@@ -139,6 +139,9 @@ static SDL_Texture *cached_sprite(const EncodedImage *sprite)
 
 int adventure_canvas_sprite(const EncodedImage *sprite, SDL_Rect dst)
 {
+  SDL_Surface *image = adventure_sprite_image(sprite);
+  if (image)
+    return adventure_canvas_blit(image, dst);
   SDL_Texture *texture = cached_sprite(sprite);
   SDL_FRect bounds;
   SDL_RectToFRect(&dst, &bounds);
@@ -205,6 +208,13 @@ static SDL_Surface *page_strip(const DIBSurface *page, SDL_Rect src)
 
 int adventure_canvas_copy(const DIBSurface *page, SDL_Rect src, int x, int y, int transparent)
 {
+  if (adventure_layer(page))
+  {
+    SDL_Surface *image = adventure_page_region(page, src, canvas.palette, transparent);
+    int ok = image && adventure_canvas_blit(image, (SDL_Rect){x, y, src.w, src.h});
+    SDL_DestroySurface(image);
+    return ok;
+  }
   SDL_Surface *strip = page_strip(page, src);
   int ok = strip && (!transparent || SDL_SetSurfaceColorKey(strip, true, 0)) &&
            adventure_canvas_blit(strip, (SDL_Rect){x, y, src.w, src.h});
@@ -228,7 +238,8 @@ int adventure_reveal_begin(AdventureReveal *reveal, const DIBSurface *page, SDL_
   while (period < padded)
     period <<= 1;
 
-  SDL_Surface *strip = page_strip(page, src);
+  SDL_Surface *strip = adventure_layer(page) ? adventure_page_region(page, src, canvas.palette, 0)
+                                              : page_strip(page, src);
   if (!strip)
     return 0;
   SDL_Surface *image = SDL_ConvertSurface(strip, canvas.screen->format);
@@ -271,6 +282,14 @@ int adventure_page_scale(const DIBSurface *src, SDL_Rect area, const DIBSurface 
       (dst && (!dst->pBits || dst->bitsPerPixel != 8)))
     return 0;
 
+  if (!dst && adventure_layer(src))
+  {
+    SDL_Surface *image = adventure_page_region(src, area, canvas.palette, 0);
+    int ok = image && adventure_canvas_blit(image, target);
+    SDL_DestroySurface(image);
+    return ok;
+  }
+
   // A visit often expands a picture over its own source rows. Finish the
   // scale before touching the destination, keeping the palette indices intact.
   SDL_Surface *from = SDL_CreateSurfaceFrom(src->width, src->height, SDL_PIXELFORMAT_INDEX8,
@@ -283,6 +302,8 @@ int adventure_page_scale(const DIBSurface *src, SDL_Rect area, const DIBSurface 
                                             dst->pBits, dst->width + dst->rowPadding);
     ok = to && SDL_BlitSurface(scaled, NULL, to, &target);
     SDL_DestroySurface(to);
+    if (ok)
+      adventure_layer_copy(src, area, dst, target);
   }
   else if (ok)
     ok = set_strip_palette(scaled) && adventure_canvas_blit(scaled, target);

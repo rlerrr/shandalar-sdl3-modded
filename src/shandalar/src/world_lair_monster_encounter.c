@@ -108,7 +108,7 @@ void *__cdecl LoadDialogBoxFrameSprites(char *sprite_path, int normal_text_color
   sprite_entry_index = 0;
   if (g_dialog_box_sprite_bank.frame[0][0] != (EncodedImage *)0x0)
   {
-    FreeSpriteBlob(g_dialog_box_sprite_bank.frame[0][0]);
+    FreeAdventureSprites(g_dialog_box_sprite_bank.frame[0][0]);
   }
   ReadSpriteEntryPointers(sprite_entries, sprite_path);
   for (frame_style_index = 0; frame_style_index < 4; frame_style_index = frame_style_index + 1)
@@ -136,7 +136,7 @@ int ShowLairBackdropTransition(char *pcx_path)
   src_y = ScaleUiCoordinate(0x30);
   copy_w = ScaleUiCoordinate(0x200);
   copy_h = ScaleUiCoordinate(0x118);
-  LoadPcxResource(1, 0, global_screen_height + -0x118, pcx_path, (void *)0x0);
+  LoadAdventurePicture(1, 0, global_screen_height + -0x118, pcx_path, (void *)0x0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x118, 0x200, 0x118, g_page1_window_bounds, src_x,
                           src_y, copy_w, copy_h);
   DrawVisitScreenOverlays(g_page1_window_bounds);
@@ -404,7 +404,7 @@ void show_card_image_dialog(unsigned int card_index, int text_color, char *butto
     DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinateFrom320(0xdc) / 2, ScaleUiCoordinateFrom320(0x34) / 2,
                               ScaleUiCoordinateFrom320(0xc5) / 2, ScaleUiCoordinateFrom320(0x10f) / 2, button_sprites[0]);
     DrawAdventureCardSized(card_index, 0x7a, 0x29, 0x4b, 0x70, 1, "");
-    FreeSpriteBlob(button_sprites[0]);
+    FreeAdventureSprites(button_sprites[0]);
     if (0)
     {
 
@@ -1634,19 +1634,19 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
   preduel_background_paths[3] = "prdrd.pic";
   preduel_background_paths[4] = "prdwt.pic";
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
-  LoadPcxResource(1, 0, 0, preduel_background_paths[monster_color - 1],
+  LoadAdventurePicture(1, 0, 0, preduel_background_paths[monster_color - 1],
                   (g_graphics_bpp == 8) ? &g_palette_data_words : (RpBitsPalettePacket *)1);
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   FadeInPaletteFromGray(0, g_default_palette_fade_steps);
   ApplyCardArtPaletteToDc(global_main_hdc);
-  LoadPcxIntoPage(1, "prdfrma.pic");
+  LoadAdventurePage(1, "prdfrma.pic");
   BeginSpriteEncodeSession();
-  preduel_card_frame_left = EncodeSpriteFromPage(1, 1, 1, 0x68, 0x2c);
-  preduel_card_frame_right = EncodeSpriteFromPage(1, 1, 0x2e, 0x67, 0x31);
-  preduel_bottom_right_sprite = EncodeSpriteFromPage(1, 1, 0x60, 0x66, 0x2c);
-  preduel_bottom_left_sprite = EncodeSpriteFromPage(1, 1, 0x8d, 0x79, 0x2c);
-  duel_pool_panel_sprite = EncodeSpriteFromPage(1, 1, 0xba, 0x91, 0x72);
+  preduel_card_frame_left = EncodeAdventureSprite(1, 1, 1, 0x68, 0x2c);
+  preduel_card_frame_right = EncodeAdventureSprite(1, 1, 0x2e, 0x67, 0x31);
+  preduel_bottom_right_sprite = EncodeAdventureSprite(1, 1, 0x60, 0x66, 0x2c);
+  preduel_bottom_left_sprite = EncodeAdventureSprite(1, 1, 0x8d, 0x79, 0x2c);
+  duel_pool_panel_sprite = EncodeAdventureSprite(1, 1, 0xba, 0x91, 0x72);
   DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinate(0x14), ScaleUiCoordinate(0x173),
                             ScaleUiCoordinate((int)preduel_card_frame_left->width),
                             ScaleUiCoordinate((int)preduel_card_frame_left->height),
@@ -1699,14 +1699,14 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
   BuildQuestStatusMessage();
   DrawTextAt(g_page0_window_bounds, 0xd2, 0x21f, 0x199, "%s", g_ui_message_buffer);
   FinalizeSpriteEncodeSession();
-  FreeSpriteBlob(preduel_card_frame_left);
+  FreeAdventureSprites(preduel_card_frame_left);
   DrawCreaturePortrait(creature_type, ScaleUiCoordinate(0x140), ScaleUiCoordinate(10), 0, 0);
-  LoadPcxIntoPage(1, "prdfrmb.pic");
+  LoadAdventurePage(1, "prdfrmb.pic");
   g_page1_window_bounds->font_slot = 4;
   g_page0_window_bounds->font_slot = 4;
   BeginSpriteEncodeSession();
-  creature_name_plaque_sprite = EncodeSpriteFromPage(1, 1, 0x17e, 0x98, 0x23);
-  mage_name_plaque_sprite = EncodeSpriteFromPage(1, 1, 0x1a2, 0x80, 0x23);
+  creature_name_plaque_sprite = EncodeAdventureSprite(1, 1, 0x17e, 0x98, 0x23);
+  mage_name_plaque_sprite = EncodeAdventureSprite(1, 1, 0x1a2, 0x80, 0x23);
   FinalizeSpriteEncodeSession();
   DrawAdventureSprite(g_page0_window_bounds, ScaleUiCoordinate(0x220 - (int)creature_name_plaque_sprite->width / 2),
                             ScaleUiCoordinate(5), ScaleUiCoordinate((int)creature_name_plaque_sprite->width),
@@ -1721,7 +1721,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
                                     ScaleUiCoordinate((int)mage_name_plaque_sprite->height / 2 + 5),
                                     gs_encounter_preduel_0077f0d0[1]);
   g_page0_window_bounds->font_slot = 1;
-  FreeSpriteBlob(creature_name_plaque_sprite);
+  FreeAdventureSprites(creature_name_plaque_sprite);
   sprintf(g_ui_message_buffer, gs_encounter_preduel_0077f0d0[2], GetCreatureName(creature_type));
   adventure_card_art_begin(&art_scene);
   if ((g_duel_ai_mode_state == 0) && (g_shandalar_monster_definitions[creature_type].encounter_type != '\v'))
@@ -2077,7 +2077,7 @@ int RunWorldLairMonsterEncounter(int slot_index, int monster_color)
         PlayDuelMusic(2);
         strcpy(g_ui_message_buffer, gs_encounter_preduel_0077f0d0[0x28]);
         adventure_card_art_end(&art_scene);
-        LoadPcxIntoPage(1, "losedul2.pic");
+        LoadAdventurePage(1, "losedul2.pic");
         ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                                 global_screen_height);
         adventure_card_art_begin(&art_scene);
@@ -2345,7 +2345,7 @@ LAB_4F4BB2:
       if (hint_dungeon_index != -1)
       {
         text_y = 0xcb;
-        LoadPcxIntoPage(1, "endplak.pic");
+        LoadAdventurePage(1, "endplak.pic");
         ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x128, 0x36, g_page0_window_bounds,
                                 ScaleUiCoordinate(0x34), ScaleUiCoordinate(0x195),
                                 ScaleUiCoordinate(0x128), ScaleUiCoordinate(0x36));
@@ -2464,7 +2464,7 @@ LAB_4F4BB2:
         scratch_values[4] = 3;
         scratch_values[5] = 0;
         g_amulet_inventory[monster_color - 1] += 1;
-        LoadPcxIntoPage(1, "winbak02.pic");
+        LoadAdventurePage(1, "winbak02.pic");
         ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                                 global_screen_height);
         ClearInputAndWaitForMouseRelease();
@@ -2494,7 +2494,7 @@ LAB_4F4BB2:
       {
         adventure_card_art_begin(&art_scene);
         PlaySoundEffectOnChannel("x:sound\\treasure.wav", 0xf, 100, 100, 0);
-        LoadPcxIntoPage(1, "winbak02.pic");
+        LoadAdventurePage(1, "winbak02.pic");
         ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                                 global_screen_height);
         DrawCreaturePortrait(creature_type, ScaleUiCoordinate(reward_text_x), ScaleUiCoordinate(0x23), 1, 0);
@@ -2690,7 +2690,7 @@ LAB_4F4BB2:
   if (duel_result == 0)
   {
     PlayDuelMusic(2);
-    LoadPcxIntoPage(1, "losedul2.pic");
+    LoadAdventurePage(1, "losedul2.pic");
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
     AddJournalEntry(JOURNAL_ENTRY_CREATURE_DUEL, creature_type);
@@ -2712,7 +2712,7 @@ LAB_4F4BB2:
   }
   if (duel_result == -1)
   {
-    LoadPcxIntoPage(1, "losedul2.pic");
+    LoadAdventurePage(1, "losedul2.pic");
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
     DrawCreaturePortrait(creature_type, global_screen_width / 4, ScaleUiCoordinate(0x3c), 1, 0);

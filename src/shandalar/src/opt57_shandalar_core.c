@@ -386,7 +386,7 @@ void DrawUiScaledTextWithShadowCenterY(FacemakerWindowBounds *window, int color_
 // FUNCTION: SHANDALAR 0x0057c7e0
 void LoadPcxIntoPageOpaque(int page_number, char *path)
 {
-  LoadPcxResource(page_number, 0, 0, path, (RpBitsPalettePacket *)1);
+  LoadAdventurePicture(page_number, 0, 0, path, (RpBitsPalettePacket *)1);
 }
 
 // FUNCTION: SHANDALAR 0x0057dd30

@@ -12,7 +12,7 @@
 
 #include "defs.h"
 #include "shandalar.h"
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
 #include "shandalar_internal.h"
 #include "shandalar/save/save.h"
 #include <stdlib.h>
@@ -87,12 +87,12 @@ static void BuildOpeningButtons(SDL_Surface **buttons, char *background)
   RpBitsPalettePacket colors;
   uint32_t palette[256];
   ReadSpriteEntryPointers(sprites, "BuyButtons.spr");
-  LoadPcxResource(-1, 0, 0, "buycards.pic", &colors);
+  LoadAdventurePicture(-1, 0, 0, "buycards.pic", &colors);
   adventure_rgb_palette(colors.entry_data, palette);
   for (int i = 0; i < 3; ++i)
     buttons[i] = adventure_button_sprite(sprites[i == 0 ? 3 : 4], palette);
-  LoadPcxResource(-1, 0, 0, background, &colors);
-  FreeSpriteBlob(sprites[0]);
+  LoadAdventurePicture(-1, 0, 0, background, &colors);
+  FreeAdventureSprites(sprites[0]);
 }
 
 static void GetNameEntryDoneButtonRect(int *out_x, int *out_y, int *out_w, int *out_h)
@@ -513,7 +513,7 @@ loop:
   if (shandalar_mod_contains("menubak.pic"))
     ShandalarLoadPcxIntoPageNoPalette("advfac64.pic");
   // Apply the embedded palette once, before the first frame is presented.
-  LoadPcxResource(1, 0, 0, "menubak.pic", (RpBitsPalettePacket *)1);
+  LoadAdventurePicture(1, 0, 0, "menubak.pic", (RpBitsPalettePacket *)1);
 
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 640, 480, g_page2_window_bounds,
                      0, 0, global_screen_width, global_screen_height);
@@ -588,7 +588,7 @@ loop:
   ResetMenuContext(menu_context);
   adventure_menu_clear();
   memset(g_opening_menu_icon_state_sprites, 0, sizeof(g_opening_menu_icon_state_sprites));
-  FreeSpriteBlob(sprite_blob);
+  FreeAdventureSprites(sprite_blob);
   g_page0_window_bounds->font_slot = 1;
 
   if (g_menu_selection_value == 6)
@@ -674,7 +674,7 @@ static int CacheChoiceSheets(char *normal, char *highlight, const AdvMenuRect *r
   BeginOpeningScreen();
   for (int sheet = 0; sheet < 2; ++sheet)
   {
-    LoadPcxIntoPage(1, sheet ? highlight : normal);
+    LoadAdventurePage(1, sheet ? highlight : normal);
     for (int i = 0; i < count; ++i)
     {
       SDL_Rect src = first;
@@ -798,15 +798,15 @@ int RunDifficultyMenu(void)
   if (!ready)
   {
     adventure_menu_clear();
-    LoadPcxIntoPage(1, "menu2.pic");
+    LoadAdventurePage(1, "menu2.pic");
     ScaleAdventureRect(g_page1_window_bounds, 0x1b1, 0x43, 0xa4, 0x19d, g_page1_window_bounds, 200, 0, ScaleUiCoordinate(0xa4),
                             ScaleUiCoordinate(0x19d));
 
-    LoadPcxIntoPage(1, "menu2-norm.pic");
+    LoadAdventurePage(1, "menu2-norm.pic");
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0xa4, 0x19d, g_page1_window_bounds, ScaleUiCoordinate(0x1b1),
                             ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
 
-    LoadPcxIntoPage(2, "menu2-hi.pic");
+    LoadAdventurePage(2, "menu2-hi.pic");
     ScaleAdventureRect(g_page2_window_bounds, 0, 0, 0xa4, 0x19d, g_page2_window_bounds, ScaleUiCoordinate(0x1b1),
                             ScaleUiCoordinate(0x43), ScaleUiCoordinate(0xa4), ScaleUiCoordinate(0x19d));
   }
@@ -988,16 +988,16 @@ int RunColorMenu(void)
   {
     adventure_menu_clear();
     BeginSpriteEncodeSession();
-    LoadPcxIntoPage(1, "menu3-but1.pic");
+    LoadAdventurePage(1, "menu3-but1.pic");
     for (color_index = 0; color_index < 5; color_index = color_index + 1)
     {
-      g_color_menu_normal_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
+      g_color_menu_normal_swatch_sprites[color_index] = EncodeAdventureSprite(1, 0, color_index * 0x4b, 0x46, 0x4b);
     }
 
-    LoadPcxIntoPage(1, "menu3but.pic");
+    LoadAdventurePage(1, "menu3but.pic");
     for (color_index = 0; color_index < 5; color_index = color_index + 1)
     {
-      g_color_menu_pressed_swatch_sprites[color_index] = EncodeSpriteFromPage(1, 0, color_index * 0x4b, 0x46, 0x4b);
+      g_color_menu_pressed_swatch_sprites[color_index] = EncodeAdventureSprite(1, 0, color_index * 0x4b, 0x46, 0x4b);
     }
     FinalizeSpriteEncodeSession();
   }
@@ -1021,7 +1021,7 @@ int RunColorMenu(void)
   ResetMenuContext(menu_context);
   adventure_menu_clear();
   if (!ready)
-    FreeSpriteBlob(g_color_menu_normal_swatch_sprites[0]);
+    FreeAdventureSprites(g_color_menu_normal_swatch_sprites[0]);
   PushGraphicsClipRect((AdvMenuRect *)restore_rect_buffer, g_page2_window_bounds, restore_rect.x, restore_rect.y, restore_rect.width, restore_rect.height);
 
   if (g_menu_selection_value == 0)
@@ -1173,14 +1173,14 @@ void BuildFacemakerPortraitSprites(FacemakerWindowBounds *page)
 {
   if (g_face_preview_sprite_group[0] != 0)
   {
-    FreeSpriteBlob((void *)g_face_preview_sprite_group[0]);
+    FreeAdventureSprites((void *)g_face_preview_sprite_group[0]);
   }
   ApplyPortraitPaletteMap(page, 0, 0, 0x89, 0xa9, "pedstls.pic", "advfac64.pic");
   ShandalarLoadPcxIntoPageNoPalette("advfac64.pic");
   BeginSpriteEncodeSession();
-  g_face_preview_sprite_group[0] = EncodeSpriteFromPage(page->page_number, 0, 0, 0x89, 0xa9);
+  g_face_preview_sprite_group[0] = EncodeAdventureSprite(page->page_number, 0, 0, 0x89, 0xa9);
   ApplyPortraitTintMap(page, 0, 0, 0x89, 0xa9, 0, 1);
-  g_face_preview_sprite_selected = EncodeSpriteFromPage(page->page_number, 0, 0, 0x89, 0xa9);
+  g_face_preview_sprite_selected = EncodeAdventureSprite(page->page_number, 0, 0, 0x89, 0xa9);
   FinalizeSpriteEncodeSession();
 }
 
@@ -1193,8 +1193,8 @@ int ApplyPortraitPaletteMap(FacemakerWindowBounds *page, int x, int y, unsigned 
   if (!last_source || strcmp(last_source, source_path) || strcmp(last_target, target_path))
   {
     RpBitsPalettePacket source, target;
-    LoadPcxResource(-1, 0, 0, source_path, &source);
-    LoadPcxResource(-1, 0, 0, target_path, &target);
+    LoadAdventurePicture(-1, 0, 0, source_path, &source);
+    LoadAdventurePicture(-1, 0, 0, target_path, &target);
     for (int i = 0; i < 256; ++i)
     {
       const uint8_t *rgb = source.entry_data + 3 * i;
@@ -1222,6 +1222,7 @@ int ApplyPortraitTintMap(FacemakerWindowBounds *page, int x, int y, int width, i
       remap[i] = (uint8_t)Palette_FindNearestEntryIndex(red, green, blue, palette);
     }
   }
+  adventure_layer_tint(g_graphics_pages[page->page_number], (SDL_Rect){x, y, width, height}, tint);
   adventure_page_remap(g_graphics_pages[page->page_number], (SDL_Rect){x, y, width, height}, remap);
   return 0;
 }
@@ -1619,23 +1620,23 @@ int RunLoadSaveMenu(int save_mode)
 
   LoadPcxIntoPageOpaque(1, "menopt.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
-  LoadPcxIntoPage(1, "optbox.pic");
+  LoadAdventurePage(1, "optbox.pic");
   BeginSpriteEncodeSession();
-  g_loadsave_frame_sprites[0] = EncodeSpriteFromPage(1, 1, 1, 0x40, 0x19);
-  g_loadsave_frame_sprites[1] = EncodeSpriteFromPage(1, 0x42, 1, 0xe, 0xe);
-  g_loadsave_frame_sprites[2] = EncodeSpriteFromPage(1, 0x83, 1, 0xe, 0xe);
-  g_loadsave_frame_sprites[3] = EncodeSpriteFromPage(1, 1, 0x1d, 0xe, 0xe);
-  g_loadsave_frame_sprites[4] = EncodeSpriteFromPage(1, 0x42, 0x1d, 0xe, 0xe);
-  g_loadsave_frame_sprites[5] = EncodeSpriteFromPage(1, 0x83, 0x1d, 8, 0xb);
-  g_loadsave_frame_sprites[6] = EncodeSpriteFromPage(1, 1, 0x39, 0xb, 8);
-  g_loadsave_frame_sprites[7] = EncodeSpriteFromPage(1, 0x42, 0x39, 8, 0xb);
-  g_loadsave_frame_sprites[8] = EncodeSpriteFromPage(1, 0x83, 0x39, 0xb, 8);
+  g_loadsave_frame_sprites[0] = EncodeAdventureSprite(1, 1, 1, 0x40, 0x19);
+  g_loadsave_frame_sprites[1] = EncodeAdventureSprite(1, 0x42, 1, 0xe, 0xe);
+  g_loadsave_frame_sprites[2] = EncodeAdventureSprite(1, 0x83, 1, 0xe, 0xe);
+  g_loadsave_frame_sprites[3] = EncodeAdventureSprite(1, 1, 0x1d, 0xe, 0xe);
+  g_loadsave_frame_sprites[4] = EncodeAdventureSprite(1, 0x42, 0x1d, 0xe, 0xe);
+  g_loadsave_frame_sprites[5] = EncodeAdventureSprite(1, 0x83, 0x1d, 8, 0xb);
+  g_loadsave_frame_sprites[6] = EncodeAdventureSprite(1, 1, 0x39, 0xb, 8);
+  g_loadsave_frame_sprites[7] = EncodeAdventureSprite(1, 0x42, 0x39, 8, 0xb);
+  g_loadsave_frame_sprites[8] = EncodeAdventureSprite(1, 0x83, 0x39, 0xb, 8);
   for (row = 0; row < 2; row = row + 1)
   {
     for (slot_index = 0; slot_index < 3; slot_index = slot_index + 1)
     {
       g_loadsave_slot_button_state_sprites[row][slot_index] =
-          EncodeSpriteFromPage(1, slot_index * 0x41 + 1, row * 0x1c + 0x55, 0x1e, 0x1b);
+          EncodeAdventureSprite(1, slot_index * 0x41 + 1, row * 0x1c + 0x55, 0x1e, 0x1b);
     }
   }
   FinalizeSpriteEncodeSession();
@@ -1860,7 +1861,7 @@ restart_menu_loop:
   }
 
   adventure_menu_clear();
-  FreeSpriteBlob(g_loadsave_frame_sprites[0]);
+  FreeAdventureSprites(g_loadsave_frame_sprites[0]);
   FreeOpeningButtons(g_loadsave_cancel_button_sprites);
   return g_loadsave_menu_selection == 0xe ? -1 : g_loadsave_menu_selection;
 }

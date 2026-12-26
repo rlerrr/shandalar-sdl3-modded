@@ -577,7 +577,7 @@ opening_menu:
 
     g_deck_color_bitmap = 1 << ((unsigned char)g_selected_wizard_color & 0xff);
     LoadPcxIntoPageNoPalette("advfac64.pic");
-    LoadPcxIntoPage(1, (char *)PTR_s_advinter800_pic_00589de8);
+    LoadAdventurePage(1, (char *)PTR_s_advinter800_pic_00589de8);
     BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
     g_skip_new_game_state_initialization = 0;
     if (initialized_world == 0)

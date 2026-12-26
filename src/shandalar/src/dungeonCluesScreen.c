@@ -165,7 +165,7 @@ EncodedImage *__cdecl EncodeMergedDungeonIconSprite(FacemakerWindowBounds *unuse
               ? ((int)sprite_b->first_row + (int)sprite_b->row_count)
               : ((int)sprite_a->first_row + (int)sprite_a->row_count);
 
-  result = EncodeSpriteFromPage(g_page2_window_bounds->page_number, min_x_a, min_y + 0x80,
+  result = EncodeAdventureSprite(g_page2_window_bounds->page_number, min_x_a, min_y + 0x80,
                                 (max_x_a - min_x_a) + 1, (max_y - min_y) + 1);
   return_value = result;
   return result;
@@ -610,10 +610,10 @@ void ShowDungeonCluesScreen(int unused)
     g_dungeon_clues_list_strings_loaded = 1;
   }
 
-  LoadPcxIntoPage(1, "dun_bar.pic");
+  LoadAdventurePage(1, "dun_bar.pic");
 
   BeginSpriteEncodeSession();
-  g_dungeon_clues_scrollbar_sprite = EncodeSpriteFromPage(1, 2, 1, 0xd, 0x70);
+  g_dungeon_clues_scrollbar_sprite = EncodeAdventureSprite(1, 2, 1, 0xd, 0x70);
 
   g_page1_window_bounds->font_slot = 7;
   for (i = 0; i < 3; i++)
@@ -621,14 +621,14 @@ void ShowDungeonCluesScreen(int unused)
     SetFontStyleSize(7, (unsigned int)(10 + (((unsigned int)(i - 2) < 1) ? -1 : 0)));
     DrawFormattedTextShadowedCentered(g_page1_window_bounds, title_color_by_state[i], i * 0x3c + 0x2e, 0xd, "%s",
                                       g_dungeon_clues_list_strings[1]);
-    g_dungeon_clues_list_done_label_sprites[i] = EncodeSpriteFromPage(1, i * 0x3c + 0x10, 1, 0x3b, 0x1a);
+    g_dungeon_clues_list_done_label_sprites[i] = EncodeAdventureSprite(1, i * 0x3c + 0x10, 1, 0x3b, 0x1a);
   }
 
   for (draw_index = 0; draw_index < 2; draw_index++)
   {
     for (i = 0; i < 4; i++)
     {
-      g_dungeon_clues_list_button_sprites[draw_index][i] = EncodeSpriteFromPage(1, i * 0x20 + draw_index * 0x80 + 0x10, 0x1c, 0x1f, 0x24);
+      g_dungeon_clues_list_button_sprites[draw_index][i] = EncodeAdventureSprite(1, i * 0x20 + draw_index * 0x80 + 0x10, 0x1c, 0x1f, 0x24);
     }
   }
 
@@ -645,7 +645,7 @@ void ShowDungeonCluesScreen(int unused)
     }
   }
 
-  LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
@@ -704,7 +704,7 @@ void ShowDungeonCluesScreen(int unused)
 redraw_background:
   if (redraw_background == 0)
   {
-    LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
+    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
     ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0,
                             global_screen_width, global_screen_height);
 
@@ -750,7 +750,7 @@ redraw_list:
 
   RenderCurrentMenuContextControls();
 
-  LoadPcxResource(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "dung_bd.pic", (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
@@ -937,10 +937,10 @@ redraw_list:
 
   ClearInputAndWaitForMouseRelease();
   EndMenuContext();
-  FreeSpriteBlob(g_dungeon_clues_scrollbar_sprite);
+  FreeAdventureSprites(g_dungeon_clues_scrollbar_sprite);
   if ((entry_count != 0) && (icon_blobs[0] != (EncodedImage *)0))
   {
-    FreeSpriteBlob(icon_blobs[0]);
+    FreeAdventureSprites(icon_blobs[0]);
   }
 }
 
@@ -981,7 +981,7 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
 
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
   LoadPcxIntoPageNoPalette("advfac64.pic");
-  LoadPcxIntoPage(1, "cluebutn.pic");
+  LoadAdventurePage(1, "cluebutn.pic");
 
   BeginSpriteEncodeSession();
   g_page1_window_bounds->font_slot = 7;
@@ -989,8 +989,8 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
   {
     SetFontStyleSize(7, (i == 2) ? 12 : 14);
     DrawFormattedTextShadowedCentered(g_page1_window_bounds, title_colors[i], i * 0x5a + 0x2e, 0xf, "%s", g_dungeon_clue_detail_strings[1]);
-    g_dungeon_clue_detail_done_button_sprites[i] = EncodeSpriteFromPage(1, i * 0x5a + 1, 1, 0x59, 0x23);
-    g_dungeon_clue_detail_button_icon_sprites[i] = EncodeSpriteFromPage(1, i * 0x15 + 1, 0x25, 0x14, 0x24);
+    g_dungeon_clue_detail_done_button_sprites[i] = EncodeAdventureSprite(1, i * 0x5a + 1, 1, 0x59, 0x23);
+    g_dungeon_clue_detail_button_icon_sprites[i] = EncodeAdventureSprite(1, i * 0x15 + 1, 0x25, 0x14, 0x24);
   }
 
   if (g_dungeon_clue_detail_controls[0].x == g_dungeon_clue_detail_controls[0].base_x)
@@ -1006,7 +1006,7 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
   AddMenuControlsToContext(g_dungeon_clue_detail_controls, 1, menu_context);
   FinalizeSpriteEncodeSession();
 
-  LoadPcxResource(1, 0, global_screen_height - 0x1e0, "clueback.pic", (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "clueback.pic", (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
@@ -1194,5 +1194,5 @@ void ShowDungeonClueDetailScreen(int dungeon_index)
 
   DestroyCachedCardArt();
   EndMenuContext();
-  FreeSpriteBlob(g_dungeon_clue_detail_done_button_sprites[0]);
+  FreeAdventureSprites(g_dungeon_clue_detail_done_button_sprites[0]);
 }

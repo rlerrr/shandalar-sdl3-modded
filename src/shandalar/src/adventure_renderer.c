@@ -1,6 +1,6 @@
 #include <SDL3/SDL.h>
 #include <stddef.h>
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
 #include "drawcardlib/src/pic.h"
 
 static SDL_Renderer *renderer;
@@ -49,6 +49,7 @@ void adventure_menu_clear(void)
 
 void adventure_renderer_set(SDL_Renderer *next)
 {
+  adventure_layers_reset();
   adventure_world_reset();
   adventure_canvas_reset();
   adventure_menu_clear();
@@ -222,7 +223,10 @@ int adventure_world_copy(const DIBSurface *src, SDL_Rect area, const DIBSurface 
   if (!from || !to)
     return 0;
   SDL_SetSurfaceClipRect(to, NULL);
-  return SDL_BlitSurface(from, &area, to, &at);
+  if (!SDL_BlitSurface(from, &area, to, &at))
+    return 0;
+  adventure_layer_copy(src, area, dst, at);
+  return 1;
 }
 
 // Cache scaled dungeon tiles as well as native-size world and dialog sprites.
@@ -326,11 +330,18 @@ int adventure_page_remap(const DIBSurface *page, SDL_Rect area, const uint8_t ta
   SDL_Rect clipped;
   if (!SDL_GetRectIntersection(&bounds, &area, &clipped))
     return 1;
+  SDL_Surface *layer = adventure_layer(page);
   for (int y = clipped.y; y < clipped.y + clipped.h; ++y)
   {
     uint8_t *row = (uint8_t *)surface->pixels + y * surface->pitch + clipped.x;
+    uint32_t *art = layer ? (uint32_t *)((uint8_t *)layer->pixels + y * layer->pitch) + clipped.x : NULL;
     for (int x = 0; x < clipped.w; ++x)
-      row[x] = table[row[x]];
+      if (row[x] != ART_INDEX || !art || !(art[x] >> 24))
+      {
+        if (art)
+          art[x] = 0;
+        row[x] = table[row[x]];
+      }
   }
   return 1;
 }
@@ -341,7 +352,30 @@ int adventure_page_fill(const DIBSurface *page, SDL_Rect area, unsigned color)
   if (!dst || color > 255)
     return 0;
   SDL_SetSurfaceClipRect(dst, NULL);
+  adventure_layer_clear(page, area);
   return SDL_FillSurfaceRect(dst, &area, color);
+}
+
+// An indexed sprite can use all 256 colors, including the artwork marker.
+// Remove covered artwork, preserving the original layer through keyed holes.
+static void mask_sprite(const DIBSurface *page, SDL_Surface *image, SDL_Rect area, SDL_Rect clip)
+{
+  SDL_Surface *layer = adventure_layer(page);
+  if (!layer)
+    return;
+  SDL_Rect bounds = {0, 0, page->width, page->height}, visible, rect;
+  Uint32 key;
+  if (!SDL_GetRectIntersection(&area, &clip, &visible) ||
+      !SDL_GetRectIntersection(&visible, &bounds, &rect) || !SDL_GetSurfaceColorKey(image, &key))
+    return;
+  for (int y = rect.y; y < rect.y + rect.h; ++y)
+  {
+    uint32_t *pixels = (uint32_t *)((uint8_t *)layer->pixels + y * layer->pitch);
+    const uint8_t *row = (uint8_t *)image->pixels + ((y - area.y) % image->h) * image->pitch;
+    for (int x = rect.x; x < rect.x + rect.w; ++x)
+      if (row[(x - area.x) % image->w] != key)
+        pixels[x] = 0;
+  }
 }
 
 int adventure_page_tile(const DIBSurface *page, SDL_Rect area, const EncodedImage *sprite)
@@ -351,7 +385,10 @@ int adventure_page_tile(const DIBSurface *page, SDL_Rect area, const EncodedImag
     return 0;
   SDL_Surface *tile = indexed_sprite(sprite, 1, sprite->width, sprite->height);
   SDL_SetSurfaceClipRect(dst, NULL);
-  return tile && SDL_BlitSurfaceTiled(tile, NULL, dst, &area);
+  if (!tile || !SDL_BlitSurfaceTiled(tile, NULL, dst, &area))
+    return 0;
+  mask_sprite(page, tile, area, area);
+  return 1;
 }
 
 int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, const EncodedImage *sprite)
@@ -368,7 +405,10 @@ int adventure_world_sprite(const DIBSurface *page, SDL_Rect clip, int x, int y, 
   // The old clipped path skips zero even in raw runs.
   int opaque = SDL_RectsEqual(&visible, &at);
   SDL_Surface *image = indexed_sprite(sprite, opaque, at.w, at.h);
-  return image && (!SDL_SetSurfaceClipRect(dst, &clip) || SDL_BlitSurface(image, NULL, dst, &at));
+  if (!image || (SDL_SetSurfaceClipRect(dst, &clip) && !SDL_BlitSurface(image, NULL, dst, &at)))
+    return 0;
+  mask_sprite(page, image, at, clip);
+  return 1;
 }
 
 int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
@@ -380,7 +420,10 @@ int adventure_page_sprite_scaled(const DIBSurface *page, SDL_Rect clip,
   if (!SDL_SetSurfaceClipRect(dst, &clip))
     return 1;
   SDL_Surface *image = indexed_sprite(sprite, 0, target.w, target.h);
-  return image && SDL_BlitSurface(image, NULL, dst, &target);
+  if (!image || !SDL_BlitSurface(image, NULL, dst, &target))
+    return 0;
+  mask_sprite(page, image, target, clip);
+  return 1;
 }
 
 void adventure_menu_load(EncodedImage *const sprites[4],
@@ -449,13 +492,18 @@ SDL_Surface *adventure_page_region(const DIBSurface *page, SDL_Rect src,
   SDL_Surface *surface = SDL_CreateSurface(src.w, src.h, SDL_PIXELFORMAT_ARGB8888);
   if (!surface)
     return NULL;
+  SDL_Surface *layer = adventure_layer(page);
   const int stride = page->width + page->rowPadding;
   for (int i = 0; i < src.h; ++i)
   {
     const uint8_t *line = (const uint8_t *)page->pBits + (src.y + i) * stride + src.x;
     uint32_t *pixels = (uint32_t *)((uint8_t *)surface->pixels + i * surface->pitch);
+    const uint32_t *art = layer ? (uint32_t *)((uint8_t *)layer->pixels + (src.y + i) * layer->pitch) + src.x : NULL;
     for (int j = 0; j < src.w; ++j)
-      pixels[j] = transparent && !line[j] ? 0 : palette[line[j]];
+      if (line[j] == ART_INDEX && art && (art[j] >> 24))
+        pixels[j] = art[j];
+      else
+        pixels[j] = transparent && !line[j] ? 0 : palette[line[j]];
   }
   return surface;
 }

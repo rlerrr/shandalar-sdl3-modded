@@ -265,7 +265,7 @@ int RunCastleDungeonBoard(int dungeon_index)
   LoadLoopingSound("x:sound\\dambloop.wav", 100);
   PlayLoopingSoundWithPan(100, 0x50, 0);
   set_sound_loop(100, 1);
-  LoadPcxIntoPage(2, "CaveBkgd.pic");
+  LoadAdventurePage(2, "CaveBkgd.pic");
   ReadSpriteEntryPointers(button_sprite_entries, "dungbutt.spr");
   g_dungeon_runtime_state.button_sprite_blob = button_sprite_entries[0];
   g_dungeon_runtime_state.button_sprite_aux0 = button_sprite_entries[1];
@@ -644,8 +644,8 @@ int RunCastleDungeonBoard(int dungeon_index)
                 scratch_504 = RunDungeonMonsterDuel(dungeon_index, 4, 1);
                 if (scratch_504 == 1)
                 {
-                  FreeSpriteBlob(g_dungeon_runtime_state.button_sprite_blob);
-                  FreeSpriteBlob(g_dungeon_sprite_blob);
+                  FreeAdventureSprites(g_dungeon_runtime_state.button_sprite_blob);
+                  FreeAdventureSprites(g_dungeon_sprite_blob);
                   HandleDefeatedWizardCastle(dungeon_index);
                 }
                 if (scratch_504 != -1)
@@ -720,8 +720,8 @@ int RunCastleDungeonBoard(int dungeon_index)
   g_next_duel_life_delta = 0;
   g_next_duel_card_id = -1;
   g_dungeon_life_reward_delta = 0;
-  FreeSpriteBlob(g_dungeon_runtime_state.button_sprite_blob);
-  FreeSpriteBlob(g_dungeon_sprite_blob);
+  FreeAdventureSprites(g_dungeon_runtime_state.button_sprite_blob);
+  FreeAdventureSprites(g_dungeon_sprite_blob);
   RefreshAdventureInterfaceLayout();
   FreeDungeonScratchPage();
   sound_stop(100);
@@ -900,7 +900,7 @@ int RunDungeonMonsterDuel(int dungeon_index, int monster_slot, int final_battle)
         continue;
       }
       strcpy(g_ui_message_buffer, gs_dungeon_0077f000[0x13]);
-      LoadPcxIntoPage(1, "losedul2.pic");
+      LoadAdventurePage(1, "losedul2.pic");
       ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                               global_screen_height);
       adventure_card_art_begin(&art_scene);
@@ -953,7 +953,7 @@ undefined4 HandleDefeatedWizardCastle(int castle_index)
   AddJournalEntry(JOURNAL_ENTRY_CREATURE_DUEL, (g_castle_defeat_music_ids[castle_index] + 1) * 7 | 0x80);
   ShowStatsWindow(1, (int)(char)g_castle_dungeon_slots[castle_index].color);
   LoadPcxIntoPageNoPalette("advfac64.pic");
-  LoadPcxIntoPage(1, "tradscrn.pic");
+  LoadAdventurePage(1, "tradscrn.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
   PlayCastleMusic(castle_index + 1);
@@ -1789,7 +1789,7 @@ void InitDungeonScratchPage(void)
 // FUNCTION: SHANDALAR 0x004ed98c
 undefined4 TransitionPcxToScreenRandomTiles(char *path, int x_scale, int y_scale)
 {
-  LoadPcxResource(1, 0, global_screen_height + -0x1e0, path, (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height + -0x1e0, path, (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height + -0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0,
                           0, global_screen_width, global_screen_height);
   RevealAdventureRect(0, 0, global_screen_width, global_screen_height, 0, 0, x_scale, y_scale);

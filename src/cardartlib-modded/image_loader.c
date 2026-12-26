@@ -1,5 +1,5 @@
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
+#include "picture.h"
 #include "platform/legacy_io.h"
 #include "platform/file_io.h"
 #include <string.h>
@@ -120,18 +120,12 @@ HANDLE LoadImage(const char *path, HPALETTE palette, int unused_width,
     }
     return NULL;
   }
-  loaded = IMG_Load_IO(io, true);
+  int replacement = picture_has_image_header(io);
+  loaded = picture_decode_image(io);
   if (loaded)
     goto convert_surface;
-
-  /* SDL_image's configured formats do not include BMP in every build.  SDL
-     itself supplies that decoder, including for BMPs named .pic. */
-  io = shandalar_open_file_io(path, "rb");
-  if (io) {
-    loaded = SDL_LoadBMP_IO(io, true);
-    if (loaded)
-      goto convert_surface;
-  }
+  if (replacement)
+    return NULL;
 
   {
     const char *extension = strrchr(path, '.');

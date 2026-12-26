@@ -14,7 +14,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
 #include "magic/src/global_duel_ui_ids.h"
 #include "magic/src/global_state.h"
 #include "magic/src/global_strings.h"
@@ -332,7 +332,7 @@ static void TileDialogPiece(FacemakerWindowBounds *dst, int x, int y, int column
   if (!piece || columns <= 0 || rows <= 0)
     return;
   SDL_Rect area = {x, y, columns * 16, rows * 16};
-  if (piece->width == 16 && piece->height == 16 &&
+  if (piece->width == 16 && piece->height == 16 && !adventure_sprite_image(piece) &&
       adventure_page_tile(g_graphics_pages[dst->page_number], area, piece))
     return;
   for (int row = 0; row < rows; ++row)
@@ -833,6 +833,14 @@ void ScaleAdventureRect(FacemakerWindowBounds *src, int sx, int sy, int sw, int 
   StretchBlitGraphicsRect(src, sx, sy, sw, sh, dst, x, y, width, height);
 }
 
+static int DrawPageArtwork(DIBSurface *page, SDL_Rect clip, SDL_Rect target, EncodedImage *sprite)
+{
+  SDL_Surface *image = adventure_sprite_image(sprite);
+  uint32_t palette[256];
+  return page && image && shandalar_dc_copy_palette_argb(global_main_hdc, palette) &&
+         adventure_layer_draw(page, clip, target, image, palette);
+}
+
 void DrawAdventureSpriteUnscaled(FacemakerWindowBounds *dst, int x, int y, EncodedImage *sprite)
 {
   if (!sprite)
@@ -848,7 +856,11 @@ void DrawAdventureSpriteUnscaled(FacemakerWindowBounds *dst, int x, int y, Encod
     DrawAdventureSprite(&screen, x, y, sprite->width, sprite->height, sprite);
     return;
   }
-  if (page && !adventure_world_sprite(page, (SDL_Rect){0, 0, page->width, page->height}, x, y, sprite))
+  if (!page)
+    return;
+  SDL_Rect bounds = {0, 0, page->width, page->height};
+  if (!DrawPageArtwork(page, bounds, (SDL_Rect){x, y, sprite->width, sprite->height}, sprite) &&
+      !adventure_world_sprite(page, bounds, x, y, sprite))
     DrawEncodedImageUnscaled(dst, x, y, sprite);
 }
 
@@ -858,8 +870,10 @@ void DrawAdventureSprite(FacemakerWindowBounds *dst, int x, int y, int width, in
     return;
   if (dst->page_number != 0)
   {
-    if (adventure_page_sprite_scaled(g_graphics_pages[dst->page_number], adventure_clip(dst),
-                                     (SDL_Rect){x, y, width, height}, sprite))
+    DIBSurface *page = g_graphics_pages[dst->page_number];
+    SDL_Rect target = {x, y, width, height};
+    if (DrawPageArtwork(page, adventure_clip(dst), target, sprite) ||
+        adventure_page_sprite_scaled(page, adventure_clip(dst), target, sprite))
       return;
   }
   else if (BeginAdventureCanvas(dst))

@@ -745,7 +745,7 @@ int ShowWorldMagicStatsDetail(int world_magic_slot_index)
   icon_right = 0x19e;
   icon_top = 0x4c;
   icon_bottom = 0x9a;
-  LoadPcxIntoPage(1, "worlbak1.pic");
+  LoadAdventurePage(1, "worlbak1.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
   detail_result = FindWorldMagicCardIndex(world_magic_slot_index);
   y = 0x28;
@@ -785,11 +785,11 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   SelectObject(g_graphics_pages[4]->hTempDC, g_facemaker_page4_bitmap);
   if (g_graphics_bpp == 8)
   {
-    LoadPcxResource(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
+    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
   }
   else
   {
-    LoadPcxResource(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
+    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "statbak.pic", (void *)1);
   }
   DrawStatsRectFrame(g_page1_window_bounds, 0x26, global_screen_height - 0x1d1, 0x8c, 0xac,
                      g_stats_portrait_frame_colors[g_starting_color - 1][0]);
@@ -861,7 +861,7 @@ static __inline void RenderAdventureStatsOverview(FacemakerWindowBounds *portrai
   }
   if (g_graphics_bpp == 8)
   {
-    LoadPcxResource(-1, 0, 0, "advfac64.pic", &g_palette_data_words);
+    LoadAdventurePicture(-1, 0, 0, "advfac64.pic", &g_palette_data_words);
   }
   else
   {
@@ -1336,7 +1336,7 @@ retry:
   case 4:
     ClearInputAndWaitForMouseRelease();
     EndMenuContext();
-    FreeSpriteBlob(g_map_button_sprites[0][0]);
+    FreeAdventureSprites(g_map_button_sprites[0][0]);
     break;
   case 1:
     goto retry;
@@ -1402,12 +1402,12 @@ int RunAdventureStatsMenu(void)
   AnimatePaletteToColor(0, g_default_palette_fade_steps);
   FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
   LoadPcxIntoPageNoPalette("advfac64.pic");
-  LoadPcxIntoPage(1, "statbut1.pic");
+  LoadAdventurePage(1, "statbut1.pic");
   BeginSpriteEncodeSession();
   for (world_magic_slot_index = 0; world_magic_slot_index < 5; world_magic_slot_index = world_magic_slot_index + 1)
   {
     g_stats_menu_color_sprites[world_magic_slot_index] =
-        EncodeSpriteFromPage(1, world_magic_slot_index * 0x31 + 1, 0x4c, 0x30, 0x30);
+        EncodeAdventureSprite(1, world_magic_slot_index * 0x31 + 1, 0x4c, 0x30, 0x30);
   }
 
   g_page1_window_bounds->font_slot = 6;
@@ -1417,18 +1417,18 @@ int RunAdventureStatsMenu(void)
     DrawFormattedTextNoShadowCentered(g_page1_window_bounds, colors[world_magic_slot_index], world_magic_slot_index * 0x55 + 0x2b, 0xc,
                                       "%s", g_stats_text_table[0]);
     g_stats_menu_button_sprites.normal[world_magic_slot_index] =
-        EncodeSpriteFromPage(1, world_magic_slot_index * 0x55 + 1, 1, 0x54, 0x18);
+        EncodeAdventureSprite(1, world_magic_slot_index * 0x55 + 1, 1, 0x54, 0x18);
     DrawFormattedTextNoShadowCentered(g_page1_window_bounds, colors[world_magic_slot_index], world_magic_slot_index * 0x4a + 0x26, 0x25,
                                       "%s", g_stats_text_table[1]);
     g_stats_menu_button_sprites.highlight[world_magic_slot_index] =
-        EncodeSpriteFromPage(1, world_magic_slot_index * 0x4a + 1, 0x1a, 0x49, 0x18);
+        EncodeAdventureSprite(1, world_magic_slot_index * 0x4a + 1, 0x1a, 0x49, 0x18);
     DrawFormattedTextNoShadowCentered(g_page1_window_bounds, colors[world_magic_slot_index], world_magic_slot_index * 0x32 + 0x1a, 0x3e,
                                       "%s", g_stats_text_table[2]);
     g_stats_menu_button_sprites.pressed[world_magic_slot_index] =
-        EncodeSpriteFromPage(1, world_magic_slot_index * 0x32 + 1, 0x33, 0x31, 0x18);
+        EncodeAdventureSprite(1, world_magic_slot_index * 0x32 + 1, 0x33, 0x31, 0x18);
   }
-  g_stats_menu_scrollbar_sprite = EncodeSpriteFromPage(1, 1, 0x7d, 0x19, 0xa1);
-  g_stats_menu_scroll_thumb_sprite = EncodeSpriteFromPage(1, 0x1b, 0x7d, 0xf, 0x12);
+  g_stats_menu_scrollbar_sprite = EncodeAdventureSprite(1, 1, 0x7d, 0x19, 0xa1);
+  g_stats_menu_scroll_thumb_sprite = EncodeAdventureSprite(1, 0x1b, 0x7d, 0xf, 0x12);
   FinalizeSpriteEncodeSession();
   ScaleMenuControlsForScreen(g_stats_menu_controls, 10);
   g_stats_menu_controls[4].state = 3;
@@ -1489,7 +1489,7 @@ int RunAdventureStatsMenu(void)
       RunStatsWorldMapJournalMenu();
       break;
     case 3:
-      FreeSpriteBlob(g_stats_menu_color_sprites[0]);
+      FreeAdventureSprites(g_stats_menu_color_sprites[0]);
       AnimatePaletteToColor(0, g_default_palette_fade_steps);
       LoadPcxIntoPageNoPalette("advfac64.pic");
       return 0;

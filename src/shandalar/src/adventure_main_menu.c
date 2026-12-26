@@ -78,8 +78,8 @@ void LoadOpeningMenuSpriteResources(void)
   int entry_index;                      // ebp - 0x4
 
   BeginSpriteEncodeSession();
-  LoadPcxIntoPage(1, "endtop.pic");
-  g_endtop_banner_sprite = EncodeSpriteFromPage(1, 0, 0, 0x95, 0x13);
+  LoadAdventurePage(1, "endtop.pic");
+  g_endtop_banner_sprite = EncodeAdventureSprite(1, 0, 0, 0x95, 0x13);
   FinalizeSpriteEncodeSession();
   ReadSpriteEntryPointers(g_gsprite_sprite_entries, "gsprite.spr");
   ReadSpriteEntryPointers(g_questnew_sprite_entries, "questnew.spr");
@@ -240,21 +240,21 @@ void LoadOpeningMenuSpriteResources(void)
     ReadSpriteEntryPointers(g_sunmoon_sprite_entries, "Sunmoon.spr");
   }
 
-  LoadPcxIntoPage(1, "tips.pic");
+  LoadAdventurePage(1, "tips.pic");
   BeginSpriteEncodeSession();
   switch (global_screen_width)
   {
   case 640:
-    g_tips_frame_sprite = EncodeSpriteFromPage(1, 1, 1, 5, 0x10);
-    g_tips_icon_sprite = EncodeSpriteFromPage(1, 10, 1, 3, 2);
+    g_tips_frame_sprite = EncodeAdventureSprite(1, 1, 1, 5, 0x10);
+    g_tips_icon_sprite = EncodeAdventureSprite(1, 10, 1, 3, 2);
     break;
   case 800:
-    g_tips_frame_sprite = EncodeSpriteFromPage(1, 1, 0x1d, 6, 0x14);
-    g_tips_icon_sprite = EncodeSpriteFromPage(1, 10, 0x1d, 5, 3);
+    g_tips_frame_sprite = EncodeAdventureSprite(1, 1, 0x1d, 6, 0x14);
+    g_tips_icon_sprite = EncodeAdventureSprite(1, 10, 0x1d, 5, 3);
     break;
   case 1024:
-    g_tips_frame_sprite = EncodeSpriteFromPage(1, 1, 0x39, 8, 0x1b);
-    g_tips_icon_sprite = EncodeSpriteFromPage(1, 10, 0x39, 6, 9);
+    g_tips_frame_sprite = EncodeAdventureSprite(1, 1, 0x39, 8, 0x1b);
+    g_tips_icon_sprite = EncodeAdventureSprite(1, 10, 0x39, 6, 9);
     break;
   }
   FinalizeSpriteEncodeSession();
@@ -506,7 +506,7 @@ void RefreshAdventureInterfaceLayout(void)
   g_adventure_ui_layout_dirty = 1;
   if (g_duel_ai_mode_state == 0)
   {
-    LoadPcxIntoPage(1, PTR_s_advinter800_pic_00589de8);
+    LoadAdventurePage(1, PTR_s_advinter800_pic_00589de8);
     BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
     RenderMenuControlRange(0, 4);
   }
@@ -528,8 +528,8 @@ int FreeOpeningMenuSpriteWorkEntries(int work_entry_index_a, int work_entry_inde
     return 0;
   }
 
-  FreeSpriteBlob(g_opening_menu_sprite_work_buffer[work_entry_index_a].sprites[0]);
-  FreeSpriteBlob(g_opening_menu_sprite_work_buffer[work_entry_index_b].sprites[0]);
+  FreeAdventureSprites(g_opening_menu_sprite_work_buffer[work_entry_index_a].sprites[0]);
+  FreeAdventureSprites(g_opening_menu_sprite_work_buffer[work_entry_index_b].sprites[0]);
   g_opening_menu_sprite_work_buffer[work_entry_index_a].sprites[0] = (EncodedImage *)0;
   return 0;
 }

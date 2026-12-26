@@ -11,7 +11,7 @@
 #include "defs.h"
 #include "shandalar.h"
 #include "shandalar_internal.h"
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
 #include "magic/src/global_state.h"
 #include "shandalar_global_strings.h"
 #include "facemaker/src/facemaker_types.h"
@@ -609,6 +609,9 @@ void UpdateWorldViewportBuffer(double world_x, double world_y)
   saved_page_number = g_page0_window_bounds->page_number;
   g_page0_window_bounds->page_number = 2;
 
+  // The terrain cache reuses the dialog scratch page.
+  if (!g_world_scroll_cache_ready && g_graphics_pages[2])
+    adventure_layer_forget(g_graphics_pages[2]);
   g_world_player_world_x_cached = world_x;
   g_world_player_world_y_cached = world_y;
 

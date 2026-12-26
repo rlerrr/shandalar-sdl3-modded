@@ -282,7 +282,7 @@ void LoadPcxIntoPageNoPalette(char *path);
 int ClearGraphicsPageWithPaletteColor(int page_number, int color_index);
 AdvMenuRect *PushGraphicsClipRect(AdvMenuRect *saved_clip_rect, FacemakerWindowBounds *page, int x, int y, int width, int height);
 void BeginSpriteEncodeSession(void);
-EncodedImage *EncodeSpriteFromPage(int page_number, int x, int y, int width, int height);
+EncodedImage *EncodeAdventureSprite(int page_number, int x, int y, int width, int height);
 void FinalizeSpriteEncodeSession(void);
 int DrawTextFormatted(FacemakerWindowBounds *dst, int text_color, int draw_shadow, int scale_to_screen, int center_x, int center_y, int x,
                       int y, intptr_t *format_and_args);
@@ -327,7 +327,7 @@ void HideMouseCursorNested(void);
 void ShowMouseCursor(void);
 void HideMouseCursor(void);
 int ReadSpriteEntryPointers(EncodedImage **out_sprite_entries, char *sprite_path);
-void FreeSpriteBlob(void *memory);
+void FreeAdventureSprites(void *memory);
 int AnimatePaletteToColor(int color_index, int palette_id);
 int RunOpeningMenu(void);
 int RunDifficultyMenu(void);
@@ -523,8 +523,8 @@ extern DIBSurface *g_facemaker_page4_dib;
 extern HBITMAP g_facemaker_page4_bitmap;
 
 void ClearAndLoadInitialLibraryFromDeckFile(char *deck_path, int library_index, unsigned int color_filter, int speed_filter);
-void LoadPcxResource(int page_number, int x, int y, char *path, void *opaque);
-void LoadPcxIntoPage(int page_number, char *path);
+void LoadAdventurePicture(int page_number, int x, int y, char *path, void *opaque);
+void LoadAdventurePage(int page_number, char *path);
 void PumpOpeningMenuWait(void);
 #ifdef MODERN_FIXES
 void shandalar_host_pump(void);

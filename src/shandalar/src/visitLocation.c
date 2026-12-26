@@ -421,7 +421,7 @@ void LoadVisitBackdropAndCopyToPage0(char *pcx_path)
   dst_w = ScaleUiCoordinate(0x200);
   dst_h = ScaleUiCoordinate(0x118);
 
-  LoadPcxResource(1, 0, global_screen_height - 0x118, pcx_path, (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x118, pcx_path, (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x118, 0x200, 0x118, g_page1_window_bounds,
                           dst_x, dst_y, dst_w, dst_h);
   DrawVisitScreenOverlays(g_page1_window_bounds);
@@ -442,7 +442,7 @@ void AnimateVisitBackdropZoomIn(char *pcx_path)
   int copy_w;
 
   dst_y = global_screen_height - 0x118;
-  LoadPcxResource(1, 0, dst_y, pcx_path, (void *)0);
+  LoadAdventurePicture(1, 0, dst_y, pcx_path, (void *)0);
 
   copy_w = ScaleUiCoordinateFrom320(0x100);
   copy_h = ScaleUiCoordinateFrom320(0x8c);
@@ -477,7 +477,7 @@ int ShowWizardVisitBackdrop(char *pcx_path)
   int w = ScaleUiCoordinate(0x200);
   int h = ScaleUiCoordinate(0x118);
 
-  LoadPcxResource(1, 0, global_screen_height - 0x118, pcx_path, (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x118, pcx_path, (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x118, 0x200, 0x118, g_page1_window_bounds,
                           x, y, w, h);
   DrawVisitScreenOverlays(g_page1_window_bounds);
@@ -1142,22 +1142,22 @@ int RunTownBuyCardsScreen(AdvMenuControl *control)
     g_buy_cards_pressed_button_sprites[loop_i] = (&sprites[9])[loop_i];
   }
 
-  LoadPcxIntoPage(1, "smBuybttn.pic");
+  LoadAdventurePage(1, "smBuybttn.pic");
   g_page1_window_bounds->font_slot = 7;
   BeginSpriteEncodeSession();
   for (loop_i = 0; loop_i < 3; loop_i = loop_i + 1)
   {
-    g_buy_cards_confirm_button_sprites[loop_i] = EncodeSpriteFromPage(1, loop_i * 0x5a + 1, 1, 0x59, 0x23);
+    g_buy_cards_confirm_button_sprites[loop_i] = EncodeAdventureSprite(1, loop_i * 0x5a + 1, 1, 0x59, 0x23);
   }
   for (loop_i = 0; loop_i < 3; loop_i = loop_i + 1)
   {
     SetFontStyleSize(7, (loop_i == 2) ? 9 : 11);
     DrawFormattedTextNoShadowCentered(g_page1_window_bounds, colors[loop_i], loop_i * 0x5a + 0x2e, 0x10, "%s", g_done_text_table_entry);
-    g_buy_cards_done_button_sprites[loop_i] = EncodeSpriteFromPage(1, loop_i * 0x5a + 1, 1, 0x59, 0x23);
+    g_buy_cards_done_button_sprites[loop_i] = EncodeAdventureSprite(1, loop_i * 0x5a + 1, 1, 0x59, 0x23);
   }
   FinalizeSpriteEncodeSession();
 
-  LoadPcxResource(1, 0, global_screen_height - 0x118, "buycards.pic", (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x118, "buycards.pic", (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x118, 0x200, 0x118, g_page0_window_bounds,
                           ScaleUiCoordinateFrom320(0x20), ScaleUiCoordinateFrom320(0x18), ScaleUiCoordinateFrom320(0x100), ScaleUiCoordinateFrom320(0x8c));
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x118, 0x200, 0x118, g_page1_window_bounds,
@@ -1182,7 +1182,7 @@ int RunTownBuyCardsScreen(AdvMenuControl *control)
 
 redraw_buy_cards_screen:
   art_revision = shandalar_assets_revision();
-  LoadPcxIntoPage(1, "buycards.pic");
+  LoadAdventurePage(1, "buycards.pic");
   ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x200, 0x118, g_page0_window_bounds, ScaleUiCoordinateFrom320(0x20), ScaleUiCoordinateFrom320(0x18), ScaleUiCoordinateFrom320(0x100),
                           ScaleUiCoordinateFrom320(0x8c));
   DrawVisitScreenOverlays(g_page0_window_bounds);
@@ -1301,8 +1301,8 @@ redraw_buy_cards_screen:
   (void)DrawAdventureInterfaceLayout(1);
   AnimateVisitBackdropZoomIn(GET_TOWN_PIC(town_index));
   g_town_menu_result_state = -2;
-  FreeSpriteBlob(g_buy_cards_preview_panel_sprite);
-  FreeSpriteBlob(g_buy_cards_confirm_button_sprites[0]);
+  FreeAdventureSprites(g_buy_cards_preview_panel_sprite);
+  FreeAdventureSprites(g_buy_cards_confirm_button_sprites[0]);
   return 0;
 }
 
@@ -2648,7 +2648,7 @@ void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, i
   char face_path[24];                  /* ebp-0x1c */
   EncodedImage *portrait_frame_sprite; /* ebp-0x4 */
 
-  LoadPcxIntoPage(1, (tinted != 0) ? "prdfrmc.pic" : "prdfrmb.pic");
+  LoadAdventurePage(1, (tinted != 0) ? "prdfrmc.pic" : "prdfrmb.pic");
   g_page1_window_bounds->font_slot = 4;
   g_page0_window_bounds->font_slot = 4;
 
@@ -2658,7 +2658,7 @@ void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, i
   }
 
   BeginSpriteEncodeSession();
-  portrait_frame_sprite = EncodeSpriteFromPage(1, 1, 0x15a, 0xb3, 0x23);
+  portrait_frame_sprite = EncodeAdventureSprite(1, 1, 0x15a, 0xb3, 0x23);
   FinalizeSpriteEncodeSession();
 
   dst_right = global_screen_width - ScaleUiCoordinate(0xb4);
@@ -2687,9 +2687,9 @@ void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, i
                           ScaleUiCoordinate(0xb4));
 
   sprintf(face_path, "faces\\%03d.pic", creature_type);
-  LoadPcxResource(1, 0, global_screen_height - 0xf0, face_path, (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0xf0, face_path, (void *)0);
   BeginSpriteEncodeSession();
-  face_sprite = EncodeSpriteFromPage(1, 0, global_screen_height - 0xf0, 0x8a, 0xaa);
+  face_sprite = EncodeAdventureSprite(1, 0, global_screen_height - 0xf0, 0x8a, 0xaa);
   FinalizeSpriteEncodeSession();
 
   DrawAdventureSprite(g_page1_window_bounds, dst_right + ScaleUiCoordinate(0x15), dst_bottom + ScaleUiCoordinate(5), ScaleUiCoordinate(0x8a),
@@ -2716,8 +2716,8 @@ void DrawCreaturePortrait(int creature_type, int x_320, int y_200, int tinted, i
                         ScaleUiCoordinate(portrait_frame_sprite->height), left, y_200, 2, 2);
   }
 
-  FreeSpriteBlob(face_sprite);
-  FreeSpriteBlob(portrait_frame_sprite);
+  FreeAdventureSprites(face_sprite);
+  FreeAdventureSprites(portrait_frame_sprite);
 }
 
 // FUNCTION: SHANDALAR 0x005629c3
@@ -3578,7 +3578,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
 
   if (reset_filters != 0)
   {
-    LoadPcxResource(1, 0, global_screen_height - 0x1e0, "tradscrn.pic", (void *)0);
+    LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "tradscrn.pic", (void *)0);
     ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                             global_screen_height);
     BlitAdventureRect(g_page1_window_bounds, 0, 0, global_screen_width, global_screen_height, g_page0_window_bounds, 0, 0);
@@ -3590,7 +3590,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
     button_colors[1] = 0x19;
     button_colors[2] = 0x19;
 
-    LoadPcxIntoPage(1, "tradbut1.pic");
+    LoadAdventurePage(1, "tradbut1.pic");
     BeginSpriteEncodeSession();
     g_page1_window_bounds->font_slot = 7;
 
@@ -3599,7 +3599,7 @@ unsigned int RunCardBrowser(char *title, unsigned int color_mask, unsigned int t
       SetFontStyleSize(7, (card_index == 2) ? 9 : 11);
       DrawFormattedTextNoShadowCentered(g_page1_window_bounds, button_colors[card_index], card_index * 0x62 + 0x32, 0xd, "%s",
                                         g_done_text_table_entry);
-      g_card_browser_done_button_sprites[card_index] = EncodeSpriteFromPage(1, card_index * 0x62 + 1, 1, 0x61, 0x1b);
+      g_card_browser_done_button_sprites[card_index] = EncodeAdventureSprite(1, card_index * 0x62 + 1, 1, 0x61, 0x1b);
     }
 
     FinalizeSpriteEncodeSession();
@@ -3945,7 +3945,7 @@ loop:
       if (0 < g_card_browser_done_button_value)
       {
         (void)EndMenuContext();
-        FreeSpriteBlob(g_card_browser_done_button_sprites[0]);
+        FreeAdventureSprites(g_card_browser_done_button_sprites[0]);
         ClearInputAndWaitForMouseRelease();
         DestroyCachedCardArt();
         return 0xffffffff;
@@ -3987,7 +3987,7 @@ loop:
     if (show_done_button != 0)
     {
       (void)EndMenuContext();
-      FreeSpriteBlob(g_card_browser_done_button_sprites[0]);
+      FreeAdventureSprites(g_card_browser_done_button_sprites[0]);
     }
     DestroyCachedCardArt();
     return g_card_browser_selected_card;
@@ -4001,7 +4001,7 @@ loop:
       y <= g_card_browser_done_button.y + g_card_browser_done_button.height)
   {
     (void)EndMenuContext();
-    FreeSpriteBlob(g_card_browser_done_button_sprites[0]);
+    FreeAdventureSprites(g_card_browser_done_button_sprites[0]);
     DestroyCachedCardArt();
     return 0xffffffff;
   }
@@ -4054,7 +4054,7 @@ loop:
   {
     (void)EndMenuContext();
   }
-  FreeSpriteBlob(g_card_browser_done_button_sprites[0]);
+  FreeAdventureSprites(g_card_browser_done_button_sprites[0]);
   DestroyCachedCardArt();
   return 0xffffffff;
 }
@@ -4772,7 +4772,7 @@ int VisitTownSlot(int town_index)
       tile_color_index = 0x4c;
       menu_result = 0x9a;
 
-      LoadPcxIntoPage(1, "worlbak1.pic");
+      LoadAdventurePage(1, "worlbak1.pic");
       ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
 
       found_deck_slot = FindWorldMagicCardIndex(distance);

@@ -285,7 +285,7 @@ void ShowCityInfoScreen(int unused)
     g_city_info_strings_loaded = 1;
   }
 
-  LoadPcxIntoPage(1, "infobar.pic");
+  LoadAdventurePage(1, "infobar.pic");
 
   BeginSpriteEncodeSession();
 
@@ -303,7 +303,7 @@ void ShowCityInfoScreen(int unused)
     for (i = 0; i < 4; i++)
     {
       g_city_info_scroll_button_sprites[j * 4 + i] =
-          EncodeSpriteFromPage(1, i * 0x12 + 0x2b, j * 0x31 + 0x1c, 0x11, 0x2f);
+          EncodeAdventureSprite(1, i * 0x12 + 0x2b, j * 0x31 + 0x1c, 0x11, 0x2f);
     }
   }
 
@@ -331,7 +331,7 @@ void ShowCityInfoScreen(int unused)
 
   for (i = 0; i < 3; i++)
   {
-    g_city_info_done_button_sprites[i] = EncodeSpriteFromPage(1, i * 0x3c + 0x2b, 1, 0x3a, 0x18);
+    g_city_info_done_button_sprites[i] = EncodeAdventureSprite(1, i * 0x3c + 0x2b, 1, 0x3a, 0x18);
   }
 
   FinalizeSpriteEncodeSession();
@@ -343,7 +343,7 @@ void ShowCityInfoScreen(int unused)
 
   // The row template reuses the overworld terrain page.
   g_world_scroll_cache_ready = 0;
-  LoadPcxResource(1, 0, global_screen_height - 0x1e0, "cityinfo.pic", (void *)0);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "cityinfo.pic", (void *)0);
   ScaleAdventureRect(g_page1_window_bounds, 0, global_screen_height - 0x1e0, 0x280, 0x1e0, g_page1_window_bounds, 0, 0, global_screen_width,
                           global_screen_height);
 
@@ -364,7 +364,7 @@ void ShowCityInfoScreen(int unused)
   g_page1_window_bounds->font_slot = 1;
   g_page2_window_bounds->font_slot = 1;
 
-  LoadPcxResource(2, 0, g_page2_window_bounds->max_y - 0x46, "cinfopce.pic", (void *)0);
+  LoadAdventurePicture(2, 0, g_page2_window_bounds->max_y - 0x46, "cinfopce.pic", (void *)0);
 
   // List panel geometry
   list_panel_x = (global_screen_width * 0x30 + global_screen_width / 2) / 0x280;
@@ -428,7 +428,7 @@ void ShowCityInfoScreen(int unused)
     scroll_top_index = next;
   }
   EndMenuContext();
-  FreeSpriteBlob(g_city_info_scroll_button_sprites[0]);
+  FreeAdventureSprites(g_city_info_scroll_button_sprites[0]);
 }
 
 // FUNCTION: SHANDALAR 0x0050bb6d

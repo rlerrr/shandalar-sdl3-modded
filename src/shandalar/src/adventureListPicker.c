@@ -46,8 +46,8 @@ static void BuildAdventureListConfirmButtonSprites(SDL_Surface **button_sprites)
   RpBitsPalettePacket saved_palette;
 
   saved_palette = g_palette_data_words;
-  LoadPcxResource(1, 0, 0, "smBuybttn.pic", (void *)0);
-  LoadPcxResource(-1, 0, 0, "buycards.pic", &source_palette);
+  LoadAdventurePicture(1, 0, 0, "smBuybttn.pic", (void *)0);
+  LoadAdventurePicture(-1, 0, 0, "buycards.pic", &source_palette);
   uint32_t palette[256];
   adventure_rgb_palette(source_palette.entry_data, palette);
   for (i = 0; i < 3; ++i)
@@ -163,7 +163,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
     SelectPalette(global_main_hdc, g_realized_palette_handle, FALSE);
 
     LoadPcxIntoPageNoPalette("advfac64.pic");
-    LoadPcxResource(1, 0, 0, "seedeck.pic", &g_palette_data_words);
+    LoadAdventurePicture(1, 0, 0, "seedeck.pic", &g_palette_data_words);
     ScaleAdventureRect(g_page1_window_bounds, 0, 0, 0x280, 0x1e0, g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height);
 
     x = 0;
@@ -289,7 +289,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       {
         for (i = 0; i < 3; ++i)
           SDL_DestroySurface(confirm_button_sprites[i]);
-        FreeSpriteBlob(buy_button_sprite);
+        FreeAdventureSprites(buy_button_sprite);
         DestroyCachedCardArt();
         return -1;
       }
@@ -394,7 +394,7 @@ int show_deck(int player, int *cards, int count, char *title, int require_select
       }
     }
 
-    FreeSpriteBlob(buy_button_sprite);
+    FreeAdventureSprites(buy_button_sprite);
     DestroyCachedCardArt();
     return selected_index;
   }

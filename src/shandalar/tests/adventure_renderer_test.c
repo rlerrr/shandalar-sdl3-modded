@@ -1,13 +1,115 @@
 #include <SDL3/SDL.h>
-#include "adventure_renderer.h"
+#include "adventure_layers.h"
+#include "cardartlib-modded/picture.h"
 #include "drawcardlib/src/pic.h"
 #include <stddef.h>
 #include <stdio.h>
 
 #define CHECK(expr) do { if (!(expr)) { fprintf(stderr, "%d: %s (%s)\n", __LINE__, #expr, SDL_GetError()); return 1; } } while (0)
 
+static int test_replacement_art(void)
+{
+  SDL_IOStream *io = SDL_IOFromConstMem("M1legacy", 8);
+  CHECK(io && !picture_has_image_header(io) && SDL_TellIO(io) == 0);
+  SDL_CloseIO(io);
+  io = SDL_IOFromConstMem("\x89PNG\r\n\x1a\n", 8);
+  CHECK(io && picture_has_image_header(io) && !picture_decode_image(io));
+
+  SDL_Surface *art = SDL_CreateSurface(3, 1, SDL_PIXELFORMAT_ARGB8888);
+  CHECK(art && SDL_FillSurfaceRect(art, NULL, 0xff123457));
+  // A solid 3x1 JPEG. The build only needs a JPEG decoder.
+  static const Uint8 jpeg[] = {
+    0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01,
+    0x00, 0x01, 0x00, 0x00, 0xff, 0xdb, 0x00, 0x43, 0x00, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02,
+    0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x04, 0x03, 0x02, 0x02, 0x02, 0x02, 0x05, 0x04,
+    0x04, 0x03, 0x04, 0x06, 0x05, 0x06, 0x06, 0x06, 0x05, 0x06, 0x06, 0x06, 0x07, 0x09, 0x08, 0x06,
+    0x07, 0x09, 0x07, 0x06, 0x06, 0x08, 0x0b, 0x08, 0x09, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x06, 0x08,
+    0x0b, 0x0c, 0x0b, 0x0a, 0x0c, 0x09, 0x0a, 0x0a, 0x0a, 0xff, 0xdb, 0x00, 0x43, 0x01, 0x02, 0x02,
+    0x02, 0x02, 0x02, 0x02, 0x05, 0x03, 0x03, 0x05, 0x0a, 0x07, 0x06, 0x07, 0x0a, 0x0a, 0x0a, 0x0a,
+    0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
+    0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
+    0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0xff, 0xc0,
+    0x00, 0x11, 0x08, 0x00, 0x01, 0x00, 0x03, 0x03, 0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11,
+    0x01, 0xff, 0xc4, 0x00, 0x15, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x09, 0xff, 0xc4, 0x00, 0x14, 0x10, 0x01, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xc4,
+    0x00, 0x14, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x07, 0xff, 0xc4, 0x00, 0x14, 0x11, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xda, 0x00, 0x0c, 0x03, 0x01,
+    0x00, 0x02, 0x11, 0x03, 0x11, 0x00, 0x3f, 0x00, 0x96, 0xe0, 0x17, 0x05, 0xef, 0xff, 0xd9,
+  };
+  for (int format = 0; format < 3; ++format)
+  {
+    io = SDL_IOFromDynamicMem();
+    CHECK(io);
+    if (format == 0)
+      CHECK(SDL_SavePNG_IO(art, io, false));
+    else if (format == 1)
+      CHECK(SDL_WriteIO(io, jpeg, sizeof(jpeg)) == sizeof(jpeg));
+    else
+      CHECK(SDL_SaveBMP_IO(art, io, false));
+    CHECK(SDL_SeekIO(io, 0, SDL_IO_SEEK_SET) == 0 && picture_has_image_header(io));
+    SDL_Surface *decoded = picture_decode_image(io);
+    CHECK(decoded && decoded->w == 3 && decoded->h == 1);
+    Uint8 r, g, b, a;
+    CHECK(SDL_ReadSurfacePixel(decoded, 0, 0, &r, &g, &b, &a));
+    CHECK(SDL_abs(r - 18) <= 3 && SDL_abs(g - 52) <= 3 && SDL_abs(b - 87) <= 3 && a == 255);
+    SDL_DestroySurface(decoded);
+  }
+
+  uint32_t palette[256] = {0xff000000, 0xff00ff00};
+  palette[ART_INDEX] = 0xffabcdef;
+  uint8_t indices[4][8] = {0};
+  DIBSurface page = {0};
+  page.width = 6;
+  page.height = 4;
+  page.rowPadding = 2;
+  page.bitsPerPixel = 8;
+  page.pBits = indices;
+  SDL_Rect row = {0, 0, 3, 1}, bounds = {0, 0, 6, 4};
+  ((uint32_t *)art->pixels)[1] = 0;
+  ((uint32_t *)art->pixels)[2] = 0x80ff0000;
+  CHECK(adventure_layer_put(&page, 0, 0, art));
+  CHECK(adventure_layer_has_art(&page, row));
+  CHECK(adventure_world_copy(&page, row, &page, 0, 1));
+  CHECK(adventure_page_scale(&page, (SDL_Rect){0, 1, 3, 1}, &page, (SDL_Rect){0, 1, 6, 2}));
+  CHECK(adventure_page_fill(&page, (SDL_Rect){0, 3, 6, 1}, 1));
+  CHECK(adventure_layer_draw(&page, (SDL_Rect){1, 3, 5, 1}, (SDL_Rect){0, 3, 6, 1}, art, palette));
+  CHECK(indices[3][0] == 1 && indices[3][2] == 1 && indices[3][6] == 0);
+  indices[1][0] = 1;
+  CHECK(adventure_page_fill(&page, (SDL_Rect){0, 2, 1, 1}, ART_INDEX));
+  uint32_t frame[4][6] = {0};
+  CHECK(adventure_canvas_begin(frame, 6, 4, sizeof(frame[0]), palette, bounds));
+  CHECK(adventure_canvas_copy(&page, bounds, 0, 0, 1));
+  CHECK(adventure_canvas_end());
+  CHECK((frame[0][0] & 0xffffff) == 0x123457 && !(frame[0][1] & 0xffffff));
+  CHECK((frame[1][0] & 0xffffff) == 0x00ff00 && (frame[1][1] & 0xffffff) == 0x123457);
+  CHECK((frame[2][0] & 0xffffff) == 0xabcdef && (frame[3][1] & 0xffffff) == 0x123457);
+  CHECK((frame[3][4] & 0xff0000) && (frame[3][4] & 0xff00));
+  AdventureReveal reveal;
+  CHECK(adventure_reveal_begin(&reveal, &page, row, 0, 1, 1, 1, 42));
+  CHECK(adventure_reveal_draw_to(&reveal, reveal.count) && adventure_canvas_end());
+  CHECK((frame[1][0] & 0xffffff) == 0x123457);
+  SDL_DestroySurface(reveal.image);
+  // Index 253 is still a valid sprite color, even over replacement art.
+  union { EncodedImage header; Uint8 bytes[64]; } marker = {0};
+  marker.header.total_size = offsetof(EncodedImage, spans) + 3;
+  marker.header.width = 2;
+  marker.header.height = marker.header.row_count = 1;
+  const Uint8 run[] = {1, 1, ART_INDEX};
+  SDL_memcpy(marker.bytes + offsetof(EncodedImage, spans), run, sizeof(run));
+  CHECK(adventure_world_sprite(&page, bounds, 0, 3, &marker.header));
+  CHECK(!adventure_layer_has_art(&page, (SDL_Rect){1, 3, 1, 1}));
+  SDL_DestroySurface(art);
+  adventure_canvas_reset();
+  adventure_world_reset();
+  adventure_layers_reset();
+  return 0;
+}
+
 int main(int argc, char **argv)
 {
+  CHECK(!test_replacement_art());
   SDL_Surface *surface = SDL_CreateSurface(10, 10, SDL_PIXELFORMAT_ARGB8888);
   CHECK(surface);
   SDL_Renderer *renderer = SDL_CreateSoftwareRenderer(surface);

@@ -435,7 +435,7 @@ void ShowWorldMapScreen(int mode)
   button_text_colors[1] = 0x3f;
   button_text_colors[2] = 0x40;
 
-  LoadPcxIntoPage(1, "mapbttns.pic");
+  LoadAdventurePage(1, "mapbttns.pic");
   BeginSpriteEncodeSession();
 
   if (g_map_button_labels_loaded == 0)
@@ -453,14 +453,14 @@ void ShowWorldMapScreen(int mode)
       SetFontStyleSize(7, 9 + ((unsigned int)(dir - 2) < 1 ? -1 : 0));
       DrawFormattedTextShadowedCentered(g_page1_window_bounds, button_text_colors[dir], dir * 0x5e + 0x30, i * 0x1c + 0xe,
                                         "%s", g_map_button_labels[i]);
-      g_map_button_sprites[i][dir] = EncodeSpriteFromPage(1, dir * 0x5e + 1, i * 0x1c + 1, 0x5d, 0x1b);
+      g_map_button_sprites[i][dir] = EncodeAdventureSprite(1, dir * 0x5e + 1, i * 0x1c + 1, 0x5d, 0x1b);
     }
   }
 
-  g_map_amulet_panel_sprite = EncodeSpriteFromPage(1, 1, 0x8d, 0x2b, 0xe9);
-  g_map_summary_panel_sprite = EncodeSpriteFromPage(1, 0x2d, 0x8d, 0xd1, 0x1c);
-  g_adv_scrollbar_track_sprite = EncodeSpriteFromPage(1, 0xe8, 0xaa, 0x13, 0x117);
-  g_adv_scrollbar_thumb_sprite = EncodeSpriteFromPage(1, 0xfc, 0xaa, 0xf, 0x46);
+  g_map_amulet_panel_sprite = EncodeAdventureSprite(1, 1, 0x8d, 0x2b, 0xe9);
+  g_map_summary_panel_sprite = EncodeAdventureSprite(1, 0x2d, 0x8d, 0xd1, 0x1c);
+  g_adv_scrollbar_track_sprite = EncodeAdventureSprite(1, 0xe8, 0xaa, 0x13, 0x117);
+  g_adv_scrollbar_thumb_sprite = EncodeAdventureSprite(1, 0xfc, 0xaa, 0xf, 0x46);
 
   FinalizeSpriteEncodeSession();
 
@@ -482,7 +482,7 @@ retry:
   g_page0_window_bounds->page_number = 1;
 
   FillAdventureRect(g_page0_window_bounds, 0, 0, global_screen_width, global_screen_height, 0);
-  LoadPcxResource(1, 0, global_screen_height - 0x1e0, "mapback.pic", &g_palette_data_words);
+  LoadAdventurePicture(1, 0, global_screen_height - 0x1e0, "mapback.pic", &g_palette_data_words);
 
   if (global_screen_width != 0x1e0)
   {
@@ -865,7 +865,7 @@ retry:
   else
   {
     EndMenuContext();
-    FreeSpriteBlob(g_map_button_sprites[0][0]);
+    FreeAdventureSprites(g_map_button_sprites[0][0]);
     ClearInputAndWaitForMouseRelease();
   }
 }

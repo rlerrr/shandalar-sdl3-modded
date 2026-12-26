@@ -9,6 +9,12 @@ Based off the original SDL3 port [here](https://github.com/rlerrr/shandalar-sdl3
 
 Incorporates a reconstructed source tree of the Manalink 3 project from [here](https://github.com/rlerrr/manalink3-src)
 
+## Adventure artwork
+
+Keep the original filename and path in your mod ZIP. For example, export a 640x480 image as PNG, JPEG, or BMP and name it `menubak.pic` to replace the opening background. Adventure detects the format from the file contents. Original game pictures still work.
+
+Match the original pixel dimensions and sprite sheet layout. Use RGBA PNG for transparent sprites and buttons. JPEG works well for opaque backgrounds. Keep palette resources such as `advfac64.pic` in their original format because indexed text and sprites still use them.
+
 ## Building
 Batch files are available for building the currently tested toolchains.  They expect their respective toolchains to be installed at their default locations.
 

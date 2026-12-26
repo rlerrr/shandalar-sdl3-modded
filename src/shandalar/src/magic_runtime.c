@@ -19,6 +19,7 @@
 #include "platform/legacy_io.h"
 #include "platform/winuser_compat.h"
 #include "shandalar_internal.h"
+#include "adventure_layers.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -200,7 +201,7 @@ void destroy_create_fonts_resources(void)
 
 void ShandalarLoadPcxIntoPageNoPalette(char *path)
 {
-  LoadPcxResource(-1, 0, 0, path, (void *)1);
+  LoadAdventurePicture(-1, 0, 0, path, (void *)1);
 }
 
 static void free_detached_facemaker_page4(void)
@@ -274,15 +275,16 @@ static int load_facemaker_portrait_output(void)
     return 0;
 
   FillGraphicsRect(&page4_bounds, 0, 0, 276, 170, 0);
-  LoadPcxIntoPage(4, "face.pic");
+  LoadAdventurePage(4, "face.pic");
   BuildFacemakerPortraitSprites(&page4_bounds);
-  LoadPcxIntoPage(4, "face.pic");
+  LoadAdventurePage(4, "face.pic");
   if (g_name_entry_portrait_sprite)
-    FreeSpriteBlob(g_name_entry_portrait_sprite);
+    FreeAdventureSprites(g_name_entry_portrait_sprite);
   BeginSpriteEncodeSession();
-  g_name_entry_portrait_sprite = EncodeSpriteFromPage(4, 0, 0, 0x89, 0xa9);
+  g_name_entry_portrait_sprite = EncodeAdventureSprite(4, 0, 0, 0x89, 0xa9);
   FinalizeSpriteEncodeSession();
 
+  adventure_layer_forget(g_graphics_pages[4]);
   g_facemaker_page4_bitmap = g_graphics_pages[4]->hBitmap;
   g_facemaker_page4_dib = g_graphics_pages[4];
   SelectObject(g_graphics_pages[4]->hTempDC, g_graphics_pages[4]->hPreviousBitmap);
@@ -306,7 +308,7 @@ static void prepare_name_entry_background(void)
 
   pedestal_path = pedestal_images[selected_color];
   ShandalarLoadPcxIntoPageNoPalette("pedstls.pic");
-  LoadPcxResource(1, global_screen_width - 0x280, global_screen_height - 0x1e0,
+  LoadAdventurePicture(1, global_screen_width - 0x280, global_screen_height - 0x1e0,
                   pedestal_path, (g_graphics_bpp == 8) ? &g_palette_data_words : (void *)1);
   ScaleAdventureRect(g_page1_window_bounds, global_screen_width - 0x280,
                           global_screen_height - 0x1e0, 0x280, 0x1e0,
