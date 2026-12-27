@@ -966,6 +966,8 @@ void __stdcall save_recorded_ai_actions(void)
   g_ai_action_replay_available = 1;
 }
 
+int manalinkeh_option_unlimited_mana(void);
+
 // FUNCTION: MAGIC 0x004e51e8
 // FUNCTION: SHANDALAR 0x004c4457
 int ai_opinion_of_gamestate(int player)
@@ -1022,11 +1024,16 @@ int ai_opinion_of_gamestate(int player)
     strcpy(g_ui_message_buffer, "");
   }
 
+  /* "Unlimited mana" keeps refilling both pools, so no line of play can use it
+   * up. Charging for unused mana then rates every land and permanent below
+   * doing nothing. */
+  const int unlimited_mana = g_duel_manalink_rules && manalinkeh_option_unlimited_mana();
+
   for (current_player = 0; current_player < 2; current_player = current_player + 1)
   {
     opponent = 1 - current_player;
-    side_score = -(((g_other_player == current_player ? 0x30 : 0) + 0x18) *
-                   g_raw_mana_available[current_player][7]);
+    side_score = unlimited_mana ? 0 : -(((g_other_player == current_player ? 0x30 : 0) + 0x18) *
+                                        g_raw_mana_available[current_player][7]);
 
     for (card = 1; card < 6; card = card + 1)
     {

@@ -361,6 +361,12 @@ int manalinkeh_option_opponent_skill(void)
   return get_setting(SETTING_OPPONENT_SKILL);
 }
 
+int manalinkeh_option_unlimited_mana(void)
+{
+  read_settings();
+  return get_setting(SETTING_UNLIMITED_MANA) == 1;
+}
+
 /* After the settings screen changed something: read everything again, as at
  * the start. Only between duels; a duel adjusts some settings for itself. */
 void manalinkeh_reload_settings(void)
