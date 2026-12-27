@@ -623,7 +623,7 @@ unsigned int get_displayed_card_ui_flags(int player, int card)
   return result;
 }
 
-int manalinkeh_is_displayed_as_attached(int player, int card);
+int __stdcall manalinkeh_is_displayed_as_attached(int player, int card);
 
 /* Whether a card is drawn on the one it points at: an aura or a damage mark.
  * Manalink's Magic.exe asks ManalinkEh, which adds equipment. */

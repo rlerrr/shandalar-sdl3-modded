@@ -1,3 +1,4 @@
+#ifdef SHANDALAR_MOBILE
 #include "big_stack.h"
 
 #include <stdint.h>
@@ -58,3 +59,4 @@ int shandalar_big_stack_bounds(uintptr_t *low, uintptr_t *high)
   *high = g_high;
   return 1;
 }
+#endif
