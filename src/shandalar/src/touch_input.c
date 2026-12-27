@@ -4,6 +4,7 @@
 #include "mobile_host.h"
 #include "game_report.h"
 
+#include "platform/winuser_imgui_bridge.h"
 #include "platform/winuser_sdl_compositor.h"
 
 void shandalar_win32_imgui_set_debug_mouse(float logical_x, float logical_y);
@@ -36,11 +37,14 @@ static struct {
   Uint64 last_tap_at;
   float last_tap_x, last_tap_y;
   bool adventure;
+  bool held;         /* the hold's right click was sent */
+  bool stopped_glide; /* this touch caught a gliding list: not a tap */
 } g_touch;
 
 /* Scrolling, in the virtual screen's pixels, goes on when the finger lifts. */
 static struct {
   bool gliding;
+  bool menu;  /* a menu or list drawn with ImGui, not a window's scroll bar */
   float x, y; /* last position */
   float speed_x, speed_y; /* per second */
   Uint64 at; /* ns */
@@ -111,11 +115,47 @@ static void queue_button(Uint8 button, bool down, float x, float y, Uint8 clicks
   queue_event(&event, delay);
 }
 
+/* Scrolls the menu, list or window the drag is on. */
+static int scroll_by(float dx, float dy)
+{
+  return g_scroll.menu ? shandalar_win32_imgui_finger_drag_by(dy)
+                       : shandalar_win32_touch_scroll_by(dx, dy);
+}
+
+/* Starts scrolling if a menu or list is where the finger went down, from
+ * from_x, from_y towards to_x, to_y on the virtual screen. */
+static bool begin_menu_scroll(float from_x, float from_y, float to_x, float to_y, Uint64 at)
+{
+  if (!shandalar_win32_imgui_finger_drag_begin(from_x, from_y,
+                                               SDL_fabsf(to_y - from_y) >=
+                                                   SDL_fabsf(to_x - from_x)))
+    return false;
+  g_scroll.menu = true;
+  g_scroll.x = from_x;
+  g_scroll.y = from_y;
+  g_scroll.speed_x = g_scroll.speed_y = 0.0f;
+  g_scroll.at = at;
+  g_touch.phase = TOUCH_SCROLL;
+  return true;
+}
+
+/* The same for a finger now at x, y in the window. */
+static bool begin_menu_scroll_to(float x, float y, Uint64 at)
+{
+  float from_x = g_touch.x;
+  float from_y = g_touch.y;
+  window_to_screen(&from_x, &from_y);
+  window_to_screen(&x, &y);
+  return begin_menu_scroll(from_x, from_y, x, y, at);
+}
+
 /* Tells what the finger that went down at g_touch.x, g_touch.y and is now at
  * x, y does, and starts it. */
 static void begin_drag(float x, float y, Uint64 at)
 {
   TouchDragKind kind = TOUCH_DRAG_BUTTON;
+  if (!g_touch.adventure && begin_menu_scroll_to(x, y, at))
+    return;
   if (!g_touch.adventure) {
     float from_x = g_touch.x;
     float from_y = g_touch.y;
@@ -123,6 +163,7 @@ static void begin_drag(float x, float y, Uint64 at)
     float to_y = y;
     window_to_screen(&from_x, &from_y);
     window_to_screen(&to_x, &to_y);
+    g_scroll.menu = false;
     kind = shandalar_win32_touch_drag_kind(from_x, from_y, to_x - from_x, to_y - from_y);
     g_scroll.x = from_x;
     g_scroll.y = from_y;
@@ -148,7 +189,7 @@ static void scroll_to(float x, float y, Uint64 at)
     g_scroll.speed_y += ((y - g_scroll.y) / seconds - g_scroll.speed_y) * 0.4f;
     g_scroll.at = at;
   }
-  shandalar_win32_touch_scroll_by(x - g_scroll.x, y - g_scroll.y);
+  scroll_by(x - g_scroll.x, y - g_scroll.y);
   g_scroll.x = x;
   g_scroll.y = y;
 }
@@ -161,7 +202,7 @@ static void glide(void)
     return;
   g_scroll.at = now;
   if (SDL_fabsf(g_scroll.speed_x) + SDL_fabsf(g_scroll.speed_y) < 40.0f ||
-      !shandalar_win32_touch_scroll_by(g_scroll.speed_x * seconds, g_scroll.speed_y * seconds))
+      !scroll_by(g_scroll.speed_x * seconds, g_scroll.speed_y * seconds))
     g_scroll.gliding = false;
   g_scroll.speed_x *= SDL_expf(-2.0f * seconds);
   g_scroll.speed_y *= SDL_expf(-2.0f * seconds);
@@ -193,6 +234,8 @@ static void handle_finger(const SDL_TouchFingerEvent *finger)
     g_touch.phase = TOUCH_PENDING;
     g_touch.finger = finger->fingerID;
     g_touch.down_at = now;
+    g_touch.held = false;
+    g_touch.stopped_glide = g_scroll.gliding;
     g_scroll.gliding = false;
     g_touch.x = g_touch.tap_x = x;
     g_touch.y = g_touch.tap_y = y;
@@ -209,7 +252,8 @@ static void handle_finger(const SDL_TouchFingerEvent *finger)
         SDL_RenderCoordinatesToWindow(shandalar_host_sdl_renderer(), to_x, to_y, &g_touch.tap_x,
                                       &g_touch.tap_y);
     }
-    queue_motion(g_touch.tap_x, g_touch.tap_y, 0); /* hover: shows the card under the finger */
+    if (!g_touch.stopped_glide) /* hover: shows the card under the finger */
+      queue_motion(g_touch.tap_x, g_touch.tap_y, 0);
     return;
   }
   if (g_touch.phase == TOUCH_NONE || finger->fingerID != g_touch.finger)
@@ -218,6 +262,12 @@ static void handle_finger(const SDL_TouchFingerEvent *finger)
     if (g_touch.phase == TOUCH_PENDING &&
         (SDL_fabsf(x - g_touch.x) > slop || SDL_fabsf(y - g_touch.y) > slop))
       begin_drag(x, y, finger->timestamp);
+    else if (g_touch.phase == TOUCH_DONE && g_touch.held &&
+             (SDL_fabsf(x - g_touch.x) > slop || SDL_fabsf(y - g_touch.y) > slop)) {
+      /* Rested on a menu or list first: it still scrolls. */
+      g_touch.held = false;
+      begin_menu_scroll_to(x, y, finger->timestamp);
+    }
     if (g_touch.phase == TOUCH_DRAG)
       queue_motion(x, y, SDL_BUTTON_LMASK);
     else if (g_touch.phase == TOUCH_HOVER)
@@ -226,8 +276,15 @@ static void handle_finger(const SDL_TouchFingerEvent *finger)
       scroll_to(x, y, finger->timestamp);
     return;
   }
-  /* Up or cancelled. */
-  if (g_touch.phase == TOUCH_PENDING && finger->type == SDL_EVENT_FINGER_UP) {
+  /* Up or cancelled. A flick too quick to report any movement on the way is
+   * still a drag, not a tap on the row where it started. */
+  if (g_touch.phase == TOUCH_PENDING && finger->type == SDL_EVENT_FINGER_UP &&
+      !g_touch.adventure &&
+      (SDL_fabsf(x - g_touch.x) > slop || SDL_fabsf(y - g_touch.y) > slop) &&
+      begin_menu_scroll_to(x, y, finger->timestamp))
+    scroll_to(x, y, finger->timestamp);
+  if (g_touch.phase == TOUCH_PENDING && finger->type == SDL_EVENT_FINGER_UP &&
+      !g_touch.stopped_glide) {
     const bool again = now - g_touch.last_tap_at < DOUBLE_TAP_MS &&
                        SDL_fabsf(g_touch.x - g_touch.last_tap_x) < slop * 2.0f &&
                        SDL_fabsf(g_touch.y - g_touch.last_tap_y) < slop * 2.0f;
@@ -276,6 +333,7 @@ bool shandalar_mobile_poll_event(SDL_Event *event)
     begin_drag(g_touch.x, g_touch.y, SDL_GetTicksNS());
   } else if (g_touch.phase == TOUCH_PENDING && SDL_GetTicks() - g_touch.down_at >= HOLD_MS) {
     g_touch.phase = TOUCH_DONE;
+    g_touch.held = true;
     queue_button(SDL_BUTTON_RIGHT, true, g_touch.x, g_touch.y, 1, 0);
     queue_button(SDL_BUTTON_RIGHT, false, g_touch.x, g_touch.y, 1, CLICK_MS);
   }

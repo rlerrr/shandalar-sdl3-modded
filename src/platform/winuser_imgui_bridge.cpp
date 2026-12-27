@@ -9,6 +9,7 @@
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
+#include <imgui_internal.h>
 
 #include <cctype>
 #include <vector>
@@ -2409,6 +2410,51 @@ extern "C" void shandalar_win32_imgui_set_debug_mouse(float logical_x, float log
   g_debug_mouse_x = logical_x;
   g_debug_mouse_y = logical_y;
 }
+
+#ifdef SHANDALAR_MOBILE
+/* A finger dragging a menu or a scrolling list moves it without pressing a
+ * button, so it cannot choose anything or close the menu, however quick. */
+static ImGuiID g_finger_window;
+static float g_finger_scroll;
+
+extern "C" int shandalar_win32_imgui_finger_drag_begin(float x, float y, int vertical)
+{
+  if (!ImGui::GetCurrentContext()) return 0;
+  ImGuiWindow *window = nullptr;
+  ImGui::FindHoveredWindowEx(ImVec2(x, y), false, &window, nullptr);
+  while (window) {
+    const bool menu = (window->Flags & (ImGuiWindowFlags_Popup | ImGuiWindowFlags_ChildMenu)) != 0;
+    /* Not the layer the controls are drawn on, whatever hangs off its edge. */
+    const bool inner = menu || (window->Flags & ImGuiWindowFlags_ChildWindow) != 0;
+    const bool scrolls = inner && window->ScrollMax.y > 0.0f;
+    /* The scroll bar is dragged as with a mouse. */
+    if (scrolls && x >= window->Pos.x + window->Size.x - kClassicScrollbar)
+      return 0;
+    /* A menu takes every drag; a list leaves sideways ones to its sliders. */
+    if (menu || (scrolls && vertical)) {
+      g_finger_window = window->ID;
+      g_finger_scroll = window->Scroll.y;
+      /* Nothing stays highlighted, and no submenu opens, as the rows pass. */
+      shandalar_win32_imgui_set_debug_mouse(-FLT_MAX, -FLT_MAX);
+      return 1;
+    }
+    window = (window->Flags & ImGuiWindowFlags_ChildWindow) ? window->ParentWindow : nullptr;
+  }
+  return 0;
+}
+
+extern "C" int shandalar_win32_imgui_finger_drag_by(float dy)
+{
+  if (!ImGui::GetCurrentContext()) return 0;
+  ImGuiWindow *window = ImGui::FindWindowByID(g_finger_window);
+  if (!window || !window->WasActive) return 0;
+  const float position = SDL_clamp(g_finger_scroll - dy, 0.0f, window->ScrollMax.y);
+  if (position == g_finger_scroll) return 0;
+  g_finger_scroll = position;
+  ImGui::SetScrollY(window, position);
+  return 1;
+}
+#endif
 
 extern "C" void shandalar_win32_imgui_set_classic_controls(int enabled)
 {

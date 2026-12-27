@@ -118,6 +118,10 @@ char g_territory_menu_submenu_text[0x38];
 // GLOBAL: MAGIC 0x006ab50c
 // GLOBAL: SHANDALAR 0x0060315c
 HMENU g_territory_submenu;
+#ifdef SHANDALAR_MOBILE
+/* The cheats have a submenu on a phone, so the menu fits the screen. */
+static HMENU g_territory_cheat_submenu;
+#endif
 // GLOBAL: MAGIC 0x006ab618
 // GLOBAL: SHANDALAR 0x00603268
 char g_territory_menu_action_2_to_5_text[0x78];
@@ -471,6 +475,9 @@ int register_MAGICGAME_TerritoryClass(LPCSTR class_name)
   strcpy(g_territory_menu_submenu_text, g_text_lines[0x17]);
   strcpy(g_territory_menu_action_25_text, g_text_lines[0x18]);
   g_territory_submenu = CreatePopupMenu();
+#ifdef SHANDALAR_MOBILE
+  g_territory_cheat_submenu = CreatePopupMenu();
+#endif
   AppendMenuA(g_territory_submenu, MF_STRING, 0x6c, g_territory_menu_action_25_text);
   load_text_with_tab_escapes("MP_UISTRINGS.TXT", "SKIPFULLCARD");
   strcpy(g_territory_menu_skip_full_card_text[0], g_text_lines[0]);
@@ -493,6 +500,10 @@ void destroy_MAGICGAME_TerritoryClass(LPCSTR class_name)
   {
     DestroyMenu(g_territory_submenu);
   }
+#ifdef SHANDALAR_MOBILE
+  DestroyMenu(g_territory_cheat_submenu);
+  g_territory_cheat_submenu = (HMENU)0;
+#endif
   g_territory_popup_menu = (HMENU)0;
   g_territory_submenu = (HMENU)0;
 }
@@ -1301,7 +1312,16 @@ LRESULT CALLBACK wndproc_MAGICGAME_TerritoryClass(HWND hwnd, UINT msg, WPARAM wp
     if (g_duel_cheats_state != 0)
     {
       AppendMenuA(g_territory_popup_menu, MF_SEPARATOR, 0, NULL);
+#ifdef SHANDALAR_MOBILE
+      while (GetMenuItemCount(g_territory_cheat_submenu) > 0)
+      {
+        RemoveMenu(g_territory_cheat_submenu, 0, MF_BYPOSITION);
+      }
+      AppendMenuA(g_territory_popup_menu, MF_POPUP, (UINT_PTR)g_territory_cheat_submenu, "Debug");
+      g_territory_debug_menu_b = g_territory_cheat_submenu;
+#else
       g_territory_debug_menu_b = g_territory_popup_menu;
+#endif
       AppendMenuA(g_territory_debug_menu_b, MF_STRING,
                   territory_player == 0 ? 0x26b : 0x26c,
                   territory_player == 0 ? "Put a specific card IN PLAY for you"
