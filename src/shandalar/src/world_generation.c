@@ -452,6 +452,9 @@ void GenerateTownConnections(void)
   int best_index;       /* -0x08 */
   int attempts;         /* -0x04 */
 
+  /* The second-nearest sample is taken; when the first one drawn is already the
+   * nearest, that is whatever this held before. Start it on a real town. */
+  best_index = 0;
   for (town_index = 0; town_index < 0x80; town_index = town_index + 1)
   {
     for (connection_index = 0; connection_index < g_town_slots[town_index].location_type; connection_index = connection_index + 1)

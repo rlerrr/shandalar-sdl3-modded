@@ -90,16 +90,24 @@ add_library(shandalar_duel_engine STATIC
   ../magic/src/carddata.c
   ../magic/src/duel_host.c
 )
+# What the adventure and Magic Duel each compile for themselves.
+set(shandalar_host_sources
+  src/sdl_main.c
+  src/adventure_imgui.cpp
+  src/duel_display.c
+  src/settings_ui.cpp
+)
 # On Android SDL's activity loads the game as a shared library.
 if(ANDROID)
-  add_library(shandalar SHARED src/sdl_main.c src/adventure_imgui.cpp)
+  add_library(shandalar SHARED ${shandalar_host_sources})
   # Passed in by the activity; the build machine's folder means nothing there.
   set(SHANDALAR_DEFAULT_ASSET_ROOT ".")
 else()
-  add_executable(shandalar src/sdl_main.c src/adventure_imgui.cpp)
+  add_executable(shandalar ${shandalar_host_sources})
   set(SHANDALAR_DEFAULT_ASSET_ROOT "${SHANDALAR_MODDED_ASSET_DIR}")
 endif()
 target_link_libraries(shandalar PRIVATE shandalar_duel_engine)
+target_include_directories(shandalar PRIVATE "${SHANDALAR_SRC_ROOT}/magic/src")
 if(WIN32 AND NOT EMSCRIPTEN)
   set_target_properties(shandalar PROPERTIES
     WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>"
@@ -305,10 +313,8 @@ else()
   add_executable(magic-duel)
 endif()
 target_sources(magic-duel PRIVATE
-  src/sdl_main.c
+  ${shandalar_host_sources}
   src/magic_shell_host.c
-  src/settings_ui.cpp
-  src/adventure_imgui.cpp
   ../deckdll/src/checks.c
   ${SHANDALAR_MAGIC_SHELL_SOURCES}
   ../magic/src/magic_shell_port.c

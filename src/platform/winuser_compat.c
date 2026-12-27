@@ -1519,13 +1519,18 @@ void shandalar_win32_set_system_drag_origin(int x, int y, int dead_zone)
   g_has_system_drag_origin = 1;
 }
 
+void shandalar_win32_destroy_windows(void)
+{
+  shandalar_win32_dismiss_popup();
+  while (g_desktop.magic && g_desktop.last_child)
+    DestroyWindow(g_desktop.last_child);
+}
+
 void shandalar_win32_reset(void)
 {
   RegisteredClass *registered;
   HWND window;
-  shandalar_win32_dismiss_popup();
-  while (g_desktop.magic && g_desktop.last_child)
-    DestroyWindow(g_desktop.last_child);
+  shandalar_win32_destroy_windows();
   window = g_allocations;
   while (window) {
     HWND next = window->allocation_next;

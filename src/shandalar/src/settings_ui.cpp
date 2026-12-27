@@ -6,6 +6,7 @@
 #include "platform/user_settings.h"
 #include "platform/winuser_compat.h"
 #include "platform/winuser_sdl_compositor.h"
+#include "duel_display.h"
 
 #include <SDL3/SDL.h>
 #include <imgui.h>
@@ -17,12 +18,8 @@ extern "C" {
 extern HWND g_duel_window_hwnd;
 void manalinkeh_reload_settings(void);
 void manalinkeh_apply_setting_line(const char *line);
-int shandalar_host_wide_duel_width(void);
-void shandalar_host_apply_duel_screen(void);
 void shandalar_win32_imgui_set_overlay(void (*draw)(void));
 void shandalar_win32_imgui_set_settings_action(void (*open)(void));
-void shandalar_settings_ui_install(void);
-void shandalar_settings_duel_ended(void);
 }
 ImFont *shandalar_win32_imgui_font(const char *file, int pixel_size);
 
@@ -48,6 +45,9 @@ struct Item {
   int minimum, maximum, step;
   bool live;      /* a duel in progress takes it at once */
   bool wide_only; /* only where a duel can be wider than the menus */
+  /* The adventure's duels keep the original's rules, so they take only the
+   * settings that the card code or the duel screen reads itself. */
+  bool adventure = false;
 };
 
 const Choice kCardSizes[] = {
@@ -61,11 +61,11 @@ const Item kDisplay[] = {
     {"SmallCardSize", "Card size",
      "Cards in your hand and on the board. Bigger cards are easier to read; fewer fit side by "
      "side.",
-     kCardSize, -8, CHOICES(kCardSizes), 0, 0, 0, true, false},
+     kCardSize, -8, CHOICES(kCardSizes), 0, 0, 0, true, false, true},
     {"WideDuel", "Duels use the whole screen",
      "The board takes the screen's full width, with room for the hand beside your lands. The "
-     "menus keep their size.",
-     kToggle, 1, nullptr, 0, 0, 1, 1, true, true},
+     "other screens keep their size.",
+     kToggle, 1, nullptr, 0, 0, 1, 1, true, true, true},
     {"HandSize", "Cards shown in the hand",
      "How many cards the hand shows at once; scroll it with the arrows for the rest.", kNumber, 8,
      nullptr, 0, 3, 15, 1, true, false},
@@ -73,22 +73,22 @@ const Item kDisplay[] = {
      "Like auras. Counters on the equipment itself are then harder to see.", kToggle, 0, nullptr,
      0, 0, 1, 1, false, false},
     {"AlphabetizeDeck", "Sort your deck by name", "Whenever you look through your deck.",
-     kToggle, 0, nullptr, 0, 0, 1, 1, false, false},
+     kToggle, 0, nullptr, 0, 0, 1, 1, false, false, true},
 };
 
 const Item kPlay[] = {
     {"ManaBurn", "Mana burn", "Mana left unused at the end of a step deals damage to its owner.",
-     kChoice, 0, CHOICES(kManaBurn), 0, 0, 0, false, false},
+     kChoice, 0, CHOICES(kManaBurn), 0, 0, 0, false, false, true},
     {"SmartTarget", "Choose targets for me",
      "Picks a target by itself when it can. TargetsHuman.txt and TargetsAI.txt tune it.",
-     kToggle, 0, nullptr, 0, 0, 1, 1, false, false},
+     kToggle, 0, nullptr, 0, 0, 1, 1, false, false, true},
     {"AutotapArtifacts", "Autotap artifacts",
      "Double-click autotapping also uses mana artifacts, after lands. Mark ones like Black Lotus "
      "\"don't autotap this\".",
-     kToggle, 0, nullptr, 0, 0, 1, 1, false, false},
+     kToggle, 0, nullptr, 0, 0, 1, 1, false, false, true},
     {"AutotapCreatures", "Autotap creatures",
      "Double-click autotapping also uses mana creatures, after lands and artifacts.", kToggle, 0,
-     nullptr, 0, 0, 1, 1, false, false},
+     nullptr, 0, 0, 1, 1, false, false, true},
     {"QuickStart", "Quick start", "No mulligans, and no choice to play or draw.", kToggle, 0,
      nullptr, 0, 0, 1, 1, false, false},
     {"CheckDeckLegality", "Check deck legality",
@@ -96,9 +96,9 @@ const Item kPlay[] = {
      false, false},
     {"OldPWRules", "Old planeswalker rule",
      "The old planeswalker uniqueness rule instead of today's legend rule.", kToggle, 0, nullptr,
-     0, 0, 1, 1, false, false},
+     0, 0, 1, 1, false, false, true},
     {"DuhMode", "Optional triggers are mandatory", "Not recommended.", kToggle, 0, nullptr, 0, 0,
-     1, 1, false, false},
+     1, 1, false, false, true},
 };
 
 const Item kOpponent[] = {
@@ -106,7 +106,7 @@ const Item kOpponent[] = {
      kChoice, 3, CHOICES(kSkill), 0, 0, 0, false, false},
     {"AiDecisionTime", "Thinking time",
      "Lower is quicker, and somewhat weaker. The original game used 5405.", kNumber, 5405,
-     nullptr, 0, 100, 10000, 100, false, false},
+     nullptr, 0, 100, 10000, 100, false, false, true},
     {"AiUsesRulesEngine", "Uses Rules Engine abilities",
      "Lets the opponent activate the Rules Engine card's abilities too.", kToggle, 0, nullptr, 0,
      0, 1, 1, false, false},
@@ -257,7 +257,28 @@ struct {
   std::string note;
   char edit_buffer[256];
   std::string editing;
+  bool adventure; /* opened from the adventure, not Magic Duel */
 } g;
+
+/* Whether a setting has an effect here. */
+bool shown(const Item &item)
+{
+  if (item.wide_only && !shandalar_host_wide_duel_width())
+    return false;
+  return !g.adventure || item.adventure;
+}
+
+/* A page with something on it here. "All settings" lists every line of
+ * config.txt, most of which the adventure does not read. */
+bool page_shown(const Page &page)
+{
+  if (!page.items)
+    return !g.adventure;
+  for (int i = 0; i < page.count; ++i)
+    if (shown(page.items[i]))
+      return true;
+  return false;
+}
 
 bool in_duel(void)
 {
@@ -324,6 +345,8 @@ void apply_and_close(void)
   if (!in_duel()) {
     manalinkeh_reload_settings();
   } else {
+    if (screen || layout)
+      shandalar_host_remember_hands();
     if (screen)
       shandalar_host_apply_duel_screen(); /* lays the duel out again too */
     else if (layout) {
@@ -333,6 +356,8 @@ void apply_and_close(void)
                    MAKELPARAM(rect.right - rect.left, rect.bottom - rect.top));
       InvalidateRect(g_duel_window_hwnd, nullptr, TRUE);
     }
+    if (screen || layout)
+      shandalar_host_restore_hands();
     if (later)
       g.reload_after_duel = true;
   }
@@ -822,8 +847,11 @@ void draw_settings(void)
 
   /* The pages. */
   push(f.nav);
+  int place = 0;
   for (int i = 0; i < kPageCount; ++i) {
-    const ImVec2 at(panel_min.x + 12.0f, panel_min.y + header + 16.0f + i * 80.0f);
+    if (!page_shown(kPages[i]))
+      continue;
+    const ImVec2 at(panel_min.x + 12.0f, panel_min.y + header + 16.0f + place++ * 80.0f);
     ImGui::SetCursorScreenPos(at);
     ImGui::PushID(i);
     if (ImGui::InvisibleButton("##page", ImVec2(sidebar - 24.0f, 70.0f)) && g.page != i) {
@@ -859,7 +887,7 @@ void draw_settings(void)
   const Page &page = kPages[g.page];
   if (page.items) {
     for (int i = 0; i < page.count; ++i)
-      if (!page.items[i].wide_only || shandalar_host_wide_duel_width())
+      if (shown(page.items[i]))
         item_row(page.items[i], width);
   } else {
     all_settings_page(width);
@@ -882,7 +910,7 @@ void draw_gear(void)
 {
   RECT rect = {};
   RECT desktop = {};
-  if (in_duel() || shandalar_win32_active_dialog() ||
+  if (g.adventure || in_duel() || shandalar_win32_active_dialog() ||
       shandalar_win32_active_popup(nullptr, nullptr, nullptr))
     return;
   /* The menus' window fills the screen: find it where the gear goes. */
@@ -951,15 +979,27 @@ void draw_overlay(void)
 
 } // namespace
 
-extern "C" void shandalar_settings_ui_install(void)
+extern "C" void shandalar_settings_ui_install(int in_adventure)
 {
+  g.adventure = in_adventure != 0;
+  if (g.adventure)
+    g.page = 0;
   shandalar_win32_imgui_set_overlay(draw_overlay);
   shandalar_win32_imgui_set_settings_action(open_settings);
+}
+
+extern "C" void shandalar_settings_ui_remove(void)
+{
+  shandalar_win32_imgui_set_overlay(NULL);
+  shandalar_win32_imgui_set_settings_action(NULL);
 }
 
 /* What a duel could not take while it was on, it takes now. */
 extern "C" void shandalar_settings_duel_ended(void)
 {
+  /* The duel ended under the open screen: keep what was chosen. */
+  if (g.open)
+    apply_and_close();
   if (g.reload_after_duel) {
     g.reload_after_duel = false;
     manalinkeh_reload_settings();

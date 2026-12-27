@@ -26,6 +26,8 @@ usage() {
   echo "  --ipa            build build-ios/MagicDuel.ipa, unsigned, for an app that signs"
   echo "                   or runs it itself (LiveContainer, SideStore, AltStore); no team"
   echo "  SHANDALAR_ASSET_DIR      game data folder (default: ../Manalink)"
+  echo "  SHANDALAR_EXTRA_ASSET_DIR  with --bundle-assets, a Shandalar installation to take"
+  echo "                           what is missing there, such as the adventure's decks"
   echo "  SHANDALAR_IOS_BUNDLE_ID  the app's identifier (default: dev.shandalar.magicduel.TEAM;"
   echo "                           a free team's must be unique across all Apple IDs)"
   echo "  SHANDALAR_IOS_DEVICE     which device to install on, if several are connected"
@@ -96,10 +98,15 @@ assets=""
 if (( bundle_assets )); then
   source_dir=${SHANDALAR_ASSET_DIR:-$repo_dir/../Manalink}
   [[ -d $source_dir ]] || fail "Assets directory is missing: $source_dir"
+  asset_dirs=("$source_dir")
+  if [[ -n ${SHANDALAR_EXTRA_ASSET_DIR:-} ]]; then
+    [[ -d $SHANDALAR_EXTRA_ASSET_DIR ]] || fail "Assets directory is missing: $SHANDALAR_EXTRA_ASSET_DIR"
+    asset_dirs+=("$SHANDALAR_EXTRA_ASSET_DIR")
+  fi
   assets="$build_dir/assets"
   echo "Gathering the game data from $source_dir"
   rm -rf "$assets.part"
-  python3 "$repo_dir/tools/pack_game_data.py" --stage "$assets.part" "$source_dir"
+  python3 "$repo_dir/tools/pack_game_data.py" --stage "$assets.part" "${asset_dirs[@]}"
   rm -rf "$assets"
   mv "$assets.part" "$assets"
 fi

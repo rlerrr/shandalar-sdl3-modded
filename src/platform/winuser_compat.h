@@ -798,6 +798,8 @@ void shandalar_win32_mm_timers_reset(void);
 LRESULT shandalar_control_message(HWND window, UINT message, WPARAM wparam,
                                  LPARAM lparam, BOOL *handled);
 void shandalar_controls_reset(void);
+/* Every window, keeping the classes: some are only ever registered once. */
+void shandalar_win32_destroy_windows(void);
 void shandalar_win32_reset(void);
 HDC shandalar_window_backing_dc(HWND window);
 uint64_t shandalar_window_content_revision(HWND window);

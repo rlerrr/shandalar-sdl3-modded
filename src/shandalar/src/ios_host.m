@@ -312,10 +312,22 @@ static void tell(NSString *title, NSString *message)
   wait_until(^{ return done; });
 }
 
+static BOOL g_adventure_wanted;
+
 bool shandalar_mobile_start_adventure(void)
 {
-  tell(@"Shandalar", @"The adventure is not in the iPhone and iPad version yet.");
+  const char *problem = shandalar_host_adventure_problem();
+  if (problem) {
+    tell(@"Shandalar", @(problem));
+    return false;
+  }
+  g_adventure_wanted = YES;
   return true;
+}
+
+int shandalar_ios_adventure_wanted(void)
+{
+  return g_adventure_wanted;
 }
 
 /* ---- Landscape ------------------------------------------------------------- */
@@ -1089,5 +1101,7 @@ int shandalar_ios_main(int argc, char **argv, int (*game)(int, char **))
   arguments[0] = argv[0];
   arguments[1] = ".";
   /* Magic.exe asked Windows for 2 MB, in 32-bit frames. */
-  return shandalar_run_on_big_stack(game, 2, arguments, 64u << 20);
+  /* SDL keeps an app running, on a black screen, after this returns: end it,
+   * which is what quitting the game means. */
+  exit(shandalar_run_on_big_stack(game, 2, arguments, 64u << 20));
 }

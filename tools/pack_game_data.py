@@ -37,7 +37,7 @@ PERSONAL_FILES = {
 # Installations collect many more: old versions, mods, alternative decks.
 EXTRA_FOLDERS = {
     "cardart", "cardartmanalink", "csv", "dbart", "decks", "duelart", "duelsounds", "exp1art",
-    "faceart", "faces", "playface", "shellart", "sound", "statwin",
+    "faceart", "faces", "playface", "shellart", "sound", "statwin", "statwin_sdl",
 }
 
 
